@@ -1,5 +1,11 @@
 # litellm-api
 
+## 2.22.1
+
+### Patch Changes
+
+- 82d879d: Regenerate from the latest litellm-api OpenAPI spec.
+
 ## 2.22.0
 
 ### Minor Changes
