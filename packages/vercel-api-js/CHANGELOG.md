@@ -1,5 +1,18 @@
 # vercel-api-js
 
+## 2.58.0
+
+### Minor Changes
+
+- 31867da: Added several new event types to userEventTypeEnum, listEventTypeNameEnum, and listEventTypeReplacedByEnum for project transfer requests and cancellations.
+- 31867da: Expanded the UserEvent type with new union variants including new deliveryMode enums and related fields.
+- 31867da: Added new enums and types for user event payload delivery modes: userEventPayloadDeliveryModeEnum, userEventPayloadDeliveryModeEnum2, and userEventPayloadDeliveryModeEnum3, along with their respective Key types.
+- 31867da: [BREAKING] Renamed userEventPayloadActorTypeEnum11 and userEventPayloadActorTypeEnum16 and their Key types to userEventPayloadActorTypeEnum12 and userEventPayloadActorTypeEnum17 respectively.
+
+### Patch Changes
+
+- 31867da: Added optional botCategory, botName, and botStatus fields to AggregatePageviewsStatus200 and AggregateEventsStatus200 types.
+
 ## 2.57.2
 
 ### Patch Changes
