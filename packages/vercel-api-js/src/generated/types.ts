@@ -7527,6 +7527,30 @@ export const userEventPayloadSsoProtection = {
 export type UserEventPayloadSsoProtectionKey =
 	(typeof userEventPayloadSsoProtection)[keyof typeof userEventPayloadSsoProtection];
 
+export const userEventPayloadDeliveryModeEnum = {
+	directed: "directed",
+	link: "link",
+} as const;
+
+export type UserEventPayloadDeliveryModeEnumKey =
+	(typeof userEventPayloadDeliveryModeEnum)[keyof typeof userEventPayloadDeliveryModeEnum];
+
+export const userEventPayloadDeliveryModeEnum2 = {
+	directed: "directed",
+	link: "link",
+} as const;
+
+export type UserEventPayloadDeliveryModeEnum2Key =
+	(typeof userEventPayloadDeliveryModeEnum2)[keyof typeof userEventPayloadDeliveryModeEnum2];
+
+export const userEventPayloadDeliveryModeEnum3 = {
+	directed: "directed",
+	link: "link",
+} as const;
+
+export type UserEventPayloadDeliveryModeEnum3Key =
+	(typeof userEventPayloadDeliveryModeEnum3)[keyof typeof userEventPayloadDeliveryModeEnum3];
+
 export const userEventPayloadOldTrustedIpsEnum = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
@@ -7718,13 +7742,13 @@ export const userEventPayloadTypeEnum6 = {
 export type UserEventPayloadTypeEnum6Key =
 	(typeof userEventPayloadTypeEnum6)[keyof typeof userEventPayloadTypeEnum6];
 
-export const userEventPayloadActorTypeEnum11 = {
+export const userEventPayloadActorTypeEnum12 = {
 	admin: "admin",
 	user: "user",
 } as const;
 
-export type UserEventPayloadActorTypeEnum11Key =
-	(typeof userEventPayloadActorTypeEnum11)[keyof typeof userEventPayloadActorTypeEnum11];
+export type UserEventPayloadActorTypeEnum12Key =
+	(typeof userEventPayloadActorTypeEnum12)[keyof typeof userEventPayloadActorTypeEnum12];
 
 export const userEventPayloadActionEnum15 = {
 	enable: "enable",
@@ -8168,13 +8192,13 @@ export const userEventPayloadSamplingEnvEnum = {
 export type UserEventPayloadSamplingEnvEnumKey =
 	(typeof userEventPayloadSamplingEnvEnum)[keyof typeof userEventPayloadSamplingEnvEnum];
 
-export const userEventPayloadActorTypeEnum16 = {
+export const userEventPayloadActorTypeEnum17 = {
 	admin: "admin",
 	user: "user",
 } as const;
 
-export type UserEventPayloadActorTypeEnum16Key =
-	(typeof userEventPayloadActorTypeEnum16)[keyof typeof userEventPayloadActorTypeEnum16];
+export type UserEventPayloadActorTypeEnum17Key =
+	(typeof userEventPayloadActorTypeEnum17)[keyof typeof userEventPayloadActorTypeEnum17];
 
 export const userEventPayloadScopeEnum13 = {
 	default: "default",
@@ -8477,6 +8501,7 @@ export const userEventTypeEnum = {
 	"admin-observability-disabled": "admin-observability-disabled",
 	"admin-plan-updated": "admin-plan-updated",
 	"admin-preview-deployment-suffix-clear": "admin-preview-deployment-suffix-clear",
+	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
@@ -9088,6 +9113,12 @@ export const userEventTypeEnum = {
 	"project-speed-insights-free-data-started": "project-speed-insights-free-data-started",
 	"project-sso-protection": "project-sso-protection",
 	"project-static-ips-updated": "project-static-ips-updated",
+	"project-transfer-request-accepted": "project-transfer-request-accepted",
+	"project-transfer-request-canceled": "project-transfer-request-canceled",
+	"project-transfer-request-created": "project-transfer-request-created",
+	"project-transfer-request-rejected": "project-transfer-request-rejected",
+	"project-transfer-request-rejected-by-destination":
+		"project-transfer-request-rejected-by-destination",
 	"project-trusted-ips": "project-trusted-ips",
 	"project-trusted-sources": "project-trusted-sources",
 	"project-unpaused": "project-unpaused",
@@ -14639,6 +14670,38 @@ export type UserEvent = {
 						projectName: string;
 				  }
 				| {
+						deliveryMode: UserEventPayloadDeliveryModeEnumKey;
+						destinationAccountId?: string | undefined;
+						destinationAccountName?: string | undefined;
+						originAccountId: string;
+						originAccountName: string;
+						projectId: string;
+						projectName: string;
+						requestedByUserId?: string | undefined;
+				  }
+				| {
+						deliveryMode: UserEventPayloadDeliveryModeEnum2Key;
+						destinationAccountId?: string | undefined;
+						destinationAccountName?: string | undefined;
+						originAccountId: string;
+						originAccountName: string;
+						projectId: string;
+						projectName: string;
+						requestedByUserId?: string | undefined;
+						expiresAt: string;
+				  }
+				| {
+						deliveryMode: UserEventPayloadDeliveryModeEnum3Key;
+						destinationAccountId?: string | undefined;
+						destinationAccountName?: string | undefined;
+						originAccountId: string;
+						originAccountName: string;
+						projectId: string;
+						projectName: string;
+						requestedByUserId?: string | undefined;
+						actorType: "admin";
+				  }
+				| {
 						addedAddresses?: (string[] | null) | undefined;
 						oldTrustedIps?: (UserEventPayloadOldTrustedIpsEnumKey | null) | undefined;
 						projectId: string;
@@ -15342,7 +15405,7 @@ export type UserEvent = {
 				  }
 				| {
 						actorId?: string | undefined;
-						actorType?: UserEventPayloadActorTypeEnum11Key | undefined;
+						actorType?: UserEventPayloadActorTypeEnum12Key | undefined;
 						caseNumber?: string | undefined;
 						client?: string | undefined;
 						reason?: string | undefined;
@@ -16153,7 +16216,7 @@ export type UserEvent = {
 						 * @type string | undefined
 						 */
 						actorName?: string | undefined;
-						actorType?: UserEventPayloadActorTypeEnum16Key | undefined;
+						actorType?: UserEventPayloadActorTypeEnum17Key | undefined;
 						reason?: string | undefined;
 						recoveryCodes: number;
 						totp: false | true;
@@ -17264,6 +17327,7 @@ export const listEventTypeNameEnum = {
 	"admin-observability-disabled": "admin-observability-disabled",
 	"admin-plan-updated": "admin-plan-updated",
 	"admin-preview-deployment-suffix-clear": "admin-preview-deployment-suffix-clear",
+	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
@@ -17875,6 +17939,12 @@ export const listEventTypeNameEnum = {
 	"project-speed-insights-free-data-started": "project-speed-insights-free-data-started",
 	"project-sso-protection": "project-sso-protection",
 	"project-static-ips-updated": "project-static-ips-updated",
+	"project-transfer-request-accepted": "project-transfer-request-accepted",
+	"project-transfer-request-canceled": "project-transfer-request-canceled",
+	"project-transfer-request-created": "project-transfer-request-created",
+	"project-transfer-request-rejected": "project-transfer-request-rejected",
+	"project-transfer-request-rejected-by-destination":
+		"project-transfer-request-rejected-by-destination",
 	"project-trusted-ips": "project-trusted-ips",
 	"project-trusted-sources": "project-trusted-sources",
 	"project-unpaused": "project-unpaused",
@@ -18128,6 +18198,7 @@ export const listEventTypeReplacedByEnum = {
 	"admin-observability-disabled": "admin-observability-disabled",
 	"admin-plan-updated": "admin-plan-updated",
 	"admin-preview-deployment-suffix-clear": "admin-preview-deployment-suffix-clear",
+	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
@@ -18739,6 +18810,12 @@ export const listEventTypeReplacedByEnum = {
 	"project-speed-insights-free-data-started": "project-speed-insights-free-data-started",
 	"project-sso-protection": "project-sso-protection",
 	"project-static-ips-updated": "project-static-ips-updated",
+	"project-transfer-request-accepted": "project-transfer-request-accepted",
+	"project-transfer-request-canceled": "project-transfer-request-canceled",
+	"project-transfer-request-created": "project-transfer-request-created",
+	"project-transfer-request-rejected": "project-transfer-request-rejected",
+	"project-transfer-request-rejected-by-destination":
+		"project-transfer-request-rejected-by-destination",
 	"project-trusted-ips": "project-trusted-ips",
 	"project-trusted-sources": "project-trusted-sources",
 	"project-unpaused": "project-unpaused",
@@ -156829,6 +156906,9 @@ export type AggregatePageviewsStatus200QueryGroupByKey =
 export type AggregatePageviewsStatus200 = {
 	data:
 		| {
+				botCategory?: string | undefined;
+				botName?: string | undefined;
+				botStatus?: string | undefined;
 				browserName?: string | undefined;
 				country?: string | undefined;
 				deviceType?: string | undefined;
@@ -156857,6 +156937,9 @@ export type AggregatePageviewsStatus200 = {
 				timestamp: string;
 		  }[]
 		| {
+				botCategory: string;
+				botName: string;
+				botStatus: string;
 				browserName: string;
 				country: string;
 				deviceType: string;
@@ -157050,6 +157133,9 @@ export type AggregateEventsStatus200QueryGroupByKey =
 export type AggregateEventsStatus200 = {
 	data:
 		| {
+				botCategory?: string | undefined;
+				botName?: string | undefined;
+				botStatus?: string | undefined;
 				browserName?: string | undefined;
 				country?: string | undefined;
 				deviceType?: string | undefined;
@@ -157080,6 +157166,9 @@ export type AggregateEventsStatus200 = {
 				timestamp: string;
 		  }[]
 		| {
+				botCategory: string;
+				botName: string;
+				botStatus: string;
 				browserName: string;
 				country: string;
 				deviceType: string;
@@ -157206,6 +157295,9 @@ export type CountPageviewsQuery = {
 export type CountPageviewsStatus200 = {
 	data:
 		| {
+				botCategory: string;
+				botName: string;
+				botStatus: string;
 				browserName: string;
 				country: string;
 				deviceType: string;
@@ -157332,6 +157424,9 @@ export type CountEventsQuery = {
 export type CountEventsStatus200 = {
 	data:
 		| {
+				botCategory: string;
+				botName: string;
+				botStatus: string;
 				browserName: string;
 				country: string;
 				deviceType: string;
