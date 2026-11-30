@@ -9633,6 +9633,38 @@ export const userEventSchema = z
 					projectName: z.string(),
 				}),
 				z.strictObject({
+					deliveryMode: z.enum(["directed", "link"]),
+					destinationAccountId: z.string().optional(),
+					destinationAccountName: z.string().optional(),
+					originAccountId: z.string(),
+					originAccountName: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					requestedByUserId: z.string().optional(),
+				}),
+				z.strictObject({
+					deliveryMode: z.enum(["directed", "link"]),
+					destinationAccountId: z.string().optional(),
+					destinationAccountName: z.string().optional(),
+					originAccountId: z.string(),
+					originAccountName: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					requestedByUserId: z.string().optional(),
+					expiresAt: z.string(),
+				}),
+				z.strictObject({
+					deliveryMode: z.enum(["directed", "link"]),
+					destinationAccountId: z.string().optional(),
+					destinationAccountName: z.string().optional(),
+					originAccountId: z.string(),
+					originAccountName: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					requestedByUserId: z.string().optional(),
+					actorType: z.enum(["admin"]),
+				}),
+				z.strictObject({
 					addedAddresses: z.array(z.string()).nullish(),
 					oldTrustedIps: z
 						.enum([
@@ -12115,6 +12147,7 @@ export const userEventSchema = z
 				"admin-observability-disabled",
 				"admin-plan-updated",
 				"admin-preview-deployment-suffix-clear",
+				"admin-project-transfer-request-canceled",
 				"admin-saml-idp-material-deleted",
 				"admin-saml-idp-material-set",
 				"admin-saml-sp-signing-key-created",
@@ -12707,6 +12740,11 @@ export const userEventSchema = z
 				"project-speed-insights-free-data-started",
 				"project-sso-protection",
 				"project-static-ips-updated",
+				"project-transfer-request-accepted",
+				"project-transfer-request-canceled",
+				"project-transfer-request-created",
+				"project-transfer-request-rejected",
+				"project-transfer-request-rejected-by-destination",
 				"project-trusted-ips",
 				"project-trusted-sources",
 				"project-unpaused",
@@ -13068,6 +13106,7 @@ export const listEventTypeSchema = z
 				"admin-observability-disabled",
 				"admin-plan-updated",
 				"admin-preview-deployment-suffix-clear",
+				"admin-project-transfer-request-canceled",
 				"admin-saml-idp-material-deleted",
 				"admin-saml-idp-material-set",
 				"admin-saml-sp-signing-key-created",
@@ -13660,6 +13699,11 @@ export const listEventTypeSchema = z
 				"project-speed-insights-free-data-started",
 				"project-sso-protection",
 				"project-static-ips-updated",
+				"project-transfer-request-accepted",
+				"project-transfer-request-canceled",
+				"project-transfer-request-created",
+				"project-transfer-request-rejected",
+				"project-transfer-request-rejected-by-destination",
 				"project-trusted-ips",
 				"project-trusted-sources",
 				"project-unpaused",
@@ -13913,6 +13957,7 @@ export const listEventTypeSchema = z
 					"admin-observability-disabled",
 					"admin-plan-updated",
 					"admin-preview-deployment-suffix-clear",
+					"admin-project-transfer-request-canceled",
 					"admin-saml-idp-material-deleted",
 					"admin-saml-idp-material-set",
 					"admin-saml-sp-signing-key-created",
@@ -14505,6 +14550,11 @@ export const listEventTypeSchema = z
 					"project-speed-insights-free-data-started",
 					"project-sso-protection",
 					"project-static-ips-updated",
+					"project-transfer-request-accepted",
+					"project-transfer-request-canceled",
+					"project-transfer-request-created",
+					"project-transfer-request-rejected",
+					"project-transfer-request-rejected-by-destination",
 					"project-trusted-ips",
 					"project-trusted-sources",
 					"project-unpaused",
@@ -132090,6 +132140,9 @@ export const aggregatePageviewsStatus200Schema = z.object({
 	data: z.union([
 		z.array(
 			z.object({
+				botCategory: z.string().optional(),
+				botName: z.string().optional(),
+				botStatus: z.string().optional(),
 				browserName: z.string().optional(),
 				country: z.string().optional(),
 				deviceType: z.string().optional(),
@@ -132116,6 +132169,9 @@ export const aggregatePageviewsStatus200Schema = z.object({
 		z.array(
 			z
 				.object({
+					botCategory: z.string(),
+					botName: z.string(),
+					botStatus: z.string(),
 					browserName: z.string(),
 					country: z.string(),
 					deviceType: z.string(),
@@ -132338,6 +132394,9 @@ export const aggregateEventsStatus200Schema = z.object({
 	data: z.union([
 		z.array(
 			z.object({
+				botCategory: z.string().optional(),
+				botName: z.string().optional(),
+				botStatus: z.string().optional(),
 				browserName: z.string().optional(),
 				country: z.string().optional(),
 				deviceType: z.string().optional(),
@@ -132366,6 +132425,9 @@ export const aggregateEventsStatus200Schema = z.object({
 		z.array(
 			z
 				.object({
+					botCategory: z.string(),
+					botName: z.string(),
+					botStatus: z.string(),
 					browserName: z.string(),
 					country: z.string(),
 					deviceType: z.string(),
@@ -132535,6 +132597,9 @@ export const countPageviewsStatus200Schema = z.object({
 	data: z.union([
 		z
 			.object({
+				botCategory: z.string(),
+				botName: z.string(),
+				botStatus: z.string(),
 				browserName: z.string(),
 				country: z.string(),
 				deviceType: z.string(),
@@ -132677,6 +132742,9 @@ export const countEventsStatus200Schema = z.object({
 	data: z.union([
 		z
 			.object({
+				botCategory: z.string(),
+				botName: z.string(),
+				botStatus: z.string(),
 				browserName: z.string(),
 				country: z.string(),
 				deviceType: z.string(),
