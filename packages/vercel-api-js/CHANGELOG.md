@@ -1,5 +1,22 @@
 # vercel-api-js
 
+## 2.59.0
+
+### Minor Changes
+
+- 55a1ad2: Added the 'organization-admin-grant' option to the userEventTypeEnum, listEventTypeNameEnum, and listEventTypeReplacedByEnum enums.
+- 55a1ad2: Updated the entrypoint and root properties to be optional in several deployment-related types and added the optional image and proxy properties for services.
+- 55a1ad2: Added 500 status error responses to the listOrganizations, createProjectTransferRequest, and joinTeam endpoints.
+- 55a1ad2: Added the requiresAuthentication field to the Organization type and individual items in the organizations array in listOrganizations response.
+- 55a1ad2: Expanded the organizations array elements in the listOrganizations response with more fields such as avatar, createdAt, slug, teamCount, teamId, updatedAt, and userRole.
+
+### Patch Changes
+
+- 55a1ad2: Revised descriptions for deployment state and readySubstate fields to clarify when production traffic is served and the meaning of substate values.
+- 55a1ad2: Clarified the meaning of the framework property for CreateProjectBody and UpdateProjectBody types.
+- 55a1ad2: Expanded description of branch and SHA filters in the GetDeploymentsQuery type to specify all matched fields.
+- 55a1ad2: Extended deployment query filters to allow filtering by meta-<key>=<value> in the getDeploymentFileContents endpoint.
+
 ## 2.58.0
 
 ### Minor Changes
