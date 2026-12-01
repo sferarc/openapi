@@ -7969,6 +7969,10 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					organizationId: z.string(),
+					userId: z.string(),
+				}),
+				z.strictObject({
+					organizationId: z.string(),
 					organizationSlug: z.string(),
 					targetUser: z.string(),
 				}),
@@ -9754,6 +9758,10 @@ export const userEventSchema = z
 					actorType: z.enum(["admin"]),
 					certificateFingerprints: z.array(z.string()),
 					attributeMappingChanged: z.literal(true).optional(),
+					attributeMappingOnly: z
+						.literal(true)
+						.optional()
+						.describe("Only the attribute mapping changed; the IdP and its URLs are kept."),
 					created: z.union([z.literal(false), z.literal(true)]),
 					previousCertificateFingerprints: z.array(z.string()).optional(),
 					rebind: z
@@ -9763,6 +9771,10 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					attributeMappingChanged: z.literal(true).optional(),
+					attributeMappingOnly: z
+						.literal(true)
+						.optional()
+						.describe("Only the attribute mapping changed; the IdP and its URLs are kept."),
 					certificateFingerprints: z.array(z.string()),
 					connectionId: z.string(),
 					created: z.union([z.literal(false), z.literal(true)]),
@@ -12555,6 +12567,7 @@ export const userEventSchema = z
 				"oidc-policy-deleted",
 				"oidc-policy-updated",
 				"oidc-policy-used-to-obtain-app-token",
+				"organization-admin-grant",
 				"organization-admin-invite-revoked",
 				"organization-admin-removed",
 				"organization-avatar-update",
@@ -13514,6 +13527,7 @@ export const listEventTypeSchema = z
 				"oidc-policy-deleted",
 				"oidc-policy-updated",
 				"oidc-policy-used-to-obtain-app-token",
+				"organization-admin-grant",
 				"organization-admin-invite-revoked",
 				"organization-admin-removed",
 				"organization-avatar-update",
@@ -14365,6 +14379,7 @@ export const listEventTypeSchema = z
 					"oidc-policy-deleted",
 					"oidc-policy-updated",
 					"oidc-policy-used-to-obtain-app-token",
+					"organization-admin-grant",
 					"organization-admin-invite-revoked",
 					"organization-admin-removed",
 					"organization-avatar-update",
@@ -15381,6 +15396,12 @@ export const organizationSchema = z.object({
 			"The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer.",
 		),
 	organizationId: z.string(),
+	requiresAuthentication: z
+		.union([z.literal(false), z.literal(true)])
+		.optional()
+		.describe(
+			"Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.",
+		),
 	slug: z.string(),
 	teamCount: z.number(),
 	teamId: z.string(),
@@ -30067,7 +30088,7 @@ export const getDeploymentStatus200Schema = z.union([
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		target: z
@@ -31170,7 +31191,7 @@ export const getDeploymentStatus200Schema = z.union([
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		readyStateReason: z.string().optional(),
@@ -31178,7 +31199,7 @@ export const getDeploymentStatus200Schema = z.union([
 			.enum(["PROMOTED", "ROLLING", "STAGED"])
 			.optional()
 			.describe(
-				"Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic",
+				"The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.",
 			),
 		regions: z
 			.array(z.string())
@@ -31555,7 +31576,13 @@ export const getDeploymentStatus200Schema = z.union([
 												.optional()
 												.describe("Bindings to services in the same deployment."),
 											command: z.array(z.string()).optional(),
-											entrypoint: z.string(),
+											entrypoint: z.string().optional(),
+											image: z
+												.string()
+												.optional()
+												.describe(
+													"Prebuilt Vercel Container Registry image to run instead of building one.",
+												),
 											instances: z
 												.record(z.string(), z.number())
 												.optional()
@@ -31595,7 +31622,7 @@ export const getDeploymentStatus200Schema = z.union([
 													}),
 												})
 												.optional(),
-											root: z.string(),
+											root: z.string().optional(),
 											terminationGracePeriodSeconds: z.number().optional(),
 											buildTarget: z
 												.string()
@@ -31882,7 +31909,13 @@ export const getDeploymentStatus200Schema = z.union([
 													.optional()
 													.describe("Bindings to services in the same deployment."),
 												command: z.array(z.string()).optional(),
-												entrypoint: z.string(),
+												entrypoint: z.string().optional(),
+												image: z
+													.string()
+													.optional()
+													.describe(
+														"Prebuilt Vercel Container Registry image to run instead of building one.",
+													),
 												instances: z
 													.record(z.string(), z.number())
 													.optional()
@@ -31922,7 +31955,7 @@ export const getDeploymentStatus200Schema = z.union([
 														}),
 													})
 													.optional(),
-												root: z.string(),
+												root: z.string().optional(),
 												terminationGracePeriodSeconds: z.number().optional(),
 												buildTarget: z
 													.string()
@@ -32345,9 +32378,24 @@ export const getDeploymentStatus200Schema = z.union([
 							)
 							.optional(),
 						ignoreCommand: z.string().optional(),
+						image: z
+							.string()
+							.optional()
+							.describe("Prebuilt image the service runs instead of building one."),
 						installCommand: z.string().optional(),
 						name: z.string(),
 						outputDirectory: z.string().optional(),
+						proxy: z
+							.object({
+								entrypoint: z
+									.string()
+									.describe(
+										"A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.",
+									),
+								matcher: z.union([z.string(), z.array(z.string())]).optional(),
+							})
+							.optional()
+							.describe("Routing Middleware for this service."),
 						redirects: z
 							.array(
 								z.object({
@@ -33371,7 +33419,7 @@ export const getDeploymentStatus200Schema = z.union([
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		readyStateReason: z.string().optional(),
@@ -33379,7 +33427,7 @@ export const getDeploymentStatus200Schema = z.union([
 			.enum(["PROMOTED", "ROLLING", "STAGED"])
 			.optional()
 			.describe(
-				"Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic",
+				"The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.",
 			),
 		regions: z
 			.array(z.string())
@@ -33599,7 +33647,7 @@ export const createDeploymentStatus200Schema = z.union([
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		target: z
@@ -34702,7 +34750,7 @@ export const createDeploymentStatus200Schema = z.union([
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		readyStateReason: z.string().optional(),
@@ -34710,7 +34758,7 @@ export const createDeploymentStatus200Schema = z.union([
 			.enum(["PROMOTED", "ROLLING", "STAGED"])
 			.optional()
 			.describe(
-				"Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic",
+				"The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.",
 			),
 		regions: z
 			.array(z.string())
@@ -35087,7 +35135,13 @@ export const createDeploymentStatus200Schema = z.union([
 												.optional()
 												.describe("Bindings to services in the same deployment."),
 											command: z.array(z.string()).optional(),
-											entrypoint: z.string(),
+											entrypoint: z.string().optional(),
+											image: z
+												.string()
+												.optional()
+												.describe(
+													"Prebuilt Vercel Container Registry image to run instead of building one.",
+												),
 											instances: z
 												.record(z.string(), z.number())
 												.optional()
@@ -35127,7 +35181,7 @@ export const createDeploymentStatus200Schema = z.union([
 													}),
 												})
 												.optional(),
-											root: z.string(),
+											root: z.string().optional(),
 											terminationGracePeriodSeconds: z.number().optional(),
 											buildTarget: z
 												.string()
@@ -35414,7 +35468,13 @@ export const createDeploymentStatus200Schema = z.union([
 													.optional()
 													.describe("Bindings to services in the same deployment."),
 												command: z.array(z.string()).optional(),
-												entrypoint: z.string(),
+												entrypoint: z.string().optional(),
+												image: z
+													.string()
+													.optional()
+													.describe(
+														"Prebuilt Vercel Container Registry image to run instead of building one.",
+													),
 												instances: z
 													.record(z.string(), z.number())
 													.optional()
@@ -35454,7 +35514,7 @@ export const createDeploymentStatus200Schema = z.union([
 														}),
 													})
 													.optional(),
-												root: z.string(),
+												root: z.string().optional(),
 												terminationGracePeriodSeconds: z.number().optional(),
 												buildTarget: z
 													.string()
@@ -35877,9 +35937,24 @@ export const createDeploymentStatus200Schema = z.union([
 							)
 							.optional(),
 						ignoreCommand: z.string().optional(),
+						image: z
+							.string()
+							.optional()
+							.describe("Prebuilt image the service runs instead of building one."),
 						installCommand: z.string().optional(),
 						name: z.string(),
 						outputDirectory: z.string().optional(),
+						proxy: z
+							.object({
+								entrypoint: z
+									.string()
+									.describe(
+										"A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.",
+									),
+								matcher: z.union([z.string(), z.array(z.string())]).optional(),
+							})
+							.optional()
+							.describe("Routing Middleware for this service."),
 						redirects: z
 							.array(
 								z.object({
@@ -38047,7 +38122,7 @@ export const cancelDeploymentStatus200Schema = z
 		readyState: z
 			.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 			.describe(
-				"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+				"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 			)
 			.meta({ examples: ["READY"] }),
 		readyStateReason: z.string().optional(),
@@ -38055,7 +38130,7 @@ export const cancelDeploymentStatus200Schema = z
 			.enum(["PROMOTED", "ROLLING", "STAGED"])
 			.optional()
 			.describe(
-				"Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic",
+				"The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.",
 			),
 		regions: z
 			.array(z.string())
@@ -38432,7 +38507,13 @@ export const cancelDeploymentStatus200Schema = z
 												.optional()
 												.describe("Bindings to services in the same deployment."),
 											command: z.array(z.string()).optional(),
-											entrypoint: z.string(),
+											entrypoint: z.string().optional(),
+											image: z
+												.string()
+												.optional()
+												.describe(
+													"Prebuilt Vercel Container Registry image to run instead of building one.",
+												),
 											instances: z
 												.record(z.string(), z.number())
 												.optional()
@@ -38472,7 +38553,7 @@ export const cancelDeploymentStatus200Schema = z
 													}),
 												})
 												.optional(),
-											root: z.string(),
+											root: z.string().optional(),
 											terminationGracePeriodSeconds: z.number().optional(),
 											buildTarget: z
 												.string()
@@ -38759,7 +38840,13 @@ export const cancelDeploymentStatus200Schema = z
 													.optional()
 													.describe("Bindings to services in the same deployment."),
 												command: z.array(z.string()).optional(),
-												entrypoint: z.string(),
+												entrypoint: z.string().optional(),
+												image: z
+													.string()
+													.optional()
+													.describe(
+														"Prebuilt Vercel Container Registry image to run instead of building one.",
+													),
 												instances: z
 													.record(z.string(), z.number())
 													.optional()
@@ -38799,7 +38886,7 @@ export const cancelDeploymentStatus200Schema = z
 														}),
 													})
 													.optional(),
-												root: z.string(),
+												root: z.string().optional(),
 												terminationGracePeriodSeconds: z.number().optional(),
 												buildTarget: z
 													.string()
@@ -39222,9 +39309,24 @@ export const cancelDeploymentStatus200Schema = z
 							)
 							.optional(),
 						ignoreCommand: z.string().optional(),
+						image: z
+							.string()
+							.optional()
+							.describe("Prebuilt image the service runs instead of building one."),
 						installCommand: z.string().optional(),
 						name: z.string(),
 						outputDirectory: z.string().optional(),
+						proxy: z
+							.object({
+								entrypoint: z
+									.string()
+									.describe(
+										"A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.",
+									),
+								matcher: z.union([z.string(), z.array(z.string())]).optional(),
+							})
+							.optional()
+							.describe("Routing Middleware for this service."),
 						redirects: z
 							.array(
 								z.object({
@@ -65851,7 +65953,35 @@ export const createOrganizationQuerySchema = z.object({
 });
 
 export const listOrganizationsStatus200Schema = z.object({
-	organizations: z.array(organizationSchema),
+	organizations: z.array(
+		z.object({
+			avatar: z.string().nullable(),
+			createdAt: z.string(),
+			name: z
+				.string()
+				.optional()
+				.describe(
+					"The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer.",
+				),
+			organizationId: z.string(),
+			requiresAuthentication: z
+				.union([z.literal(false), z.literal(true)])
+				.optional()
+				.describe(
+					"Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.",
+				),
+			slug: z.string(),
+			teamCount: z.number(),
+			teamId: z.string(),
+			updatedAt: z.string(),
+			userRole: z
+				.string()
+				.optional()
+				.describe(
+					"The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role.",
+				),
+		}),
+	),
 });
 
 export const listOrganizationsStatus400Schema = z.unknown();
@@ -65862,6 +65992,8 @@ export const listOrganizationsStatus403Schema = z.unknown();
 
 export const listOrganizationsStatus410Schema = z.unknown();
 
+export const listOrganizationsStatus500Schema = z.unknown();
+
 export const listOrganizationsResponseSchema = listOrganizationsStatus200Schema;
 
 export const listOrganizationsErrorSchema = z.union([
@@ -65869,6 +66001,7 @@ export const listOrganizationsErrorSchema = z.union([
 	listOrganizationsStatus401Schema,
 	listOrganizationsStatus403Schema,
 	listOrganizationsStatus410Schema,
+	listOrganizationsStatus500Schema,
 ]);
 
 /**
@@ -80967,7 +81100,7 @@ export const createProjectBodySchema = z
 			])
 			.nullish()
 			.describe(
-				"The framework that is being used for this project. When `null` is used no framework is selected",
+				'The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \\"Other\\" preset and Vercel does not detect the framework.',
 			),
 		gitRepository: z
 			.object({
@@ -89671,7 +89804,7 @@ export const updateProjectBodySchema = z.strictObject({
 		])
 		.nullish()
 		.describe(
-			"The framework that is being used for this project. When `null` is used no framework is selected",
+			'The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \\"Other\\" preset and Vercel does not detect the framework.',
 		),
 	gitForkProtection: z
 		.boolean()
@@ -102960,7 +103093,7 @@ export const getRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -103037,7 +103170,7 @@ export const getRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -103360,7 +103493,7 @@ export const approveRollingReleaseStageStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -103437,7 +103570,7 @@ export const approveRollingReleaseStageStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -103771,7 +103904,7 @@ export const startRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -103848,7 +103981,7 @@ export const startRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -104184,7 +104317,7 @@ export const completeRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -104261,7 +104394,7 @@ export const completeRollingReleaseStatus200Schema = z
 						readyState: z
 							.enum(["BLOCKED", "BUILDING", "CANCELED", "ERROR", "INITIALIZING", "QUEUED", "READY"])
 							.describe(
-								"The state of the deployment depending on the process of deploying, or if it is ready or in an error state",
+								"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
 							)
 							.meta({ examples: ["READY"] }),
 						readyStateAt: z.number().optional(),
@@ -104533,6 +104666,8 @@ export const createProjectTransferRequestStatus409Schema = z.unknown();
 
 export const createProjectTransferRequestStatus410Schema = z.unknown();
 
+export const createProjectTransferRequestStatus500Schema = z.unknown();
+
 export const createProjectTransferRequestResponseSchema =
 	createProjectTransferRequestStatus200Schema;
 
@@ -104543,6 +104678,7 @@ export const createProjectTransferRequestErrorSchema = z.union([
 	createProjectTransferRequestStatus404Schema,
 	createProjectTransferRequestStatus409Schema,
 	createProjectTransferRequestStatus410Schema,
+	createProjectTransferRequestStatus500Schema,
 ]);
 
 export const createProjectTransferRequestBodySchema = z
@@ -125139,6 +125275,8 @@ export const joinTeamStatus403Schema = z.unknown();
 
 export const joinTeamStatus404Schema = z.unknown();
 
+export const joinTeamStatus409Schema = z.unknown();
+
 export const joinTeamStatus410Schema = z.unknown();
 
 export const joinTeamStatus503Schema = z.unknown();
@@ -125151,6 +125289,7 @@ export const joinTeamErrorSchema = z.union([
 	joinTeamStatus402Schema,
 	joinTeamStatus403Schema,
 	joinTeamStatus404Schema,
+	joinTeamStatus409Schema,
 	joinTeamStatus410Schema,
 	joinTeamStatus503Schema,
 ]);
@@ -135375,20 +135514,24 @@ export const getDeploymentsQueryRollbackCandidateSchema = z
 	.describe("Filter deployments based on their rollback candidacy");
 
 /**
- * Filter deployments based on the branch name
+ * Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.
  */
 export const getDeploymentsQueryBranchSchema = z
 	.string()
 	.optional()
-	.describe("Filter deployments based on the branch name");
+	.describe(
+		"Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.",
+	);
 
 /**
- * Filter deployments based on the SHA
+ * Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.
  */
 export const getDeploymentsQueryShaSchema = z
 	.string()
 	.optional()
-	.describe("Filter deployments based on the SHA");
+	.describe(
+		"Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.",
+	);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -135802,21 +135945,26 @@ export const getDeploymentsStatus200Schema = z.object({
 				.optional()
 				.describe("Timestamp of when the deployment got ready.")
 				.meta({ examples: [1609492210000] }),
-			readyState: z.enum([
-				"BLOCKED",
-				"BUILDING",
-				"CANCELED",
-				"DELETED",
-				"ERROR",
-				"INITIALIZING",
-				"QUEUED",
-				"READY",
-			]),
+			readyState: z
+				.enum([
+					"BLOCKED",
+					"BUILDING",
+					"CANCELED",
+					"DELETED",
+					"ERROR",
+					"INITIALIZING",
+					"QUEUED",
+					"READY",
+				])
+				.describe(
+					"The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.",
+				)
+				.meta({ examples: ["READY"] }),
 			readySubstate: z
 				.enum(["PROMOTED", "ROLLING", "STAGED"])
 				.optional()
 				.describe(
-					"Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic",
+					"The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.",
 				),
 			seatBlock: z
 				.object({
