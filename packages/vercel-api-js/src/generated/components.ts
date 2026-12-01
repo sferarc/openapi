@@ -661,6 +661,7 @@ import type {
 	CreateProjectTransferRequestStatus404,
 	CreateProjectTransferRequestStatus409,
 	CreateProjectTransferRequestStatus410,
+	CreateProjectTransferRequestStatus500,
 	CreateRecordBody,
 	CreateRecordPath,
 	CreateRecordQuery,
@@ -2814,6 +2815,7 @@ import type {
 	JoinTeamStatus402,
 	JoinTeamStatus403,
 	JoinTeamStatus404,
+	JoinTeamStatus409,
 	JoinTeamStatus410,
 	JoinTeamStatus503,
 	KillSessionCommandBody,
@@ -3090,6 +3092,7 @@ import type {
 	ListOrganizationsStatus401,
 	ListOrganizationsStatus403,
 	ListOrganizationsStatus410,
+	ListOrganizationsStatus500,
 	ListOrganizationTeamsPath,
 	ListOrganizationTeamsQuery,
 	ListOrganizationTeamsResponse,
@@ -17292,6 +17295,7 @@ export async function listOrganizations(
 			| ListOrganizationsStatus401
 			| ListOrganizationsStatus403
 			| ListOrganizationsStatus410
+			| ListOrganizationsStatus500
 		>,
 		null,
 		Record<string, string>,
@@ -20164,6 +20168,7 @@ export async function createProjectTransferRequest(
 			| CreateProjectTransferRequestStatus404
 			| CreateProjectTransferRequestStatus409
 			| CreateProjectTransferRequestStatus410
+			| CreateProjectTransferRequestStatus500
 		>,
 		CreateProjectTransferRequestBody,
 		Record<string, string>,
@@ -20436,7 +20441,7 @@ export async function updateMicrofrontends(
 
 /**
  * @summary Point production traffic to a given deployment
- * @description Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.
+ * @description Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
  * @link /v10/projects/{projectId}/promote/{deploymentId}
  */
 export async function requestPromote(
@@ -23473,6 +23478,7 @@ export async function joinTeam(
 			| JoinTeamStatus402
 			| JoinTeamStatus403
 			| JoinTeamStatus404
+			| JoinTeamStatus409
 			| JoinTeamStatus410
 			| JoinTeamStatus503
 		>,
@@ -27831,7 +27837,7 @@ export async function getDeploymentFileContents(
 
 /**
  * @summary List deployments
- * @description List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.
+ * @description List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
  * @link /v7/deployments
  */
 export async function getDeployments(

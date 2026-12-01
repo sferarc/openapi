@@ -8918,6 +8918,7 @@ export const userEventTypeEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
 	"organization-avatar-update": "organization-avatar-update",
@@ -13224,6 +13225,10 @@ export type UserEvent = {
 				  }
 				| {
 						organizationId: string;
+						userId: string;
+				  }
+				| {
+						organizationId: string;
 						organizationSlug: string;
 						targetUser: string;
 				  }
@@ -14770,6 +14775,11 @@ export type UserEvent = {
 						actorType: "admin";
 						certificateFingerprints: string[];
 						attributeMappingChanged?: true | undefined;
+						/**
+						 * @description Only the attribute mapping changed; the IdP and its URLs are kept.
+						 * @type boolean | undefined
+						 */
+						attributeMappingOnly?: true | undefined;
 						created: false | true;
 						previousCertificateFingerprints?: string[] | undefined;
 						/**
@@ -14780,6 +14790,11 @@ export type UserEvent = {
 				  }
 				| {
 						attributeMappingChanged?: true | undefined;
+						/**
+						 * @description Only the attribute mapping changed; the IdP and its URLs are kept.
+						 * @type boolean | undefined
+						 */
+						attributeMappingOnly?: true | undefined;
 						certificateFingerprints: string[];
 						connectionId: string;
 						created: false | true;
@@ -17744,6 +17759,7 @@ export const listEventTypeNameEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
 	"organization-avatar-update": "organization-avatar-update",
@@ -18615,6 +18631,7 @@ export const listEventTypeReplacedByEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
 	"organization-avatar-update": "organization-avatar-update",
@@ -19790,6 +19807,11 @@ export type Organization = {
 	 */
 	name?: string | undefined;
 	organizationId: string;
+	/**
+	 * @description Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.
+	 * @type boolean | undefined
+	 */
+	requiresAuthentication?: (false | true) | undefined;
 	slug: string;
 	teamCount: number;
 	teamId: string;
@@ -38775,7 +38797,7 @@ export type GetDeploymentStatus200 =
 			 */
 			id: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -39935,14 +39957,14 @@ export type GetDeploymentStatus200 =
 			public: false | true;
 			ready?: number | undefined;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
 			readyState: GetDeploymentStatus200ReadyStateEnum2Key;
 			readyStateReason?: string | undefined;
 			/**
-			 * @description Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+			 * @description The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
 			 * @type string | undefined
 			 */
 			readySubstate?: GetDeploymentStatus200ReadySubstateEnumKey | undefined;
@@ -40331,7 +40353,12 @@ export type GetDeploymentStatus200 =
 																  }[]
 																| undefined;
 															command?: string[] | undefined;
-															entrypoint: string;
+															entrypoint?: string | undefined;
+															/**
+															 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+															 * @type string | undefined
+															 */
+															image?: string | undefined;
 															/**
 															 * @description Instance counts by region.
 															 * @type object | undefined
@@ -40384,7 +40411,7 @@ export type GetDeploymentStatus200 =
 																		};
 																  }
 																| undefined;
-															root: string;
+															root?: string | undefined;
 															terminationGracePeriodSeconds?: number | undefined;
 															/**
 															 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -40690,7 +40717,12 @@ export type GetDeploymentStatus200 =
 																  }[]
 																| undefined;
 															command?: string[] | undefined;
-															entrypoint: string;
+															entrypoint?: string | undefined;
+															/**
+															 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+															 * @type string | undefined
+															 */
+															image?: string | undefined;
 															/**
 															 * @description Instance counts by region.
 															 * @type object | undefined
@@ -40743,7 +40775,7 @@ export type GetDeploymentStatus200 =
 																		};
 																  }
 																| undefined;
-															root: string;
+															root?: string | undefined;
 															terminationGracePeriodSeconds?: number | undefined;
 															/**
 															 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -41154,9 +41186,28 @@ export type GetDeploymentStatus200 =
 									  }[]
 									| undefined;
 								ignoreCommand?: string | undefined;
+								/**
+								 * @description Prebuilt image the service runs instead of building one.
+								 * @type string | undefined
+								 */
+								image?: string | undefined;
 								installCommand?: string | undefined;
 								name: string;
 								outputDirectory?: string | undefined;
+								/**
+								 * @description Routing Middleware for this service.
+								 * @type object | undefined
+								 */
+								proxy?:
+									| {
+											/**
+											 * @description A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
+											 * @type string
+											 */
+											entrypoint: string;
+											matcher?: (string | string[]) | undefined;
+									  }
+									| undefined;
 								redirects?:
 									| {
 											destination: string;
@@ -42196,14 +42247,14 @@ export type GetDeploymentStatus200 =
 			public: false | true;
 			ready?: number | undefined;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
 			readyState: GetDeploymentStatus200ReadyStateEnum3Key;
 			readyStateReason?: string | undefined;
 			/**
-			 * @description Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+			 * @description The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
 			 * @type string | undefined
 			 */
 			readySubstate?: GetDeploymentStatus200ReadySubstateEnum2Key | undefined;
@@ -43206,7 +43257,7 @@ export type CreateDeploymentStatus200 =
 			 */
 			id: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -44368,14 +44419,14 @@ export type CreateDeploymentStatus200 =
 			public: false | true;
 			ready?: number | undefined;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
 			readyState: CreateDeploymentStatus200ReadyStateEnum2Key;
 			readyStateReason?: string | undefined;
 			/**
-			 * @description Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+			 * @description The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
 			 * @type string | undefined
 			 */
 			readySubstate?: CreateDeploymentStatus200ReadySubstateEnumKey | undefined;
@@ -44764,7 +44815,12 @@ export type CreateDeploymentStatus200 =
 																  }[]
 																| undefined;
 															command?: string[] | undefined;
-															entrypoint: string;
+															entrypoint?: string | undefined;
+															/**
+															 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+															 * @type string | undefined
+															 */
+															image?: string | undefined;
 															/**
 															 * @description Instance counts by region.
 															 * @type object | undefined
@@ -44817,7 +44873,7 @@ export type CreateDeploymentStatus200 =
 																		};
 																  }
 																| undefined;
-															root: string;
+															root?: string | undefined;
 															terminationGracePeriodSeconds?: number | undefined;
 															/**
 															 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -45123,7 +45179,12 @@ export type CreateDeploymentStatus200 =
 																  }[]
 																| undefined;
 															command?: string[] | undefined;
-															entrypoint: string;
+															entrypoint?: string | undefined;
+															/**
+															 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+															 * @type string | undefined
+															 */
+															image?: string | undefined;
 															/**
 															 * @description Instance counts by region.
 															 * @type object | undefined
@@ -45176,7 +45237,7 @@ export type CreateDeploymentStatus200 =
 																		};
 																  }
 																| undefined;
-															root: string;
+															root?: string | undefined;
 															terminationGracePeriodSeconds?: number | undefined;
 															/**
 															 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -45587,9 +45648,28 @@ export type CreateDeploymentStatus200 =
 									  }[]
 									| undefined;
 								ignoreCommand?: string | undefined;
+								/**
+								 * @description Prebuilt image the service runs instead of building one.
+								 * @type string | undefined
+								 */
+								image?: string | undefined;
 								installCommand?: string | undefined;
 								name: string;
 								outputDirectory?: string | undefined;
+								/**
+								 * @description Routing Middleware for this service.
+								 * @type object | undefined
+								 */
+								proxy?:
+									| {
+											/**
+											 * @description A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
+											 * @type string
+											 */
+											entrypoint: string;
+											matcher?: (string | string[]) | undefined;
+									  }
+									| undefined;
 								redirects?:
 									| {
 											destination: string;
@@ -48641,14 +48721,14 @@ export type CancelDeploymentStatus200 = {
 	public: false | true;
 	ready?: number | undefined;
 	/**
-	 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+	 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 	 * @example READY
 	 * @type string
 	 */
 	readyState: CancelDeploymentStatus200ReadyStateEnumKey;
 	readyStateReason?: string | undefined;
 	/**
-	 * @description Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic
+	 * @description The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
 	 * @type string | undefined
 	 */
 	readySubstate?: CancelDeploymentStatus200ReadySubstateEnumKey | undefined;
@@ -49037,7 +49117,12 @@ export type CancelDeploymentStatus200 = {
 														  }[]
 														| undefined;
 													command?: string[] | undefined;
-													entrypoint: string;
+													entrypoint?: string | undefined;
+													/**
+													 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+													 * @type string | undefined
+													 */
+													image?: string | undefined;
 													/**
 													 * @description Instance counts by region.
 													 * @type object | undefined
@@ -49090,7 +49175,7 @@ export type CancelDeploymentStatus200 = {
 																};
 														  }
 														| undefined;
-													root: string;
+													root?: string | undefined;
 													terminationGracePeriodSeconds?: number | undefined;
 													/**
 													 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -49396,7 +49481,12 @@ export type CancelDeploymentStatus200 = {
 														  }[]
 														| undefined;
 													command?: string[] | undefined;
-													entrypoint: string;
+													entrypoint?: string | undefined;
+													/**
+													 * @description Prebuilt Vercel Container Registry image to run instead of building one.
+													 * @type string | undefined
+													 */
+													image?: string | undefined;
 													/**
 													 * @description Instance counts by region.
 													 * @type object | undefined
@@ -49449,7 +49539,7 @@ export type CancelDeploymentStatus200 = {
 																};
 														  }
 														| undefined;
-													root: string;
+													root?: string | undefined;
 													terminationGracePeriodSeconds?: number | undefined;
 													/**
 													 * @description Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
@@ -49860,9 +49950,28 @@ export type CancelDeploymentStatus200 = {
 							  }[]
 							| undefined;
 						ignoreCommand?: string | undefined;
+						/**
+						 * @description Prebuilt image the service runs instead of building one.
+						 * @type string | undefined
+						 */
+						image?: string | undefined;
 						installCommand?: string | undefined;
 						name: string;
 						outputDirectory?: string | undefined;
+						/**
+						 * @description Routing Middleware for this service.
+						 * @type object | undefined
+						 */
+						proxy?:
+							| {
+									/**
+									 * @description A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
+									 * @type string
+									 */
+									entrypoint: string;
+									matcher?: (string | string[]) | undefined;
+							  }
+							| undefined;
 						redirects?:
 							| {
 									destination: string;
@@ -81514,7 +81623,30 @@ export type CreateOrganizationResponses = {
 export type CreateOrganizationResponse = CreateOrganizationStatus202;
 
 export type ListOrganizationsStatus200 = {
-	organizations: Organization[];
+	organizations: {
+		avatar: string | null;
+		createdAt: string;
+		/**
+		 * @description The organization's display name. Optional: organizations created before the name attribute existed have no stored value. New orgs always get one (provided or slug-derived) via the service layer.
+		 * @type string | undefined
+		 */
+		name?: string | undefined;
+		organizationId: string;
+		/**
+		 * @description Whether the user must sign in again, for example with SSO, to access the organization. Present when listing organizations.
+		 * @type boolean | undefined
+		 */
+		requiresAuthentication?: (false | true) | undefined;
+		slug: string;
+		teamCount: number;
+		teamId: string;
+		updatedAt: string;
+		/**
+		 * @description The authenticated user's role in the organization. Present on read endpoints when the user holds an organization role.
+		 * @type string | undefined
+		 */
+		userRole?: string | undefined;
+	}[];
 };
 
 export type ListOrganizationsStatus400 = unknown;
@@ -81524,6 +81656,8 @@ export type ListOrganizationsStatus401 = unknown;
 export type ListOrganizationsStatus403 = unknown;
 
 export type ListOrganizationsStatus410 = unknown;
+
+export type ListOrganizationsStatus500 = unknown;
 
 export type ListOrganizationsOptions = {
 	body?: never | undefined;
@@ -81538,6 +81672,7 @@ export type ListOrganizationsResponses = {
 	"401": ListOrganizationsStatus401;
 	"403": ListOrganizationsStatus403;
 	"410": ListOrganizationsStatus410;
+	"500": ListOrganizationsStatus500;
 };
 
 /**
@@ -99388,7 +99523,7 @@ export type CreateProjectBody =
 				  }[]
 				| undefined;
 			/**
-			 * @description The framework that is being used for this project. When `null` is used no framework is selected
+			 * @description The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
 			 * @type string | undefined
 			 */
 			framework?: (CreateProjectRequestFrameworkEnumKey | null) | undefined;
@@ -109089,7 +109224,7 @@ export type UpdateProjectBody = {
 	devCommand?: (string | null) | undefined;
 	directoryListing?: boolean | undefined;
 	/**
-	 * @description The framework that is being used for this project. When `null` is used no framework is selected
+	 * @description The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
 	 * @type string | undefined
 	 */
 	framework?: (UpdateProjectRequestFrameworkEnumKey | null) | undefined;
@@ -124131,7 +124266,7 @@ export type GetRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -124188,7 +124323,7 @@ export type GetRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -124559,7 +124694,7 @@ export type ApproveRollingReleaseStageStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -124618,7 +124753,7 @@ export type ApproveRollingReleaseStageStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -125009,7 +125144,7 @@ export type StartRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -125066,7 +125201,7 @@ export type StartRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -125453,7 +125588,7 @@ export type CompleteRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -125512,7 +125647,7 @@ export type CompleteRollingReleaseStatus200 = {
 			 */
 			name: string;
 			/**
-			 * @description The state of the deployment depending on the process of deploying, or if it is ready or in an error state
+			 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
 			 * @example READY
 			 * @type string
 			 */
@@ -125742,6 +125877,8 @@ export type CreateProjectTransferRequestStatus409 = unknown;
 
 export type CreateProjectTransferRequestStatus410 = unknown;
 
+export type CreateProjectTransferRequestStatus500 = unknown;
+
 export type CreateProjectTransferRequestBody =
 	| {
 			/**
@@ -125772,6 +125909,7 @@ export type CreateProjectTransferRequestResponses = {
 	"404": CreateProjectTransferRequestStatus404;
 	"409": CreateProjectTransferRequestStatus409;
 	"410": CreateProjectTransferRequestStatus410;
+	"500": CreateProjectTransferRequestStatus500;
 };
 
 /**
@@ -149672,6 +149810,8 @@ export type JoinTeamStatus403 = unknown;
 
 export type JoinTeamStatus404 = unknown;
 
+export type JoinTeamStatus409 = unknown;
+
 export type JoinTeamStatus410 = unknown;
 
 export type JoinTeamStatus503 = unknown;
@@ -149699,6 +149839,7 @@ export type JoinTeamResponses = {
 	"402": JoinTeamStatus402;
 	"403": JoinTeamStatus403;
 	"404": JoinTeamStatus404;
+	"409": JoinTeamStatus409;
 	"410": JoinTeamStatus410;
 	"503": JoinTeamStatus503;
 };
@@ -160265,12 +160406,12 @@ export type GetDeploymentsQuery = {
 	 */
 	rollbackCandidate?: boolean | undefined;
 	/**
-	 * @description Filter deployments based on the branch name
+	 * @description Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.
 	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 	/**
-	 * @description Filter deployments based on the SHA
+	 * @description Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.
 	 * @type string | undefined
 	 */
 	sha?: string | undefined;
@@ -160950,9 +161091,14 @@ export type GetDeploymentsStatus200 = {
 		 * @type number | undefined
 		 */
 		ready?: number | undefined;
+		/**
+		 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+		 * @example READY
+		 * @type string
+		 */
 		readyState: GetDeploymentsStatus200DeploymentsReadyStateEnumKey;
 		/**
-		 * @description Substate of deployment when readyState is 'READY' Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of gradually transitioning production traffic - PROMOTED: has seen production traffic
+		 * @description The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
 		 * @type string | undefined
 		 */
 		readySubstate?: GetDeploymentsStatus200DeploymentsReadySubstateEnumKey | undefined;
