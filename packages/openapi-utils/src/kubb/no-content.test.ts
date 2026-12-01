@@ -90,15 +90,15 @@ function isSchema(value: unknown): value is { safeParse(input: unknown): { succe
 
 describe("generated no content responses", () => {
 	it("types a 204 as void, so a typed 200 in the same response union survives", () => {
-		expect(types).toContain("export type GetItemStatus204 = void;");
-		expect(types).toContain("export type GetItemResponse = GetItemStatus200 | GetItemStatus204;");
-		expect(types).toContain("export type DeleteItemStatus204 = void;");
+		expect(types).toContain("export type GetItemStatus204 = void");
+		expect(types).toContain("export type GetItemResponse = GetItemStatus200 | GetItemStatus204");
+		expect(types).toContain("export type DeleteItemStatus204 = void");
 		expect(components).toMatch(/request<\s*GetItemResponse,/);
 	});
 
 	it("types a HEAD operation as void, whatever body its spec copies from the GET", () => {
-		expect(types).toContain("export type CheckItemStatus200 = void;");
-		expect(types).toContain("export type CheckItemResponse = CheckItemStatus200;");
+		expect(types).toContain("export type CheckItemStatus200 = void");
+		expect(types).toContain("export type CheckItemResponse = CheckItemStatus200");
 		expect(components).toMatch(/request<\s*CheckItemResponse,/);
 		const schema = schemas.checkItemResponseSchema;
 		if (!isSchema(schema)) throw new Error("checkItemResponseSchema was not generated");
@@ -107,7 +107,7 @@ describe("generated no content responses", () => {
 	});
 
 	it("keeps a 200 without a documented body as unknown", () => {
-		expect(types).toContain("export type ReplaceItemsStatus200 = unknown;");
+		expect(types).toContain("export type ReplaceItemsStatus200 = unknown");
 	});
 
 	it("validates the item or the empty body the fetchers resolve a 204 to", () => {

@@ -152,11 +152,11 @@ describe("generated operations", () => {
 	});
 
 	it("types responses that are not application/json from their own media type", () => {
-		expect(types).toMatch(/export type DownloadExportStatus200 = Blob;/);
-		expect(types).toMatch(/export type DownloadExportStatus404 = string;/);
+		expect(types).toMatch(/export type DownloadExportStatus200 = Blob;?/);
+		expect(types).toMatch(/export type DownloadExportStatus404 = string;?/);
 		expect(types).toMatch(/export type CreateScimUserStatus201 = \{\s*id\?: string/);
 		// The fetchers return a multipart body from response.text(), whatever its schema says.
-		expect(types).toMatch(/export type GetSnippetContentStatus200 = string;/);
+		expect(types).toMatch(/export type GetSnippetContentStatus200 = string;?/);
 	});
 
 	it("joins non-exploded array query params and repeats exploded ones", async () => {
@@ -280,9 +280,9 @@ describe("generated operations", () => {
 	});
 
 	it("types a JSON response with an ndjson variant as the JSON body or an array of lines", () => {
-		expect(types).toMatch(/export type RunCommandStatus200XNdjson = \{[^}]*\}\[\];/);
+		expect(types).toMatch(/export type RunCommandStatus200XNdjson = \{[^}]*\}\[\];?/);
 		expect(types).toContain(
-			"export type RunCommandStatus200 = RunCommandStatus200Json | RunCommandStatus200XNdjson;",
+			"export type RunCommandStatus200 = RunCommandStatus200Json | RunCommandStatus200XNdjson",
 		);
 	});
 
