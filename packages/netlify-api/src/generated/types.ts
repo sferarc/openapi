@@ -5,46 +5,38 @@
 
 /**
  * @description Request body for creating a database
- * @type object
  */
 export type CreateDatabaseRequest = {
 	/**
 	 * @description The region where the database should be created. Defaults to the site's functions region if not specified.
-	 * @type string | undefined
 	 */
 	region?: string | undefined;
 };
 
 /**
  * @description Response containing the database connection string
- * @type object
  */
 export type DatabaseResponse = {
 	/**
 	 * @description The connection string for the database
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 };
 
 /**
  * @description Request body for creating a database branch
- * @type object
  */
 export type CreateDatabaseBranchRequest = {
 	/**
 	 * @description The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.
-	 * @type string | undefined
 	 */
 	parent_branch_id?: string | undefined;
 	/**
 	 * @description The branch identifier
-	 * @type string
 	 */
 	branch_id: string;
 	/**
 	 * @description Arbitrary metadata to associate with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -55,17 +47,14 @@ export type CreateDatabaseBranchRequest = {
 
 /**
  * @description Response containing the database branch connection string
- * @type object
  */
 export type DatabaseBranchResponse = {
 	/**
 	 * @description The connection string for the database branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -95,72 +84,60 @@ export type DatabaseBranchesResponseBranchesComputeCurrentStateEnumKey =
 
 /**
  * @description Response containing a list of database branches
- * @type object
  */
 export type DatabaseBranchesResponse = {
 	/**
 	 * @description List of database branches
-	 * @type array | undefined
 	 */
 	branches?:
 		| {
 				/**
 				 * @description The branch identifier
-				 * @type string | undefined
 				 */
 				branch_id?: string | undefined;
 				/**
 				 * @description The branch name
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The connection string for the branch
-				 * @type string | undefined
 				 */
 				connection_string?: string | undefined;
 				/**
 				 * @description The current state of the branch
-				 * @type string | undefined
 				 */
 				state?: DatabaseBranchesResponseBranchesStateEnumKey | undefined;
 				/**
 				 * @description The logical size of the branch in bytes
 				 *
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				logical_size_bytes?: number | undefined;
 				/**
 				 * @description When the branch was created
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description When the branch was last updated
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description When the branch was last active
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				last_active_at?: string | undefined;
 				/**
 				 * @description Compute endpoint status for a branch
-				 * @type object | undefined
 				 */
 				compute?:
 					| {
 							/**
 							 * @description The current state of the compute endpoint
-							 * @type string | undefined
 							 */
 							current_state?:
 								| DatabaseBranchesResponseBranchesComputeCurrentStateEnumKey
@@ -169,35 +146,30 @@ export type DatabaseBranchesResponse = {
 							 * @description Minimum compute units for autoscaling
 							 *
 							 * Format: `double`
-							 * @type number | undefined
 							 */
 							autoscaling_limit_min_cu?: number | undefined;
 							/**
 							 * @description Maximum compute units for autoscaling
 							 *
 							 * Format: `double`
-							 * @type number | undefined
 							 */
 							autoscaling_limit_max_cu?: number | undefined;
 							/**
 							 * @description Seconds of inactivity before the compute endpoint is suspended
 							 *
 							 * Format: `int64`
-							 * @type integer | undefined
 							 */
 							suspend_timeout_seconds?: number | undefined;
 							/**
 							 * @description When the compute endpoint was last active
 							 *
 							 * Format: `dateTime`
-							 * @type string | undefined
 							 */
 							last_active?: string | undefined;
 					  }
 					| undefined;
 				/**
 				 * @description Metadata associated with the branch
-				 * @type object | undefined
 				 */
 				metadata?:
 					| {
@@ -229,101 +201,85 @@ export type DatabaseBranchDetailComputeCurrentStateEnumKey =
 
 /**
  * @description Detailed information about a database branch
- * @type object
  */
 export type DatabaseBranchDetail = {
 	/**
 	 * @description The branch identifier
-	 * @type string | undefined
 	 */
 	branch_id?: string | undefined;
 	/**
 	 * @description The branch name
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The connection string for the branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description The current state of the branch
-	 * @type string | undefined
 	 */
 	state?: DatabaseBranchDetailStateEnumKey | undefined;
 	/**
 	 * @description The logical size of the branch in bytes
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	logical_size_bytes?: number | undefined;
 	/**
 	 * @description When the branch was created
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description When the branch was last updated
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description When the branch was last active
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_active_at?: string | undefined;
 	/**
 	 * @description Compute endpoint status for a branch
-	 * @type object | undefined
 	 */
 	compute?:
 		| {
 				/**
 				 * @description The current state of the compute endpoint
-				 * @type string | undefined
 				 */
 				current_state?: DatabaseBranchDetailComputeCurrentStateEnumKey | undefined;
 				/**
 				 * @description Minimum compute units for autoscaling
 				 *
 				 * Format: `double`
-				 * @type number | undefined
 				 */
 				autoscaling_limit_min_cu?: number | undefined;
 				/**
 				 * @description Maximum compute units for autoscaling
 				 *
 				 * Format: `double`
-				 * @type number | undefined
 				 */
 				autoscaling_limit_max_cu?: number | undefined;
 				/**
 				 * @description Seconds of inactivity before the compute endpoint is suspended
 				 *
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				suspend_timeout_seconds?: number | undefined;
 				/**
 				 * @description When the compute endpoint was last active
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				last_active?: string | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -342,68 +298,57 @@ export type DatabaseBranchComputeCurrentStateEnumKey =
 
 /**
  * @description Compute endpoint status for a branch
- * @type object
  */
 export type DatabaseBranchCompute = {
 	/**
 	 * @description The current state of the compute endpoint
-	 * @type string | undefined
 	 */
 	current_state?: DatabaseBranchComputeCurrentStateEnumKey | undefined;
 	/**
 	 * @description Minimum compute units for autoscaling
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	autoscaling_limit_min_cu?: number | undefined;
 	/**
 	 * @description Maximum compute units for autoscaling
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	autoscaling_limit_max_cu?: number | undefined;
 	/**
 	 * @description Seconds of inactivity before the compute endpoint is suspended
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	suspend_timeout_seconds?: number | undefined;
 	/**
 	 * @description When the compute endpoint was last active
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_active?: string | undefined;
 };
 
 /**
  * @description Request body for creating a database snapshot
- * @type object
  */
 export type CreateDatabaseSnapshotRequest = {
 	/**
 	 * @description The ID of the branch to snapshot. Defaults to "production" if not specified.
-	 * @type string | undefined
 	 */
 	branch_id?: string | undefined;
 	/**
 	 * @description A name for the snapshot
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Metadata associated with a snapshot
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
 				/**
 				 * @description Deploy information associated with the snapshot
-				 * @type object | undefined
 				 */
 				deploy?:
 					| {
@@ -412,7 +357,6 @@ export type CreateDatabaseSnapshotRequest = {
 					| undefined;
 				/**
 				 * @description The source that created the snapshot
-				 * @type string | undefined
 				 */
 				source?: string | undefined;
 		  }
@@ -421,54 +365,45 @@ export type CreateDatabaseSnapshotRequest = {
 
 /**
  * @description A point-in-time snapshot of a database branch
- * @type object
  */
 export type DatabaseSnapshot = {
 	/**
 	 * @description The unique identifier of the snapshot
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The ID of the branch that was snapshotted
-	 * @type string | undefined
 	 */
 	source_branch_id?: string | undefined;
 	/**
 	 * @description Whether this snapshot was manually created
-	 * @type boolean | undefined
 	 */
 	manual?: boolean | undefined;
 	/**
 	 * @description When the snapshot was created
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description When the snapshot expires
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 	/**
 	 * @description The point-in-time timestamp of the snapshot
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	timestamp?: string | undefined;
 	/**
 	 * @description Metadata associated with a snapshot
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
 				/**
 				 * @description Deploy information associated with the snapshot
-				 * @type object | undefined
 				 */
 				deploy?:
 					| {
@@ -477,7 +412,6 @@ export type DatabaseSnapshot = {
 					| undefined;
 				/**
 				 * @description The source that created the snapshot
-				 * @type string | undefined
 				 */
 				source?: string | undefined;
 		  }
@@ -486,12 +420,10 @@ export type DatabaseSnapshot = {
 
 /**
  * @description Metadata associated with a snapshot
- * @type object
  */
 export type DatabaseSnapshotMetadata = {
 	/**
 	 * @description Deploy information associated with the snapshot
-	 * @type object | undefined
 	 */
 	deploy?:
 		| {
@@ -500,67 +432,56 @@ export type DatabaseSnapshotMetadata = {
 		| undefined;
 	/**
 	 * @description The source that created the snapshot
-	 * @type string | undefined
 	 */
 	source?: string | undefined;
 };
 
 /**
  * @description Response containing a list of database snapshots
- * @type object
  */
 export type DatabaseSnapshotsResponse = {
 	/**
 	 * @description List of database snapshots
-	 * @type array | undefined
 	 */
 	snapshots?:
 		| {
 				/**
 				 * @description The unique identifier of the snapshot
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The ID of the branch that was snapshotted
-				 * @type string | undefined
 				 */
 				source_branch_id?: string | undefined;
 				/**
 				 * @description Whether this snapshot was manually created
-				 * @type boolean | undefined
 				 */
 				manual?: boolean | undefined;
 				/**
 				 * @description When the snapshot was created
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description When the snapshot expires
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				expires_at?: string | undefined;
 				/**
 				 * @description The point-in-time timestamp of the snapshot
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				timestamp?: string | undefined;
 				/**
 				 * @description Metadata associated with a snapshot
-				 * @type object | undefined
 				 */
 				metadata?:
 					| {
 							/**
 							 * @description Deploy information associated with the snapshot
-							 * @type object | undefined
 							 */
 							deploy?:
 								| {
@@ -569,7 +490,6 @@ export type DatabaseSnapshotsResponse = {
 								| undefined;
 							/**
 							 * @description The source that created the snapshot
-							 * @type string | undefined
 							 */
 							source?: string | undefined;
 					  }
@@ -580,19 +500,16 @@ export type DatabaseSnapshotsResponse = {
 
 /**
  * @description Request body for restoring a database snapshot
- * @type object
  */
 export type RestoreDatabaseSnapshotRequest = {
 	/**
 	 * @description The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.
-	 * @type string | undefined
 	 */
 	branch_id?: string | undefined;
 };
 
 /**
  * @description Request body for setting compute settings. All fields are optional; only provided fields are updated.
- * @type object
  */
 export type DatabaseComputeSettingsRequest = {
 	/**
@@ -601,7 +518,6 @@ export type DatabaseComputeSettingsRequest = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	min_cu?: (number | null) | undefined;
 	/**
@@ -610,7 +526,6 @@ export type DatabaseComputeSettingsRequest = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	max_cu?: (number | null) | undefined;
 	/**
@@ -618,81 +533,68 @@ export type DatabaseComputeSettingsRequest = {
 	 *
 	 * Format: `int64`
 	 * @minimum -1
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: (number | null) | undefined;
 };
 
 /**
  * @description Compute settings for a database or branch
- * @type object
  */
 export type DatabaseComputeSettings = {
 	/**
 	 * @description Minimum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	min_cu?: number | undefined;
 	/**
 	 * @description Maximum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	max_cu?: number | undefined;
 	/**
 	 * @description Seconds of inactivity before suspension
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: number | undefined;
 };
 
 /**
  * @description Request body for running database migrations
- * @type object
  */
 export type RunDatabaseMigrationsRequest = {
 	/**
 	 * @description If true, validates migrations without applying them.
-	 * @type boolean | undefined
 	 */
 	dry_run?: boolean | undefined;
 };
 
 /**
  * @description Request body for resetting a database branch
- * @type object
  */
 export type ResetDatabaseBranchRequest = {
 	/**
 	 * @description The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.
-	 * @type string | undefined
 	 */
 	source_branch_id?: string | undefined;
 };
 
 /**
  * @description Response for a database branch reset
- * @type object
  */
 export type ResetDatabaseBranchResponse = {
 	/**
 	 * @description Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.
-	 * @type boolean | undefined
 	 */
 	reset?: boolean | undefined;
 	/**
 	 * @description The connection string for the reset (or unchanged) branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -703,12 +605,10 @@ export type ResetDatabaseBranchResponse = {
 
 /**
  * @description Response containing the list of migrations for a branch
- * @type object
  */
 export type ListDatabaseMigrationsResponse = {
 	/**
 	 * @description List of migrations
-	 * @type array | undefined
 	 */
 	migrations?:
 		| {
@@ -716,22 +616,18 @@ export type ListDatabaseMigrationsResponse = {
 				 * @description The migration version number
 				 *
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				version?: number | undefined;
 				/**
 				 * @description The migration name
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The path to the migration file in the deploy bundle
-				 * @type string | undefined
 				 */
 				path?: string | undefined;
 				/**
 				 * @description Whether this migration has been applied to the branch
-				 * @type boolean | undefined
 				 */
 				applied?: boolean | undefined;
 		  }[]
@@ -740,58 +636,48 @@ export type ListDatabaseMigrationsResponse = {
 
 /**
  * @description A migration available to a database branch
- * @type object
  */
 export type DatabaseMigration = {
 	/**
 	 * @description The migration version number
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	version?: number | undefined;
 	/**
 	 * @description The migration name
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The path to the migration file in the deploy bundle
-	 * @type string | undefined
 	 */
 	path?: string | undefined;
 	/**
 	 * @description Whether this migration has been applied to the branch
-	 * @type boolean | undefined
 	 */
 	applied?: boolean | undefined;
 };
 
 /**
  * @description A migration with its file contents
- * @type object
  */
 export type DatabaseMigrationDetail = {
 	/**
 	 * @description The migration version number
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	version?: number | undefined;
 	/**
 	 * @description The migration name
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The path to the migration file in the deploy bundle
-	 * @type string | undefined
 	 */
 	path?: string | undefined;
 	/**
 	 * @description The raw contents of the migration file
-	 * @type string | undefined
 	 */
 	content?: string | undefined;
 };
@@ -799,24 +685,20 @@ export type DatabaseMigrationDetail = {
 export type DeployValidationsReport = {
 	/**
 	 * @description The id of the deploy validations report
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The id of the deploy
-	 * @type string | undefined
 	 */
 	deploy_id?: string | undefined;
 	secret_scan_result?:
 		| {
 				/**
 				 * @description The number of files scanned
-				 * @type integer | undefined
 				 */
 				scannedFilesCount?: number | undefined;
 				/**
 				 * @description The list of secrets scan matches
-				 * @type array | undefined
 				 */
 				secretsScanMatches?: string[] | undefined;
 		  }
@@ -826,12 +708,10 @@ export type DeployValidationsReport = {
 export type DeployValidationsReportSecretScanResult = {
 	/**
 	 * @description The number of files scanned
-	 * @type integer | undefined
 	 */
 	scannedFilesCount?: number | undefined;
 	/**
 	 * @description The list of secrets scan matches
-	 * @type array | undefined
 	 */
 	secretsScanMatches?: string[] | undefined;
 };
@@ -850,19 +730,16 @@ export type SplitTests = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 }[];
@@ -877,19 +754,16 @@ export type SplitTest = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 };
@@ -908,13 +782,11 @@ export type ServiceInstance = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -934,13 +806,11 @@ export type Service = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -963,13 +833,11 @@ export type Site = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -1000,7 +868,6 @@ export type Site = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -1008,7 +875,6 @@ export type Site = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -1019,19 +885,16 @@ export type Site = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -1049,14 +912,12 @@ export type Site = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -1095,12 +956,10 @@ export type Site = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -1115,7 +974,6 @@ export type Site = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -1131,7 +989,6 @@ export type Site = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -1154,13 +1011,11 @@ export type SiteSetup = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -1191,7 +1046,6 @@ export type SiteSetup = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -1199,7 +1053,6 @@ export type SiteSetup = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -1210,19 +1063,16 @@ export type SiteSetup = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -1240,14 +1090,12 @@ export type SiteSetup = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -1286,12 +1134,10 @@ export type SiteSetup = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -1306,7 +1152,6 @@ export type SiteSetup = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -1322,7 +1167,6 @@ export type SiteSetup = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 } & {
@@ -1336,12 +1180,10 @@ export type SiteSetup = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -1356,7 +1198,6 @@ export type SiteSetup = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -1372,12 +1213,10 @@ export type RepoInfo = {
 	dir?: string | undefined;
 	/**
 	 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-	 * @type string | undefined
 	 */
 	functions_dir?: string | undefined;
 	/**
 	 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-	 * @type string | undefined
 	 */
 	cmd?: string | undefined;
 	allowed_branches?: string[] | undefined;
@@ -1392,7 +1231,6 @@ export type RepoInfo = {
 	installation_id?: number | undefined;
 	/**
 	 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-	 * @type boolean | undefined
 	 */
 	stop_builds?: boolean | undefined;
 };
@@ -1402,7 +1240,6 @@ export type Submission = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	number?: number | undefined;
 	email?: string | undefined;
@@ -1416,7 +1253,6 @@ export type Submission = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	site_url?: string | undefined;
@@ -1446,79 +1282,65 @@ export type EnvVarValuesContextEnumKey =
 
 /**
  * @description Environment variable model definition
- * @type object
  */
 export type EnvVar = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: EnvVarScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: EnvVarValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -1540,27 +1362,22 @@ export type EnvVarValueContextEnumKey =
 
 /**
  * @description Environment variable value model definition
- * @type object
  */
 export type EnvVarValue = {
 	/**
 	 * @description The environment variable value's universally unique ID
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The environment variable's unencrypted value
-	 * @type string | undefined
 	 */
 	value?: string | undefined;
 	/**
 	 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-	 * @type string | undefined
 	 */
 	context?: EnvVarValueContextEnumKey | undefined;
 	/**
 	 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-	 * @type string | undefined
 	 */
 	context_parameter?: string | undefined;
 };
@@ -1568,22 +1385,18 @@ export type EnvVarValue = {
 export type EnvVarUser = {
 	/**
 	 * @description The user's unique identifier
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The user's full name (first and last)
-	 * @type string | undefined
 	 */
 	full_name?: string | undefined;
 	/**
 	 * @description The user's email address
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description A URL pointing to the user's avatar
-	 * @type string | undefined
 	 */
 	avatar_url?: string | undefined;
 };
@@ -1596,14 +1409,12 @@ export type Form = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	submission_count?: number | undefined;
 	fields?: object[] | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -1616,37 +1427,31 @@ export type IdentityUser = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmed_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	invited_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_sign_in_at?: string | undefined;
 	app_metadata?:
@@ -1659,13 +1464,11 @@ export type IdentityUser = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -1685,13 +1488,11 @@ export type Hook = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -1705,7 +1506,6 @@ export type File = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 };
@@ -1721,7 +1521,6 @@ export type Snippet = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -1759,7 +1558,6 @@ export type Deploy = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -1767,7 +1565,6 @@ export type Deploy = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -1778,19 +1575,16 @@ export type Deploy = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -1808,14 +1602,12 @@ export type Deploy = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -1886,13 +1678,10 @@ export type DeployFilesEnvironmentScopesEnumKey =
  * 2. As a zip file using one of these methods:
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
- *
- * @type object
  */
 export type DeployFiles = {
 	/**
 	 * @description A hash mapping file paths to SHA1 digests of the file contents.
-	 * @type object | undefined
 	 */
 	files?: object | undefined;
 	/**
@@ -1910,39 +1699,33 @@ export type DeployFiles = {
 	 * @description A hash mapping edge-function bundle formats to the code_sha of each bundle. The
 	 * response's required_edge_functions lists which of these still need to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	edge_functions?: object | undefined;
 	/**
 	 * @description The deploy's Netlify Server. A deploy has at most one. The response's
 	 * required_server says whether it still needs to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	server?:
 		| {
 				/**
 				 * @description The SHA256 digest of the server bundle.
-				 * @type string
 				 */
 				sha: string;
 				/**
 				 * @description Where the server runs. Defaults to the region configured at the site level
 				 * when absent.
 				 *
-				 * @type string | undefined
 				 */
 				region?: string | undefined;
 				/**
 				 * @description The size of the instances the server runs on. A default size is used when
 				 * absent.
 				 *
-				 * @type string | undefined
 				 */
 				instance_size?: DeployFilesServerInstanceSizeEnumKey | undefined;
 				/**
 				 * @description The paths the server handles.
-				 * @type array | undefined
 				 */
 				routes?:
 					| {
@@ -1955,7 +1738,6 @@ export type DeployFiles = {
 					| undefined;
 				/**
 				 * @description Paths within `routes` that the server does not handle.
-				 * @type array | undefined
 				 */
 				excluded_routes?:
 					| {
@@ -1968,12 +1750,10 @@ export type DeployFiles = {
 				 * @description The runtime version the server was built for, such as `nodejs24.x`. A
 				 * default version is used when absent.
 				 *
-				 * @type string | undefined
 				 */
 				runtime_version?: string | undefined;
 				/**
 				 * @description How many instances of the server run.
-				 * @type object | undefined
 				 */
 				scale?:
 					| {
@@ -1984,7 +1764,6 @@ export type DeployFiles = {
 							 *
 							 * Format: `int64`
 							 * @minimum 0
-							 * @type integer | undefined
 							 */
 							min?: (number | null) | undefined;
 							/**
@@ -1994,7 +1773,6 @@ export type DeployFiles = {
 							 *
 							 * Format: `int64`
 							 * @minimum 1
-							 * @type integer | undefined
 							 */
 							max?: (number | null) | undefined;
 					  }
@@ -2016,7 +1794,6 @@ export type DeployFiles = {
 					/**
 					 * @description The function's memory allocation in MB. Mutually exclusive with `vcpu`.
 					 *
-					 * @type integer | undefined
 					 */
 					memory?: number | undefined;
 					routes?:
@@ -2073,7 +1850,6 @@ export type DeployFiles = {
 					 *
 					 *
 					 * Format: `float`
-					 * @type number | undefined
 					 */
 					vcpu?: number | undefined;
 					event_subscriptions?: string[] | undefined;
@@ -2101,7 +1877,6 @@ export type DeployFiles = {
 	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
 	 * attempts to modify environment variable data for a deploy will be ignored.
 	 *
-	 * @type array | undefined
 	 */
 	environment?:
 		| {
@@ -2135,19 +1910,16 @@ export type BuildStatus = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				period_start_date?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				period_end_date?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				last_updated_at?: string | undefined;
 				included_minutes?: string | undefined;
@@ -2165,7 +1937,6 @@ export type Build = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -2226,13 +1997,11 @@ export type DnsZones = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -2244,13 +2013,11 @@ export type DnsZones = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -2279,13 +2046,11 @@ export type DnsZone = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -2297,13 +2062,11 @@ export type DnsZone = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -2330,31 +2093,26 @@ export type DnsRecordCreate = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	weight?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	port?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	flag?: number | undefined;
 	tag?: string | undefined;
@@ -2368,13 +2126,11 @@ export type DnsRecords = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	dns_zone_id?: string | undefined;
@@ -2392,13 +2148,11 @@ export type DnsRecord = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	dns_zone_id?: string | undefined;
@@ -2414,19 +2168,16 @@ export type SniCertificate = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 };
@@ -2438,7 +2189,6 @@ export type Ticket = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -2451,7 +2201,6 @@ export type AccessToken = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -2469,19 +2218,16 @@ export type Asset = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -2520,19 +2266,16 @@ export type AssetSignature = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				size?: number | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 		  }
@@ -2549,7 +2292,6 @@ export type DeployKey = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -2577,13 +2319,11 @@ export type PaymentMethod = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -2698,13 +2438,11 @@ export type AccountMembership = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -2721,7 +2459,6 @@ export type AuditLog = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				timestamp?: string | undefined;
 				log_type?: string | undefined;
@@ -2736,25 +2473,21 @@ export type AgentRunner = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -2764,7 +2497,6 @@ export type AgentRunner = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -2772,7 +2504,6 @@ export type AgentRunner = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -2785,19 +2516,16 @@ export type AgentRunner = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -2831,32 +2559,26 @@ export type AgentRunnerSetup = {
 	prompt: string;
 	/**
 	 * @description Branch to start from. Defaults to the site's production branch.
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 	/**
 	 * @description Deploy to start from. Takes precedence over `branch`.
-	 * @type string | undefined
 	 */
 	deploy_id?: string | undefined;
 	/**
 	 * @description Agent to run, for example `claude` or `codex`.
-	 * @type string | undefined
 	 */
 	agent?: string | undefined;
 	/**
 	 * @description Model for the agent to use. Omit to let Netlify choose.
-	 * @type string | undefined
 	 */
 	model?: string | undefined;
 	/**
 	 * @description Reasoning effort. Omit to let the agent decide.
-	 * @type string | undefined
 	 */
 	effort?: AgentRunnerSetupEffortEnumKey | undefined;
 	/**
 	 * @description `normal` (the default) changes code; `ask` answers questions without changing code.
-	 * @type string | undefined
 	 */
 	mode?: AgentRunnerSetupModeEnumKey | undefined;
 };
@@ -2867,32 +2589,27 @@ export type AgentRunnerSession = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -2905,7 +2622,6 @@ export type AgentRunnerSession = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -2913,7 +2629,6 @@ export type AgentRunnerSession = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -2926,36 +2641,30 @@ export type AgentRunnerSession = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -2991,18 +2700,15 @@ export type AgentRunnerSessionSetupModeEnumKey =
 export type AgentRunnerSessionSetup = {
 	/**
 	 * @description What the agent should do. Required.
-	 * @type string | undefined
 	 */
 	prompt?: string | undefined;
 	agent?: string | undefined;
 	/**
 	 * @description Model for the agent to use. Omit to let Netlify choose.
-	 * @type string | undefined
 	 */
 	model?: string | undefined;
 	/**
 	 * @description `normal` (the default) changes code; `ask` answers questions without changing code.
-	 * @type string | undefined
 	 */
 	mode?: AgentRunnerSessionSetupModeEnumKey | undefined;
 };
@@ -3015,7 +2721,6 @@ export type AgentRunnerSessionUsage = {
 	total_tokens?: number | undefined;
 	/**
 	 * @description Credits the session used.
-	 * @type number | undefined
 	 */
 	total_credits_cost?: number | undefined;
 };
@@ -3023,22 +2728,18 @@ export type AgentRunnerSessionUsage = {
 export type AgentRunnerSessionInteraction = {
 	/**
 	 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-	 * @type string | undefined
 	 */
 	type?: string | undefined;
 	/**
 	 * @description One of `pending`, `answered` or `skipped`.
-	 * @type string | undefined
 	 */
 	status?: string | undefined;
 	/**
 	 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-	 * @type unknown | undefined
 	 */
 	payload?: unknown | undefined;
 	/**
 	 * @description Answers aligned to `payload`; null entries were skipped.
-	 * @type array | undefined
 	 */
 	response?: unknown[] | undefined;
 };
@@ -3046,22 +2747,18 @@ export type AgentRunnerSessionInteraction = {
 export type AgentRunnerSessionAnswer = {
 	/**
 	 * @description Key of the pending interaction in the session's `interactions`.
-	 * @type string
 	 */
 	refId: string;
 	/**
 	 * @description One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.
-	 * @type array | undefined
 	 */
 	response?: unknown[] | undefined;
 	/**
 	 * @description Skip the whole interaction instead of answering it.
-	 * @type boolean | undefined
 	 */
 	skipped?: boolean | undefined;
 	/**
 	 * @description Instruction for the agent when skipping.
-	 * @type string | undefined
 	 */
 	instruction?: string | undefined;
 };
@@ -3070,14 +2767,12 @@ export type AgentRunnerError = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -3111,7 +2806,6 @@ export type AgentRunnerHook = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -3135,7 +2829,6 @@ export type AgentRunnerHookCreated = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 } & {
@@ -3166,7 +2859,6 @@ export type BuildHook = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -3190,19 +2882,16 @@ export type User = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	site_count?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_login?: string | undefined;
 	login_providers?: string[] | undefined;
@@ -3217,7 +2906,6 @@ export type ErrorSchema = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -3227,7 +2915,6 @@ export type ErrorResponse = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -3265,7 +2952,6 @@ export type FunctionConfig = {
 	/**
 	 * @description The function's memory allocation in MB. Mutually exclusive with `vcpu`.
 	 *
-	 * @type integer | undefined
 	 */
 	memory?: number | undefined;
 	routes?:
@@ -3324,7 +3010,6 @@ export type FunctionConfig = {
 	 *
 	 *
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	vcpu?: number | undefined;
 	event_subscriptions?: string[] | undefined;
@@ -3420,7 +3105,6 @@ export type SiteFunction = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	functions?: object[] | undefined;
@@ -3438,37 +3122,31 @@ export type DevServer = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -3491,7 +3169,6 @@ export type DevServerHook = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	type?: DevServerHookTypeEnumKey | undefined;
@@ -3520,44 +3197,39 @@ export type ProviderDefinition = {
 export type AiGatewayToken = {
 	/**
 	 * @description The AI Gateway authentication token
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 	/**
 	 * @description AI gateway base url
-	 * @type string | undefined
 	 */
 	url?: string | undefined;
 	/**
 	 * @description Unix timestamp when the token expires
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	expires_at?: number | undefined;
 };
 
-export const listSitesFilter = {
+export const listSitesFilterEnum = {
 	all: "all",
 	owner: "owner",
 	guest: "guest",
 } as const;
 
-export type ListSitesFilterKey = (typeof listSitesFilter)[keyof typeof listSitesFilter];
+export type ListSitesFilterEnumKey = (typeof listSitesFilterEnum)[keyof typeof listSitesFilterEnum];
 
 export type ListSitesQuery = {
 	name?: string | undefined;
-	filter?: ListSitesFilterKey | undefined;
+	filter?: ListSitesFilterEnumKey | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -3580,13 +3252,11 @@ export type ListSitesStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -3617,7 +3287,6 @@ export type ListSitesStatus200 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -3625,7 +3294,6 @@ export type ListSitesStatus200 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -3636,19 +3304,16 @@ export type ListSitesStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -3666,14 +3331,12 @@ export type ListSitesStatus200 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -3712,12 +3375,10 @@ export type ListSitesStatus200 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -3732,7 +3393,6 @@ export type ListSitesStatus200 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -3748,7 +3408,6 @@ export type ListSitesStatus200 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 }[];
@@ -3757,7 +3416,6 @@ export type ListSitesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -3802,13 +3460,11 @@ export type CreateSiteStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -3839,7 +3495,6 @@ export type CreateSiteStatus201 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -3847,7 +3502,6 @@ export type CreateSiteStatus201 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -3858,19 +3512,16 @@ export type CreateSiteStatus201 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -3888,14 +3539,12 @@ export type CreateSiteStatus201 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -3934,12 +3583,10 @@ export type CreateSiteStatus201 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -3954,7 +3601,6 @@ export type CreateSiteStatus201 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -3970,7 +3616,6 @@ export type CreateSiteStatus201 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -3979,7 +3624,6 @@ export type CreateSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -4003,13 +3647,11 @@ export type CreateSiteBody = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -4040,7 +3682,6 @@ export type CreateSiteBody = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -4048,7 +3689,6 @@ export type CreateSiteBody = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -4059,19 +3699,16 @@ export type CreateSiteBody = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -4089,14 +3726,12 @@ export type CreateSiteBody = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -4135,12 +3770,10 @@ export type CreateSiteBody = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4155,7 +3788,6 @@ export type CreateSiteBody = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4171,7 +3803,6 @@ export type CreateSiteBody = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 } & {
@@ -4185,12 +3816,10 @@ export type CreateSiteBody = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4205,7 +3834,6 @@ export type CreateSiteBody = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4255,13 +3883,11 @@ export type GetSiteStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -4292,7 +3918,6 @@ export type GetSiteStatus200 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -4300,7 +3925,6 @@ export type GetSiteStatus200 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -4311,19 +3935,16 @@ export type GetSiteStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -4341,14 +3962,12 @@ export type GetSiteStatus200 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -4387,12 +4006,10 @@ export type GetSiteStatus200 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4407,7 +4024,6 @@ export type GetSiteStatus200 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4423,7 +4039,6 @@ export type GetSiteStatus200 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -4432,7 +4047,6 @@ export type GetSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -4477,13 +4091,11 @@ export type UpdateSiteStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -4514,7 +4126,6 @@ export type UpdateSiteStatus200 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -4522,7 +4133,6 @@ export type UpdateSiteStatus200 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -4533,19 +4143,16 @@ export type UpdateSiteStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -4563,14 +4170,12 @@ export type UpdateSiteStatus200 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -4609,12 +4214,10 @@ export type UpdateSiteStatus200 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4629,7 +4232,6 @@ export type UpdateSiteStatus200 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4645,7 +4247,6 @@ export type UpdateSiteStatus200 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -4654,7 +4255,6 @@ export type UpdateSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -4678,13 +4278,11 @@ export type UpdateSiteBody = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -4715,7 +4313,6 @@ export type UpdateSiteBody = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -4723,7 +4320,6 @@ export type UpdateSiteBody = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -4734,19 +4330,16 @@ export type UpdateSiteBody = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -4764,14 +4357,12 @@ export type UpdateSiteBody = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -4810,12 +4401,10 @@ export type UpdateSiteBody = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4830,7 +4419,6 @@ export type UpdateSiteBody = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4846,7 +4434,6 @@ export type UpdateSiteBody = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 } & {
@@ -4860,12 +4447,10 @@ export type UpdateSiteBody = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -4880,7 +4465,6 @@ export type UpdateSiteBody = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -4914,7 +4498,6 @@ export type DeleteSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -4944,17 +4527,14 @@ export type ProvisionSiteTLSCertificatePath = {
 export type ProvisionSiteTLSCertificateQuery = {
 	/**
 	 * @description PEM-encoded certificate. Required when updating an existing certificate.
-	 * @type string | undefined
 	 */
 	certificate?: string | undefined;
 	/**
 	 * @description PEM-encoded private key. Required when updating an existing certificate.
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description PEM-encoded CA certificate chain. Required when updating an existing certificate.
-	 * @type string | undefined
 	 */
 	ca_certificates?: string | undefined;
 };
@@ -4965,19 +4545,16 @@ export type ProvisionSiteTLSCertificateStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 };
@@ -4988,7 +4565,6 @@ export type ProvisionSiteTLSCertificateStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5022,19 +4598,16 @@ export type ShowSiteTLSCertificateStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 };
@@ -5043,7 +4616,6 @@ export type ShowSiteTLSCertificateStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5080,19 +4652,16 @@ export type GetAllCertificatesStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 }[];
@@ -5122,12 +4691,11 @@ export type GetAllCertificatesResponse = GetAllCertificatesStatus200;
 export type GetEnvVarsPath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 };
 
-export const getEnvVarsContextName = {
+export const getEnvVarsContextNameEnum = {
 	all: "all",
 	dev: "dev",
 	"dev-server": "dev-server",
@@ -5136,32 +4704,29 @@ export const getEnvVarsContextName = {
 	production: "production",
 } as const;
 
-export type GetEnvVarsContextNameKey =
-	(typeof getEnvVarsContextName)[keyof typeof getEnvVarsContextName];
+export type GetEnvVarsContextNameEnumKey =
+	(typeof getEnvVarsContextNameEnum)[keyof typeof getEnvVarsContextNameEnum];
 
-export const getEnvVarsScope = {
+export const getEnvVarsScopeEnum = {
 	builds: "builds",
 	functions: "functions",
 	runtime: "runtime",
 	"post-processing": "post-processing",
 } as const;
 
-export type GetEnvVarsScopeKey = (typeof getEnvVarsScope)[keyof typeof getEnvVarsScope];
+export type GetEnvVarsScopeEnumKey = (typeof getEnvVarsScopeEnum)[keyof typeof getEnvVarsScopeEnum];
 
 export type GetEnvVarsQuery = {
 	/**
 	 * @description Filter by deploy context
-	 * @type string | undefined
 	 */
-	context_name?: GetEnvVarsContextNameKey | undefined;
+	context_name?: GetEnvVarsContextNameEnumKey | undefined;
 	/**
 	 * @description Filter by scope
-	 * @type string | undefined
 	 */
-	scope?: GetEnvVarsScopeKey | undefined;
+	scope?: GetEnvVarsScopeEnumKey | undefined;
 	/**
 	 * @description If specified, only return environment variables set on this site
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -5192,74 +4757,61 @@ export type GetEnvVarsStatus200ValuesContextEnumKey =
 export type GetEnvVarsStatus200 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: GetEnvVarsStatus200ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: GetEnvVarsStatus200ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -5270,7 +4822,6 @@ export type GetEnvVarsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5296,7 +4847,6 @@ export type GetEnvVarsResponse = GetEnvVarsStatus200;
 export type CreateEnvVarsPath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 };
@@ -5304,7 +4854,6 @@ export type CreateEnvVarsPath = {
 export type CreateEnvVarsQuery = {
 	/**
 	 * @description If provided, create an environment variable on the site level, not the account level
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -5335,74 +4884,61 @@ export type CreateEnvVarsStatus201ValuesContextEnumKey =
 export type CreateEnvVarsStatus201 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: CreateEnvVarsStatus201ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: CreateEnvVarsStatus201ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -5413,7 +4949,6 @@ export type CreateEnvVarsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5446,41 +4981,34 @@ export type CreateEnvVarsBody =
 	| {
 			/**
 			 * @description The existing or new name of the key, if you wish to rename it (case-sensitive)
-			 * @type string | undefined
 			 */
 			key?: string | undefined;
 			/**
 			 * @description The scopes that this environment variable is set to (Pro plans and above)
-			 * @type array | undefined
 			 */
 			scopes?: CreateEnvVarsRequestScopesEnumKey[] | undefined;
 			values?:
 				| {
 						/**
 						 * @description The environment variable value's universally unique ID
-						 * @type string | undefined
 						 */
 						id?: string | undefined;
 						/**
 						 * @description The environment variable's unencrypted value
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 						/**
 						 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-						 * @type string | undefined
 						 */
 						context?: CreateEnvVarsRequestValuesContextEnumKey | undefined;
 						/**
 						 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-						 * @type string | undefined
 						 */
 						context_parameter?: string | undefined;
 				  }[]
 				| undefined;
 			/**
 			 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-			 * @type boolean | undefined
 			 */
 			is_secret?: boolean | undefined;
 	  }[]
@@ -5506,12 +5034,11 @@ export type CreateEnvVarsResponse = CreateEnvVarsStatus201;
 export type GetSiteEnvVarsPath = {
 	/**
 	 * @description Scope response to site_id
-	 * @type string
 	 */
 	site_id: string;
 };
 
-export const getSiteEnvVarsContextName = {
+export const getSiteEnvVarsContextNameEnum = {
 	all: "all",
 	dev: "dev",
 	"dev-server": "dev-server",
@@ -5520,29 +5047,28 @@ export const getSiteEnvVarsContextName = {
 	production: "production",
 } as const;
 
-export type GetSiteEnvVarsContextNameKey =
-	(typeof getSiteEnvVarsContextName)[keyof typeof getSiteEnvVarsContextName];
+export type GetSiteEnvVarsContextNameEnumKey =
+	(typeof getSiteEnvVarsContextNameEnum)[keyof typeof getSiteEnvVarsContextNameEnum];
 
-export const getSiteEnvVarsScope = {
+export const getSiteEnvVarsScopeEnum = {
 	builds: "builds",
 	functions: "functions",
 	runtime: "runtime",
 	post_processing: "post_processing",
 } as const;
 
-export type GetSiteEnvVarsScopeKey = (typeof getSiteEnvVarsScope)[keyof typeof getSiteEnvVarsScope];
+export type GetSiteEnvVarsScopeEnumKey =
+	(typeof getSiteEnvVarsScopeEnum)[keyof typeof getSiteEnvVarsScopeEnum];
 
 export type GetSiteEnvVarsQuery = {
 	/**
 	 * @description Filter by deploy context
-	 * @type string | undefined
 	 */
-	context_name?: GetSiteEnvVarsContextNameKey | undefined;
+	context_name?: GetSiteEnvVarsContextNameEnumKey | undefined;
 	/**
 	 * @description Filter by scope
-	 * @type string | undefined
 	 */
-	scope?: GetSiteEnvVarsScopeKey | undefined;
+	scope?: GetSiteEnvVarsScopeEnumKey | undefined;
 };
 
 export const getSiteEnvVarsStatus200ScopesEnum = {
@@ -5571,74 +5097,61 @@ export type GetSiteEnvVarsStatus200ValuesContextEnumKey =
 export type GetSiteEnvVarsStatus200 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: GetSiteEnvVarsStatus200ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: GetSiteEnvVarsStatus200ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -5649,7 +5162,6 @@ export type GetSiteEnvVarsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5675,12 +5187,10 @@ export type GetSiteEnvVarsResponse = GetSiteEnvVarsStatus200;
 export type GetEnvVarPath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description The environment variable key (case-sensitive)
-	 * @type string
 	 */
 	key: string;
 };
@@ -5688,7 +5198,6 @@ export type GetEnvVarPath = {
 export type GetEnvVarQuery = {
 	/**
 	 * @description If provided, return the environment variable for a specific site (no merging is performed)
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -5718,79 +5227,65 @@ export type GetEnvVarStatus200ValuesContextEnumKey =
 
 /**
  * @description Environment variable model definition
- * @type object
  */
 export type GetEnvVarStatus200 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: GetEnvVarStatus200ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: GetEnvVarStatus200ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -5801,7 +5296,6 @@ export type GetEnvVarStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5827,12 +5321,10 @@ export type GetEnvVarResponse = GetEnvVarStatus200;
 export type UpdateEnvVarPath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description The existing environment variable key name (case-sensitive)
-	 * @type string
 	 */
 	key: string;
 };
@@ -5840,7 +5332,6 @@ export type UpdateEnvVarPath = {
 export type UpdateEnvVarQuery = {
 	/**
 	 * @description If provided, update an environment variable set on this site
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -5870,79 +5361,65 @@ export type UpdateEnvVarStatus200ValuesContextEnumKey =
 
 /**
  * @description Environment variable model definition
- * @type object
  */
 export type UpdateEnvVarStatus200 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: UpdateEnvVarStatus200ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: UpdateEnvVarStatus200ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -5953,7 +5430,6 @@ export type UpdateEnvVarStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -5986,41 +5462,34 @@ export type UpdateEnvVarBody =
 	| {
 			/**
 			 * @description The existing or new name of the key, if you wish to rename it (case-sensitive)
-			 * @type string | undefined
 			 */
 			key?: string | undefined;
 			/**
 			 * @description The scopes that this environment variable is set to (Pro plans and above)
-			 * @type array | undefined
 			 */
 			scopes?: UpdateEnvVarRequestScopesEnumKey[] | undefined;
 			values?:
 				| {
 						/**
 						 * @description The environment variable value's universally unique ID
-						 * @type string | undefined
 						 */
 						id?: string | undefined;
 						/**
 						 * @description The environment variable's unencrypted value
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 						/**
 						 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-						 * @type string | undefined
 						 */
 						context?: UpdateEnvVarRequestValuesContextEnumKey | undefined;
 						/**
 						 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-						 * @type string | undefined
 						 */
 						context_parameter?: string | undefined;
 				  }[]
 				| undefined;
 			/**
 			 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-			 * @type boolean | undefined
 			 */
 			is_secret?: boolean | undefined;
 	  }
@@ -6046,12 +5515,10 @@ export type UpdateEnvVarResponse = UpdateEnvVarStatus200;
 export type SetEnvVarValuePath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description The existing environment variable key name (case-sensitive)
-	 * @type string
 	 */
 	key: string;
 };
@@ -6059,7 +5526,6 @@ export type SetEnvVarValuePath = {
 export type SetEnvVarValueQuery = {
 	/**
 	 * @description If provided, update an environment variable set on this site
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -6089,79 +5555,65 @@ export type SetEnvVarValueStatus201ValuesContextEnumKey =
 
 /**
  * @description Environment variable model definition
- * @type object
  */
 export type SetEnvVarValueStatus201 = {
 	/**
 	 * @description The environment variable key, like ALGOLIA_ID (case-sensitive)
-	 * @type string | undefined
 	 */
 	key?: string | undefined;
 	/**
 	 * @description The scopes that this environment variable is set to
-	 * @type array | undefined
 	 */
 	scopes?: SetEnvVarValueStatus201ScopesEnumKey[] | undefined;
 	/**
 	 * @description An array of Value objects containing values and metadata
-	 * @type array | undefined
 	 */
 	values?:
 		| {
 				/**
 				 * @description The environment variable value's universally unique ID
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The environment variable's unencrypted value
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
 				 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
-				 * @type string | undefined
 				 */
 				context?: SetEnvVarValueStatus201ValuesContextEnumKey | undefined;
 				/**
 				 * @description An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
-				 * @type string | undefined
 				 */
 				context_parameter?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
-	 * @type boolean | undefined
 	 */
 	is_secret?: boolean | undefined;
 	/**
 	 * @description The timestamp of when the value was last updated
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	updated_by?:
 		| {
 				/**
 				 * @description The user's unique identifier
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The user's full name (first and last)
-				 * @type string | undefined
 				 */
 				full_name?: string | undefined;
 				/**
 				 * @description The user's email address
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description A URL pointing to the user's avatar
-				 * @type string | undefined
 				 */
 				avatar_url?: string | undefined;
 		  }
@@ -6172,7 +5624,6 @@ export type SetEnvVarValueStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6195,17 +5646,14 @@ export type SetEnvVarValueBody =
 	| {
 			/**
 			 * @description The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`. `branch` must be provided with a value in `context_parameter`.
-			 * @type string | undefined
 			 */
 			context?: SetEnvVarValueRequestContextEnumKey | undefined;
 			/**
 			 * @description An additional parameter for custom branches. Currently, this is used for providing a branch name when `context=branch`.
-			 * @type string | undefined
 			 */
 			context_parameter?: string | undefined;
 			/**
 			 * @description The environment variable's unencrypted value
-			 * @type string | undefined
 			 */
 			value?: string | undefined;
 	  }
@@ -6231,12 +5679,10 @@ export type SetEnvVarValueResponse = SetEnvVarValueStatus201;
 export type DeleteEnvVarPath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description The environment variable key (case-sensitive)
-	 * @type string
 	 */
 	key: string;
 };
@@ -6244,7 +5690,6 @@ export type DeleteEnvVarPath = {
 export type DeleteEnvVarQuery = {
 	/**
 	 * @description If provided, delete the environment variable from this site
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -6255,7 +5700,6 @@ export type DeleteEnvVarStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6281,17 +5725,14 @@ export type DeleteEnvVarResponse = DeleteEnvVarStatus204;
 export type DeleteEnvVarValuePath = {
 	/**
 	 * @description Scope response to account_id
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description The environment variable value's ID
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The environment variable key name (case-sensitive)
-	 * @type string
 	 */
 	key: string;
 };
@@ -6299,7 +5740,6 @@ export type DeleteEnvVarValuePath = {
 export type DeleteEnvVarValueQuery = {
 	/**
 	 * @description If provided, delete the value from an environment variable on this site
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -6310,7 +5750,6 @@ export type DeleteEnvVarValueStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6346,7 +5785,6 @@ export type SearchSiteFunctionsStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	functions?: object[] | undefined;
@@ -6359,7 +5797,6 @@ export type SearchSiteFunctionsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6394,14 +5831,12 @@ export type ListSiteFormsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	submission_count?: number | undefined;
 	fields?: object[] | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 }[];
@@ -6410,7 +5845,6 @@ export type ListSiteFormsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6444,7 +5878,6 @@ export type DeleteSiteFormStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6475,13 +5908,11 @@ export type ListSiteSubmissionsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -6491,7 +5922,6 @@ export type ListSiteSubmissionsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	number?: number | undefined;
 	email?: string | undefined;
@@ -6505,7 +5935,6 @@ export type ListSiteSubmissionsStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	site_url?: string | undefined;
@@ -6515,7 +5944,6 @@ export type ListSiteSubmissionsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6550,7 +5978,6 @@ export type ListSiteFilesStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 }[];
@@ -6559,7 +5986,6 @@ export type ListSiteFilesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6599,19 +6025,16 @@ export type ListSiteAssetsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 }[];
@@ -6620,7 +6043,6 @@ export type ListSiteAssetsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6652,7 +6074,6 @@ export type CreateSiteAssetQuery = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer
 	 */
 	size: number;
 	content_type: string;
@@ -6684,19 +6105,16 @@ export type CreateSiteAssetStatus201 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				size?: number | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 		  }
@@ -6707,7 +6125,6 @@ export type CreateSiteAssetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6748,19 +6165,16 @@ export type GetSiteAssetInfoStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -6769,7 +6183,6 @@ export type GetSiteAssetInfoStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6814,19 +6227,16 @@ export type UpdateSiteAssetStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -6835,7 +6245,6 @@ export type UpdateSiteAssetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6869,7 +6278,6 @@ export type DeleteSiteAssetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6905,7 +6313,6 @@ export type GetSiteAssetPublicSignatureStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -6941,7 +6348,6 @@ export type GetSiteFileByPathNameStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 };
@@ -6950,7 +6356,6 @@ export type GetSiteFileByPathNameStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7011,7 +6416,6 @@ export type ListSiteSnippetsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -7026,7 +6430,6 @@ export type ListSiteSnippetsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7057,7 +6460,6 @@ export type CreateSiteSnippetStatus201 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -7072,7 +6474,6 @@ export type CreateSiteSnippetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7082,7 +6483,6 @@ export type CreateSiteSnippetBody = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -7119,7 +6519,6 @@ export type GetSiteSnippetStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -7134,7 +6533,6 @@ export type GetSiteSnippetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7168,7 +6566,6 @@ export type UpdateSiteSnippetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7178,7 +6575,6 @@ export type UpdateSiteSnippetBody = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	site_id?: string | undefined;
@@ -7217,7 +6613,6 @@ export type DeleteSiteSnippetStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7250,7 +6645,6 @@ export type GetSiteMetadataStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7283,7 +6677,6 @@ export type UpdateSiteMetadataStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7321,7 +6714,6 @@ export type ListSiteBuildHooksStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 }[];
@@ -7330,7 +6722,6 @@ export type ListSiteBuildHooksStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7366,7 +6757,6 @@ export type CreateSiteBuildHookStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -7375,7 +6765,6 @@ export type CreateSiteBuildHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7417,7 +6806,6 @@ export type GetSiteBuildHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -7426,7 +6814,6 @@ export type GetSiteBuildHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7460,7 +6847,6 @@ export type UpdateSiteBuildHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7499,7 +6885,6 @@ export type DeleteSiteBuildHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7526,7 +6911,7 @@ export type ListSiteDeploysPath = {
 	site_id: string;
 };
 
-export const listSiteDeploysState = {
+export const listSiteDeploysStateEnum = {
 	new: "new",
 	pending_review: "pending_review",
 	accepted: "accepted",
@@ -7544,25 +6929,23 @@ export const listSiteDeploysState = {
 	retrying: "retrying",
 } as const;
 
-export type ListSiteDeploysStateKey =
-	(typeof listSiteDeploysState)[keyof typeof listSiteDeploysState];
+export type ListSiteDeploysStateEnumKey =
+	(typeof listSiteDeploysStateEnum)[keyof typeof listSiteDeploysStateEnum];
 
 export type ListSiteDeploysQuery = {
 	"deploy-previews"?: boolean | undefined;
 	production?: boolean | undefined;
-	state?: ListSiteDeploysStateKey | undefined;
+	state?: ListSiteDeploysStateEnumKey | undefined;
 	branch?: string | undefined;
 	"latest-published"?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -7588,7 +6971,6 @@ export type ListSiteDeploysStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -7596,7 +6978,6 @@ export type ListSiteDeploysStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -7607,19 +6988,16 @@ export type ListSiteDeploysStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -7637,14 +7015,12 @@ export type ListSiteDeploysStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -7658,7 +7034,6 @@ export type ListSiteDeploysStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7685,7 +7060,7 @@ export type CreateSiteDeployPath = {
 	site_id: string;
 };
 
-export const createSiteDeployState = {
+export const createSiteDeployStateEnum = {
 	new: "new",
 	pending_review: "pending_review",
 	accepted: "accepted",
@@ -7703,13 +7078,13 @@ export const createSiteDeployState = {
 	retrying: "retrying",
 } as const;
 
-export type CreateSiteDeployStateKey =
-	(typeof createSiteDeployState)[keyof typeof createSiteDeployState];
+export type CreateSiteDeployStateEnumKey =
+	(typeof createSiteDeployStateEnum)[keyof typeof createSiteDeployStateEnum];
 
 export type CreateSiteDeployQuery = {
 	"deploy-previews"?: boolean | undefined;
 	production?: boolean | undefined;
-	state?: CreateSiteDeployStateKey | undefined;
+	state?: CreateSiteDeployStateEnumKey | undefined;
 	branch?: string | undefined;
 	"latest-published"?: boolean | undefined;
 	title?: string | undefined;
@@ -7736,7 +7111,6 @@ export type CreateSiteDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -7744,7 +7118,6 @@ export type CreateSiteDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -7755,19 +7128,16 @@ export type CreateSiteDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -7785,14 +7155,12 @@ export type CreateSiteDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -7806,7 +7174,6 @@ export type CreateSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -7856,13 +7223,10 @@ export type CreateSiteDeployRequestEnvironmentScopesEnumKey =
  * 2. As a zip file using one of these methods:
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
- *
- * @type object
  */
 export type CreateSiteDeployBody = {
 	/**
 	 * @description A hash mapping file paths to SHA1 digests of the file contents.
-	 * @type object | undefined
 	 */
 	files?: object | undefined;
 	/**
@@ -7880,39 +7244,33 @@ export type CreateSiteDeployBody = {
 	 * @description A hash mapping edge-function bundle formats to the code_sha of each bundle. The
 	 * response's required_edge_functions lists which of these still need to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	edge_functions?: object | undefined;
 	/**
 	 * @description The deploy's Netlify Server. A deploy has at most one. The response's
 	 * required_server says whether it still needs to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	server?:
 		| {
 				/**
 				 * @description The SHA256 digest of the server bundle.
-				 * @type string
 				 */
 				sha: string;
 				/**
 				 * @description Where the server runs. Defaults to the region configured at the site level
 				 * when absent.
 				 *
-				 * @type string | undefined
 				 */
 				region?: string | undefined;
 				/**
 				 * @description The size of the instances the server runs on. A default size is used when
 				 * absent.
 				 *
-				 * @type string | undefined
 				 */
 				instance_size?: CreateSiteDeployRequestServerInstanceSizeEnumKey | undefined;
 				/**
 				 * @description The paths the server handles.
-				 * @type array | undefined
 				 */
 				routes?:
 					| {
@@ -7925,7 +7283,6 @@ export type CreateSiteDeployBody = {
 					| undefined;
 				/**
 				 * @description Paths within `routes` that the server does not handle.
-				 * @type array | undefined
 				 */
 				excluded_routes?:
 					| {
@@ -7938,12 +7295,10 @@ export type CreateSiteDeployBody = {
 				 * @description The runtime version the server was built for, such as `nodejs24.x`. A
 				 * default version is used when absent.
 				 *
-				 * @type string | undefined
 				 */
 				runtime_version?: string | undefined;
 				/**
 				 * @description How many instances of the server run.
-				 * @type object | undefined
 				 */
 				scale?:
 					| {
@@ -7954,7 +7309,6 @@ export type CreateSiteDeployBody = {
 							 *
 							 * Format: `int64`
 							 * @minimum 0
-							 * @type integer | undefined
 							 */
 							min?: (number | null) | undefined;
 							/**
@@ -7964,7 +7318,6 @@ export type CreateSiteDeployBody = {
 							 *
 							 * Format: `int64`
 							 * @minimum 1
-							 * @type integer | undefined
 							 */
 							max?: (number | null) | undefined;
 					  }
@@ -7986,7 +7339,6 @@ export type CreateSiteDeployBody = {
 					/**
 					 * @description The function's memory allocation in MB. Mutually exclusive with `vcpu`.
 					 *
-					 * @type integer | undefined
 					 */
 					memory?: number | undefined;
 					routes?:
@@ -8043,7 +7395,6 @@ export type CreateSiteDeployBody = {
 					 *
 					 *
 					 * Format: `float`
-					 * @type number | undefined
 					 */
 					vcpu?: number | undefined;
 					event_subscriptions?: string[] | undefined;
@@ -8071,7 +7422,6 @@ export type CreateSiteDeployBody = {
 	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
 	 * attempts to modify environment variable data for a deploy will be ignored.
 	 *
-	 * @type array | undefined
 	 */
 	environment?:
 		| {
@@ -8126,7 +7476,6 @@ export type GetSiteDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -8134,7 +7483,6 @@ export type GetSiteDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -8145,19 +7493,16 @@ export type GetSiteDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -8175,14 +7520,12 @@ export type GetSiteDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -8196,7 +7539,6 @@ export type GetSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8249,7 +7591,6 @@ export type UpdateSiteDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -8257,7 +7598,6 @@ export type UpdateSiteDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -8268,19 +7608,16 @@ export type UpdateSiteDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -8298,14 +7635,12 @@ export type UpdateSiteDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -8319,7 +7654,6 @@ export type UpdateSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8369,13 +7703,10 @@ export type UpdateSiteDeployRequestEnvironmentScopesEnumKey =
  * 2. As a zip file using one of these methods:
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
- *
- * @type object
  */
 export type UpdateSiteDeployBody = {
 	/**
 	 * @description A hash mapping file paths to SHA1 digests of the file contents.
-	 * @type object | undefined
 	 */
 	files?: object | undefined;
 	/**
@@ -8393,39 +7724,33 @@ export type UpdateSiteDeployBody = {
 	 * @description A hash mapping edge-function bundle formats to the code_sha of each bundle. The
 	 * response's required_edge_functions lists which of these still need to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	edge_functions?: object | undefined;
 	/**
 	 * @description The deploy's Netlify Server. A deploy has at most one. The response's
 	 * required_server says whether it still needs to be uploaded.
 	 *
-	 * @type object | undefined
 	 */
 	server?:
 		| {
 				/**
 				 * @description The SHA256 digest of the server bundle.
-				 * @type string
 				 */
 				sha: string;
 				/**
 				 * @description Where the server runs. Defaults to the region configured at the site level
 				 * when absent.
 				 *
-				 * @type string | undefined
 				 */
 				region?: string | undefined;
 				/**
 				 * @description The size of the instances the server runs on. A default size is used when
 				 * absent.
 				 *
-				 * @type string | undefined
 				 */
 				instance_size?: UpdateSiteDeployRequestServerInstanceSizeEnumKey | undefined;
 				/**
 				 * @description The paths the server handles.
-				 * @type array | undefined
 				 */
 				routes?:
 					| {
@@ -8438,7 +7763,6 @@ export type UpdateSiteDeployBody = {
 					| undefined;
 				/**
 				 * @description Paths within `routes` that the server does not handle.
-				 * @type array | undefined
 				 */
 				excluded_routes?:
 					| {
@@ -8451,12 +7775,10 @@ export type UpdateSiteDeployBody = {
 				 * @description The runtime version the server was built for, such as `nodejs24.x`. A
 				 * default version is used when absent.
 				 *
-				 * @type string | undefined
 				 */
 				runtime_version?: string | undefined;
 				/**
 				 * @description How many instances of the server run.
-				 * @type object | undefined
 				 */
 				scale?:
 					| {
@@ -8467,7 +7789,6 @@ export type UpdateSiteDeployBody = {
 							 *
 							 * Format: `int64`
 							 * @minimum 0
-							 * @type integer | undefined
 							 */
 							min?: (number | null) | undefined;
 							/**
@@ -8477,7 +7798,6 @@ export type UpdateSiteDeployBody = {
 							 *
 							 * Format: `int64`
 							 * @minimum 1
-							 * @type integer | undefined
 							 */
 							max?: (number | null) | undefined;
 					  }
@@ -8499,7 +7819,6 @@ export type UpdateSiteDeployBody = {
 					/**
 					 * @description The function's memory allocation in MB. Mutually exclusive with `vcpu`.
 					 *
-					 * @type integer | undefined
 					 */
 					memory?: number | undefined;
 					routes?:
@@ -8556,7 +7875,6 @@ export type UpdateSiteDeployBody = {
 					 *
 					 *
 					 * Format: `float`
-					 * @type number | undefined
 					 */
 					vcpu?: number | undefined;
 					event_subscriptions?: string[] | undefined;
@@ -8584,7 +7902,6 @@ export type UpdateSiteDeployBody = {
 	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
 	 * attempts to modify environment variable data for a deploy will be ignored.
 	 *
-	 * @type array | undefined
 	 */
 	environment?:
 		| {
@@ -8624,7 +7941,6 @@ export type DeleteSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8672,7 +7988,6 @@ export type CancelSiteDeployStatus201 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -8680,7 +7995,6 @@ export type CancelSiteDeployStatus201 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -8691,19 +8005,16 @@ export type CancelSiteDeployStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -8721,14 +8032,12 @@ export type CancelSiteDeployStatus201 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -8742,7 +8051,6 @@ export type CancelSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8791,7 +8099,6 @@ export type RestoreSiteDeployStatus201 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -8799,7 +8106,6 @@ export type RestoreSiteDeployStatus201 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -8810,19 +8116,16 @@ export type RestoreSiteDeployStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -8840,14 +8143,12 @@ export type RestoreSiteDeployStatus201 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -8861,7 +8162,6 @@ export type RestoreSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8892,13 +8192,11 @@ export type ListSiteBuildsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -8912,7 +8210,6 @@ export type ListSiteBuildsStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 }[];
@@ -8921,7 +8218,6 @@ export type ListSiteBuildsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -8951,42 +8247,34 @@ export type CreateSiteBuildPath = {
 export type CreateSiteBuildQuery = {
 	/**
 	 * @description If no branch is specified, it is treated as a production deploy If a branch IS specified and matches the main branch, it is also production If a branch is specified and doesn't match the main branch, it is a branch deploy
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 	/**
 	 * @description Whether to clear the build cache before building
-	 * @type boolean | undefined
 	 */
 	clear_cache?: boolean | undefined;
 	/**
 	 * @description The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads
-	 * @type string | undefined
 	 */
 	commit_sha?: string | undefined;
 	/**
 	 * @description Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts
-	 * @type boolean | undefined
 	 */
 	draft?: boolean | undefined;
 	/**
 	 * @description The build image tag to use for the build
-	 * @type string | undefined
 	 */
 	image?: string | undefined;
 	/**
 	 * @description The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads
-	 * @type integer | undefined
 	 */
 	review_id?: number | undefined;
 	/**
 	 * @description The build template to use for the build
-	 * @type string | undefined
 	 */
 	template_id?: string | undefined;
 	/**
 	 * @description The title of the build
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 };
@@ -9000,7 +8288,6 @@ export type CreateSiteBuildStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -9015,7 +8302,6 @@ export type CreateSiteBuildStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9071,7 +8357,6 @@ export type ListSiteDeployedBranchesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9116,13 +8401,11 @@ export type UnlinkSiteRepoStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -9153,7 +8436,6 @@ export type UnlinkSiteRepoStatus200 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -9161,7 +8443,6 @@ export type UnlinkSiteRepoStatus200 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -9172,19 +8453,16 @@ export type UnlinkSiteRepoStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -9202,14 +8480,12 @@ export type UnlinkSiteRepoStatus200 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -9248,12 +8524,10 @@ export type UnlinkSiteRepoStatus200 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -9268,7 +8542,6 @@ export type UnlinkSiteRepoStatus200 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -9284,7 +8557,6 @@ export type UnlinkSiteRepoStatus200 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -9318,7 +8590,6 @@ export type EnableSiteStatus422 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9328,7 +8599,6 @@ export type EnableSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9359,7 +8629,6 @@ export type DisableSitePath = {
 export type DisableSiteQuery = {
 	/**
 	 * @description Reason for disabling the site
-	 * @type string
 	 */
 	reason: string;
 };
@@ -9370,7 +8639,6 @@ export type DisableSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9406,7 +8674,6 @@ export type GetSiteBuildStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -9415,7 +8682,6 @@ export type GetSiteBuildStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9448,7 +8714,6 @@ export type UpdateSiteBuildLogStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9504,7 +8769,6 @@ export type NotifyBuildStartStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9544,19 +8808,16 @@ export type GetAccountBuildStatusStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				period_start_date?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				period_end_date?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				last_updated_at?: string | undefined;
 				included_minutes?: string | undefined;
@@ -9569,7 +8830,6 @@ export type GetAccountBuildStatusStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9605,13 +8865,11 @@ export type GetDNSForSiteStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -9623,13 +8881,11 @@ export type GetDNSForSiteStatus200 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -9653,7 +8909,6 @@ export type GetDNSForSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9689,13 +8944,11 @@ export type ConfigureDNSForSiteStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -9707,13 +8960,11 @@ export type ConfigureDNSForSiteStatus200 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -9737,7 +8988,6 @@ export type ConfigureDNSForSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9770,7 +9020,6 @@ export type RollbackSiteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9818,7 +9067,6 @@ export type GetDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -9826,7 +9074,6 @@ export type GetDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -9837,19 +9084,16 @@ export type GetDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -9867,14 +9111,12 @@ export type GetDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -9888,7 +9130,6 @@ export type GetDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9921,7 +9162,6 @@ export type DeleteDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -9947,7 +9187,6 @@ export type DeleteDeployResponse = DeleteDeployStatus204;
 export type UpdateDeployValidationsPath = {
 	/**
 	 * @description The ID of the deploy
-	 * @type string
 	 */
 	deploy_id: string;
 };
@@ -9955,24 +9194,20 @@ export type UpdateDeployValidationsPath = {
 export type UpdateDeployValidationsStatus200 = {
 	/**
 	 * @description The id of the deploy validations report
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The id of the deploy
-	 * @type string | undefined
 	 */
 	deploy_id?: string | undefined;
 	secret_scan_result?:
 		| {
 				/**
 				 * @description The number of files scanned
-				 * @type integer | undefined
 				 */
 				scannedFilesCount?: number | undefined;
 				/**
 				 * @description The list of secrets scan matches
-				 * @type array | undefined
 				 */
 				secretsScanMatches?: string[] | undefined;
 		  }
@@ -10024,7 +9259,6 @@ export type LockDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -10032,7 +9266,6 @@ export type LockDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -10043,19 +9276,16 @@ export type LockDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -10073,14 +9303,12 @@ export type LockDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -10094,7 +9322,6 @@ export type LockDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10142,7 +9369,6 @@ export type UnlockDeployStatus200 = {
 	 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 	 * complete the deploy.
 	 *
-	 * @type array | undefined
 	 */
 	required_edge_functions?: string[] | undefined;
 	/**
@@ -10150,7 +9376,6 @@ export type UnlockDeployStatus200 = {
 	 * be uploaded to complete the deploy. A deploy has at most one server, so this
 	 * holds either nothing or a single digest.
 	 *
-	 * @type array | undefined
 	 */
 	required_server?: string[] | undefined;
 	error_message?: string | undefined;
@@ -10161,19 +9386,16 @@ export type UnlockDeployStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	published_at?: string | undefined;
 	title?: string | undefined;
@@ -10191,14 +9413,12 @@ export type UnlockDeployStatus200 = {
 	/**
 	 * @description The functions region for this deploy as an airport code.
 	 *
-	 * @type string | undefined
 	 */
 	functions_region?: string | undefined;
 	/**
 	 * @description Functions in the deploy that explicitly specify their own region
 	 * (airport code).
 	 *
-	 * @type array | undefined
 	 */
 	functions_region_overrides?:
 		| {
@@ -10212,7 +9432,6 @@ export type UnlockDeployStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10252,7 +9471,6 @@ export type UploadDeployFileStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 };
@@ -10261,7 +9479,6 @@ export type UploadDeployFileStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10313,7 +9530,6 @@ export type UploadDeployFunctionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10357,7 +9573,6 @@ export type UploadDeployServerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10397,7 +9612,6 @@ export type UploadDeployEdgeFunctionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10447,7 +9661,6 @@ export type GetLatestPluginRunsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10490,7 +9703,6 @@ export type CreatePluginRunStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10533,13 +9745,11 @@ export type ListFormSubmissionsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -10549,7 +9759,6 @@ export type ListFormSubmissionsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	number?: number | undefined;
 	email?: string | undefined;
@@ -10563,7 +9772,6 @@ export type ListFormSubmissionsStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	site_url?: string | undefined;
@@ -10573,7 +9781,6 @@ export type ListFormSubmissionsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10600,12 +9807,10 @@ export type ListHooksBySiteIdQuery = {
 	site_id: string;
 	/**
 	 * @description Only return hooks attached to this form.
-	 * @type string | undefined
 	 */
 	form_id?: string | undefined;
 	/**
 	 * @description Only return hooks for this event name.
-	 * @type string | undefined
 	 */
 	event?: string | undefined;
 };
@@ -10619,13 +9824,11 @@ export type ListHooksBySiteIdStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10635,7 +9838,6 @@ export type ListHooksBySiteIdStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10671,13 +9873,11 @@ export type CreateHookBySiteIdStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10687,7 +9887,6 @@ export type CreateHookBySiteIdStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10702,13 +9901,11 @@ export type CreateHookBySiteIdBody = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10744,13 +9941,11 @@ export type GetHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10760,7 +9955,6 @@ export type GetHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10796,13 +9990,11 @@ export type UpdateHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10812,7 +10004,6 @@ export type UpdateHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10827,13 +10018,11 @@ export type UpdateHookBody = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10891,13 +10080,11 @@ export type EnableHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	disabled?: boolean | undefined;
@@ -10907,7 +10094,6 @@ export type EnableHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10933,7 +10119,6 @@ export type EnableHookResponse = EnableHookStatus200;
 export type ListHookTypesQuery = {
 	/**
 	 * @description Only return the hook types available to this site.
-	 * @type string | undefined
 	 */
 	site_id?: string | undefined;
 };
@@ -10948,7 +10133,6 @@ export type ListHookTypesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -10982,7 +10166,6 @@ export type CreateTicketStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -10991,7 +10174,6 @@ export type CreateTicketStatus401 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11001,7 +10183,6 @@ export type CreateTicketStatus422 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11011,7 +10192,6 @@ export type CreateTicketStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11053,7 +10233,6 @@ export type ShowTicketStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -11062,7 +10241,6 @@ export type ShowTicketStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11097,7 +10275,6 @@ export type ExchangeTicketStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -11106,7 +10283,6 @@ export type ExchangeTicketStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11135,7 +10311,6 @@ export type ListDeployKeysStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 }[];
@@ -11144,7 +10319,6 @@ export type ListDeployKeysStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11173,7 +10347,6 @@ export type CreateDeployKeyStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -11182,7 +10355,6 @@ export type CreateDeployKeyStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11215,7 +10387,6 @@ export type GetDeployKeyStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -11224,7 +10395,6 @@ export type GetDeployKeyStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11257,7 +10427,6 @@ export type DeleteDeployKeyStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11306,13 +10475,11 @@ export type CreateSiteInTeamStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -11343,7 +10510,6 @@ export type CreateSiteInTeamStatus201 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -11351,7 +10517,6 @@ export type CreateSiteInTeamStatus201 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -11362,19 +10527,16 @@ export type CreateSiteInTeamStatus201 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -11392,14 +10554,12 @@ export type CreateSiteInTeamStatus201 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -11438,12 +10598,10 @@ export type CreateSiteInTeamStatus201 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -11458,7 +10616,6 @@ export type CreateSiteInTeamStatus201 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -11474,7 +10631,6 @@ export type CreateSiteInTeamStatus201 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 };
@@ -11483,7 +10639,6 @@ export type CreateSiteInTeamStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11508,13 +10663,11 @@ export type CreateSiteInTeamBody =
 			/**
 			 * @description
 			 * Format: `dateTime`
-			 * @type string | undefined
 			 */
 			created_at?: string | undefined;
 			/**
 			 * @description
 			 * Format: `dateTime`
-			 * @type string | undefined
 			 */
 			updated_at?: string | undefined;
 			user_id?: string | undefined;
@@ -11545,7 +10698,6 @@ export type CreateSiteInTeamBody =
 						 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 						 * complete the deploy.
 						 *
-						 * @type array | undefined
 						 */
 						required_edge_functions?: string[] | undefined;
 						/**
@@ -11553,7 +10705,6 @@ export type CreateSiteInTeamBody =
 						 * be uploaded to complete the deploy. A deploy has at most one server, so this
 						 * holds either nothing or a single digest.
 						 *
-						 * @type array | undefined
 						 */
 						required_server?: string[] | undefined;
 						error_message?: string | undefined;
@@ -11564,19 +10715,16 @@ export type CreateSiteInTeamBody =
 						/**
 						 * @description
 						 * Format: `dateTime`
-						 * @type string | undefined
 						 */
 						created_at?: string | undefined;
 						/**
 						 * @description
 						 * Format: `dateTime`
-						 * @type string | undefined
 						 */
 						updated_at?: string | undefined;
 						/**
 						 * @description
 						 * Format: `dateTime`
-						 * @type string | undefined
 						 */
 						published_at?: string | undefined;
 						title?: string | undefined;
@@ -11594,14 +10742,12 @@ export type CreateSiteInTeamBody =
 						/**
 						 * @description The functions region for this deploy as an airport code.
 						 *
-						 * @type string | undefined
 						 */
 						functions_region?: string | undefined;
 						/**
 						 * @description Functions in the deploy that explicitly specify their own region
 						 * (airport code).
 						 *
-						 * @type array | undefined
 						 */
 						functions_region_overrides?:
 							| {
@@ -11640,12 +10786,10 @@ export type CreateSiteInTeamBody =
 						dir?: string | undefined;
 						/**
 						 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-						 * @type string | undefined
 						 */
 						functions_dir?: string | undefined;
 						/**
 						 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-						 * @type string | undefined
 						 */
 						cmd?: string | undefined;
 						allowed_branches?: string[] | undefined;
@@ -11660,7 +10804,6 @@ export type CreateSiteInTeamBody =
 						installation_id?: number | undefined;
 						/**
 						 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-						 * @type boolean | undefined
 						 */
 						stop_builds?: boolean | undefined;
 				  }
@@ -11676,7 +10819,6 @@ export type CreateSiteInTeamBody =
 			functions_region?: string | undefined;
 			/**
 			 * @default false
-			 * @type boolean | undefined
 			 */
 			prevent_non_git_prod_deploys?: boolean | undefined;
 	  } & {
@@ -11690,12 +10832,10 @@ export type CreateSiteInTeamBody =
 						dir?: string | undefined;
 						/**
 						 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-						 * @type string | undefined
 						 */
 						functions_dir?: string | undefined;
 						/**
 						 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-						 * @type string | undefined
 						 */
 						cmd?: string | undefined;
 						allowed_branches?: string[] | undefined;
@@ -11710,7 +10850,6 @@ export type CreateSiteInTeamBody =
 						installation_id?: number | undefined;
 						/**
 						 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-						 * @type boolean | undefined
 						 */
 						stop_builds?: boolean | undefined;
 				  }
@@ -11744,13 +10883,11 @@ export type ListSitesForAccountQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -11773,13 +10910,11 @@ export type ListSitesForAccountStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	user_id?: string | undefined;
@@ -11810,7 +10945,6 @@ export type ListSitesForAccountStatus200 = {
 				 * @description An array of code_shas for the edge-function bundles that need to be uploaded to
 				 * complete the deploy.
 				 *
-				 * @type array | undefined
 				 */
 				required_edge_functions?: string[] | undefined;
 				/**
@@ -11818,7 +10952,6 @@ export type ListSitesForAccountStatus200 = {
 				 * be uploaded to complete the deploy. A deploy has at most one server, so this
 				 * holds either nothing or a single digest.
 				 *
-				 * @type array | undefined
 				 */
 				required_server?: string[] | undefined;
 				error_message?: string | undefined;
@@ -11829,19 +10962,16 @@ export type ListSitesForAccountStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				published_at?: string | undefined;
 				title?: string | undefined;
@@ -11859,14 +10989,12 @@ export type ListSitesForAccountStatus200 = {
 				/**
 				 * @description The functions region for this deploy as an airport code.
 				 *
-				 * @type string | undefined
 				 */
 				functions_region?: string | undefined;
 				/**
 				 * @description Functions in the deploy that explicitly specify their own region
 				 * (airport code).
 				 *
-				 * @type array | undefined
 				 */
 				functions_region_overrides?:
 					| {
@@ -11905,12 +11033,10 @@ export type ListSitesForAccountStatus200 = {
 				dir?: string | undefined;
 				/**
 				 * @description The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
-				 * @type string | undefined
 				 */
 				functions_dir?: string | undefined;
 				/**
 				 * @description The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
-				 * @type string | undefined
 				 */
 				cmd?: string | undefined;
 				allowed_branches?: string[] | undefined;
@@ -11925,7 +11051,6 @@ export type ListSitesForAccountStatus200 = {
 				installation_id?: number | undefined;
 				/**
 				 * @description When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
-				 * @type boolean | undefined
 				 */
 				stop_builds?: boolean | undefined;
 		  }
@@ -11941,7 +11066,6 @@ export type ListSitesForAccountStatus200 = {
 	functions_region?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	prevent_non_git_prod_deploys?: boolean | undefined;
 }[];
@@ -11950,7 +11074,6 @@ export type ListSitesForAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -11989,7 +11112,6 @@ export type ListMembersForAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12028,7 +11150,6 @@ export type AddMemberToAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12083,7 +11204,6 @@ export type GetAccountMemberStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12123,7 +11243,6 @@ export type UpdateAccountMemberStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12182,7 +11301,6 @@ export type RemoveAccountMemberStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12220,13 +11338,11 @@ export type ListPaymentMethodsForUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 }[];
@@ -12235,7 +11351,6 @@ export type ListPaymentMethodsForUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12273,7 +11388,6 @@ export type ListAccountTypesForUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12333,13 +11447,11 @@ export type ListAccountsForUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 }[];
@@ -12348,7 +11460,6 @@ export type ListAccountsForUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12404,13 +11515,11 @@ export type CreateAccountStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -12419,7 +11528,6 @@ export type CreateAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12495,13 +11603,11 @@ export type GetAccountStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -12510,7 +11616,6 @@ export type GetAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12570,13 +11675,11 @@ export type UpdateAccountStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -12585,7 +11688,6 @@ export type UpdateAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12630,7 +11732,6 @@ export type CancelAccountStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12663,13 +11764,11 @@ export type ListAccountAuditEventsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -12686,7 +11785,6 @@ export type ListAccountAuditEventsStatus200 = {
 				/**
 				 * @description
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				timestamp?: string | undefined;
 				log_type?: string | undefined;
@@ -12699,7 +11797,6 @@ export type ListAccountAuditEventsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12728,18 +11825,15 @@ export type ListAgentRunnersQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 	/**
 	 * @description Only runs in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	title?: string | undefined;
@@ -12747,17 +11841,14 @@ export type ListAgentRunnersQuery = {
 	result_branch?: string | undefined;
 	/**
 	 * @description Only runs started by this user.
-	 * @type string | undefined
 	 */
 	user_id?: string | undefined;
 	/**
 	 * @description Unix timestamp. Only runs created at or after this time.
-	 * @type integer | undefined
 	 */
 	from?: number | undefined;
 	/**
 	 * @description Unix timestamp. Only runs created before this time.
-	 * @type integer | undefined
 	 */
 	to?: number | undefined;
 };
@@ -12768,25 +11859,21 @@ export type ListAgentRunnersStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -12796,7 +11883,6 @@ export type ListAgentRunnersStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -12804,7 +11890,6 @@ export type ListAgentRunnersStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -12817,19 +11902,16 @@ export type ListAgentRunnersStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -12846,7 +11928,6 @@ export type ListAgentRunnersStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12887,25 +11968,21 @@ export type CreateAgentRunnerStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -12915,7 +11992,6 @@ export type CreateAgentRunnerStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -12923,7 +11999,6 @@ export type CreateAgentRunnerStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -12936,19 +12011,16 @@ export type CreateAgentRunnerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -12969,7 +12041,6 @@ export type CreateAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -12997,7 +12068,6 @@ export type CreateAgentRunnerResponse = CreateAgentRunnerStatus200;
 export type CreateSiteAgentRunnerPath = {
 	/**
 	 * @description The site's ID or one of its hostnames.
-	 * @type string
 	 */
 	site_id: string;
 };
@@ -13008,25 +12078,21 @@ export type CreateSiteAgentRunnerStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -13036,7 +12102,6 @@ export type CreateSiteAgentRunnerStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -13044,7 +12109,6 @@ export type CreateSiteAgentRunnerStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -13057,19 +12121,16 @@ export type CreateSiteAgentRunnerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -13086,14 +12147,12 @@ export type CreateSiteAgentRunnerStatus400 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -13102,14 +12161,12 @@ export type CreateSiteAgentRunnerStatus403 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -13118,14 +12175,12 @@ export type CreateSiteAgentRunnerStatus404 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -13134,14 +12189,12 @@ export type CreateSiteAgentRunnerStatus422 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -13150,14 +12203,12 @@ export type CreateSiteAgentRunnerStatus429 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -13166,7 +12217,6 @@ export type CreateSiteAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13193,32 +12243,26 @@ export type CreateSiteAgentRunnerBody = {
 	prompt: string;
 	/**
 	 * @description Branch to start from. Defaults to the site's production branch.
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 	/**
 	 * @description Deploy to start from. Takes precedence over `branch`.
-	 * @type string | undefined
 	 */
 	deploy_id?: string | undefined;
 	/**
 	 * @description Agent to run, for example `claude` or `codex`.
-	 * @type string | undefined
 	 */
 	agent?: string | undefined;
 	/**
 	 * @description Model for the agent to use. Omit to let Netlify choose.
-	 * @type string | undefined
 	 */
 	model?: string | undefined;
 	/**
 	 * @description Reasoning effort. Omit to let the agent decide.
-	 * @type string | undefined
 	 */
 	effort?: CreateSiteAgentRunnerRequestEffortEnumKey | undefined;
 	/**
 	 * @description `normal` (the default) changes code; `ask` answers questions without changing code.
-	 * @type string | undefined
 	 */
 	mode?: CreateSiteAgentRunnerRequestModeEnumKey | undefined;
 };
@@ -13254,12 +12298,10 @@ export type CreateAgentRunnerUploadUrlQuery = {
 export type CreateAgentRunnerUploadUrlStatus200 = {
 	/**
 	 * @description Presigned URL to upload the file to with a PUT request. Expires after one hour.
-	 * @type string
 	 */
 	upload_url: string;
 	/**
 	 * @description Storage key of the uploaded file.
-	 * @type string
 	 */
 	file_key: string;
 };
@@ -13272,7 +12314,6 @@ export type CreateAgentRunnerUploadUrlStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13307,25 +12348,21 @@ export type GetAgentRunnerStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -13335,7 +12372,6 @@ export type GetAgentRunnerStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -13343,7 +12379,6 @@ export type GetAgentRunnerStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -13356,19 +12391,16 @@ export type GetAgentRunnerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -13385,7 +12417,6 @@ export type GetAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13418,25 +12449,21 @@ export type UpdateAgentRunnerStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -13446,7 +12473,6 @@ export type UpdateAgentRunnerStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -13454,7 +12480,6 @@ export type UpdateAgentRunnerStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -13467,19 +12492,16 @@ export type UpdateAgentRunnerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -13496,7 +12518,6 @@ export type UpdateAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13529,7 +12550,6 @@ export type DeleteAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13562,7 +12582,6 @@ export type StopAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13593,18 +12612,15 @@ export type GetAgentRunnerDiffQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 	/**
 	 * @description Replace binary file contents with a placeholder, keeping the file headers.
-	 * @type boolean | undefined
 	 */
 	strip_binary?: boolean | undefined;
 };
@@ -13647,7 +12663,6 @@ export type ArchiveAgentRunnerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13682,25 +12697,21 @@ export type AgentRunnerPullRequestStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -13710,7 +12721,6 @@ export type AgentRunnerPullRequestStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -13718,7 +12728,6 @@ export type AgentRunnerPullRequestStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -13731,19 +12740,16 @@ export type AgentRunnerPullRequestStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -13766,7 +12772,6 @@ export type AgentRunnerPullRequestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13806,25 +12811,21 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	parent_agent_runner_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -13834,7 +12835,6 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	pr_branch?: string | undefined;
 	/**
 	 * @description One of `open`, `draft`, `merged` or `closed`.
-	 * @type string | undefined
 	 */
 	pr_state?: string | undefined;
 	pr_number?: number | undefined;
@@ -13842,7 +12842,6 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	pr_error?: string | undefined;
 	/**
 	 * @description What the agent is working on in the active session.
-	 * @type string | undefined
 	 */
 	current_task?: string | undefined;
 	result_diff?: string | undefined;
@@ -13855,19 +12854,16 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	active_session_created_at?: string | undefined;
 	/**
 	 * @description Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
-	 * @type boolean | undefined
 	 */
 	has_result_diff?: boolean | undefined;
 	latest_session_deploy_id?: string | undefined;
 	latest_session_deploy_url?: string | undefined;
 	/**
 	 * @description State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
-	 * @type string | undefined
 	 */
 	preview_state?: string | undefined;
 	user?:
@@ -13890,7 +12886,6 @@ export type AgentRunnerCommitToBranchStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -13920,43 +12915,38 @@ export type ListAgentRunnerSessionsPath = {
 	agent_runner_id: string;
 };
 
-export const listAgentRunnerSessionsOrderBy = {
+export const listAgentRunnerSessionsOrderByEnum = {
 	asc: "asc",
 	desc: "desc",
 } as const;
 
-export type ListAgentRunnerSessionsOrderByKey =
-	(typeof listAgentRunnerSessionsOrderBy)[keyof typeof listAgentRunnerSessionsOrderBy];
+export type ListAgentRunnerSessionsOrderByEnumKey =
+	(typeof listAgentRunnerSessionsOrderByEnum)[keyof typeof listAgentRunnerSessionsOrderByEnum];
 
 export type ListAgentRunnerSessionsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 	/**
 	 * @description Only sessions in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description Unix timestamp. Only sessions created at or after this time.
-	 * @type integer | undefined
 	 */
 	from?: number | undefined;
 	/**
 	 * @description Unix timestamp. Only sessions created before this time.
-	 * @type integer | undefined
 	 */
 	to?: number | undefined;
-	order_by?: ListAgentRunnerSessionsOrderByKey | undefined;
+	order_by?: ListAgentRunnerSessionsOrderByEnumKey | undefined;
 };
 
 export type ListAgentRunnerSessionsStatus200 = {
@@ -13965,32 +12955,27 @@ export type ListAgentRunnerSessionsStatus200 = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -14003,7 +12988,6 @@ export type ListAgentRunnerSessionsStatus200 = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -14011,7 +12995,6 @@ export type ListAgentRunnerSessionsStatus200 = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -14024,36 +13007,30 @@ export type ListAgentRunnerSessionsStatus200 = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -14082,7 +13059,6 @@ export type ListAgentRunnerSessionsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14112,22 +13088,18 @@ export type CreateAgentRunnerSessionPath = {
 export type CreateAgentRunnerSessionQuery = {
 	/**
 	 * @description Use the request body instead.
-	 * @type string | undefined
 	 */
 	prompt?: string | undefined;
 	/**
 	 * @description Use the request body instead.
-	 * @type string | undefined
 	 */
 	agent?: string | undefined;
 	/**
 	 * @description Use the request body instead.
-	 * @type string | undefined
 	 */
 	model?: string | undefined;
 	/**
 	 * @description Use the request body instead.
-	 * @type array | undefined
 	 */
 	file_keys?: string[] | undefined;
 };
@@ -14138,32 +13110,27 @@ export type CreateAgentRunnerSessionStatus200 = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -14176,7 +13143,6 @@ export type CreateAgentRunnerSessionStatus200 = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -14184,7 +13150,6 @@ export type CreateAgentRunnerSessionStatus200 = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -14197,36 +13162,30 @@ export type CreateAgentRunnerSessionStatus200 = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -14255,14 +13214,12 @@ export type CreateAgentRunnerSessionStatus400 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14271,14 +13228,12 @@ export type CreateAgentRunnerSessionStatus403 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14287,14 +13242,12 @@ export type CreateAgentRunnerSessionStatus404 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14303,14 +13256,12 @@ export type CreateAgentRunnerSessionStatus409 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14319,14 +13270,12 @@ export type CreateAgentRunnerSessionStatus422 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14335,14 +13284,12 @@ export type CreateAgentRunnerSessionStatus429 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14351,7 +13298,6 @@ export type CreateAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14369,18 +13315,15 @@ export type CreateAgentRunnerSessionBody =
 	| {
 			/**
 			 * @description What the agent should do. Required.
-			 * @type string | undefined
 			 */
 			prompt?: string | undefined;
 			agent?: string | undefined;
 			/**
 			 * @description Model for the agent to use. Omit to let Netlify choose.
-			 * @type string | undefined
 			 */
 			model?: string | undefined;
 			/**
 			 * @description `normal` (the default) changes code; `ask` answers questions without changing code.
-			 * @type string | undefined
 			 */
 			mode?: CreateAgentRunnerSessionRequestModeEnumKey | undefined;
 	  }
@@ -14420,32 +13363,27 @@ export type GetAgentRunnerSessionStatus200 = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -14458,7 +13396,6 @@ export type GetAgentRunnerSessionStatus200 = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -14466,7 +13403,6 @@ export type GetAgentRunnerSessionStatus200 = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -14479,36 +13415,30 @@ export type GetAgentRunnerSessionStatus200 = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -14537,7 +13467,6 @@ export type GetAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14575,32 +13504,27 @@ export type UpdateAgentRunnerSessionStatus200 = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -14613,7 +13537,6 @@ export type UpdateAgentRunnerSessionStatus200 = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -14621,7 +13544,6 @@ export type UpdateAgentRunnerSessionStatus200 = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -14634,36 +13556,30 @@ export type UpdateAgentRunnerSessionStatus200 = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -14692,7 +13608,6 @@ export type UpdateAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14726,7 +13641,6 @@ export type DeleteAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14760,7 +13674,6 @@ export type StopAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14794,32 +13707,27 @@ export type AnswerAgentRunnerSessionStatus200 = {
 	dev_server_id?: string | undefined;
 	/**
 	 * @description One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	/**
 	 * @description When the session paused waiting on an interaction. Null once it resumes.
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	paused_at?: string | undefined;
 	title?: string | undefined;
@@ -14832,7 +13740,6 @@ export type AnswerAgentRunnerSessionStatus200 = {
 		| undefined;
 	/**
 	 * @description The agent's summary of what it did.
-	 * @type string | undefined
 	 */
 	result?: string | undefined;
 	result_diff?: string | undefined;
@@ -14840,7 +13747,6 @@ export type AnswerAgentRunnerSessionStatus200 = {
 	deploy_id?: string | undefined;
 	/**
 	 * @description URL of the session's deploy preview.
-	 * @type string | undefined
 	 */
 	deploy_url?: string | undefined;
 	duration?: number | undefined;
@@ -14853,36 +13759,30 @@ export type AnswerAgentRunnerSessionStatus200 = {
 				total_tokens?: number | undefined;
 				/**
 				 * @description Credits the session used.
-				 * @type number | undefined
 				 */
 				total_credits_cost?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
-	 * @type object | undefined
 	 */
 	interactions?:
 		| {
 				[key: string]: {
 					/**
 					 * @description One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
-					 * @type string | undefined
 					 */
 					type?: string | undefined;
 					/**
 					 * @description One of `pending`, `answered` or `skipped`.
-					 * @type string | undefined
 					 */
 					status?: string | undefined;
 					/**
 					 * @description For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
-					 * @type unknown | undefined
 					 */
 					payload?: unknown | undefined;
 					/**
 					 * @description Answers aligned to `payload`; null entries were skipped.
-					 * @type array | undefined
 					 */
 					response?: unknown[] | undefined;
 				};
@@ -14911,14 +13811,12 @@ export type AnswerAgentRunnerSessionStatus400 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14927,14 +13825,12 @@ export type AnswerAgentRunnerSessionStatus422 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14943,14 +13839,12 @@ export type AnswerAgentRunnerSessionStatus429 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
 } & {
 	/**
 	 * @description Machine-readable reason. Each operation lists the codes it can return.
-	 * @type string | undefined
 	 */
 	error_code?: string | undefined;
 };
@@ -14959,7 +13853,6 @@ export type AnswerAgentRunnerSessionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -14968,22 +13861,18 @@ export type AnswerAgentRunnerSessionStatusDefault = {
 export type AnswerAgentRunnerSessionBody = {
 	/**
 	 * @description Key of the pending interaction in the session's `interactions`.
-	 * @type string
 	 */
 	refId: string;
 	/**
 	 * @description One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.
-	 * @type array | undefined
 	 */
 	response?: unknown[] | undefined;
 	/**
 	 * @description Skip the whole interaction instead of answering it.
-	 * @type boolean | undefined
 	 */
 	skipped?: boolean | undefined;
 	/**
 	 * @description Instruction for the agent when skipping.
-	 * @type string | undefined
 	 */
 	instruction?: string | undefined;
 };
@@ -15017,13 +13906,11 @@ export type ListFormSubmissionQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -15033,7 +13920,6 @@ export type ListFormSubmissionStatus200 = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	number?: number | undefined;
 	email?: string | undefined;
@@ -15047,7 +13933,6 @@ export type ListFormSubmissionStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	site_url?: string | undefined;
@@ -15057,7 +13942,6 @@ export type ListFormSubmissionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15090,7 +13974,6 @@ export type DeleteSubmissionStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15131,13 +14014,11 @@ export type ListServiceInstancesForSiteStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 }[];
@@ -15146,7 +14027,6 @@ export type ListServiceInstancesForSiteStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15188,13 +14068,11 @@ export type CreateServiceInstanceStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -15203,7 +14081,6 @@ export type CreateServiceInstanceStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15248,13 +14125,11 @@ export type ShowServiceInstanceStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -15263,7 +14138,6 @@ export type ShowServiceInstanceStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15298,7 +14172,6 @@ export type UpdateServiceInstanceStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15335,7 +14208,6 @@ export type DeleteServiceInstanceStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15362,12 +14234,10 @@ export type GetIdentityUserPath = {
 	site_id: string;
 	/**
 	 * @description The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.
-	 * @type string
 	 */
 	identity_id: string;
 	/**
 	 * @description The Identity user's UUID.
-	 * @type string
 	 */
 	user_id: string;
 };
@@ -15380,37 +14250,31 @@ export type GetIdentityUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmed_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	invited_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_sign_in_at?: string | undefined;
 	app_metadata?:
@@ -15423,13 +14287,11 @@ export type GetIdentityUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -15438,7 +14300,6 @@ export type GetIdentityUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15465,7 +14326,6 @@ export type LookupIdentityUserPath = {
 	site_id: string;
 	/**
 	 * @description The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.
-	 * @type string
 	 */
 	identity_id: string;
 };
@@ -15478,37 +14338,31 @@ export type LookupIdentityUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmed_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	invited_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_sign_in_at?: string | undefined;
 	app_metadata?:
@@ -15521,13 +14375,11 @@ export type LookupIdentityUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -15536,7 +14388,6 @@ export type LookupIdentityUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15582,13 +14433,11 @@ export type GetServicesStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 }[];
@@ -15597,7 +14446,6 @@ export type GetServicesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15639,13 +14487,11 @@ export type ShowServiceStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -15654,7 +14500,6 @@ export type ShowServiceStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15687,7 +14532,6 @@ export type ShowServiceManifestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15720,19 +14564,16 @@ export type GetCurrentUserStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	site_count?: number | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	last_login?: string | undefined;
 	login_providers?: string[] | undefined;
@@ -15747,7 +14588,6 @@ export type GetCurrentUserStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15784,19 +14624,16 @@ export type CreateSplitTestStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 };
@@ -15805,7 +14642,6 @@ export type CreateSplitTestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15846,19 +14682,16 @@ export type GetSplitTestsStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 }[];
@@ -15867,7 +14700,6 @@ export type GetSplitTestsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15905,19 +14737,16 @@ export type UpdateSplitTestStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 };
@@ -15926,7 +14755,6 @@ export type UpdateSplitTestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -15968,19 +14796,16 @@ export type GetSplitTestStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	unpublished_at?: string | undefined;
 };
@@ -15989,7 +14814,6 @@ export type GetSplitTestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16023,7 +14847,6 @@ export type EnableSplitTestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16057,7 +14880,6 @@ export type DisableSplitTestStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16089,13 +14911,11 @@ export type CreateDnsZoneStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -16107,13 +14927,11 @@ export type CreateDnsZoneStatus201 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -16137,7 +14955,6 @@ export type CreateDnsZoneStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16179,13 +14996,11 @@ export type GetDnsZonesStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -16197,13 +15012,11 @@ export type GetDnsZonesStatus200 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -16227,7 +15040,6 @@ export type GetDnsZonesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16263,13 +15075,11 @@ export type GetDnsZoneStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -16281,13 +15091,11 @@ export type GetDnsZoneStatus200 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -16311,7 +15119,6 @@ export type GetDnsZoneStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16344,7 +15151,6 @@ export type DeleteDnsZoneStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16374,17 +15180,14 @@ export type TransferDnsZonePath = {
 export type TransferDnsZoneQuery = {
 	/**
 	 * @description the account of the dns zone
-	 * @type string
 	 */
 	account_id: string;
 	/**
 	 * @description the account you want to transfer the dns zone to
-	 * @type string
 	 */
 	transfer_account_id: string;
 	/**
 	 * @description the user you want to transfer the dns zone to
-	 * @type string
 	 */
 	transfer_user_id: string;
 };
@@ -16398,13 +15201,11 @@ export type TransferDnsZoneStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	records?:
@@ -16416,13 +15217,11 @@ export type TransferDnsZoneStatus200 = {
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				ttl?: number | undefined;
 				/**
 				 * @description
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				priority?: number | undefined;
 				dns_zone_id?: string | undefined;
@@ -16446,7 +15245,6 @@ export type TransferDnsZoneStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16481,13 +15279,11 @@ export type GetDnsRecordsStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	dns_zone_id?: string | undefined;
@@ -16501,7 +15297,6 @@ export type GetDnsRecordsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16536,13 +15331,11 @@ export type CreateDnsRecordStatus201 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	dns_zone_id?: string | undefined;
@@ -16556,7 +15349,6 @@ export type CreateDnsRecordStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16569,31 +15361,26 @@ export type CreateDnsRecordBody = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	weight?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	port?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	flag?: number | undefined;
 	tag?: string | undefined;
@@ -16629,13 +15416,11 @@ export type GetIndividualDnsRecordStatus200 = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	dns_zone_id?: string | undefined;
@@ -16649,7 +15434,6 @@ export type GetIndividualDnsRecordStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16683,7 +15467,6 @@ export type DeleteDnsRecordStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16714,13 +15497,11 @@ export type ListSiteDevServersQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	per_page?: number | undefined;
 };
@@ -16734,37 +15515,31 @@ export type ListSiteDevServersStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -16774,7 +15549,6 @@ export type ListSiteDevServersStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16814,37 +15588,31 @@ export type CreateSiteDevServerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -16854,7 +15622,6 @@ export type CreateSiteDevServerStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16891,7 +15658,6 @@ export type DeleteSiteDevServersStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -16928,37 +15694,31 @@ export type GetSiteDevServerStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -16994,37 +15754,31 @@ export type MarkDevServerActivityStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -17060,37 +15814,31 @@ export type UpdateDevServerStateStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	starting_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	error_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	live_at?: string | undefined;
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	done_at?: string | undefined;
 	title?: string | undefined;
@@ -17152,7 +15900,6 @@ export type ListSiteDevServerHooksStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	type?: ListSiteDevServerHooksStatus200TypeEnumKey | undefined;
@@ -17162,7 +15909,6 @@ export type ListSiteDevServerHooksStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17206,7 +15952,6 @@ export type CreateSiteDevServerHookStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	type?: CreateSiteDevServerHookStatus201TypeEnumKey | undefined;
@@ -17216,7 +15961,6 @@ export type CreateSiteDevServerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17275,7 +16019,6 @@ export type GetSiteDevServerHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	type?: GetSiteDevServerHookStatus200TypeEnumKey | undefined;
@@ -17285,7 +16028,6 @@ export type GetSiteDevServerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17319,7 +16061,6 @@ export type UpdateSiteDevServerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17367,7 +16108,6 @@ export type DeleteSiteDevServerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17406,7 +16146,6 @@ export type ListSiteAgentRunnerHooksStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 }[];
@@ -17415,7 +16154,6 @@ export type ListSiteAgentRunnerHooksStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17454,7 +16192,6 @@ export type CreateSiteAgentRunnerHookStatus201 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 } & {
@@ -17465,7 +16202,6 @@ export type CreateSiteAgentRunnerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17512,7 +16248,6 @@ export type GetSiteAgentRunnerHookStatus200 = {
 	/**
 	 * @description
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 };
@@ -17521,7 +16256,6 @@ export type GetSiteAgentRunnerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17555,7 +16289,6 @@ export type UpdateSiteAgentRunnerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17596,7 +16329,6 @@ export type DeleteSiteAgentRunnerHookStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17635,7 +16367,6 @@ export type GetAIGatewayProvidersStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17661,7 +16392,6 @@ export type GetAIGatewayProvidersResponse = GetAIGatewayProvidersStatus200;
 export type GetAIGatewayTokenPath = {
 	/**
 	 * @description The site ID
-	 * @type string
 	 */
 	site_id: string;
 };
@@ -17669,19 +16399,16 @@ export type GetAIGatewayTokenPath = {
 export type GetAIGatewayTokenStatus200 = {
 	/**
 	 * @description The AI Gateway authentication token
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 	/**
 	 * @description AI gateway base url
-	 * @type string | undefined
 	 */
 	url?: string | undefined;
 	/**
 	 * @description Unix timestamp when the token expires
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	expires_at?: number | undefined;
 };
@@ -17692,7 +16419,6 @@ export type GetAIGatewayTokenStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17719,7 +16445,6 @@ export type GetAIGatewayTokenResponse = GetAIGatewayTokenStatus200;
 export type GetAccountAIGatewayTokenPath = {
 	/**
 	 * @description The account ID
-	 * @type string
 	 */
 	account_id: string;
 };
@@ -17727,19 +16452,16 @@ export type GetAccountAIGatewayTokenPath = {
 export type GetAccountAIGatewayTokenStatus200 = {
 	/**
 	 * @description The AI Gateway authentication token
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 	/**
 	 * @description AI gateway base url
-	 * @type string | undefined
 	 */
 	url?: string | undefined;
 	/**
 	 * @description Unix timestamp when the token expires
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	expires_at?: number | undefined;
 };
@@ -17750,7 +16472,6 @@ export type GetAccountAIGatewayTokenStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17780,24 +16501,20 @@ export type CreateSiteDatabasePath = {
 
 /**
  * @description Response containing the database connection string
- * @type object
  */
 export type CreateSiteDatabaseStatus200 = {
 	/**
 	 * @description The connection string for the database
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 };
 
 /**
  * @description Response containing the database connection string
- * @type object
  */
 export type CreateSiteDatabaseStatus201 = {
 	/**
 	 * @description The connection string for the database
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 };
@@ -17806,7 +16523,6 @@ export type CreateSiteDatabaseStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17814,13 +16530,11 @@ export type CreateSiteDatabaseStatusDefault = {
 
 /**
  * @description Request body for creating a database
- * @type object | undefined
  */
 export type CreateSiteDatabaseBody =
 	| {
 			/**
 			 * @description The region where the database should be created. Defaults to the site's functions region if not specified.
-			 * @type string | undefined
 			 */
 			region?: string | undefined;
 	  }
@@ -17848,29 +16562,27 @@ export type GetSiteDatabasePath = {
 	site_id: string;
 };
 
-export const getSiteDatabaseRole = {
+export const getSiteDatabaseRoleEnum = {
 	netlifydb_owner: "netlifydb_owner",
 	netlifydb_readonly: "netlifydb_readonly",
 } as const;
 
-export type GetSiteDatabaseRoleKey = (typeof getSiteDatabaseRole)[keyof typeof getSiteDatabaseRole];
+export type GetSiteDatabaseRoleEnumKey =
+	(typeof getSiteDatabaseRoleEnum)[keyof typeof getSiteDatabaseRoleEnum];
 
 export type GetSiteDatabaseQuery = {
 	/**
 	 * @description The database role to use for the connection string. Defaults to netlifydb_owner if not specified.
-	 * @type string | undefined
 	 */
-	role?: GetSiteDatabaseRoleKey | undefined;
+	role?: GetSiteDatabaseRoleEnumKey | undefined;
 };
 
 /**
  * @description Response containing the database connection string
- * @type object
  */
 export type GetSiteDatabaseStatus200 = {
 	/**
 	 * @description The connection string for the database
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 };
@@ -17879,7 +16591,6 @@ export type GetSiteDatabaseStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17912,7 +16623,6 @@ export type DeleteSiteDatabaseStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17941,17 +16651,14 @@ export type CreateSiteDatabaseBranchPath = {
 
 /**
  * @description Response containing the database branch connection string
- * @type object
  */
 export type CreateSiteDatabaseBranchStatus200 = {
 	/**
 	 * @description The connection string for the database branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -17962,17 +16669,14 @@ export type CreateSiteDatabaseBranchStatus200 = {
 
 /**
  * @description Response containing the database branch connection string
- * @type object
  */
 export type CreateSiteDatabaseBranchStatus201 = {
 	/**
 	 * @description The connection string for the database branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -17985,7 +16689,6 @@ export type CreateSiteDatabaseBranchStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -17993,22 +16696,18 @@ export type CreateSiteDatabaseBranchStatusDefault = {
 
 /**
  * @description Request body for creating a database branch
- * @type object
  */
 export type CreateSiteDatabaseBranchBody = {
 	/**
 	 * @description The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.
-	 * @type string | undefined
 	 */
 	parent_branch_id?: string | undefined;
 	/**
 	 * @description The branch identifier
-	 * @type string
 	 */
 	branch_id: string;
 	/**
 	 * @description Arbitrary metadata to associate with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -18062,72 +16761,60 @@ export type ListSiteDatabaseBranchesStatus200BranchesComputeCurrentStateEnumKey 
 
 /**
  * @description Response containing a list of database branches
- * @type object
  */
 export type ListSiteDatabaseBranchesStatus200 = {
 	/**
 	 * @description List of database branches
-	 * @type array | undefined
 	 */
 	branches?:
 		| {
 				/**
 				 * @description The branch identifier
-				 * @type string | undefined
 				 */
 				branch_id?: string | undefined;
 				/**
 				 * @description The branch name
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The connection string for the branch
-				 * @type string | undefined
 				 */
 				connection_string?: string | undefined;
 				/**
 				 * @description The current state of the branch
-				 * @type string | undefined
 				 */
 				state?: ListSiteDatabaseBranchesStatus200BranchesStateEnumKey | undefined;
 				/**
 				 * @description The logical size of the branch in bytes
 				 *
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				logical_size_bytes?: number | undefined;
 				/**
 				 * @description When the branch was created
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description When the branch was last updated
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				updated_at?: string | undefined;
 				/**
 				 * @description When the branch was last active
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				last_active_at?: string | undefined;
 				/**
 				 * @description Compute endpoint status for a branch
-				 * @type object | undefined
 				 */
 				compute?:
 					| {
 							/**
 							 * @description The current state of the compute endpoint
-							 * @type string | undefined
 							 */
 							current_state?:
 								| ListSiteDatabaseBranchesStatus200BranchesComputeCurrentStateEnumKey
@@ -18136,35 +16823,30 @@ export type ListSiteDatabaseBranchesStatus200 = {
 							 * @description Minimum compute units for autoscaling
 							 *
 							 * Format: `double`
-							 * @type number | undefined
 							 */
 							autoscaling_limit_min_cu?: number | undefined;
 							/**
 							 * @description Maximum compute units for autoscaling
 							 *
 							 * Format: `double`
-							 * @type number | undefined
 							 */
 							autoscaling_limit_max_cu?: number | undefined;
 							/**
 							 * @description Seconds of inactivity before the compute endpoint is suspended
 							 *
 							 * Format: `int64`
-							 * @type integer | undefined
 							 */
 							suspend_timeout_seconds?: number | undefined;
 							/**
 							 * @description When the compute endpoint was last active
 							 *
 							 * Format: `dateTime`
-							 * @type string | undefined
 							 */
 							last_active?: string | undefined;
 					  }
 					| undefined;
 				/**
 				 * @description Metadata associated with the branch
-				 * @type object | undefined
 				 */
 				metadata?:
 					| {
@@ -18179,7 +16861,6 @@ export type ListSiteDatabaseBranchesStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18206,40 +16887,35 @@ export type GetSiteDatabaseBranchPath = {
 	site_id: string;
 	/**
 	 * @description The branch ID
-	 * @type string
 	 */
 	branch_id: string;
 };
 
-export const getSiteDatabaseBranchRole = {
+export const getSiteDatabaseBranchRoleEnum = {
 	netlifydb_owner: "netlifydb_owner",
 	netlifydb_readonly: "netlifydb_readonly",
 } as const;
 
-export type GetSiteDatabaseBranchRoleKey =
-	(typeof getSiteDatabaseBranchRole)[keyof typeof getSiteDatabaseBranchRole];
+export type GetSiteDatabaseBranchRoleEnumKey =
+	(typeof getSiteDatabaseBranchRoleEnum)[keyof typeof getSiteDatabaseBranchRoleEnum];
 
 export type GetSiteDatabaseBranchQuery = {
 	/**
 	 * @description The database role to use for the connection string. Defaults to netlifydb_owner if not specified.
-	 * @type string | undefined
 	 */
-	role?: GetSiteDatabaseBranchRoleKey | undefined;
+	role?: GetSiteDatabaseBranchRoleEnumKey | undefined;
 };
 
 /**
  * @description Response containing the database branch connection string
- * @type object
  */
 export type GetSiteDatabaseBranchStatus200 = {
 	/**
 	 * @description The connection string for the database branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -18254,7 +16930,6 @@ export type GetSiteDatabaseBranchStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18282,7 +16957,6 @@ export type DeleteSiteDatabaseBranchPath = {
 	site_id: string;
 	/**
 	 * @description The branch ID
-	 * @type string
 	 */
 	branch_id: string;
 };
@@ -18293,7 +16967,6 @@ export type DeleteSiteDatabaseBranchStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18320,50 +16993,43 @@ export type ResetSiteDatabaseBranchPath = {
 	site_id: string;
 	/**
 	 * @description The branch ID to reset
-	 * @type string
 	 */
 	branch_id: string;
 };
 
-export const resetSiteDatabaseBranchRole = {
+export const resetSiteDatabaseBranchRoleEnum = {
 	netlifydb_owner: "netlifydb_owner",
 	netlifydb_readonly: "netlifydb_readonly",
 } as const;
 
-export type ResetSiteDatabaseBranchRoleKey =
-	(typeof resetSiteDatabaseBranchRole)[keyof typeof resetSiteDatabaseBranchRole];
+export type ResetSiteDatabaseBranchRoleEnumKey =
+	(typeof resetSiteDatabaseBranchRoleEnum)[keyof typeof resetSiteDatabaseBranchRoleEnum];
 
 export type ResetSiteDatabaseBranchQuery = {
 	/**
 	 * @description If true, resets the branch even when it is already in sync with the source.
-	 * @type boolean | undefined
 	 */
 	force?: boolean | undefined;
 	/**
 	 * @description The database role to use for the returned connection string. Defaults to netlifydb_owner if not specified.
-	 * @type string | undefined
 	 */
-	role?: ResetSiteDatabaseBranchRoleKey | undefined;
+	role?: ResetSiteDatabaseBranchRoleEnumKey | undefined;
 };
 
 /**
  * @description Response for a database branch reset
- * @type object
  */
 export type ResetSiteDatabaseBranchStatus200 = {
 	/**
 	 * @description Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.
-	 * @type boolean | undefined
 	 */
 	reset?: boolean | undefined;
 	/**
 	 * @description The connection string for the reset (or unchanged) branch
-	 * @type string | undefined
 	 */
 	connection_string?: string | undefined;
 	/**
 	 * @description Metadata associated with the branch
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -18380,7 +17046,6 @@ export type ResetSiteDatabaseBranchStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18388,13 +17053,11 @@ export type ResetSiteDatabaseBranchStatusDefault = {
 
 /**
  * @description Request body for resetting a database branch
- * @type object | undefined
  */
 export type ResetSiteDatabaseBranchBody =
 	| {
 			/**
 			 * @description The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.
-			 * @type string | undefined
 			 */
 			source_branch_id?: string | undefined;
 	  }
@@ -18423,35 +17086,30 @@ export type SetSiteDatabaseBranchComputeSettingsPath = {
 	site_id: string;
 	/**
 	 * @description The branch ID
-	 * @type string
 	 */
 	branch_id: string;
 };
 
 /**
  * @description Compute settings for a database or branch
- * @type object
  */
 export type SetSiteDatabaseBranchComputeSettingsStatus200 = {
 	/**
 	 * @description Minimum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	min_cu?: number | undefined;
 	/**
 	 * @description Maximum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	max_cu?: number | undefined;
 	/**
 	 * @description Seconds of inactivity before suspension
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: number | undefined;
 };
@@ -18462,7 +17120,6 @@ export type SetSiteDatabaseBranchComputeSettingsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18470,7 +17127,6 @@ export type SetSiteDatabaseBranchComputeSettingsStatusDefault = {
 
 /**
  * @description Request body for setting compute settings. All fields are optional; only provided fields are updated.
- * @type object
  */
 export type SetSiteDatabaseBranchComputeSettingsBody = {
 	/**
@@ -18479,7 +17135,6 @@ export type SetSiteDatabaseBranchComputeSettingsBody = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	min_cu?: (number | null) | undefined;
 	/**
@@ -18488,7 +17143,6 @@ export type SetSiteDatabaseBranchComputeSettingsBody = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	max_cu?: (number | null) | undefined;
 	/**
@@ -18496,7 +17150,6 @@ export type SetSiteDatabaseBranchComputeSettingsBody = {
 	 *
 	 * Format: `int64`
 	 * @minimum -1
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: (number | null) | undefined;
 };
@@ -18526,28 +17179,24 @@ export type SetSiteDatabaseComputeSettingsPath = {
 
 /**
  * @description Compute settings for a database or branch
- * @type object
  */
 export type SetSiteDatabaseComputeSettingsStatus200 = {
 	/**
 	 * @description Minimum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	min_cu?: number | undefined;
 	/**
 	 * @description Maximum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	max_cu?: number | undefined;
 	/**
 	 * @description Seconds of inactivity before suspension
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: number | undefined;
 };
@@ -18558,7 +17207,6 @@ export type SetSiteDatabaseComputeSettingsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18566,7 +17214,6 @@ export type SetSiteDatabaseComputeSettingsStatusDefault = {
 
 /**
  * @description Request body for setting compute settings. All fields are optional; only provided fields are updated.
- * @type object
  */
 export type SetSiteDatabaseComputeSettingsBody = {
 	/**
@@ -18575,7 +17222,6 @@ export type SetSiteDatabaseComputeSettingsBody = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	min_cu?: (number | null) | undefined;
 	/**
@@ -18584,7 +17230,6 @@ export type SetSiteDatabaseComputeSettingsBody = {
 	 * Format: `double`
 	 * @minimum 0.25
 	 * @maximum 16
-	 * @type number | undefined
 	 */
 	max_cu?: (number | null) | undefined;
 	/**
@@ -18592,7 +17237,6 @@ export type SetSiteDatabaseComputeSettingsBody = {
 	 *
 	 * Format: `int64`
 	 * @minimum -1
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: (number | null) | undefined;
 };
@@ -18621,28 +17265,24 @@ export type GetSiteDatabaseComputeSettingsPath = {
 
 /**
  * @description Compute settings for a database or branch
- * @type object
  */
 export type GetSiteDatabaseComputeSettingsStatus200 = {
 	/**
 	 * @description Minimum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	min_cu?: number | undefined;
 	/**
 	 * @description Maximum compute units
 	 *
 	 * Format: `double`
-	 * @type number | undefined
 	 */
 	max_cu?: number | undefined;
 	/**
 	 * @description Seconds of inactivity before suspension
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	sleep_timeout_seconds?: number | undefined;
 };
@@ -18653,7 +17293,6 @@ export type GetSiteDatabaseComputeSettingsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18689,7 +17328,6 @@ export type ClearSiteDatabaseComputeSettingsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18720,19 +17358,16 @@ export type ListSiteDatabaseMigrationsPath = {
 export type ListSiteDatabaseMigrationsQuery = {
 	/**
 	 * @description The branch ID to list migrations for. Defaults to "production" if not specified.
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 };
 
 /**
  * @description Response containing the list of migrations for a branch
- * @type object
  */
 export type ListSiteDatabaseMigrationsStatus200 = {
 	/**
 	 * @description List of migrations
-	 * @type array | undefined
 	 */
 	migrations?:
 		| {
@@ -18740,22 +17375,18 @@ export type ListSiteDatabaseMigrationsStatus200 = {
 				 * @description The migration version number
 				 *
 				 * Format: `int64`
-				 * @type integer | undefined
 				 */
 				version?: number | undefined;
 				/**
 				 * @description The migration name
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The path to the migration file in the deploy bundle
-				 * @type string | undefined
 				 */
 				path?: string | undefined;
 				/**
 				 * @description Whether this migration has been applied to the branch
-				 * @type boolean | undefined
 				 */
 				applied?: boolean | undefined;
 		  }[]
@@ -18770,7 +17401,6 @@ export type ListSiteDatabaseMigrationsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18799,7 +17429,6 @@ export type GetSiteDatabaseMigrationPath = {
 	site_id: string;
 	/**
 	 * @description The migration name
-	 * @type string
 	 */
 	name: string;
 };
@@ -18807,36 +17436,30 @@ export type GetSiteDatabaseMigrationPath = {
 export type GetSiteDatabaseMigrationQuery = {
 	/**
 	 * @description The branch ID to look up the migration on. Defaults to the currently published deploy's branch.
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 };
 
 /**
  * @description A migration with its file contents
- * @type object
  */
 export type GetSiteDatabaseMigrationStatus200 = {
 	/**
 	 * @description The migration version number
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	version?: number | undefined;
 	/**
 	 * @description The migration name
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The path to the migration file in the deploy bundle
-	 * @type string | undefined
 	 */
 	path?: string | undefined;
 	/**
 	 * @description The raw contents of the migration file
-	 * @type string | undefined
 	 */
 	content?: string | undefined;
 };
@@ -18849,7 +17472,6 @@ export type GetSiteDatabaseMigrationStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18878,7 +17500,6 @@ export type RunSiteDatabaseMigrationsPath = {
 	site_id: string;
 	/**
 	 * @description The deploy ID to run migrations for
-	 * @type string
 	 */
 	deploy_id: string;
 };
@@ -18893,7 +17514,6 @@ export type RunSiteDatabaseMigrationsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -18901,13 +17521,11 @@ export type RunSiteDatabaseMigrationsStatusDefault = {
 
 /**
  * @description Request body for running database migrations
- * @type object | undefined
  */
 export type RunSiteDatabaseMigrationsBody =
 	| {
 			/**
 			 * @description If true, validates migrations without applying them.
-			 * @type boolean | undefined
 			 */
 			dry_run?: boolean | undefined;
 	  }
@@ -18938,54 +17556,45 @@ export type CreateSiteDatabaseSnapshotPath = {
 
 /**
  * @description A point-in-time snapshot of a database branch
- * @type object
  */
 export type CreateSiteDatabaseSnapshotStatus201 = {
 	/**
 	 * @description The unique identifier of the snapshot
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The ID of the branch that was snapshotted
-	 * @type string | undefined
 	 */
 	source_branch_id?: string | undefined;
 	/**
 	 * @description Whether this snapshot was manually created
-	 * @type boolean | undefined
 	 */
 	manual?: boolean | undefined;
 	/**
 	 * @description When the snapshot was created
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description When the snapshot expires
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	expires_at?: string | undefined;
 	/**
 	 * @description The point-in-time timestamp of the snapshot
 	 *
 	 * Format: `dateTime`
-	 * @type string | undefined
 	 */
 	timestamp?: string | undefined;
 	/**
 	 * @description Metadata associated with a snapshot
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
 				/**
 				 * @description Deploy information associated with the snapshot
-				 * @type object | undefined
 				 */
 				deploy?:
 					| {
@@ -18994,7 +17603,6 @@ export type CreateSiteDatabaseSnapshotStatus201 = {
 					| undefined;
 				/**
 				 * @description The source that created the snapshot
-				 * @type string | undefined
 				 */
 				source?: string | undefined;
 		  }
@@ -19005,7 +17613,6 @@ export type CreateSiteDatabaseSnapshotStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -19013,29 +17620,24 @@ export type CreateSiteDatabaseSnapshotStatusDefault = {
 
 /**
  * @description Request body for creating a database snapshot
- * @type object | undefined
  */
 export type CreateSiteDatabaseSnapshotBody =
 	| {
 			/**
 			 * @description The ID of the branch to snapshot. Defaults to "production" if not specified.
-			 * @type string | undefined
 			 */
 			branch_id?: string | undefined;
 			/**
 			 * @description A name for the snapshot
-			 * @type string | undefined
 			 */
 			name?: string | undefined;
 			/**
 			 * @description Metadata associated with a snapshot
-			 * @type object | undefined
 			 */
 			metadata?:
 				| {
 						/**
 						 * @description Deploy information associated with the snapshot
-						 * @type object | undefined
 						 */
 						deploy?:
 							| {
@@ -19044,7 +17646,6 @@ export type CreateSiteDatabaseSnapshotBody =
 							| undefined;
 						/**
 						 * @description The source that created the snapshot
-						 * @type string | undefined
 						 */
 						source?: string | undefined;
 				  }
@@ -19075,60 +17676,50 @@ export type ListSiteDatabaseSnapshotsPath = {
 
 /**
  * @description Response containing a list of database snapshots
- * @type object
  */
 export type ListSiteDatabaseSnapshotsStatus200 = {
 	/**
 	 * @description List of database snapshots
-	 * @type array | undefined
 	 */
 	snapshots?:
 		| {
 				/**
 				 * @description The unique identifier of the snapshot
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The ID of the branch that was snapshotted
-				 * @type string | undefined
 				 */
 				source_branch_id?: string | undefined;
 				/**
 				 * @description Whether this snapshot was manually created
-				 * @type boolean | undefined
 				 */
 				manual?: boolean | undefined;
 				/**
 				 * @description When the snapshot was created
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description When the snapshot expires
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				expires_at?: string | undefined;
 				/**
 				 * @description The point-in-time timestamp of the snapshot
 				 *
 				 * Format: `dateTime`
-				 * @type string | undefined
 				 */
 				timestamp?: string | undefined;
 				/**
 				 * @description Metadata associated with a snapshot
-				 * @type object | undefined
 				 */
 				metadata?:
 					| {
 							/**
 							 * @description Deploy information associated with the snapshot
-							 * @type object | undefined
 							 */
 							deploy?:
 								| {
@@ -19137,7 +17728,6 @@ export type ListSiteDatabaseSnapshotsStatus200 = {
 								| undefined;
 							/**
 							 * @description The source that created the snapshot
-							 * @type string | undefined
 							 */
 							source?: string | undefined;
 					  }
@@ -19150,7 +17740,6 @@ export type ListSiteDatabaseSnapshotsStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -19177,7 +17766,6 @@ export type DeleteSiteDatabaseSnapshotPath = {
 	site_id: string;
 	/**
 	 * @description The snapshot ID
-	 * @type string
 	 */
 	snapshot_id: string;
 };
@@ -19188,7 +17776,6 @@ export type DeleteSiteDatabaseSnapshotStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -19215,7 +17802,6 @@ export type RestoreSiteDatabaseSnapshotPath = {
 	site_id: string;
 	/**
 	 * @description The snapshot ID to restore
-	 * @type string
 	 */
 	snapshot_id: string;
 };
@@ -19226,7 +17812,6 @@ export type RestoreSiteDatabaseSnapshotStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
@@ -19234,13 +17819,11 @@ export type RestoreSiteDatabaseSnapshotStatusDefault = {
 
 /**
  * @description Request body for restoring a database snapshot
- * @type object | undefined
  */
 export type RestoreSiteDatabaseSnapshotBody =
 	| {
 			/**
 			 * @description The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.
-			 * @type string | undefined
 			 */
 			branch_id?: string | undefined;
 	  }
@@ -19277,7 +17860,6 @@ export type UpdatePluginStatusDefault = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	message: string;
