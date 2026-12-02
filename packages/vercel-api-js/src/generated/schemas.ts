@@ -1959,6 +1959,15 @@ export const connectCreateConnectorRequestSchema = z
 			events: z.array(z.string()).optional().describe("Default trigger events for this connector."),
 		}),
 	)
+	.refine(
+		(value) =>
+			!z
+				.object({
+					externalId: z.unknown(),
+				})
+				.safeParse(value).success,
+		{ message: "Value must not match the schema" },
+	)
 	.describe(
 		"Create a connector with full provider configuration or with a known service connection method.",
 	);
@@ -2857,8 +2866,8 @@ export const connectEnvironmentSchema = z
 	.union([z.enum(["development", "preview", "production"]), z.string().regex(/^env_/)])
 	.describe("A built-in Vercel environment or a stable custom environment ID.");
 
-export const flagJSONValueSchema: z.ZodType = z
-	.union([
+export const flagJSONValueSchema: z.ZodType = z.union([
+	z.union([
 		z.string(),
 		z.number(),
 		z.array(z.lazy(() => flagJSONValueSchema)),
@@ -2867,8 +2876,9 @@ export const flagJSONValueSchema: z.ZodType = z
 			z.lazy(() => flagJSONValueSchema),
 		),
 		z.union([z.literal(false), z.literal(true)]),
-	])
-	.nullable();
+	]),
+	z.null().nullable(),
+]);
 
 /**
  * This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
@@ -3401,8 +3411,8 @@ export const driveSchema = z
 	})
 	.describe("This object contains information related to a Vercel Sandbox Drive.");
 
-export const globalConfigItemValueSchema: z.ZodType = z
-	.union([
+export const globalConfigItemValueSchema: z.ZodType = z.union([
+	z.union([
 		z.string(),
 		z.number(),
 		z.record(
@@ -3411,8 +3421,9 @@ export const globalConfigItemValueSchema: z.ZodType = z
 		),
 		z.array(z.lazy(() => globalConfigItemValueSchema)),
 		z.union([z.literal(false), z.literal(true)]),
-	])
-	.nullable();
+	]),
+	z.null().nullable(),
+]);
 
 /**
  * The Global Config.
@@ -3424,8 +3435,8 @@ export const globalConfigItemSchema = z
 		edgeConfigId: z.string(),
 		key: z.string(),
 		updatedAt: z.number(),
-		get value(): z.ZodNullable<typeof globalConfigItemValueSchema> {
-			return globalConfigItemValueSchema.nullable();
+		get value(): typeof globalConfigItemValueSchema {
+			return globalConfigItemValueSchema;
 		},
 	})
 	.describe("The Global Config.");
@@ -5940,7 +5951,7 @@ export const userEventSchema = z
 						z.object({
 							beforeSha: z.string().optional(),
 							createdAt: z.number().optional(),
-							customEnvId: z.unknown().nullish(),
+							customEnvId: z.unknown().optional(),
 							customHost: z.string().optional(),
 							eventful: z.union([z.literal(false), z.literal(true)]).optional(),
 							gitComments: z
@@ -5963,7 +5974,7 @@ export const userEventSchema = z
 							linkedProjectId: z.string().optional(),
 							org: z.string(),
 							prId: z.number(),
-							projectId: z.unknown().nullable(),
+							projectId: z.unknown(),
 							provider: z.enum(["github", "github-custom-host", "github-limited"]),
 							repo: z.string(),
 							repoId: z.number(),
@@ -6432,7 +6443,7 @@ export const userEventSchema = z
 						}),
 						z.object({
 							createdAt: z.number().optional(),
-							customEnvId: z.unknown().nullish(),
+							customEnvId: z.unknown().optional(),
 							eventful: z.union([z.literal(false), z.literal(true)]).optional(),
 							gitComments: z
 								.object({
@@ -6456,7 +6467,7 @@ export const userEventSchema = z
 							linkedProjectId: z.string().optional(),
 							owner: z.string(),
 							prId: z.number(),
-							projectId: z.unknown().nullable(),
+							projectId: z.unknown(),
 							provider: z.enum(["cursor-origin"]),
 							repo: z.string(),
 							repoId: z.string(),
@@ -9257,8 +9268,8 @@ export const userEventSchema = z
 					removeVercelRequestHeaders: z.union([z.literal(false), z.literal(true)]),
 				}),
 				z.strictObject({
-					oldPasswordProtection: z
-						.union([
+					oldPasswordProtection: z.union([
+						z.union([
 							z.strictObject({
 								deploymentType: z.enum([
 									"all",
@@ -9273,11 +9284,12 @@ export const userEventSchema = z
 								"preview",
 								"prod_deployment_urls_and_all_previews",
 							]),
-						])
-						.nullable(),
+						]),
+						z.null().nullable(),
+					]),
 					passwordChanged: z.union([z.literal(false), z.literal(true)]).optional(),
-					passwordProtection: z
-						.union([
+					passwordProtection: z.union([
+						z.union([
 							z.strictObject({
 								deploymentType: z.enum([
 									"all",
@@ -9292,8 +9304,9 @@ export const userEventSchema = z
 								"preview",
 								"prod_deployment_urls_and_all_previews",
 							]),
-						])
-						.nullable(),
+						]),
+						z.null().nullable(),
+					]),
 					projectId: z.string().optional(),
 					projectName: z.string().optional(),
 				}),
@@ -9373,8 +9386,8 @@ export const userEventSchema = z
 									}),
 									z.object({
 										type: z.enum(["user"]),
-										via: z
-											.discriminatedUnion("type", [
+										via: z.union([
+											z.discriminatedUnion("type", [
 												z.object({
 													app: z.object({
 														clientId: z
@@ -9398,8 +9411,9 @@ export const userEventSchema = z
 													}),
 													type: z.enum(["integration"]),
 												}),
-											])
-											.nullable(),
+											]),
+											z.null().nullable(),
+										]),
 										user: z.object({
 											id: z.string(),
 										}),
@@ -9539,8 +9553,8 @@ export const userEventSchema = z
 					projectName: z.string(),
 				}),
 				z.strictObject({
-					oldSsoProtection: z
-						.union([
+					oldSsoProtection: z.union([
+						z.union([
 							z.strictObject({
 								april2026SecurityIncidentMigrationAppliedFrom: z
 									.enum([
@@ -9571,12 +9585,13 @@ export const userEventSchema = z
 								"preview",
 								"prod_deployment_urls_and_all_previews",
 							]),
-						])
-						.nullable(),
+						]),
+						z.null().nullable(),
+					]),
 					projectId: z.string().optional(),
 					projectName: z.string().optional(),
-					ssoProtection: z
-						.union([
+					ssoProtection: z.union([
+						z.union([
 							z.strictObject({
 								april2026SecurityIncidentMigrationAppliedFrom: z
 									.enum([
@@ -9607,8 +9622,9 @@ export const userEventSchema = z
 								"preview",
 								"prod_deployment_urls_and_all_previews",
 							]),
-						])
-						.nullable(),
+						]),
+						z.null().nullable(),
+					]),
 				}),
 				z.strictObject({
 					next: z.object({
@@ -9796,7 +9812,7 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					connectionId: z.string().optional(),
-					to: z.enum(["vercel", "workos"]).optional(),
+					to: z.enum(["previous", "vercel"]).optional(),
 					certificateFingerprints: z.array(z.string()).optional(),
 					actorName: z.string().optional(),
 					actorType: z.enum(["admin"]).optional(),
@@ -11474,6 +11490,12 @@ export const userEventSchema = z
 					repository: z.string(),
 				}),
 				z.strictObject({
+					analysisId: z.string(),
+					commitSha: z.string(),
+					organizationId: z.string(),
+					repository: z.string(),
+				}),
+				z.strictObject({
 					protectedProjectCount: z.number(),
 					protectionEnabled: z.union([z.literal(false), z.literal(true)]),
 					vulnerabilities: z.array(z.string()),
@@ -12982,6 +13004,7 @@ export const userEventSchema = z
 				"vercel-ci-repository-github-runners-updated",
 				"vercel-ci-repository-settings-updated",
 				"vercel-ci-run-approved",
+				"vercel-ci-task-analysis-created",
 				"vercel-toolbar",
 				"vpc-peering-connection-accepted",
 				"vpc-peering-connection-deleted",
@@ -13942,6 +13965,7 @@ export const listEventTypeSchema = z
 				"vercel-ci-repository-github-runners-updated",
 				"vercel-ci-repository-settings-updated",
 				"vercel-ci-run-approved",
+				"vercel-ci-task-analysis-created",
 				"vercel-toolbar",
 				"vpc-peering-connection-accepted",
 				"vpc-peering-connection-deleted",
@@ -14794,6 +14818,7 @@ export const listEventTypeSchema = z
 					"vercel-ci-repository-github-runners-updated",
 					"vercel-ci-repository-settings-updated",
 					"vercel-ci-run-approved",
+					"vercel-ci-task-analysis-created",
 					"vercel-toolbar",
 					"vpc-peering-connection-accepted",
 					"vpc-peering-connection-deleted",
@@ -15059,15 +15084,16 @@ export const flagSchema = z.object({
 			description: z.string().optional(),
 			id: z.string(),
 			label: z.string().optional(),
-			value: z
-				.union([
+			value: z.union([
+				z.union([
 					z.string(),
 					z.number(),
 					z.looseObject({}),
 					z.array(z.unknown()),
 					z.union([z.literal(false), z.literal(true)]),
-				])
-				.nullable(),
+				]),
+				z.null().nullable(),
+			]),
 		}),
 	),
 	metadata: z
@@ -17505,8 +17531,12 @@ export const authUserSchema = z
 			.string()
 			.describe("The User's unique identifier.")
 			.meta({ examples: ["AEIIDYVk59zbFF2Sxfyxxmua"] }),
-		importFlowGitNamespace: z.union([z.string(), z.number()]).nullish(),
-		importFlowGitNamespaceId: z.union([z.string(), z.number()]).nullish(),
+		importFlowGitNamespace: z
+			.union([z.union([z.string(), z.number()]), z.null().nullable()])
+			.optional(),
+		importFlowGitNamespaceId: z
+			.union([z.union([z.string(), z.number()]), z.null().nullable()])
+			.optional(),
 		importFlowGitProvider: z
 			.enum([
 				"bitbucket",
@@ -17536,7 +17566,7 @@ export const authUserSchema = z
 		preferredScopesAndGitNamespaces: z
 			.array(
 				z.object({
-					gitNamespaceId: z.union([z.string(), z.number()]).nullable(),
+					gitNamespaceId: z.union([z.union([z.string(), z.number()]), z.null().nullable()]),
 					scopeId: z.string(),
 				}),
 			)
@@ -22308,18 +22338,21 @@ export const artifactQueryQuerySlugSchema = z
 export const artifactQueryStatus200Schema = z.record(
 	z.string(),
 	z.union([
-		z.strictObject({
-			dirtyHash: z.string().optional(),
-			sha: z.string().optional(),
-			size: z.number(),
-			tag: z.string().optional(),
-			taskDurationMs: z.number(),
-		}),
-		z.strictObject({
-			error: z.object({
-				message: z.string(),
+		z.union([
+			z.strictObject({
+				dirtyHash: z.string().optional(),
+				sha: z.string().optional(),
+				size: z.number(),
+				tag: z.string().optional(),
+				taskDurationMs: z.number(),
 			}),
-		}),
+			z.strictObject({
+				error: z.object({
+					message: z.string(),
+				}),
+			}),
+		]),
+		z.null().nullable(),
 	]),
 );
 
@@ -22462,6 +22495,8 @@ export const listBillingChargesStatus404Schema = z.unknown();
 
 export const listBillingChargesStatus410Schema = z.unknown();
 
+export const listBillingChargesStatus429Schema = z.unknown();
+
 export const listBillingChargesStatus500Schema = z.unknown();
 
 export const listBillingChargesStatus503Schema = z.unknown();
@@ -22474,6 +22509,7 @@ export const listBillingChargesErrorSchema = z.union([
 	listBillingChargesStatus403Schema,
 	listBillingChargesStatus404Schema,
 	listBillingChargesStatus410Schema,
+	listBillingChargesStatus429Schema,
 	listBillingChargesStatus500Schema,
 	listBillingChargesStatus503Schema,
 ]);
@@ -22540,7 +22576,7 @@ export const buyCreditsStatus200Schema = z.union([
 									.describe("The expiration date of the credits being purchased"),
 							})
 							.describe("Purchase configuration specific options"),
-						output: z.unknown().nullable(),
+						output: z.unknown(),
 						type: z.enum(["credit_topup"]),
 					}),
 					z.object({
@@ -22555,7 +22591,7 @@ export const buyCreditsStatus200Schema = z.union([
 							),
 							orderId: z.string().describe("The order ID of the domain name purchase"),
 						}),
-						output: z.unknown().nullable(),
+						output: z.unknown(),
 						type: z.enum(["domain_name"]),
 					}),
 					z.object({
@@ -23840,7 +23876,7 @@ export const deleteRedirectsStatus200Schema = z.union([
 		}),
 	}),
 	z.strictObject({
-		alias: z.unknown().nullable(),
+		alias: z.unknown(),
 		version: z.object({
 			alias: z
 				.string()
@@ -27775,6 +27811,15 @@ export const createConnectorErrorSchema = z.union([
  * Create a connector with full provider configuration or with a known service connection method.
  */
 export const createConnectorBodySchema = connectCreateConnectorRequestSchema
+	.refine(
+		(value) =>
+			!z
+				.object({
+					externalId: z.unknown(),
+				})
+				.safeParse(value).success,
+		{ message: "Value must not match the schema" },
+	)
 	.optional()
 	.describe(
 		"Create a connector with full provider configuration or with a known service connection method.",
@@ -28745,9 +28790,19 @@ export const getConnectorTokenBodySchema = z
 					type: z.enum(["token"]),
 					token: z.string(),
 				}),
-				z.looseObject({
-					type: z.string(),
-				}),
+				z
+					.looseObject({
+						type: z.string(),
+					})
+					.refine(
+						(value) =>
+							!z
+								.object({
+									type: z.enum(["app", "user", "jwt-bearer", "token"]),
+								})
+								.safeParse(value).success,
+						{ message: "Value must not match the schema" },
+					),
 			])
 			.optional(),
 		installationId: z.string().optional(),
@@ -28882,9 +28937,19 @@ export const createConnectorAuthorizationRequestBodySchema = z
 					type: z.enum(["token"]),
 					token: z.string(),
 				}),
-				z.looseObject({
-					type: z.string(),
-				}),
+				z
+					.looseObject({
+						type: z.string(),
+					})
+					.refine(
+						(value) =>
+							!z
+								.object({
+									type: z.enum(["app", "user", "jwt-bearer", "token"]),
+								})
+								.safeParse(value).success,
+						{ message: "Value must not match the schema" },
+					),
 			])
 			.optional(),
 		installationId: z.string().optional(),
@@ -29954,7 +30019,10 @@ export const updateIntegrationDeploymentActionBodySchema = z
 										.record(
 											z.string(),
 											z.union([
-												z.union([z.string(), z.number(), z.boolean()]).nullable(),
+												z.union([
+													z.union([z.string(), z.number(), z.boolean()]),
+													z.null().nullable(),
+												]),
 												z.array(z.string()),
 											]),
 										)
@@ -30113,7 +30181,12 @@ export const getDeploymentStatus200Schema = z.union([
 				"A boolean that will be true when the aliases from the alias property were assigned successfully",
 			)
 			.meta({ examples: [true] }),
-		aliasAssignedAt: z.union([z.number(), z.union([z.literal(false), z.literal(true)])]).nullish(),
+		aliasAssignedAt: z
+			.union([
+				z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+				z.null().nullable(),
+			])
+			.optional(),
 		aliasError: z
 			.object({
 				code: z.string(),
@@ -30452,7 +30525,7 @@ export const getDeploymentStatus200Schema = z.union([
 									.array(
 										z.object({
 											label: z.string().optional(),
-											value: flagJSONValueSchema.nullable(),
+											value: flagJSONValueSchema,
 										}),
 									)
 									.optional(),
@@ -30568,65 +30641,68 @@ export const getDeploymentStatus200Schema = z.union([
 			)
 			.nullish(),
 		gitRepo: z
-			.discriminatedUnion("type", [
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					namespace: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					projectId: z.number(),
-					type: z.enum(["gitlab"]),
-					url: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.number(),
-					repoOwnerId: z.number(),
-					type: z.enum(["github"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repoUuid: z.string(),
-					slug: z.string(),
-					type: z.enum(["bitbucket"]),
-					workspaceUuid: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					type: z.enum(["vercel"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string().describe("Owner (namespace) slug."),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.string().describe("Origin repository id."),
-					type: z.enum(["cursor-origin"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						namespace: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						projectId: z.number(),
+						type: z.enum(["gitlab"]),
+						url: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.number(),
+						repoOwnerId: z.number(),
+						type: z.enum(["github"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repoUuid: z.string(),
+						slug: z.string(),
+						type: z.enum(["bitbucket"]),
+						workspaceUuid: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						type: z.enum(["vercel"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string().describe("Owner (namespace) slug."),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string().describe("Origin repository id."),
+						type: z.enum(["cursor-origin"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		gitSource: z
 			.union([
 				z.strictObject({
@@ -33672,7 +33748,12 @@ export const createDeploymentStatus200Schema = z.union([
 				"A boolean that will be true when the aliases from the alias property were assigned successfully",
 			)
 			.meta({ examples: [true] }),
-		aliasAssignedAt: z.union([z.number(), z.union([z.literal(false), z.literal(true)])]).nullish(),
+		aliasAssignedAt: z
+			.union([
+				z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+				z.null().nullable(),
+			])
+			.optional(),
 		aliasError: z
 			.object({
 				code: z.string(),
@@ -34011,7 +34092,7 @@ export const createDeploymentStatus200Schema = z.union([
 									.array(
 										z.object({
 											label: z.string().optional(),
-											value: flagJSONValueSchema.nullable(),
+											value: flagJSONValueSchema,
 										}),
 									)
 									.optional(),
@@ -34127,65 +34208,68 @@ export const createDeploymentStatus200Schema = z.union([
 			)
 			.nullish(),
 		gitRepo: z
-			.discriminatedUnion("type", [
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					namespace: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					projectId: z.number(),
-					type: z.enum(["gitlab"]),
-					url: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.number(),
-					repoOwnerId: z.number(),
-					type: z.enum(["github"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repoUuid: z.string(),
-					slug: z.string(),
-					type: z.enum(["bitbucket"]),
-					workspaceUuid: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					type: z.enum(["vercel"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string().describe("Owner (namespace) slug."),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.string().describe("Origin repository id."),
-					type: z.enum(["cursor-origin"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						namespace: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						projectId: z.number(),
+						type: z.enum(["gitlab"]),
+						url: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.number(),
+						repoOwnerId: z.number(),
+						type: z.enum(["github"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repoUuid: z.string(),
+						slug: z.string(),
+						type: z.enum(["bitbucket"]),
+						workspaceUuid: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						type: z.enum(["vercel"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string().describe("Owner (namespace) slug."),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string().describe("Origin repository id."),
+						type: z.enum(["cursor-origin"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		gitSource: z
 			.union([
 				z.strictObject({
@@ -37044,7 +37128,12 @@ export const cancelDeploymentStatus200Schema = z
 				"A boolean that will be true when the aliases from the alias property were assigned successfully",
 			)
 			.meta({ examples: [true] }),
-		aliasAssignedAt: z.union([z.number(), z.union([z.literal(false), z.literal(true)])]).nullish(),
+		aliasAssignedAt: z
+			.union([
+				z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+				z.null().nullable(),
+			])
+			.optional(),
 		aliasError: z
 			.object({
 				code: z.string(),
@@ -37383,7 +37472,7 @@ export const cancelDeploymentStatus200Schema = z
 									.array(
 										z.object({
 											label: z.string().optional(),
-											value: flagJSONValueSchema.nullable(),
+											value: flagJSONValueSchema,
 										}),
 									)
 									.optional(),
@@ -37499,65 +37588,68 @@ export const cancelDeploymentStatus200Schema = z
 			)
 			.nullish(),
 		gitRepo: z
-			.discriminatedUnion("type", [
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					namespace: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					projectId: z.number(),
-					type: z.enum(["gitlab"]),
-					url: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.number(),
-					repoOwnerId: z.number(),
-					type: z.enum(["github"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repoUuid: z.string(),
-					slug: z.string(),
-					type: z.enum(["bitbucket"]),
-					workspaceUuid: z.string(),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					org: z.string(),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					type: z.enum(["vercel"]),
-				}),
-				z.object({
-					defaultBranch: z.string(),
-					name: z.string(),
-					owner: z.string().describe("Owner (namespace) slug."),
-					ownerType: z.enum(["team", "user"]),
-					path: z.string(),
-					private: z.union([z.literal(false), z.literal(true)]),
-					repo: z.string(),
-					repoId: z.string().describe("Origin repository id."),
-					type: z.enum(["cursor-origin"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						namespace: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						projectId: z.number(),
+						type: z.enum(["gitlab"]),
+						url: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.number(),
+						repoOwnerId: z.number(),
+						type: z.enum(["github"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repoUuid: z.string(),
+						slug: z.string(),
+						type: z.enum(["bitbucket"]),
+						workspaceUuid: z.string(),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						org: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						type: z.enum(["vercel"]),
+					}),
+					z.object({
+						defaultBranch: z.string(),
+						name: z.string(),
+						owner: z.string().describe("Owner (namespace) slug."),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string().describe("Origin repository id."),
+						type: z.enum(["cursor-origin"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		gitSource: z
 			.union([
 				z.strictObject({
@@ -40260,9 +40352,9 @@ export const createRecordBodySchema = z
 				.describe("The TTL value. Must be a number between 60 and 2147483647. Default value is 60.")
 				.meta({ examples: [60] }),
 			srv: z.strictObject({
-				priority: z.number().min(0).max(65535).nullable(),
-				weight: z.number().min(0).max(65535).nullable(),
-				port: z.number().min(0).max(65535).nullable(),
+				priority: z.union([z.number().min(0).max(65535), z.null().nullable()]),
+				weight: z.union([z.number().min(0).max(65535), z.null().nullable()]),
+				port: z.union([z.number().min(0).max(65535), z.null().nullable()]),
 				target: z.string().meta({ examples: ["host.example.com"] }),
 			}),
 			comment: z
@@ -40329,7 +40421,7 @@ export const createRecordBodySchema = z
 				.describe("The TTL value. Must be a number between 60 and 2147483647. Default value is 60.")
 				.meta({ examples: [60] }),
 			https: z.strictObject({
-				priority: z.number().min(0).max(65535).nullable(),
+				priority: z.union([z.number().min(0).max(65535), z.null().nullable()]),
 				target: z.string().meta({ examples: ["host.example.com"] }),
 				params: z
 					.string()
@@ -43731,6 +43823,12 @@ export const getAllLogDrainsStatus200Schema = z.union([
 						.describe(
 							"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
 						),
+					enableAutoPause: z
+						.union([z.literal(false), z.literal(true)])
+						.optional()
+						.describe(
+							"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
+						),
 					filterV2: z
 						.object({
 							filter: z.discriminatedUnion("type", [
@@ -43926,6 +44024,12 @@ export const getAllLogDrainsStatus200Schema = z.union([
 						.optional()
 						.describe(
 							"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
+						),
+					enableAutoPause: z
+						.union([z.literal(false), z.literal(true)])
+						.optional()
+						.describe(
+							"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
 						),
 					filterV2: z
 						.object({
@@ -44274,6 +44378,12 @@ export const createDrainStatus200Schema = z.union([
 			.describe(
 				"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
 			),
+		enableAutoPause: z
+			.union([z.literal(false), z.literal(true)])
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
+			),
 		filterV2: z
 			.object({
 				filter: z.discriminatedUnion("type", [
@@ -44465,6 +44575,12 @@ export const createDrainStatus200Schema = z.union([
 			.optional()
 			.describe(
 				"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
+			),
+		enableAutoPause: z
+			.union([z.literal(false), z.literal(true)])
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
 			),
 		filterV2: z
 			.object({
@@ -44686,6 +44802,12 @@ export const createDrainBodySchema = z
 				}),
 			])
 			.optional(),
+		enableAutoPause: z
+			.boolean()
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way.",
+			),
 	})
 	.optional();
 
@@ -44879,6 +45001,12 @@ export const getDrainsStatus200Schema = z.object({
 					.describe(
 						"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
 					),
+				enableAutoPause: z
+					.union([z.literal(false), z.literal(true)])
+					.optional()
+					.describe(
+						"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
+					),
 				filterV2: z
 					.object({
 						filter: z.discriminatedUnion("type", [
@@ -45075,6 +45203,12 @@ export const getDrainsStatus200Schema = z.object({
 					.describe(
 						"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
 					),
+				enableAutoPause: z
+					.union([z.literal(false), z.literal(true)])
+					.optional()
+					.describe(
+						"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
+					),
 				filterV2: z
 					.object({
 						filter: z.discriminatedUnion("type", [
@@ -45223,6 +45357,8 @@ export const deleteDrainQuerySchema = z.object({
 });
 
 export const getDrainPathIdSchema = z.string();
+
+export const getDrainQueryIncludeMetadataSchema = z.boolean().optional().default(false);
 
 /**
  * Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics.
@@ -45400,6 +45536,12 @@ export const getDrainStatus200Schema = z.object({
 		.describe(
 			"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
 		),
+	enableAutoPause: z
+		.union([z.literal(false), z.literal(true)])
+		.optional()
+		.describe(
+			"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
+		),
 	filterV2: z
 		.object({
 			filter: z.discriminatedUnion("type", [
@@ -45466,6 +45608,7 @@ export const getDrainPathSchema = z.object({
 });
 
 export const getDrainQuerySchema = z.object({
+	includeMetadata: getDrainQueryIncludeMetadataSchema,
 	includeDeliveryStats: getDrainQueryIncludeDeliveryStatsSchema,
 	teamId: getDrainQueryTeamIdSchema,
 	slug: getDrainQuerySlugSchema,
@@ -45638,6 +45781,12 @@ export const updateDrainStatus200Schema = z.union([
 			.optional()
 			.describe(
 				"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
+			),
+		enableAutoPause: z
+			.union([z.literal(false), z.literal(true)])
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
 			),
 		filterV2: z
 			.object({
@@ -45830,6 +45979,12 @@ export const updateDrainStatus200Schema = z.union([
 			.optional()
 			.describe(
 				"Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.",
+			),
+		enableAutoPause: z
+			.union([z.literal(false), z.literal(true)])
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.",
 			),
 		filterV2: z
 			.object({
@@ -46057,6 +46212,12 @@ export const updateDrainBodySchema = z
 				}),
 			])
 			.optional(),
+		enableAutoPause: z
+			.boolean()
+			.optional()
+			.describe(
+				"Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way.",
+			),
 	})
 	.optional();
 
@@ -48013,7 +48174,7 @@ export const getEdgeConfigBackupStatus200Schema = z.union([
 						createdAt: z.number(),
 						description: z.string().optional(),
 						updatedAt: z.number(),
-						value: globalConfigItemValueSchema.nullable(),
+						value: globalConfigItemValueSchema,
 					}),
 				),
 				slug: z
@@ -48053,7 +48214,7 @@ export const getEdgeConfigBackupStatus200Schema = z.union([
 						createdAt: z.number(),
 						description: z.string().optional(),
 						updatedAt: z.number(),
-						value: globalConfigItemValueSchema.nullable(),
+						value: globalConfigItemValueSchema,
 					}),
 				),
 				slug: z
@@ -50046,15 +50207,16 @@ export const createFlagStatus201Schema = z.object({
 			description: z.string().optional(),
 			id: z.string(),
 			label: z.string().optional(),
-			value: z
-				.union([
+			value: z.union([
+				z.union([
 					z.string(),
 					z.number(),
 					z.looseObject({}),
 					z.array(z.unknown()),
 					z.union([z.literal(false), z.literal(true)]),
-				])
-				.nullable(),
+				]),
+				z.null().nullable(),
+			]),
 		}),
 	),
 });
@@ -51215,15 +51377,16 @@ export const updateFlagStatus200Schema = z.object({
 			description: z.string().optional(),
 			id: z.string(),
 			label: z.string().optional(),
-			value: z
-				.union([
+			value: z.union([
+				z.union([
 					z.string(),
 					z.number(),
 					z.looseObject({}),
 					z.array(z.unknown()),
 					z.union([z.literal(false), z.literal(true)]),
-				])
-				.nullable(),
+				]),
+				z.null().nullable(),
+			]),
 		}),
 	),
 });
@@ -51926,15 +52089,16 @@ export const listFlagVersionsStatus200Schema = z.object({
 						description: z.string().optional(),
 						id: z.string(),
 						label: z.string().optional(),
-						value: z
-							.union([
+						value: z.union([
+							z.union([
 								z.string(),
 								z.number(),
 								z.looseObject({}),
 								z.array(z.unknown()),
 								z.union([z.literal(false), z.literal(true)]),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 					}),
 				),
 			}),
@@ -54439,7 +54603,9 @@ export const gitNamespacesQuerySchema = z.object({
 
 export const searchRepoQueryQuerySchema = z.string().optional();
 
-export const searchRepoQueryNamespaceIdSchema = z.union([z.string(), z.number()]).nullish();
+export const searchRepoQueryNamespaceIdSchema = z
+	.union([z.union([z.string(), z.number()]), z.null().nullable()])
+	.optional();
 
 export const searchRepoQueryProviderSchema = z
 	.enum(["github", "github-limited", "github-custom-host", "gitlab", "bitbucket", "cursor-origin"])
@@ -54508,7 +54674,7 @@ export const searchRepoStatus200Schema = z.union([
 	}),
 	z.strictObject({
 		gitAccount: z.object({
-			namespaceId: z.union([z.string(), z.number()]).nullable(),
+			namespaceId: z.union([z.union([z.string(), z.number()]), z.null().nullable()]),
 			provider: z.enum([
 				"bitbucket",
 				"cursor-origin",
@@ -55195,10 +55361,13 @@ export const getIntegrationResourceStatus200Schema = z.object({
 						claims: z.record(
 							z.string(),
 							z.union([
-								z.string(),
-								z.number(),
-								z.array(z.string()),
-								z.union([z.literal(false), z.literal(true)]),
+								z.union([
+									z.string(),
+									z.number(),
+									z.array(z.string()),
+									z.union([z.literal(false), z.literal(true)]),
+								]),
+								z.null().nullable(),
 							]),
 						),
 						when: z
@@ -55477,7 +55646,7 @@ export const importResourceBodySchema = z
 								.record(
 									z.string(),
 									z.union([
-										z.union([z.string(), z.number(), z.boolean()]).nullable(),
+										z.union([z.union([z.string(), z.number(), z.boolean()]), z.null().nullable()]),
 										z.array(z.string()),
 									]),
 								)
@@ -55678,7 +55847,7 @@ export const updateResourceBodySchema = z
 								.record(
 									z.string(),
 									z.union([
-										z.union([z.string(), z.number(), z.boolean()]).nullable(),
+										z.union([z.union([z.string(), z.number(), z.boolean()]), z.null().nullable()]),
 										z.array(z.string()),
 									]),
 								)
@@ -56779,6 +56948,37 @@ export const getConfigurationsQuerySchema = z.object({
 	teamId: getConfigurationsQueryTeamIdSchema,
 	slug: getConfigurationsQuerySlugSchema,
 });
+
+export const resolveConfigurationStatus200Schema = z.object({
+	installationId: z.string(),
+});
+
+export const resolveConfigurationStatus400Schema = z.unknown();
+
+export const resolveConfigurationStatus401Schema = z.unknown();
+
+export const resolveConfigurationStatus403Schema = z.unknown();
+
+export const resolveConfigurationStatus404Schema = z.unknown();
+
+export const resolveConfigurationStatus410Schema = z.unknown();
+
+export const resolveConfigurationResponseSchema = resolveConfigurationStatus200Schema;
+
+export const resolveConfigurationErrorSchema = z.union([
+	resolveConfigurationStatus400Schema,
+	resolveConfigurationStatus401Schema,
+	resolveConfigurationStatus403Schema,
+	resolveConfigurationStatus404Schema,
+	resolveConfigurationStatus410Schema,
+]);
+
+export const resolveConfigurationBodySchema = z
+	.strictObject({
+		client_id: z.string().max(256),
+		client_secret: z.string().max(512),
+	})
+	.optional();
 
 /**
  * ID of the configuration to check
@@ -61076,8 +61276,11 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						.object({
 							alias: z.array(z.string()).optional(),
 							aliasAssigned: z
-								.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-								.nullish(),
+								.union([
+									z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+									z.null().nullable(),
+								])
+								.optional(),
 							aliasError: z
 								.object({
 									code: z.string(),
@@ -61241,8 +61444,8 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -61264,8 +61467,9 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -61597,8 +61801,8 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						action: z.enum(["accept", "cancel", "delete"]),
 						dismissedAt: z.number(),
 						key: z.string(),
-						value: z
-							.union([
+						value: z.union([
+							z.union([
 								z.string(),
 								z.number(),
 								z.strictObject({
@@ -61614,8 +61818,9 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 									]),
 								}),
 								z.union([z.literal(false), z.literal(true)]),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 					}),
 				)
 				.optional(),
@@ -61629,80 +61834,83 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						comment: z.string().optional(),
 						configurationId: z.string().nullish(),
 						contentHint: z
-							.discriminatedUnion("type", [
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["redis-url"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["redis-rest-api-url"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["redis-rest-api-token"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["redis-rest-api-read-only-token"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["blob-read-write-token"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["blob-store-id"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["blob-webhook-public-key"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-url"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-url-non-pooling"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-prisma-url"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-user"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-host"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-password"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-database"]),
-								}),
-								z.object({
-									storeId: z.string(),
-									type: z.enum(["postgres-url-no-ssl"]),
-								}),
-								z.object({
-									integrationConfigurationId: z.string(),
-									integrationId: z.string(),
-									integrationProductId: z.string(),
-									storeId: z.string(),
-									type: z.enum(["integration-store-secret"]),
-								}),
-								z.object({
-									projectId: z.string(),
-									type: z.enum(["flags-connection-string"]),
-								}),
+							.union([
+								z.discriminatedUnion("type", [
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["redis-url"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["redis-rest-api-url"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["redis-rest-api-token"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["redis-rest-api-read-only-token"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["blob-read-write-token"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["blob-store-id"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["blob-webhook-public-key"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-url"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-url-non-pooling"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-prisma-url"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-user"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-host"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-password"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-database"]),
+									}),
+									z.object({
+										storeId: z.string(),
+										type: z.enum(["postgres-url-no-ssl"]),
+									}),
+									z.object({
+										integrationConfigurationId: z.string(),
+										integrationId: z.string(),
+										integrationProductId: z.string(),
+										storeId: z.string(),
+										type: z.enum(["integration-store-secret"]),
+									}),
+									z.object({
+										projectId: z.string(),
+										type: z.enum(["flags-connection-string"]),
+									}),
+								]),
+								z.null().nullable(),
 							])
-							.nullish(),
+							.optional(),
 						createdAt: z.number().optional(),
 						createdBy: z.string().nullish(),
 						customEnvironmentIds: z.array(z.string()).optional(),
@@ -62014,8 +62222,11 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					z.object({
 						alias: z.array(z.string()).optional(),
 						aliasAssigned: z
-							.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-							.nullish(),
+							.union([
+								z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+								z.null().nullable(),
+							])
+							.optional(),
 						aliasError: z
 							.object({
 								code: z.string(),
@@ -62753,6 +62964,12 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 						),
 					ciLogs: z
+						.array(ACLActionSchema)
+						.optional()
+						.describe(
+							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+						),
+					ciRepository: z
 						.array(ACLActionSchema)
 						.optional()
 						.describe(
@@ -64424,8 +64641,8 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						.discriminatedUnion("type", [
 							z.object({
 								type: z.enum(["user"]),
-								via: z
-									.discriminatedUnion("type", [
+								via: z.union([
+									z.discriminatedUnion("type", [
 										z.object({
 											app: z.object({
 												clientId: z
@@ -64447,8 +64664,9 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 											}),
 											type: z.enum(["integration"]),
 										}),
-									])
-									.nullable(),
+									]),
+									z.null().nullable(),
+								]),
 								user: z.object({
 									id: z.string(),
 								}),
@@ -64840,8 +65058,11 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					z.object({
 						alias: z.array(z.string()).optional(),
 						aliasAssigned: z
-							.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-							.nullish(),
+							.union([
+								z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+								z.null().nullable(),
+							])
+							.optional(),
 						aliasError: z
 							.object({
 								code: z.string(),
@@ -64966,33 +65187,36 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 			transferToAccountId: z.string().optional(),
 			trustedIps: z
 				.union([
-					z.strictObject({
-						addresses: z.array(
-							z.object({
-								note: z.string().optional(),
-								value: z.string(),
-							}),
-						),
-						deploymentType: z.enum([
-							"all",
-							"all_except_custom_domains",
-							"preview",
-							"prod_deployment_urls_and_all_previews",
-							"production",
-						]),
-						protectionMode: z.enum(["additional", "exclusive"]),
-					}),
-					z.strictObject({
-						deploymentType: z.enum([
-							"all",
-							"all_except_custom_domains",
-							"preview",
-							"prod_deployment_urls_and_all_previews",
-							"production",
-						]),
-					}),
+					z.union([
+						z.strictObject({
+							addresses: z.array(
+								z.object({
+									note: z.string().optional(),
+									value: z.string(),
+								}),
+							),
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+								"production",
+							]),
+							protectionMode: z.enum(["additional", "exclusive"]),
+						}),
+						z.strictObject({
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+								"production",
+							]),
+						}),
+					]),
+					z.null().nullable(),
 				])
-				.nullish(),
+				.optional(),
 			trustedSources: z
 				.object({
 					enableVercelCiSameRepository: z
@@ -66233,20 +66457,40 @@ export const addOrganizationTeamBodySchema = z
 				.string()
 				.describe("The slug of an existing team to link, or the slug for a new team to create."),
 		}),
-		z.object({
-			mode: z.enum(["link"]),
-			teamId: z
-				.string()
-				.describe("The ID of an existing team to add to the organization (link mode)."),
-			billingPlan: z.enum(["enterprise", "platform"]),
-		}),
-		z.object({
-			mode: z.enum(["link"]),
-			slug: z
-				.string()
-				.describe("The slug of an existing team to link, or the slug for a new team to create."),
-			billingPlan: z.enum(["enterprise", "platform"]),
-		}),
+		z
+			.object({
+				mode: z.enum(["link"]),
+				teamId: z
+					.string()
+					.describe("The ID of an existing team to add to the organization (link mode)."),
+				billingPlan: z.enum(["enterprise", "platform"]),
+			})
+			.refine(
+				(value) =>
+					!z
+						.object({
+							name: z.unknown(),
+						})
+						.safeParse(value).success,
+				{ message: "Value must not match the schema" },
+			),
+		z
+			.object({
+				mode: z.enum(["link"]),
+				slug: z
+					.string()
+					.describe("The slug of an existing team to link, or the slug for a new team to create."),
+				billingPlan: z.enum(["enterprise", "platform"]),
+			})
+			.refine(
+				(value) =>
+					!z
+						.object({
+							name: z.unknown(),
+						})
+						.safeParse(value).success,
+				{ message: "Value must not match the schema" },
+			),
 	])
 	.and(
 		z.strictObject({
@@ -69393,8 +69637,8 @@ export const getProjectsQuerySlugSchema = z
 	.describe("The Team slug to perform the request on behalf of.")
 	.meta({ examples: ["my-team-url-slug"] });
 
-export const getProjectsStatus200Schema = z
-	.union([
+export const getProjectsStatus200Schema = z.union([
+	z.union([
 		z.array(
 			z.object({
 				accountId: z.string(),
@@ -69407,8 +69651,11 @@ export const getProjectsStatus200Schema = z
 							.object({
 								alias: z.array(z.string()).optional(),
 								aliasAssigned: z
-									.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-									.nullish(),
+									.union([
+										z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+										z.null().nullable(),
+									])
+									.optional(),
 								aliasError: z
 									.object({
 										code: z.string(),
@@ -69538,8 +69785,8 @@ export const getProjectsStatus200Schema = z
 					.discriminatedUnion("type", [
 						z.object({
 							type: z.enum(["user"]),
-							via: z
-								.discriminatedUnion("type", [
+							via: z.union([
+								z.discriminatedUnion("type", [
 									z.object({
 										app: z.object({
 											clientId: z
@@ -69561,8 +69808,9 @@ export const getProjectsStatus200Schema = z
 										}),
 										type: z.enum(["integration"]),
 									}),
-								])
-								.nullable(),
+								]),
+								z.null().nullable(),
+							]),
 							user: z.object({
 								id: z.string(),
 							}),
@@ -69638,80 +69886,83 @@ export const getProjectsStatus200Schema = z
 							comment: z.string().optional(),
 							configurationId: z.string().nullish(),
 							contentHint: z
-								.discriminatedUnion("type", [
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["redis-url"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["redis-rest-api-url"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["redis-rest-api-token"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["redis-rest-api-read-only-token"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["blob-read-write-token"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["blob-store-id"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["blob-webhook-public-key"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-url"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-url-non-pooling"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-prisma-url"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-user"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-host"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-password"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-database"]),
-									}),
-									z.object({
-										storeId: z.string(),
-										type: z.enum(["postgres-url-no-ssl"]),
-									}),
-									z.object({
-										integrationConfigurationId: z.string(),
-										integrationId: z.string(),
-										integrationProductId: z.string(),
-										storeId: z.string(),
-										type: z.enum(["integration-store-secret"]),
-									}),
-									z.object({
-										projectId: z.string(),
-										type: z.enum(["flags-connection-string"]),
-									}),
+								.union([
+									z.discriminatedUnion("type", [
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["redis-url"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["redis-rest-api-url"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["redis-rest-api-token"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["redis-rest-api-read-only-token"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["blob-read-write-token"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["blob-store-id"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["blob-webhook-public-key"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-url"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-url-non-pooling"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-prisma-url"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-user"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-host"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-password"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-database"]),
+										}),
+										z.object({
+											storeId: z.string(),
+											type: z.enum(["postgres-url-no-ssl"]),
+										}),
+										z.object({
+											integrationConfigurationId: z.string(),
+											integrationId: z.string(),
+											integrationProductId: z.string(),
+											storeId: z.string(),
+											type: z.enum(["integration-store-secret"]),
+										}),
+										z.object({
+											projectId: z.string(),
+											type: z.enum(["flags-connection-string"]),
+										}),
+									]),
+									z.null().nullable(),
 								])
-								.nullish(),
+								.optional(),
 							createdAt: z.number().optional(),
 							createdBy: z.string().nullish(),
 							customEnvironmentIds: z.array(z.string()).optional(),
@@ -69963,8 +70214,11 @@ export const getProjectsStatus200Schema = z
 						z.object({
 							alias: z.array(z.string()).optional(),
 							aliasAssigned: z
-								.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-								.nullish(),
+								.union([
+									z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+									z.null().nullable(),
+								])
+								.optional(),
 							aliasError: z
 								.object({
 									code: z.string(),
@@ -70760,8 +71014,11 @@ export const getProjectsStatus200Schema = z
 						z.object({
 							alias: z.array(z.string()).optional(),
 							aliasAssigned: z
-								.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-								.nullish(),
+								.union([
+									z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+									z.null().nullable(),
+								])
+								.optional(),
 							aliasError: z
 								.object({
 									code: z.string(),
@@ -71001,8 +71258,11 @@ export const getProjectsStatus200Schema = z
 								.object({
 									alias: z.array(z.string()).optional(),
 									aliasAssigned: z
-										.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-										.nullish(),
+										.union([
+											z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+											z.null().nullable(),
+										])
+										.optional(),
 									aliasError: z
 										.object({
 											code: z.string(),
@@ -71134,8 +71394,8 @@ export const getProjectsStatus200Schema = z
 						.discriminatedUnion("type", [
 							z.object({
 								type: z.enum(["user"]),
-								via: z
-									.discriminatedUnion("type", [
+								via: z.union([
+									z.discriminatedUnion("type", [
 										z.object({
 											app: z.object({
 												clientId: z
@@ -71157,8 +71417,9 @@ export const getProjectsStatus200Schema = z
 											}),
 											type: z.enum(["integration"]),
 										}),
-									])
-									.nullable(),
+									]),
+									z.null().nullable(),
+								]),
 								user: z.object({
 									id: z.string(),
 								}),
@@ -71234,80 +71495,83 @@ export const getProjectsStatus200Schema = z
 								comment: z.string().optional(),
 								configurationId: z.string().nullish(),
 								contentHint: z
-									.discriminatedUnion("type", [
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-read-only-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-read-write-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-store-id"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-webhook-public-key"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url-non-pooling"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-prisma-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-user"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-host"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-password"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-database"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url-no-ssl"]),
-										}),
-										z.object({
-											integrationConfigurationId: z.string(),
-											integrationId: z.string(),
-											integrationProductId: z.string(),
-											storeId: z.string(),
-											type: z.enum(["integration-store-secret"]),
-										}),
-										z.object({
-											projectId: z.string(),
-											type: z.enum(["flags-connection-string"]),
-										}),
+									.union([
+										z.discriminatedUnion("type", [
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-read-only-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-read-write-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-store-id"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-webhook-public-key"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url-non-pooling"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-prisma-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-user"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-host"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-password"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-database"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url-no-ssl"]),
+											}),
+											z.object({
+												integrationConfigurationId: z.string(),
+												integrationId: z.string(),
+												integrationProductId: z.string(),
+												storeId: z.string(),
+												type: z.enum(["integration-store-secret"]),
+											}),
+											z.object({
+												projectId: z.string(),
+												type: z.enum(["flags-connection-string"]),
+											}),
+										]),
+										z.null().nullable(),
 									])
-									.nullish(),
+									.optional(),
 								createdAt: z.number().optional(),
 								createdBy: z.string().nullish(),
 								customEnvironmentIds: z.array(z.string()).optional(),
@@ -71559,8 +71823,11 @@ export const getProjectsStatus200Schema = z
 							z.object({
 								alias: z.array(z.string()).optional(),
 								aliasAssigned: z
-									.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-									.nullish(),
+									.union([
+										z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+										z.null().nullable(),
+									])
+									.optional(),
 								aliasError: z
 									.object({
 										code: z.string(),
@@ -72358,8 +72625,11 @@ export const getProjectsStatus200Schema = z
 							z.object({
 								alias: z.array(z.string()).optional(),
 								aliasAssigned: z
-									.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-									.nullish(),
+									.union([
+										z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+										z.null().nullable(),
+									])
+									.optional(),
 								aliasError: z
 									.object({
 										code: z.string(),
@@ -72600,8 +72870,11 @@ export const getProjectsStatus200Schema = z
 								.object({
 									alias: z.array(z.string()).optional(),
 									aliasAssigned: z
-										.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-										.nullish(),
+										.union([
+											z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+											z.null().nullable(),
+										])
+										.optional(),
 									aliasError: z
 										.object({
 											code: z.string(),
@@ -72767,8 +73040,8 @@ export const getProjectsStatus200Schema = z
 						.discriminatedUnion("type", [
 							z.object({
 								type: z.enum(["user"]),
-								via: z
-									.discriminatedUnion("type", [
+								via: z.union([
+									z.discriminatedUnion("type", [
 										z.object({
 											app: z.object({
 												clientId: z
@@ -72790,8 +73063,9 @@ export const getProjectsStatus200Schema = z
 											}),
 											type: z.enum(["integration"]),
 										}),
-									])
-									.nullable(),
+									]),
+									z.null().nullable(),
+								]),
 								user: z.object({
 									id: z.string(),
 								}),
@@ -73127,8 +73401,8 @@ export const getProjectsStatus200Schema = z
 								action: z.enum(["accept", "cancel", "delete"]),
 								dismissedAt: z.number(),
 								key: z.string(),
-								value: z
-									.union([
+								value: z.union([
+									z.union([
 										z.string(),
 										z.number(),
 										z.strictObject({
@@ -73144,8 +73418,9 @@ export const getProjectsStatus200Schema = z
 											]),
 										}),
 										z.union([z.literal(false), z.literal(true)]),
-									])
-									.nullable(),
+									]),
+									z.null().nullable(),
+								]),
 							}),
 						)
 						.optional(),
@@ -73161,80 +73436,83 @@ export const getProjectsStatus200Schema = z
 								comment: z.string().optional(),
 								configurationId: z.string().nullish(),
 								contentHint: z
-									.discriminatedUnion("type", [
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["redis-rest-api-read-only-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-read-write-token"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-store-id"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["blob-webhook-public-key"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url-non-pooling"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-prisma-url"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-user"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-host"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-password"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-database"]),
-										}),
-										z.object({
-											storeId: z.string(),
-											type: z.enum(["postgres-url-no-ssl"]),
-										}),
-										z.object({
-											integrationConfigurationId: z.string(),
-											integrationId: z.string(),
-											integrationProductId: z.string(),
-											storeId: z.string(),
-											type: z.enum(["integration-store-secret"]),
-										}),
-										z.object({
-											projectId: z.string(),
-											type: z.enum(["flags-connection-string"]),
-										}),
+									.union([
+										z.discriminatedUnion("type", [
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["redis-rest-api-read-only-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-read-write-token"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-store-id"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["blob-webhook-public-key"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url-non-pooling"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-prisma-url"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-user"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-host"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-password"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-database"]),
+											}),
+											z.object({
+												storeId: z.string(),
+												type: z.enum(["postgres-url-no-ssl"]),
+											}),
+											z.object({
+												integrationConfigurationId: z.string(),
+												integrationId: z.string(),
+												integrationProductId: z.string(),
+												storeId: z.string(),
+												type: z.enum(["integration-store-secret"]),
+											}),
+											z.object({
+												projectId: z.string(),
+												type: z.enum(["flags-connection-string"]),
+											}),
+										]),
+										z.null().nullable(),
 									])
-									.nullish(),
+									.optional(),
 								createdAt: z.number().optional(),
 								createdBy: z.string().nullish(),
 								customEnvironmentIds: z.array(z.string()).optional(),
@@ -73546,8 +73824,11 @@ export const getProjectsStatus200Schema = z
 							z.object({
 								alias: z.array(z.string()).optional(),
 								aliasAssigned: z
-									.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-									.nullish(),
+									.union([
+										z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+										z.null().nullable(),
+									])
+									.optional(),
 								aliasError: z
 									.object({
 										code: z.string(),
@@ -74287,6 +74568,12 @@ export const getProjectsStatus200Schema = z
 									"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 								),
 							ciLogs: z
+								.array(ACLActionSchema)
+								.optional()
+								.describe(
+									"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+								),
+							ciRepository: z
 								.array(ACLActionSchema)
 								.optional()
 								.describe(
@@ -75960,8 +76247,8 @@ export const getProjectsStatus200Schema = z
 								.discriminatedUnion("type", [
 									z.object({
 										type: z.enum(["user"]),
-										via: z
-											.discriminatedUnion("type", [
+										via: z.union([
+											z.discriminatedUnion("type", [
 												z.object({
 													app: z.object({
 														clientId: z
@@ -75985,8 +76272,9 @@ export const getProjectsStatus200Schema = z
 													}),
 													type: z.enum(["integration"]),
 												}),
-											])
-											.nullable(),
+											]),
+											z.null().nullable(),
+										]),
 										user: z.object({
 											id: z.string(),
 										}),
@@ -76386,8 +76674,11 @@ export const getProjectsStatus200Schema = z
 							z.object({
 								alias: z.array(z.string()).optional(),
 								aliasAssigned: z
-									.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-									.nullish(),
+									.union([
+										z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+										z.null().nullable(),
+									])
+									.optional(),
 								aliasError: z
 									.object({
 										code: z.string(),
@@ -76514,33 +76805,36 @@ export const getProjectsStatus200Schema = z
 					transferToAccountId: z.string().optional(),
 					trustedIps: z
 						.union([
-							z.strictObject({
-								addresses: z.array(
-									z.object({
-										note: z.string().optional(),
-										value: z.string(),
-									}),
-								),
-								deploymentType: z.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-									"production",
-								]),
-								protectionMode: z.enum(["additional", "exclusive"]),
-							}),
-							z.strictObject({
-								deploymentType: z.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-									"production",
-								]),
-							}),
+							z.union([
+								z.strictObject({
+									addresses: z.array(
+										z.object({
+											note: z.string().optional(),
+											value: z.string(),
+										}),
+									),
+									deploymentType: z.enum([
+										"all",
+										"all_except_custom_domains",
+										"preview",
+										"prod_deployment_urls_and_all_previews",
+										"production",
+									]),
+									protectionMode: z.enum(["additional", "exclusive"]),
+								}),
+								z.strictObject({
+									deploymentType: z.enum([
+										"all",
+										"all_except_custom_domains",
+										"preview",
+										"prod_deployment_urls_and_all_previews",
+										"production",
+									]),
+								}),
+							]),
+							z.null().nullable(),
 						])
-						.nullish(),
+						.optional(),
 					trustedSources: z
 						.object({
 							enableVercelCiSameRepository: z
@@ -76690,8 +76984,9 @@ export const getProjectsStatus200Schema = z
 				}),
 			),
 		}),
-	])
-	.nullable();
+	]),
+	z.null().nullable(),
+]);
 
 export const getProjectsStatus400Schema = z.unknown();
 
@@ -76873,8 +77168,11 @@ export const createProjectStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -77036,8 +77334,8 @@ export const createProjectStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -77059,8 +77357,9 @@ export const createProjectStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -77388,8 +77687,8 @@ export const createProjectStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -77405,8 +77704,9 @@ export const createProjectStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -77420,80 +77720,83 @@ export const createProjectStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -77803,8 +78106,11 @@ export const createProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -78538,6 +78844,12 @@ export const createProjectStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -80205,8 +80517,8 @@ export const createProjectStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -80228,8 +80540,9 @@ export const createProjectStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -80617,8 +80930,11 @@ export const createProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -80743,33 +81059,36 @@ export const createProjectStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -81498,8 +81817,11 @@ export const getProjectStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -81661,8 +81983,8 @@ export const getProjectStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -81684,8 +82006,9 @@ export const getProjectStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -82013,8 +82336,8 @@ export const getProjectStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -82030,8 +82353,9 @@ export const getProjectStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -82045,80 +82369,83 @@ export const getProjectStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -82446,8 +82773,11 @@ export const getProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -83181,6 +83511,12 @@ export const getProjectStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -84848,8 +85184,8 @@ export const getProjectStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -84871,8 +85207,9 @@ export const getProjectStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -85260,8 +85597,11 @@ export const getProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -85386,33 +85726,36 @@ export const getProjectStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -85626,8 +85969,11 @@ export const updateProjectStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -85789,8 +86135,8 @@ export const updateProjectStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -85812,8 +86158,9 @@ export const updateProjectStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -86141,8 +86488,8 @@ export const updateProjectStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -86158,8 +86505,9 @@ export const updateProjectStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -86173,80 +86521,83 @@ export const updateProjectStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -86553,8 +86904,11 @@ export const updateProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -87288,6 +87642,12 @@ export const updateProjectStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -88955,8 +89315,8 @@ export const updateProjectStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -88978,8 +89338,9 @@ export const updateProjectStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -89367,8 +89728,11 @@ export const updateProjectStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -89493,33 +89857,36 @@ export const updateProjectStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -90646,8 +91013,11 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -90809,8 +91179,8 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -90832,8 +91202,9 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -91161,8 +91532,8 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -91178,8 +91549,9 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -91193,80 +91565,83 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -91576,8 +91951,11 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -92311,6 +92689,12 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -93978,8 +94362,8 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -94001,8 +94385,9 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -94390,8 +94775,11 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -94516,33 +94904,36 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -94762,8 +95153,11 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -94925,8 +95319,8 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -94948,8 +95342,9 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -95277,8 +95672,8 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -95294,8 +95689,9 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -95309,80 +95705,83 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -95692,8 +96091,11 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -96427,6 +96829,12 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -98094,8 +98502,8 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -98117,8 +98525,9 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -98506,8 +98915,11 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -98632,33 +99044,36 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -100612,80 +101027,83 @@ export const filterProjectEnvsStatus200Schema = z.union([
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		createdAt: z.number().optional(),
 		createdBy: z.string().nullish(),
 		customEnvironmentIds: z.array(z.string()).optional(),
@@ -100726,80 +101144,83 @@ export const filterProjectEnvsStatus200Schema = z.union([
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -100845,80 +101266,83 @@ export const filterProjectEnvsStatus200Schema = z.union([
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -101034,137 +101458,8 @@ export const createProjectEnvStatus201Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
-					])
-					.nullish(),
-				createdAt: z.number().optional(),
-				createdBy: z.string().nullish(),
-				customEnvironmentIds: z.array(z.string()).optional(),
-				decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
-				edgeConfigId: z.string().nullish(),
-				edgeConfigTokenId: z.string().nullish(),
-				gitBranch: z.string().optional(),
-				id: z.string().optional(),
-				internalContentHint: z
-					.object({
-						encryptedValue: z
-							.string()
-							.describe(
-								"Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.",
-							),
-						type: z.enum(["flags-secret"]),
-					})
-					.nullish()
-					.describe("Similar to `contentHints`, but should not be exposed to the user."),
-				key: z.string(),
-				legacyValue: z
-					.string()
-					.optional()
-					.describe(
-						"Legacy now-encryption ciphertext, present after migration swaps value/vsmValue",
-					),
-				sunsetSecretId: z
-					.string()
-					.optional()
-					.describe(
-						"This is used to identify variables that have been migrated from type secret to sensitive.",
-					),
-				target: z
 					.union([
-						z.array(z.enum(["production", "preview", "development"])),
-						z.enum(["production", "preview", "development"]),
-					])
-					.optional(),
-				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
-				updatedAt: z.number().optional(),
-				updatedBy: z.string().nullish(),
-				value: z.string(),
-				visibility: z
-					.enum(["config", "secret"])
-					.optional()
-					.describe(
-						"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
-					),
-				vsmValue: z.string().optional(),
-				system: z.union([z.literal(false), z.literal(true)]).optional(),
-			}),
-			z.array(
-				z.object({
-					comment: z.string().optional(),
-					configurationId: z.string().nullish(),
-					contentHint: z
-						.discriminatedUnion("type", [
+						z.discriminatedUnion("type", [
 							z.object({
 								storeId: z.string(),
 								type: z.enum(["redis-url"]),
@@ -101236,8 +101531,143 @@ export const createProjectEnvStatus201Schema = z.object({
 								projectId: z.string(),
 								type: z.enum(["flags-connection-string"]),
 							}),
+						]),
+						z.null().nullable(),
+					])
+					.optional(),
+				createdAt: z.number().optional(),
+				createdBy: z.string().nullish(),
+				customEnvironmentIds: z.array(z.string()).optional(),
+				decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
+				edgeConfigId: z.string().nullish(),
+				edgeConfigTokenId: z.string().nullish(),
+				gitBranch: z.string().optional(),
+				id: z.string().optional(),
+				internalContentHint: z
+					.object({
+						encryptedValue: z
+							.string()
+							.describe(
+								"Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.",
+							),
+						type: z.enum(["flags-secret"]),
+					})
+					.nullish()
+					.describe("Similar to `contentHints`, but should not be exposed to the user."),
+				key: z.string(),
+				legacyValue: z
+					.string()
+					.optional()
+					.describe(
+						"Legacy now-encryption ciphertext, present after migration swaps value/vsmValue",
+					),
+				sunsetSecretId: z
+					.string()
+					.optional()
+					.describe(
+						"This is used to identify variables that have been migrated from type secret to sensitive.",
+					),
+				target: z
+					.union([
+						z.array(z.enum(["production", "preview", "development"])),
+						z.enum(["production", "preview", "development"]),
+					])
+					.optional(),
+				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
+				updatedAt: z.number().optional(),
+				updatedBy: z.string().nullish(),
+				value: z.string(),
+				visibility: z
+					.enum(["config", "secret"])
+					.optional()
+					.describe(
+						"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
+					),
+				vsmValue: z.string().optional(),
+				system: z.union([z.literal(false), z.literal(true)]).optional(),
+			}),
+			z.array(
+				z.object({
+					comment: z.string().optional(),
+					configurationId: z.string().nullish(),
+					contentHint: z
+						.union([
+							z.discriminatedUnion("type", [
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["redis-url"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["redis-rest-api-url"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["redis-rest-api-token"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["redis-rest-api-read-only-token"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["blob-read-write-token"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["blob-store-id"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["blob-webhook-public-key"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-url"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-url-non-pooling"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-prisma-url"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-user"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-host"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-password"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-database"]),
+								}),
+								z.object({
+									storeId: z.string(),
+									type: z.enum(["postgres-url-no-ssl"]),
+								}),
+								z.object({
+									integrationConfigurationId: z.string(),
+									integrationId: z.string(),
+									integrationProductId: z.string(),
+									storeId: z.string(),
+									type: z.enum(["integration-store-secret"]),
+								}),
+								z.object({
+									projectId: z.string(),
+									type: z.enum(["flags-connection-string"]),
+								}),
+							]),
+							z.null().nullable(),
 						])
-						.nullish(),
+						.optional(),
 					createdAt: z.number().optional(),
 					createdBy: z.string().nullish(),
 					customEnvironmentIds: z.array(z.string()).optional(),
@@ -101506,80 +101936,83 @@ export const getProjectEnvStatus200Schema = z.union([
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		createdAt: z.number().optional(),
 		createdBy: z.string().nullish(),
 		customEnvironmentIds: z.array(z.string()).optional(),
@@ -101615,80 +102048,83 @@ export const getProjectEnvStatus200Schema = z.union([
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		createdAt: z.number().optional(),
 		createdBy: z.string().nullish(),
 		customEnvironmentIds: z.array(z.string()).optional(),
@@ -101725,80 +102161,83 @@ export const getProjectEnvStatus200Schema = z.union([
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		createdAt: z.number().optional(),
 		createdBy: z.string().nullish(),
 		customEnvironmentIds: z.array(z.string()).optional(),
@@ -101925,80 +102364,83 @@ export const removeProjectEnvStatus200Schema = z.union([
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -102054,134 +102496,8 @@ export const removeProjectEnvStatus200Schema = z.union([
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
-			])
-			.nullish(),
-		createdAt: z.number().optional(),
-		createdBy: z.string().nullish(),
-		customEnvironmentIds: z.array(z.string()).optional(),
-		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
-		edgeConfigId: z.string().nullish(),
-		edgeConfigTokenId: z.string().nullish(),
-		gitBranch: z.string().optional(),
-		id: z.string().optional(),
-		internalContentHint: z
-			.object({
-				encryptedValue: z
-					.string()
-					.describe(
-						"Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.",
-					),
-				type: z.enum(["flags-secret"]),
-			})
-			.nullish()
-			.describe("Similar to `contentHints`, but should not be exposed to the user."),
-		key: z.string(),
-		legacyValue: z
-			.string()
-			.optional()
-			.describe("Legacy now-encryption ciphertext, present after migration swaps value/vsmValue"),
-		sunsetSecretId: z
-			.string()
-			.optional()
-			.describe(
-				"This is used to identify variables that have been migrated from type secret to sensitive.",
-			),
-		system: z.union([z.literal(false), z.literal(true)]).optional(),
-		target: z
 			.union([
-				z.array(z.enum(["development", "preview", "production"])),
-				z.enum(["production", "preview", "development"]),
-			])
-			.optional(),
-		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
-		updatedAt: z.number().optional(),
-		updatedBy: z.string().nullish(),
-		value: z.string(),
-		visibility: z
-			.enum(["config", "secret"])
-			.optional()
-			.describe(
-				"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
-			),
-	}),
-	z
-		.strictObject({
-			comment: z.string().optional(),
-			configurationId: z.string().nullish(),
-			contentHint: z
-				.discriminatedUnion("type", [
+				z.discriminatedUnion("type", [
 					z.object({
 						storeId: z.string(),
 						type: z.enum(["redis-url"]),
@@ -102253,8 +102569,140 @@ export const removeProjectEnvStatus200Schema = z.union([
 						projectId: z.string(),
 						type: z.enum(["flags-connection-string"]),
 					}),
+				]),
+				z.null().nullable(),
+			])
+			.optional(),
+		createdAt: z.number().optional(),
+		createdBy: z.string().nullish(),
+		customEnvironmentIds: z.array(z.string()).optional(),
+		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
+		edgeConfigId: z.string().nullish(),
+		edgeConfigTokenId: z.string().nullish(),
+		gitBranch: z.string().optional(),
+		id: z.string().optional(),
+		internalContentHint: z
+			.object({
+				encryptedValue: z
+					.string()
+					.describe(
+						"Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.",
+					),
+				type: z.enum(["flags-secret"]),
+			})
+			.nullish()
+			.describe("Similar to `contentHints`, but should not be exposed to the user."),
+		key: z.string(),
+		legacyValue: z
+			.string()
+			.optional()
+			.describe("Legacy now-encryption ciphertext, present after migration swaps value/vsmValue"),
+		sunsetSecretId: z
+			.string()
+			.optional()
+			.describe(
+				"This is used to identify variables that have been migrated from type secret to sensitive.",
+			),
+		system: z.union([z.literal(false), z.literal(true)]).optional(),
+		target: z
+			.union([
+				z.array(z.enum(["development", "preview", "production"])),
+				z.enum(["production", "preview", "development"]),
+			])
+			.optional(),
+		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
+		updatedAt: z.number().optional(),
+		updatedBy: z.string().nullish(),
+		value: z.string(),
+		visibility: z
+			.enum(["config", "secret"])
+			.optional()
+			.describe(
+				"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
+			),
+	}),
+	z
+		.strictObject({
+			comment: z.string().optional(),
+			configurationId: z.string().nullish(),
+			contentHint: z
+				.union([
+					z.discriminatedUnion("type", [
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-read-only-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-read-write-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-store-id"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-webhook-public-key"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url-non-pooling"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-prisma-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-user"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-host"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-password"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-database"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url-no-ssl"]),
+						}),
+						z.object({
+							integrationConfigurationId: z.string(),
+							integrationId: z.string(),
+							integrationProductId: z.string(),
+							storeId: z.string(),
+							type: z.enum(["integration-store-secret"]),
+						}),
+						z.object({
+							projectId: z.string(),
+							type: z.enum(["flags-connection-string"]),
+						}),
+					]),
+					z.null().nullable(),
 				])
-				.nullish(),
+				.optional(),
 			createdAt: z.number().optional(),
 			createdBy: z.string().nullish(),
 			customEnvironmentIds: z.array(z.string()).optional(),
@@ -102378,80 +102826,83 @@ export const editProjectEnvStatus200Schema = z
 		comment: z.string().optional(),
 		configurationId: z.string().nullish(),
 		contentHint: z
-			.discriminatedUnion("type", [
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["redis-rest-api-read-only-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-read-write-token"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-store-id"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["blob-webhook-public-key"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-non-pooling"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-prisma-url"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-user"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-host"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-password"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-database"]),
-				}),
-				z.object({
-					storeId: z.string(),
-					type: z.enum(["postgres-url-no-ssl"]),
-				}),
-				z.object({
-					integrationConfigurationId: z.string(),
-					integrationId: z.string(),
-					integrationProductId: z.string(),
-					storeId: z.string(),
-					type: z.enum(["integration-store-secret"]),
-				}),
-				z.object({
-					projectId: z.string(),
-					type: z.enum(["flags-connection-string"]),
-				}),
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
 			])
-			.nullish(),
+			.optional(),
 		createdAt: z.number().optional(),
 		createdBy: z.string().nullish(),
 		customEnvironmentIds: z.array(z.string()).optional(),
@@ -102862,7 +103313,7 @@ export const deleteRollingReleaseConfigQuerySlugSchema = z
 	.meta({ examples: ["my-team-url-slug"] });
 
 export const deleteRollingReleaseConfigStatus200Schema = z.object({
-	rollingRelease: z.unknown().nullable(),
+	rollingRelease: z.unknown(),
 });
 
 export const deleteRollingReleaseConfigStatus400Schema = z.unknown();
@@ -102921,7 +103372,7 @@ export const updateRollingReleaseConfigQuerySlugSchema = z
 
 export const updateRollingReleaseConfigStatus200Schema = z.union([
 	z.strictObject({
-		rollingRelease: z.unknown().nullable(),
+		rollingRelease: z.unknown(),
 	}),
 	z.strictObject({
 		rollingRelease: z
@@ -105120,8 +105571,11 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				.object({
 					alias: z.array(z.string()).optional(),
 					aliasAssigned: z
-						.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-						.nullish(),
+						.union([
+							z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+							z.null().nullable(),
+						])
+						.optional(),
 					aliasError: z
 						.object({
 							code: z.string(),
@@ -105283,8 +105737,8 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 		.discriminatedUnion("type", [
 			z.object({
 				type: z.enum(["user"]),
-				via: z
-					.discriminatedUnion("type", [
+				via: z.union([
+					z.discriminatedUnion("type", [
 						z.object({
 							app: z.object({
 								clientId: z
@@ -105306,8 +105760,9 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 							}),
 							type: z.enum(["integration"]),
 						}),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 				user: z.object({
 					id: z.string(),
 				}),
@@ -105635,8 +106090,8 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				action: z.enum(["accept", "cancel", "delete"]),
 				dismissedAt: z.number(),
 				key: z.string(),
-				value: z
-					.union([
+				value: z.union([
+					z.union([
 						z.string(),
 						z.number(),
 						z.strictObject({
@@ -105652,8 +106107,9 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 							]),
 						}),
 						z.union([z.literal(false), z.literal(true)]),
-					])
-					.nullable(),
+					]),
+					z.null().nullable(),
+				]),
 			}),
 		)
 		.optional(),
@@ -105667,80 +106123,83 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				comment: z.string().optional(),
 				configurationId: z.string().nullish(),
 				contentHint: z
-					.discriminatedUnion("type", [
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["redis-rest-api-read-only-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-read-write-token"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-store-id"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["blob-webhook-public-key"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-non-pooling"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-prisma-url"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-user"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-host"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-password"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-database"]),
-						}),
-						z.object({
-							storeId: z.string(),
-							type: z.enum(["postgres-url-no-ssl"]),
-						}),
-						z.object({
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							integrationProductId: z.string(),
-							storeId: z.string(),
-							type: z.enum(["integration-store-secret"]),
-						}),
-						z.object({
-							projectId: z.string(),
-							type: z.enum(["flags-connection-string"]),
-						}),
+					.union([
+						z.discriminatedUnion("type", [
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["redis-rest-api-read-only-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-read-write-token"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-store-id"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["blob-webhook-public-key"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-non-pooling"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-prisma-url"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-user"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-host"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-password"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-database"]),
+							}),
+							z.object({
+								storeId: z.string(),
+								type: z.enum(["postgres-url-no-ssl"]),
+							}),
+							z.object({
+								integrationConfigurationId: z.string(),
+								integrationId: z.string(),
+								integrationProductId: z.string(),
+								storeId: z.string(),
+								type: z.enum(["integration-store-secret"]),
+							}),
+							z.object({
+								projectId: z.string(),
+								type: z.enum(["flags-connection-string"]),
+							}),
+						]),
+						z.null().nullable(),
 					])
-					.nullish(),
+					.optional(),
 				createdAt: z.number().optional(),
 				createdBy: z.string().nullish(),
 				customEnvironmentIds: z.array(z.string()).optional(),
@@ -106050,8 +106509,11 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -106785,6 +107247,12 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
 			ciLogs: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			ciRepository: z
 				.array(ACLActionSchema)
 				.optional()
 				.describe(
@@ -108452,8 +108920,8 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				.discriminatedUnion("type", [
 					z.object({
 						type: z.enum(["user"]),
-						via: z
-							.discriminatedUnion("type", [
+						via: z.union([
+							z.discriminatedUnion("type", [
 								z.object({
 									app: z.object({
 										clientId: z
@@ -108475,8 +108943,9 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 									}),
 									type: z.enum(["integration"]),
 								}),
-							])
-							.nullable(),
+							]),
+							z.null().nullable(),
+						]),
 						user: z.object({
 							id: z.string(),
 						}),
@@ -108864,8 +109333,11 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			z.object({
 				alias: z.array(z.string()).optional(),
 				aliasAssigned: z
-					.union([z.number(), z.union([z.literal(false), z.literal(true)])])
-					.nullish(),
+					.union([
+						z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+						z.null().nullable(),
+					])
+					.optional(),
 				aliasError: z
 					.object({
 						code: z.string(),
@@ -108990,33 +109462,36 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 	transferToAccountId: z.string().optional(),
 	trustedIps: z
 		.union([
-			z.strictObject({
-				addresses: z.array(
-					z.object({
-						note: z.string().optional(),
-						value: z.string(),
-					}),
-				),
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-				protectionMode: z.enum(["additional", "exclusive"]),
-			}),
-			z.strictObject({
-				deploymentType: z.enum([
-					"all",
-					"all_except_custom_domains",
-					"preview",
-					"prod_deployment_urls_and_all_previews",
-					"production",
-				]),
-			}),
+			z.union([
+				z.strictObject({
+					addresses: z.array(
+						z.object({
+							note: z.string().optional(),
+							value: z.string(),
+						}),
+					),
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+					protectionMode: z.enum(["additional", "exclusive"]),
+				}),
+				z.strictObject({
+					deploymentType: z.enum([
+						"all",
+						"all_except_custom_domains",
+						"preview",
+						"prod_deployment_urls_and_all_previews",
+						"production",
+					]),
+				}),
+			]),
+			z.null().nullable(),
 		])
-		.nullish(),
+		.optional(),
 	trustedSources: z
 		.object({
 			enableVercelCiSameRepository: z
@@ -110158,7 +110633,15 @@ export const createSandboxesV2BodySchema = z
 			.describe("The target project slug or ID in which the sandbox will be assigned to.")
 			.meta({ examples: ["prj_abc123"] }),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -112041,7 +112524,15 @@ export const updateSandboxBodySchema = z
 			.describe("Default environment variables for the sandbox. Set to empty object to clear.")
 			.meta({ examples: [{ NODE_ENV: "production", HELLO: "world" }] }),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -114107,7 +114598,15 @@ export const createSandboxesByNameForkV2BodySchema = z
 			.optional()
 			.describe("Resources to define the VM"),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -114786,7 +115285,15 @@ export const createSandboxesV3BodySchema = z
 			.describe("The target project slug or ID in which the sandbox will be assigned to.")
 			.meta({ examples: ["prj_abc123"] }),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -115510,7 +116017,15 @@ export const createSandboxesByNameForkV3BodySchema = z
 			.optional()
 			.describe("Resources to define the VM"),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -116194,7 +116709,15 @@ export const createSandboxesV4BodySchema = z
 			.describe("The target project slug or ID in which the sandbox will be assigned to.")
 			.meta({ examples: ["prj_abc123"] }),
 		ports: z
-			.array(z.int().min(1024).max(65535))
+			.array(
+				z
+					.int()
+					.min(1024)
+					.max(65535)
+					.refine((value) => !z.literal(23456).safeParse(value).success, {
+						message: "Value must not match the schema",
+					}),
+			)
 			.max(15)
 			.refine((items) => new Set(items).size === items.length, {
 				message: "Array entries must be unique",
@@ -116752,7 +117275,7 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 						id: z.string(),
 						name: z.string(),
 						valid: z.literal(true),
-						validationErrors: z.unknown().nullable(),
+						validationErrors: z.unknown(),
 					}),
 					z.object({
 						action: z.object({
@@ -117306,7 +117829,7 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 						id: z.string(),
 						name: z.string(),
 						valid: z.literal(true),
-						validationErrors: z.unknown().nullable(),
+						validationErrors: z.unknown(),
 					}),
 					z.object({
 						action: z.object({
@@ -117860,7 +118383,7 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 						id: z.string(),
 						name: z.string(),
 						valid: z.literal(true),
-						validationErrors: z.unknown().nullable(),
+						validationErrors: z.unknown(),
 					}),
 					z.object({
 						action: z.object({
@@ -118499,7 +119022,7 @@ export const putFirewallConfigStatus200Schema = z.object({
 					id: z.string(),
 					name: z.string(),
 					valid: z.literal(true),
-					validationErrors: z.unknown().nullable(),
+					validationErrors: z.unknown(),
 				}),
 				z.object({
 					action: z.object({
@@ -118976,27 +119499,39 @@ export const putFirewallConfigBodySchema = z.strictObject({
 							action: z.enum(["bypass", "challenge", "deny", "log", "rate_limit", "redirect"]),
 							rateLimit: z
 								.union([
-									z.strictObject({
-										algo: z.enum(["fixed_window", "token_bucket"]),
-										window: z.number(),
-										limit: z.number(),
-										keys: z.array(z.string()),
-										action: z
-											.union([z.enum(["log", "challenge", "deny", "rate_limit"]), z.unknown()])
-											.nullish(),
-									}),
-									z.unknown(),
+									z.union([
+										z.strictObject({
+											algo: z.enum(["fixed_window", "token_bucket"]),
+											window: z.number(),
+											limit: z.number(),
+											keys: z.array(z.string()),
+											action: z
+												.union([
+													z.union([
+														z.enum(["log", "challenge", "deny", "rate_limit"]),
+														z.unknown(),
+													]),
+													z.null().nullable(),
+												])
+												.optional(),
+										}),
+										z.unknown(),
+									]),
+									z.null().nullable(),
 								])
-								.nullish(),
+								.optional(),
 							redirect: z
 								.union([
-									z.strictObject({
-										location: z.string(),
-										permanent: z.boolean(),
-									}),
-									z.unknown(),
+									z.union([
+										z.strictObject({
+											location: z.string(),
+											permanent: z.boolean(),
+										}),
+										z.unknown(),
+									]),
+									z.null().nullable(),
 								])
-								.nullish(),
+								.optional(),
 							actionDuration: z.string().nullish(),
 							bypassSystem: z.boolean().nullish(),
 							logHeaders: z.union([z.string(), z.array(z.string())]).optional(),
@@ -119193,7 +119728,7 @@ export const updateFirewallConfigErrorSchema = z.union([
 export const updateFirewallConfigBodySchema = z.union([
 	z.strictObject({
 		action: z.enum(["firewallEnabled"]),
-		id: z.unknown().nullish(),
+		id: z.unknown().optional(),
 		value: z.strictObject({
 			name: z.string().max(160),
 			description: z.string().max(256).optional(),
@@ -119281,7 +119816,7 @@ export const updateFirewallConfigBodySchema = z.union([
 	}),
 	z.strictObject({
 		action: z.enum(["rules.insert"]),
-		id: z.unknown().nullable(),
+		id: z.unknown(),
 		value: z.strictObject({
 			name: z.string().max(160),
 			description: z.string().max(256).optional(),
@@ -119375,7 +119910,7 @@ export const updateFirewallConfigBodySchema = z.union([
 	z.strictObject({
 		action: z.enum(["rules.remove"]),
 		id: z.string(),
-		value: z.unknown().nullable(),
+		value: z.unknown(),
 	}),
 	z.strictObject({
 		action: z.enum(["rules.priority"]),
@@ -119537,12 +120072,12 @@ export const updateFirewallConfigBodySchema = z.union([
 	}),
 	z.strictObject({
 		action: z.enum(["crs.disable"]),
-		id: z.unknown().nullable(),
-		value: z.unknown().nullish(),
+		id: z.unknown(),
+		value: z.unknown().optional(),
 	}),
 	z.strictObject({
 		action: z.enum(["ip.insert"]),
-		id: z.string().max(180).nullable(),
+		id: z.string().max(180),
 		value: z.strictObject({
 			action: z.enum(["deny", "challenge", "log", "allow"]),
 		}),
@@ -119555,7 +120090,7 @@ export const updateFirewallConfigBodySchema = z.union([
 	z.strictObject({
 		action: z.enum(["ip.remove"]),
 		id: z.string().optional(),
-		value: z.unknown().nullable(),
+		value: z.unknown(),
 	}),
 	z.strictObject({
 		action: z.enum(["managedRules.update"]),
@@ -120245,7 +120780,7 @@ export const getFirewallConfigStatus200Schema = z.object({
 				id: z.string(),
 				name: z.string(),
 				valid: z.literal(true),
-				validationErrors: z.unknown().nullable(),
+				validationErrors: z.unknown(),
 			}),
 			z.object({
 				action: z.object({
@@ -120864,7 +121399,7 @@ export const createSecurityFirewallConfigByConfigVersionActivateStatus200Schema 
 				id: z.string(),
 				name: z.string(),
 				valid: z.literal(true),
-				validationErrors: z.unknown().nullable(),
+				validationErrors: z.unknown(),
 			}),
 			z.object({
 				action: z.object({
@@ -121385,7 +121920,7 @@ export const addBypassIpQuerySlugSchema = z
 export const addBypassIpStatus200Schema = z.union([
 	z.strictObject({
 		ok: z.union([z.literal(false), z.literal(true)]),
-		pagination: z.unknown().nullable(),
+		pagination: z.unknown(),
 		result: z.array(
 			z.object({
 				Domain: z.string(),
@@ -121569,588 +122104,6 @@ export const removeBypassIpQuerySchema = z.object({
 	projectId: removeBypassIpQueryProjectIdSchema,
 	teamId: removeBypassIpQueryTeamIdSchema,
 	slug: removeBypassIpQuerySlugSchema,
-});
-
-export const getConditionalBypassQueryProjectIdSchema = z.string();
-
-export const getConditionalBypassQuerySlugSchema = z
-	.string()
-	.optional()
-	.meta({ examples: ["my-team-url-slug"] });
-
-export const getConditionalBypassQueryDomainSchema = z.string().optional();
-
-/**
- * The Team identifier to perform the request on behalf of.
- */
-export const getConditionalBypassQueryTeamIdSchema = z
-	.string()
-	.optional()
-	.describe("The Team identifier to perform the request on behalf of.")
-	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
-
-export const getConditionalBypassStatus200Schema = z.union([
-	z.strictObject({
-		condition: z.string(),
-		conditionGroup: z.array(
-			z.object({
-				conditions: z.array(
-					z.object({
-						key: z.string().optional(),
-						neg: z.union([z.literal(false), z.literal(true)]).optional(),
-						op: z.enum([
-							"eq",
-							"ex",
-							"gt",
-							"gte",
-							"inc",
-							"list",
-							"lt",
-							"lte",
-							"neq",
-							"nex",
-							"ninc",
-							"pre",
-							"re",
-							"sub",
-							"suf",
-						]),
-						type: z.enum([
-							"bot_category",
-							"bot_name",
-							"bot_protection",
-							"bot_status",
-							"cookie",
-							"domain_environment",
-							"environment",
-							"geo_as_number",
-							"geo_city",
-							"geo_continent",
-							"geo_country",
-							"geo_country_region",
-							"header",
-							"host",
-							"ip_address",
-							"ja3_digest",
-							"ja4_digest",
-							"method",
-							"path",
-							"protocol",
-							"query",
-							"rate_limit_api_id",
-							"raw_path",
-							"region",
-							"response_code",
-							"response_header",
-							"route",
-							"ruleset",
-							"scheme",
-							"server_action",
-							"shared_condition",
-							"target_path",
-							"traffic_source",
-							"trusted_source",
-							"user_agent",
-						]),
-						value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
-					}),
-				),
-			}),
-		),
-		createdAt: z.string(),
-		domain: z.string(),
-		id: z.string(),
-		note: z.string().optional(),
-		projectId: z.string(),
-		updatedAt: z.string(),
-	}),
-	z.strictObject({
-		rules: z.array(
-			z.object({
-				condition: z.string(),
-				conditionGroup: z.array(
-					z.object({
-						conditions: z.array(
-							z.object({
-								key: z.string().optional(),
-								neg: z.union([z.literal(false), z.literal(true)]).optional(),
-								op: z.enum([
-									"eq",
-									"ex",
-									"gt",
-									"gte",
-									"inc",
-									"list",
-									"lt",
-									"lte",
-									"neq",
-									"nex",
-									"ninc",
-									"pre",
-									"re",
-									"sub",
-									"suf",
-								]),
-								type: z.enum([
-									"bot_category",
-									"bot_name",
-									"bot_protection",
-									"bot_status",
-									"cookie",
-									"domain_environment",
-									"environment",
-									"geo_as_number",
-									"geo_city",
-									"geo_continent",
-									"geo_country",
-									"geo_country_region",
-									"header",
-									"host",
-									"ip_address",
-									"ja3_digest",
-									"ja4_digest",
-									"method",
-									"path",
-									"protocol",
-									"query",
-									"rate_limit_api_id",
-									"raw_path",
-									"region",
-									"response_code",
-									"response_header",
-									"route",
-									"ruleset",
-									"scheme",
-									"server_action",
-									"shared_condition",
-									"target_path",
-									"traffic_source",
-									"trusted_source",
-									"user_agent",
-								]),
-								value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
-							}),
-						),
-					}),
-				),
-				createdAt: z.string(),
-				domain: z.string(),
-				id: z.string(),
-				note: z.string().optional(),
-				projectId: z.string(),
-				updatedAt: z.string(),
-			}),
-		),
-	}),
-]);
-
-export const getConditionalBypassStatus400Schema = z.unknown();
-
-export const getConditionalBypassStatus401Schema = z.unknown();
-
-export const getConditionalBypassStatus403Schema = z.unknown();
-
-export const getConditionalBypassStatus404Schema = z.unknown();
-
-export const getConditionalBypassStatus410Schema = z.unknown();
-
-export const getConditionalBypassResponseSchema = getConditionalBypassStatus200Schema;
-
-export const getConditionalBypassErrorSchema = z.union([
-	getConditionalBypassStatus400Schema,
-	getConditionalBypassStatus401Schema,
-	getConditionalBypassStatus403Schema,
-	getConditionalBypassStatus404Schema,
-	getConditionalBypassStatus410Schema,
-]);
-
-export const getConditionalBypassQuerySchema = z.object({
-	projectId: getConditionalBypassQueryProjectIdSchema,
-	slug: getConditionalBypassQuerySlugSchema,
-	domain: getConditionalBypassQueryDomainSchema,
-	teamId: getConditionalBypassQueryTeamIdSchema,
-});
-
-export const createConditionalBypassQueryProjectIdSchema = z.string();
-
-export const createConditionalBypassQuerySlugSchema = z
-	.string()
-	.optional()
-	.meta({ examples: ["my-team-url-slug"] });
-
-/**
- * The Team identifier to perform the request on behalf of.
- */
-export const createConditionalBypassQueryTeamIdSchema = z
-	.string()
-	.optional()
-	.describe("The Team identifier to perform the request on behalf of.")
-	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
-
-export const createConditionalBypassStatus200Schema = z.object({
-	condition: z.string(),
-	conditionGroup: z.array(
-		z.object({
-			conditions: z.array(
-				z.object({
-					key: z.string().optional(),
-					neg: z.union([z.literal(false), z.literal(true)]).optional(),
-					op: z.enum([
-						"eq",
-						"ex",
-						"gt",
-						"gte",
-						"inc",
-						"list",
-						"lt",
-						"lte",
-						"neq",
-						"nex",
-						"ninc",
-						"pre",
-						"re",
-						"sub",
-						"suf",
-					]),
-					type: z.enum([
-						"bot_category",
-						"bot_name",
-						"bot_protection",
-						"bot_status",
-						"cookie",
-						"domain_environment",
-						"environment",
-						"geo_as_number",
-						"geo_city",
-						"geo_continent",
-						"geo_country",
-						"geo_country_region",
-						"header",
-						"host",
-						"ip_address",
-						"ja3_digest",
-						"ja4_digest",
-						"method",
-						"path",
-						"protocol",
-						"query",
-						"rate_limit_api_id",
-						"raw_path",
-						"region",
-						"response_code",
-						"response_header",
-						"route",
-						"ruleset",
-						"scheme",
-						"server_action",
-						"shared_condition",
-						"target_path",
-						"traffic_source",
-						"trusted_source",
-						"user_agent",
-					]),
-					value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
-				}),
-			),
-		}),
-	),
-	createdAt: z.string(),
-	domain: z.string(),
-	id: z.string(),
-	note: z.string().optional(),
-	projectId: z.string(),
-	updatedAt: z.string(),
-});
-
-export const createConditionalBypassStatus400Schema = z.unknown();
-
-export const createConditionalBypassStatus401Schema = z.unknown();
-
-export const createConditionalBypassStatus403Schema = z.unknown();
-
-export const createConditionalBypassStatus404Schema = z.unknown();
-
-export const createConditionalBypassStatus409Schema = z.unknown();
-
-export const createConditionalBypassStatus410Schema = z.unknown();
-
-export const createConditionalBypassResponseSchema = createConditionalBypassStatus200Schema;
-
-export const createConditionalBypassErrorSchema = z.union([
-	createConditionalBypassStatus400Schema,
-	createConditionalBypassStatus401Schema,
-	createConditionalBypassStatus403Schema,
-	createConditionalBypassStatus404Schema,
-	createConditionalBypassStatus409Schema,
-	createConditionalBypassStatus410Schema,
-]);
-
-export const createConditionalBypassBodySchema = z
-	.strictObject({
-		domain: z.string(),
-		conditionGroup: z
-			.array(
-				z.object({
-					conditions: z
-						.array(
-							z.union([
-								z.strictObject({
-									type: z.enum(["user_agent"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									value: z.string().max(500),
-									key: z.enum(["user-agent"]).optional(),
-								}),
-								z.strictObject({
-									type: z.enum(["path"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									value: z.string().max(500),
-								}),
-								z.strictObject({
-									type: z.enum(["header"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									key: z
-										.string()
-										.max(128)
-										.regex(/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/),
-									value: z.string().max(500),
-								}),
-								z.strictObject({
-									type: z.enum(["header"]),
-									op: z.enum(["ex"]),
-									key: z
-										.string()
-										.max(128)
-										.regex(/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/),
-								}),
-							]),
-						)
-						.min(1)
-						.max(65),
-				}),
-			)
-			.min(1)
-			.max(25),
-		note: z.string().max(500).optional(),
-	})
-	.optional();
-
-export const createConditionalBypassQuerySchema = z.object({
-	projectId: createConditionalBypassQueryProjectIdSchema,
-	slug: createConditionalBypassQuerySlugSchema,
-	teamId: createConditionalBypassQueryTeamIdSchema,
-});
-
-export const updateConditionalBypassQueryProjectIdSchema = z.string();
-
-export const updateConditionalBypassQuerySlugSchema = z
-	.string()
-	.optional()
-	.meta({ examples: ["my-team-url-slug"] });
-
-/**
- * The Team identifier to perform the request on behalf of.
- */
-export const updateConditionalBypassQueryTeamIdSchema = z
-	.string()
-	.optional()
-	.describe("The Team identifier to perform the request on behalf of.")
-	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
-
-export const updateConditionalBypassStatus200Schema = z.object({
-	condition: z.string(),
-	conditionGroup: z.array(
-		z.object({
-			conditions: z.array(
-				z.object({
-					key: z.string().optional(),
-					neg: z.union([z.literal(false), z.literal(true)]).optional(),
-					op: z.enum([
-						"eq",
-						"ex",
-						"gt",
-						"gte",
-						"inc",
-						"list",
-						"lt",
-						"lte",
-						"neq",
-						"nex",
-						"ninc",
-						"pre",
-						"re",
-						"sub",
-						"suf",
-					]),
-					type: z.enum([
-						"bot_category",
-						"bot_name",
-						"bot_protection",
-						"bot_status",
-						"cookie",
-						"domain_environment",
-						"environment",
-						"geo_as_number",
-						"geo_city",
-						"geo_continent",
-						"geo_country",
-						"geo_country_region",
-						"header",
-						"host",
-						"ip_address",
-						"ja3_digest",
-						"ja4_digest",
-						"method",
-						"path",
-						"protocol",
-						"query",
-						"rate_limit_api_id",
-						"raw_path",
-						"region",
-						"response_code",
-						"response_header",
-						"route",
-						"ruleset",
-						"scheme",
-						"server_action",
-						"shared_condition",
-						"target_path",
-						"traffic_source",
-						"trusted_source",
-						"user_agent",
-					]),
-					value: z.union([z.string(), z.number(), z.array(z.string())]).optional(),
-				}),
-			),
-		}),
-	),
-	createdAt: z.string(),
-	domain: z.string(),
-	id: z.string(),
-	note: z.string().optional(),
-	projectId: z.string(),
-	updatedAt: z.string(),
-});
-
-export const updateConditionalBypassStatus400Schema = z.unknown();
-
-export const updateConditionalBypassStatus401Schema = z.unknown();
-
-export const updateConditionalBypassStatus403Schema = z.unknown();
-
-export const updateConditionalBypassStatus404Schema = z.unknown();
-
-export const updateConditionalBypassStatus410Schema = z.unknown();
-
-export const updateConditionalBypassResponseSchema = updateConditionalBypassStatus200Schema;
-
-export const updateConditionalBypassErrorSchema = z.union([
-	updateConditionalBypassStatus400Schema,
-	updateConditionalBypassStatus401Schema,
-	updateConditionalBypassStatus403Schema,
-	updateConditionalBypassStatus404Schema,
-	updateConditionalBypassStatus410Schema,
-]);
-
-export const updateConditionalBypassBodySchema = z
-	.strictObject({
-		domain: z.string(),
-		conditionGroup: z
-			.array(
-				z.object({
-					conditions: z
-						.array(
-							z.union([
-								z.strictObject({
-									type: z.enum(["user_agent"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									value: z.string().max(500),
-									key: z.enum(["user-agent"]).optional(),
-								}),
-								z.strictObject({
-									type: z.enum(["path"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									value: z.string().max(500),
-								}),
-								z.strictObject({
-									type: z.enum(["header"]),
-									op: z.enum(["eq", "pre", "suf", "sub"]),
-									key: z
-										.string()
-										.max(128)
-										.regex(/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/),
-									value: z.string().max(500),
-								}),
-								z.strictObject({
-									type: z.enum(["header"]),
-									op: z.enum(["ex"]),
-									key: z
-										.string()
-										.max(128)
-										.regex(/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/),
-								}),
-							]),
-						)
-						.min(1)
-						.max(65),
-				}),
-			)
-			.min(1)
-			.max(25),
-		note: z.string().max(500).optional(),
-	})
-	.optional();
-
-export const updateConditionalBypassQuerySchema = z.object({
-	projectId: updateConditionalBypassQueryProjectIdSchema,
-	slug: updateConditionalBypassQuerySlugSchema,
-	teamId: updateConditionalBypassQueryTeamIdSchema,
-});
-
-export const deleteConditionalBypassQueryProjectIdSchema = z.string();
-
-export const deleteConditionalBypassQuerySlugSchema = z
-	.string()
-	.optional()
-	.meta({ examples: ["my-team-url-slug"] });
-
-export const deleteConditionalBypassQueryDomainSchema = z.string();
-
-/**
- * The Team identifier to perform the request on behalf of.
- */
-export const deleteConditionalBypassQueryTeamIdSchema = z
-	.string()
-	.optional()
-	.describe("The Team identifier to perform the request on behalf of.")
-	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
-
-export const deleteConditionalBypassStatus204Schema = z.void();
-
-export const deleteConditionalBypassStatus400Schema = z.unknown();
-
-export const deleteConditionalBypassStatus401Schema = z.unknown();
-
-export const deleteConditionalBypassStatus403Schema = z.unknown();
-
-export const deleteConditionalBypassStatus404Schema = z.unknown();
-
-export const deleteConditionalBypassStatus410Schema = z.unknown();
-
-export const deleteConditionalBypassResponseSchema = deleteConditionalBypassStatus204Schema;
-
-export const deleteConditionalBypassErrorSchema = z.union([
-	deleteConditionalBypassStatus400Schema,
-	deleteConditionalBypassStatus401Schema,
-	deleteConditionalBypassStatus403Schema,
-	deleteConditionalBypassStatus404Schema,
-	deleteConditionalBypassStatus410Schema,
-]);
-
-export const deleteConditionalBypassQuerySchema = z.object({
-	projectId: deleteConditionalBypassQueryProjectIdSchema,
-	slug: deleteConditionalBypassQuerySlugSchema,
-	domain: deleteConditionalBypassQueryDomainSchema,
-	teamId: deleteConditionalBypassQueryTeamIdSchema,
 });
 
 export const getSecurityFirewallEventsQuerySortSchema = z
@@ -125416,7 +125369,7 @@ export const updateTeamMemberBodySchema = z.object({
 		.optional(),
 	joinedFrom: z
 		.strictObject({
-			ssoUserId: z.unknown().nullish(),
+			ssoUserId: z.unknown().optional(),
 		})
 		.optional(),
 });
@@ -127109,7 +127062,7 @@ export const deleteRepositoryQuerySlugSchema = z
 	.describe("The Team slug to perform the request on behalf of.")
 	.meta({ examples: ["my-team-url-slug"] });
 
-export const deleteRepositoryStatus202Schema = z.unknown().nullable();
+export const deleteRepositoryStatus202Schema = z.unknown();
 
 export const deleteRepositoryStatus400Schema = z.unknown();
 
@@ -127798,7 +127751,7 @@ export const deleteRepositoryImageQuerySlugSchema = z
 	.describe("The Team slug to perform the request on behalf of.")
 	.meta({ examples: ["my-team-url-slug"] });
 
-export const deleteRepositoryImageStatus202Schema = z.unknown().nullable();
+export const deleteRepositoryImageStatus202Schema = z.unknown();
 
 export const deleteRepositoryImageStatus400Schema = z.unknown();
 
@@ -128289,9 +128242,8 @@ export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath
 	.describe("Blob upload session identifier.")
 	.meta({ examples: ["0123456789abcdef0123456789abcdef01234567"] });
 
-export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus202Schema = z
-	.unknown()
-	.nullable();
+export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus202Schema =
+	z.unknown();
 
 export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus400Schema =
 	z.unknown();
@@ -128394,9 +128346,8 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidQue
 	.describe("Content-addressable digest (algorithm:hex).")
 	.meta({ examples: ["sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"] });
 
-export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus201Schema = z
-	.unknown()
-	.nullable();
+export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus201Schema =
+	z.unknown();
 
 export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidStatus400Schema =
 	z.unknown();
@@ -128507,9 +128458,7 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsQueryFromS
 	.optional()
 	.describe("Source repository to mount the blob from.");
 
-export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus202Schema = z
-	.unknown()
-	.nullable();
+export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus202Schema = z.unknown();
 
 export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsStatus400Schema = z.unknown();
 
@@ -128590,9 +128539,8 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceP
 		.describe("Manifest reference: a tag or digest.")
 		.meta({ examples: ["latest"] });
 
-export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus201Schema = z
-	.unknown()
-	.nullable();
+export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus201Schema =
+	z.unknown();
 
 export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus400Schema =
 	z.unknown();
@@ -128850,9 +128798,8 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePa
 			examples: ["sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
 		});
 
-export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus202Schema = z
-	.unknown()
-	.nullable();
+export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus202Schema =
+	z.unknown();
 
 export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus400Schema =
 	z.unknown();
@@ -135554,7 +135501,12 @@ export const getDeploymentsQuerySlugSchema = z
 export const getDeploymentsStatus200Schema = z.object({
 	deployments: z.array(
 		z.object({
-			aliasAssigned: z.union([z.number(), z.union([z.literal(false), z.literal(true)])]).nullish(),
+			aliasAssigned: z
+				.union([
+					z.union([z.number(), z.union([z.literal(false), z.literal(true)])]),
+					z.null().nullable(),
+				])
+				.optional(),
 			aliasError: z
 				.object({
 					code: z.string(),
@@ -136036,7 +135988,9 @@ export const getDeploymentsStatus200Schema = z.object({
 				.meta({ examples: ["LAMBDAS"] }),
 			uid: z
 				.string()
-				.describe("The unique identifier of the deployment.")
+				.describe(
+					"The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.",
+				)
 				.meta({ examples: ["dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa"] }),
 			undeleted: z
 				.number()

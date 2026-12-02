@@ -1,0 +1,21 @@
+{
+	"lockfileVersion": 1,
+	"files": {
+		"src/generated/OPERATIONS.md": {
+			"source": "0e243aa54f89084449c82a13080b3bc852142bc1ceeb7cbf27d822d73a2f3ed3",
+			"output": "35fe4f583bd1bb5251f7db050a98be2953ad23222502f5aa9c9a9474833d432b"
+		},
+		"src/generated/components.ts": {
+			"source": "eff36b26249a2ebe59c917078e59e1fe240a4ab034a7a65faad614d427f53432",
+			"output": "6285b579be764c504391acb1329777cebde2c104b5013074be9c522deb450d14"
+		},
+		"src/generated/schemas.ts": {
+			"source": "856f3f39e8e2dbdc52012389eb2999d63510e92bc3653b465e1170bcf31705e2",
+			"output": "cda96e35e80546fa050158d70e2425acbd0e5dd41befd0fbc3d5aab53951720f"
+		},
+		"src/generated/types.ts": {
+			"source": "9a00fab62dbc5a4e6ce0bc2b5b8cbb22ffd9b1b0f0b5b872254822ca1ca70dde",
+			"output": "a997544f758a4ad36afaa335b9adb824dfac7f5ebd51b64465d865b8020b97e4"
+		}
+	}
+}

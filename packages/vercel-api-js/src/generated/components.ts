@@ -346,15 +346,6 @@ import type {
 	CreateCheckStatus403,
 	CreateCheckStatus404,
 	CreateCheckStatus410,
-	CreateConditionalBypassBody,
-	CreateConditionalBypassQuery,
-	CreateConditionalBypassResponse,
-	CreateConditionalBypassStatus400,
-	CreateConditionalBypassStatus401,
-	CreateConditionalBypassStatus403,
-	CreateConditionalBypassStatus404,
-	CreateConditionalBypassStatus409,
-	CreateConditionalBypassStatus410,
 	CreateConfigurableLogDrainBody,
 	CreateConfigurableLogDrainQuery,
 	CreateConfigurableLogDrainResponse,
@@ -1018,13 +1009,6 @@ import type {
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus403,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus404,
 	DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceStatus410,
-	DeleteConditionalBypassQuery,
-	DeleteConditionalBypassResponse,
-	DeleteConditionalBypassStatus400,
-	DeleteConditionalBypassStatus401,
-	DeleteConditionalBypassStatus403,
-	DeleteConditionalBypassStatus404,
-	DeleteConditionalBypassStatus410,
 	DeleteConfigurableLogDrainPath,
 	DeleteConfigurableLogDrainQuery,
 	DeleteConfigurableLogDrainResponse,
@@ -1722,13 +1706,6 @@ import type {
 	GetCheckStatus403,
 	GetCheckStatus404,
 	GetCheckStatus410,
-	GetConditionalBypassQuery,
-	GetConditionalBypassResponse,
-	GetConditionalBypassStatus400,
-	GetConditionalBypassStatus401,
-	GetConditionalBypassStatus403,
-	GetConditionalBypassStatus404,
-	GetConditionalBypassStatus410,
 	GetConfigurableLogDrainPath,
 	GetConfigurableLogDrainQuery,
 	GetConfigurableLogDrainResponse,
@@ -2920,6 +2897,7 @@ import type {
 	ListBillingChargesStatus403,
 	ListBillingChargesStatus404,
 	ListBillingChargesStatus410,
+	ListBillingChargesStatus429,
 	ListBillingChargesStatus500,
 	ListBillingChargesStatus503,
 	ListCheckRunsPath,
@@ -3720,6 +3698,13 @@ import type {
 	RerequestCheckStatus403,
 	RerequestCheckStatus404,
 	RerequestCheckStatus410,
+	ResolveConfigurationBody,
+	ResolveConfigurationResponse,
+	ResolveConfigurationStatus400,
+	ResolveConfigurationStatus401,
+	ResolveConfigurationStatus403,
+	ResolveConfigurationStatus404,
+	ResolveConfigurationStatus410,
 	RestartProjectDaemonInstancePath,
 	RestartProjectDaemonInstanceQuery,
 	RestartProjectDaemonInstanceResponse,
@@ -4058,14 +4043,6 @@ import type {
 	UpdateCheckStatus404,
 	UpdateCheckStatus410,
 	UpdateCheckStatus413,
-	UpdateConditionalBypassBody,
-	UpdateConditionalBypassQuery,
-	UpdateConditionalBypassResponse,
-	UpdateConditionalBypassStatus400,
-	UpdateConditionalBypassStatus401,
-	UpdateConditionalBypassStatus403,
-	UpdateConditionalBypassStatus404,
-	UpdateConditionalBypassStatus410,
 	UpdateConnectorBody,
 	UpdateConnectorPath,
 	UpdateConnectorQuery,
@@ -6483,7 +6460,7 @@ export async function deleteAllArtifacts(
 
 /**
  * @summary List FOCUS billing charges
- * @description Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team.
+ * @description Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
  * @link /v1/billing/charges
  */
 export async function listBillingCharges(
@@ -6505,6 +6482,7 @@ export async function listBillingCharges(
 			| ListBillingChargesStatus403
 			| ListBillingChargesStatus404
 			| ListBillingChargesStatus410
+			| ListBillingChargesStatus429
 			| ListBillingChargesStatus500
 			| ListBillingChargesStatus503
 		>,
@@ -15439,6 +15417,46 @@ export async function getConfigurations(
 }
 
 /**
+ * @summary Resolve the installation of an access token
+ * @description Returns the ID of the installation that the authenticating access token belongs to, for an integration that stored a token without its installation ID. Renewing short-lived access tokens requires that ID. Authenticated by the access token plus the integration's client ID and secret, so a leaked access token on its own cannot be mapped to its installation. The installation is read from the token, never from the request.
+ * @link /v1/integrations/configuration/resolve
+ */
+export async function resolveConfiguration(
+	{
+		body,
+		config,
+	}: {
+		body?: ResolveConfigurationBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ResolveConfigurationResponse,
+		ErrorWrapper<
+			| ResolveConfigurationStatus400
+			| ResolveConfigurationStatus401
+			| ResolveConfigurationStatus403
+			| ResolveConfigurationStatus404
+			| ResolveConfigurationStatus410
+		>,
+		ResolveConfigurationBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/integrations/configuration/resolve`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Retrieve an integration configuration
  * @description Allows to retrieve a the configuration with the provided id in case it exists. The authenticated user or team must be the owner of the config in order to access it.
  * @link /v1/integrations/configuration/{id}
@@ -22022,7 +22040,7 @@ export async function createSandboxesSessionsBySessionIdSnapshotV2(
 
 /**
  * @summary Fork a named sandbox
- * @description Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source.
+ * @description Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
  * @link /v2/sandboxes/{name}/fork
  */
 export async function createSandboxesByNameForkV2(
@@ -22180,7 +22198,7 @@ export async function createSandboxesSessionsBySessionIdSnapshotV3(
 
 /**
  * @summary Fork a named sandbox
- * @description Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
+ * @description Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
  * @link /v3/sandboxes/{name}/fork
  */
 export async function createSandboxesByNameForkV3(
@@ -22746,173 +22764,6 @@ export async function removeBypassIp(
 		url: `/v1/security/firewall/bypass`,
 		queryParams,
 		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Get conditional firewall bypasses
- * @description Retrieve conditional firewall bypass rules for a project.
- * @link /v1/security/firewall/bypass/rules
- */
-export async function getConditionalBypass(
-	{
-		queryParams,
-		config,
-	}: {
-		queryParams: GetConditionalBypassQuery;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	const data = await request<
-		GetConditionalBypassResponse,
-		ErrorWrapper<
-			| GetConditionalBypassStatus400
-			| GetConditionalBypassStatus401
-			| GetConditionalBypassStatus403
-			| GetConditionalBypassStatus404
-			| GetConditionalBypassStatus410
-		>,
-		null,
-		Record<string, string>,
-		GetConditionalBypassQuery,
-		Record<string, string>
-	>({
-		method: "GET",
-		url: `/v1/security/firewall/bypass/rules`,
-		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Create conditional firewall bypass
- * @description Create a conditional firewall bypass rule for a project domain.
- * @link /v1/security/firewall/bypass/rules
- */
-export async function createConditionalBypass(
-	{
-		body,
-		queryParams,
-		config,
-	}: {
-		body?: CreateConditionalBypassBody;
-		queryParams: CreateConditionalBypassQuery;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	const data = await request<
-		CreateConditionalBypassResponse,
-		ErrorWrapper<
-			| CreateConditionalBypassStatus400
-			| CreateConditionalBypassStatus401
-			| CreateConditionalBypassStatus403
-			| CreateConditionalBypassStatus404
-			| CreateConditionalBypassStatus409
-			| CreateConditionalBypassStatus410
-		>,
-		CreateConditionalBypassBody,
-		Record<string, string>,
-		CreateConditionalBypassQuery,
-		Record<string, string>
-	>({
-		method: "POST",
-		url: `/v1/security/firewall/bypass/rules`,
-		queryParams,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Update conditional firewall bypass
- * @description Update a conditional firewall bypass rule for a project domain. Replaces conditions and the note for the domain's existing rule. Omitting `note` clears it. The rule ID, domain, creator, and creation time are preserved. Missing or deleted rules are not created.
- * @link /v1/security/firewall/bypass/rules
- */
-export async function updateConditionalBypass(
-	{
-		body,
-		queryParams,
-		config,
-	}: {
-		body?: UpdateConditionalBypassBody;
-		queryParams: UpdateConditionalBypassQuery;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	const data = await request<
-		UpdateConditionalBypassResponse,
-		ErrorWrapper<
-			| UpdateConditionalBypassStatus400
-			| UpdateConditionalBypassStatus401
-			| UpdateConditionalBypassStatus403
-			| UpdateConditionalBypassStatus404
-			| UpdateConditionalBypassStatus410
-		>,
-		UpdateConditionalBypassBody,
-		Record<string, string>,
-		UpdateConditionalBypassQuery,
-		Record<string, string>
-	>({
-		method: "PUT",
-		url: `/v1/security/firewall/bypass/rules`,
-		queryParams,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Delete conditional firewall bypass
- * @description Delete a conditional firewall bypass rule from a project domain.
- * @link /v1/security/firewall/bypass/rules
- */
-export async function deleteConditionalBypass(
-	{
-		queryParams,
-		config,
-	}: {
-		queryParams: DeleteConditionalBypassQuery;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	const data = await request<
-		DeleteConditionalBypassResponse,
-		ErrorWrapper<
-			| DeleteConditionalBypassStatus400
-			| DeleteConditionalBypassStatus401
-			| DeleteConditionalBypassStatus403
-			| DeleteConditionalBypassStatus404
-			| DeleteConditionalBypassStatus410
-		>,
-		null,
-		Record<string, string>,
-		DeleteConditionalBypassQuery,
-		Record<string, string>
-	>({
-		method: "DELETE",
-		url: `/v1/security/firewall/bypass/rules`,
-		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -28173,6 +28024,7 @@ export const operationsByPath = {
 	"PUT /v1/installations/{integrationConfigurationId}/resources/{resourceId}/secrets":
 		updateResourceSecretsById,
 	"GET /v1/integrations/configurations": getConfigurations,
+	"POST /v1/integrations/configuration/resolve": resolveConfiguration,
 	"GET /v1/integrations/configuration/{id}": getConfiguration,
 	"DELETE /v1/integrations/configuration/{id}": deleteConfiguration,
 	"GET /v1/integrations/configuration/{id}/products": getConfigurationProducts,
@@ -28339,10 +28191,6 @@ export const operationsByPath = {
 	"GET /v1/security/firewall/bypass": getBypassIp,
 	"POST /v1/security/firewall/bypass": addBypassIp,
 	"DELETE /v1/security/firewall/bypass": removeBypassIp,
-	"GET /v1/security/firewall/bypass/rules": getConditionalBypass,
-	"POST /v1/security/firewall/bypass/rules": createConditionalBypass,
-	"PUT /v1/security/firewall/bypass/rules": updateConditionalBypass,
-	"DELETE /v1/security/firewall/bypass/rules": deleteConditionalBypass,
 	"GET /v1/security/firewall/events": getSecurityFirewallEvents,
 	"GET /v1/security/firewall/events/summary": getSecurityFirewallEventsSummary,
 	"POST /v1/security/firewall/config/generate-rule": generateFirewallRule,
@@ -28608,6 +28456,7 @@ export const operationsByTag = {
 		getBillingPlans,
 		connectIntegrationResourceToProject,
 		getConfigurations,
+		resolveConfiguration,
 		getConfiguration,
 		deleteConfiguration,
 		getConfigurationProducts,
@@ -28949,10 +28798,6 @@ export const operationsByTag = {
 		getBypassIp,
 		addBypassIp,
 		removeBypassIp,
-		getConditionalBypass,
-		createConditionalBypass,
-		updateConditionalBypass,
-		deleteConditionalBypass,
 		getSecurityFirewallEvents,
 		getSecurityFirewallEventsSummary,
 		generateFirewallRule,
@@ -29200,7 +29045,11 @@ export const tagDictionary = {
 			"getConfiguration",
 			"getConfigurationProducts",
 		],
-		POST: ["connectIntegrationResourceToProject", "createIntegrationStoreDirect"],
+		POST: [
+			"connectIntegrationResourceToProject",
+			"resolveConfiguration",
+			"createIntegrationStoreDirect",
+		],
 		DELETE: ["deleteConfiguration"],
 	},
 	dns: {
@@ -29538,7 +29387,6 @@ export const tagDictionary = {
 			"updateAttackChallengeMode",
 			"createSecurityFirewallConfigByConfigVersionActivate",
 			"addBypassIp",
-			"createConditionalBypass",
 			"generateFirewallRule",
 		],
 		GET: [
@@ -29546,17 +29394,12 @@ export const tagDictionary = {
 			"getFirewallConfig",
 			"getActiveAttackStatus",
 			"getBypassIp",
-			"getConditionalBypass",
 			"getSecurityFirewallEvents",
 			"getSecurityFirewallEventsSummary",
 		],
-		PUT: ["putFirewallConfig", "updateConditionalBypass"],
+		PUT: ["putFirewallConfig"],
 		PATCH: ["updateFirewallConfig"],
-		DELETE: [
-			"deleteSecurityFirewallConfigByConfigVersion",
-			"removeBypassIp",
-			"deleteConditionalBypass",
-		],
+		DELETE: ["deleteSecurityFirewallConfigByConfigVersion", "removeBypassIp"],
 	},
 	storage: {
 		GET: ["getStorageStoresById"],
