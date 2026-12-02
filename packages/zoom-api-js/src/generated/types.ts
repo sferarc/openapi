@@ -3,15 +3,15 @@
  * Do not edit manually.
  */
 
-export const listArchivedFilesQueryDateType = {
+export const listArchivedFilesQueryDateTypeEnum = {
 	meeting_start_time: "meeting_start_time",
 	archive_complete_time: "archive_complete_time",
 } as const;
 
-export type ListArchivedFilesQueryDateTypeKey =
-	(typeof listArchivedFilesQueryDateType)[keyof typeof listArchivedFilesQueryDateType];
+export type ListArchivedFilesQueryDateTypeEnumKey =
+	(typeof listArchivedFilesQueryDateTypeEnum)[keyof typeof listArchivedFilesQueryDateTypeEnum];
 
-export const listArchivedFilesFileType = {
+export const listArchivedFilesFileTypeEnum = {
 	MP4: "MP4",
 	M4A: "M4A",
 	CHAT: "CHAT",
@@ -24,8 +24,8 @@ export const listArchivedFilesFileType = {
 	QA: "QA",
 } as const;
 
-export type ListArchivedFilesFileTypeKey =
-	(typeof listArchivedFilesFileType)[keyof typeof listArchivedFilesFileType];
+export type ListArchivedFilesFileTypeEnumKey =
+	(typeof listArchivedFilesFileTypeEnum)[keyof typeof listArchivedFilesFileTypeEnum];
 
 export type ListArchivedFilesQuery = {
 	/**
@@ -33,13 +33,11 @@ export type ListArchivedFilesQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -47,7 +45,6 @@ export type ListArchivedFilesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-11T05:41:36Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -55,7 +52,6 @@ export type ListArchivedFilesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-18T05:41:36Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
@@ -66,21 +62,18 @@ export type ListArchivedFilesQuery = {
 	 *  This value defaults to `meeting_start_time`.
 	 * @default 'meeting_start_time'
 	 * @example meeting_start_time
-	 * @type string | undefined
 	 */
-	query_date_type?: ListArchivedFilesQueryDateTypeKey | undefined;
+	query_date_type?: ListArchivedFilesQueryDateTypeEnumKey | undefined;
 	/**
 	 * @description Deprecated. Please use 'group_ids' for querying.
 	 * @deprecated
 	 * @example pvFIYKSDTum9iCDOOtQL4w
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 	/**
 	 * @description The group IDs. To get a group ID, use the [List groups](/docs/api/rest/reference/scim-api/methods/#operation/groupSCIM2List) API.
 	 * (The maximum number of supported groups for filtering is 7.)
 	 * @example CVCF1k8ZR3e52ChmEzlNxA,lwQiDh2kS0WaawetgMjtfw
-	 * @type string | undefined
 	 */
 	group_ids?: string | undefined;
 	/**
@@ -96,9 +89,8 @@ export type ListArchivedFilesQuery = {
 	 * * `POLL` — A JSON file that includes meeting poll data.
 	 * * `QA` — A JSON file that includes meeting Q&A data.
 	 * @example CHAT
-	 * @type string | undefined
 	 */
-	file_type?: ListArchivedFilesFileTypeKey | undefined;
+	file_type?: ListArchivedFilesFileTypeEnumKey | undefined;
 };
 
 export const listArchivedFilesStatus200MeetingsArchiveFilesFileTypeEnum = {
@@ -194,24 +186,20 @@ export type ListArchivedFilesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-12T02:12:27Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description Information about the meeting or webinar.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
 				/**
 				 * @description The user's account name.
 				 * @example account_01
-				 * @type string
 				 */
 				account_name: string;
 				/**
 				 * @description Information about the archive files.
-				 * @type array
 				 */
 				archive_files: {
 					/**
@@ -223,13 +211,11 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 *  **Note:** This field does **not** return for [Zoom on-premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). Instead, this API will return the `file_path` field.
 					 * @example https://example.com/recording/download/Qg75t7xZBtEbAkjdlgbfdngBBBB
-					 * @type string
 					 */
 					download_url: string;
 					/**
 					 * @description The archived file's extension.
 					 * @example JSON
-					 * @type string
 					 */
 					file_extension: string;
 					/**
@@ -237,13 +223,11 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 *  **Note:** The API only returns this field for [Zoom on-premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). It does **not** return the `download_url` field.
 					 * @example /9090876528/path01/demo.mp4
-					 * @type string | undefined
 					 */
 					file_path?: string | undefined;
 					/**
 					 * @description The archived file's size, in bytes.
 					 * @example 165743
-					 * @type integer
 					 */
 					file_size: number;
 					/**
@@ -259,13 +243,11 @@ export type ListArchivedFilesStatus200 = {
 					 * * `POLL` — A JSON file that includes meeting poll data.
 					 * * `QA` — A JSON file that includes meeting Q&A data.
 					 * @example CHAT
-					 * @type string
 					 */
 					file_type: ListArchivedFilesStatus200MeetingsArchiveFilesFileTypeEnumKey;
 					/**
 					 * @description The archive file's unique ID.
 					 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-					 * @type string
 					 */
 					id: string;
 					/**
@@ -273,7 +255,6 @@ export type ListArchivedFilesStatus200 = {
 					 * * `true` - An individual recording file.
 					 *  * `false` - An entire meeting file.
 					 * @example true
-					 * @type boolean
 					 */
 					individual: boolean;
 					/**
@@ -281,7 +262,6 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 * Format: `email`
 					 * @example jchill@example.com
-					 * @type string | undefined
 					 */
 					participant_email?: string | undefined;
 					/**
@@ -289,7 +269,6 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 * Format: `date-time`
 					 * @example 2021-03-12T02:07:27Z
-					 * @type string
 					 */
 					participant_join_time: string;
 					/**
@@ -297,7 +276,6 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 * Format: `date-time`
 					 * @example 2021-03-12T02:12:27Z
-					 * @type string
 					 */
 					participant_leave_time: string;
 					/**
@@ -314,7 +292,6 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 * For more information, read our [Managing and sharing cloud recordings](https://support.zoom.us/hc/en-us/articles/205347605-Managing-and-sharing-cloud-recordings#h_9898497b-e736-4980-a749-d55608f10773) documentation.
 					 * @example chat_message
-					 * @type string
 					 */
 					recording_type: ListArchivedFilesStatus200MeetingsArchiveFilesRecordingTypeEnumKey;
 					/**
@@ -323,25 +300,21 @@ export type ListArchivedFilesStatus200 = {
 					 * * `processing` - The file is processing.
 					 * * `failed` - The processing of the file failed.
 					 * @example completed
-					 * @type string
 					 */
 					status: ListArchivedFilesStatus200MeetingsArchiveFilesStatusEnumKey;
 					/**
 					 * @description The archived file's encryption fingerprint, using the SHA256 hash algorithm.
 					 * @example abf85f0fe6a4db3cdd8c37e505e1dd18a34d9696170a14b5bc6395677472cf43
-					 * @type string
 					 */
 					encryption_fingerprint: string;
 					/**
 					 * @description The number of `TXT` or `JSON` file messages. This field returns only when the `file_extension` is `JSON` or `TXT`.
 					 * @example 150
-					 * @type integer | undefined
 					 */
 					number_of_messages?: number | undefined;
 					/**
 					 * @description The region where the file is stored. This field returns only `Enable Distributed Compliance Archiving` op feature is enabled.
 					 * @example US
-					 * @type string | undefined
 					 */
 					storage_location?:
 						| ListArchivedFilesStatus200MeetingsArchiveFilesStorageLocationEnumKey
@@ -353,7 +326,6 @@ export type ListArchivedFilesStatus200 = {
 					 *
 					 * Enable the "Tag Archiving Files for Deletion" feature in OP. Contact [Zoom Support](https://support.zoom.us/hc/en-us/articles/201362003) to open.
 					 * @example false
-					 * @type boolean | undefined
 					 */
 					auto_delete?: boolean | undefined;
 				}[];
@@ -367,19 +339,16 @@ export type ListArchivedFilesStatus200 = {
 				/**
 				 * @description The meeting or webinar's scheduled duration.
 				 * @example 1
-				 * @type integer
 				 */
 				duration: number;
 				/**
 				 * @description The meeting or webinar's duration, in seconds.
 				 * @example 1800
-				 * @type integer
 				 */
 				duration_in_second: number;
 				/**
 				 * @description The ID of the user set as the host of the archived meeting or webinar.
 				 * @example Dhjdfgdkg8w
-				 * @type string
 				 */
 				host_id: string;
 				/**
@@ -387,13 +356,11 @@ export type ListArchivedFilesStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 553068284
-				 * @type integer
 				 */
 				id: number;
 				/**
 				 * @description Whether the room is a [breakout room](https://support.zoom.us/hc/en-us/articles/115005769646-Participating-in-breakout-rooms).
 				 * @example false
-				 * @type boolean
 				 */
 				is_breakout_room: boolean;
 				/**
@@ -403,19 +370,16 @@ export type ListArchivedFilesStatus200 = {
 				 *
 				 *  The `id`, `host_id`, and `topic` PII (Personal Identifiable Information) values in this response are removed when this value is `external`.
 				 * @example internal
-				 * @type string
 				 */
 				meeting_type: ListArchivedFilesStatus200MeetingsMeetingTypeEnumKey;
 				/**
 				 * @description The parent meeting's universally unique ID (UUID). Each meeting or webinar instance generates a UUID. If the `is_breakout_room` value is `true`, the API returns this value.
 				 * @example atsXxhSEQWit9t+U02HXNQ==
-				 * @type string | undefined
 				 */
 				parent_meeting_id?: string | undefined;
 				/**
 				 * @description The number of archived files returned in the API call response.
 				 * @example 2
-				 * @type integer
 				 */
 				recording_count: number;
 				/**
@@ -423,25 +387,21 @@ export type ListArchivedFilesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2021-04-26T05:23:18Z
-				 * @type string
 				 */
 				start_time: string;
 				/**
 				 * @description The meeting or webinar's [timezone](/docs/api/references/abbreviations/#timezones).
 				 * @example Asia/Shanghai
-				 * @type string
 				 */
 				timezone: string;
 				/**
 				 * @description The meeting or webinar topic.
 				 * @example My Personal Meeting Room
-				 * @type string
 				 */
 				topic: string;
 				/**
 				 * @description The total size of the archive file, in bytes.
 				 * @example 364463
-				 * @type integer
 				 */
 				total_size: number;
 				/**
@@ -464,13 +424,11 @@ export type ListArchivedFilesStatus200 = {
 				 *
 				 * * `100` - A [breakout room](https://support.zoom.us/hc/en-us/articles/115005769646-Participating-in-breakout-rooms).
 				 * @example 1
-				 * @type number
 				 */
 				type: ListArchivedFilesStatus200MeetingsTypeEnumKey;
 				/**
 				 * @description The recorded meeting or webinar instance's universally unique identifier (UUID). Each meeting or webinar instance generates a UUID.
 				 * @example yO3dfhh3t467UkQ==
-				 * @type string
 				 */
 				uuid: string;
 				/**
@@ -478,37 +436,31 @@ export type ListArchivedFilesStatus200 = {
 				 * * `completed` - The archive's processing is complete.
 				 * * `processing` - The archive is processing.
 				 * @example completed
-				 * @type string
 				 */
 				status: ListArchivedFilesStatus200MeetingsStatusEnumKey;
 				/**
 				 * @description Primary group IDs of participants who belong to your account. Each group ID is separated by a comma.
 				 * @example pvFIYKSDTum9iCDOOtQL4w,_FsqLyI0RlO6LVPeUVWi8g
-				 * @type string | undefined
 				 */
 				group_id?: string | undefined;
 				/**
 				 * @description Information about the physical files.
-				 * @type array | undefined
 				 */
 				physical_files?:
 					| {
 							/**
 							 * @description The physical file's unique ID.
 							 * @example pvKocCqVSMygaOcKus5Afw
-							 * @type string | undefined
 							 */
 							file_id?: string | undefined;
 							/**
 							 * @description The physical file's name.
 							 * @example Screenshot 2025-02-12 at 10.42.27 AM.png
-							 * @type string | undefined
 							 */
 							file_name?: string | undefined;
 							/**
 							 * @description The physical file's size, in bytes.
 							 * @example 540680
-							 * @type integer | undefined
 							 */
 							file_size?: number | undefined;
 							/**
@@ -522,7 +474,6 @@ export type ListArchivedFilesStatus200 = {
 							 *
 							 *  `https://{{base-domain}}/rec/archive/attached/download/xxx--header 'Authorization: Bearer {{OAuth-access-token}}'`
 							 * @example https://example.com/rec/archive/attached/download/HBAXbHc15BXbnq0JoDu6tc5MWlww9MAo9JJq2d14VAWkpcT5FEA.AK5calud4EJB7bMq
-							 * @type string | undefined
 							 */
 							download_url?: string | undefined;
 					  }[]
@@ -534,13 +485,11 @@ export type ListArchivedFilesStatus200 = {
 	 *
 	 *  **Note:** if you use `next_page_token` as a parameter, your other request parameters should be changeless to make sure that the large result set is what you want. For example, if your `to` parameter is for a future time, Zoom resets this value to the current time and returns this value in the response body, along with the `next_page_token` value. Use these same `to` and `next_page_token` values in requests for the remaining results set; otherwise you will get an invalid token error.
 	 * @example At6eWnFZ1FB3arCXnRxqHLXKhbDW18yz2i2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -548,13 +497,11 @@ export type ListArchivedFilesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-12T02:12:27Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The total number of returned meeting records.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -587,13 +534,11 @@ export type ListArchiveFileDownloadAuditQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -601,7 +546,6 @@ export type ListArchiveFileDownloadAuditQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2026-06-17T00:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -609,7 +553,6 @@ export type ListArchiveFileDownloadAuditQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2026-06-23T23:59:59Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -620,53 +563,44 @@ export type ListArchiveFileDownloadAuditStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2026-06-17T00:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description Download audit information grouped by meeting or webinar.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
 				/**
 				 * @description The meeting or webinar instance's universally unique identifier (UUID). Each meeting or webinar instance generates a UUID. If the UUID is unavailable, this field returns the meeting ID.
 				 * @example yO3dfhh3t467UkQ==
-				 * @type string
 				 */
 				meeting_uuid: string;
 				/**
 				 * @description Download audit information grouped by archived file.
-				 * @type array
 				 */
 				files: {
 					/**
 					 * @description The archived file's unique ID.
 					 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-					 * @type string
 					 */
 					file_id: string;
 					/**
 					 * @description Download audit information grouped by source IP address.
-					 * @type array
 					 */
 					sources: {
 						/**
 						 * @description The IP address from which the archived file was downloaded.
 						 * @example 10.0.0.1
-						 * @type string
 						 */
 						source_ip: string;
 						/**
 						 * @description The timestamps of downloads from this source IP address.
 						 * @example ["2026-06-17T01:02:03Z","2026-06-17T03:04:05Z"]
-						 * @type array
 						 */
 						download_timestamps: string[];
 						/**
 						 * @description The total number of downloads from this source IP address.
 						 * @example 2
-						 * @type integer
 						 */
 						total_download_count: number;
 						/**
@@ -674,7 +608,6 @@ export type ListArchiveFileDownloadAuditStatus200 = {
 						 *
 						 * Format: `date-time`
 						 * @example 2026-06-17T01:02:03Z
-						 * @type string | undefined
 						 */
 						first_download_time?: string | undefined;
 						/**
@@ -682,7 +615,6 @@ export type ListArchiveFileDownloadAuditStatus200 = {
 						 *
 						 * Format: `date-time`
 						 * @example 2026-06-17T03:04:05Z
-						 * @type string | undefined
 						 */
 						last_download_time?: string | undefined;
 					}[];
@@ -694,13 +626,11 @@ export type ListArchiveFileDownloadAuditStatus200 = {
 	 *
 	 * **Note:** If you use `next_page_token` as a parameter, your other request parameters should remain unchanged to ensure the result set is consistent.
 	 * @example At6eWnFZ1FB3arCXnRxqHLXKhbDW18yz2i2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -708,7 +638,6 @@ export type ListArchiveFileDownloadAuditStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2026-06-23T23:59:59Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -744,7 +673,6 @@ export type GetArchivedFileStatisticsQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-11T05:41:36Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -752,7 +680,6 @@ export type GetArchivedFileStatisticsQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-18T05:41:36Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -763,7 +690,6 @@ export type GetArchivedFileStatisticsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-18T05:41:36Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -771,75 +697,63 @@ export type GetArchivedFileStatisticsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-18T05:41:36Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The total number of returned meeting records.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description Statistics about archive files, by file extension.
-	 * @type object | undefined
 	 */
 	statistic_by_file_extension?:
 		| {
 				/**
 				 * @description The number of mp4 files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				mp4_file_count?: number | undefined;
 				/**
 				 * @description The number of m4a files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				m4a_file_count?: number | undefined;
 				/**
 				 * @description The number of txt files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				txt_file_count?: number | undefined;
 				/**
 				 * @description The number of json files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				json_file_count?: number | undefined;
 				/**
 				 * @description The number of vtt files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				vtt_file_count?: number | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Statistics about archive files, by file status.
-	 * @type object | undefined
 	 */
 	statistic_by_file_status?:
 		| {
 				/**
 				 * @description The number of processing files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				processing_file_count?: number | undefined;
 				/**
 				 * @description The number of completed files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				completed_file_count?: number | undefined;
 				/**
 				 * @description The number of failed files.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				failed_file_count?: number | undefined;
 		  }
@@ -872,7 +786,6 @@ export type UpdateArchivedFilePath = {
 	/**
 	 * @description Archived file ID.
 	 * @example a5983951-044e-473f-9acd-5c398c0a8cce
-	 * @type string
 	 */
 	fileId: string;
 };
@@ -890,7 +803,6 @@ export type UpdateArchivedFileBody =
 			/**
 			 * @description Whether to auto-delete the archived file.
 			 * @example true
-			 * @type boolean
 			 */
 			auto_delete: boolean;
 	  }
@@ -923,14 +835,12 @@ export type MeetingLocalArchivingArchiveTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
 /**
  * @description Information about the meeting's local archive token.
- * @type object
  */
 export type MeetingLocalArchivingArchiveTokenStatus200 = {
 	/**
@@ -943,7 +853,6 @@ export type MeetingLocalArchivingArchiveTokenStatus200 = {
 	/**
 	 * @description The archive token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -979,7 +888,6 @@ export type GetArchivedFilesPath = {
 	 *
 	 * If the meeting UUID begins with a `/` character or contains a `//` character, you **must** [double encode](/docs/api/using-zoom-apis/#meeting-id-and-uuid) the meeting UUID when using the meeting UUID for other API calls.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string
 	 */
 	meetingUUID: string;
 };
@@ -1071,12 +979,10 @@ export type GetArchivedFilesStatus200 = {
 	/**
 	 * @description The user's account name.
 	 * @example account_01
-	 * @type string
 	 */
 	account_name: string;
 	/**
 	 * @description Information about the archive files.
-	 * @type array
 	 */
 	archive_files: {
 		/**
@@ -1090,13 +996,11 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 *  **Note:** This field does **not** return for [Zoom On-Premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). Instead, this API will return the `file_path` field.
 		 * @example https://example.com/recording/download/Qg75t7xZBtEbAkjdlgbfdngBBBB
-		 * @type string
 		 */
 		download_url: string;
 		/**
 		 * @description The archived file's extension.
 		 * @example JSON
-		 * @type string
 		 */
 		file_extension: string;
 		/**
@@ -1104,13 +1008,11 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 *  **Note:** The API only returns this field for [Zoom On-Premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). It does **not** return the `download_url` field.
 		 * @example /9090876528/path01/demo.mp4
-		 * @type string | undefined
 		 */
 		file_path?: string | undefined;
 		/**
 		 * @description The archived file's size, in bytes.
 		 * @example 165743
-		 * @type integer
 		 */
 		file_size: number;
 		/**
@@ -1124,13 +1026,11 @@ export type GetArchivedFilesStatus200 = {
 		 * * `SUB_GROUP_MEMBER_LOG` - A JSON file containing records of members entering and leaving the subgroup.
 		 * * `AIC_COVERSATION` - A json file include internal user archive aic content.
 		 * @example CHAT
-		 * @type string
 		 */
 		file_type: GetArchivedFilesStatus200ArchiveFilesFileTypeEnumKey;
 		/**
 		 * @description The archive file's unique ID.
 		 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-		 * @type string
 		 */
 		id: string;
 		/**
@@ -1138,7 +1038,6 @@ export type GetArchivedFilesStatus200 = {
 		 * * `true` - An individual recording file.
 		 *  * `false` - An entire meeting file.
 		 * @example true
-		 * @type boolean
 		 */
 		individual: boolean;
 		/**
@@ -1146,7 +1045,6 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 * Format: `email`
 		 * @example jchill@example.com
-		 * @type string | undefined
 		 */
 		participant_email?: string | undefined;
 		/**
@@ -1154,7 +1052,6 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 * Format: `date-time`
 		 * @example 2021-03-12T02:07:27Z
-		 * @type string
 		 */
 		participant_join_time: string;
 		/**
@@ -1162,7 +1059,6 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 * Format: `date-time`
 		 * @example 2021-03-12T02:12:27Z
-		 * @type string
 		 */
 		participant_leave_time: string;
 		/**
@@ -1177,7 +1073,6 @@ export type GetArchivedFilesStatus200 = {
 		 *
 		 *  For more information, read our [Managing and sharing cloud recordings](https://support.zoom.us/hc/en-us/articles/205347605-Managing-and-sharing-cloud-recordings#h_9898497b-e736-4980-a749-d55608f10773) documentation.
 		 * @example chat_message
-		 * @type string
 		 */
 		recording_type: GetArchivedFilesStatus200ArchiveFilesRecordingTypeEnumKey;
 		/**
@@ -1186,25 +1081,21 @@ export type GetArchivedFilesStatus200 = {
 		 * * `processing` - The file is processing.
 		 * * `failed` - The processing of the file failed.
 		 * @example completed
-		 * @type string
 		 */
 		status: GetArchivedFilesStatus200ArchiveFilesStatusEnumKey;
 		/**
 		 * @description The archived file's encryption fingerprint, using the SHA256 hash algorithm.
 		 * @example abf85f0fe6a4db3cdd8c37e505e1dd18a34d9696170a14b5bc6395677472cf43
-		 * @type string
 		 */
 		encryption_fingerprint: string;
 		/**
 		 * @description The number of `TXT` or `JSON` file messages. This field returns only when the `file_extension` is `JSON` or `TXT`
 		 * @example 150
-		 * @type integer | undefined
 		 */
 		number_of_messages?: number | undefined;
 		/**
 		 * @description The region where the file is stored. This field returns only `Enable Distributed Compliance Archiving` op feature is enabled.
 		 * @example US
-		 * @type string | undefined
 		 */
 		storage_location?: GetArchivedFilesStatus200ArchiveFilesStorageLocationEnumKey | undefined;
 		/**
@@ -1215,7 +1106,6 @@ export type GetArchivedFilesStatus200 = {
 		 * * The "Tag Archiving Files for Deletion" feature must be enabled in OP. Contact [Zoom Support](https://support.zoom.us/hc/en-us/articles/201362003) to open.
 		 *
 		 * @example false
-		 * @type boolean | undefined
 		 */
 		auto_delete?: boolean | undefined;
 	}[];
@@ -1229,19 +1119,16 @@ export type GetArchivedFilesStatus200 = {
 	/**
 	 * @description The meeting or webinar's scheduled duration.
 	 * @example 1
-	 * @type integer
 	 */
 	duration: number;
 	/**
 	 * @description The meeting or webinar's duration, in seconds.
 	 * @example 1800
-	 * @type integer
 	 */
 	duration_in_second: number;
 	/**
 	 * @description The host's user ID for the archived meeting or webinar.
 	 * @example Dhjdfgdkg8w
-	 * @type string
 	 */
 	host_id: string;
 	/**
@@ -1249,13 +1136,11 @@ export type GetArchivedFilesStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 553068284
-	 * @type integer
 	 */
 	id: number;
 	/**
 	 * @description Whether the room is a [breakout room](https://support.zoom.us/hc/en-us/articles/115005769646-Participating-in-breakout-rooms).
 	 * @example false
-	 * @type boolean
 	 */
 	is_breakout_room: boolean;
 	/**
@@ -1265,19 +1150,16 @@ export type GetArchivedFilesStatus200 = {
 	 *
 	 *  The `id`, `host_id`, and `topic` PII (Personal Identifiable Information) values in this response are removed when this value is `external`.
 	 * @example internal
-	 * @type string
 	 */
 	meeting_type: GetArchivedFilesStatus200MeetingTypeEnumKey;
 	/**
 	 * @description The parent meeting's universally unique ID (UUID). Each meeting or webinar instance generates a UUID. If the `is_breakout_room` value is `true`, the API returns this value.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string | undefined
 	 */
 	parent_meeting_id?: string | undefined;
 	/**
 	 * @description The number of archived files returned in the API call response.
 	 * @example 2
-	 * @type integer
 	 */
 	recording_count: number;
 	/**
@@ -1285,25 +1167,21 @@ export type GetArchivedFilesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-04-26T05:23:18Z
-	 * @type string
 	 */
 	start_time: string;
 	/**
 	 * @description The meeting or webinar's [timezone](/docs/api/references/abbreviations/#timezones).
 	 * @example Asia/Shanghai
-	 * @type string
 	 */
 	timezone: string;
 	/**
 	 * @description The meeting or webinar topic.
 	 * @example My Personal Meeting Room
-	 * @type string
 	 */
 	topic: string;
 	/**
 	 * @description The total size of the archive file, in bytes.
 	 * @example 364463
-	 * @type integer
 	 */
 	total_size: number;
 	/**
@@ -1326,13 +1204,11 @@ export type GetArchivedFilesStatus200 = {
 	 *
 	 * * `100` - A [breakout room](https://support.zoom.us/hc/en-us/articles/115005769646-Participating-in-breakout-rooms).
 	 * @example 1
-	 * @type number
 	 */
 	type: GetArchivedFilesStatus200TypeEnumKey;
 	/**
 	 * @description The universally unique identifier (UUID) of the recorded meeting or webinar instance. Each meeting or webinar instance generates a UUID.
 	 * @example yO3dfhh3t467UkQ==
-	 * @type string
 	 */
 	uuid: string;
 	/**
@@ -1340,37 +1216,31 @@ export type GetArchivedFilesStatus200 = {
 	 * * `completed` - The archive's processing is complete.
 	 * * `processing` - The archive is processing.
 	 * @example completed
-	 * @type string
 	 */
 	status: GetArchivedFilesStatus200StatusEnumKey;
 	/**
 	 * @description Primary group IDs of participants who belong to your account. Each group ID is separated by a comma.
 	 * @example pvFIYKSDTum9iCDOOtQL4w,_FsqLyI0RlO6LVPeUVWi8g
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 	/**
 	 * @description Information about the physical files.
-	 * @type array | undefined
 	 */
 	physical_files?:
 		| {
 				/**
 				 * @description The physical file's unique ID.
 				 * @example pvKocCqVSMygaOcKus5Afw
-				 * @type string | undefined
 				 */
 				file_id?: string | undefined;
 				/**
 				 * @description The physical file's name.
 				 * @example Screenshot 2025-02-12 at 10.42.27 AM.png
-				 * @type string | undefined
 				 */
 				file_name?: string | undefined;
 				/**
 				 * @description The physical file's size, in bytes.
 				 * @example 540680
-				 * @type integer | undefined
 				 */
 				file_size?: number | undefined;
 				/**
@@ -1382,7 +1252,6 @@ export type GetArchivedFilesStatus200 = {
 				 *
 				 *  `https://{{base-domain}}/rec/archive/attached/download/xxx--header 'Authorization: Bearer {{OAuth-access-token}}'`
 				 * @example https://local.zoom.us/rec/archive/attached/download/HBAXbHc15BXbnq0JoDu6tc5MWlww9MAo9JJq2d14VAWkpcT5FEA.AK5calud4EJB7bMq
-				 * @type string | undefined
 				 */
 				download_url?: string | undefined;
 		  }[]
@@ -1417,7 +1286,6 @@ export type DeleteArchivedFilesPath = {
 	 *
 	 * If the meeting UUID begins with a `/` character or contains a `//` character, you **must** double-encode the meeting UUID when using the meeting UUID for other API calls.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string
 	 */
 	meetingUUID: string;
 };
@@ -1457,7 +1325,6 @@ export type RecordingGetPath = {
 	 *
 	 * If a UUID starts with `/` or contains `//` (example: `/ajXp112QmuoKj4854875==`), **[double encode](/docs/api/using-zoom-apis/#meeting-id-and-uuid) the UUID** before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -1466,7 +1333,6 @@ export type RecordingGetQuery = {
 	/**
 	 * @description Include fields in the response. Currently, only accepts `download_access_token` to get this token field and value for downloading the meeting's recordings. The `download_access_token` requires **View the recording content** enabled for the role authorizing the account. Use the format `include_fields=download_access_token`.
 	 * @example download_access_token
-	 * @type string | undefined
 	 */
 	include_fields?: string | undefined;
 	/**
@@ -1474,7 +1340,6 @@ export type RecordingGetQuery = {
 	 * @minimum 0
 	 * @maximum 604800
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	ttl?: number | undefined;
 };
@@ -1584,31 +1449,26 @@ export type RecordingGetStatus200 = ({
 	/**
 	 * @description The user account's unique identifier.
 	 * @example Cx3wERazSgup7ZWRHQM8-w
-	 * @type string | undefined
 	 */
 	account_id?: string | undefined;
 	/**
 	 * @description The duration of the meeting's recording.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description The ID of the user set as the host of the meeting.
 	 * @example _0ctZtY0REqWalTmwvrdIw
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
 	 * @description The meeting ID, also known as the meeting number.
 	 * @example 6840331990
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The number of recording files returned in the response of this API call. This includes the `recording_files` and  `participant_audio_files` files.
 	 * @example 22
-	 * @type integer | undefined
 	 */
 	recording_count?: number | undefined;
 	/**
@@ -1616,13 +1476,11 @@ export type RecordingGetStatus200 = ({
 	 *
 	 * Format: `date-time`
 	 * @example 2021-03-18T05:41:36Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The meeting topic.
 	 * @example My Personal Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
@@ -1630,7 +1488,6 @@ export type RecordingGetStatus200 = ({
 	 *
 	 * Format: `int64`
 	 * @example 22
-	 * @type integer | undefined
 	 */
 	total_size?: number | undefined;
 	/**
@@ -1653,19 +1510,16 @@ export type RecordingGetStatus200 = ({
 	 * * `96` - A recording generated by My Notes.
 	 * * `99` - A recording uploaded via the [**Recordings**](https://zoom.us/recording) interface on the Zoom Web Portal.
 	 * @example 1
-	 * @type string | undefined
 	 */
 	type?: RecordingGetStatus200TypeEnumKey | undefined;
 	/**
 	 * @description The unique meeting identifier. Each instance of the meeting has its own UUID.
 	 * @example BOKXuumlTAGXuqwr3bLyuQ==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description The cloud recording's passcode to be used in the URL. Directly splice this recording's passcode in `play_url` or `share_url` with `?pwd=` to access and play. Example: 'https://zoom.us/rec/share/**************?pwd=yNYIS408EJygs7rE5vVsJwXIz4-VW7MH'.
 	 * @example yNYIS408EJygs7rE5vVsJwXIz4-VW7MH
-	 * @type string | undefined
 	 */
 	recording_play_passcode?: string | undefined;
 	/**
@@ -1673,62 +1527,52 @@ export type RecordingGetStatus200 = ({
 	 *
 	 * Prerequisite: To get the auto-delete status, the host of the recording must have the recording setting **Delete cloud recordings after a specified number of days** enabled.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	auto_delete?: boolean | undefined;
 	/**
 	 * @description The date when the recording will be auto-deleted when `auto_delete` is true. Otherwise, no date will be returned.
 	 * @example 2028-07-12
-	 * @type string | undefined
 	 */
 	auto_delete_date?: string | undefined;
 	/**
 	 * @description The Zoom node service's name.
 	 * @example recording_1
-	 * @type string | undefined
 	 */
 	service_name?: string | undefined;
 	/**
 	 * @description Recording zone used in the Zoom Node Platform. Only RC recordings will return this data.
 	 * @example zone-1202
-	 * @type string | undefined
 	 */
 	rc_zone?: string | undefined;
 	/**
 	 * @description The unique ID for the hybrid recorder or recording connector. Only RC and HRC recording will return this data.
 	 * @example 01fe6a07d0462b39717fa009f32541ab803e6690a4169d82a66f9a8a4da84225
-	 * @type string | undefined
 	 */
 	instance_id?: string | undefined;
 	/**
 	 * @description Only RC and HRC recording will return this data.
 	 * @example 9783d74dc8c606490f0a819033ea6841ea267839166f8bcbed1b33502167c457
-	 * @type string | undefined
 	 */
 	zone_instance_id?: string | undefined;
 	/**
 	 * @description Meeting zone name. Only RC recording will return this data.
 	 * @example Meeting zone name
-	 * @type string | undefined
 	 */
 	rc_meeting_zone_name?: string | undefined;
 	/**
 	 * @description NFS address.
 	 * @example 192.163.1.2
-	 * @type string | undefined
 	 */
 	external_storage_addr?: string | undefined;
 } & {
 	/**
 	 * @description List of recording files.
-	 * @type array | undefined
 	 */
 	recording_files?:
 		| {
 				/**
 				 * @description The time when the recording was deleted. Returned in the response only for the trash query.
 				 * @example 2021-03-18T05:41:36Z
-				 * @type string | undefined
 				 */
 				deleted_time?: string | undefined;
 				/**
@@ -1740,7 +1584,6 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * **Note:** This field does **not** return for Zoom on-premise accounts. Instead, this API returns the `file_path` field. The URL may be a redirect. In that case, use `curl --location` to follow redirects or use another tool, like Postman.
 				 * @example https://example.com/rec/download/Qg75t7xZBtEbAkjdlgbfdngBBBB
-				 * @type string | undefined
 				 */
 				download_url?: string | undefined;
 				/**
@@ -1748,13 +1591,11 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * **Note:** This API only returns this field for Zoom On-Premise accounts. It does **not** return the `download_url` field.
 				 * @example /9090876528/path01/demo.mp4
-				 * @type string | undefined
 				 */
 				file_path?: string | undefined;
 				/**
 				 * @description The recording file size.
 				 * @example 7220
-				 * @type number | undefined
 				 */
 				file_size?: number | undefined;
 				/**
@@ -1777,55 +1618,46 @@ export type RecordingGetStatus200 = ({
 				 * 	`id`, `status`, `file_size`, `recording_type`, and `play_url`.
 				 *  `SUMMARY` - Summary file of the recording in JSON file format.
 				 * @example MP4
-				 * @type string | undefined
 				 */
 				file_type?: RecordingGetStatus200RecordingFilesFileTypeEnumKey | undefined;
 				/**
 				 * @description The file extension type of the recording file.
 				 * @example M4A
-				 * @type string | undefined
 				 */
 				file_extension?: RecordingGetStatus200RecordingFilesFileExtensionEnumKey | undefined;
 				/**
 				 * @description The recording file ID. It's included in the response of the general query.
 				 * @example 72576a1f-4e66-4a77-87c4-f13f9808bd76
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The meeting ID.
 				 * @example L0AGOEPVR9m5WSOOs/d+FQ==
-				 * @type string | undefined
 				 */
 				meeting_id?: string | undefined;
 				/**
 				 * @description The URL that can play a recording file.
 				 * @example https://example.com/rec/play/Qg75t7xZBtEbAkjdlgbfdngBBBB
-				 * @type string | undefined
 				 */
 				play_url?: string | undefined;
 				/**
 				 * @description The recording end time. The response is in the general query.
 				 * @example 2021-03-18T05:41:36Z
-				 * @type string | undefined
 				 */
 				recording_end?: string | undefined;
 				/**
 				 * @description The recording start time.
 				 * @example 2021-03-18T05:41:36Z
-				 * @type string | undefined
 				 */
 				recording_start?: string | undefined;
 				/**
 				 * @description The recording type.
 				 * @example shared_screen_with_speaker_view
-				 * @type string | undefined
 				 */
 				recording_type?: RecordingGetStatus200RecordingFilesRecordingTypeEnumKey | undefined;
 				/**
 				 * @description The recording status.
 				 * @example completed
-				 * @type string | undefined
 				 */
 				status?: "completed" | undefined;
 		  }[]
@@ -1834,26 +1666,22 @@ export type RecordingGetStatus200 = ({
 	/**
 	 * @description The JWT token to download the meeting's recording. This response only returns if the `download_access_token` is included in the `include_fields` query parameter.
 	 * @example abJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJodHRwczovL2V2ZW50Lnpvb20udXMiLCJhY2NvdW50SWQiOiJNdDZzdjR1MFRBeVBrd2dzTDJseGlBIiwiYXVkIjoiaHR0cHM6Ly9vYXV0aC56b29tLnVzIiwibWlkIjoieFp3SEc0c3BRU2VuekdZWG16dnpiUT09IiwiZXhwIjoxNjI2MTM5NTA3LCJ1c2VySWQiOiJEWUhyZHBqclMzdWFPZjdkUGtrZzh3In0.a6KetiC6BlkDhf1dP4KBGUE1bb2brMeraoD45yhFx0eSSSTFdkHQnsKmlJQ-hdo9Zy-4vQw3rOxlyoHv583JyZ
-	 * @type string | undefined
 	 */
 	download_access_token?: string | undefined;
 	/**
 	 * @description The cloud recording's password.
 	 * Include fields in the response. The password field requires the user role of the authorized account to enable the `View Recording Content` permission.
 	 * @example 981651
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description The cloud recording's passcode to be used in the URL. Directly splice this recording's passcode in `play_url` or `share_url` with `?pwd=` to access and play. Example: 'https://zoom.us/rec/share/**************?pwd=yNYIS408EJygs7rE5vVsJwXIz4-VW7MH'.
 	 * @example yNYIS408EJygs7rE5vVsJwXIz4-VW7MH
-	 * @type string | undefined
 	 */
 	recording_play_passcode?: string | undefined;
 } & {
 	/**
 	 * @description A list of recording files. The API only returns this response when the **Record a separate audio file of each participant** setting is enabled.
-	 * @type array | undefined
 	 */
 	participant_audio_files?:
 		| {
@@ -1864,13 +1692,11 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * **Note:** This field does **not** return for Zoom On-Premise accounts. Instead, this API will return the `file_path` field.
 				 * @example https://example.com/rec/download/Qg75t7xZBtEbAkjdlgbfdngBBBB
-				 * @type string | undefined
 				 */
 				download_url?: string | undefined;
 				/**
 				 * @description The recording file's name.
 				 * @example test.json
-				 * @type string | undefined
 				 */
 				file_name?: string | undefined;
 				/**
@@ -1878,13 +1704,11 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * **Note:** This API only returns this field for Zoom on-premise accounts. It does **not** return the `download_url` field.
 				 * @example /9090876528/path01/demo.mp4
-				 * @type string | undefined
 				 */
 				file_path?: string | undefined;
 				/**
 				 * @description The recording file's size, in bytes.
 				 * @example 65536
-				 * @type number | undefined
 				 */
 				file_size?: number | undefined;
 				/**
@@ -1900,19 +1724,16 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * A recording file object with file the `CC` or `TIMELINE` value **does not** have the `id`, `status`, `file_size`, `recording_type`, and `play_url` properties.
 				 * @example M4A
-				 * @type string | undefined
 				 */
 				file_type?: string | undefined;
 				/**
 				 * @description The recording file's unique ID. This is included in the general query response.
 				 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The URL where the recording file can be opened and played.
 				 * @example https://example.com/rec/play/Qg75t7xZBtEbAkjdlgbfdngBBBB
-				 * @type string | undefined
 				 */
 				play_url?: string | undefined;
 				/**
@@ -1920,7 +1741,6 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * Format: `date-time`
 				 * @example 2021-06-30T22:14:57Z
-				 * @type string | undefined
 				 */
 				recording_end?: string | undefined;
 				/**
@@ -1928,13 +1748,11 @@ export type RecordingGetStatus200 = ({
 				 *
 				 * Format: `date-time`
 				 * @example 2021-06-30T22:14:57Z
-				 * @type string | undefined
 				 */
 				recording_start?: string | undefined;
 				/**
 				 * @description The recording file's status.
 				 * @example completed
-				 * @type string | undefined
 				 */
 				status?: "completed" | undefined;
 		  }[]
@@ -1974,18 +1792,17 @@ export type RecordingDeletePath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
 
-export const recordingDeleteAction = {
+export const recordingDeleteActionEnum = {
 	trash: "trash",
 	delete: "delete",
 } as const;
 
-export type RecordingDeleteActionKey =
-	(typeof recordingDeleteAction)[keyof typeof recordingDeleteAction];
+export type RecordingDeleteActionEnumKey =
+	(typeof recordingDeleteActionEnum)[keyof typeof recordingDeleteActionEnum];
 
 export type RecordingDeleteQuery = {
 	/**
@@ -1994,9 +1811,8 @@ export type RecordingDeleteQuery = {
 	 *  `delete` - Delete recording permanently.
 	 * @default 'trash'
 	 * @example delete
-	 * @type string | undefined
 	 */
-	action?: RecordingDeleteActionKey | undefined;
+	action?: RecordingDeleteActionEnumKey | undefined;
 };
 
 export type RecordingDeleteStatus204 = void;
@@ -2034,18 +1850,17 @@ export type AnalyticsDetailsPath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
 
-export const analyticsDetailsType = {
+export const analyticsDetailsTypeEnum = {
 	by_view: "by_view",
 	by_download: "by_download",
 } as const;
 
-export type AnalyticsDetailsTypeKey =
-	(typeof analyticsDetailsType)[keyof typeof analyticsDetailsType];
+export type AnalyticsDetailsTypeEnumKey =
+	(typeof analyticsDetailsTypeEnum)[keyof typeof analyticsDetailsTypeEnum];
 
 export type AnalyticsDetailsQuery = {
 	/**
@@ -2053,13 +1868,11 @@ export type AnalyticsDetailsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -2067,7 +1880,6 @@ export type AnalyticsDetailsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-06-30
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -2075,7 +1887,6 @@ export type AnalyticsDetailsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
@@ -2083,9 +1894,8 @@ export type AnalyticsDetailsQuery = {
 	 * * `by_view` &mdash; by_view.
 	 * * `by_download` &mdash; by_download.
 	 * @example by_view
-	 * @type string | undefined
 	 */
-	type?: AnalyticsDetailsTypeKey | undefined;
+	type?: AnalyticsDetailsTypeEnumKey | undefined;
 };
 
 export type AnalyticsDetailsStatus200 = {
@@ -2094,7 +1904,6 @@ export type AnalyticsDetailsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -2102,31 +1911,26 @@ export type AnalyticsDetailsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 5
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description Analytics Detail.
-	 * @type array | undefined
 	 */
 	analytics_details?:
 		| {
@@ -2135,25 +1939,21 @@ export type AnalyticsDetailsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2021-07-04T22:14:57Z
-				 * @type string | undefined
 				 */
 				date_time?: string | undefined;
 				/**
 				 * @description The user's name who watched or downloaded.
 				 * @example 2
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The user's email who downloaded this Meeting Recording.
 				 * @example 2
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description When the query type is `by_view`, this field indicates the viewing time, unit: seconds
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 		  }[]
@@ -2193,7 +1993,6 @@ export type AnalyticsSummaryPath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -2204,7 +2003,6 @@ export type AnalyticsSummaryQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-06-30
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -2212,7 +2010,6 @@ export type AnalyticsSummaryQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -2223,7 +2020,6 @@ export type AnalyticsSummaryStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -2231,31 +2027,26 @@ export type AnalyticsSummaryStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description Analytics Summary.
-	 * @type array | undefined
 	 */
 	analytics_summary?:
 		| {
 				/**
 				 * @description Date of viewing or downloading the recording.
 				 * @example 2022-07-06
-				 * @type string | undefined
 				 */
 				date?: string | undefined;
 				/**
 				 * @description The number of people who have watched this Meeting Recording.
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				views_total_count?: number | undefined;
 				/**
 				 * @description The number of people who downloaded this Meeting Recording.
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				downloads_total_count?: number | undefined;
 		  }[]
@@ -2295,19 +2086,18 @@ export type MeetingRecordingRegistrantsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
-export const meetingRecordingRegistrantsStatus = {
+export const meetingRecordingRegistrantsStatusEnum = {
 	pending: "pending",
 	approved: "approved",
 	denied: "denied",
 } as const;
 
-export type MeetingRecordingRegistrantsStatusKey =
-	(typeof meetingRecordingRegistrantsStatus)[keyof typeof meetingRecordingRegistrantsStatus];
+export type MeetingRecordingRegistrantsStatusEnumKey =
+	(typeof meetingRecordingRegistrantsStatusEnum)[keyof typeof meetingRecordingRegistrantsStatusEnum];
 
 export type MeetingRecordingRegistrantsQuery = {
 	/**
@@ -2317,28 +2107,24 @@ export type MeetingRecordingRegistrantsQuery = {
 	 * * `denied` - The registration is denied.
 	 * @default 'approved'
 	 * @example pending
-	 * @type string | undefined
 	 */
-	status?: MeetingRecordingRegistrantsStatusKey | undefined;
+	status?: MeetingRecordingRegistrantsStatusEnumKey | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description **Deprecated.** We will no longer support this field in a future release. Instead, use the `next_page_token` for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -2398,13 +2184,11 @@ export type MeetingRecordingRegistrantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -2412,7 +2196,6 @@ export type MeetingRecordingRegistrantsStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -2420,70 +2203,59 @@ export type MeetingRecordingRegistrantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description Information about the cloud recording registrants.
-	 * @type array | undefined
 	 */
 	registrants?:
 		| ({
 				/**
 				 * @description The registrant's ID.
 				 * @example 3Z7sEm0TQQieLav3c3OD_g
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
 				/**
 				 * @description The registrant's address.
 				 * @example 1800 Amphibious Blvd.
-				 * @type string | undefined
 				 */
 				address?: string | undefined;
 				/**
 				 * @description The registrant's city.
 				 * @example Mountain View
-				 * @type string | undefined
 				 */
 				city?: string | undefined;
 				/**
 				 * @description The registrant's questions and comments.
 				 * @example Looking forward to the discussion.
-				 * @type string | undefined
 				 */
 				comments?: string | undefined;
 				/**
 				 * @description The registrant's two-letter [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 				 * @example US
-				 * @type string | undefined
 				 */
 				country?: string | undefined;
 				/**
 				 * @description Information about custom questions.
-				 * @type array | undefined
 				 */
 				custom_questions?:
 					| {
 							/**
 							 * @description The custom question's title.
 							 * @example What do you hope to learn from this?
-							 * @type string | undefined
 							 */
 							title?: string | undefined;
 							/**
 							 * @description The custom question's response value. This has a limit of 128 characters.
 							 * @maxLength 128
 							 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -2494,33 +2266,28 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				 * Format: `email`
 				 * @maxLength 128
 				 * @example jchill@example.com
-				 * @type string
 				 */
 				email: string;
 				/**
 				 * @description The registrant's first name.
 				 * @maxLength 64
 				 * @example Jill
-				 * @type string
 				 */
 				first_name: string;
 				/**
 				 * @description The registrant's industry.
 				 * @example Food
-				 * @type string | undefined
 				 */
 				industry?: string | undefined;
 				/**
 				 * @description The registrant's job title.
 				 * @example Chef
-				 * @type string | undefined
 				 */
 				job_title?: string | undefined;
 				/**
 				 * @description The registrant's last name.
 				 * @maxLength 64
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
@@ -2535,7 +2302,6 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				 * * `5,001-10,000`
 				 * * `More than 10,000`
 				 * @example 1-20
-				 * @type string | undefined
 				 */
 				no_of_employees?:
 					| MeetingRecordingRegistrantsStatus200RegistrantsNoOfEmployeesEnumKey
@@ -2543,13 +2309,11 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				/**
 				 * @description The registrant's organization.
 				 * @example Cooking Org
-				 * @type string | undefined
 				 */
 				org?: string | undefined;
 				/**
 				 * @description The registrant's phone number.
 				 * @example 5550100
-				 * @type string | undefined
 				 */
 				phone?: string | undefined;
 				/**
@@ -2560,7 +2324,6 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				 * * `More than 6 months`
 				 * * `No timeframe`
 				 * @example 1-3 months
-				 * @type string | undefined
 				 */
 				purchasing_time_frame?:
 					| MeetingRecordingRegistrantsStatus200RegistrantsPurchasingTimeFrameEnumKey
@@ -2572,7 +2335,6 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				 * * `Influencer`
 				 * * `Not involved`
 				 * @example Influencer
-				 * @type string | undefined
 				 */
 				role_in_purchase_process?:
 					| MeetingRecordingRegistrantsStatus200RegistrantsRoleInPurchaseProcessEnumKey
@@ -2580,7 +2342,6 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				/**
 				 * @description The registrant's state or province.
 				 * @example CA
-				 * @type string | undefined
 				 */
 				state?: string | undefined;
 				/**
@@ -2589,13 +2350,11 @@ export type MeetingRecordingRegistrantsStatus200 = {
 				 * * `denied` - Registrant is denied.
 				 * * `pending` - Registrant is waiting for approval.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: MeetingRecordingRegistrantsStatus200RegistrantsStatusEnumKey | undefined;
 				/**
 				 * @description The registrant's ZIP or postal code.
 				 * @example 94045
-				 * @type string | undefined
 				 */
 				zip?: string | undefined;
 		  })[]
@@ -2632,7 +2391,6 @@ export type MeetingRecordingRegistrantCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -2643,25 +2401,21 @@ export type MeetingRecordingRegistrantCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 6840331980
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Registrant ID
 	 * @example 3Z7sEm0TQQieLav3c3OD_g
-	 * @type string | undefined
 	 */
 	registrant_id?: string | undefined;
 	/**
 	 * @description Share URL for the on-demand recording. This includes the &ldquo;tk&rdquo; token for the registrant. This is similar to the token that Zoom returns in the URL response to join a registered meeting, for example: `url?tk=xxxx`. Except while the meeting registration token can be used to join the meeting, this token can only be used to watch the recording.
 	 * @example https://example.com/rec/share/Qg75t7xZBtEbAkjdlgbfdngBBBB
-	 * @type string | undefined
 	 */
 	share_url?: string | undefined;
 	/**
 	 * @description Meeting Topic
 	 * @example My Personal Meeting Room
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 };
@@ -2720,51 +2474,43 @@ export type MeetingRecordingRegistrantCreateRequestStatusEnumKey =
 
 /**
  * @description Registrant.
- * @type object | undefined
  */
 export type MeetingRecordingRegistrantCreateBody =
 	| {
 			/**
 			 * @description The registrant's address.
 			 * @example 1800 Amphibious Blvd.
-			 * @type string | undefined
 			 */
 			address?: string | undefined;
 			/**
 			 * @description The registrant's city.
 			 * @example Mountain View
-			 * @type string | undefined
 			 */
 			city?: string | undefined;
 			/**
 			 * @description The registrant's questions and comments.
 			 * @example Looking forward to the discussion.
-			 * @type string | undefined
 			 */
 			comments?: string | undefined;
 			/**
 			 * @description The registrant's two-letter [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 			 * @example US
-			 * @type string | undefined
 			 */
 			country?: string | undefined;
 			/**
 			 * @description Information about custom questions.
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description The title of the custom question.
 						 * @example What do you hope to learn from this?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The custom question's response value. This has a limit of 128 characters.
 						 * @maxLength 128
 						 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -2775,33 +2521,28 @@ export type MeetingRecordingRegistrantCreateBody =
 			 * Format: `email`
 			 * @maxLength 128
 			 * @example jchill@example.com
-			 * @type string
 			 */
 			email: string;
 			/**
 			 * @description The registrant's first name.
 			 * @maxLength 64
 			 * @example Jill
-			 * @type string
 			 */
 			first_name: string;
 			/**
 			 * @description The registrant's industry.
 			 * @example Food
-			 * @type string | undefined
 			 */
 			industry?: string | undefined;
 			/**
 			 * @description The registrant's job title.
 			 * @example Chef
-			 * @type string | undefined
 			 */
 			job_title?: string | undefined;
 			/**
 			 * @description The registrant's last name.
 			 * @maxLength 64
 			 * @example Chill
-			 * @type string | undefined
 			 */
 			last_name?: string | undefined;
 			/**
@@ -2816,19 +2557,16 @@ export type MeetingRecordingRegistrantCreateBody =
 			 * * `5,001-10,000`
 			 * * `More than 10,000`
 			 * @example 1-20
-			 * @type string | undefined
 			 */
 			no_of_employees?: MeetingRecordingRegistrantCreateRequestNoOfEmployeesEnumKey | undefined;
 			/**
 			 * @description The registrant's organization.
 			 * @example Cooking Org
-			 * @type string | undefined
 			 */
 			org?: string | undefined;
 			/**
 			 * @description The registrant's phone number.
 			 * @example 5550100
-			 * @type string | undefined
 			 */
 			phone?: string | undefined;
 			/**
@@ -2839,7 +2577,6 @@ export type MeetingRecordingRegistrantCreateBody =
 			 * * `More than 6 months`
 			 * * `No timeframe`
 			 * @example 1-3 months
-			 * @type string | undefined
 			 */
 			purchasing_time_frame?:
 				| MeetingRecordingRegistrantCreateRequestPurchasingTimeFrameEnumKey
@@ -2851,7 +2588,6 @@ export type MeetingRecordingRegistrantCreateBody =
 			 * * `Influencer`
 			 * * `Not involved`
 			 * @example Influencer
-			 * @type string | undefined
 			 */
 			role_in_purchase_process?:
 				| MeetingRecordingRegistrantCreateRequestRoleInPurchaseProcessEnumKey
@@ -2859,7 +2595,6 @@ export type MeetingRecordingRegistrantCreateBody =
 			/**
 			 * @description The registrant's state or province.
 			 * @example CA
-			 * @type string | undefined
 			 */
 			state?: string | undefined;
 			/**
@@ -2868,13 +2603,11 @@ export type MeetingRecordingRegistrantCreateBody =
 			 * * `denied` - Registrant is denied.
 			 * * `pending` - Registrant is waiting for approval.
 			 * @example approved
-			 * @type string | undefined
 			 */
 			status?: MeetingRecordingRegistrantCreateRequestStatusEnumKey | undefined;
 			/**
 			 * @description The registrant's ZIP or postal code.
 			 * @example 94045
-			 * @type string | undefined
 			 */
 			zip?: string | undefined;
 	  }
@@ -2906,7 +2639,6 @@ export type RecordingRegistrantsQuestionsGetPath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -2993,56 +2725,47 @@ export type RecordingRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey =
 
 /**
  * @description Recording tegistrant questions
- * @type object
  */
 export type RecordingRegistrantsQuestionsGetStatus200 = {
 	/**
 	 * @description Array of registrant custom questions.
-	 * @type array | undefined
 	 */
 	custom_questions?:
 		| {
 				/**
 				 * @description Answer choices for the question. Cannot be used with short answer type.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
 				 * @description Whether registrants are required to answer custom questions or not.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 				/**
 				 * @description The question's title.
 				 * @example What's your name?
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
 				 * @description The type of registration question and answers.
 				 * @example short
-				 * @type string | undefined
 				 */
 				type?: RecordingRegistrantsQuestionsGetStatus200CustomQuestionsTypeEnumKey | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Array of registrant questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
 				/**
 				 * @description Field name.
 				 * @example last_name
-				 * @type string | undefined
 				 */
 				field_name?: RecordingRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey | undefined;
 				/**
 				 * @description Whether the field is required to be answered by the registrant or not.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 		  }[]
@@ -3081,7 +2804,6 @@ export type RecordingRegistrantQuestionUpdatePath = {
 	 *
 	 * Learn more about [enabling cloud recordings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063923) and [managing cloud recording settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065362).
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -3174,51 +2896,43 @@ export type RecordingRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey =
 
 /**
  * @description Recording registrant questions.
- * @type object | undefined
  */
 export type RecordingRegistrantQuestionUpdateBody =
 	| {
 			/**
 			 * @description Array of registrant custom questions.
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description Answer choices for the question. Cannot be used with short answer type.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
 						 * @description Whether registrants are required to answer custom questions or not.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 						/**
 						 * @description The question's title.
 						 * @example What's your name?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The type of registration question and answers.
 						 * @example short
-						 * @type string | undefined
 						 */
 						type?: RecordingRegistrantQuestionUpdateRequestCustomQuestionsTypeEnumKey | undefined;
 				  }[]
 				| undefined;
 			/**
 			 * @description Array of registrant questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
 						/**
 						 * @description Field name.
 						 * @example last_name
-						 * @type string | undefined
 						 */
 						field_name?:
 							| RecordingRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey
@@ -3226,7 +2940,6 @@ export type RecordingRegistrantQuestionUpdateBody =
 						/**
 						 * @description Whether the field is required to be answered by the registrant or not.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 				  }[]
@@ -3260,7 +2973,6 @@ export type MeetingRecordingRegistrantStatusPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -3287,24 +2999,20 @@ export type MeetingRecordingRegistrantStatusRequestActionEnumKey =
 
 /**
  * @description Registrant status.
- * @type object | undefined
  */
 export type MeetingRecordingRegistrantStatusBody =
 	| {
 			/**
 			 * @example approve
-			 * @type string
 			 */
 			action: MeetingRecordingRegistrantStatusRequestActionEnumKey;
 			/**
 			 * @description List of registrants.
-			 * @type array | undefined
 			 */
 			registrants?:
 				| {
 						/**
 						 * @example 3Z7sEm0TQQieLav3c3OD_g
-						 * @type string | undefined
 						 */
 						id?: string | undefined;
 				  }[]
@@ -3339,7 +3047,6 @@ export type RecordingSettingUpdatePath = {
 	 *
 	 * If a UUID starts with `/` or contains `//` (example: `/ajXp112QmuoKj4854875==`), you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -3390,31 +3097,26 @@ export type RecordingSettingUpdateStatus200 = {
 	 *
 	 * `2` - No registration required to view the recording.
 	 * @example 0
-	 * @type number | undefined
 	 */
 	approval_type?: RecordingSettingUpdateStatus200ApprovalTypeEnumKey | undefined;
 	/**
 	 * @description The domains for authentication.
 	 * @example example.com
-	 * @type string | undefined
 	 */
 	authentication_domains?: string | undefined;
 	/**
 	 * @description The options for authentication.
 	 * @example auth_option
-	 * @type string | undefined
 	 */
 	authentication_option?: string | undefined;
 	/**
 	 * @description The name for authentication.
 	 * @example auth display name
-	 * @type string | undefined
 	 */
 	authentication_name?: string | undefined;
 	/**
 	 * @description This field determines whether registration is required to view the recording.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	on_demand?: boolean | undefined;
 	/**
@@ -3427,43 +3129,36 @@ export type RecordingSettingUpdateStatus200 = {
 	 * @minLength 8
 	 * @maxLength 10
 	 * @example 975238724
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description Only allow authenticated users to view.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	recording_authentication?: boolean | undefined;
 	/**
 	 * @description Enable sending an email to the host when someone registers to view the recording. This applies for On-demand recordings only.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	send_email_to_host?: boolean | undefined;
 	/**
 	 * @description Determine how the meeting recording is shared.
 	 * @example publicly
-	 * @type string | undefined
 	 */
 	share_recording?: RecordingSettingUpdateStatus200ShareRecordingEnumKey | undefined;
 	/**
 	 * @description Show social share buttons on the registration page. This applies for On-demand recordings only.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	show_social_share_buttons?: boolean | undefined;
 	/**
 	 * @description The recording's name.
 	 * @example My Personal Meeting Room
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Determine whether a viewer can download the recording file or not.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	viewer_download?: boolean | undefined;
 	/**
@@ -3471,13 +3166,11 @@ export type RecordingSettingUpdateStatus200 = {
 	 *
 	 * Prerequisite: To get the auto-delete status, the host of the recording must have the recording setting "Delete cloud recordings after a specified number of days" enabled.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	auto_delete?: boolean | undefined;
 	/**
 	 * @description The date when the recording will be auto-deleted when `auto_delete` is `true`. Otherwise, no date is returned.
 	 * @example 2028-07-12
-	 * @type string | undefined
 	 */
 	auto_delete_date?: string | undefined;
 };
@@ -3512,7 +3205,6 @@ export type RecordingSettingsUpdatePath = {
 	 *
 	 * If a UUID starts with `/` or contains `//` (example: &quot;/ajXp112QmuoKj4854875==&quot;), you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -3570,25 +3262,21 @@ export type RecordingSettingsUpdateBody =
 			 *
 			 * `2` - No registration required to view the recording.
 			 * @example 0
-			 * @type number | undefined
 			 */
 			approval_type?: RecordingSettingsUpdateRequestApprovalTypeEnumKey | undefined;
 			/**
 			 * @description The authentication domains.
 			 * @example test.com
-			 * @type string | undefined
 			 */
 			authentication_domains?: string | undefined;
 			/**
 			 * @description The authentication options.
 			 * @example auth_option
-			 * @type string | undefined
 			 */
 			authentication_option?: string | undefined;
 			/**
 			 * @description Determine whether the registration is required to view the recording.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			on_demand?: boolean | undefined;
 			/**
@@ -3603,43 +3291,36 @@ export type RecordingSettingsUpdateBody =
 			 * @minLength 8
 			 * @maxLength 10
 			 * @example 975238724
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
 			 * @description Indicate that only authenticated users can view.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			recording_authentication?: boolean | undefined;
 			/**
 			 * @description Send an email to host when someone registers to view the recording. This setting applies for On-demand recordings only.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			send_email_to_host?: boolean | undefined;
 			/**
 			 * @description Determine how the meeting recording is shared.
 			 * @example publicly
-			 * @type string | undefined
 			 */
 			share_recording?: RecordingSettingsUpdateRequestShareRecordingEnumKey | undefined;
 			/**
 			 * @description Show social share buttons on registration page. This setting applies for On-demand recordings only.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			show_social_share_buttons?: boolean | undefined;
 			/**
 			 * @description The name of the recording.
 			 * @example My Personal Meeting Room
-			 * @type string | undefined
 			 */
 			topic?: string | undefined;
 			/**
 			 * @description Determine whether a viewer can download the recording file or not.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			viewer_download?: boolean | undefined;
 			/**
@@ -3647,7 +3328,6 @@ export type RecordingSettingsUpdateBody =
 			 *
 			 * Prerequisite: To update the auto-delete status, the host of the recording must have the recording setting "Delete cloud recordings after a specified number of days" enabled.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			auto_delete?: boolean | undefined;
 	  }
@@ -3679,24 +3359,22 @@ export type RecordingDeleteOnePath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 	/**
 	 * @description The recording ID.
 	 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-	 * @type string
 	 */
 	recordingId: string;
 };
 
-export const recordingDeleteOneAction = {
+export const recordingDeleteOneActionEnum = {
 	trash: "trash",
 	delete: "delete",
 } as const;
 
-export type RecordingDeleteOneActionKey =
-	(typeof recordingDeleteOneAction)[keyof typeof recordingDeleteOneAction];
+export type RecordingDeleteOneActionEnumKey =
+	(typeof recordingDeleteOneActionEnum)[keyof typeof recordingDeleteOneActionEnum];
 
 export type RecordingDeleteOneQuery = {
 	/**
@@ -3705,9 +3383,8 @@ export type RecordingDeleteOneQuery = {
 	 *  `delete` - Delete recording permanently.
 	 * @default 'trash'
 	 * @example delete
-	 * @type string | undefined
 	 */
-	action?: RecordingDeleteOneActionKey | undefined;
+	action?: RecordingDeleteOneActionEnumKey | undefined;
 };
 
 export type RecordingDeleteOneStatus204 = void;
@@ -3745,13 +3422,11 @@ export type RecordingStatusUpdateOnePath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 	/**
 	 * @description The recording ID.
 	 * @example a2f19f96-9294-4f51-8134-6f0eea108eb2
-	 * @type string
 	 */
 	recordingId: string;
 };
@@ -3768,7 +3443,6 @@ export type RecordingStatusUpdateOneBody =
 	| {
 			/**
 			 * @example recover
-			 * @type string | undefined
 			 */
 			action?: "recover" | undefined;
 	  }
@@ -3799,7 +3473,6 @@ export type RecordingStatusUpdatePath = {
 	 *
 	 * If the meeting UUID begins with a `/` character or contains a `//` character, you **must** double-encode the meeting UUID when using the meeting UUID for other API calls.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string
 	 */
 	meetingUUID: string;
 };
@@ -3816,7 +3489,6 @@ export type RecordingStatusUpdateBody =
 	| {
 			/**
 			 * @example recover
-			 * @type string | undefined
 			 */
 			action?: "recover" | undefined;
 	  }
@@ -3844,28 +3516,27 @@ export type RecordingStatusUpdateResponse = RecordingStatusUpdateStatus200;
 export type RecordingsListPath = {
 	/**
 	 * @description The user's ID or email address. For user-level apps, pass the `me` value.
-	 * @type string
 	 */
 	userId: string;
 };
 
-export const recordingsListZraStatus = {
+export const recordingsListZraStatusEnum = {
 	all: "all",
 	added: "added",
 	not_added: "not_added",
 	processing: "processing",
 } as const;
 
-export type RecordingsListZraStatusKey =
-	(typeof recordingsListZraStatus)[keyof typeof recordingsListZraStatus];
+export type RecordingsListZraStatusEnumKey =
+	(typeof recordingsListZraStatusEnum)[keyof typeof recordingsListZraStatusEnum];
 
-export const recordingsListRecordingSourceType = {
+export const recordingsListRecordingSourceTypeEnum = {
 	cloud_recording_only: "cloud_recording_only",
 	my_notes_recording_only: "my_notes_recording_only",
 } as const;
 
-export type RecordingsListRecordingSourceTypeKey =
-	(typeof recordingsListRecordingSourceType)[keyof typeof recordingsListRecordingSourceType];
+export type RecordingsListRecordingSourceTypeEnumKey =
+	(typeof recordingsListRecordingSourceTypeEnum)[keyof typeof recordingsListRecordingSourceTypeEnum];
 
 export type RecordingsListQuery = {
 	/**
@@ -3873,20 +3544,17 @@ export type RecordingsListQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The next page token paginates through a large set of results. A next page token returns whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The query metadata of the recording if using an on-premise meeting connector for the meeting.
 	 * @default 'false'
 	 * @example false
-	 * @type string | undefined
 	 */
 	mc?: string | undefined;
 	/**
@@ -3897,7 +3565,6 @@ export type RecordingsListQuery = {
 	 * The default value is `false`. If you set it to `true`, you can use the `trash_type` property to indicate the type of Cloud recording that you need to retrieve.
 	 * @default false
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	trash?: boolean | undefined;
 	/**
@@ -3909,7 +3576,6 @@ export type RecordingsListQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-06-30
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -3917,7 +3583,6 @@ export type RecordingsListQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2020-06-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
@@ -3927,13 +3592,11 @@ export type RecordingsListQuery = {
 	 *  *  `recording_file`: List all individual recording files from the trash.
 	 * @default 'meeting_recordings'
 	 * @example meeting_recordings
-	 * @type string | undefined
 	 */
 	trash_type?: string | undefined;
 	/**
 	 * @description The meeting ID.
 	 * @example 6840331990
-	 * @type integer | undefined
 	 */
 	meeting_id?: number | undefined;
 	/**
@@ -3945,18 +3608,16 @@ export type RecordingsListQuery = {
 	 * *  `processing`: processing Revenue Accelerator analysis.
 	 * @default 'all'
 	 * @example all
-	 * @type string | undefined
 	 */
-	zra_status?: RecordingsListZraStatusKey | undefined;
+	zra_status?: RecordingsListZraStatusEnumKey | undefined;
 	/**
 	 * @description * `null` - Return all recordings, including cloud recordings and My Notes recordings.
 	 * * `cloud_recording_only` - Return only cloud recordings.
 	 * * `my_notes_recording_only` - Return only My Notes recordings.
 	 * @default 'null'
 	 * @example null or cloud_recording_only or my_notes_recording_only
-	 * @type string | undefined
 	 */
-	recording_source_type?: RecordingsListRecordingSourceTypeKey | undefined;
+	recording_source_type?: RecordingsListRecordingSourceTypeEnumKey | undefined;
 };
 
 export const recordingsListStatus200MeetingsTypeEnum = {
@@ -4066,7 +3727,6 @@ export type RecordingsListStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -4074,20 +3734,17 @@ export type RecordingsListStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-04-01
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 } & {
 	/**
 	 * @description The next page token paginates through a large set of results. A next page token returns whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -4095,50 +3752,42 @@ export type RecordingsListStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The number of all records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of recordings.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| ({
 				/**
 				 * @description Unique Identifier of the user account.
 				 * @example Cx3wERazSgup7ZWRHQM8-w
-				 * @type string | undefined
 				 */
 				account_id?: string | undefined;
 				/**
 				 * @description Meeting duration.
 				 * @example 20
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description ID of the user set as host of meeting.
 				 * @example _0ctZtY0REqWalTmwvrdIw
-				 * @type string | undefined
 				 */
 				host_id?: string | undefined;
 				/**
 				 * @description Meeting ID - also known as the meeting number.
 				 * @example 6840331990
-				 * @type integer | undefined
 				 */
 				id?: number | undefined;
 				/**
 				 * @description Number of recording files returned in the response of this API call. This includes the `recording_files` and  `participant_audio_files` files.
 				 * @example 22
-				 * @type integer | undefined
 				 */
 				recording_count?: number | undefined;
 				/**
@@ -4146,13 +3795,11 @@ export type RecordingsListStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2021-03-18T05:41:36Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Meeting topic.
 				 * @example My Personal Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
@@ -4160,7 +3807,6 @@ export type RecordingsListStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 22
-				 * @type integer | undefined
 				 */
 				total_size?: number | undefined;
 				/**
@@ -4184,13 +3830,11 @@ export type RecordingsListStatus200 = {
 				 * * `96` - A recording generated by My Notes.
 				 * * `99` - A recording uploaded via the [**Recordings**](https://zoom.us/recording) interface on the Zoom Web Portal.
 				 * @example 1
-				 * @type string | undefined
 				 */
 				type?: RecordingsListStatus200MeetingsTypeEnumKey | undefined;
 				/**
 				 * @description Unique Meeting Identifier. Each instance of the meeting will have its own UUID.
 				 * @example BOKXuumlTAGXuqwr3bLyuQ==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 				/**
@@ -4198,7 +3842,6 @@ export type RecordingsListStatus200 = {
 				 * Include fields in the response. The password field requires the user role of the authorized account to enable the **View Recording Content** permission to be returned.
 				 * This recording's passcode can be directly spliced in `play_url` or `share_url` with `?pwd=` to access and play. For example, 'https://zoom.us/rec/share/**************?pwd=yNYIS408EJygs7rE5vVsJwXIz4-VW7MH'. If you want to use this field, please contact Zoom support.
 				 * @example yNYIS408EJygs7rE5vVsJwXIz4-VW7MH
-				 * @type string | undefined
 				 */
 				recording_play_passcode?: string | undefined;
 				/**
@@ -4206,56 +3849,47 @@ export type RecordingsListStatus200 = {
 				 *
 				 * Prerequisite: To get the auto-delete status, the host of the recording must have the recording setting **Delete cloud recordings after a specified number of days** enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				auto_delete?: boolean | undefined;
 				/**
 				 * @description The date when the recording will be auto-deleted when `auto_delete` is `true`. Otherwise, no date will be returned.
 				 * @example 2028-07-12
-				 * @type string | undefined
 				 */
 				auto_delete_date?: string | undefined;
 				/**
 				 * @description The name of the Zoom Node Service.
 				 * @example recording_1
-				 * @type string | undefined
 				 */
 				service_name?: string | undefined;
 				/**
 				 * @description Recording zone used in the Zoom Node Platform. Only RC recording returns this data.
 				 * @example zone-1202
-				 * @type string | undefined
 				 */
 				rc_zone?: string | undefined;
 				/**
 				 * @description The unique ID for the hybrid recorder or recording connector. Only RC and HRC recording return this data.
 				 * @example 01fe6a07d0462b39717fa009f32541ab803e6690a4169d82a66f9a8a4da84225
-				 * @type string | undefined
 				 */
 				instance_id?: string | undefined;
 				/**
 				 * @description Shareable cloud recording URL to view the meeting recording.
 				 * @example https://example.com/rec/share/WIJ8urG7u8tot6TRFBCzg6cWVb-XKJ_ZUVkzGb03utHQI0crVlLcMBtSY670oz8r.NCPzhUaalBJ1dDTD
-				 * @type string | undefined
 				 */
 				share_url?: string | undefined;
 				/**
 				 * @description NFS address.
 				 * @example 192.163.1.2
-				 * @type string | undefined
 				 */
 				external_storage_addr?: string | undefined;
 		  } & {
 				/**
 				 * @description List of recording file.
-				 * @type array | undefined
 				 */
 				recording_files?:
 					| {
 							/**
 							 * @description The time when recording was deleted. Returned in the response only for trash query.
 							 * @example 2021-03-18T05:41:36Z
-							 * @type string | undefined
 							 */
 							deleted_time?: string | undefined;
 							/**
@@ -4265,7 +3899,6 @@ export type RecordingsListStatus200 = {
 							 *
 							 * **Note:** This field does **not** return for [Zoom On-Premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). Instead, this API will return the `file_path` field. The URL may be a redirect. In that case, use `curl --location` to follow redirects or use another tool, like Postman.
 							 * @example https://example.com/rec/download/Qg75t7xZBtEbAkjdlgbfdngBBBB
-							 * @type string | undefined
 							 */
 							download_url?: string | undefined;
 							/**
@@ -4273,13 +3906,11 @@ export type RecordingsListStatus200 = {
 							 *
 							 * **Note:** This API only returns this field for [Zoom On-Premise accounts](https://support.zoom.us/hc/en-us/articles/360034064852-Zoom-On-Premise-Deployment). It does **not** return the `download_url` field.
 							 * @example /9090876528/path01/demo.mp4
-							 * @type string | undefined
 							 */
 							file_path?: string | undefined;
 							/**
 							 * @description The recording file size.
 							 * @example 7220
-							 * @type number | undefined
 							 */
 							file_size?: number | undefined;
 							/**
@@ -4302,13 +3933,11 @@ export type RecordingsListStatus200 = {
 							 * 	`id`, `status`, `file_size`, `recording_type`, and `play_url`.
 							 *  `SUMMARY` - Summary file of the recording in JSON file format.
 							 * @example MP4
-							 * @type string | undefined
 							 */
 							file_type?: RecordingsListStatus200MeetingsRecordingFilesFileTypeEnumKey | undefined;
 							/**
 							 * @description The file extension type of the recording file.
 							 * @example M4A
-							 * @type string | undefined
 							 */
 							file_extension?:
 								| RecordingsListStatus200MeetingsRecordingFilesFileExtensionEnumKey
@@ -4316,31 +3945,26 @@ export type RecordingsListStatus200 = {
 							/**
 							 * @description The recording file ID. Included in the response of general query.
 							 * @example 72576a1f-4e66-4a77-87c4-f13f9808bd76
-							 * @type string | undefined
 							 */
 							id?: string | undefined;
 							/**
 							 * @description The meeting ID.
 							 * @example L0AGOEPVR9m5WSOOs/d+FQ==
-							 * @type string | undefined
 							 */
 							meeting_id?: string | undefined;
 							/**
 							 * @description The URL to play a recording file.
 							 * @example https://example.com/rec/play/Qg75t7xZBtEbAkjdlgbfdngBBBB
-							 * @type string | undefined
 							 */
 							play_url?: string | undefined;
 							/**
 							 * @description The recording end time. Response in general query.
 							 * @example 2021-03-18T05:41:36Z
-							 * @type string | undefined
 							 */
 							recording_end?: string | undefined;
 							/**
 							 * @description The recording start time.
 							 * @example 2021-03-18T05:41:36Z
-							 * @type string | undefined
 							 */
 							recording_start?: string | undefined;
 							/**
@@ -4364,7 +3988,6 @@ export type RecordingsListStatus200 = {
 							 *  `sign_interpretation`
 							 *  `production_studio`
 							 * @example shared_screen_with_speaker_view
-							 * @type string | undefined
 							 */
 							recording_type?:
 								| RecordingsListStatus200MeetingsRecordingFilesRecordingTypeEnumKey
@@ -4372,7 +3995,6 @@ export type RecordingsListStatus200 = {
 							/**
 							 * @description The recording status.
 							 * @example completed
-							 * @type string | undefined
 							 */
 							status?: "completed" | undefined;
 					  }[]
@@ -4406,7 +4028,7 @@ export type RecordingsListResponses = {
  */
 export type RecordingsListResponse = RecordingsListStatus200;
 
-export const listDevicesPlatformOs = {
+export const listDevicesPlatformOsEnum = {
 	win: "win",
 	mac: "mac",
 	ipad: "ipad",
@@ -4415,10 +4037,10 @@ export const listDevicesPlatformOs = {
 	linux: "linux",
 } as const;
 
-export type ListDevicesPlatformOsKey =
-	(typeof listDevicesPlatformOs)[keyof typeof listDevicesPlatformOs];
+export type ListDevicesPlatformOsEnumKey =
+	(typeof listDevicesPlatformOsEnum)[keyof typeof listDevicesPlatformOsEnum];
 
-export const listDevicesDeviceType = {
+export const listDevicesDeviceTypeEnum = {
 	"-1": -1,
 	"0": 0,
 	"1": 1,
@@ -4432,36 +4054,33 @@ export const listDevicesDeviceType = {
 	"9": 9,
 } as const;
 
-export type ListDevicesDeviceTypeKey =
-	(typeof listDevicesDeviceType)[keyof typeof listDevicesDeviceType];
+export type ListDevicesDeviceTypeEnumKey =
+	(typeof listDevicesDeviceTypeEnum)[keyof typeof listDevicesDeviceTypeEnum];
 
-export const listDevicesDeviceStatus = {
+export const listDevicesDeviceStatusEnum = {
 	"-1": -1,
 	"0": 0,
 	"1": 1,
 } as const;
 
-export type ListDevicesDeviceStatusKey =
-	(typeof listDevicesDeviceStatus)[keyof typeof listDevicesDeviceStatus];
+export type ListDevicesDeviceStatusEnumKey =
+	(typeof listDevicesDeviceStatusEnum)[keyof typeof listDevicesDeviceStatusEnum];
 
 export type ListDevicesQuery = {
 	/**
 	 * @description Filter devices by name or serial number.
 	 * @example poly
-	 * @type string | undefined
 	 */
 	search_text?: string | undefined;
 	/**
 	 * @description Filter devices by platform operating system.
 	 * @example win
-	 * @type string | undefined
 	 */
-	platform_os?: ListDevicesPlatformOsKey | undefined;
+	platform_os?: ListDevicesPlatformOsEnumKey | undefined;
 	/**
 	 * @description Filter devices by enrollment of ZDM (Zoom Device Management).
 	 * @default true
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	is_enrolled_in_zdm?: boolean | undefined;
 	/**
@@ -4479,19 +4098,16 @@ export type ListDevicesQuery = {
 	 *  `9` — Zoom VDI clients.
 	 * @default -1
 	 * @example 0
-	 * @type number | undefined
 	 */
-	device_type?: ListDevicesDeviceTypeKey | undefined;
+	device_type?: ListDevicesDeviceTypeEnumKey | undefined;
 	/**
 	 * @description Filter devices by vendor.
 	 * @example poly
-	 * @type string | undefined
 	 */
 	device_vendor?: string | undefined;
 	/**
 	 * @description Filter devices by model.
 	 * @example ep5
-	 * @type string | undefined
 	 */
 	device_model?: string | undefined;
 	/**
@@ -4502,21 +4118,18 @@ export type ListDevicesQuery = {
 	 *  `-1` - unlink
 	 * @default -1
 	 * @example 0
-	 * @type number | undefined
 	 */
-	device_status?: ListDevicesDeviceStatusKey | undefined;
+	device_status?: ListDevicesDeviceStatusEnumKey | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -4547,97 +4160,81 @@ export type ListDevicesStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example At6eWnFZ1FB3arCXnRxqHLXKhbDW18yz2i2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The list of device data.
-	 * @type array | undefined
 	 */
 	devices?:
 		| {
 				/**
 				 * @description Unique identifier of the device.
 				 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-				 * @type string | undefined
 				 */
 				device_id?: string | undefined;
 				/**
 				 * @description The name of the device.
 				 * @example My device
-				 * @type string | undefined
 				 */
 				device_name?: string | undefined;
 				/**
 				 * @description The mac address of the device.
 				 * @example 01-23-45-67-89-AB
-				 * @type string | undefined
 				 */
 				mac_address?: string | undefined;
 				/**
 				 * @description The device's serial number.
 				 * @example 6NRN2A0
-				 * @type string | undefined
 				 */
 				serial_number?: string | undefined;
 				/**
 				 * @description The device's manufacturer.
 				 * @example Poly
-				 * @type string | undefined
 				 */
 				vendor?: string | undefined;
 				/**
 				 * @description The device's model.
 				 * @example StudioX30
-				 * @type string | undefined
 				 */
 				model?: string | undefined;
 				/**
 				 * @description The device's platform.
 				 * @example Epos expandvision5 1.2.22315.04
-				 * @type string | undefined
 				 */
 				platform_os?: string | undefined;
 				/**
 				 * @description App version of Zoom Rooms.
 				 * @example 5.13.0.5762
-				 * @type string | undefined
 				 */
 				app_version?: string | undefined;
 				/**
 				 * @description The name of the tag.
 				 * @example personal rooms
-				 * @type string | undefined
 				 */
 				tag?: string | undefined;
 				/**
 				 * @description Whether the device enrolled in ZDM (Zoom Device Management).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enrolled_in_zdm?: boolean | undefined;
 				/**
 				 * @description Whether the device connected to ZDM (Zoom Device Management).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				connected_to_zdm?: boolean | undefined;
 				/**
 				 * @description id of the Zoom Room.
 				 * @example 72afdc13-a289-40c3-b358-50c8b8de
-				 * @type string | undefined
 				 */
 				room_id?: string | undefined;
 				/**
 				 * @description Name of the Zoom Room.
 				 * @example My Personal Meeting Room
-				 * @type string | undefined
 				 */
 				room_name?: string | undefined;
 				/**
@@ -4652,13 +4249,11 @@ export type ListDevicesStatus200 = {
 				 *  `5` - Zoom Phone Appliance.
 				 *  `6` - Zoom Rooms Computer (with Controller).
 				 * @example 0
-				 * @type number | undefined
 				 */
 				device_type?: ListDevicesStatus200DevicesDeviceTypeEnumKey | undefined;
 				/**
 				 * @description The version of the SDK.
 				 * @example 2.0.11
-				 * @type string | undefined
 				 */
 				sdk_version?: string | undefined;
 				/**
@@ -4668,19 +4263,16 @@ export type ListDevicesStatus200 = {
 				 *  `1` - online.
 				 *  `-1` - unlink
 				 * @example 0
-				 * @type number | undefined
 				 */
 				device_status?: ListDevicesStatus200DevicesDeviceStatusEnumKey | undefined;
 				/**
 				 * @description The time when device was online last time.
 				 * @example 2022-10-27T10:23:15Z
-				 * @type string | undefined
 				 */
 				last_online?: string | undefined;
 				/**
 				 * @description The owner of the phone device
 				 * @example test-user@ya.us
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 		  }[]
@@ -4729,43 +4321,36 @@ export type AddDeviceBody =
 			/**
 			 * @description The device's name.
 			 * @example My device
-			 * @type string
 			 */
 			device_name: string;
 			/**
 			 * @description The device's mac address.
 			 * @example 01-23-45-67-89-AB
-			 * @type string
 			 */
 			mac_address: string;
 			/**
 			 * @description The device's serial number.
 			 * @example 6NRN2A0
-			 * @type string
 			 */
 			serial_number: string;
 			/**
 			 * @description The device's manufacturer.
 			 * @example Poly
-			 * @type string
 			 */
 			vendor: string;
 			/**
 			 * @description The device's model.
 			 * @example StudioX30
-			 * @type string
 			 */
 			model: string;
 			/**
 			 * @description The Zoom Room's ID. Only for Zoom Room devices.
 			 * @example 72afdc13-a289-40c3-b358-50c8b8de
-			 * @type string | undefined
 			 */
 			room_id?: string | undefined;
 			/**
 			 * @description User email for assigning the Zoom Phone device. Only for Zoom Phone devices.
 			 * @example test-user@ya.us
-			 * @type string | undefined
 			 */
 			user_email?: string | undefined;
 			/**
@@ -4774,25 +4359,21 @@ export type AddDeviceBody =
 			 *  `1` - Zoom Rooms controller.
 			 *  `5` - Zoom Phone appliance.
 			 * @example 0
-			 * @type number
 			 */
 			device_type: AddDeviceRequestDeviceTypeEnumKey;
 			/**
 			 * @description The name of the tag.
 			 * @example personal rooms
-			 * @type string | undefined
 			 */
 			tag?: string | undefined;
 			/**
 			 * @description The ZDM group ID.
 			 * @example ff49588c-92c4-4406-99e6-1942d8a61a7b
-			 * @type string | undefined
 			 */
 			zdm_group_id?: string | undefined;
 			/**
 			 * @description The extension number.
 			 * @example 802
-			 * @type string | undefined
 			 */
 			extension_number?: string | undefined;
 	  }
@@ -4822,13 +4403,11 @@ export type GetzdmgroupinfoQuery = {
 	 * Default - 30.
 	 * Max -100.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period token is 15 minutes.
 	 * @example BJLYC6PABbAHdjwSkGVQeeR6B1juwHqj3G2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -4836,26 +4415,22 @@ export type GetzdmgroupinfoQuery = {
 export type GetzdmgroupinfoStatus200 = {
 	/**
 	 * @description All ZDM group information under current account.
-	 * @type array | undefined
 	 */
 	groups?:
 		| {
 				/**
 				 * @description The ZDM group's unique ID.
 				 * @example ff49588c-92c4-4406-99e6-1942d8a61a7b
-				 * @type string | undefined
 				 */
 				zdm_group_id?: string | undefined;
 				/**
 				 * @description The ZDM group's name.
 				 * @example HeFei-group
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The ZDM group's describe.
 				 * @example Group in Hefei region
-				 * @type string | undefined
 				 */
 				description?: string | undefined;
 		  }[]
@@ -4863,13 +4438,11 @@ export type GetzdmgroupinfoStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through a large set of results. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example RaO87FrnwXvFQta5aV8sU5C3c9O8s9Nraq2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The total number of records returned from a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 };
@@ -4910,19 +4483,16 @@ export type AssigndevicetoauserCommonareaBody =
 			/**
 			 * @description The extension number.
 			 * @example 802
-			 * @type string | undefined
 			 */
 			extension_number?: string | undefined;
 			/**
 			 * @description The device's mac address.
 			 * @example 64167ffc0ed7
-			 * @type string
 			 */
 			mac_address: string;
 			/**
 			 * @description The device's manufacturer.
 			 * @example poly
-			 * @type string
 			 */
 			vendor: string;
 	  }
@@ -4950,7 +4520,6 @@ export type GetZpaDeviceListProfileSettingOfaUserQuery = {
 	/**
 	 * @description The user's ID or email address. For user-level apps, pass `me` as the value for `user_id`.
 	 * @example DYHrdpjrS3uaOf7dPkkg8w
-	 * @type string | undefined
 	 */
 	user_id?: string | undefined;
 };
@@ -4985,53 +4554,44 @@ export type GetZpaDeviceListProfileSettingOfaUserStatus200 = {
 	/**
 	 * @description The user's language.
 	 * @example English
-	 * @type string | undefined
 	 */
 	language?: string | undefined;
 	/**
 	 * @description The user's timezone.
 	 * @example  (GMT+6:00) Astana, Dhaka
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 	/**
 	 * @description The ZPA information.
-	 * @type array | undefined
 	 */
 	device_infos?:
 		| {
 				/**
 				 * @description The device ID.
 				 * @example yealink-249AD8E00476
-				 * @type string | undefined
 				 */
 				device_id?: string | undefined;
 				/**
 				 * @description The device type.
 				 * @example Zoom Phone Appliance
-				 * @type string | undefined
 				 */
 				device_type?: string | undefined;
 				/**
 				 * @description The device's manufacturer.
 				 * @example Yealink
-				 * @type string | undefined
 				 */
 				vendor?: string | undefined;
 				/**
 				 * @description The device's model name.
 				 * @example MP56
-				 * @type string | undefined
 				 */
 				model?: string | undefined;
 				/**
 				 * @description The device's status, either `online` or `offline`.
-				 * @type string | undefined
 				 */
 				status?: GetZpaDeviceListProfileSettingOfaUserStatus200DeviceInfosStatusEnumKey | undefined;
 				/**
 				 * @description The device policy.
-				 * @type object | undefined
 				 */
 				policy?:
 					| {
@@ -5040,7 +4600,6 @@ export type GetZpaDeviceListProfileSettingOfaUserStatus200 = {
 										/**
 										 * @description The device's status, either `online` or `offline`.
 										 * @example online
-										 * @type string | undefined
 										 */
 										status?:
 											| GetZpaDeviceListProfileSettingOfaUserStatus200DeviceInfosPolicyHotDeskingStatusEnumKey
@@ -5055,7 +4614,6 @@ export type GetZpaDeviceListProfileSettingOfaUserStatus200 = {
 										 * * `on`
 										 * * `off`
 										 * @example off
-										 * @type string | undefined
 										 */
 										status?:
 											| GetZpaDeviceListProfileSettingOfaUserStatus200DeviceInfosPolicyCallControlStatusEnumKey
@@ -5108,7 +4666,6 @@ export type UpgradeZpasAppBody =
 			/**
 			 * @description The ZDM group ID.
 			 * @example ff49588c-92c4-4406-99e6-1942d8a61a7b
-			 * @type string
 			 */
 			zdm_group_id: string;
 			data:
@@ -5118,19 +4675,16 @@ export type UpgradeZpasAppBody =
 									/**
 									 * @description The device's manufacturer.
 									 * @example AudioCodes
-									 * @type string | undefined
 									 */
 									vendor?: string | undefined;
 									/**
 									 * @description The firmware version.
 									 * @example 1.19.552
-									 * @type string | undefined
 									 */
 									version?: string | undefined;
 									/**
 									 * @description The device's model name. Maximum of 64 characters.
 									 * @example C470HD
-									 * @type string | undefined
 									 */
 									model?: string | undefined;
 							  }[]
@@ -5139,7 +4693,6 @@ export type UpgradeZpasAppBody =
 						 * @description Upgrade firmware.
 						 * @default 'UPGRADE_FIRMWARE'
 						 * @example UPGRADE_FIRMWARE
-						 * @type string
 						 */
 						upgrade_type: "UPGRADE_FIRMWARE";
 				  }
@@ -5147,13 +4700,11 @@ export type UpgradeZpasAppBody =
 						/**
 						 * @description The app version to be upgraded. If upgrade type is `0`, this field won't work. If upgrade type is `1`, this field will work.
 						 * @example 5.16.5.3920
-						 * @type string | undefined
 						 */
 						app_version?: string | undefined;
 						/**
 						 * @description Upgrade app.
 						 * @example UPGRADE_APP
-						 * @type string
 						 */
 						upgrade_type: "UPGRADE_APP";
 				  };
@@ -5182,13 +4733,11 @@ export type DeleteZpaDeviceByVendorAndMacAddressPath = {
 	/**
 	 * @description The device's manufacturer.
 	 * @example Poly
-	 * @type string
 	 */
 	vendor: string;
 	/**
 	 * @description The device's mac address.
 	 * @example 64167ffc0ed7
-	 * @type string
 	 */
 	macAddress: string;
 };
@@ -5225,51 +4774,43 @@ export type GetZpaVersioninfoPath = {
 	/**
 	 * @description The Zoom Device Management (ZDM) group ID.
 	 * @example ff49588c-92c4-4406-99e6-1942d8a61a7b
-	 * @type string
 	 */
 	zdmGroupId: string;
 };
 
 /**
  * @description Information about the version list.
- * @type object
  */
 export type GetZpaVersioninfoStatus200 = {
 	/**
 	 * @description List of firmware that can be upgraded.
-	 * @type array | undefined
 	 */
 	firmware_versions?:
 		| {
 				/**
 				 * @description The device's manufacturer.
 				 * @example AudioCodes
-				 * @type string | undefined
 				 */
 				vendor?: string | undefined;
 				/**
 				 * @description The device's model name.
 				 * @example C470HD
-				 * @type string | undefined
 				 */
 				model?: string | undefined;
 				/**
 				 * @description The package version.
 				 * @example 1.19.552
-				 * @type string | undefined
 				 */
 				version?: string | undefined;
 				/**
 				 * @description The prompt information for this version.
 				 * @example You are about to perform an Android operating system upgrade. The change is permanent and cannot be reversed.
-				 * @type string | undefined
 				 */
 				warn_info?: string | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description List of app versions that can be upgraded.
-	 * @type array | undefined
 	 */
 	app_versions?: string[] | undefined;
 };
@@ -5303,7 +4844,6 @@ export type GetDevicePath = {
 	/**
 	 * @description The device's unique identifier.
 	 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -5332,85 +4872,71 @@ export type GetDeviceStatus200DeviceStatusEnumKey =
 
 /**
  * @description Information about the device.
- * @type object
  */
 export type GetDeviceStatus200 = {
 	/**
 	 * @description The device's unique identifier.
 	 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-	 * @type string | undefined
 	 */
 	device_id?: string | undefined;
 	/**
 	 * @description The name of the device.
 	 * @example My device
-	 * @type string | undefined
 	 */
 	device_name?: string | undefined;
 	/**
 	 * @description The device's MAC address.
 	 * @example 01-23-45-67-89-AB
-	 * @type string | undefined
 	 */
 	mac_address?: string | undefined;
 	/**
 	 * @description The device's serial number.
 	 * @example 6NRN2A0
-	 * @type string | undefined
 	 */
 	serial_number?: string | undefined;
 	/**
 	 * @description The device's manufacturer.
 	 * @example Poly
-	 * @type string | undefined
 	 */
 	vendor?: string | undefined;
 	/**
 	 * @description The device's model.
 	 * @example StudioX30
-	 * @type string | undefined
 	 */
 	model?: string | undefined;
 	/**
 	 * @description The device's platform.
 	 * @example Epos expandvision5 1.2.22315.04
-	 * @type string | undefined
 	 */
 	platform_os?: string | undefined;
 	/**
 	 * @description App version of Zoom Rooms.
 	 * @example 5.13.0.5762
-	 * @type string | undefined
 	 */
 	app_version?: string | undefined;
 	/**
 	 * @description The tag's name.
 	 * @example personal rooms
-	 * @type string | undefined
 	 */
 	tag?: string | undefined;
 	/**
 	 * @description Whether the device is enrolled in ZDM (Zoom Device Management).
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	enrolled_in_zdm?: boolean | undefined;
 	/**
 	 * @description Whether the device is connected to ZDM (Zoom Device Management).
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	connected_to_zdm?: boolean | undefined;
 	/**
 	 * @description The Zoom Room's ID.
 	 * @example 72afdc13-a289-40c3-b358-50c8b8de
-	 * @type string | undefined
 	 */
 	room_id?: string | undefined;
 	/**
 	 * @description The Zoom Room's name.
 	 * @example My Personal Meeting Room
-	 * @type string | undefined
 	 */
 	room_name?: string | undefined;
 	/**
@@ -5425,13 +4951,11 @@ export type GetDeviceStatus200 = {
 	 *  `5` - Zoom Phone Appliance.
 	 *  `6` - Zoom Rooms Computer (with Controller).
 	 * @example 0
-	 * @type number | undefined
 	 */
 	device_type?: GetDeviceStatus200DeviceTypeEnumKey | undefined;
 	/**
 	 * @description The SDK version.
 	 * @example 2.0.11
-	 * @type string | undefined
 	 */
 	sdk_version?: string | undefined;
 	/**
@@ -5441,19 +4965,16 @@ export type GetDeviceStatus200 = {
 	 *  `1` - online.
 	 *  `-1` - unlink
 	 * @example 0
-	 * @type number | undefined
 	 */
 	device_status?: GetDeviceStatus200DeviceStatusEnumKey | undefined;
 	/**
 	 * @description The time when the device was last online.
 	 * @example 2022-10-27T10:23:15Z
-	 * @type string | undefined
 	 */
 	last_online?: string | undefined;
 	/**
 	 * @description The phone device's owner.
 	 * @example test-user@ya.us
-	 * @type string | undefined
 	 */
 	user_email?: string | undefined;
 };
@@ -5487,7 +5008,6 @@ export type DeleteDevicePath = {
 	/**
 	 * @description Unique identifier of the device.
 	 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -5523,7 +5043,6 @@ export type UpdateDevicePath = {
 	/**
 	 * @description Unique identifier of the device.
 	 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -5550,19 +5069,16 @@ export type UpdateDeviceBody =
 			/**
 			 * @description The name of the device.
 			 * @example My device
-			 * @type string
 			 */
 			device_name: string;
 			/**
 			 * @description The name of the tag.
 			 * @example personal rooms
-			 * @type string | undefined
 			 */
 			tag?: string | undefined;
 			/**
 			 * @description id of the Zoom Room.
 			 * @example 72afdc13-a289-40c3-b358-50c8b8de
-			 * @type string | undefined
 			 */
 			room_id?: string | undefined;
 			/**
@@ -5571,7 +5087,6 @@ export type UpdateDeviceBody =
 			 *  `1` - Zoom Rooms Controller.
 			 *  `2` - Zoom Rooms Scheduling Display.
 			 * @example 1
-			 * @type number | undefined
 			 */
 			device_type?: UpdateDeviceRequestDeviceTypeEnumKey | undefined;
 	  }
@@ -5600,7 +5115,6 @@ export type AssginGroupPath = {
 	/**
 	 * @description The device ID.
 	 * @example 12as-asdas-sas-12asd-as01
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -5609,7 +5123,6 @@ export type AssginGroupQuery = {
 	/**
 	 * @description The group's ID.
 	 * @example 12as-asdas-sas-12asd-as01
-	 * @type string
 	 */
 	group_id: string;
 };
@@ -5648,7 +5161,6 @@ export type ChangeDeviceAssociationPath = {
 	/**
 	 * @description The device's unique identifier.
 	 * @example F1C6E9DF-429E-4FA1-85DA-AC95464F3D18
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -5676,7 +5188,6 @@ export type ChangeDeviceAssociationBody =
 			/**
 			 * @description The Zoom Room ID of the device being associated to. The `room_id` is required. It can be ` ` or the specific room ID. If it is ` ` , it means release from the room. If the room ID is a specific value, assign that room to the device .
 			 * @example qMOLddnySIGGVycz8aX_JQ
-			 * @type string | undefined
 			 */
 			room_id?: string | undefined;
 			/**
@@ -5691,7 +5202,6 @@ export type ChangeDeviceAssociationBody =
 			 * `ZRW` - Companion whiteboard.
 			 * @default 'ZR'
 			 * @example ZR
-			 * @type string | undefined
 			 */
 			app_type?: ChangeDeviceAssociationRequestAppTypeEnumKey | undefined;
 	  }
@@ -5722,20 +5232,17 @@ export type DeviceListQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description **Deprecated.** We will no longer support this field in a future release. Instead, use the `next_page_token` for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -5779,13 +5286,11 @@ export type DeviceListStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -5793,7 +5298,6 @@ export type DeviceListStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -5801,26 +5305,22 @@ export type DeviceListStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of H.323/SIP Device objects.
-	 * @type array | undefined
 	 */
 	devices?:
 		| ({
 				/**
 				 * @description Device ID.
 				 * @example abceHewahkrehwiK
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
@@ -5830,20 +5330,17 @@ export type DeviceListStatus200 = {
 				 *  `yes` - yes.
 				 *  `no` - no.
 				 * @example auto
-				 * @type string
 				 */
 				encryption: DeviceListStatus200DevicesEncryptionEnumKey;
 				/**
 				 * @description Device IP.
 				 * @example 127.0.0.1
-				 * @type string
 				 */
 				ip: string;
 				/**
 				 * @description Device name.
 				 * @maxLength 64
 				 * @example api_test_20190508
-				 * @type string
 				 */
 				name: string;
 				/**
@@ -5851,7 +5348,6 @@ export type DeviceListStatus200 = {
 				 *  `H.323` - H.323.
 				 *  `SIP` - SIP.
 				 * @example H.323
-				 * @type string
 				 */
 				protocol: DeviceListStatus200DevicesProtocolEnumKey;
 		  })[]
@@ -5922,7 +5418,6 @@ export type DeviceCreateStatus201 = {
 	/**
 	 * @description Device ID.
 	 * @example abceHewahkrehwiK
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 } & {
@@ -5932,20 +5427,17 @@ export type DeviceCreateStatus201 = {
 	 *  `yes` - yes.
 	 *  `no` - no.
 	 * @example auto
-	 * @type string
 	 */
 	encryption: DeviceCreateStatus201EncryptionEnumKey;
 	/**
 	 * @description Device IP.
 	 * @example 127.0.0.1
-	 * @type string
 	 */
 	ip: string;
 	/**
 	 * @description Device name.
 	 * @maxLength 64
 	 * @example api_test_20190508
-	 * @type string
 	 */
 	name: string;
 	/**
@@ -5953,7 +5445,6 @@ export type DeviceCreateStatus201 = {
 	 *  `H.323` - H.323.
 	 *  `SIP` - SIP.
 	 * @example H.323
-	 * @type string
 	 */
 	protocol: DeviceCreateStatus201ProtocolEnumKey;
 };
@@ -6002,7 +5493,6 @@ export type DeviceCreateRequestProtocolEnumKey =
 
 /**
  * @description H.323/SIP device.
- * @type object | undefined
  */
 export type DeviceCreateBody =
 	| {
@@ -6012,20 +5502,17 @@ export type DeviceCreateBody =
 			 *  `yes` - yes.
 			 *  `no` - no.
 			 * @example auto
-			 * @type string
 			 */
 			encryption: DeviceCreateRequestEncryptionEnumKey;
 			/**
 			 * @description Device IP.
 			 * @example 127.0.0.1
-			 * @type string
 			 */
 			ip: string;
 			/**
 			 * @description Device name.
 			 * @maxLength 64
 			 * @example api_test_20190508
-			 * @type string
 			 */
 			name: string;
 			/**
@@ -6033,7 +5520,6 @@ export type DeviceCreateBody =
 			 *  `H.323` - H.323.
 			 *  `SIP` - SIP.
 			 * @example H.323
-			 * @type string
 			 */
 			protocol: DeviceCreateRequestProtocolEnumKey;
 	  }
@@ -6064,7 +5550,6 @@ export type DeviceDeletePath = {
 	/**
 	 * @description The device ID.
 	 * @example abceHewahkrehwiK
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -6106,7 +5591,6 @@ export type DeviceUpdatePath = {
 	/**
 	 * @description The device ID.
 	 * @example abceHewahkrehwiK
-	 * @type string
 	 */
 	deviceId: string;
 };
@@ -6157,7 +5641,6 @@ export type DeviceUpdateRequestProtocolEnumKey =
 
 /**
  * @description The H.323/SIP device object.
- * @type object | undefined
  */
 export type DeviceUpdateBody =
 	| {
@@ -6167,20 +5650,17 @@ export type DeviceUpdateBody =
 			 *  `yes` - yes.
 			 *  `no` - no.
 			 * @example auto
-			 * @type string
 			 */
 			encryption: DeviceUpdateRequestEncryptionEnumKey;
 			/**
 			 * @description Device IP.
 			 * @example 127.0.0.1
-			 * @type string
 			 */
 			ip: string;
 			/**
 			 * @description Device name.
 			 * @maxLength 64
 			 * @example api_test_20190508
-			 * @type string
 			 */
 			name: string;
 			/**
@@ -6188,7 +5668,6 @@ export type DeviceUpdateBody =
 			 *  `H.323` - H.323.
 			 *  `SIP` - SIP.
 			 * @example H.323
-			 * @type string
 			 */
 			protocol: DeviceUpdateRequestProtocolEnumKey;
 	  }
@@ -6223,7 +5702,6 @@ export type MeetingAppAddPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -6234,7 +5712,6 @@ export type MeetingAppAddStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 92674392836
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
@@ -6242,13 +5719,11 @@ export type MeetingAppAddStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-25T07:29:29Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The ID (client ID) of the target app.
 	 * @example fdgsfh2ey82fuh
-	 * @type string | undefined
 	 */
 	app_id?: string | undefined;
 	/**
@@ -6256,17 +5731,14 @@ export type MeetingAppAddStatus201 = {
 	 *
 	 * `participants` - Share the app with the meeting's participants.
 	 * @example participants
-	 * @type string | undefined
 	 */
 	target?: "participants" | undefined;
 	/**
 	 * @description The user IDs of the participants to share the app with. The `share_with` filter still applies.
-	 * @type array | undefined
 	 */
 	user_ids?: string[] | undefined;
 	/**
 	 * @description Filters the audience by participant type. Supplying this object without `target` is equivalent to `target=participants`. At least one of `internal_participants` and `external_participants` must be `true`.
-	 * @type object | undefined
 	 */
 	share_with?:
 		| {
@@ -6274,14 +5746,12 @@ export type MeetingAppAddStatus201 = {
 				 * @description Whether to share the app with internal participants. This value defaults to `true`.
 				 * @default true
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				internal_participants?: boolean | undefined;
 				/**
 				 * @description Whether to share the app with external participants. This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				external_participants?: boolean | undefined;
 		  }
@@ -6296,14 +5766,12 @@ export type MeetingAppAddStatus429 = unknown;
 
 /**
  * @description Who the app is automatically shared with. All fields are optional. Omit the body to share the app with the meeting owner only.
- * @type object | undefined
  */
 export type MeetingAppAddBody =
 	| {
 			/**
 			 * @description The ID (client ID) of the target app. If omitted, the app ID associated with the OAuth access token is used. When provided, the request must be authenticated with a Server-to-Server OAuth account token, and the target app must belong to the same account as the token.
 			 * @example fdgsfh2ey82fuh
-			 * @type string | undefined
 			 */
 			app_id?: string | undefined;
 			/**
@@ -6311,17 +5779,14 @@ export type MeetingAppAddBody =
 			 *
 			 * `participants` - Share the app with the meeting's participants.
 			 * @example participants
-			 * @type string | undefined
 			 */
 			target?: "participants" | undefined;
 			/**
 			 * @description The user IDs of the participants to share the app with. The `share_with` filter still applies.
-			 * @type array | undefined
 			 */
 			user_ids?: string[] | undefined;
 			/**
 			 * @description Filters the audience by participant type. Supplying this object without `target` is equivalent to `target=participants`. At least one of `internal_participants` and `external_participants` must be `true`.
-			 * @type object | undefined
 			 */
 			share_with?:
 				| {
@@ -6329,14 +5794,12 @@ export type MeetingAppAddBody =
 						 * @description Whether to share the app with internal participants. This value defaults to `true`.
 						 * @default true
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						internal_participants?: boolean | undefined;
 						/**
 						 * @description Whether to share the app with external participants. This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						external_participants?: boolean | undefined;
 				  }
@@ -6371,7 +5834,6 @@ export type MeetingAppDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -6380,7 +5842,6 @@ export type MeetingAppDeleteQuery = {
 	/**
 	 * @description The ID (client ID) of the target app. If omitted, the app ID associated with the OAuth access token is used. When provided, the request must be authenticated with a Server-to-Server OAuth account token, and the target app must belong to the same account as the token.
 	 * @example fdgsfh2ey82fuh
-	 * @type string | undefined
 	 */
 	app_id?: string | undefined;
 };
@@ -6420,13 +5881,11 @@ export type DeleteMeetingChatMessageByIdPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The live meeting chat message's unique identifier (UUID), in base64-encoded format.
 	 * @example MS17MDQ5NjE4QjYtRjk4Ny00REEwLUFBQUItMTg3QTY0RjU2MzhFfQ==
-	 * @type string
 	 */
 	messageId: string;
 };
@@ -6435,7 +5894,6 @@ export type DeleteMeetingChatMessageByIdQuery = {
 	/**
 	 * @description The live webinar chat file's universally unique identifier, in base64-encoded format. Separate multiple values with commas.
 	 * @example MS17RDk0QTY3QUQtQkFGQy04QTJFLTI2RUEtNkYxQjRBRTU1MTk5fQ==,MS17NDQ0OEU5MjMtM0JFOS1CMDA1LTQ0NDAtQjdGOTU0Rjk5MTkyfQ==
-	 * @type string | undefined
 	 */
 	file_ids?: string | undefined;
 };
@@ -6475,13 +5933,11 @@ export type UpdateMeetingChatMessageByIdPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The live meeting chat message's unique identifier (UUID), in base64-encoded format.
 	 * @example MS17MDQ5NjE4QjYtRjk4Ny00REEwLUFBQUItMTg3QTY0RjU2MzhFfQ==
-	 * @type string
 	 */
 	messageId: string;
 };
@@ -6499,7 +5955,6 @@ export type UpdateMeetingChatMessageByIdBody =
 			/**
 			 * @description The content of the chat message.
 			 * @example This is a test message
-			 * @type string
 			 */
 			message_content: string;
 	  }
@@ -6528,7 +5983,6 @@ export type InMeetingControlPath = {
 	/**
 	 * @description The live meeting's ID.
 	 * @example 93398114182
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -6592,31 +6046,26 @@ export type InMeetingControlBody =
 			 * * `participant.remove` — Remove a participant from the meeting.
 			 *
 			 * @example recording.start
-			 * @type string | undefined
 			 */
 			method?: InMeetingControlRequestMethodEnumKey | undefined;
 			/**
 			 * @description The in-meeting parameters.
-			 * @type object | undefined
 			 */
 			params?:
 				| {
 						/**
 						 * @description The users to invite, including Zoom Rooms. Each user must belong to the meeting host's account. You can specify each user by email address or user ID. If both `email` and `id` are provided, the API uses `id` and ignores `email`.
-						 * @type array | undefined
 						 */
 						contacts?:
 							| {
 									/**
 									 * @description The user's email address. Use this field if you do not have the user's ID.
 									 * @example jchill@example.com
-									 * @type string | undefined
 									 */
 									email?: string | undefined;
 									/**
 									 * @description The user's ID.
 									 * @example 30R7kT7bTIKSNUFEuH_Qlg
-									 * @type string | undefined
 									 */
 									id?: string | undefined;
 							  }[]
@@ -6624,7 +6073,6 @@ export type InMeetingControlBody =
 						/**
 						 * @description The user's name to display in the meeting. Use this field if you pass the `participant.invite.callout` value for the `method` field.
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						invitee_name?: string | undefined;
 						/**
@@ -6632,12 +6080,10 @@ export type InMeetingControlBody =
 						 *
 						 * If you are dialing a phone number that includes an extension, type a hyphen '-' after the phone number and enter the extension. For example, 6032331333-156 dials the extension 156.
 						 * @example 5550100
-						 * @type string | undefined
 						 */
 						phone_number?: string | undefined;
 						/**
 						 * @description Information about the `participant.invite.callout` settings.
-						 * @type object | undefined
 						 */
 						invite_options?:
 							| {
@@ -6645,14 +6091,12 @@ export type InMeetingControlBody =
 									 * @description Whether to require a greeting before being connected. Use this field if you pass the `participant.invite.callout` value for the `method` field.
 									 * @default true
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									require_greeting?: boolean | undefined;
 									/**
 									 * @description Whether to require pressing 1 before being connected. Use this field if you pass the `participant.invite.callout` value for the `method` field.
 									 * @default true
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									require_pressing_one?: boolean | undefined;
 							  }
@@ -6660,18 +6104,15 @@ export type InMeetingControlBody =
 						/**
 						 * @description The type of call out. Use a value of `h323` or `sip`. Use this field if you pass the `participant.invite.room_system_callout` value for the `method` field.
 						 * @example h323
-						 * @type string | undefined
 						 */
 						call_type?: string | undefined;
 						/**
 						 * @description The user's device IP address or URI. Use this field if you pass the `participant.invite.room_system_callout` value for the `method` field.
 						 * @example 10.100.111.237
-						 * @type string | undefined
 						 */
 						device_ip?: string | undefined;
 						/**
 						 * @description Enable customers to leverage services that require customization of the FROM header to identify the caller. Use this field if you pass the `participant.invite.room_system_callout` value for the `method` field and the `h323` value for the `call_type` field.
-						 * @type object | undefined
 						 */
 						h323_headers?:
 							| {
@@ -6679,21 +6120,18 @@ export type InMeetingControlBody =
 									 * @description Custom name that will be used within the h323 Header.
 									 * @maxLength 64
 									 * @example display name
-									 * @type string | undefined
 									 */
 									from_display_name?: string | undefined;
 									/**
 									 * @description Custom remote name that will be used within the meeting.
 									 * @maxLength 64
 									 * @example display name
-									 * @type string | undefined
 									 */
 									to_display_name?: string | undefined;
 							  }
 							| undefined;
 						/**
 						 * @description Enable customers to leverage services that require customization of the FROM header to identify the caller. Use this field if you pass the `participant.invite.room_system_callout` value for the `method` field and the `sip` value for the `call_type` field.
-						 * @type object | undefined
 						 */
 						sip_headers?:
 							| {
@@ -6701,26 +6139,22 @@ export type InMeetingControlBody =
 									 * @description Custom name that will be used within the SIP Header.
 									 * @maxLength 64
 									 * @example display name
-									 * @type string | undefined
 									 */
 									from_display_name?: string | undefined;
 									/**
 									 * @description Custom remote name that will be used within the meeting.
 									 * @maxLength 64
 									 * @example display name
-									 * @type string | undefined
 									 */
 									to_display_name?: string | undefined;
 									/**
 									 * @description Custom URI that will be used within the SIP Header. The URI must start with 'sip:' or 'sips:' as a valid URI based on parameters defined by the platform.
 									 * @maxLength 256
 									 * @example sip:username@domain.company.org
-									 * @type string | undefined
 									 */
 									from_uri?: string | undefined;
 									/**
 									 * @description Ability to add 1 to 10 custom headers, each of which has a maximum length of 256 bytes to comply with SIP standards.  Custom headers would leverage header names starting with 'X-' per SIP guidelines.
-									 * @type array | undefined
 									 */
 									additional_headers?:
 										| {
@@ -6728,14 +6162,12 @@ export type InMeetingControlBody =
 												 * @description Additional custom SIP header's key.
 												 * @maxLength 32
 												 * @example X-Header1
-												 * @type string | undefined
 												 */
 												key?: string | undefined;
 												/**
 												 * @description Additional custom SIP header's value.
 												 * @maxLength 256
 												 * @example X-body1
-												 * @type string | undefined
 												 */
 												value?: string | undefined;
 										  }[]
@@ -6745,19 +6177,16 @@ export type InMeetingControlBody =
 						/**
 						 * @description The participant's UUID. This value is assigned to a participant upon joining a meeting and is only valid for the duration of the meeting. Use this field if you pass the `participant.remove` value for the `method` field.
 						 * @example D444CD06-2ABB-2FCC-019B-39E41D8DADF7
-						 * @type string | undefined
 						 */
 						participant_uuid?: string | undefined;
 						/**
 						 * @description The title displayed in the waiting room. Use this field if you pass the `waiting_room.update` value for the `method` field.
 						 * @example waiting room title
-						 * @type string | undefined
 						 */
 						waiting_room_title?: string | undefined;
 						/**
 						 * @description The description shown in the waiting room. Use this field if you pass the `waiting_room.update` value for the `method` field.
 						 * @example waiting room description
-						 * @type string | undefined
 						 */
 						waiting_room_description?: string | undefined;
 						/**
@@ -6769,7 +6198,6 @@ export type InMeetingControlBody =
 						 * If this field is not provided, `all` is used by default.
 						 * @default 'all'
 						 * @example questions
-						 * @type string | undefined
 						 */
 						ai_companion_mode?: InMeetingControlRequestParamsAiCompanionModeEnumKey | undefined;
 						/**
@@ -6784,14 +6212,12 @@ export type InMeetingControlBody =
 						 *
 						 * If this field is not provided, the behavior follows the user-level setting **Start meeting transcript**.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						retain_meeting_transcript?: boolean | undefined;
 						/**
 						 * @description Whether to delete all meeting assets, such as transcripts and summaries, when stopping Zoom AI. Use this field only if you pass the `ai_companion.stop` value for the `method` field **and** the `ai_companion_mode` field is set to `all`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						delete_meeting_assets?: boolean | undefined;
 				  }
@@ -6827,7 +6253,6 @@ export type MeetingLocalRecordingJoinTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -6836,14 +6261,12 @@ export type MeetingLocalRecordingJoinTokenQuery = {
 	/**
 	 * @description Whether to bypass the waiting room.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	bypass_waiting_room?: boolean | undefined;
 };
 
 /**
  * @description Information about the meeting's local recorder join token.
- * @type object
  */
 export type MeetingLocalRecordingJoinTokenStatus200 = {
 	/**
@@ -6856,7 +6279,6 @@ export type MeetingLocalRecordingJoinTokenStatus200 = {
 	/**
 	 * @description The join token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -6894,7 +6316,6 @@ export type MeetingTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -6907,20 +6328,17 @@ export type MeetingTokenQuery = {
 	 * This defaults to `closed_caption_token`.
 	 * @default 'closed_caption_token'
 	 * @example closed_caption_token
-	 * @type string | undefined
 	 */
 	type?: "closed_caption_token" | undefined;
 };
 
 /**
  * @description Information about the meeting token.
- * @type object
  */
 export type MeetingTokenStatus200 = {
 	/**
 	 * @description The generated meeting token.
 	 * @example https://example.com/closedcaption?id=200610693&ns=GZHkEA==&expire=86400&spparams=id%2Cns%2Cexpire&signature=nYtXJqRKCW
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -6954,7 +6372,6 @@ export type AddBatchRegistrantsPath = {
 	/**
 	 * @description Unique identifier of the meeting (Meeting Number).
 	 * @example 91498058927
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -6965,19 +6382,16 @@ export type AddBatchRegistrantsStatus201 = {
 				/**
 				 * @description Email address of the registrant.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description Unique URL using which registrant can join the meeting.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description Unique identifier of the registrant.
 				 * @example 9tboDiHUQAeOnbmudzWa5g
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 				/**
@@ -6985,7 +6399,6 @@ export type AddBatchRegistrantsStatus201 = {
 				 *
 				 * Format: `int64`
 				 * @example 380303
-				 * @type integer | undefined
 				 */
 				participant_pin_code?: number | undefined;
 		  }[]
@@ -7005,13 +6418,11 @@ export type AddBatchRegistrantsBody =
 			 *
 			 * You **cannot** use this field to change approval setting for a meeting  that was originally scheduled with approval_type `0` (automatic approval).
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			auto_approve?: boolean | undefined;
 			/**
 			 * @description Send confirmation Email to Registrants
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			registrants_confirmation_email?: boolean | undefined;
 			registrants?:
@@ -7021,19 +6432,16 @@ export type AddBatchRegistrantsBody =
 						 *
 						 * Format: `email`
 						 * @example jchill@example.com
-						 * @type string
 						 */
 						email: string;
 						/**
 						 * @description First name of the registrant.
 						 * @example Jill
-						 * @type string
 						 */
 						first_name: string;
 						/**
 						 * @description Last name of the registrant.
 						 * @example Chill
-						 * @type string | undefined
 						 */
 						last_name?: string | undefined;
 				  }[]
@@ -7068,14 +6476,12 @@ export type MeetingInvitationPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
 /**
  * @description Meeting invitation details.
- * @type object
  */
 export type MeetingInvitationStatus200 = {
 	/**
@@ -7108,12 +6514,10 @@ export type MeetingInvitationStatus200 = {
 	 * Passcode: 123456
 	 *
 	 *
-	 * @type string | undefined
 	 */
 	invitation?: string | undefined;
 	/**
 	 * @description A list of SIP phone addresses.
-	 * @type array | undefined
 	 */
 	sip_links?: string[] | undefined;
 };
@@ -7151,32 +6555,27 @@ export type MeetingInviteLinksCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
 /**
  * @description Invite links response.
- * @type object
  */
 export type MeetingInviteLinksCreateStatus201 = {
 	/**
 	 * @description The attendee list.
-	 * @type array | undefined
 	 */
 	attendees?:
 		| {
 				/**
 				 * @description The URL to join the meeting.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description The user's display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 		  }[]
@@ -7191,13 +6590,11 @@ export type MeetingInviteLinksCreateStatus429 = unknown;
 
 /**
  * @description Invite links.
- * @type object | undefined
  */
 export type MeetingInviteLinksCreateBody =
 	| {
 			/**
 			 * @description The attendees list.
-			 * @type array | undefined
 			 */
 			attendees?:
 				| {
@@ -7205,21 +6602,18 @@ export type MeetingInviteLinksCreateBody =
 						 * @description User display name.
 						 * @maxLength 64
 						 * @example Jill Chill
-						 * @type string
 						 */
 						name: string;
 						/**
 						 * @description Whether to disable participant video when joining the meeting. If not provided or set to `false`, the participant video will follow the meeting's default settings.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_video?: boolean | undefined;
 						/**
 						 * @description Whether to disable participant audio when joining the meeting. If not provided or set to `false`, the participant audio will follow the meeting's default settings.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_audio?: boolean | undefined;
 				  }[]
@@ -7234,7 +6628,6 @@ export type MeetingInviteLinksCreateBody =
 			 * @maximum 7776000
 			 * @default 7200
 			 * @example 1000
-			 * @type integer | undefined
 			 */
 			ttl?: number | undefined;
 	  }
@@ -7267,25 +6660,23 @@ export type MeetingRegistrantsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
-export const meetingRegistrantsStatus = {
+export const meetingRegistrantsStatusEnum = {
 	pending: "pending",
 	approved: "approved",
 	denied: "denied",
 } as const;
 
-export type MeetingRegistrantsStatusKey =
-	(typeof meetingRegistrantsStatus)[keyof typeof meetingRegistrantsStatus];
+export type MeetingRegistrantsStatusEnumKey =
+	(typeof meetingRegistrantsStatusEnum)[keyof typeof meetingRegistrantsStatusEnum];
 
 export type MeetingRegistrantsQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
@@ -7295,28 +6686,24 @@ export type MeetingRegistrantsQuery = {
 	 * * `denied` - The registration is denied.
 	 * @default 'approved'
 	 * @example pending
-	 * @type string | undefined
 	 */
-	status?: MeetingRegistrantsStatusKey | undefined;
+	status?: MeetingRegistrantsStatusEnumKey | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description **Deprecated.** We will no longer support this field in a future release. Instead, use the `next_page_token` for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -7376,13 +6763,11 @@ export type MeetingRegistrantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -7390,7 +6775,6 @@ export type MeetingRegistrantsStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -7398,70 +6782,59 @@ export type MeetingRegistrantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of registrant objects.
-	 * @type array | undefined
 	 */
 	registrants?:
 		| ({
 				/**
 				 * @description Registrant ID.
 				 * @example 9tboDiHUQAeOnbmudzWa5g
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
 				/**
 				 * @description The registrant's address.
 				 * @example 1800 Amphibious Blvd.
-				 * @type string | undefined
 				 */
 				address?: string | undefined;
 				/**
 				 * @description The registrant's city.
 				 * @example Mountain View
-				 * @type string | undefined
 				 */
 				city?: string | undefined;
 				/**
 				 * @description The registrant's questions and comments.
 				 * @example Looking forward to the discussion.
-				 * @type string | undefined
 				 */
 				comments?: string | undefined;
 				/**
 				 * @description The registrant's two-letter [country code](/docs/api/rest/other-references/abbreviation-lists/#countries).
 				 * @example US
-				 * @type string | undefined
 				 */
 				country?: string | undefined;
 				/**
 				 * @description Information about custom questions.
-				 * @type array | undefined
 				 */
 				custom_questions?:
 					| {
 							/**
 							 * @description The title of the custom question.
 							 * @example What do you hope to learn from this?
-							 * @type string | undefined
 							 */
 							title?: string | undefined;
 							/**
 							 * @description The custom question's response value. This has a limit of 128 characters.
 							 * @maxLength 128
 							 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -7472,33 +6845,28 @@ export type MeetingRegistrantsStatus200 = {
 				 * Format: `email`
 				 * @maxLength 128
 				 * @example jchill@example.com
-				 * @type string
 				 */
 				email: string;
 				/**
 				 * @description The registrant's first name.
 				 * @maxLength 64
 				 * @example Jill
-				 * @type string
 				 */
 				first_name: string;
 				/**
 				 * @description The registrant's industry.
 				 * @example Food
-				 * @type string | undefined
 				 */
 				industry?: string | undefined;
 				/**
 				 * @description The registrant's job title.
 				 * @example Chef
-				 * @type string | undefined
 				 */
 				job_title?: string | undefined;
 				/**
 				 * @description The registrant's last name.
 				 * @maxLength 64
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
@@ -7513,19 +6881,16 @@ export type MeetingRegistrantsStatus200 = {
 				 * * `5,001-10,000`
 				 * * `More than 10,000`
 				 * @example 1-20
-				 * @type string | undefined
 				 */
 				no_of_employees?: MeetingRegistrantsStatus200RegistrantsNoOfEmployeesEnumKey | undefined;
 				/**
 				 * @description The registrant's organization.
 				 * @example Cooking Org
-				 * @type string | undefined
 				 */
 				org?: string | undefined;
 				/**
 				 * @description The registrant's phone number.
 				 * @example 5550100
-				 * @type string | undefined
 				 */
 				phone?: string | undefined;
 				/**
@@ -7536,7 +6901,6 @@ export type MeetingRegistrantsStatus200 = {
 				 * * `More than 6 months`
 				 * * `No timeframe`
 				 * @example 1-3 months
-				 * @type string | undefined
 				 */
 				purchasing_time_frame?:
 					| MeetingRegistrantsStatus200RegistrantsPurchasingTimeFrameEnumKey
@@ -7548,7 +6912,6 @@ export type MeetingRegistrantsStatus200 = {
 				 * * `Influencer`
 				 * * `Not involved`
 				 * @example Influencer
-				 * @type string | undefined
 				 */
 				role_in_purchase_process?:
 					| MeetingRegistrantsStatus200RegistrantsRoleInPurchaseProcessEnumKey
@@ -7556,7 +6919,6 @@ export type MeetingRegistrantsStatus200 = {
 				/**
 				 * @description The registrant's state or province.
 				 * @example CA
-				 * @type string | undefined
 				 */
 				state?: string | undefined;
 				/**
@@ -7565,13 +6927,11 @@ export type MeetingRegistrantsStatus200 = {
 				 * * `denied` - Registrant is denied.
 				 * * `pending` - Registrant is waiting for approval.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: MeetingRegistrantsStatus200RegistrantsStatusEnumKey | undefined;
 				/**
 				 * @description The registrant's ZIP or postal code.
 				 * @example 94045
-				 * @type string | undefined
 				 */
 				zip?: string | undefined;
 		  } & {
@@ -7580,7 +6940,6 @@ export type MeetingRegistrantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-22T05:59:09Z
-				 * @type string | undefined
 				 */
 				create_time?: string | undefined;
 				/**
@@ -7588,7 +6947,6 @@ export type MeetingRegistrantsStatus200 = {
 				 *
 				 * Format: `string`
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
@@ -7597,7 +6955,6 @@ export type MeetingRegistrantsStatus200 = {
 				 *   `pending` - The registration is still pending.
 				 *   `denied` - User has been denied from joining the webinar.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: string | undefined;
 				/**
@@ -7605,7 +6962,6 @@ export type MeetingRegistrantsStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 380303
-				 * @type integer | undefined
 				 */
 				participant_pin_code?: number | undefined;
 		  })[]
@@ -7645,7 +7001,6 @@ export type MeetingRegistrantCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -7654,7 +7009,6 @@ export type MeetingRegistrantCreateQuery = {
 	/**
 	 * @description A comma-separated list of meeting occurrence IDs. You can get this value with the [Get a meeting](/docs/api-reference/zoom-api/methods#operation/meeting) API.
 	 * @example 1648194360000,1648367160000
-	 * @type string | undefined
 	 */
 	occurrence_ids?: string | undefined;
 };
@@ -7665,7 +7019,6 @@ export type MeetingRegistrantCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
@@ -7673,13 +7026,11 @@ export type MeetingRegistrantCreateStatus201 = {
 	 *
 	 * The API will not return this field if the meeting was [created](/docs/api-reference/zoom-api/methods#operation/meetingCreate) with the `approval_type` field value of `1` (manual approval).
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description The registrant's ID.
 	 * @example fdgsfh2ey82fuh
-	 * @type string | undefined
 	 */
 	registrant_id?: string | undefined;
 	/**
@@ -7687,32 +7038,27 @@ export type MeetingRegistrantCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-07-13T21:44:51Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The meeting's topic.
 	 * @maxLength 200
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Occurrence ID: Unique Identifier that identifies an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -7720,13 +7066,11 @@ export type MeetingRegistrantCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Occurrence status.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: string | undefined;
 		  }[]
@@ -7736,7 +7080,6 @@ export type MeetingRegistrantCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 380303
-	 * @type integer | undefined
 	 */
 	participant_pin_code?: number | undefined;
 };
@@ -7814,14 +7157,12 @@ export type MeetingRegistrantCreateBody =
 			 * @description The registrant's first name.
 			 * @maxLength 64
 			 * @example Jill
-			 * @type string
 			 */
 			first_name: string;
 			/**
 			 * @description The registrant's last name.
 			 * @maxLength 64
 			 * @example Chill
-			 * @type string | undefined
 			 */
 			last_name?: string | undefined;
 			/**
@@ -7830,68 +7171,57 @@ export type MeetingRegistrantCreateBody =
 			 * Format: `email`
 			 * @maxLength 128
 			 * @example jchill@example.com
-			 * @type string
 			 */
 			email: string;
 			/**
 			 * @description The registrant's address.
 			 * @example 1800 Amphibious Blvd.
-			 * @type string | undefined
 			 */
 			address?: string | undefined;
 			/**
 			 * @description The registrant's city.
 			 * @example Mountain View
-			 * @type string | undefined
 			 */
 			city?: string | undefined;
 			/**
 			 * @description The registrant's state or province.
 			 * @example CA
-			 * @type string | undefined
 			 */
 			state?: string | undefined;
 			/**
 			 * @description The registrant's ZIP or postal code.
 			 * @example 94045
-			 * @type string | undefined
 			 */
 			zip?: string | undefined;
 			/**
 			 * @description The registrant's two-letter [country code](https://marketplace.zoom.us/docs/api-reference/other-references/abbreviation-lists#countries).
 			 * @example US
-			 * @type string | undefined
 			 */
 			country?: string | undefined;
 			/**
 			 * @description The registrant's phone number.
 			 * @example 5550100
-			 * @type string | undefined
 			 */
 			phone?: string | undefined;
 			/**
 			 * @description The registrant's questions and comments.
 			 * @example Looking forward to the discussion.
-			 * @type string | undefined
 			 */
 			comments?: string | undefined;
 			/**
 			 * @description Information about custom questions.
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description The title of the custom question.
 						 * @example What do you hope to learn from this?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The custom question's response value. This has a limit of 128 characters.
 						 * @maxLength 128
 						 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -7899,13 +7229,11 @@ export type MeetingRegistrantCreateBody =
 			/**
 			 * @description The registrant's industry.
 			 * @example Food
-			 * @type string | undefined
 			 */
 			industry?: string | undefined;
 			/**
 			 * @description The registrant's job title.
 			 * @example Chef
-			 * @type string | undefined
 			 */
 			job_title?: string | undefined;
 			/**
@@ -7919,13 +7247,11 @@ export type MeetingRegistrantCreateBody =
 			 * * `5,001-10,000`
 			 * * `More than 10,000`
 			 * @example 1-20
-			 * @type string | undefined
 			 */
 			no_of_employees?: MeetingRegistrantCreateRequestNoOfEmployeesEnumKey | undefined;
 			/**
 			 * @description The registrant's organization.
 			 * @example Cooking Org
-			 * @type string | undefined
 			 */
 			org?: string | undefined;
 			/**
@@ -7936,7 +7262,6 @@ export type MeetingRegistrantCreateBody =
 			 * * `More than 6 months`
 			 * * `No timeframe`
 			 * @example 1-3 months
-			 * @type string | undefined
 			 */
 			purchasing_time_frame?: MeetingRegistrantCreateRequestPurchasingTimeFrameEnumKey | undefined;
 			/**
@@ -7946,7 +7271,6 @@ export type MeetingRegistrantCreateBody =
 			 * * `Influencer`
 			 * * `Not involved`
 			 * @example Influencer
-			 * @type string | undefined
 			 */
 			role_in_purchase_process?:
 				| MeetingRegistrantCreateRequestRoleInPurchaseProcessEnumKey
@@ -7969,7 +7293,6 @@ export type MeetingRegistrantCreateBody =
 			 * * `pl-PL` &mdash; Polish
 			 * * `Tr-TR` &mdash; Turkish
 			 * @example en-US
-			 * @type string | undefined
 			 */
 			language?: MeetingRegistrantCreateRequestLanguageEnumKey | undefined;
 	  } & {
@@ -7978,7 +7301,6 @@ export type MeetingRegistrantCreateBody =
 			 *
 			 * **Note:** You cannot use this field to change approval setting for a meeting originally scheduled with the `approval_type` field value of `0` (automatic approval).
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			auto_approve?: boolean | undefined;
 	  })
@@ -8011,7 +7333,6 @@ export type MeetingRegistrantsQuestionsGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -8052,56 +7373,47 @@ export type MeetingRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey =
 
 /**
  * @description Meeting registrant questions.
- * @type object
  */
 export type MeetingRegistrantsQuestionsGetStatus200 = {
 	/**
 	 * @description Array of custom questions for registrants.
-	 * @type array | undefined
 	 */
 	custom_questions?:
 		| {
 				/**
 				 * @description Answer choices for the question. Can not be used for `short` question type as this type of question requires registrants to type out the answer.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
 				 * @description Whether or not the custom question is required to be answered by participants or not.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 				/**
 				 * @description Title of the custom question.
 				 * @example How are you?
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
 				 * @description Type of the question being asked.
 				 * @example short
-				 * @type string | undefined
 				 */
 				type?: MeetingRegistrantsQuestionsGetStatus200CustomQuestionsTypeEnumKey | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Array of registrant questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
 				/**
 				 * @description Field name of the question.
 				 * @example last_name
-				 * @type string | undefined
 				 */
 				field_name?: MeetingRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey | undefined;
 				/**
 				 * @description Whether or not the displayed fields are required to be filled out by registrants.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 		  }[]
@@ -8141,7 +7453,6 @@ export type MeetingRegistrantQuestionUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -8190,51 +7501,43 @@ export type MeetingRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey =
 
 /**
  * @description Meeting Registrant Questions
- * @type object | undefined
  */
 export type MeetingRegistrantQuestionUpdateBody =
 	| {
 			/**
 			 * @description Array of Registrant Custom Questions
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description Answer choices for the question. Can not be used for `short` question type as this type of question requires registrants to type out the answer.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
 						 * @description Indicates whether or not the custom question is required to be answered by participants or not.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 						/**
 						 * @description Title of the custom question.
 						 * @example How are you?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The type of question being asked.
 						 * @example short
-						 * @type string | undefined
 						 */
 						type?: MeetingRegistrantQuestionUpdateRequestCustomQuestionsTypeEnumKey | undefined;
 				  }[]
 				| undefined;
 			/**
 			 * @description Array of registrant questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
 						/**
 						 * @description The question's field name.
 						 * @example last_name
-						 * @type string | undefined
 						 */
 						field_name?:
 							| MeetingRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey
@@ -8242,7 +7545,6 @@ export type MeetingRegistrantQuestionUpdateBody =
 						/**
 						 * @description Indicates whether or not the displayed fields are required to be filled out by registrants.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 				  }[]
@@ -8277,7 +7579,6 @@ export type MeetingRegistrantStatusPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -8286,7 +7587,6 @@ export type MeetingRegistrantStatusQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -8325,23 +7625,19 @@ export type MeetingRegistrantStatusBody =
 			 *  `cancel` - Cancel previously approved registrant's registration.
 			 *  `deny` - Deny registrant.
 			 * @example approve
-			 * @type string
 			 */
 			action: MeetingRegistrantStatusRequestActionEnumKey;
 			/**
 			 * @description List of registrants.
-			 * @type array | undefined
 			 */
 			registrants?:
 				| {
 						/**
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						email?: string | undefined;
 						/**
 						 * @example 9tboDiHUQAeOnbmudzWa5g
-						 * @type string | undefined
 						 */
 						id?: string | undefined;
 				  }[]
@@ -8376,13 +7672,11 @@ export type MeetingRegistrantGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The registrant ID.
 	 * @example 9tboDiHUQAeOnbmudzWa5g
-	 * @type string
 	 */
 	registrantId: string;
 };
@@ -8447,51 +7741,43 @@ export type MeetingRegistrantGetStatus200StatusEnum2Key =
 export type MeetingRegistrantGetStatus200 = {
 	/**
 	 * @example 9tboDiHUQAeOnbmudzWa5g
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 } & {
 	/**
 	 * @description The registrant's address.
 	 * @example 1800 Amphibious Blvd.
-	 * @type string | undefined
 	 */
 	address?: string | undefined;
 	/**
 	 * @description The registrant's city.
 	 * @example Mountain View
-	 * @type string | undefined
 	 */
 	city?: string | undefined;
 	/**
 	 * @description The registrant's questions and comments.
 	 * @example Looking forward to the discussion.
-	 * @type string | undefined
 	 */
 	comments?: string | undefined;
 	/**
 	 * @description The registrant's two-letter [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 	 * @example US
-	 * @type string | undefined
 	 */
 	country?: string | undefined;
 	/**
 	 * @description Information about custom questions.
-	 * @type array | undefined
 	 */
 	custom_questions?:
 		| {
 				/**
 				 * @description The title of the custom question.
 				 * @example What do you hope to learn from this?
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
 				 * @description The custom question's response value. This has a limit of 128 characters.
 				 * @maxLength 128
 				 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -8502,33 +7788,28 @@ export type MeetingRegistrantGetStatus200 = {
 	 * Format: `email`
 	 * @maxLength 128
 	 * @example jchill@example.com
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The registrant's first name.
 	 * @maxLength 64
 	 * @example Jill
-	 * @type string
 	 */
 	first_name: string;
 	/**
 	 * @description The registrant's industry.
 	 * @example Food
-	 * @type string | undefined
 	 */
 	industry?: string | undefined;
 	/**
 	 * @description The registrant's job title.
 	 * @example Chef
-	 * @type string | undefined
 	 */
 	job_title?: string | undefined;
 	/**
 	 * @description The registrant's last name.
 	 * @maxLength 64
 	 * @example Chill
-	 * @type string | undefined
 	 */
 	last_name?: string | undefined;
 	/**
@@ -8543,19 +7824,16 @@ export type MeetingRegistrantGetStatus200 = {
 	 * * `5,001-10,000`
 	 * * `More than 10,000`
 	 * @example 1-20
-	 * @type string | undefined
 	 */
 	no_of_employees?: MeetingRegistrantGetStatus200NoOfEmployeesEnumKey | undefined;
 	/**
 	 * @description The registrant's organization.
 	 * @example Cooking Org
-	 * @type string | undefined
 	 */
 	org?: string | undefined;
 	/**
 	 * @description The registrant's phone number.
 	 * @example 5550100
-	 * @type string | undefined
 	 */
 	phone?: string | undefined;
 	/**
@@ -8566,7 +7844,6 @@ export type MeetingRegistrantGetStatus200 = {
 	 * * `More than 6 months`
 	 * * `No timeframe`
 	 * @example 1-3 months
-	 * @type string | undefined
 	 */
 	purchasing_time_frame?: MeetingRegistrantGetStatus200PurchasingTimeFrameEnumKey | undefined;
 	/**
@@ -8576,13 +7853,11 @@ export type MeetingRegistrantGetStatus200 = {
 	 * * `Influencer`
 	 * * `Not involved`
 	 * @example Influencer
-	 * @type string | undefined
 	 */
 	role_in_purchase_process?: MeetingRegistrantGetStatus200RoleInPurchaseProcessEnumKey | undefined;
 	/**
 	 * @description The registrant's state or province.
 	 * @example CA
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
@@ -8591,13 +7866,11 @@ export type MeetingRegistrantGetStatus200 = {
 	 * * `denied` - Registrant is denied.
 	 * * `pending` - Registrant is waiting for approval.
 	 * @example approved
-	 * @type string | undefined
 	 */
 	status?: MeetingRegistrantGetStatus200StatusEnumKey | undefined;
 	/**
 	 * @description The registrant's ZIP or postal code.
 	 * @example 94045
-	 * @type string | undefined
 	 */
 	zip?: string | undefined;
 } & {
@@ -8606,7 +7879,6 @@ export type MeetingRegistrantGetStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-22T05:58:44Z
-	 * @type string | undefined
 	 */
 	create_time?: string | undefined;
 	/**
@@ -8614,7 +7886,6 @@ export type MeetingRegistrantGetStatus200 = {
 	 *
 	 * Format: `url`
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
@@ -8623,7 +7894,6 @@ export type MeetingRegistrantGetStatus200 = {
 	 * * `pending` - The registrant's registration is pending.
 	 * * `denied` - The registrant was declined to join the meeting.
 	 * @example approved
-	 * @type string | undefined
 	 */
 	status?: MeetingRegistrantGetStatus200StatusEnum2Key | undefined;
 	/**
@@ -8631,7 +7901,6 @@ export type MeetingRegistrantGetStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 380303
-	 * @type integer | undefined
 	 */
 	participant_pin_code?: number | undefined;
 };
@@ -8665,13 +7934,11 @@ export type MeetingregistrantdeletePath = {
 	/**
 	 * @description The meeting ID.
 	 * @example 91498058927
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The meeting registrant ID.
 	 * @example 9tboDiHUQAeOnbmudzWa5g
-	 * @type string
 	 */
 	registrantId: string;
 };
@@ -8680,7 +7947,6 @@ export type MeetingregistrantdeleteQuery = {
 	/**
 	 * @description The meeting occurrence ID.
 	 * @example approved
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -8720,14 +7986,12 @@ export type MeetingLiveStreamingJoinTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
 /**
  * @description Information about the meeting's join token.
- * @type object
  */
 export type MeetingLiveStreamingJoinTokenStatus200 = {
 	/**
@@ -8740,7 +8004,6 @@ export type MeetingLiveStreamingJoinTokenStatus200 = {
 	/**
 	 * @description The join token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -8774,7 +8037,6 @@ export type GetMeetingLiveStreamDetailsPath = {
 	/**
 	 * @description Unique identifier of the meeting.
 	 * @example 93398114182
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -8783,25 +8045,21 @@ export type GetMeetingLiveStreamDetailsStatus200 = {
 	/**
 	 * @description Live streaming page URL. This is the URL using which anyone can view the livestream of the meeting.
 	 * @example https://example.com/livestream/123
-	 * @type string | undefined
 	 */
 	page_url?: string | undefined;
 	/**
 	 * @description Stream Key.
 	 * @example contact-ic@example.com
-	 * @type string | undefined
 	 */
 	stream_key?: string | undefined;
 	/**
 	 * @description Stream URL.
 	 * @example https://example.com/livestream
-	 * @type string | undefined
 	 */
 	stream_url?: string | undefined;
 	/**
 	 * @description The number of pixels in each dimension that the video camera can display.
 	 * @example 720p
-	 * @type string | undefined
 	 */
 	resolution?: string | undefined;
 };
@@ -8839,7 +8097,6 @@ export type MeetingLiveStreamUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -8854,7 +8111,6 @@ export type MeetingLiveStreamUpdateStatus429 = unknown;
 
 /**
  * @description Meeting
- * @type object | undefined
  */
 export type MeetingLiveStreamUpdateBody =
 	| {
@@ -8864,27 +8120,23 @@ export type MeetingLiveStreamUpdateBody =
 			 * Format: `uri`
 			 * @maxLength 1024
 			 * @example https://example.com/livestream/123
-			 * @type string
 			 */
 			page_url: string;
 			/**
 			 * @description Stream name and key.
 			 * @maxLength 512
 			 * @example contact-it@example.com
-			 * @type string
 			 */
 			stream_key: string;
 			/**
 			 * @description Streaming URL.
 			 * @maxLength 1024
 			 * @example https://example.com/livestream
-			 * @type string
 			 */
 			stream_url: string;
 			/**
 			 * @description The number of pixels in each dimension that the video camera can display, required when a user enables 1080p. Use a value of `720p` or `1080p`
 			 * @example 720p
-			 * @type string | undefined
 			 */
 			resolution?: string | undefined;
 	  }
@@ -8917,7 +8169,6 @@ export type MeetingLiveStreamStatusUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -8959,7 +8210,6 @@ export type MeetingLiveStreamStatusUpdateRequestSettingsCloseCaptionEnumKey =
 
 /**
  * @description Meeting
- * @type object | undefined
  */
 export type MeetingLiveStreamStatusUpdateBody =
 	| {
@@ -8969,19 +8219,16 @@ export type MeetingLiveStreamStatusUpdateBody =
 			 * * `stop` - Stop an ongoing livestream.
 			 * * `mode` - Control a livestream view at runtime.
 			 * @example start
-			 * @type string | undefined
 			 */
 			action?: MeetingLiveStreamStatusUpdateRequestActionEnumKey | undefined;
 			/**
 			 * @description The meeting's livestreaming settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
 						/**
 						 * @description Whether to display the name of the active speaker during a meeting's livestream. Use this field if you pass the `start` value for the `action` field.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						active_speaker_name?: boolean | undefined;
 						/**
@@ -8989,7 +8236,6 @@ export type MeetingLiveStreamStatusUpdateBody =
 						 * @minLength 1
 						 * @maxLength 50
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						display_name?: string | undefined;
 						/**
@@ -8999,7 +8245,6 @@ export type MeetingLiveStreamStatusUpdateBody =
 						 * * `speaker_view` - Speaker view.
 						 * @default 'follow_host'
 						 * @example follow_host
-						 * @type string | undefined
 						 */
 						layout?: MeetingLiveStreamStatusUpdateRequestSettingsLayoutEnumKey | undefined;
 						/**
@@ -9009,7 +8254,6 @@ export type MeetingLiveStreamStatusUpdateBody =
 						 * * `off` - Turn off captions.
 						 * @default 'burnt-in'
 						 * @example burnt-in
-						 * @type string | undefined
 						 */
 						close_caption?:
 							| MeetingLiveStreamStatusUpdateRequestSettingsCloseCaptionEnumKey
@@ -9046,7 +8290,6 @@ export type GetMeetingTranscriptPath = {
 	 *
 	 * If a UUID contains any `/` characters, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -9065,31 +8308,26 @@ export type GetMeetingTranscriptStatus200 = {
 	/**
 	 * @description The meeting ID
 	 * @example uaFkQyFCSwya8iNYtkAw3A==
-	 * @type string | undefined
 	 */
 	meeting_id?: string | undefined;
 	/**
 	 * @description The user account's unique identifier.
 	 * @example Cx3wERazSgup7ZWRHQM8-w
-	 * @type string | undefined
 	 */
 	account_id?: string | undefined;
 	/**
 	 * @description The meeting topic.
 	 * @example My Personal Meeting
-	 * @type string | undefined
 	 */
 	meeting_topic?: string | undefined;
 	/**
 	 * @description ID of the user set as the host of the meeting.
 	 * @example _0ctZtY0REqWalTmwvrdIw
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
 	 * @description The date and time that the meeting's transcript was created.
 	 * @example 2025-06-27T13:48:24Z
-	 * @type string | undefined
 	 */
 	transcript_created_time?: string | undefined;
 	/**
@@ -9099,7 +8337,6 @@ export type GetMeetingTranscriptStatus200 = {
 	 *
 	 * Only when `can_download` is `true`, the transcript file can be accessed.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	can_download?: boolean | undefined;
 	/**
@@ -9107,13 +8344,11 @@ export type GetMeetingTranscriptStatus200 = {
 	 *
 	 * Prerequisite: To get the auto-delete status, the host of the recording must have the recording setting **Delete cloud recordings after a specified number of days** enabled.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	auto_delete?: boolean | undefined;
 	/**
 	 * @description The date when the recording will be auto-deleted when `auto_delete` is true. Otherwise, no date will be returned.
 	 * @example 2052-11-07
-	 * @type string | undefined
 	 */
 	auto_delete_date?: string | undefined;
 	/**
@@ -9126,7 +8361,6 @@ export type GetMeetingTranscriptStatus200 = {
 	 *
 	 * `curl -H 'Authorization: Bearer <ACCESS_TOKEN>' https://{{base-domain}}/rec/archive/download/xyz`.
 	 * @example https://example.com/rec/meeting/transcript/download/YDztop0PYLrAQat616a1q1H86RM4jf1Bf3p42a4Ap1jV3bWAJAE.jjixtQU52SEwrsuJ
-	 * @type string | undefined
 	 */
 	download_url?: (string | null) | undefined;
 	/**
@@ -9142,7 +8376,6 @@ export type GetMeetingTranscriptStatus200 = {
 	 * | `NOT_READY`          | The transcript is still being processed and not yet ready for download.                      |
 	 *
 	 * @example NOT_READY
-	 * @type string | undefined
 	 */
 	download_restriction_reason?:
 		| (GetMeetingTranscriptStatus200DownloadRestrictionReasonEnumKey | null)
@@ -9182,7 +8415,6 @@ export type DeleteMeetingTranscriptPath = {
 	 *
 	 * If a UUID starts with `/` or contains `//`, like `/ajXp112QmuoKj4854875==`, you must **double encode** the UUID before making an API request.
 	 * @example atsXxhSEQWit9t+U02HXNQ==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -9225,7 +8457,6 @@ export type MeetingRTMSStatusUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -9252,7 +8483,6 @@ export type MeetingRTMSStatusUpdateRequestActionEnumKey =
 
 /**
  * @description Meeting
- * @type object | undefined
  */
 export type MeetingRTMSStatusUpdateBody =
 	| {
@@ -9263,25 +8493,21 @@ export type MeetingRTMSStatusUpdateBody =
 			 * * `pause` - Pause an ongoing RTMS app.
 			 * * `resume` - Resume a paused RTMS app.
 			 * @example start
-			 * @type string | undefined
 			 */
 			action?: MeetingRTMSStatusUpdateRequestActionEnumKey | undefined;
 			/**
 			 * @description The participant's RTMS app settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
 						/**
 						 * @description The participant's user ID. This field is optional. If not provided, the user ID will be automatically obtained from the authentication token. This value matches the `id` field in the [**Get a user**](/docs/api/users/#tag/users/GET/users/{userId}) API response. Use this field if you pass the `start`, `stop`, `pause` or `resume` value for the `action` field.
 						 * @example 30R7kT7bTIKSNUFEuH_Qlg
-						 * @type string | undefined
 						 */
 						participant_user_id?: string | undefined;
 						/**
 						 * @description The unique identifier of the authorized app, configured in the Account Settings under **Allow apps to access meeting content**. This app must have host approval to access in-meeting content. Use this field if you pass the `start`, `stop`, `pause` or `resume` value for the `action` field.
 						 * @example a_Zu0X_FVBUycmEi9ms5hg
-						 * @type string
 						 */
 						client_id: string;
 				  }
@@ -9317,7 +8543,6 @@ export type MeetingPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -9326,13 +8551,11 @@ export type MeetingQuery = {
 	/**
 	 * @description Meeting occurrence ID. Provide this field to view meeting details of a particular occurrence of the [recurring meeting](https://support.zoom.us/hc/en-us/articles/214973206-Scheduling-Recurring-Meetings).
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
 	 * @description Set this field's value to `true` to view meeting details of all previous occurrences of a [recurring meeting](https://support.zoom.us/hc/en-us/articles/214973206-Scheduling-Recurring-Meetings).
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	show_previous_occurrences?: boolean | undefined;
 };
@@ -9657,13 +8880,11 @@ export type MeetingStatus200CreationSourceEnumKey =
 
 /**
  * @description Meeting object.
- * @type object
  */
 export type MeetingStatus200 = {
 	/**
 	 * @description The ID of the user who scheduled this meeting on behalf of the host.
 	 * @example kFFvsJc-Q1OSxaJQLvaa_A
-	 * @type string | undefined
 	 */
 	assistant_id?: string | undefined;
 	/**
@@ -9671,13 +8892,11 @@ export type MeetingStatus200 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	host_email?: string | undefined;
 	/**
 	 * @description The ID of the user who is set as the meeting host.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
@@ -9685,27 +8904,23 @@ export type MeetingStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 97763643886
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Unique meeting ID. Each meeting instance generates its own meeting UUID - after a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](/docs/api/rest/reference/zoom-api/methods#operation/pastMeetings) API. [Double encode](/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it.
 	 *
 	 * @example aDYlohsHRtCd4ii1uC2+hA==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description The URL that registrants can use to register for a meeting. This field is only returned for meetings that have enabled registration.
 	 * @example https://example.com/meeting/register/7ksAkRCoEpt1Jm0wa-E6lICLur9e7Lde5oW6
-	 * @type string | undefined
 	 */
 	registration_url?: string | undefined;
 	/**
 	 * @description The meeting description.
 	 * @maxLength 2000
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	agenda?: string | undefined;
 	/**
@@ -9713,61 +8928,51 @@ export type MeetingStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-25T07:29:29Z
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description The meeting duration.
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description Encrypted passcode for third party endpoints (H323/SIP).
 	 * @example 8pEkRweVXPV3Ob2KJYgFTRlDtl1gSn.1
-	 * @type string | undefined
 	 */
 	encrypted_password?: string | undefined;
 	/**
 	 * @description Password for participants to join the meeting via [PSTN](https://support.zoom.us/hc/en-us/articles/204517069-Getting-Started-with-Personal-Audio-Conference).
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	pstn_password?: string | undefined;
 	/**
 	 * @description H.323/SIP room system passcode.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	h323_password?: string | undefined;
 	/**
 	 * @description The URL for participants to join the meeting. This URL should only be shared with users invited to the meeting.
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description The URL to join the chat.
 	 * @example https://example.com/launch/jc/11111
-	 * @type string | undefined
 	 */
 	chat_join_url?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Occurrence ID. The unique identifier for an occurrence of a recurring meeting. [Recurring meetings](https://support.zoom.us/hc/en-us/articles/214973206-Scheduling-Recurring-Meetings) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -9775,7 +8980,6 @@ export type MeetingStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
@@ -9783,7 +8987,6 @@ export type MeetingStatus200 = {
 				 *  `available` - Available occurrence.
 				 *  `deleted` -  Deleted occurrence.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: MeetingStatus200OccurrencesStatusEnumKey | undefined;
 		  }[]
@@ -9791,13 +8994,11 @@ export type MeetingStatus200 = {
 	/**
 	 * @description Meeting passcode.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description [Personal meeting ID (PMI)](/docs/api/rest/using-zoom-apis/#understanding-personal-meeting-id-pmi). Only used for scheduled meetings and recurring meetings with no fixed time.
 	 * @example 97891943927
-	 * @type string | undefined
 	 */
 	pmi?: string | undefined;
 	/**
@@ -9806,12 +9007,10 @@ export type MeetingStatus200 = {
 	 * * `false` - A regular meeting.
 	 * @default false
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	pre_schedule?: boolean | undefined;
 	/**
 	 * @description Recurrence object. Use this object only for a meeting with type `8`, a recurring meeting with a fixed time.
-	 * @type object | undefined
 	 */
 	recurrence?:
 		| {
@@ -9820,7 +9019,6 @@ export type MeetingStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-04-02T15:59:00Z
-				 * @type string | undefined
 				 */
 				end_date_time?: string | undefined;
 				/**
@@ -9828,7 +9026,6 @@ export type MeetingStatus200 = {
 				 * @maximum 60
 				 * @default 1
 				 * @example 7
-				 * @type integer | undefined
 				 */
 				end_times?: number | undefined;
 				/**
@@ -9837,7 +9034,6 @@ export type MeetingStatus200 = {
 				 * For example, for a meeting to recur on 23rd of each month, provide `23` as this field's value and `1` as the `repeat_interval` field's value. Instead, to have the meeting to recur every three months on 23rd of the month, change the `repeat_interval` field's value to `3`.
 				 * @default 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				monthly_day?: number | undefined;
 				/**
@@ -9848,7 +9044,6 @@ export type MeetingStatus200 = {
 				 *  `3` - Third week of the month.
 				 *  `4` - Fourth week of the month.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week?: MeetingStatus200RecurrenceMonthlyWeekEnumKey | undefined;
 				/**
@@ -9863,7 +9058,6 @@ export type MeetingStatus200 = {
 				 *  `6` - Friday.
 				 *  `7` - Saturday.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week_day?: MeetingStatus200RecurrenceMonthlyWeekDayEnumKey | undefined;
 				/**
@@ -9873,7 +9067,6 @@ export type MeetingStatus200 = {
 				 *
 				 *
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				repeat_interval?: number | undefined;
 				/**
@@ -9882,7 +9075,6 @@ export type MeetingStatus200 = {
 				 *  `2` - Weekly.
 				 *  `3` - Monthly.
 				 * @example 1
-				 * @type number
 				 */
 				type: MeetingStatus200RecurrenceTypeEnumKey;
 				/**
@@ -9902,14 +9094,12 @@ export type MeetingStatus200 = {
 				 *  `7` - Saturday.
 				 * @default '1'
 				 * @example 1
-				 * @type string | undefined
 				 */
 				weekly_days?: MeetingStatus200RecurrenceWeeklyDaysEnumKey | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Meeting settings.
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -9919,44 +9109,37 @@ export type MeetingStatus200 = {
 				 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 				 *
 				 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-				 * @type array | undefined
 				 */
 				additional_data_center_regions?: string[] | undefined;
 				/**
 				 * @description Allow attendees to join the meeting from multiple devices. This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				allow_multiple_devices?: boolean | undefined;
 				/**
 				 * @description A semicolon-separated list of the meeting's alternative hosts' email addresses or IDs.
 				 * @example jchill@example.com;thill@example.com
-				 * @type string | undefined
 				 */
 				alternative_hosts?: string | undefined;
 				/**
 				 * @description Flag to determine whether to send email notifications to alternative hosts, default value is true.
 				 * @default true
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_hosts_email_notification?: boolean | undefined;
 				/**
 				 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_update_polls?: boolean | undefined;
 				/**
 				 * @description Whether to allow an alternative host to manage meeting summaries.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_manage_meeting_summary?: boolean | undefined;
 				/**
 				 * @description Whether to allow an alternative host to manage meeting cloud recordings.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				alternative_host_manage_cloud_recording?: boolean | undefined;
 				/**
@@ -9969,24 +9152,20 @@ export type MeetingStatus200 = {
 				 *  `2` - No registration required.
 				 * @default 2
 				 * @example 0
-				 * @type number | undefined
 				 */
 				approval_type?: MeetingStatus200SettingsApprovalTypeEnumKey | undefined;
 				/**
 				 * @description Approve or block users from specific regions/countries from joining this meeting.
 				 *
-				 * @type object | undefined
 				 */
 				approved_or_denied_countries_or_regions?:
 					| {
 							/**
 							 * @description List of countries/regions from where participants can join this meeting.
-							 * @type array | undefined
 							 */
 							approved_list?: string[] | undefined;
 							/**
 							 * @description List of countries or regions from where participants can not join this meeting.
-							 * @type array | undefined
 							 */
 							denied_list?: string[] | undefined;
 							/**
@@ -9995,7 +9174,6 @@ export type MeetingStatus200 = {
 							 *
 							 * `false` - Setting disabled.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -10007,7 +9185,6 @@ export type MeetingStatus200 = {
 							 *
 							 * `deny`: Block users from specific regions/countries from joining this meeting. If this setting is selected, the approved regions/countries must be included in the `denied_list`
 							 * @example approve
-							 * @type string | undefined
 							 */
 							method?:
 								| MeetingStatus200SettingsApprovedOrDeniedCountriesOrRegionsMethodEnumKey
@@ -10022,25 +9199,21 @@ export type MeetingStatus200 = {
 				 *  `thirdParty` - Third party audio conference.
 				 * @default 'both'
 				 * @example telephony
-				 * @type string | undefined
 				 */
 				audio?: MeetingStatus200SettingsAudioEnumKey | undefined;
 				/**
 				 * @description Third party audio conference information.
 				 * @maxLength 2048
 				 * @example test
-				 * @type string | undefined
 				 */
 				audio_conference_info?: string | undefined;
 				/**
 				 * @description If user has configured [Sign Into Zoom with Specified Domains](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				authentication_domains?: string | undefined;
 				/**
 				 * @description The participants added here will receive unique meeting invite links and bypass authentication.
-				 * @type array | undefined
 				 */
 				authentication_exception?:
 					| {
@@ -10049,19 +9222,16 @@ export type MeetingStatus200 = {
 							 *
 							 * Format: `email`
 							 * @example jchill@example.com
-							 * @type string | undefined
 							 */
 							email?: string | undefined;
 							/**
 							 * @description The participant's name.
 							 * @example Jill Chill
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description URL for participants to join the meeting
 							 * @example https://example.com/s/11111
-							 * @type string | undefined
 							 */
 							join_url?: string | undefined;
 					  }[]
@@ -10069,13 +9239,11 @@ export type MeetingStatus200 = {
 				/**
 				 * @description Authentication name set in the [authentication profile](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f).
 				 * @example Sign in to Zoom
-				 * @type string | undefined
 				 */
 				authentication_name?: string | undefined;
 				/**
 				 * @description Meeting authentication option ID.
 				 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-				 * @type string | undefined
 				 */
 				authentication_option?: string | undefined;
 				/**
@@ -10088,7 +9256,6 @@ export type MeetingStatus200 = {
 				 * Default is `none`.
 				 * @default 'none'
 				 * @example cloud
-				 * @type string | undefined
 				 */
 				auto_recording?: MeetingStatus200SettingsAutoRecordingEnumKey | undefined;
 				/**
@@ -10100,7 +9267,6 @@ export type MeetingStatus200 = {
 				 * Not supported when `auto_recording` is set to `local`.
 				 * @default 'none'
 				 * @example all
-				 * @type string | undefined
 				 */
 				disable_recording_control?:
 					| MeetingStatus200SettingsDisableRecordingControlEnumKey
@@ -10108,12 +9274,10 @@ export type MeetingStatus200 = {
 				/**
 				 * @description Whether to allow the host to pause or stop automatic cloud recording for this meeting. Only supported for cloud recording.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				host_pause_stop_recording?: boolean | undefined;
 				/**
 				 * @description Automatically add meeting recordings to a video channel in video management. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
-				 * @type object | undefined
 				 */
 				auto_add_recording_to_video_management?:
 					| {
@@ -10121,25 +9285,21 @@ export type MeetingStatus200 = {
 							 * @description Whether to automatically add the meeting recording to video management.
 							 * @default false
 							 * @example true
-							 * @type boolean
 							 */
 							enable: boolean;
 							/**
 							 * @description List of video management channels where the meeting recording will be added.
-							 * @type array | undefined
 							 */
 							channels?:
 								| {
 										/**
 										 * @description The unique ID of a video management channel.
 										 * @example Uyh5qeykTDiA66YQEYmFPg
-										 * @type string
 										 */
 										channel_id: string;
 										/**
 										 * @description The name of the video management channel.
 										 * @example Team Weekly Meetings
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 								  }[]
@@ -10148,31 +9308,26 @@ export type MeetingStatus200 = {
 					| undefined;
 				/**
 				 * @description Setting to [pre-assign breakout rooms](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4).
-				 * @type object | undefined
 				 */
 				breakout_room?:
 					| {
 							/**
 							 * @description Set this field's value to `true` if you would like to enable the [breakout room pre-assign](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4) option.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Create room or rooms.
-							 * @type array | undefined
 							 */
 							rooms?:
 								| {
 										/**
 										 * @description The breakout room's name.
 										 * @example room1
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 										/**
 										 * @description Email addresses of the participants who are to be assigned to the breakout room.
-										 * @type array | undefined
 										 */
 										participants?: string[] | undefined;
 								  }[]
@@ -10186,14 +9341,12 @@ export type MeetingStatus200 = {
 				 *
 				 * Works with the `private_meeting` field to determine whether to share details of meetings or not.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				calendar_type?: MeetingStatus200SettingsCalendarTypeEnumKey | undefined;
 				/**
 				 * @description Close registration after event date.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				close_registration?: boolean | undefined;
 				/**
@@ -10201,24 +9354,20 @@ export type MeetingStatus200 = {
 				 * @deprecated
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				cn_meeting?: boolean | undefined;
 				/**
 				 * @description Contact email for registration.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				contact_email?: string | undefined;
 				/**
 				 * @description Contact name for registration.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				contact_name?: string | undefined;
 				/**
 				 * @description Custom keys and values assigned to the meeting.
-				 * @type array | undefined
 				 */
 				custom_keys?:
 					| {
@@ -10226,14 +9375,12 @@ export type MeetingStatus200 = {
 							 * @description Custom key associated with the user.
 							 * @maxLength 64
 							 * @example key1
-							 * @type string | undefined
 							 */
 							key?: string | undefined;
 							/**
 							 * @description Value of the custom key associated with the user.
 							 * @maxLength 256
 							 * @example value1
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -10242,7 +9389,6 @@ export type MeetingStatus200 = {
 				 * @description Whether to send email notifications to [alternative hosts](https://support.zoom.us/hc/en-us/articles/208220166) and [users with scheduling privileges](https://support.zoom.us/hc/en-us/articles/201362803-Scheduling-privilege). This value defaults to `true`.
 				 * @default true
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_notification?: boolean | undefined;
 				/**
@@ -10253,7 +9399,6 @@ export type MeetingStatus200 = {
 				 *
 				 * `e2ee` - [End-to-end encryption](https://support.zoom.us/hc/en-us/articles/360048660871). The encryption key is stored in your local device and can not be obtained by anyone else. Enabling this setting also **disables** the join before host, cloud recording, streaming, live transcription, breakout rooms, polling, 1:1 private chat, and meeting reactions features.
 				 * @example enhanced_encryption
-				 * @type string | undefined
 				 */
 				encryption_type?: MeetingStatus200SettingsEncryptionTypeEnumKey | undefined;
 				/**
@@ -10264,7 +9409,6 @@ export type MeetingStatus200 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enforce_login?: boolean | undefined;
 				/**
@@ -10275,54 +9419,45 @@ export type MeetingStatus200 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 				 * @deprecated
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				enforce_login_domains?: string | undefined;
 				/**
 				 * @description Whether the [**Focus Mode** feature](https://support.zoom.us/hc/en-us/articles/360061113751-Using-focus-mode) is enabled when the meeting starts.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				focus_mode?: boolean | undefined;
 				/**
 				 * @description List of global dial-in countries.
-				 * @type array | undefined
 				 */
 				global_dial_in_countries?: string[] | undefined;
 				/**
 				 * @description Global Dial-in Countries and Regions
-				 * @type array | undefined
 				 */
 				global_dial_in_numbers?:
 					| {
 							/**
 							 * @description City of the number, if any. For example, Chicago.
 							 * @example New York
-							 * @type string | undefined
 							 */
 							city?: string | undefined;
 							/**
 							 * @description Country code, such as BR.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description Full name of country, such as Brazil.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country_name?: string | undefined;
 							/**
 							 * @description Phone number, such as +1 2332357613.
 							 * @example +1 1000200200
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 							/**
 							 * @description Type of number.
 							 * @example toll
-							 * @type string | undefined
 							 */
 							type?: MeetingStatus200SettingsGlobalDialInNumbersTypeEnumKey | undefined;
 					  }[]
@@ -10330,7 +9465,6 @@ export type MeetingStatus200 = {
 				/**
 				 * @description Start video when the host joins the meeting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_video?: boolean | undefined;
 				/**
@@ -10338,7 +9472,6 @@ export type MeetingStatus200 = {
 				 * @deprecated
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				in_meeting?: boolean | undefined;
 				/**
@@ -10349,19 +9482,16 @@ export type MeetingStatus200 = {
 				 *  * `10` - Allow participant to join 10 minutes before meeting start time.
 				 *  * `15` - Allow participant to join 15 minutes before meeting start time.
 				 * @example 0
-				 * @type number | undefined
 				 */
 				jbh_time?: MeetingStatus200SettingsJbhTimeEnumKey | undefined;
 				/**
 				 * @description Allow participants to join the meeting before the host starts the meeting. Only used for scheduled or recurring meetings.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				join_before_host?: boolean | undefined;
 				/**
 				 * @description [Q&amp;A](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065237) for meeting.
-				 * @type object | undefined
 				 */
 				question_and_answer?:
 					| {
@@ -10370,7 +9500,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `false` - Disable Q&amp;A for the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -10378,7 +9507,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `false` - Don't allow participants to submit questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_submit_questions?: boolean | undefined;
 							/**
@@ -10386,7 +9514,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `false` - Don't allow anonymous questions. Not supported for simulive meetings.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_anonymous_questions?: boolean | undefined;
 							/**
@@ -10396,7 +9523,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `all` - Attendees can view all questions submitted in the Q&amp;A.
 							 * @example all
-							 * @type string | undefined
 							 */
 							question_visibility?:
 								| MeetingStatus200SettingsQuestionAndAnswerQuestionVisibilityEnumKey
@@ -10406,7 +9532,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `false` - Attendees can't answer questions or leave a comment in the question thread.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_comment?: boolean | undefined;
 							/**
@@ -10414,7 +9539,6 @@ export type MeetingStatus200 = {
 							 *
 							 * * `false` - Attendees can't select the thumbs up button on questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_upvote?: boolean | undefined;
 					  }
@@ -10423,19 +9547,16 @@ export type MeetingStatus200 = {
 				 * @description The meeting's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** This feature is only available for certain Meeting add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-				 * @type object | undefined
 				 */
 				language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the meeting's language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -10444,7 +9565,6 @@ export type MeetingStatus200 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -10455,7 +9575,6 @@ export type MeetingStatus200 = {
 										 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 										 * @deprecated
 										 * @example US,FR
-										 * @type string | undefined
 										 */
 										languages?: string | undefined;
 										/**
@@ -10469,7 +9588,6 @@ export type MeetingStatus200 = {
 										 *
 										 * For example, an interpreter translating between English and French should use `English,French`.
 										 * @example English,French
-										 * @type string | undefined
 										 */
 										interpreter_languages?: string | undefined;
 								  }[]
@@ -10480,19 +9598,16 @@ export type MeetingStatus200 = {
 				 * @description The meeting's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-				 * @type object | undefined
 				 */
 				sign_language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the meeting's sign language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -10501,7 +9616,6 @@ export type MeetingStatus200 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -10509,7 +9623,6 @@ export type MeetingStatus200 = {
 										 *
 										 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/docs/api/rest/reference/zoom-api/methods#operation/userSettings) API response.
 										 * @example American
-										 * @type string | undefined
 										 */
 										sign_language?: string | undefined;
 								  }[]
@@ -10519,26 +9632,22 @@ export type MeetingStatus200 = {
 				/**
 				 * @description `true` - Only authenticated users can join meetings.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				meeting_authentication?: boolean | undefined;
 				/**
 				 * @description Mute participants upon entry.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				mute_upon_entry?: boolean | undefined;
 				/**
 				 * @description Start video when participants join the meeting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				participant_video?: boolean | undefined;
 				/**
 				 * @description Whether the meeting is set as private.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				private_meeting?: boolean | undefined;
 				/**
@@ -10546,7 +9655,6 @@ export type MeetingStatus200 = {
 				 * * `true` - Send a confirmation email.
 				 * * `false` - Do not send a confirmation email.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_confirmation_email?: boolean | undefined;
 				/**
@@ -10557,7 +9665,6 @@ export type MeetingStatus200 = {
 				 *
 				 *  Set this value to `true` to also use the `registrants_confirmation_email` parameter.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_email_notification?: boolean | undefined;
 				/**
@@ -10567,38 +9674,32 @@ export type MeetingStatus200 = {
 				 *  `3` Attendees register once and can choose one or more occurrences to attend.
 				 * @default 1
 				 * @example 1
-				 * @type number | undefined
 				 */
 				registration_type?: MeetingStatus200SettingsRegistrationTypeEnumKey | undefined;
 				/**
 				 * @description Show social share buttons on the meeting registration page.
 				 * This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_share_button?: boolean | undefined;
 				/**
 				 * @description Whether to show the meeting's join information on the registration confirmation page. This setting is only applied to meetings with registration enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_join_info?: boolean | undefined;
 				/**
 				 * @description Whether to use a [Personal Meeting ID (PMI)](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi) for the meeting. This field is only used for scheduled meetings(`2`) and recurring meetings with no fixed time(`3`).
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				use_pmi?: boolean | undefined;
 				/**
 				 * @description Enable waiting room
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				waiting_room?: boolean | undefined;
 				/**
 				 * @description Configuration settings for the meeting's waiting room.
-				 * @type object | undefined
 				 */
 				waiting_room_options?:
 					| {
@@ -10607,7 +9708,6 @@ export type MeetingStatus200 = {
 							 * * `follow_setting` - Use the Zoom web portal setting.
 							 * * `custom` - Specify which participants should go into the waiting room.
 							 * @example follow_setting
-							 * @type string
 							 */
 							mode: MeetingStatus200SettingsWaitingRoomOptionsModeEnumKey;
 							/**
@@ -10618,7 +9718,6 @@ export type MeetingStatus200 = {
 							 * * `users_not_on_invite` - Users not on the meeting invite.
 							 * * `users_not_in_org` - Users not in your organization.
 							 * @example everyone
-							 * @type string | undefined
 							 */
 							who_goes_to_waiting_room?:
 								| MeetingStatus200SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey
@@ -10629,25 +9728,21 @@ export type MeetingStatus200 = {
 				 * @description Add a watermark when viewing a shared screen.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				watermark?: boolean | undefined;
 				/**
 				 * @description Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_save_video_order?: boolean | undefined;
 				/**
 				 * @description Whether to set the meeting as an internal meeting.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				internal_meeting?: boolean | undefined;
 				/**
 				 * @description A list of the meeting's invitees.
-				 * @type array | undefined
 				 */
 				meeting_invitees?:
 					| {
@@ -10656,48 +9751,41 @@ export type MeetingStatus200 = {
 							 *
 							 * Format: `email`
 							 * @example jchill@example.com
-							 * @type string | undefined
 							 */
 							email?: string | undefined;
 							/**
 							 * @description Whether the meeting invitee is an internal user.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							internal_user?: boolean | undefined;
 					  }[]
 					| undefined;
 				/**
 				 * @description Information about the **Enable continuous meeting chat** feature. This setting only applies to scheduled and recurring meetings, types `2`, `3`, or `8`. It is **not supported** for type `1` instant meetings or type `10` screen share only meetings.
-				 * @type object | undefined
 				 */
 				continuous_meeting_chat?:
 					| {
 							/**
 							 * @description Whether to enable the **Enable continuous meeting chat** setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Whether to enable the **Automatically add invited external users** setting.
 							 * @deprecated
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							auto_add_invited_external_users?: boolean | undefined;
 							/**
 							 * @description Whether to enable the **Automatically add meeting participants** setting.
 							 * @deprecated
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							auto_add_meeting_participants?: boolean | undefined;
 							/**
 							 * @description The channel's ID.
 							 * @example cabc1234567defghijkl01234
-							 * @type string | undefined
 							 */
 							channel_id?: string | undefined;
 					  }
@@ -10706,7 +9794,6 @@ export type MeetingStatus200 = {
 				 * @description Whether to set the meeting as a participant focused meeting.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				participant_focused_meeting?: boolean | undefined;
 				/**
@@ -10717,25 +9804,21 @@ export type MeetingStatus200 = {
 				 * * `false` - Do not push meeting changes to the calendar.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				push_change_to_calendar?: boolean | undefined;
 				/**
 				 * @description The meeting's resources.
-				 * @type array | undefined
 				 */
 				resources?:
 					| {
 							/**
 							 * @description The resource type.
 							 * @example whiteboard
-							 * @type string | undefined
 							 */
 							resource_type?: "whiteboard" | undefined;
 							/**
 							 * @description The resource ID.
 							 * @example X4Hy02w3QUOdskKofgb9Jg
-							 * @type string | undefined
 							 */
 							resource_id?: string | undefined;
 							/**
@@ -10745,7 +9828,6 @@ export type MeetingStatus200 = {
 							 * * `viewer` - Users with link access can view the board.
 							 * @default 'editor'
 							 * @example editor
-							 * @type string | undefined
 							 */
 							permission_level?:
 								| MeetingStatus200SettingsResourcesPermissionLevelEnumKey
@@ -10756,7 +9838,6 @@ export type MeetingStatus200 = {
 				 * @description Whether to automatically start a meeting summary.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_meeting_summary?: boolean | undefined;
 				/**
@@ -10766,20 +9847,17 @@ export type MeetingStatus200 = {
 				 * * `3` - Only meeting host and meeting invitees in our organization.
 				 * * `4` - All meeting invitees including those outside of our organization.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				who_will_receive_summary?: MeetingStatus200SettingsWhoWillReceiveSummaryEnumKey | undefined;
 				/**
 				 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				support_participants_receive_summary?: boolean | undefined;
 				/**
 				 * @description Whether to automatically start AI Companion questions.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_ai_companion_questions?: boolean | undefined;
 				/**
@@ -10790,69 +9868,58 @@ export type MeetingStatus200 = {
 				 * * `4` - Participants and invitees in our organization.
 				 * * `5` - Participants in our organization only from when they join.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				who_can_ask_questions?: MeetingStatus200SettingsWhoCanAskQuestionsEnumKey | undefined;
 				/**
 				 * @description The summary template ID used to generate a meeting summary based on a predefined template. To get available summary templates, use the **Get user summary templates** API. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.com/hc/en).
 				 * @example 1e1356ad
-				 * @type string | undefined
 				 */
 				summary_template_id?: string | undefined;
 				/**
 				 * @description Enable the device testing.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				device_testing?: boolean | undefined;
 				/**
 				 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				request_permission_to_unmute_participants?: boolean | undefined;
 				/**
 				 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				allow_host_control_participant_mute_state?: boolean | undefined;
 				/**
 				 * @description Whether to disable the participant video during meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				disable_participant_video?: boolean | undefined;
 				/**
 				 * @description Whether to include authenticated guest's email addresses in meetings' attendee reports.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_in_attendee_report?: boolean | undefined;
 				/**
 				 * @description Whether to automatically start deepfake risk detection. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_deepfake_detection?: boolean | undefined;
 				/**
 				 * @description Whether to prevent participants from capturing Zoom meeting windows, which may include shared meeting content and chat messages. If not provided, the default value will be based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				prevent_screen_capture?: boolean | undefined;
 				/**
 				 * @description Information about the **Allow participants to transcribe meetings with My Notes** setting. If this field is not provided, its value will follow the user's setting.
-				 * @type object | undefined
 				 */
 				allow_participants_to_transcribe_meetings_with_my_notes?:
 					| {
 							/**
 							 * @description Whether to allow participants to transcribe meetings with My Notes.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -10861,7 +9928,6 @@ export type MeetingStatus200 = {
 							 * - `organization` - Only participants in your organization.
 							 * - `all` - All participants.
 							 * @example organization
-							 * @type string | undefined
 							 */
 							participant_scope?:
 								| MeetingStatus200SettingsAllowParticipantsToTranscribeMeetingsWithMyNotesParticipantScopeEnumKey
@@ -10876,7 +9942,6 @@ export type MeetingStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-25T07:29:29Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
@@ -10889,7 +9954,6 @@ export type MeetingStatus200 = {
 	 * For security reasons, to retrieve the updated value for the `start_url` field programmatically after the expiry time, you must call the [**Get a meeting](/docs/api/rest/reference/zoom-api/methods#operation/meeting) API and refer to the value of the `start_url` field in the response.
 	 *  This URL should only be used by the host of the meeting and **should not be shared with anyone other than the host** of the meeting as anyone with this URL will be able to login to the Zoom Client as the host of the meeting.
 	 * @example https://example.com/s/12345678901?zak=example_zak_token
-	 * @type string | undefined
 	 */
 	start_url?: string | undefined;
 	/**
@@ -10897,13 +9961,11 @@ export type MeetingStatus200 = {
 	 * * `waiting` - The meeting has not started.
 	 * * `started` - The meeting is currently in progress.
 	 * @example waiting
-	 * @type string | undefined
 	 */
 	status?: MeetingStatus200StatusEnumKey | undefined;
 	/**
 	 * @description The sensitivity label ID used to apply a sensitivity label to the meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 	 * @example WAzVaIjFR1Cxd767i9jksw
-	 * @type string | undefined
 	 */
 	sensitivity_label_id?: string | undefined;
 	/**
@@ -10911,37 +9973,31 @@ export type MeetingStatus200 = {
 	 * * At this time, this field **only** accepts account admin meeting template IDs.
 	 * * To enable the account admin meeting templates feature, [contact Zoom support](https://support.zoom.us/hc/en-us).
 	 * @example Dv4YdINdTk+Z5RToadh5ug==
-	 * @type string | undefined
 	 */
 	template_id?: string | undefined;
 	/**
 	 * @description The timezone to format the meeting start time.
 	 * @example America/Los_Angeles
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 	/**
 	 * @description Meeting topic.
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description The tracking field's label.
 				 * @example field1
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description The tracking field's value.
 				 * @example value1
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
@@ -10952,7 +10008,6 @@ export type MeetingStatus200 = {
 				 *
 				 * `false`: Tracking field is not visible to the users when they look at the meeting details in the Zoom Web Portal but the field was used while scheduling this meeting via API. An invisible tracking field can be used by users while scheduling meetings via API only.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				visible?: boolean | undefined;
 		  }[]
@@ -10967,13 +10022,11 @@ export type MeetingStatus200 = {
 	 * * `10` - A screen share only meeting.
 	 * @default 2
 	 * @example 2
-	 * @type number | undefined
 	 */
 	type?: MeetingStatus200TypeEnumKey | undefined;
 	/**
 	 * @description The meeting dynamic host key.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	dynamic_host_key?: string | undefined;
 	/**
@@ -10984,7 +10037,6 @@ export type MeetingStatus200 = {
 	 * - `web_portal` - Created through the web portal.
 	 * - `zoom_scheduler` - Created through Zoom Scheduler.
 	 * @example open_api
-	 * @type string | undefined
 	 */
 	creation_source?: MeetingStatus200CreationSourceEnumKey | undefined;
 };
@@ -11022,7 +10074,6 @@ export type MeetingDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -11031,14 +10082,12 @@ export type MeetingDeleteQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
 	 * @description `true`: Notify host and alternative host about the meeting cancellation via email.
 	 * `false`: Do not send any email notification.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	schedule_for_reminder?: boolean | undefined;
 	/**
@@ -11048,7 +10097,6 @@ export type MeetingDeleteQuery = {
 	 *
 	 * The default value of this field is `false`.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	cancel_meeting_reminder?: boolean | undefined;
 };
@@ -11088,7 +10136,6 @@ export type MeetingUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -11097,7 +10144,6 @@ export type MeetingUpdateQuery = {
 	/**
 	 * @description Meeting occurrence ID. Support change of agenda, `start_time`, duration, or settings {`host_video`, `participant_video`, `join_before_host`, `mute_upon_entry`, `waiting_room`, `watermark`, `auto_recording`}.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -11405,7 +10451,6 @@ export type MeetingUpdateRequestTypeEnumKey =
 
 /**
  * @description Meeting
- * @type object | undefined
  */
 export type MeetingUpdateBody =
 	| {
@@ -11413,7 +10458,6 @@ export type MeetingUpdateBody =
 			 * @description Meeting description.
 			 * @maxLength 2000
 			 * @example My Meeting
-			 * @type string | undefined
 			 */
 			agenda?: string | undefined;
 			/**
@@ -11421,7 +10465,6 @@ export type MeetingUpdateBody =
 			 * @minimum 1
 			 * @maximum 1440
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			duration?: number | undefined;
 			/**
@@ -11433,7 +10476,6 @@ export type MeetingUpdateBody =
 			 * * If the **Require a passcode when scheduling new meetings** account setting is enabled and locked, a passcode will be automatically generated if one is not provided.
 			 * @maxLength 10
 			 * @example 123456
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
@@ -11442,18 +10484,15 @@ export type MeetingUpdateBody =
 			 * * `false` - Create a regular meeting.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			pre_schedule?: boolean | undefined;
 			/**
 			 * @description The email address or `userId` of the user to schedule a meeting for.
 			 * @example jchill@example.com
-			 * @type string | undefined
 			 */
 			schedule_for?: string | undefined;
 			/**
 			 * @description Recurrence object. Use this object only for a meeting with type `8`, a recurring meeting with fixed time.
-			 * @type object | undefined
 			 */
 			recurrence?:
 				| {
@@ -11462,7 +10501,6 @@ export type MeetingUpdateBody =
 						 *
 						 * Format: `date-time`
 						 * @example 2022-04-02T15:59:00Z
-						 * @type string | undefined
 						 */
 						end_date_time?: string | undefined;
 						/**
@@ -11470,7 +10508,6 @@ export type MeetingUpdateBody =
 						 * @maximum 60
 						 * @default 1
 						 * @example 7
-						 * @type integer | undefined
 						 */
 						end_times?: number | undefined;
 						/**
@@ -11479,7 +10516,6 @@ export type MeetingUpdateBody =
 						 * For instance, if the meeting should recur on 23rd of each month, provide `23` as this field's value and `1` as the `repeat_interval` field's value. If the meeting should recur every three months on 23rd of the month, change the `repeat_interval` field's value to `3`.
 						 * @default 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						monthly_day?: number | undefined;
 						/**
@@ -11490,7 +10526,6 @@ export type MeetingUpdateBody =
 						 *  `3` - Third week of the month.
 						 *  `4` - Fourth week of the month.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week?: MeetingUpdateRequestRecurrenceMonthlyWeekEnumKey | undefined;
 						/**
@@ -11505,7 +10540,6 @@ export type MeetingUpdateBody =
 						 *  `6` - Friday.
 						 *  `7` - Saturday.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week_day?: MeetingUpdateRequestRecurrenceMonthlyWeekDayEnumKey | undefined;
 						/**
@@ -11515,7 +10549,6 @@ export type MeetingUpdateBody =
 						 *
 						 *
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						repeat_interval?: number | undefined;
 						/**
@@ -11524,7 +10557,6 @@ export type MeetingUpdateBody =
 						 *  `2` - Weekly.
 						 *  `3` - Monthly.
 						 * @example 1
-						 * @type number
 						 */
 						type: MeetingUpdateRequestRecurrenceTypeEnumKey;
 						/**
@@ -11544,52 +10576,44 @@ export type MeetingUpdateBody =
 						 *  `7` - Saturday.
 						 * @default '1'
 						 * @example 1
-						 * @type string | undefined
 						 */
 						weekly_days?: MeetingUpdateRequestRecurrenceWeeklyDaysEnumKey | undefined;
 				  }
 				| undefined;
 			/**
 			 * @description Meeting settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
 						/**
 						 * @description Allow attendees to join the meeting from multiple devices. This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						allow_multiple_devices?: boolean | undefined;
 						/**
 						 * @description A semicolon-separated list of the meeting's alternative hosts' email addresses or IDs.
 						 * @example jchill@example.com;thill@example.com
-						 * @type string | undefined
 						 */
 						alternative_hosts?: string | undefined;
 						/**
 						 * @description Flag to determine whether to send email notifications to alternative hosts, default value is true.
 						 * @default true
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_hosts_email_notification?: boolean | undefined;
 						/**
 						 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_update_polls?: boolean | undefined;
 						/**
 						 * @description Whether to allow an alternative host to manage meeting summaries.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_manage_meeting_summary?: boolean | undefined;
 						/**
 						 * @description Whether to allow an alternative host to manage meeting cloud recordings.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						alternative_host_manage_cloud_recording?: boolean | undefined;
 						/**
@@ -11602,24 +10626,20 @@ export type MeetingUpdateBody =
 						 *  `2` - No registration required.
 						 * @default 2
 						 * @example 0
-						 * @type number | undefined
 						 */
 						approval_type?: MeetingUpdateRequestSettingsApprovalTypeEnumKey | undefined;
 						/**
 						 * @description Approve or block users from specific regions or countries from joining this meeting.
 						 *
-						 * @type object | undefined
 						 */
 						approved_or_denied_countries_or_regions?:
 							| {
 									/**
 									 * @description List of countries or regions from where participants can join this meeting.
-									 * @type array | undefined
 									 */
 									approved_list?: string[] | undefined;
 									/**
 									 * @description List of countries or regions from where participants can not join this meeting.
-									 * @type array | undefined
 									 */
 									denied_list?: string[] | undefined;
 									/**
@@ -11628,7 +10648,6 @@ export type MeetingUpdateBody =
 									 *
 									 * `false` - Setting disabled.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -11640,7 +10659,6 @@ export type MeetingUpdateBody =
 									 *
 									 * `deny` - Block users from specific regions or countries from joining this meeting. If this setting is selected, include the approved regions orcountries in the `denied_list`
 									 * @example approve
-									 * @type string | undefined
 									 */
 									method?:
 										| MeetingUpdateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnumKey
@@ -11655,25 +10673,21 @@ export type MeetingUpdateBody =
 						 *  `thirdParty` - Third party audio conference.
 						 * @default 'both'
 						 * @example telephony
-						 * @type string | undefined
 						 */
 						audio?: MeetingUpdateRequestSettingsAudioEnumKey | undefined;
 						/**
 						 * @description Third party audio conference info.
 						 * @maxLength 2048
 						 * @example test
-						 * @type string | undefined
 						 */
 						audio_conference_info?: string | undefined;
 						/**
 						 * @description If user has configured [Sign Into Zoom with Specified Domains](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						authentication_domains?: string | undefined;
 						/**
 						 * @description The participants added here will receive unique meeting invite links and bypass authentication.
-						 * @type array | undefined
 						 */
 						authentication_exception?:
 							| {
@@ -11682,19 +10696,16 @@ export type MeetingUpdateBody =
 									 *
 									 * Format: `email`
 									 * @example jchill@example.com
-									 * @type string | undefined
 									 */
 									email?: string | undefined;
 									/**
 									 * @description The participant's name.
 									 * @example Jill Chill
-									 * @type string | undefined
 									 */
 									name?: string | undefined;
 									/**
 									 * @description URL for participants to join the meeting
 									 * @example https://example.com/s/11111
-									 * @type string | undefined
 									 */
 									join_url?: string | undefined;
 							  }[]
@@ -11702,13 +10713,11 @@ export type MeetingUpdateBody =
 						/**
 						 * @description Authentication name set in the [authentication profile](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f).
 						 * @example Sign in to Zoom
-						 * @type string | undefined
 						 */
 						authentication_name?: string | undefined;
 						/**
 						 * @description Meeting authentication option ID.
 						 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-						 * @type string | undefined
 						 */
 						authentication_option?: string | undefined;
 						/**
@@ -11720,18 +10729,15 @@ export type MeetingUpdateBody =
 						 * This value defaults to `none`.
 						 * @default 'none'
 						 * @example cloud
-						 * @type string | undefined
 						 */
 						auto_recording?: MeetingUpdateRequestSettingsAutoRecordingEnumKey | undefined;
 						/**
 						 * @description Whether to allow the host to pause or stop automatic cloud recording for this meeting. Only supported for cloud recording.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						host_pause_stop_recording?: boolean | undefined;
 						/**
 						 * @description Automatically add meeting recordings to a video channel in video management. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
-						 * @type object | undefined
 						 */
 						auto_add_recording_to_video_management?:
 							| {
@@ -11739,25 +10745,21 @@ export type MeetingUpdateBody =
 									 * @description Whether to automatically add the meeting recording to video management.
 									 * @default false
 									 * @example true
-									 * @type boolean
 									 */
 									enable: boolean;
 									/**
 									 * @description List of video management channels where the meeting recording will be added.
-									 * @type array | undefined
 									 */
 									channels?:
 										| {
 												/**
 												 * @description The unique ID of a video management channel.
 												 * @example Uyh5qeykTDiA66YQEYmFPg
-												 * @type string
 												 */
 												channel_id: string;
 												/**
 												 * @description The video management channel's name.
 												 * @example Team Weekly Meetings
-												 * @type string | undefined
 												 */
 												name?: string | undefined;
 										  }[]
@@ -11766,31 +10768,26 @@ export type MeetingUpdateBody =
 							| undefined;
 						/**
 						 * @description Setting to [pre-assign breakout rooms](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4).
-						 * @type object | undefined
 						 */
 						breakout_room?:
 							| {
 									/**
 									 * @description Set this field's value to `true` to enable the [breakout room pre-assign](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4) option.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Create room(s).
-									 * @type array | undefined
 									 */
 									rooms?:
 										| {
 												/**
 												 * @description The breakout room's name.
 												 * @example room1
-												 * @type string | undefined
 												 */
 												name?: string | undefined;
 												/**
 												 * @description Email addresses of the participants who are to be assigned to the breakout room.
-												 * @type array | undefined
 												 */
 												participants?: string[] | undefined;
 										  }[]
@@ -11804,14 +10801,12 @@ export type MeetingUpdateBody =
 						 *
 						 * Works with the `private_meeting` field to determine whether to share details of meetings.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						calendar_type?: MeetingUpdateRequestSettingsCalendarTypeEnumKey | undefined;
 						/**
 						 * @description Close registration after the event date.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						close_registration?: boolean | undefined;
 						/**
@@ -11819,24 +10814,20 @@ export type MeetingUpdateBody =
 						 * @deprecated
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						cn_meeting?: boolean | undefined;
 						/**
 						 * @description Contact email for registration.
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						contact_email?: string | undefined;
 						/**
 						 * @description Contact name for registration.
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						contact_name?: string | undefined;
 						/**
 						 * @description Custom keys and values assigned to the meeting.
-						 * @type array | undefined
 						 */
 						custom_keys?:
 							| {
@@ -11844,14 +10835,12 @@ export type MeetingUpdateBody =
 									 * @description Custom key associated with the user.
 									 * @maxLength 64
 									 * @example key1
-									 * @type string | undefined
 									 */
 									key?: string | undefined;
 									/**
 									 * @description Value of the custom key associated with the user.
 									 * @maxLength 256
 									 * @example value1
-									 * @type string | undefined
 									 */
 									value?: string | undefined;
 							  }[]
@@ -11860,7 +10849,6 @@ export type MeetingUpdateBody =
 						 * @description Whether to send email notifications to [alternative hosts](https://support.zoom.us/hc/en-us/articles/208220166) and [users with scheduling privileges](https://support.zoom.us/hc/en-us/articles/201362803-Scheduling-privilege). This value defaults to `true`.
 						 * @default true
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_notification?: boolean | undefined;
 						/**
@@ -11871,7 +10859,6 @@ export type MeetingUpdateBody =
 						 *
 						 * `e2ee` - [End-to-end encryption](https://support.zoom.us/hc/en-us/articles/360048660871). The encryption key is stored in your local device and can not be obtained by anyone else. Enabling this setting also **disables** the features join before host, cloud recording, streaming, live transcription, breakout rooms, polling, 1:1 private chat, and meeting reactions.
 						 * @example enhanced_encryption
-						 * @type string | undefined
 						 */
 						encryption_type?: MeetingUpdateRequestSettingsEncryptionTypeEnumKey | undefined;
 						/**
@@ -11882,7 +10869,6 @@ export type MeetingUpdateBody =
 						 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 						 * @deprecated
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enforce_login?: boolean | undefined;
 						/**
@@ -11893,54 +10879,45 @@ export type MeetingUpdateBody =
 						 *  As an alternative, use the `meeting_authentication`, `authentication_option`. and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 						 * @deprecated
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						enforce_login_domains?: string | undefined;
 						/**
 						 * @description Whether the [**Focus Mode** feature](https://support.zoom.us/hc/en-us/articles/360061113751-Using-focus-mode) is enabled when the meeting starts.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						focus_mode?: boolean | undefined;
 						/**
 						 * @description List of global dial-in countries
-						 * @type array | undefined
 						 */
 						global_dial_in_countries?: string[] | undefined;
 						/**
 						 * @description Global dial-in countries or regions
-						 * @type array | undefined
 						 */
 						global_dial_in_numbers?:
 							| {
 									/**
 									 * @description City of the number, if any, such as Chicago.
 									 * @example New York
-									 * @type string | undefined
 									 */
 									city?: string | undefined;
 									/**
 									 * @description Country code, such as BR.
 									 * @example US
-									 * @type string | undefined
 									 */
 									country?: string | undefined;
 									/**
 									 * @description Full name of country, such as Brazil.
 									 * @example US
-									 * @type string | undefined
 									 */
 									country_name?: string | undefined;
 									/**
 									 * @description Phone number, such as +1 2332357613.
 									 * @example +1 1000200200
-									 * @type string | undefined
 									 */
 									number?: string | undefined;
 									/**
 									 * @description Type of number.
 									 * @example toll
-									 * @type string | undefined
 									 */
 									type?: MeetingUpdateRequestSettingsGlobalDialInNumbersTypeEnumKey | undefined;
 							  }[]
@@ -11948,7 +10925,6 @@ export type MeetingUpdateBody =
 						/**
 						 * @description Start video when the host joins the meeting.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_video?: boolean | undefined;
 						/**
@@ -11956,7 +10932,6 @@ export type MeetingUpdateBody =
 						 * @deprecated
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						in_meeting?: boolean | undefined;
 						/**
@@ -11967,19 +10942,16 @@ export type MeetingUpdateBody =
 						 *  * `10` - Allow participant to join 10 minutes before meeting start time.
 						 *  * `15` - Allow participant to join 15 minutes before meeting start time.
 						 * @example 0
-						 * @type number | undefined
 						 */
 						jbh_time?: MeetingUpdateRequestSettingsJbhTimeEnumKey | undefined;
 						/**
 						 * @description Allow participants to join the meeting before the host starts the meeting. Only used for scheduled or recurring meetings.
 						 * @default false
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						join_before_host?: boolean | undefined;
 						/**
 						 * @description [Q&amp;A](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065237) for meeting.
-						 * @type object | undefined
 						 */
 						question_and_answer?:
 							| {
@@ -11988,7 +10960,6 @@ export type MeetingUpdateBody =
 									 *
 									 * * `false` - Disable Q&amp;A for meeting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -11996,7 +10967,6 @@ export type MeetingUpdateBody =
 									 *
 									 * * `false`: Do not allow submit questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_submit_questions?: boolean | undefined;
 									/**
@@ -12004,7 +10974,6 @@ export type MeetingUpdateBody =
 									 *
 									 * * `false` - Do not allow anonymous questions.(Not supported for simulive meeting.)
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_anonymous_questions?: boolean | undefined;
 									/**
@@ -12014,7 +10983,6 @@ export type MeetingUpdateBody =
 									 *
 									 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 									 * @example all
-									 * @type string | undefined
 									 */
 									question_visibility?:
 										| MeetingUpdateRequestSettingsQuestionAndAnswerQuestionVisibilityEnumKey
@@ -12024,7 +10992,6 @@ export type MeetingUpdateBody =
 									 *
 									 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_comment?: boolean | undefined;
 									/**
@@ -12032,7 +10999,6 @@ export type MeetingUpdateBody =
 									 *
 									 * * `false` - Attendees can not click the thumbs up button on questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_upvote?: boolean | undefined;
 							  }
@@ -12041,19 +11007,16 @@ export type MeetingUpdateBody =
 						 * @description The meeting's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** This feature is only available for certain Meeting add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-						 * @type object | undefined
 						 */
 						language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the meeting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the meeting's language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -12062,7 +11025,6 @@ export type MeetingUpdateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -12073,7 +11035,6 @@ export type MeetingUpdateBody =
 												 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 												 * @deprecated
 												 * @example US,FR
-												 * @type string | undefined
 												 */
 												languages?: string | undefined;
 												/**
@@ -12087,7 +11048,6 @@ export type MeetingUpdateBody =
 												 *
 												 * For example, an interpreter translating between English and French should use `English,French`.
 												 * @example English,French
-												 * @type string | undefined
 												 */
 												interpreter_languages?: string | undefined;
 										  }[]
@@ -12098,19 +11058,16 @@ export type MeetingUpdateBody =
 						 * @description The meeting's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-						 * @type object | undefined
 						 */
 						sign_language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the meeting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the meeting's sign language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -12119,7 +11076,6 @@ export type MeetingUpdateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -12127,7 +11083,6 @@ export type MeetingUpdateBody =
 												 *
 												 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/api-reference/zoom-api/methods#operation/userSettings) API response.
 												 * @example American
-												 * @type string | undefined
 												 */
 												sign_language?: string | undefined;
 										  }[]
@@ -12137,12 +11092,10 @@ export type MeetingUpdateBody =
 						/**
 						 * @description `true`- Only authenticated users can join meetings.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						meeting_authentication?: boolean | undefined;
 						/**
 						 * @description A list of the meeting's invitees.
-						 * @type array | undefined
 						 */
 						meeting_invitees?:
 							| {
@@ -12151,7 +11104,6 @@ export type MeetingUpdateBody =
 									 *
 									 * Format: `email`
 									 * @example jchil@example.com
-									 * @type string | undefined
 									 */
 									email?: string | undefined;
 							  }[]
@@ -12160,19 +11112,16 @@ export type MeetingUpdateBody =
 						 * @description Mute participants upon entry.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						mute_upon_entry?: boolean | undefined;
 						/**
 						 * @description Start video when participants join the meeting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						participant_video?: boolean | undefined;
 						/**
 						 * @description Whether the meeting is set as private.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						private_meeting?: boolean | undefined;
 						/**
@@ -12180,7 +11129,6 @@ export type MeetingUpdateBody =
 						 * * `true` - Send a confirmation email.
 						 * * `false` - Do not send a confirmation email.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_confirmation_email?: boolean | undefined;
 						/**
@@ -12191,7 +11139,6 @@ export type MeetingUpdateBody =
 						 *
 						 *  Set this value to `true` to also use the `registrants_confirmation_email` parameter.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_email_notification?: boolean | undefined;
 						/**
@@ -12201,32 +11148,27 @@ export type MeetingUpdateBody =
 						 *  `3` - Attendees register once and can choose one or more occurrences to attend.
 						 * @default 1
 						 * @example 1
-						 * @type number | undefined
 						 */
 						registration_type?: MeetingUpdateRequestSettingsRegistrationTypeEnumKey | undefined;
 						/**
 						 * @description Show social share buttons on the meeting registration page.
 						 * This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_share_button?: boolean | undefined;
 						/**
 						 * @description Whether to use a [Personal Meeting ID (PMI)](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi) for the meeting. This field is only used for scheduled meetings(`2`) and recurring meetings with no fixed time(`3`).
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						use_pmi?: boolean | undefined;
 						/**
 						 * @description Enable waiting room.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						waiting_room?: boolean | undefined;
 						/**
 						 * @description Configuration settings for the meeting's waiting room.
-						 * @type object | undefined
 						 */
 						waiting_room_options?:
 							| {
@@ -12235,7 +11177,6 @@ export type MeetingUpdateBody =
 									 * * `follow_setting` - Use the Zoom web portal setting.
 									 * * `custom` - Specify which participants should go into the waiting room.
 									 * @example follow_setting
-									 * @type string
 									 */
 									mode: MeetingUpdateRequestSettingsWaitingRoomOptionsModeEnumKey;
 									/**
@@ -12246,7 +11187,6 @@ export type MeetingUpdateBody =
 									 * * `users_not_on_invite` - Users not on the meeting invite.
 									 * * `users_not_in_org` - Users not in your organization.
 									 * @example everyone
-									 * @type string | undefined
 									 */
 									who_goes_to_waiting_room?:
 										| MeetingUpdateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey
@@ -12257,46 +11197,39 @@ export type MeetingUpdateBody =
 						 * @description Add a watermark when viewing a shared screen.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						watermark?: boolean | undefined;
 						/**
 						 * @description Whether the **Allow host to save video order** feature is enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_save_video_order?: boolean | undefined;
 						/**
 						 * @description Whether to set the meeting as an internal meeting.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						internal_meeting?: boolean | undefined;
 						/**
 						 * @description Information about the **Enable continuous meeting chat** feature. This setting only applies to scheduled and recurring meetings, type `2`, `3`, and `8`. It is **not supported** for type `1` instant meetings or type `10` screen share only meetings.
-						 * @type object | undefined
 						 */
 						continuous_meeting_chat?:
 							| {
 									/**
 									 * @description Whether to enable the **Enable continuous meeting chat** setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Whether to enable the **Automatically add invited external users** setting.
 									 * @deprecated
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									auto_add_invited_external_users?: boolean | undefined;
 									/**
 									 * @description Whether to enable the **Automatically add meeting participants** setting.
 									 * @deprecated
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									auto_add_meeting_participants?: boolean | undefined;
 							  }
@@ -12305,7 +11238,6 @@ export type MeetingUpdateBody =
 						 * @description Whether to set the meeting as a participant focused meeting.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						participant_focused_meeting?: boolean | undefined;
 						/**
@@ -12315,25 +11247,21 @@ export type MeetingUpdateBody =
 						 * * `true` - Push meeting changes to the calendar.
 						 * * `false` - Do not push meeting changes to the calendar.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						push_change_to_calendar?: boolean | undefined;
 						/**
 						 * @description The meeting's resources.
-						 * @type array | undefined
 						 */
 						resources?:
 							| {
 									/**
 									 * @description The resource type.
 									 * @example whiteboard
-									 * @type string | undefined
 									 */
 									resource_type?: "whiteboard" | undefined;
 									/**
 									 * @description The resource ID.
 									 * @example X4Hy02w3QUOdskKofgb9Jg
-									 * @type string | undefined
 									 */
 									resource_id?: string | undefined;
 									/**
@@ -12343,7 +11271,6 @@ export type MeetingUpdateBody =
 									 * * `viewer` - Users with link access can view the board.
 									 * @default 'editor'
 									 * @example editor
-									 * @type string | undefined
 									 */
 									permission_level?:
 										| MeetingUpdateRequestSettingsResourcesPermissionLevelEnumKey
@@ -12354,7 +11281,6 @@ export type MeetingUpdateBody =
 						 * @description Whether to automatically start meeting summary.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_meeting_summary?: boolean | undefined;
 						/**
@@ -12364,7 +11290,6 @@ export type MeetingUpdateBody =
 						 * * `3` - Only meeting host and meeting invitees in our organization.
 						 * * `4` - All meeting invitees including those outside of our organization.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						who_will_receive_summary?:
 							| MeetingUpdateRequestSettingsWhoWillReceiveSummaryEnumKey
@@ -12373,7 +11298,6 @@ export type MeetingUpdateBody =
 						 * @description Whether to automatically start meeting questions.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_ai_companion_questions?: boolean | undefined;
 						/**
@@ -12384,7 +11308,6 @@ export type MeetingUpdateBody =
 						 * * `4` - Participants and invitees in our organization.
 						 * * `5` - Participants in our organization only from when they join.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						who_can_ask_questions?:
 							| MeetingUpdateRequestSettingsWhoCanAskQuestionsEnumKey
@@ -12392,51 +11315,43 @@ export type MeetingUpdateBody =
 						/**
 						 * @description The summary template ID used to generate a meeting summary based on a predefined template. To get available summary templates, use the **Get user summary templates** API. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.com/hc/en).
 						 * @example 1e1356ad
-						 * @type string | undefined
 						 */
 						summary_template_id?: string | undefined;
 						/**
 						 * @description Enable the device testing.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						device_testing?: boolean | undefined;
 						/**
 						 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						request_permission_to_unmute_participants?: boolean | undefined;
 						/**
 						 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						allow_host_control_participant_mute_state?: boolean | undefined;
 						/**
 						 * @description Whether to disable the participant video during a meeting. To enable this feature for your account, [contact Zoom Support](https://support.zoom.us/hc/en-us).
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_participant_video?: boolean | undefined;
 						/**
 						 * @description Whether to include authenticated guest's email addresses in meetings' attendee reports.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_in_attendee_report?: boolean | undefined;
 						/**
 						 * @description Whether to automatically start deepfake risk detection. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_deepfake_detection?: boolean | undefined;
 						/**
 						 * @description Whether to prevent participants from capturing Zoom meeting windows, which may include shared meeting content and chat messages. If not provided, the default value will be based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						prevent_screen_capture?: boolean | undefined;
 						/**
@@ -12448,21 +11363,18 @@ export type MeetingUpdateBody =
 						 * Not supported when `auto_recording` is set to `local`.
 						 * @default 'none'
 						 * @example all
-						 * @type string | undefined
 						 */
 						disable_recording_control?:
 							| MeetingUpdateRequestSettingsDisableRecordingControlEnumKey
 							| undefined;
 						/**
 						 * @description Information about the **Allow participants to transcribe meetings with My Notes** setting. If this field is not provided, its value will follow the user's setting.
-						 * @type object | undefined
 						 */
 						allow_participants_to_transcribe_meetings_with_my_notes?:
 							| {
 									/**
 									 * @description Whether to allow participants to transcribe meetings with My Notes.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -12470,7 +11382,6 @@ export type MeetingUpdateBody =
 									 * * `organization` - Only participants in your organization.
 									 * * `all` - All participants.
 									 * @example organization
-									 * @type string | undefined
 									 */
 									participant_scope?:
 										| MeetingUpdateRequestSettingsAllowParticipantsToTranscribeMeetingsWithMyNotesParticipantScopeEnumKey
@@ -12480,7 +11391,6 @@ export type MeetingUpdateBody =
 						/**
 						 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						support_participants_receive_summary?: boolean | undefined;
 				  }
@@ -12490,20 +11400,17 @@ export type MeetingUpdateBody =
 			 *
 			 * Format: `date-time`
 			 * @example 2022-03-25T07:29:29Z
-			 * @type string | undefined
 			 */
 			start_time?: string | undefined;
 			/**
 			 * @description The sensitivity label ID used to apply a sensitivity label to the meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 			 * @example WAzVaIjFR1Cxd767i9jksw
-			 * @type string | undefined
 			 */
 			sensitivity_label_id?: string | undefined;
 			/**
 			 * @description The reason for downgrading the meeting's sensitivity label. Provide this field when updating a meeting to a lower sensitivity label.
 			 * @maxLength 200
 			 * @example The meeting is no longer related to confidential work.
-			 * @type string | undefined
 			 */
 			sensitivity_label_downgrade_reason?: string | undefined;
 			/**
@@ -12511,7 +11418,6 @@ export type MeetingUpdateBody =
 			 *
 			 * [Schedule the meeting from a meeting template](https://support.zoom.us/hc/en-us/articles/360036559151-Meeting-templates#h_86f06cff-0852-4998-81c5-c83663c176fb). Retrieve this field's value by calling the [List meeting templates](/docs/api/meetings/#tag/templates/get/users/{userId}/meeting_templates) API.
 			 * @example 5Cj3ceXoStO6TGOVvIOVPA==
-			 * @type string | undefined
 			 */
 			template_id?: string | undefined;
 			/**
@@ -12519,32 +11425,27 @@ export type MeetingUpdateBody =
 			 *
 			 * For a list of supported timezones and their formats, see our [timezone list](/docs/api/references/abbreviations/#timezones).
 			 * @example America/Los_Angeles
-			 * @type string | undefined
 			 */
 			timezone?: string | undefined;
 			/**
 			 * @description Meeting topic.
 			 * @maxLength 200
 			 * @example My Meeting
-			 * @type string | undefined
 			 */
 			topic?: string | undefined;
 			/**
 			 * @description Tracking fields.
-			 * @type array | undefined
 			 */
 			tracking_fields?:
 				| {
 						/**
 						 * @description Tracking fields type.
 						 * @example field1
-						 * @type string | undefined
 						 */
 						field?: string | undefined;
 						/**
 						 * @description Tracking fields value.
 						 * @example value1
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -12558,7 +11459,6 @@ export type MeetingUpdateBody =
 			 * * `10` - A screen share only meeting.
 			 * @default 2
 			 * @example 2
-			 * @type number | undefined
 			 */
 			type?: MeetingUpdateRequestTypeEnumKey | undefined;
 	  }
@@ -12592,32 +11492,27 @@ export type GetSipDialingWithPasscodePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
 
 /**
  * @description Information about the meeting's encoded SIP URI.
- * @type object
  */
 export type GetSipDialingWithPasscodeStatus200 = {
 	/**
 	 * @description The meeting's encoded SIP URI.
 	 * @example 9678722567.xxxx....30qonrvgy@zoomcrc.com
-	 * @type string | undefined
 	 */
 	sip_dialing?: string | undefined;
 	/**
 	 * @description Whether the API caller has a CRC (Conference Room Connector) plan.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	paid_crc_plan_participant?: boolean | undefined;
 	/**
 	 * @description This value identifies the meeting participant. It is automatically embedded in the SIP URI if the API caller has a CRC (Conference Room Connector) plan.
 	 * @example 30qonrvgy
-	 * @type string | undefined
 	 */
 	participant_identifier_code?: string | undefined;
 	/**
@@ -12625,7 +11520,6 @@ export type GetSipDialingWithPasscodeStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 7200
-	 * @type integer | undefined
 	 */
 	expire_in?: number | undefined;
 };
@@ -12641,7 +11535,6 @@ export type GetSipDialingWithPasscodeBody =
 			/**
 			 * @description If customers desire that a passcode be embedded in the SIP URI dial string, they must supply the passcode. Zoom will not validate the passcode.
 			 * @example xxxx
-			 * @type string | undefined
 			 */
 			passcode?: string | undefined;
 	  }
@@ -12674,7 +11567,6 @@ export type MeetingStatusPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -12703,7 +11595,6 @@ export type MeetingStatusBody =
 			 * `recover` - [Recover](https://support.zoom.us/hc/en-us/articles/360038297111-Recover-a-deleted-meeting) a deleted meeting.
 			 *
 			 * @example recover
-			 * @type string | undefined
 			 */
 			action?: MeetingStatusRequestActionEnumKey | undefined;
 	  }
@@ -12734,7 +11625,6 @@ export type PastMeetingDetailsPath = {
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) the meeting UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -12758,19 +11648,16 @@ export type PastMeetingDetailsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 5638296721
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The meeting's UUID. You must [double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) this value if the meeting UUID begins with a `/` character or contains the `//` character.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description The meeting's duration, in minutes.
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
@@ -12778,7 +11665,6 @@ export type PastMeetingDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-07-13T21:44:51Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
@@ -12786,25 +11672,21 @@ export type PastMeetingDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-07-13T23:00:51Z
-	 * @type string | undefined
 	 */
 	end_time?: string | undefined;
 	/**
 	 * @description The host's ID.
 	 * @example x1yCzABCDEfg23HiJKl4mN
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
 	 * @description The meeting host's department.
 	 * @example Developers
-	 * @type string | undefined
 	 */
 	dept?: string | undefined;
 	/**
 	 * @description The number of meeting participants.
 	 * @example 2
-	 * @type integer | undefined
 	 */
 	participants_count?: number | undefined;
 	/**
@@ -12812,19 +11694,16 @@ export type PastMeetingDetailsStatus200 = {
 	 * * If the meeting was created via an OAuth app, this field returns the OAuth app's name.
 	 * * If the meeting was created via JWT or the Zoom Web Portal, this returns the `Zoom` value.
 	 * @example Zoom
-	 * @type string | undefined
 	 */
 	source?: string | undefined;
 	/**
 	 * @description The meeting's topic.
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description The total number of minutes attended by the meeting's host and participants.
 	 * @example 55
-	 * @type integer | undefined
 	 */
 	total_minutes?: number | undefined;
 	/**
@@ -12837,7 +11716,6 @@ export type PastMeetingDetailsStatus200 = {
 	 * * `7` - A [PAC (personal audio conference)](https://support.zoom.us/hc/en-us/articles/205172455-Hosting-a-Personal-Audio-Conference-PAC-meeting) meeting.
 	 * * `8` - A recurring meeting with a fixed time.
 	 * @example 1
-	 * @type number | undefined
 	 */
 	type?: PastMeetingDetailsStatus200TypeEnumKey | undefined;
 	/**
@@ -12845,19 +11723,16 @@ export type PastMeetingDetailsStatus200 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	user_email?: string | undefined;
 	/**
 	 * @description The user's display name.
 	 * @example Jill Chill
-	 * @type string | undefined
 	 */
 	user_name?: string | undefined;
 	/**
 	 * @description Whether the summary feature was used in the meeting.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	has_meeting_summary?: boolean | undefined;
 };
@@ -12893,7 +11768,6 @@ export type PastMeetingsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 93398114182
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -12904,7 +11778,6 @@ export type PastMeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2026-04-02
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -12912,19 +11785,16 @@ export type PastMeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2026-04-02
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
 
 /**
  * @description List of Meetings
- * @type object
  */
 export type PastMeetingsStatus200 = {
 	/**
 	 * @description List of ended meeting instances.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
@@ -12933,19 +11803,16 @@ export type PastMeetingsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-26T05:37:59Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Meeting UUID. Unique meeting ID. Each meeting instance will generate its own Meeting UUID. After a meeting ends, a new UUID will be generated for the next instance of that recurring meeting. [Double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a '/'or contains '//' in it.
 				 * @example Vg8IdgluR5WDeWIkpJlElQ==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 				/**
 				 * @description Occurrence ID. The unique identifier for an occurrence of a recurring meeting.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 		  }[]
@@ -12983,7 +11850,6 @@ export type PastMeetingParticipantsPath = {
 	 * * If you provide a meeting ID, the API returns a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that contains any `/` characters, you **must** double-encode the meeting UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -12994,13 +11860,11 @@ export type PastMeetingParticipantsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -13017,13 +11881,11 @@ export type PastMeetingParticipantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -13031,37 +11893,31 @@ export type PastMeetingParticipantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of records available across all pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description An array of meeting participant objects.
-	 * @type array | undefined
 	 */
 	participants?:
 		| {
 				/**
 				 * @description The participant's universally unique identifier (UUID). This is the same as the user ID if the participant joins the meeting by logging into Zoom. If the participant joins the meeting without logging in, this field returns an empty value.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The participant's display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's ID. This is a unique ID assigned to the participant joining a meeting and is valid for that meeting only.
 				 * @example 27423744
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
@@ -13069,13 +11925,11 @@ export type PastMeetingParticipantsStatus200 = {
 				 *
 				 * This field does not return if the `type` query parameter is the `live` value.
 				 * @example _f08HhPJS82MIVLuuFaJPg
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 				/**
 				 * @description The participant's email address. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
@@ -13083,7 +11937,6 @@ export type PastMeetingParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T06:58:09Z
-				 * @type string | undefined
 				 */
 				join_time?: string | undefined;
 				/**
@@ -13091,19 +11944,16 @@ export type PastMeetingParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T07:02:28Z
-				 * @type string | undefined
 				 */
 				leave_time?: string | undefined;
 				/**
 				 * @description The participant's duration in the meeting, in seconds, calculated by subtracting the `leave_time` from the `join_time` for the `user_id`. If the participant leaves and rejoins the same meeting, they are assigned a different `user_id`, and Zoom displays their new duration in a separate object. Because of this, the duration may not reflect the total time the user was in the meeting.
 				 * @example 259
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Whether a failover occurred during the meeting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				failover?: boolean | undefined;
 				/**
@@ -13111,14 +11961,12 @@ export type PastMeetingParticipantsStatus200 = {
 				 * * `in_meeting` — In a meeting.
 				 * * `in_waiting_room` — In a waiting room.
 				 * @example in_meeting
-				 * @type string | undefined
 				 */
 				status?: PastMeetingParticipantsStatus200ParticipantsStatusEnumKey | undefined;
 				/**
 				 * @description Whether the meeting participant is an internal user.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				internal_user?: boolean | undefined;
 		  }[]
@@ -13155,7 +12003,6 @@ export type ListPastMeetingQAPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -13166,7 +12013,6 @@ export type ListPastMeetingQAStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	questions?:
@@ -13174,13 +12020,11 @@ export type ListPastMeetingQAStatus200 = {
 				/**
 				 * @description The user's email address. If the user is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The user's name. If `anonymous` option is enabled for the Q&amp;A, the participant's information is be kept anonymous and the value of `name` field is `Anonymous Attendee`.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				question_details?:
@@ -13188,13 +12032,11 @@ export type ListPastMeetingQAStatus200 = {
 							/**
 							 * @description An answer submitted for the question. The value is 'live answered' if this is a live answer.
 							 * @example Good
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description A question asked during the Q&amp;A.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -13206,13 +12048,11 @@ export type ListPastMeetingQAStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T06:44:14Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Meeting UUID.
 	 * @example Bznyg8KZTdCVbQxvS/oZ7w==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -13246,12 +12086,11 @@ export type MeetingsPath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
 
-export const meetingsType = {
+export const meetingsTypeEnum = {
 	scheduled: "scheduled",
 	live: "live",
 	upcoming: "upcoming",
@@ -13259,7 +12098,7 @@ export const meetingsType = {
 	previous_meetings: "previous_meetings",
 } as const;
 
-export type MeetingsTypeKey = (typeof meetingsType)[keyof typeof meetingsType];
+export type MeetingsTypeEnumKey = (typeof meetingsTypeEnum)[keyof typeof meetingsTypeEnum];
 
 export type MeetingsQuery = {
 	/**
@@ -13271,27 +12110,23 @@ export type MeetingsQuery = {
 	 * * `previous_meetings` - All valid previous meetings whose scheduled end time has already passed.
 	 * @default 'scheduled'
 	 * @example scheduled
-	 * @type string | undefined
 	 */
-	type?: MeetingsTypeKey | undefined;
+	type?: MeetingsTypeEnumKey | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The page number of the current page in the returned records.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -13299,7 +12134,6 @@ export type MeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2023-01-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -13307,13 +12141,11 @@ export type MeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2023-01-16
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The timezone to assign to the `from` and `to` value. For a list of supported timezones and their formats, see our [timezone list](/docs/api/references/abbreviations/#timezones).
 	 * @example America/Los_Angeles
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 };
@@ -13344,20 +12176,17 @@ export type MeetingsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
 	 * @description The page number of the current results.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -13365,26 +12194,22 @@ export type MeetingsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of meeting objects.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
 				/**
 				 * @description Meeting description. The length of agenda gets truncated to 250 characters when you list all of a user's meetings. To view a meeting's complete agenda, or to retrieve details for a single meeting, use the [**Get a meeting**](/docs/api-reference/zoom-api/methods#operation/meeting) API.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				agenda?: string | undefined;
 				/**
@@ -13392,19 +12217,16 @@ export type MeetingsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T05:31:16Z
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description Meeting duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description ID of the user who is set as the meeting's host.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				host_id?: string | undefined;
 				/**
@@ -13412,19 +12234,16 @@ export type MeetingsStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 97763643886
-				 * @type integer | undefined
 				 */
 				id?: number | undefined;
 				/**
 				 * @description URL using which participants can join a meeting.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description [Personal meeting ID](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi). This field is only returned if PMI was used to schedule the meeting.
 				 * @example 97891943927
-				 * @type string | undefined
 				 */
 				pmi?: string | undefined;
 				/**
@@ -13432,19 +12251,16 @@ export type MeetingsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T06:00:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Timezone to format the meeting start time.
 				 * @example America/Los_Angeles
-				 * @type string | undefined
 				 */
 				timezone?: string | undefined;
 				/**
 				 * @description Meeting topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
@@ -13454,13 +12270,11 @@ export type MeetingsStatus200 = {
 				 *  `3` - Recurring meeting with no fixed time.
 				 *  `8` - Recurring meeting with fixed time.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				type?: MeetingsStatus200MeetingsTypeEnumKey | undefined;
 				/**
 				 * @description Unique Meeting ID. Each meeting instance will generate its own Meeting UUID.
 				 * @example aDYlohsHRtCd4ii1uC2+hA==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 		  }[]
@@ -13499,7 +12313,6 @@ export type MeetingCreatePath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -13823,13 +12636,11 @@ export type MeetingCreateStatus201CreationSourceEnumKey =
 
 /**
  * @description Meeting object.
- * @type object
  */
 export type MeetingCreateStatus201 = {
 	/**
 	 * @description The ID of the user who scheduled this meeting on behalf of the host.
 	 * @example kFFvsJc-Q1OSxaJQLvaa_A
-	 * @type string | undefined
 	 */
 	assistant_id?: string | undefined;
 	/**
@@ -13837,13 +12648,11 @@ export type MeetingCreateStatus201 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	host_email?: string | undefined;
 	/**
 	 * @description The ID of the user who is set as the meeting host.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
@@ -13851,25 +12660,21 @@ export type MeetingCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 92674392836
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Unique meeting ID. Each meeting instance generates its own meeting UUID - after a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](/docs/api/rest/reference/zoom-api/methods#operation/pastMeetings) API. [Double encode](/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it.
 	 * @example aDYlohsHRtCd4ii1uC2+hA==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description The URL that registrants can use to register for a meeting. This field is only returned for meetings that have enabled registration.
 	 * @example https://example.com/meeting/register/7ksAkRCoEpt1Jm0wa-E6lICLur9e7Lde5oW6
-	 * @type string | undefined
 	 */
 	registration_url?: string | undefined;
 	/**
 	 * @description Agenda
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	agenda?: string | undefined;
 	/**
@@ -13877,61 +12682,51 @@ export type MeetingCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-25T07:29:29Z
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description The meeting duration.
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description Encrypted passcode for third party endpoints (H323/SIP).
 	 * @example 8pEkRweVXPV3Ob2KJYgFTRlDtl1gSn.1
-	 * @type string | undefined
 	 */
 	encrypted_password?: string | undefined;
 	/**
 	 * @description Passcode for participants to join the meeting via [PSTN](https://support.zoom.us/hc/en-us/articles/204517069-Getting-Started-with-Personal-Audio-Conference).
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	pstn_password?: string | undefined;
 	/**
 	 * @description H.323/SIP room system passcode
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	h323_password?: string | undefined;
 	/**
 	 * @description URL for participants to join the meeting. This URL should only be shared with users that you would like to invite for the meeting.
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description The URL to join the chat.
 	 * @example https://example.com/launch/jc/11111
-	 * @type string | undefined
 	 */
 	chat_join_url?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Occurrence ID. The unique identifier for an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -13939,7 +12734,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
@@ -13947,7 +12741,6 @@ export type MeetingCreateStatus201 = {
 				 *  `available` - Available occurrence.
 				 *  `deleted` -  Deleted occurrence.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: MeetingCreateStatus201OccurrencesStatusEnumKey | undefined;
 		  }[]
@@ -13955,13 +12748,11 @@ export type MeetingCreateStatus201 = {
 	/**
 	 * @description The meeting passcode. By default, it can be up to 10 characters in length and may contain alphanumeric characters as well as special characters such as !, @, #, etc.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description [Personal meeting ID (PMI)](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi). Only used for scheduled meetings and recurring meetings with no fixed time.
 	 * @example 97891943927
-	 * @type string | undefined
 	 */
 	pmi?: string | undefined;
 	/**
@@ -13970,12 +12761,10 @@ export type MeetingCreateStatus201 = {
 	 * * `false` - A regular meeting.
 	 * @default false
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	pre_schedule?: boolean | undefined;
 	/**
 	 * @description Recurrence object. Use this object only for a meeting with type `8`, a recurring meeting with fixed time.
-	 * @type object | undefined
 	 */
 	recurrence?:
 		| {
@@ -13984,7 +12773,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-04-02T15:59:00Z
-				 * @type string | undefined
 				 */
 				end_date_time?: string | undefined;
 				/**
@@ -13992,7 +12780,6 @@ export type MeetingCreateStatus201 = {
 				 * @maximum 60
 				 * @default 1
 				 * @example 7
-				 * @type integer | undefined
 				 */
 				end_times?: number | undefined;
 				/**
@@ -14001,7 +12788,6 @@ export type MeetingCreateStatus201 = {
 				 * For instance, if you would like the meeting to recur on 23rd of each month, provide `23` as this field's value and `1` as the `repeat_interval` field's value. Instead, to have the meeting recur every three months on 23rd of the month, change the value of the `repeat_interval` field to `3`.
 				 * @default 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				monthly_day?: number | undefined;
 				/**
@@ -14012,7 +12798,6 @@ export type MeetingCreateStatus201 = {
 				 *  `3` - Third week of the month.
 				 *  `4` - Fourth week of the month.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week?: MeetingCreateStatus201RecurrenceMonthlyWeekEnumKey | undefined;
 				/**
@@ -14027,7 +12812,6 @@ export type MeetingCreateStatus201 = {
 				 *  `6` - Friday.
 				 *  `7` - Saturday.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week_day?: MeetingCreateStatus201RecurrenceMonthlyWeekDayEnumKey | undefined;
 				/**
@@ -14037,7 +12821,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 *
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				repeat_interval?: number | undefined;
 				/**
@@ -14046,7 +12829,6 @@ export type MeetingCreateStatus201 = {
 				 *  `2` - Weekly.
 				 *  `3` - Monthly.
 				 * @example 1
-				 * @type number
 				 */
 				type: MeetingCreateStatus201RecurrenceTypeEnumKey;
 				/**
@@ -14066,14 +12848,12 @@ export type MeetingCreateStatus201 = {
 				 *  `7` - Saturday.
 				 * @default '1'
 				 * @example 1
-				 * @type string | undefined
 				 */
 				weekly_days?: MeetingCreateStatus201RecurrenceWeeklyDaysEnumKey | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Meeting settings.
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -14083,44 +12863,37 @@ export type MeetingCreateStatus201 = {
 				 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 				 *
 				 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-				 * @type array | undefined
 				 */
 				additional_data_center_regions?: string[] | undefined;
 				/**
 				 * @description Allow attendees to join the meeting from multiple devices. This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				allow_multiple_devices?: boolean | undefined;
 				/**
 				 * @description A semicolon-separated list of the meeting's alternative hosts' email addresses or IDs.
 				 * @example jchill@example.com;thill@example.com
-				 * @type string | undefined
 				 */
 				alternative_hosts?: string | undefined;
 				/**
 				 * @description Flag to determine whether to send email notifications to alternative hosts, default value is true.
 				 * @default true
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_hosts_email_notification?: boolean | undefined;
 				/**
 				 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_update_polls?: boolean | undefined;
 				/**
 				 * @description Whether to allow an alternative host to manage meeting summaries.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_manage_meeting_summary?: boolean | undefined;
 				/**
 				 * @description Whether to allow an alternative host to manage meeting cloud recordings.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				alternative_host_manage_cloud_recording?: boolean | undefined;
 				/**
@@ -14133,24 +12906,20 @@ export type MeetingCreateStatus201 = {
 				 *  `2` - No registration required.
 				 * @default 2
 				 * @example 0
-				 * @type number | undefined
 				 */
 				approval_type?: MeetingCreateStatus201SettingsApprovalTypeEnumKey | undefined;
 				/**
 				 * @description Approve or block users from specific regions or countries from joining this meeting.
 				 *
-				 * @type object | undefined
 				 */
 				approved_or_denied_countries_or_regions?:
 					| {
 							/**
 							 * @description List of countries or regions from where participants can join this meeting.
-							 * @type array | undefined
 							 */
 							approved_list?: string[] | undefined;
 							/**
 							 * @description List of countries or regions from where participants can not join this meeting.
-							 * @type array | undefined
 							 */
 							denied_list?: string[] | undefined;
 							/**
@@ -14159,7 +12928,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * `false` - Setting disabled.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -14171,7 +12939,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * `deny`: Block users from specific regions/countries from joining this meeting. If this setting is selected, the approved regions/countries must be included in the `denied_list`
 							 * @example approve
-							 * @type string | undefined
 							 */
 							method?:
 								| MeetingCreateStatus201SettingsApprovedOrDeniedCountriesOrRegionsMethodEnumKey
@@ -14186,25 +12953,21 @@ export type MeetingCreateStatus201 = {
 				 *  `thirdParty` - Third party audio conference.
 				 * @default 'both'
 				 * @example telephony
-				 * @type string | undefined
 				 */
 				audio?: MeetingCreateStatus201SettingsAudioEnumKey | undefined;
 				/**
 				 * @description Third party audio conference info.
 				 * @maxLength 2048
 				 * @example test
-				 * @type string | undefined
 				 */
 				audio_conference_info?: string | undefined;
 				/**
 				 * @description If user has configured [Sign Into Zoom with Specified Domains](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				authentication_domains?: string | undefined;
 				/**
 				 * @description The participants added here will receive unique meeting invite links and bypass authentication.
-				 * @type array | undefined
 				 */
 				authentication_exception?:
 					| {
@@ -14213,19 +12976,16 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * Format: `email`
 							 * @example jchill@example.com
-							 * @type string | undefined
 							 */
 							email?: string | undefined;
 							/**
 							 * @description The participant's name.
 							 * @example Jill Chill
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description URL for participants to join the meeting.
 							 * @example https://example.com/s/11111
-							 * @type string | undefined
 							 */
 							join_url?: string | undefined;
 					  }[]
@@ -14233,13 +12993,11 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description Authentication name set in the [authentication profile](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f).
 				 * @example Sign in to Zoom
-				 * @type string | undefined
 				 */
 				authentication_name?: string | undefined;
 				/**
 				 * @description Meeting authentication option ID.
 				 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-				 * @type string | undefined
 				 */
 				authentication_option?: string | undefined;
 				/**
@@ -14251,18 +13009,15 @@ export type MeetingCreateStatus201 = {
 				 * This value defaults to `none`.
 				 * @default 'none'
 				 * @example cloud
-				 * @type string | undefined
 				 */
 				auto_recording?: MeetingCreateStatus201SettingsAutoRecordingEnumKey | undefined;
 				/**
 				 * @description Whether to allow the host to pause or stop automatic cloud recording for this meeting. Only supported for cloud recording.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				host_pause_stop_recording?: boolean | undefined;
 				/**
 				 * @description Automatically add meeting recordings to a video channel in Video Management. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
-				 * @type object | undefined
 				 */
 				auto_add_recording_to_video_management?:
 					| {
@@ -14270,25 +13025,21 @@ export type MeetingCreateStatus201 = {
 							 * @description Whether to automatically add the meeting recording to video management.
 							 * @default false
 							 * @example true
-							 * @type boolean
 							 */
 							enable: boolean;
 							/**
 							 * @description List of video management channels where the meeting recording will be added.
-							 * @type array | undefined
 							 */
 							channels?:
 								| {
 										/**
 										 * @description The unique ID of a video management channel.
 										 * @example Uyh5qeykTDiA66YQEYmFPg
-										 * @type string
 										 */
 										channel_id: string;
 										/**
 										 * @description The name of the video management channel.
 										 * @example Team Weekly Meetings
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 								  }[]
@@ -14297,31 +13048,26 @@ export type MeetingCreateStatus201 = {
 					| undefined;
 				/**
 				 * @description Setting to [pre-assign breakout rooms](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4).
-				 * @type object | undefined
 				 */
 				breakout_room?:
 					| {
 							/**
 							 * @description Set this field's value to `true` to enable the [breakout room pre-assign](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms#h_36f71353-4190-48a2-b999-ca129861c1f4) option.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Create a room or rooms.
-							 * @type array | undefined
 							 */
 							rooms?:
 								| {
 										/**
 										 * @description The breakout room's name.
 										 * @example room1
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 										/**
 										 * @description Email addresses of the participants who are to be assigned to the breakout room.
-										 * @type array | undefined
 										 */
 										participants?: string[] | undefined;
 								  }[]
@@ -14335,14 +13081,12 @@ export type MeetingCreateStatus201 = {
 				 *
 				 * Works with the `private_meeting` field to determine whether to share details of meetings or not.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				calendar_type?: MeetingCreateStatus201SettingsCalendarTypeEnumKey | undefined;
 				/**
 				 * @description Close registration after event date.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				close_registration?: boolean | undefined;
 				/**
@@ -14350,24 +13094,20 @@ export type MeetingCreateStatus201 = {
 				 * @deprecated
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				cn_meeting?: boolean | undefined;
 				/**
 				 * @description Contact email for registration
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				contact_email?: string | undefined;
 				/**
 				 * @description Contact name for registration
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				contact_name?: string | undefined;
 				/**
 				 * @description Custom keys and values assigned to the meeting.
-				 * @type array | undefined
 				 */
 				custom_keys?:
 					| {
@@ -14375,14 +13115,12 @@ export type MeetingCreateStatus201 = {
 							 * @description Custom key associated with the user.
 							 * @maxLength 64
 							 * @example key1
-							 * @type string | undefined
 							 */
 							key?: string | undefined;
 							/**
 							 * @description Value of the custom key associated with the user.
 							 * @maxLength 256
 							 * @example value1
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -14391,7 +13129,6 @@ export type MeetingCreateStatus201 = {
 				 * @description Whether to send email notifications to [alternative hosts](https://support.zoom.us/hc/en-us/articles/208220166) and [users with scheduling privileges](https://support.zoom.us/hc/en-us/articles/201362803-Scheduling-privilege). This value defaults to `true`.
 				 * @default true
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_notification?: boolean | undefined;
 				/**
@@ -14402,7 +13139,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 * `e2ee` - [End-to-end encryption](https://support.zoom.us/hc/en-us/articles/360048660871). The encryption key is stored in your local device and can not be obtained by anyone else. Enabling this setting also **disables** the join before host, cloud recording, streaming, live transcription, breakout rooms, polling, 1:1 private chat, and meeting reactions features.
 				 * @example enhanced_encryption
-				 * @type string | undefined
 				 */
 				encryption_type?: MeetingCreateStatus201SettingsEncryptionTypeEnumKey | undefined;
 				/**
@@ -14413,7 +13149,6 @@ export type MeetingCreateStatus201 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enforce_login?: boolean | undefined;
 				/**
@@ -14424,54 +13159,45 @@ export type MeetingCreateStatus201 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the meeting.
 				 * @deprecated
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				enforce_login_domains?: string | undefined;
 				/**
 				 * @description Whether the [**Focus Mode** feature](https://support.zoom.us/hc/en-us/articles/360061113751-Using-focus-mode) is enabled when the meeting starts.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				focus_mode?: boolean | undefined;
 				/**
 				 * @description List of global dial-in countries.
-				 * @type array | undefined
 				 */
 				global_dial_in_countries?: string[] | undefined;
 				/**
 				 * @description Global dial-in countries or regions.
-				 * @type array | undefined
 				 */
 				global_dial_in_numbers?:
 					| {
 							/**
 							 * @description City of the number, such as Chicago.
 							 * @example New York
-							 * @type string | undefined
 							 */
 							city?: string | undefined;
 							/**
 							 * @description The country code, such as BR.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description Full name of country, such as Brazil.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country_name?: string | undefined;
 							/**
 							 * @description A phone number, such as +1 2332357613.
 							 * @example +1 1000200200
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 							/**
 							 * @description Type of number.
 							 * @example toll
-							 * @type string | undefined
 							 */
 							type?: MeetingCreateStatus201SettingsGlobalDialInNumbersTypeEnumKey | undefined;
 					  }[]
@@ -14479,7 +13205,6 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description Start video when the host joins the meeting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_video?: boolean | undefined;
 				/**
@@ -14487,7 +13212,6 @@ export type MeetingCreateStatus201 = {
 				 * @deprecated
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				in_meeting?: boolean | undefined;
 				/**
@@ -14498,19 +13222,16 @@ export type MeetingCreateStatus201 = {
 				 *  * `10` - Allow participant to join 10 minutes before meeting start time.
 				 * * `15` - Allow the participant to join 15 minutes before the meeting's start time.
 				 * @example 0
-				 * @type number | undefined
 				 */
 				jbh_time?: MeetingCreateStatus201SettingsJbhTimeEnumKey | undefined;
 				/**
 				 * @description Allow participants to join the meeting before the host starts the meeting. Only used for scheduled or recurring meetings.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				join_before_host?: boolean | undefined;
 				/**
 				 * @description [Q&amp;A](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065237) for meeting.
-				 * @type object | undefined
 				 */
 				question_and_answer?:
 					| {
@@ -14519,7 +13240,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * * `false` - Disable Q&amp;A for meeting. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -14527,7 +13247,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * * `false`: Do not allow submit questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_submit_questions?: boolean | undefined;
 							/**
@@ -14535,7 +13254,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * * `false` - Do not allow anonymous questions.(Not supported for simulive meeting.)
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_anonymous_questions?: boolean | undefined;
 							/**
@@ -14545,7 +13263,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 							 * @example all
-							 * @type string | undefined
 							 */
 							question_visibility?:
 								| MeetingCreateStatus201SettingsQuestionAndAnswerQuestionVisibilityEnumKey
@@ -14555,7 +13272,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_comment?: boolean | undefined;
 							/**
@@ -14563,7 +13279,6 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * * `false` - Attendees can not click the thumbs up button on questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_upvote?: boolean | undefined;
 					  }
@@ -14572,19 +13287,16 @@ export type MeetingCreateStatus201 = {
 				 * @description The meeting's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** This feature is only available for certain Meeting add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-				 * @type object | undefined
 				 */
 				language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the meeting. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the meeting's language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -14593,7 +13305,6 @@ export type MeetingCreateStatus201 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -14604,7 +13315,6 @@ export type MeetingCreateStatus201 = {
 										 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 										 * @deprecated
 										 * @example US,FR
-										 * @type string | undefined
 										 */
 										languages?: string | undefined;
 										/**
@@ -14618,7 +13328,6 @@ export type MeetingCreateStatus201 = {
 										 *
 										 * For example, an interpreter translating between English and French should use `English,French`.
 										 * @example English,French
-										 * @type string | undefined
 										 */
 										interpreter_languages?: string | undefined;
 								  }[]
@@ -14629,19 +13338,16 @@ export type MeetingCreateStatus201 = {
 				 * @description The meeting's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-				 * @type object | undefined
 				 */
 				sign_language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the meeting. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the meeting's sign language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -14650,7 +13356,6 @@ export type MeetingCreateStatus201 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -14658,7 +13363,6 @@ export type MeetingCreateStatus201 = {
 										 *
 										 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/api-reference/zoom-api/methods#operation/userSettings) API response.
 										 * @example American
-										 * @type string | undefined
 										 */
 										sign_language?: string | undefined;
 								  }[]
@@ -14668,26 +13372,22 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description `true` - Only authenticated users can join meetings.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				meeting_authentication?: boolean | undefined;
 				/**
 				 * @description Mute participants upon entry.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				mute_upon_entry?: boolean | undefined;
 				/**
 				 * @description Start video when participants join the meeting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				participant_video?: boolean | undefined;
 				/**
 				 * @description Whether the meeting is set as private.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				private_meeting?: boolean | undefined;
 				/**
@@ -14695,7 +13395,6 @@ export type MeetingCreateStatus201 = {
 				 * * `true` - Send a confirmation email.
 				 * * `false` - Do not send a confirmation email.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_confirmation_email?: boolean | undefined;
 				/**
@@ -14706,7 +13405,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 *  Set this value to `true` to also use the `registrants_confirmation_email` parameter.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_email_notification?: boolean | undefined;
 				/**
@@ -14716,38 +13414,32 @@ export type MeetingCreateStatus201 = {
 				 *  `3` - Attendees register once and can choose one or more occurrences to attend.
 				 * @default 1
 				 * @example 1
-				 * @type number | undefined
 				 */
 				registration_type?: MeetingCreateStatus201SettingsRegistrationTypeEnumKey | undefined;
 				/**
 				 * @description Show social share buttons on the meeting registration page.
 				 * This setting only works for meetings that require [registration](https://support.zoom.us/hc/en-us/articles/211579443-Setting-up-registration-for-a-meeting).
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_share_button?: boolean | undefined;
 				/**
 				 * @description Whether to show the meeting's join information on the registration confirmation page. This setting is only applied to meetings with registration enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_join_info?: boolean | undefined;
 				/**
 				 * @description Whether to use a [Personal Meeting ID (PMI)](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi) for the meeting. This field is only used for scheduled meetings(`2`) and recurring meetings with no fixed time(`3`). If not provided, the default value will be based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				use_pmi?: boolean | undefined;
 				/**
 				 * @description Enable the waiting room.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				waiting_room?: boolean | undefined;
 				/**
 				 * @description Configuration settings for the meeting's waiting room.
-				 * @type object | undefined
 				 */
 				waiting_room_options?:
 					| {
@@ -14756,7 +13448,6 @@ export type MeetingCreateStatus201 = {
 							 * * `follow_setting` - Use the Zoom web portal setting.
 							 * * `custom` - Specify which participants should go into the waiting room.
 							 * @example follow_setting
-							 * @type string
 							 */
 							mode: MeetingCreateStatus201SettingsWaitingRoomOptionsModeEnumKey;
 							/**
@@ -14767,7 +13458,6 @@ export type MeetingCreateStatus201 = {
 							 * * `users_not_on_invite` - Users not on the meeting invite.
 							 * * `users_not_in_org` - Users not in your organization.
 							 * @example everyone
-							 * @type string | undefined
 							 */
 							who_goes_to_waiting_room?:
 								| MeetingCreateStatus201SettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey
@@ -14777,25 +13467,21 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description Whether to add a watermark when viewing a shared screen. If not provided, the default value will be based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				watermark?: boolean | undefined;
 				/**
 				 * @description Whether the **Allow host to save video order** feature is enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_save_video_order?: boolean | undefined;
 				/**
 				 * @description Whether to set the meeting as an internal meeting.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				internal_meeting?: boolean | undefined;
 				/**
 				 * @description A list of the meeting's invitees.
-				 * @type array | undefined
 				 */
 				meeting_invitees?:
 					| {
@@ -14804,41 +13490,35 @@ export type MeetingCreateStatus201 = {
 							 *
 							 * Format: `email`
 							 * @example jchill@example.com
-							 * @type string | undefined
 							 */
 							email?: string | undefined;
 					  }[]
 					| undefined;
 				/**
 				 * @description Information about the **Enable continuous meeting chat** feature. This setting only applies to scheduled and recurring meetings (type `2`, `3`, and `8`). It is **not supported** for type `1` instant meetings or type `10` screen share only meetings.
-				 * @type object | undefined
 				 */
 				continuous_meeting_chat?:
 					| {
 							/**
 							 * @description Whether to enable the **Enable continuous meeting chat** setting. The default value is based on user settings. When the **Enable continuous meeting chat** setting is enabled, the default value is true. When the setting is disabled, the default value is false.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Whether to enable the **Automatically add invited external users** setting.
 							 * @deprecated
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							auto_add_invited_external_users?: boolean | undefined;
 							/**
 							 * @description Whether to enable the **Automatically add meeting participants** setting.
 							 * @deprecated
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							auto_add_meeting_participants?: boolean | undefined;
 							/**
 							 * @description The channel's ID.
 							 * @example cabc1234567defghijkl01234
-							 * @type string | undefined
 							 */
 							channel_id?: string | undefined;
 					  }
@@ -14847,7 +13527,6 @@ export type MeetingCreateStatus201 = {
 				 * @description Whether to set the meeting as a participant focused meeting.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				participant_focused_meeting?: boolean | undefined;
 				/**
@@ -14858,25 +13537,21 @@ export type MeetingCreateStatus201 = {
 				 * * `false` - Do not push meeting changes to the calendar.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				push_change_to_calendar?: boolean | undefined;
 				/**
 				 * @description The meeting's resources.
-				 * @type array | undefined
 				 */
 				resources?:
 					| {
 							/**
 							 * @description The resource type.
 							 * @example whiteboard
-							 * @type string | undefined
 							 */
 							resource_type?: "whiteboard" | undefined;
 							/**
 							 * @description The resource ID.
 							 * @example X4Hy02w3QUOdskKofgb9Jg
-							 * @type string | undefined
 							 */
 							resource_id?: string | undefined;
 							/**
@@ -14886,7 +13561,6 @@ export type MeetingCreateStatus201 = {
 							 * * `viewer` - Users with link access can view the board.
 							 * @default 'editor'
 							 * @example editor
-							 * @type string | undefined
 							 */
 							permission_level?:
 								| MeetingCreateStatus201SettingsResourcesPermissionLevelEnumKey
@@ -14896,7 +13570,6 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description Whether to automatically start a meeting summary. If not provided, the default value will be based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_meeting_summary?: boolean | undefined;
 				/**
@@ -14906,7 +13579,6 @@ export type MeetingCreateStatus201 = {
 				 * * `3` - Only meeting host and meeting invitees in our organization.
 				 * * `4` - All meeting invitees including those outside of our organization. If not provided, the default value will be based on the user's setting.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				who_will_receive_summary?:
 					| MeetingCreateStatus201SettingsWhoWillReceiveSummaryEnumKey
@@ -14914,13 +13586,11 @@ export type MeetingCreateStatus201 = {
 				/**
 				 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				support_participants_receive_summary?: boolean | undefined;
 				/**
 				 * @description Whether to automatically start meeting questions. If not provided, the default value is based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_ai_companion_questions?: boolean | undefined;
 				/**
@@ -14931,58 +13601,49 @@ export type MeetingCreateStatus201 = {
 				 * * `4` - Participants and invitees in our organization.
 				 * * `5` - Participants in our organization only from when they join. If not provided, the default value will be based on the user's setting.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				who_can_ask_questions?: MeetingCreateStatus201SettingsWhoCanAskQuestionsEnumKey | undefined;
 				/**
 				 * @description The summary template ID used to generate a meeting summary based on a predefined template. To get available summary templates, use the **Get user summary templates** API. If not provided, the default value will be based on the user's setting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.com/hc/en).
 				 * @example 1e1356ad
-				 * @type string | undefined
 				 */
 				summary_template_id?: string | undefined;
 				/**
 				 * @description Enable the device testing.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				device_testing?: boolean | undefined;
 				/**
 				 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				request_permission_to_unmute_participants?: boolean | undefined;
 				/**
 				 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. If not provided, the default value will be based on the user's setting. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				allow_host_control_participant_mute_state?: boolean | undefined;
 				/**
 				 * @description Whether to disable the participant video during meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				disable_participant_video?: boolean | undefined;
 				/**
 				 * @description Whether to include authenticated guest's email addresses in meetings' attendee reports.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_in_attendee_report?: boolean | undefined;
 				/**
 				 * @description Whether to automatically start deepfake risk detection. If not provided, the default value will be based on the user's setting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				auto_start_deepfake_detection?: boolean | undefined;
 				/**
 				 * @description Whether to prevent participants from capturing Zoom meeting windows, which may include shared meeting content and chat messages. If not provided, the default value will be based on the user's setting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				prevent_screen_capture?: boolean | undefined;
 				/**
@@ -14994,21 +13655,18 @@ export type MeetingCreateStatus201 = {
 				 * Not supported when `auto_recording` is set to `local`.
 				 * @default 'none'
 				 * @example all
-				 * @type string | undefined
 				 */
 				disable_recording_control?:
 					| MeetingCreateStatus201SettingsDisableRecordingControlEnumKey
 					| undefined;
 				/**
 				 * @description Information about the **Allow participants to transcribe meetings with My Notes** setting. If this field is not provided, its value will follow the user's setting.
-				 * @type object | undefined
 				 */
 				allow_participants_to_transcribe_meetings_with_my_notes?:
 					| {
 							/**
 							 * @description Whether to allow participants to transcribe meetings with My Notes.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -15016,7 +13674,6 @@ export type MeetingCreateStatus201 = {
 							 * * `organization` - Only participants in your organization.
 							 * * `all` - All participants.
 							 * @example organization
-							 * @type string | undefined
 							 */
 							participant_scope?:
 								| MeetingCreateStatus201SettingsAllowParticipantsToTranscribeMeetingsWithMyNotesParticipantScopeEnumKey
@@ -15030,13 +13687,11 @@ export type MeetingCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-25T07:29:29Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description URL to start the meeting. This URL should only be used by the host of the meeting and **should not be shared with anyone other than the host** of the meeting, since anyone with this URL will be able to log in to the Zoom Client as the host of the meeting.
 	 * @example https://example.com/s/12345678901?zak=example_zak_token
-	 * @type string | undefined
 	 */
 	start_url?: string | undefined;
 	/**
@@ -15044,13 +13699,11 @@ export type MeetingCreateStatus201 = {
 	 * * `waiting` - The meeting has not started.
 	 * * `started` - The meeting is currently in progress.
 	 * @example waiting
-	 * @type string | undefined
 	 */
 	status?: MeetingCreateStatus201StatusEnumKey | undefined;
 	/**
 	 * @description The sensitivity label ID used to apply a sensitivity label to the meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 	 * @example WAzVaIjFR1Cxd767i9jksw
-	 * @type string | undefined
 	 */
 	sensitivity_label_id?: string | undefined;
 	/**
@@ -15058,38 +13711,32 @@ export type MeetingCreateStatus201 = {
 	 * * At this time, this field **only** accepts account admin meeting template IDs.
 	 * * To enable the account admin meeting templates feature, [contact Zoom support](https://support.zoom.us/hc/en-us).
 	 * @example Dv4YdINdTk+Z5RToadh5ug==
-	 * @type string | undefined
 	 */
 	template_id?: string | undefined;
 	/**
 	 * @description Timezone to format `start_time`.
 	 * @example America/Los_Angeles
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 	/**
 	 * @description Meeting topic.
 	 * @maxLength 200
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description The tracking field's label.
 				 * @example field1
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description The tracking field's value.
 				 * @example value1
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
@@ -15100,7 +13747,6 @@ export type MeetingCreateStatus201 = {
 				 *
 				 * `false`: Tracking field is not visible to the users in the meeting options in the Zoom Web Portal but the field was used while scheduling this meeting via API. An invisible tracking field can be used by users while scheduling meetings via API only.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				visible?: boolean | undefined;
 		  }[]
@@ -15114,13 +13760,11 @@ export type MeetingCreateStatus201 = {
 	 * * `10` - A screen share only meeting.
 	 * @default 2
 	 * @example 2
-	 * @type number | undefined
 	 */
 	type?: MeetingCreateStatus201TypeEnumKey | undefined;
 	/**
 	 * @description The meeting dynamic host key.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	dynamic_host_key?: string | undefined;
 	/**
@@ -15130,7 +13774,6 @@ export type MeetingCreateStatus201 = {
 	 * * `web_portal` - Created through the web portal.
 	 * * `zoom_scheduler` - Created through Zoom Scheduler.
 	 * @example open_api
-	 * @type string | undefined
 	 */
 	creation_source?: MeetingCreateStatus201CreationSourceEnumKey | undefined;
 };
@@ -15426,7 +14069,6 @@ export type MeetingCreateRequestTypeEnumKey =
 
 /**
  * @description The meeting object.
- * @type object | undefined
  */
 export type MeetingCreateBody =
 	| {
@@ -15434,14 +14076,12 @@ export type MeetingCreateBody =
 			 * @description The meeting's agenda. This value has a maximum length of 2,000 characters.
 			 * @maxLength 2000
 			 * @example My Meeting
-			 * @type string | undefined
 			 */
 			agenda?: string | undefined;
 			/**
 			 * @description Whether to automatically generate a passcode for the meeting when no passcode is provided and the user's **Require a passcode when scheduling new meetings** setting is enabled. Defaults to `true`. When set to `false`, meetings will only have a passcode if one is explicitly provided.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			default_password?: boolean | undefined;
 			/**
@@ -15450,7 +14090,6 @@ export type MeetingCreateBody =
 			 * @maximum 1440
 			 * @default 60
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			duration?: number | undefined;
 			/**
@@ -15462,7 +14101,6 @@ export type MeetingCreateBody =
 			 * - If the **Require a passcode when scheduling new meetings** setting is enabled and [locked](https://support.zoom.us/hc/en-us/articles/115005269866-Using-Tiered-Settings#locked) for the user, a passcode will be automatically generated when one is not provided.
 			 * @maxLength 10
 			 * @example 123456
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
@@ -15471,12 +14109,10 @@ export type MeetingCreateBody =
 			 * * `false` - Create a regular meeting.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			pre_schedule?: boolean | undefined;
 			/**
 			 * @description The recurrence object. Use this object only for a meeting with type `8`, a recurring meeting with a fixed time.
-			 * @type object | undefined
 			 */
 			recurrence?:
 				| {
@@ -15485,7 +14121,6 @@ export type MeetingCreateBody =
 						 *
 						 * Format: `date-time`
 						 * @example 2022-04-02T15:59:00Z
-						 * @type string | undefined
 						 */
 						end_date_time?: string | undefined;
 						/**
@@ -15493,7 +14128,6 @@ export type MeetingCreateBody =
 						 * @maximum 60
 						 * @default 1
 						 * @example 7
-						 * @type integer | undefined
 						 */
 						end_times?: number | undefined;
 						/**
@@ -15502,7 +14136,6 @@ export type MeetingCreateBody =
 						 * For the meeting to recur on 23rd of each month, provide `23` as this field's value and `1` as the `repeat_interval` field's value. To have the meeting recur every three months on 23rd of the month, change the `repeat_interval` field value to `3`.
 						 * @default 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						monthly_day?: number | undefined;
 						/**
@@ -15513,7 +14146,6 @@ export type MeetingCreateBody =
 						 *  `3` - Third week of the month.
 						 *  `4` - Fourth week of the month.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week?: MeetingCreateRequestRecurrenceMonthlyWeekEnumKey | undefined;
 						/**
@@ -15528,7 +14160,6 @@ export type MeetingCreateBody =
 						 *  `6` - Friday.
 						 *  `7` - Saturday.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week_day?: MeetingCreateRequestRecurrenceMonthlyWeekDayEnumKey | undefined;
 						/**
@@ -15538,7 +14169,6 @@ export type MeetingCreateBody =
 						 *
 						 *
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						repeat_interval?: number | undefined;
 						/**
@@ -15547,7 +14177,6 @@ export type MeetingCreateBody =
 						 *  `2` - Weekly.
 						 *  `3` - Monthly.
 						 * @example 1
-						 * @type number
 						 */
 						type: MeetingCreateRequestRecurrenceTypeEnumKey;
 						/**
@@ -15567,7 +14196,6 @@ export type MeetingCreateBody =
 						 *  `7` - Saturday.
 						 * @default '1'
 						 * @example 1
-						 * @type string | undefined
 						 */
 						weekly_days?: MeetingCreateRequestRecurrenceWeeklyDaysEnumKey | undefined;
 				  }
@@ -15575,12 +14203,10 @@ export type MeetingCreateBody =
 			/**
 			 * @description The email address or user ID of the user to schedule a meeting for.
 			 * @example jchill@example.com
-			 * @type string | undefined
 			 */
 			schedule_for?: string | undefined;
 			/**
 			 * @description Information about the meeting's settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
@@ -15590,26 +14216,22 @@ export type MeetingCreateBody =
 						 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 						 *
 						 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-						 * @type array | undefined
 						 */
 						additional_data_center_regions?: string[] | undefined;
 						/**
 						 * @description Whether to allow attendees to join a meeting from multiple devices. This setting is only applied to meetings with registration enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						allow_multiple_devices?: boolean | undefined;
 						/**
 						 * @description A semicolon-separated list of the meeting's alternative hosts' email addresses or IDs.
 						 * @example jchill@example.com;thill@example.com
-						 * @type string | undefined
 						 */
 						alternative_hosts?: string | undefined;
 						/**
 						 * @description Whether to send email notifications to alternative hosts. This value defaults to `true`.
 						 * @default true
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_hosts_email_notification?: boolean | undefined;
 						/**
@@ -15621,29 +14243,24 @@ export type MeetingCreateBody =
 						 * This value defaults to `2`.
 						 * @default 2
 						 * @example 2
-						 * @type number | undefined
 						 */
 						approval_type?: MeetingCreateRequestSettingsApprovalTypeEnumKey | undefined;
 						/**
 						 * @description The list of approved or blocked users from specific countries or regions who can join the meeting.
-						 * @type object | undefined
 						 */
 						approved_or_denied_countries_or_regions?:
 							| {
 									/**
 									 * @description The list of approved countries or regions.
-									 * @type array | undefined
 									 */
 									approved_list?: string[] | undefined;
 									/**
 									 * @description The list of blocked countries or regions.
-									 * @type array | undefined
 									 */
 									denied_list?: string[] | undefined;
 									/**
 									 * @description Whether to enable the [**Approve or block entry for users from specific countries/regions**](https://support.zoom.us/hc/en-us/articles/360060086231-Approve-or-block-entry-for-users-from-specific-countries-regions) setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -15651,7 +14268,6 @@ export type MeetingCreateBody =
 									 * * `approve` - Allow users from specific countries or regions to join the meeting. If you select this setting, include the approved countries or regions in the `approved_list` field.
 									 * * `deny` - Block users from specific countries or regions from joining the meeting. If you select this setting, include the blocked countries or regions in the `denied_list` field.
 									 * @example approve
-									 * @type string | undefined
 									 */
 									method?:
 										| MeetingCreateRequestSettingsApprovedOrDeniedCountriesOrRegionsMethodEnumKey
@@ -15666,25 +14282,21 @@ export type MeetingCreateBody =
 						 * * `thirdParty` - Third party audio conference.
 						 * @default 'both'
 						 * @example telephony
-						 * @type string | undefined
 						 */
 						audio?: MeetingCreateRequestSettingsAudioEnumKey | undefined;
 						/**
 						 * @description Third party audio conference information.
 						 * @maxLength 2048
 						 * @example test
-						 * @type string | undefined
 						 */
 						audio_conference_info?: string | undefined;
 						/**
 						 * @description The meeting's authenticated domains. Only Zoom users whose email address contains an authenticated domain can join the meeting. Comma-separate multiple domains or use a wildcard for listing domains.
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						authentication_domains?: string | undefined;
 						/**
 						 * @description A list of participants who can bypass meeting authentication. These participants will receive a unique meeting invite.
-						 * @type array | undefined
 						 */
 						authentication_exception?:
 							| {
@@ -15693,13 +14305,11 @@ export type MeetingCreateBody =
 									 *
 									 * Format: `email`
 									 * @example jchill@example.com
-									 * @type string | undefined
 									 */
 									email?: string | undefined;
 									/**
 									 * @description The participant's name.
 									 * @example Jill Chill
-									 * @type string | undefined
 									 */
 									name?: string | undefined;
 							  }[]
@@ -15709,7 +14319,6 @@ export type MeetingCreateBody =
 						 *
 						 * To get this value, use the `authentication_options` array's `id` value in the [**Get user settings**](/docs/api-reference/zoom-api/methods#operation/userSettings) API response.
 						 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-						 * @type string | undefined
 						 */
 						authentication_option?: string | undefined;
 						/**
@@ -15721,18 +14330,15 @@ export type MeetingCreateBody =
 						 * This value defaults to `none`.
 						 * @default 'none'
 						 * @example cloud
-						 * @type string | undefined
 						 */
 						auto_recording?: MeetingCreateRequestSettingsAutoRecordingEnumKey | undefined;
 						/**
 						 * @description Whether to allow the host to pause or stop automatic cloud recording for this meeting. Only supported for cloud recording.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						host_pause_stop_recording?: boolean | undefined;
 						/**
 						 * @description Automatically add meeting recordings to a video channel in video management. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
-						 * @type object | undefined
 						 */
 						auto_add_recording_to_video_management?:
 							| {
@@ -15740,25 +14346,21 @@ export type MeetingCreateBody =
 									 * @description Whether to automatically add the meeting recording to video management.
 									 * @default false
 									 * @example true
-									 * @type boolean
 									 */
 									enable: boolean;
 									/**
 									 * @description List of video management channels where the meeting recording will be added.
-									 * @type array | undefined
 									 */
 									channels?:
 										| {
 												/**
 												 * @description The unique ID of a video management channel.
 												 * @example Uyh5qeykTDiA66YQEYmFPg
-												 * @type string
 												 */
 												channel_id: string;
 												/**
 												 * @description The name of the video management channel.
 												 * @example Team Weekly Meetings
-												 * @type string | undefined
 												 */
 												name?: string | undefined;
 										  }[]
@@ -15767,31 +14369,26 @@ export type MeetingCreateBody =
 							| undefined;
 						/**
 						 * @description The [pre-assigned breakout rooms](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms) settings.
-						 * @type object | undefined
 						 */
 						breakout_room?:
 							| {
 									/**
 									 * @description Whether to enable the [**Breakout Room pre-assign**](https://support.zoom.us/hc/en-us/articles/360032752671-Pre-assigning-participants-to-breakout-rooms) option.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the breakout rooms.
-									 * @type array | undefined
 									 */
 									rooms?:
 										| {
 												/**
 												 * @description The breakout room's name.
 												 * @example room1
-												 * @type string | undefined
 												 */
 												name?: string | undefined;
 												/**
 												 * @description The email addresses of the participants to assign to the breakout room.
-												 * @type array | undefined
 												 */
 												participants?: string[] | undefined;
 										  }[]
@@ -15805,14 +14402,12 @@ export type MeetingCreateBody =
 						 *
 						 * Works with the `private_meeting` field to determine whether to share details of meetings or not.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						calendar_type?: MeetingCreateRequestSettingsCalendarTypeEnumKey | undefined;
 						/**
 						 * @description Whether to close registration after the event date. This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						close_registration?: boolean | undefined;
 						/**
@@ -15820,26 +14415,22 @@ export type MeetingCreateBody =
 						 * @deprecated
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						cn_meeting?: boolean | undefined;
 						/**
 						 * @description The contact email address for meeting registration.
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						contact_email?: string | undefined;
 						/**
 						 * @description The contact name for meeting registration.
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						contact_name?: string | undefined;
 						/**
 						 * @description Whether to send email notifications to [alternative hosts](https://support.zoom.us/hc/en-us/articles/208220166) and [users with scheduling privileges](https://support.zoom.us/hc/en-us/articles/201362803-Scheduling-privilege). This value defaults to `true`.
 						 * @default true
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_notification?: boolean | undefined;
 						/**
@@ -15847,24 +14438,20 @@ export type MeetingCreateBody =
 						 * * `enhanced_encryption` - Enhanced encryption. Encryption is stored in the cloud when you enable this option.
 						 * * `e2ee` - End-to-end encryption. The encryption key is stored on your local device and **cannot** be obtained by anyone else. When you use E2EE encryption, [certain features](https://support.zoom.us/hc/en-us/articles/360048660871), such as cloud recording or phone and SIP/H.323 dial-in, are **disabled**.
 						 * @example enhanced_encryption
-						 * @type string | undefined
 						 */
 						encryption_type?: MeetingCreateRequestSettingsEncryptionTypeEnumKey | undefined;
 						/**
 						 * @description Whether to enable the [**Focus Mode** feature](https://support.zoom.us/hc/en-us/articles/360061113751-Using-focus-mode) when the meeting starts.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						focus_mode?: boolean | undefined;
 						/**
 						 * @description A list of available global dial-in countries.
-						 * @type array | undefined
 						 */
 						global_dial_in_countries?: string[] | undefined;
 						/**
 						 * @description Whether to start meetings with the host video on.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_video?: boolean | undefined;
 						/**
@@ -15872,7 +14459,6 @@ export type MeetingCreateBody =
 						 * @deprecated
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						in_meeting?: boolean | undefined;
 						/**
@@ -15883,7 +14469,6 @@ export type MeetingCreateBody =
 						 * * `10` - Allow the participant to join 10 minutes before the meeting's start time.
 						 * * `15` - Allow the participant to join 15 minutes before the meeting's start time.
 						 * @example 0
-						 * @type number | undefined
 						 */
 						jbh_time?: MeetingCreateRequestSettingsJbhTimeEnumKey | undefined;
 						/**
@@ -15892,12 +14477,10 @@ export type MeetingCreateBody =
 						 * If the [**Waiting Room** feature](https://support.zoom.us/hc/en-us/articles/115000332726-Waiting-Room) is enabled, this setting is **disabled**.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						join_before_host?: boolean | undefined;
 						/**
 						 * @description [Q&amp;A](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065237) for meeting.
-						 * @type object | undefined
 						 */
 						question_and_answer?:
 							| {
@@ -15906,7 +14489,6 @@ export type MeetingCreateBody =
 									 *
 									 * * `false` - Disable Q&amp;A for meeting. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -15914,7 +14496,6 @@ export type MeetingCreateBody =
 									 *
 									 * * `false` - Don't allow participants to submit questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_submit_questions?: boolean | undefined;
 									/**
@@ -15922,7 +14503,6 @@ export type MeetingCreateBody =
 									 *
 									 * * `false` - Do not allow anonymous questions. Not supported for simulive meeting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_anonymous_questions?: boolean | undefined;
 									/**
@@ -15932,7 +14512,6 @@ export type MeetingCreateBody =
 									 *
 									 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 									 * @example all
-									 * @type string | undefined
 									 */
 									question_visibility?:
 										| MeetingCreateRequestSettingsQuestionAndAnswerQuestionVisibilityEnumKey
@@ -15942,7 +14521,6 @@ export type MeetingCreateBody =
 									 *
 									 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_comment?: boolean | undefined;
 									/**
@@ -15950,7 +14528,6 @@ export type MeetingCreateBody =
 									 *
 									 * * `false` - Attendees can't select the thumbs up button on questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_upvote?: boolean | undefined;
 							  }
@@ -15959,19 +14536,16 @@ export type MeetingCreateBody =
 						 * @description The meeting's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** This feature is only available for certain Meeting add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-						 * @type object | undefined
 						 */
 						language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the meeting. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the meeting's language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -15980,7 +14554,6 @@ export type MeetingCreateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -15991,7 +14564,6 @@ export type MeetingCreateBody =
 												 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 												 * @deprecated
 												 * @example US,FR
-												 * @type string | undefined
 												 */
 												languages?: string | undefined;
 												/**
@@ -16005,7 +14577,6 @@ export type MeetingCreateBody =
 												 *
 												 * For example, an interpreter translating between English and French should use `English,French`.
 												 * @example English,French
-												 * @type string | undefined
 												 */
 												interpreter_languages?: string | undefined;
 										  }[]
@@ -16016,19 +14587,16 @@ export type MeetingCreateBody =
 						 * @description The meeting's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the meeting.
-						 * @type object | undefined
 						 */
 						sign_language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the meeting. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the meeting's sign language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -16037,7 +14605,6 @@ export type MeetingCreateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -16045,7 +14612,6 @@ export type MeetingCreateBody =
 												 *
 												 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/api-reference/zoom-api/methods#operation/userSettings) API response.
 												 * @example American
-												 * @type string | undefined
 												 */
 												sign_language?: string | undefined;
 										  }[]
@@ -16055,12 +14621,10 @@ export type MeetingCreateBody =
 						/**
 						 * @description If true, only [authenticated](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) users can join the meeting.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						meeting_authentication?: boolean | undefined;
 						/**
 						 * @description A list of the meeting's invitees.
-						 * @type array | undefined
 						 */
 						meeting_invitees?:
 							| {
@@ -16069,7 +14633,6 @@ export type MeetingCreateBody =
 									 *
 									 * Format: `email`
 									 * @example jchill@example.com
-									 * @type string | undefined
 									 */
 									email?: string | undefined;
 							  }[]
@@ -16078,19 +14641,16 @@ export type MeetingCreateBody =
 						 * @description Whether to mute participants upon entry.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						mute_upon_entry?: boolean | undefined;
 						/**
 						 * @description Whether to start meetings with the participant video on.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						participant_video?: boolean | undefined;
 						/**
 						 * @description Whether to set the meeting as private.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						private_meeting?: boolean | undefined;
 						/**
@@ -16098,7 +14658,6 @@ export type MeetingCreateBody =
 						 * * `true` - Send a confirmation email.
 						 * * `false` - Do not send a confirmation email.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_confirmation_email?: boolean | undefined;
 						/**
@@ -16109,7 +14668,6 @@ export type MeetingCreateBody =
 						 *
 						 *  Set this value to `true` to also use the `registrants_confirmation_email` parameter.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_email_notification?: boolean | undefined;
 						/**
@@ -16121,36 +14679,30 @@ export type MeetingCreateBody =
 						 * This field is only for recurring meetings with fixed times (`8`). This value defaults to `1`.
 						 * @default 1
 						 * @example 1
-						 * @type number | undefined
 						 */
 						registration_type?: MeetingCreateRequestSettingsRegistrationTypeEnumKey | undefined;
 						/**
 						 * @description Whether to include social media sharing buttons on the meeting's registration page. This setting is only applied to meetings with registration enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_share_button?: boolean | undefined;
 						/**
 						 * @description Whether to show the meeting's join information on the registration confirmation page. This setting is only applied to meetings with registration enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_join_info?: boolean | undefined;
 						/**
 						 * @description Whether to use a [Personal Meeting ID (PMI)](/docs/api/using-zoom-apis/#understanding-personal-meeting-id-pmi) for the meeting. This field is only used for scheduled meetings(`2`) and recurring meetings with no fixed time(`3`). If not provided, the default value will be based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						use_pmi?: boolean | undefined;
 						/**
 						 * @description Whether to enable the [**Waiting Room** feature](https://support.zoom.us/hc/en-us/articles/115000332726-Waiting-Room). If this value is `true`, this **disables** the `join_before_host` setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						waiting_room?: boolean | undefined;
 						/**
 						 * @description Configuration settings for the meeting's waiting room.
-						 * @type object | undefined
 						 */
 						waiting_room_options?:
 							| {
@@ -16159,7 +14711,6 @@ export type MeetingCreateBody =
 									 * * `follow_setting` - Use the Zoom web portal setting.
 									 * * `custom` - Specify which participants should go into the waiting room.
 									 * @example follow_setting
-									 * @type string
 									 */
 									mode: MeetingCreateRequestSettingsWaitingRoomOptionsModeEnumKey;
 									/**
@@ -16170,7 +14721,6 @@ export type MeetingCreateBody =
 									 * * `users_not_on_invite` - Users not on the meeting invite.
 									 * * `users_not_in_org` - Users not in your organization.
 									 * @example everyone
-									 * @type string | undefined
 									 */
 									who_goes_to_waiting_room?:
 										| MeetingCreateRequestSettingsWaitingRoomOptionsWhoGoesToWaitingRoomEnumKey
@@ -16180,64 +14730,54 @@ export type MeetingCreateBody =
 						/**
 						 * @description Whether to add a watermark when viewing a shared screen. If not provided, the default value will be based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						watermark?: boolean | undefined;
 						/**
 						 * @description Whether the **Allow host to save video order** feature is enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_save_video_order?: boolean | undefined;
 						/**
 						 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_update_polls?: boolean | undefined;
 						/**
 						 * @description Whether to allow an alternative host to manage meeting summaries.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_manage_meeting_summary?: boolean | undefined;
 						/**
 						 * @description Whether to allow an alternative host to manage meeting cloud recordings.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						alternative_host_manage_cloud_recording?: boolean | undefined;
 						/**
 						 * @description Whether to set the meeting as an internal meeting.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						internal_meeting?: boolean | undefined;
 						/**
 						 * @description Information about the **Enable continuous meeting chat** feature. This setting only applies to scheduled and recurring meetings, types `2`, `3`, and `8`. It is **not supported** for type `1` instant meetings or type `10` screen share only meetings.
-						 * @type object | undefined
 						 */
 						continuous_meeting_chat?:
 							| {
 									/**
 									 * @description Whether to enable the **Enable continuous meeting chat** setting. The default value is based on user settings. When the **Enable continuous meeting chat** setting is enabled, the default value is true. When the setting is disabled, the default value is false.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Whether to enable the **Automatically add invited external users** setting.
 									 * @deprecated
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									auto_add_invited_external_users?: boolean | undefined;
 									/**
 									 * @description Whether to enable the **Automatically add meeting participants** setting.
 									 * @deprecated
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									auto_add_meeting_participants?: boolean | undefined;
 							  }
@@ -16246,7 +14786,6 @@ export type MeetingCreateBody =
 						 * @description Whether to set the meeting as a participant focused meeting.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						participant_focused_meeting?: boolean | undefined;
 						/**
@@ -16257,25 +14796,21 @@ export type MeetingCreateBody =
 						 * * `false` - Do not push meeting changes to the calendar.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						push_change_to_calendar?: boolean | undefined;
 						/**
 						 * @description The meeting's resources.
-						 * @type array | undefined
 						 */
 						resources?:
 							| {
 									/**
 									 * @description The resource type.
 									 * @example whiteboard
-									 * @type string | undefined
 									 */
 									resource_type?: "whiteboard" | undefined;
 									/**
 									 * @description The resource ID.
 									 * @example X4Hy02w3QUOdskKofgb9Jg
-									 * @type string | undefined
 									 */
 									resource_id?: string | undefined;
 									/**
@@ -16285,7 +14820,6 @@ export type MeetingCreateBody =
 									 * * `viewer` - Users with link access can view the board.
 									 * @default 'editor'
 									 * @example editor
-									 * @type string | undefined
 									 */
 									permission_level?:
 										| MeetingCreateRequestSettingsResourcesPermissionLevelEnumKey
@@ -16295,7 +14829,6 @@ export type MeetingCreateBody =
 						/**
 						 * @description Whether to automatically start a meeting summary. If not provided, the default value will be based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_meeting_summary?: boolean | undefined;
 						/**
@@ -16309,7 +14842,6 @@ export type MeetingCreateBody =
 						 *
 						 * * `4` - All meeting invitees including those outside of our organization. If not provided, the default value will be based on the user's setting.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						who_will_receive_summary?:
 							| MeetingCreateRequestSettingsWhoWillReceiveSummaryEnumKey
@@ -16317,13 +14849,11 @@ export type MeetingCreateBody =
 						/**
 						 * @description Whether to include participants added during the meeting when `who_will_receive_summary` is `3` (only the meeting host and meeting invitees in the organization) or `4` (all meeting invitees, including those outside the organization).
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						support_participants_receive_summary?: boolean | undefined;
 						/**
 						 * @description Whether to automatically start meeting questions. If not provided, the default value is based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_ai_companion_questions?: boolean | undefined;
 						/**
@@ -16339,7 +14869,6 @@ export type MeetingCreateBody =
 						 *
 						 * * `5` - Participants in our organization only from when they join. If not provided, the default value will be based on the user's setting.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						who_can_ask_questions?:
 							| MeetingCreateRequestSettingsWhoCanAskQuestionsEnumKey
@@ -16347,52 +14876,44 @@ export type MeetingCreateBody =
 						/**
 						 * @description The summary template ID used to generate a meeting summary based on a predefined template. To get available summary templates, use the **Get user summary templates** API. If not provided, the default value will be based on the user's setting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.com/hc/en).
 						 * @example 1e1356ad
-						 * @type string | undefined
 						 */
 						summary_template_id?: string | undefined;
 						/**
 						 * @description Enable the device testing.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						device_testing?: boolean | undefined;
 						/**
 						 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 						 * @default false
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						request_permission_to_unmute_participants?: boolean | undefined;
 						/**
 						 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. If not provided, the default value will be based on the user's setting. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						allow_host_control_participant_mute_state?: boolean | undefined;
 						/**
 						 * @description Whether to disable the participant video during meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_participant_video?: boolean | undefined;
 						/**
 						 * @description Whether to include authenticated guest's email addresses in meetings' attendee reports.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_in_attendee_report?: boolean | undefined;
 						/**
 						 * @description Whether to automatically start deepfake risk detection. If not provided, the default value will be based on the user's setting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						auto_start_deepfake_detection?: boolean | undefined;
 						/**
 						 * @description Whether to prevent participants from capturing Zoom meeting windows, which may include shared meeting content and chat messages. If not provided, the default value will be based on the user's setting.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						prevent_screen_capture?: boolean | undefined;
 						/**
@@ -16404,21 +14925,18 @@ export type MeetingCreateBody =
 						 * Not supported when `auto_recording` is set to `local`.
 						 * @default 'none'
 						 * @example all
-						 * @type string | undefined
 						 */
 						disable_recording_control?:
 							| MeetingCreateRequestSettingsDisableRecordingControlEnumKey
 							| undefined;
 						/**
 						 * @description Information about the **Allow participants to transcribe meetings with My Notes** setting. If this field is not provided, its value will follow the user's setting.
-						 * @type object | undefined
 						 */
 						allow_participants_to_transcribe_meetings_with_my_notes?:
 							| {
 									/**
 									 * @description Whether to allow participants to transcribe meetings with My Notes.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -16426,7 +14944,6 @@ export type MeetingCreateBody =
 									 * * `organization` - Only participants in your organization.
 									 * * `all` - All participants.
 									 * @example organization
-									 * @type string | undefined
 									 */
 									participant_scope?:
 										| MeetingCreateRequestSettingsAllowParticipantsToTranscribeMeetingsWithMyNotesParticipantScopeEnumKey
@@ -16444,13 +14961,11 @@ export type MeetingCreateBody =
 			 *
 			 * Format: `date-time`
 			 * @example 2022-03-25T07:32:55Z
-			 * @type string | undefined
 			 */
 			start_time?: string | undefined;
 			/**
 			 * @description The sensitivity label ID used to apply a sensitivity label to the meeting. To enable this feature for your account, please [contact Zoom Support](https://support.zoom.us/hc/en-us).
 			 * @example WAzVaIjFR1Cxd767i9jksw
-			 * @type string | undefined
 			 */
 			sensitivity_label_id?: string | undefined;
 			/**
@@ -16458,7 +14973,6 @@ export type MeetingCreateBody =
 			 * * At this time, this field **only** accepts account admin meeting template IDs.
 			 * * To enable the account admin meeting templates feature, [contact Zoom support](https://support.zoom.us/hc/en-us).
 			 * @example Dv4YdINdTk+Z5RToadh5ug==
-			 * @type string | undefined
 			 */
 			template_id?: string | undefined;
 			/**
@@ -16466,32 +14980,27 @@ export type MeetingCreateBody =
 			 *
 			 * For a list of supported timezones and their formats, see our [timezone list](/docs/api/references/abbreviations/#timezones).
 			 * @example America/Los_Angeles
-			 * @type string | undefined
 			 */
 			timezone?: string | undefined;
 			/**
 			 * @description The meeting's topic.
 			 * @maxLength 200
 			 * @example My Meeting
-			 * @type string | undefined
 			 */
 			topic?: string | undefined;
 			/**
 			 * @description Information about the meeting's tracking fields.
-			 * @type array | undefined
 			 */
 			tracking_fields?:
 				| {
 						/**
 						 * @description The tracking field's label.
 						 * @example field1
-						 * @type string
 						 */
 						field: string;
 						/**
 						 * @description The tracking field's value.
 						 * @example value1
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -16505,7 +15014,6 @@ export type MeetingCreateBody =
 			 * * `10` - A screen share only meeting.
 			 * @default 2
 			 * @example 2
-			 * @type number | undefined
 			 */
 			type?: MeetingCreateRequestTypeEnumKey | undefined;
 	  }
@@ -16534,7 +15042,6 @@ export type ListUpcomingMeetingPath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass [the `me` value](/docs/api/rest/using-zoom-apis/#the-me-keyword).
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -16565,12 +15072,10 @@ export type ListUpcomingMeetingStatus200 = {
 	/**
 	 * @description The total number of all records available across all pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description List of upcoming meeting objects.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
@@ -16579,13 +15084,11 @@ export type ListUpcomingMeetingStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 97763643886
-				 * @type integer | undefined
 				 */
 				id?: number | undefined;
 				/**
 				 * @description The meeting topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
@@ -16595,7 +15098,6 @@ export type ListUpcomingMeetingStatus200 = {
 				 * `3` - Recurring meeting with no fixed time.
 				 * `8` - Recurring meeting with a fixed time.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				type?: ListUpcomingMeetingStatus200MeetingsTypeEnumKey | undefined;
 				/**
@@ -16603,19 +15105,16 @@ export type ListUpcomingMeetingStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T06:00:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Meeting duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description The timezone to format the meeting start time.
 				 * @example America/Los_Angeles
-				 * @type string | undefined
 				 */
 				timezone?: string | undefined;
 				/**
@@ -16623,37 +15122,31 @@ export type ListUpcomingMeetingStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T05:31:16Z
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description The URL that participants can use to join a meeting.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description The meeting passcode. This passcode may only contain characters `[a-z A-Z 0-9 @ - _ * !]`.
 				 * @example 123456
-				 * @type string | undefined
 				 */
 				passcode?: string | undefined;
 				/**
 				 * @description Use a [personal meeting ID (PMI)](/docs/api/rest/using-zoom-apis/#understanding-personal-meeting-id-pmi). Only used for scheduled meetings and recurring meetings with no fixed time.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				use_pmi?: boolean | undefined;
 				/**
 				 * @description Whether the current user is the host of the meeting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_host?: boolean | undefined;
 				/**
 				 * @description Whether the meeting is scheduled as an all-day event.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				is_all_day?: boolean | undefined;
 		  }[]
@@ -16685,7 +15178,6 @@ export type ListUpcomingMeetingResponse = ListUpcomingMeetingStatus200;
 export type UserPACsPath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
-	 * @type string
 	 */
 	userId: string;
 };
@@ -16693,7 +15185,6 @@ export type UserPACsPath = {
 export type UserPACsStatus200 = {
 	/**
 	 * @description Information about the PAC accounts.
-	 * @type array | undefined
 	 */
 	pac_accounts?:
 		| {
@@ -16702,47 +15193,40 @@ export type UserPACsStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 111111
-				 * @type integer | undefined
 				 */
 				conference_id?: number | undefined;
 				/**
 				 * @description Information about the account's dedicated dial-in numbers.
-				 * @type array | undefined
 				 */
 				dedicated_dial_in_number?:
 					| {
 							/**
 							 * @description The dial-in country code.
 							 * @example USA
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description The dial-in number.
 							 * @maxLength 16
 							 * @example 5550110
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 					  }[]
 					| undefined;
 				/**
 				 * @description Information about the account's global dial-in numbers.
-				 * @type array | undefined
 				 */
 				global_dial_in_numbers?:
 					| {
 							/**
 							 * @description The global dial-in country code.
 							 * @example USA
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description The global dial-in number.
 							 * @maxLength 16
 							 * @example 5550100
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 					  }[]
@@ -16751,14 +15235,12 @@ export type UserPACsStatus200 = {
 				 * @description The listen-only password, up to six characters in length.
 				 * @maxLength 6
 				 * @example 3c2b1a
-				 * @type string | undefined
 				 */
 				listen_only_password?: string | undefined;
 				/**
 				 * @description The participant password, up to six characters in length.
 				 * @maxLength 6
 				 * @example a1b2c3
-				 * @type string | undefined
 				 */
 				participant_password?: string | undefined;
 		  }[]
@@ -16793,7 +15275,6 @@ export type UserPACsResponse = UserPACsStatus200;
 export type CreateBatchPollsPath = {
 	/**
 	 * @example 93398114182
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -16875,13 +15356,11 @@ export type CreateBatchPollsStatus201 = {
 				 * * `true` &mdash; Anonymous polls enabled.
 				 * * `false` &mdash; Participants cannot answer poll questions anonymously.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				anonymous?: boolean | undefined;
 				/**
 				 * @description Meeting Poll ID
 				 * @example QalIoKWLTJehBJ8e1xRrbQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -16890,25 +15369,21 @@ export type CreateBatchPollsStatus201 = {
 				 * * `2` &mdash; Advanced Poll. This feature must be enabled in your Zoom account.
 				 * * `3` &mdash; Quiz. This feature must be enabled in your Zoom account.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				poll_type?: CreateBatchPollsStatus201PollsPollTypeEnumKey | undefined;
 				/**
 				 * @description The information about the poll's questions.
-				 * @type array | undefined
 				 */
 				questions?:
 					| {
 							/**
 							 * @description The allowed maximum number of characters. This field only returns for `short_answer` and `long_answer` polls.
 							 * @example 200
-							 * @type integer | undefined
 							 */
 							answer_max_character?: number | undefined;
 							/**
 							 * @description The allowed minimum number of characters. This field only returns for `short_answer` and `long_answer` polls.
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							answer_min_character?: number | undefined;
 							/**
@@ -16916,12 +15391,10 @@ export type CreateBatchPollsStatus201 = {
 							 * * `true` &mdash; The participant must answer the question.
 							 * * `false` &mdash; The participant does not need to answer the question.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							answer_required?: boolean | undefined;
 							/**
 							 * @description The poll question's available answers.
-							 * @type array | undefined
 							 */
 							answers?: string[] | undefined;
 							/**
@@ -16930,30 +15403,25 @@ export type CreateBatchPollsStatus201 = {
 							 * * `false` &mdash; The answer is not case-sensitive.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							case_sensitive?: boolean | undefined;
 							/**
 							 * @description The poll question's title. For `fill_in_the_blank` polls, this field is the poll's question.
 							 * @example How useful was this meeting?
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description The information about the prompt questions. This object only returns for `matching` and `rank_order` polls.
-							 * @type array | undefined
 							 */
 							prompts?:
 								| {
 										/**
 										 * @description The question prompt's title.
 										 * @example How are you?
-										 * @type string | undefined
 										 */
 										prompt_question?: string | undefined;
 										/**
 										 * @description The question prompt's correct answers.
-										 * @type array | undefined
 										 */
 										prompt_right_answers?: string[] | undefined;
 								  }[]
@@ -16961,31 +15429,26 @@ export type CreateBatchPollsStatus201 = {
 							/**
 							 * @description The high score label for the `rating_max_value` field. This field only returns for `rating_scale` polls.
 							 * @example Extremely Likely
-							 * @type string | undefined
 							 */
 							rating_max_label?: string | undefined;
 							/**
 							 * @description The rating scale's maximum value. This field only returns for `rating_scale` polls.
 							 * @maximum 10
 							 * @example 4
-							 * @type integer | undefined
 							 */
 							rating_max_value?: number | undefined;
 							/**
 							 * @description The low score label for the `rating_min_value` field. This field only returns for `rating_scale` polls.
 							 * @example Not likely
-							 * @type string | undefined
 							 */
 							rating_min_label?: string | undefined;
 							/**
 							 * @description The rating scale's minimum value. This field only returns for `rating_scale` polls.
 							 * @example 0
-							 * @type integer | undefined
 							 */
 							rating_min_value?: number | undefined;
 							/**
 							 * @description The poll question's correct answer(s).
-							 * @type array | undefined
 							 */
 							right_answers?: string[] | undefined;
 							/**
@@ -16993,7 +15456,6 @@ export type CreateBatchPollsStatus201 = {
 							 * * `true` &mdash; Show as a drop-down box.
 							 * * `false` &mdash; Do not show as a drop-down box.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							show_as_dropdown?: boolean | undefined;
 							/**
@@ -17007,7 +15469,6 @@ export type CreateBatchPollsStatus201 = {
 							 * * `fill_in_the_blank` &mdash; Fill in the blank.
 							 * * `rating_scale` &mdash; Rating scale.
 							 * @example single
-							 * @type string | undefined
 							 */
 							type?: CreateBatchPollsStatus201PollsQuestionsTypeEnumKey | undefined;
 					  }[]
@@ -17019,13 +15480,11 @@ export type CreateBatchPollsStatus201 = {
 				 *  `ended` - Poll ended
 				 *  `sharing` - Sharing poll results
 				 * @example notstart
-				 * @type string | undefined
 				 */
 				status?: CreateBatchPollsStatus201PollsStatusEnumKey | undefined;
 				/**
 				 * @description The title for the poll.
 				 * @example Learn something new
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 		  }[]
@@ -17087,13 +15546,11 @@ export type CreateBatchPollsRequestPollsQuestionsTypeEnumKey =
 
 /**
  * @description The batch meeting poll object
- * @type object | undefined
  */
 export type CreateBatchPollsBody =
 	| {
 			/**
 			 * @description The information about the meeting's polls.
-			 * @type array | undefined
 			 */
 			polls?:
 				| {
@@ -17105,7 +15562,6 @@ export type CreateBatchPollsBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						anonymous?: boolean | undefined;
 						/**
@@ -17117,12 +15573,10 @@ export type CreateBatchPollsBody =
 						 *  This value defaults to `1`.
 						 * @default 1
 						 * @example 2
-						 * @type number | undefined
 						 */
 						poll_type?: CreateBatchPollsRequestPollsPollTypeEnumKey | undefined;
 						/**
 						 * @description The information about the poll's questions.
-						 * @type array | undefined
 						 */
 						questions?:
 							| {
@@ -17131,14 +15585,12 @@ export type CreateBatchPollsBody =
 									 * * For `short_answer` polls, a maximum of 500 characters.
 									 * * For `long_answer` polls, a maximum of 2,000 characters.
 									 * @example 200
-									 * @type integer | undefined
 									 */
 									answer_max_character?: number | undefined;
 									/**
 									 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 									 * @minimum 1
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									answer_min_character?: number | undefined;
 									/**
@@ -17151,7 +15603,6 @@ export type CreateBatchPollsBody =
 									 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									answer_required?: boolean | undefined;
 									/**
@@ -17160,7 +15611,6 @@ export type CreateBatchPollsBody =
 									 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 									 * * For `matching` polls, you can only provide a maximum of 16 answers.
 									 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-									 * @type array | undefined
 									 */
 									answers?: string[] | undefined;
 									/**
@@ -17171,7 +15621,6 @@ export type CreateBatchPollsBody =
 									 * This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									case_sensitive?: boolean | undefined;
 									/**
@@ -17180,26 +15629,22 @@ export type CreateBatchPollsBody =
 									 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 									 * @maxLength 1024
 									 * @example How useful was this meeting?
-									 * @type string | undefined
 									 */
 									name?: string | undefined;
 									/**
 									 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-									 * @type array | undefined
 									 */
 									prompts?:
 										| {
 												/**
 												 * @description The question prompt's title.
 												 * @example How are you?
-												 * @type string | undefined
 												 */
 												prompt_question?: string | undefined;
 												/**
 												 * @description The question prompt's correct answers:
 												 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 												 * * For `rank_order` polls, you can only provide one correct answer.
-												 * @type array | undefined
 												 */
 												prompt_right_answers?: string[] | undefined;
 										  }[]
@@ -17209,7 +15654,6 @@ export type CreateBatchPollsBody =
 									 *
 									 * This field only applies to the `rating_scale` poll.
 									 * @example Extremely Likely
-									 * @type string | undefined
 									 */
 									rating_max_label?: string | undefined;
 									/**
@@ -17218,7 +15662,6 @@ export type CreateBatchPollsBody =
 									 * This field only applies to the `rating_scale` poll.
 									 * @maximum 10
 									 * @example 4
-									 * @type integer | undefined
 									 */
 									rating_max_value?: number | undefined;
 									/**
@@ -17226,7 +15669,6 @@ export type CreateBatchPollsBody =
 									 *
 									 * This field only applies to the `rating_scale` poll.
 									 * @example Not likely
-									 * @type string | undefined
 									 */
 									rating_min_label?: string | undefined;
 									/**
@@ -17235,14 +15677,12 @@ export type CreateBatchPollsBody =
 									 * This field only applies to the `rating_scale` poll.
 									 * @minimum 1
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									rating_min_value?: number | undefined;
 									/**
 									 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 									 *
 									 *  For `single` and `matching` polls, this field only accepts one answer.
-									 * @type array | undefined
 									 */
 									right_answers?: string[] | undefined;
 									/**
@@ -17253,7 +15693,6 @@ export type CreateBatchPollsBody =
 									 * This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									show_as_dropdown?: boolean | undefined;
 									/**
@@ -17267,7 +15706,6 @@ export type CreateBatchPollsBody =
 									 * * `fill_in_the_blank` &mdash; Fill in the blank.
 									 * * `rating_scale` &mdash; Rating scale.
 									 * @example single
-									 * @type string | undefined
 									 */
 									type?: CreateBatchPollsRequestPollsQuestionsTypeEnumKey | undefined;
 							  }[]
@@ -17276,7 +15714,6 @@ export type CreateBatchPollsBody =
 						 * @description The poll's title, up to 64 characters.
 						 * @maxLength 64
 						 * @example Learn something new
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 				  }[]
@@ -17311,7 +15748,6 @@ export type MeetingPollsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -17322,7 +15758,6 @@ export type MeetingPollsQuery = {
 	 * * `true` &mdash; Query for polls with the **Anonymous** option enabled.
 	 * * `false` &mdash; Do not query for polls with the **Anonymous** option enabled.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 };
@@ -17387,19 +15822,16 @@ export type MeetingPollsStatus200PollsQuestionsTypeEnumKey =
 
 /**
  * @description Poll List
- * @type object
  */
 export type MeetingPollsStatus200 = {
 	/**
 	 * @description An array of polls.
-	 * @type array | undefined
 	 */
 	polls?:
 		| ({
 				/**
 				 * @description The poll ID.
 				 * @example QalIoKWLTJehBJ8e1xRrbQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -17410,7 +15842,6 @@ export type MeetingPollsStatus200 = {
 				 * `sharing` - Sharing poll results
 				 * `deactivated` - Poll deactivated
 				 * @example notstart
-				 * @type string | undefined
 				 */
 				status?: MeetingPollsStatus200PollsStatusEnumKey | undefined;
 		  } & {
@@ -17420,7 +15851,6 @@ export type MeetingPollsStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				anonymous?: boolean | undefined;
 				/**
@@ -17431,12 +15861,10 @@ export type MeetingPollsStatus200 = {
 				 *
 				 *  This value defaults to `1`.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				poll_type?: MeetingPollsStatus200PollsPollTypeEnumKey | undefined;
 				/**
 				 * @description Information about the poll's questions.
-				 * @type array | undefined
 				 */
 				questions?:
 					| {
@@ -17445,14 +15873,12 @@ export type MeetingPollsStatus200 = {
 							 * * For `short_answer` polls, a maximum of 500 characters.
 							 * * For `long_answer` polls, a maximum of 2,000 characters.
 							 * @example 200
-							 * @type integer | undefined
 							 */
 							answer_max_character?: number | undefined;
 							/**
 							 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 							 * @minimum 1
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							answer_min_character?: number | undefined;
 							/**
@@ -17465,7 +15891,6 @@ export type MeetingPollsStatus200 = {
 							 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							answer_required?: boolean | undefined;
 							/**
@@ -17474,7 +15899,6 @@ export type MeetingPollsStatus200 = {
 							 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 							 * * For `matching` polls, you can only provide a maximum of 16 answers.
 							 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-							 * @type array | undefined
 							 */
 							answers?: string[] | undefined;
 							/**
@@ -17485,7 +15909,6 @@ export type MeetingPollsStatus200 = {
 							 * This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							case_sensitive?: boolean | undefined;
 							/**
@@ -17494,26 +15917,22 @@ export type MeetingPollsStatus200 = {
 							 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 							 * @maxLength 1024
 							 * @example How useful was this meeting?
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description Information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-							 * @type array | undefined
 							 */
 							prompts?:
 								| {
 										/**
 										 * @description The question prompt's title.
 										 * @example How are you?
-										 * @type string | undefined
 										 */
 										prompt_question?: string | undefined;
 										/**
 										 * @description The question prompt's correct answers:
 										 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 										 * * For `rank_order` polls, you can only provide one correct answer.
-										 * @type array | undefined
 										 */
 										prompt_right_answers?: string[] | undefined;
 								  }[]
@@ -17523,7 +15942,6 @@ export type MeetingPollsStatus200 = {
 							 *
 							 * This field only applies to the `rating_scale` poll.
 							 * @example Extremely Likely
-							 * @type string | undefined
 							 */
 							rating_max_label?: string | undefined;
 							/**
@@ -17532,7 +15950,6 @@ export type MeetingPollsStatus200 = {
 							 * This field only applies to the `rating_scale` poll.
 							 * @maximum 10
 							 * @example 4
-							 * @type integer | undefined
 							 */
 							rating_max_value?: number | undefined;
 							/**
@@ -17540,7 +15957,6 @@ export type MeetingPollsStatus200 = {
 							 *
 							 * This field only applies to the `rating_scale` poll.
 							 * @example Not likely
-							 * @type string | undefined
 							 */
 							rating_min_label?: string | undefined;
 							/**
@@ -17549,14 +15965,12 @@ export type MeetingPollsStatus200 = {
 							 * This field only applies to the `rating_scale` poll.
 							 * @minimum 0
 							 * @example 0
-							 * @type integer | undefined
 							 */
 							rating_min_value?: number | undefined;
 							/**
 							 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 							 *
 							 *  For `single` and `matching` polls, this field only accepts one answer.
-							 * @type array | undefined
 							 */
 							right_answers?: string[] | undefined;
 							/**
@@ -17567,7 +15981,6 @@ export type MeetingPollsStatus200 = {
 							 * This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							show_as_dropdown?: boolean | undefined;
 							/**
@@ -17581,7 +15994,6 @@ export type MeetingPollsStatus200 = {
 							 * * `fill_in_the_blank` &mdash; Fill in the blank.
 							 * * `rating_scale` &mdash; Rating scale.
 							 * @example single
-							 * @type string | undefined
 							 */
 							type?: MeetingPollsStatus200PollsQuestionsTypeEnumKey | undefined;
 					  }[]
@@ -17590,7 +16002,6 @@ export type MeetingPollsStatus200 = {
 				 * @description The poll's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 		  })[]
@@ -17598,7 +16009,6 @@ export type MeetingPollsStatus200 = {
 	/**
 	 * @description The number of all records available across pages
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -17636,7 +16046,6 @@ export type MeetingPollCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -17714,7 +16123,6 @@ export type MeetingPollCreateStatus201 = {
 	/**
 	 * @description The meeting poll ID
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -17724,7 +16132,6 @@ export type MeetingPollCreateStatus201 = {
 	 *  `ended` - Poll ended
 	 *  `sharing` - Sharing poll results
 	 * @example notstart
-	 * @type string | undefined
 	 */
 	status?: MeetingPollCreateStatus201StatusEnumKey | undefined;
 } & {
@@ -17734,7 +16141,6 @@ export type MeetingPollCreateStatus201 = {
 	 * This value defaults to `false`.
 	 * @default false
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 	/**
@@ -17745,12 +16151,10 @@ export type MeetingPollCreateStatus201 = {
 	 *
 	 *  This value defaults to `1`.
 	 * @example 2
-	 * @type number | undefined
 	 */
 	poll_type?: MeetingPollCreateStatus201PollTypeEnumKey | undefined;
 	/**
 	 * @description The information about the poll's questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -17759,14 +16163,12 @@ export type MeetingPollCreateStatus201 = {
 				 * * For `short_answer` polls, a maximum of 500 characters.
 				 * * For `long_answer` polls, a maximum of 2,000 characters.
 				 * @example 200
-				 * @type integer | undefined
 				 */
 				answer_max_character?: number | undefined;
 				/**
 				 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 				 * @minimum 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				answer_min_character?: number | undefined;
 				/**
@@ -17779,7 +16181,6 @@ export type MeetingPollCreateStatus201 = {
 				 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				answer_required?: boolean | undefined;
 				/**
@@ -17788,7 +16189,6 @@ export type MeetingPollCreateStatus201 = {
 				 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 				 * * For `matching` polls, you can only provide a maximum of 16 answers.
 				 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
@@ -17799,7 +16199,6 @@ export type MeetingPollCreateStatus201 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				case_sensitive?: boolean | undefined;
 				/**
@@ -17808,26 +16207,22 @@ export type MeetingPollCreateStatus201 = {
 				 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 				 * @maxLength 1024
 				 * @example How useful was this meeting?
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-				 * @type array | undefined
 				 */
 				prompts?:
 					| {
 							/**
 							 * @description The question prompt's title.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							prompt_question?: string | undefined;
 							/**
 							 * @description The question prompt's correct answers:
 							 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 							 * * For `rank_order` polls, you can only provide one correct answer.
-							 * @type array | undefined
 							 */
 							prompt_right_answers?: string[] | undefined;
 					  }[]
@@ -17837,7 +16232,6 @@ export type MeetingPollCreateStatus201 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Extremely Likely
-				 * @type string | undefined
 				 */
 				rating_max_label?: string | undefined;
 				/**
@@ -17846,7 +16240,6 @@ export type MeetingPollCreateStatus201 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @maximum 10
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				rating_max_value?: number | undefined;
 				/**
@@ -17854,7 +16247,6 @@ export type MeetingPollCreateStatus201 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Not likely
-				 * @type string | undefined
 				 */
 				rating_min_label?: string | undefined;
 				/**
@@ -17863,14 +16255,12 @@ export type MeetingPollCreateStatus201 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @minimum 0
 				 * @example 0
-				 * @type integer | undefined
 				 */
 				rating_min_value?: number | undefined;
 				/**
 				 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 				 *
 				 *  For `single` and `matching` polls, this field only accepts one answer.
-				 * @type array | undefined
 				 */
 				right_answers?: string[] | undefined;
 				/**
@@ -17881,7 +16271,6 @@ export type MeetingPollCreateStatus201 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_as_dropdown?: boolean | undefined;
 				/**
@@ -17895,7 +16284,6 @@ export type MeetingPollCreateStatus201 = {
 				 * * `fill_in_the_blank` &mdash; Fill in the blank.
 				 * * `rating_scale` &mdash; Rating scale.
 				 * @example single
-				 * @type string | undefined
 				 */
 				type?: MeetingPollCreateStatus201QuestionsTypeEnumKey | undefined;
 		  }[]
@@ -17904,7 +16292,6 @@ export type MeetingPollCreateStatus201 = {
 	 * @description The poll's title, up to 64 characters.
 	 * @maxLength 64
 	 * @example Learn something new
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 };
@@ -17964,7 +16351,6 @@ export type MeetingPollCreateRequestQuestionsTypeEnumKey =
 
 /**
  * @description The meeting poll object.
- * @type object | undefined
  */
 export type MeetingPollCreateBody =
 	| {
@@ -17974,7 +16360,6 @@ export type MeetingPollCreateBody =
 			 * This value defaults to `false`.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			anonymous?: boolean | undefined;
 			/**
@@ -17985,12 +16370,10 @@ export type MeetingPollCreateBody =
 			 *
 			 *  This value defaults to `1`.
 			 * @example 2
-			 * @type number | undefined
 			 */
 			poll_type?: MeetingPollCreateRequestPollTypeEnumKey | undefined;
 			/**
 			 * @description The information about the poll's questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
@@ -17999,14 +16382,12 @@ export type MeetingPollCreateBody =
 						 * * For `short_answer` polls, a maximum of 500 characters.
 						 * * For `long_answer` polls, a maximum of 2,000 characters.
 						 * @example 200
-						 * @type integer | undefined
 						 */
 						answer_max_character?: number | undefined;
 						/**
 						 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 						 * @minimum 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						answer_min_character?: number | undefined;
 						/**
@@ -18019,7 +16400,6 @@ export type MeetingPollCreateBody =
 						 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						answer_required?: boolean | undefined;
 						/**
@@ -18028,7 +16408,6 @@ export type MeetingPollCreateBody =
 						 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 						 * * For `matching` polls, you can only provide a maximum of 16 answers.
 						 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
@@ -18039,7 +16418,6 @@ export type MeetingPollCreateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						case_sensitive?: boolean | undefined;
 						/**
@@ -18048,26 +16426,22 @@ export type MeetingPollCreateBody =
 						 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 						 * @maxLength 1024
 						 * @example How useful was this meeting?
-						 * @type string | undefined
 						 */
 						name?: string | undefined;
 						/**
 						 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-						 * @type array | undefined
 						 */
 						prompts?:
 							| {
 									/**
 									 * @description The question prompt's title.
 									 * @example How are you?
-									 * @type string | undefined
 									 */
 									prompt_question?: string | undefined;
 									/**
 									 * @description The question prompt's correct answers:
 									 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 									 * * For `rank_order` polls, you can only provide one correct answer.
-									 * @type array | undefined
 									 */
 									prompt_right_answers?: string[] | undefined;
 							  }[]
@@ -18077,7 +16451,6 @@ export type MeetingPollCreateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Extremely Likely
-						 * @type string | undefined
 						 */
 						rating_max_label?: string | undefined;
 						/**
@@ -18086,7 +16459,6 @@ export type MeetingPollCreateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @maximum 10
 						 * @example 4
-						 * @type integer | undefined
 						 */
 						rating_max_value?: number | undefined;
 						/**
@@ -18094,7 +16466,6 @@ export type MeetingPollCreateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Not likely
-						 * @type string | undefined
 						 */
 						rating_min_label?: string | undefined;
 						/**
@@ -18103,14 +16474,12 @@ export type MeetingPollCreateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @minimum 0
 						 * @example 0
-						 * @type integer | undefined
 						 */
 						rating_min_value?: number | undefined;
 						/**
 						 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 						 *
 						 *  For `single` and `matching` polls, this field only accepts one answer.
-						 * @type array | undefined
 						 */
 						right_answers?: string[] | undefined;
 						/**
@@ -18121,7 +16490,6 @@ export type MeetingPollCreateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_as_dropdown?: boolean | undefined;
 						/**
@@ -18135,7 +16503,6 @@ export type MeetingPollCreateBody =
 						 * * `fill_in_the_blank` &mdash; Fill in the blank.
 						 * * `rating_scale` &mdash; Rating scale.
 						 * @example single
-						 * @type string | undefined
 						 */
 						type?: MeetingPollCreateRequestQuestionsTypeEnumKey | undefined;
 				  }[]
@@ -18144,7 +16511,6 @@ export type MeetingPollCreateBody =
 			 * @description The poll's title, up to 64 characters.
 			 * @maxLength 64
 			 * @example Learn something new
-			 * @type string | undefined
 			 */
 			title?: string | undefined;
 	  }
@@ -18177,13 +16543,11 @@ export type MeetingPollGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -18250,7 +16614,6 @@ export type MeetingPollGetStatus200 = {
 	/**
 	 * @description The meeting poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -18261,7 +16624,6 @@ export type MeetingPollGetStatus200 = {
 	 * `sharing` - Sharing poll results
 	 * `deactivated` - Poll deactivated
 	 * @example notstart
-	 * @type string | undefined
 	 */
 	status?: MeetingPollGetStatus200StatusEnumKey | undefined;
 } & {
@@ -18271,7 +16633,6 @@ export type MeetingPollGetStatus200 = {
 	 * This value defaults to `false`.
 	 * @default false
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 	/**
@@ -18282,12 +16643,10 @@ export type MeetingPollGetStatus200 = {
 	 *
 	 *  This value defaults to `1`.
 	 * @example 2
-	 * @type number | undefined
 	 */
 	poll_type?: MeetingPollGetStatus200PollTypeEnumKey | undefined;
 	/**
 	 * @description Information about the poll's questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -18296,14 +16655,12 @@ export type MeetingPollGetStatus200 = {
 				 * * For `short_answer` polls, a maximum of 500 characters.
 				 * * For `long_answer` polls, a maximum of 2,000 characters.
 				 * @example 200
-				 * @type integer | undefined
 				 */
 				answer_max_character?: number | undefined;
 				/**
 				 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a one-character minimum value.
 				 * @minimum 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				answer_min_character?: number | undefined;
 				/**
@@ -18316,7 +16673,6 @@ export type MeetingPollGetStatus200 = {
 				 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				answer_required?: boolean | undefined;
 				/**
@@ -18325,7 +16681,6 @@ export type MeetingPollGetStatus200 = {
 				 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 				 * * For `matching` polls, you can only provide a maximum of 16 answers.
 				 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
@@ -18336,7 +16691,6 @@ export type MeetingPollGetStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				case_sensitive?: boolean | undefined;
 				/**
@@ -18345,26 +16699,22 @@ export type MeetingPollGetStatus200 = {
 				 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 				 * @maxLength 1024
 				 * @example How useful was this meeting?
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-				 * @type array | undefined
 				 */
 				prompts?:
 					| {
 							/**
 							 * @description The question prompt's title.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							prompt_question?: string | undefined;
 							/**
 							 * @description The question prompt's correct answers:
 							 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 							 * * For `rank_order` polls, you can only provide one correct answer.
-							 * @type array | undefined
 							 */
 							prompt_right_answers?: string[] | undefined;
 					  }[]
@@ -18374,7 +16724,6 @@ export type MeetingPollGetStatus200 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Extremely Likely
-				 * @type string | undefined
 				 */
 				rating_max_label?: string | undefined;
 				/**
@@ -18383,7 +16732,6 @@ export type MeetingPollGetStatus200 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @maximum 10
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				rating_max_value?: number | undefined;
 				/**
@@ -18391,7 +16739,6 @@ export type MeetingPollGetStatus200 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Not likely
-				 * @type string | undefined
 				 */
 				rating_min_label?: string | undefined;
 				/**
@@ -18400,14 +16747,12 @@ export type MeetingPollGetStatus200 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @minimum 0
 				 * @example 0
-				 * @type integer | undefined
 				 */
 				rating_min_value?: number | undefined;
 				/**
 				 * @description The poll question's correct answer(s). This field is required if the poll's `type` value is `3` (Quiz).
 				 *
 				 *  For `single` and `matching` polls, this field only accepts one answer.
-				 * @type array | undefined
 				 */
 				right_answers?: string[] | undefined;
 				/**
@@ -18418,7 +16763,6 @@ export type MeetingPollGetStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_as_dropdown?: boolean | undefined;
 				/**
@@ -18432,7 +16776,6 @@ export type MeetingPollGetStatus200 = {
 				 * * `fill_in_the_blank` - Fill in the blank.
 				 * * `rating_scale` - Rating scale.
 				 * @example single
-				 * @type string | undefined
 				 */
 				type?: MeetingPollGetStatus200QuestionsTypeEnumKey | undefined;
 		  }[]
@@ -18441,7 +16784,6 @@ export type MeetingPollGetStatus200 = {
 	 * @description The poll's title, up to 64 characters.
 	 * @maxLength 64
 	 * @example Learn something new
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 };
@@ -18479,13 +16821,11 @@ export type MeetingPollUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -18547,7 +16887,6 @@ export type MeetingPollUpdateRequestQuestionsTypeEnumKey =
 
 /**
  * @description The meeting poll.
- * @type object | undefined
  */
 export type MeetingPollUpdateBody =
 	| {
@@ -18557,7 +16896,6 @@ export type MeetingPollUpdateBody =
 			 * This value defaults to `false`.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			anonymous?: boolean | undefined;
 			/**
@@ -18568,12 +16906,10 @@ export type MeetingPollUpdateBody =
 			 *
 			 *  This value defaults to `1`.
 			 * @example 2
-			 * @type number | undefined
 			 */
 			poll_type?: MeetingPollUpdateRequestPollTypeEnumKey | undefined;
 			/**
 			 * @description The information about the poll's questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
@@ -18582,14 +16918,12 @@ export type MeetingPollUpdateBody =
 						 * * For `short_answer` polls, a maximum of 500 characters.
 						 * * For `long_answer` polls, a maximum of 2,000 characters.
 						 * @example 200
-						 * @type integer | undefined
 						 */
 						answer_max_character?: number | undefined;
 						/**
 						 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a one character minimum value.
 						 * @minimum 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						answer_min_character?: number | undefined;
 						/**
@@ -18602,7 +16936,6 @@ export type MeetingPollUpdateBody =
 						 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						answer_required?: boolean | undefined;
 						/**
@@ -18611,7 +16944,6 @@ export type MeetingPollUpdateBody =
 						 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 						 * * For `matching` polls, you can only provide a maximum of 16 answers.
 						 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
@@ -18622,7 +16954,6 @@ export type MeetingPollUpdateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						case_sensitive?: boolean | undefined;
 						/**
@@ -18631,26 +16962,22 @@ export type MeetingPollUpdateBody =
 						 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 						 * @maxLength 1024
 						 * @example How useful was this meeting?
-						 * @type string | undefined
 						 */
 						name?: string | undefined;
 						/**
 						 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You must provide a minimum of two prompts, up to a maximum of 10 prompts.
-						 * @type array | undefined
 						 */
 						prompts?:
 							| {
 									/**
 									 * @description The question prompt's title.
 									 * @example How are you?
-									 * @type string | undefined
 									 */
 									prompt_question?: string | undefined;
 									/**
 									 * @description The question prompt's correct answers:
 									 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 									 * * For `rank_order` polls, you can only provide one correct answer.
-									 * @type array | undefined
 									 */
 									prompt_right_answers?: string[] | undefined;
 							  }[]
@@ -18660,7 +16987,6 @@ export type MeetingPollUpdateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Extremely Likely
-						 * @type string | undefined
 						 */
 						rating_max_label?: string | undefined;
 						/**
@@ -18669,7 +16995,6 @@ export type MeetingPollUpdateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @maximum 10
 						 * @example 4
-						 * @type integer | undefined
 						 */
 						rating_max_value?: number | undefined;
 						/**
@@ -18677,7 +17002,6 @@ export type MeetingPollUpdateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Not likely
-						 * @type string | undefined
 						 */
 						rating_min_label?: string | undefined;
 						/**
@@ -18686,14 +17010,12 @@ export type MeetingPollUpdateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @minimum 0
 						 * @example 0
-						 * @type integer | undefined
 						 */
 						rating_min_value?: number | undefined;
 						/**
 						 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 						 *
 						 *  For `single` and `matching` polls, this field only accepts one answer.
-						 * @type array | undefined
 						 */
 						right_answers?: string[] | undefined;
 						/**
@@ -18704,7 +17026,6 @@ export type MeetingPollUpdateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_as_dropdown?: boolean | undefined;
 						/**
@@ -18718,7 +17039,6 @@ export type MeetingPollUpdateBody =
 						 * * `fill_in_the_blank` - Fill in the blank.
 						 * * `rating_scale` - Rating scale.
 						 * @example single
-						 * @type string | undefined
 						 */
 						type?: MeetingPollUpdateRequestQuestionsTypeEnumKey | undefined;
 				  }[]
@@ -18727,7 +17047,6 @@ export type MeetingPollUpdateBody =
 			 * @description The poll's title, up to 64 characters.
 			 * @maxLength 64
 			 * @example Learn something new
-			 * @type string | undefined
 			 */
 			title?: string | undefined;
 	  }
@@ -18760,13 +17079,11 @@ export type MeetingPollDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 	/**
 	 * @description The poll ID
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -18803,7 +17120,6 @@ export type ListPastMeetingPollsPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -18814,7 +17130,6 @@ export type ListPastMeetingPollsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 93398114182
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	questions?:
@@ -18822,13 +17137,11 @@ export type ListPastMeetingPollsStatus200 = {
 				/**
 				 * @description Email address of the user who submitted answers to the poll. If the user is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description Name of the user who submitted answers to the poll. If `anonymous` option is enabled for a poll, the participant's polling information will be kept anonymous and the value of `name` field will be `Anonymous Attendee`.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				question_details?:
@@ -18836,7 +17149,6 @@ export type ListPastMeetingPollsStatus200 = {
 							/**
 							 * @description Answer submitted by the user.
 							 * @example Good
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
@@ -18844,19 +17156,16 @@ export type ListPastMeetingPollsStatus200 = {
 							 *
 							 * Format: `date-time`
 							 * @example 2022-03-26T05:37:59Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 							/**
 							 * @description Unique identifier of the poll.
 							 * @example QalIoKWLTJehBJ8e1xRrbQ
-							 * @type string | undefined
 							 */
 							polling_id?: string | undefined;
 							/**
 							 * @description Question asked during the poll.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -18868,13 +17177,11 @@ export type ListPastMeetingPollsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T05:37:59Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Meeting UUID.
 	 * @example Vg8IdgluR5WDeWIkpJlElQ==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -18907,7 +17214,6 @@ export type ReportSignInSignOutActivitiesQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2019-09-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -18915,19 +17221,16 @@ export type ReportSignInSignOutActivitiesQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2019-09-20
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The number of records to be returned within a single API call
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Next page token is used to paginate through large result sets
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -18942,19 +17245,16 @@ export type ReportSignInSignOutActivitiesStatus200ActivityLogsTypeEnumKey =
 
 /**
  * @description Report object
- * @type object
  */
 export type ReportSignInSignOutActivitiesStatus200 = {
 	/**
 	 * @description Array of activity logs.
-	 * @type array | undefined
 	 */
 	activity_logs?:
 		| {
 				/**
 				 * @description The client interface type using which the activity was performed.
 				 * @example Browser
-				 * @type string | undefined
 				 */
 				client_type?: string | undefined;
 				/**
@@ -18962,13 +17262,11 @@ export type ReportSignInSignOutActivitiesStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The IP address of the user's device.
 				 * @example 192.0.2.1
-				 * @type string | undefined
 				 */
 				ip_address?: string | undefined;
 				/**
@@ -18976,7 +17274,6 @@ export type ReportSignInSignOutActivitiesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-09-15T19:13:41Z
-				 * @type string | undefined
 				 */
 				time?: string | undefined;
 				/**
@@ -18984,13 +17281,11 @@ export type ReportSignInSignOutActivitiesStatus200 = {
 				 * * `Sign in` &mdash; Sign in activity by user.
 				 * * `Sign out` &mdash; Sign out activity by user.
 				 * @example Sign out
-				 * @type string | undefined
 				 */
 				type?: ReportSignInSignOutActivitiesStatus200ActivityLogsTypeEnumKey | undefined;
 				/**
 				 * @description Zoom client version of the user.
 				 * @example 5.9.1.2581
-				 * @type string | undefined
 				 */
 				version?: string | undefined;
 		  }[]
@@ -18998,25 +17293,21 @@ export type ReportSignInSignOutActivitiesStatus200 = {
 	/**
 	 * @description Start date from which you want the activity logs report to be generated.
 	 * @example 2019-09-01T00:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned with a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description End date until which you want the activity logs report to be generated
 	 * @example 2019-09-20T00:00:00Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -19059,7 +17350,6 @@ export type GetBillingReportStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2022-03-25
-				 * @type string | undefined
 				 */
 				end_date?: string | undefined;
 				/**
@@ -19067,7 +17357,6 @@ export type GetBillingReportStatus200 = {
 				 *
 				 * You can also use this ID to export a CSV file of the billing report from this URL: `https://zoom.us/account/report/billing/export?id={id}`.
 				 * @example indfhgfhfho
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -19075,19 +17364,16 @@ export type GetBillingReportStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2022-03-25
-				 * @type string | undefined
 				 */
 				start_date?: string | undefined;
 				/**
 				 * @description Total tax amount for this billing period.
 				 * @example 456
-				 * @type string | undefined
 				 */
 				tax_amount?: string | undefined;
 				/**
 				 * @description Total billing amount for this billing period.
 				 * @example 456
-				 * @type string | undefined
 				 */
 				total_amount?: string | undefined;
 				/**
@@ -19096,7 +17382,6 @@ export type GetBillingReportStatus200 = {
 				 * `0` - Detailed Billing Reports
 				 * `1` - Custom Billing Reports
 				 * @example 1
-				 * @type number | undefined
 				 */
 				type?: GetBillingReportStatus200BillingReportsTypeEnumKey | undefined;
 		  }[]
@@ -19104,7 +17389,6 @@ export type GetBillingReportStatus200 = {
 	/**
 	 * @description Currency of the billed amount.
 	 * @example USD
-	 * @type string | undefined
 	 */
 	currency?: string | undefined;
 };
@@ -19137,7 +17421,6 @@ export type GetBillingInvoicesReportsQuery = {
 	 *
 	 *
 	 * @example indfhgfhfho
-	 * @type string
 	 */
 	billing_id: string;
 };
@@ -19146,7 +17429,6 @@ export type GetBillingInvoicesReportsStatus200 = {
 	/**
 	 * @description Currency of the billed amount in the invoice.
 	 * @example USD
-	 * @type string | undefined
 	 */
 	currency?: string | undefined;
 	invoices?:
@@ -19156,25 +17438,21 @@ export type GetBillingInvoicesReportsStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2022-03-25
-				 * @type string | undefined
 				 */
 				end_date?: string | undefined;
 				/**
 				 * @description Name of the invoice.
 				 * @example Audio Conferencing Options
-				 * @type string | undefined
 				 */
 				invoice_charge_name?: string | undefined;
 				/**
 				 * @description Invoice number
 				 * @example 3
-				 * @type string | undefined
 				 */
 				invoice_number?: string | undefined;
 				/**
 				 * @description Number of licenses bought.
 				 * @example 45
-				 * @type integer | undefined
 				 */
 				quantity?: number | undefined;
 				/**
@@ -19182,19 +17460,16 @@ export type GetBillingInvoicesReportsStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2022-03-25
-				 * @type string | undefined
 				 */
 				start_date?: string | undefined;
 				/**
 				 * @description Tax amount in the invoice.
 				 * @example 34
-				 * @type string | undefined
 				 */
 				tax_amount?: string | undefined;
 				/**
 				 * @description Total billed amount in the invoice.
 				 * @example 45
-				 * @type string | undefined
 				 */
 				total_amount?: string | undefined;
 		  }[]
@@ -19232,7 +17507,6 @@ export type ReportCloudRecordingQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -19240,7 +17514,6 @@ export type ReportCloudRecordingQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -19248,7 +17521,6 @@ export type ReportCloudRecordingQuery = {
 	 *
 	 *  **Note:** The API response will only contain users who are members of the queried group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 };
@@ -19259,7 +17531,6 @@ export type ReportCloudRecordingStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2021-12-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -19267,13 +17538,11 @@ export type ReportCloudRecordingStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2021-12-30
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 } & {
 	/**
 	 * @description Array of cloud usage objects
-	 * @type array | undefined
 	 */
 	cloud_recording_storage?:
 		| {
@@ -19282,25 +17551,21 @@ export type ReportCloudRecordingStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2021-12-05
-				 * @type string | undefined
 				 */
 				date?: string | undefined;
 				/**
 				 * @description Free storage
 				 * @example Unlimited
-				 * @type string | undefined
 				 */
 				free_usage?: string | undefined;
 				/**
 				 * @description Paid storage
 				 * @example 3 TB
-				 * @type string | undefined
 				 */
 				plan_usage?: string | undefined;
 				/**
 				 * @description Storage used on the date
 				 * @example 3 MB
-				 * @type string | undefined
 				 */
 				usage?: string | undefined;
 		  }[]
@@ -19333,13 +17598,11 @@ export type ReportDailyQuery = {
 	/**
 	 * @description Year for this report
 	 * @example 2022
-	 * @type integer | undefined
 	 */
 	year?: number | undefined;
 	/**
 	 * @description Month for this report
 	 * @example 3
-	 * @type integer | undefined
 	 */
 	month?: number | undefined;
 	/**
@@ -19347,7 +17610,6 @@ export type ReportDailyQuery = {
 	 *
 	 *  **Note:** The API response will only contain users who are members of the queried group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 };
@@ -19355,7 +17617,6 @@ export type ReportDailyQuery = {
 export type ReportDailyStatus200 = {
 	/**
 	 * @description Array of date objects.
-	 * @type array | undefined
 	 */
 	dates?:
 		| {
@@ -19364,31 +17625,26 @@ export type ReportDailyStatus200 = {
 				 *
 				 * Format: `date`
 				 * @example 2022-03-01
-				 * @type string | undefined
 				 */
 				date?: string | undefined;
 				/**
 				 * @description Number of meeting minutes on this date.
 				 * @example 34
-				 * @type integer | undefined
 				 */
 				meeting_minutes?: number | undefined;
 				/**
 				 * @description Number of meetings on this date.
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				meetings?: number | undefined;
 				/**
 				 * @description Number of new users on this date.
 				 * @example 3
-				 * @type integer | undefined
 				 */
 				new_users?: number | undefined;
 				/**
 				 * @description Number of participants on this date.
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				participants?: number | undefined;
 		  }[]
@@ -19396,13 +17652,11 @@ export type ReportDailyStatus200 = {
 	/**
 	 * @description Month for this report.
 	 * @example 3
-	 * @type integer | undefined
 	 */
 	month?: number | undefined;
 	/**
 	 * @description Year for this report.
 	 * @example 2022
-	 * @type integer | undefined
 	 */
 	year?: number | undefined;
 };
@@ -19429,7 +17683,7 @@ export type ReportDailyResponses = {
  */
 export type ReportDailyResponse = ReportDailyStatus200;
 
-export const getdisclaimerreportDisclaimerType = {
+export const getdisclaimerreportDisclaimerTypeEnum = {
 	login: "login",
 	joinMeeting: "joinMeeting",
 	recording: "recording",
@@ -19457,50 +17711,43 @@ export const getdisclaimerreportDisclaimerType = {
 	all: "all",
 } as const;
 
-export type GetdisclaimerreportDisclaimerTypeKey =
-	(typeof getdisclaimerreportDisclaimerType)[keyof typeof getdisclaimerreportDisclaimerType];
+export type GetdisclaimerreportDisclaimerTypeEnumKey =
+	(typeof getdisclaimerreportDisclaimerTypeEnum)[keyof typeof getdisclaimerreportDisclaimerTypeEnum];
 
 export type GetdisclaimerreportQuery = {
 	/**
 	 * @description The start date in `yyyy-MM-dd` format. The date range defined by the `from` and `to` parameters should only be one month, as the report includes only one month's worth of data at once. It is the date range in which the disclaimer was generated.
 	 * @example 2026-01-15
-	 * @type string
 	 */
 	from: string;
 	/**
 	 * @description The end date in `yyyy-MM-dd` format.
 	 * @example 2026-01-16
-	 * @type string
 	 */
 	to: string;
 	/**
 	 * @description The user email or meeting number
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	search_value?: string | undefined;
 	/**
 	 * @description The disclaimer type.
 	 * @example AICompanion
-	 * @type string | undefined
 	 */
-	disclaimer_type?: GetdisclaimerreportDisclaimerTypeKey | undefined;
+	disclaimer_type?: GetdisclaimerreportDisclaimerTypeEnumKey | undefined;
 	/**
 	 * @description The user's group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 	/**
 	 * @description The number of records returned in a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -19518,14 +17765,12 @@ export type GetdisclaimerreportStatus200DisclaimerRecordsDisclaimerStatusEnumKey
 export type GetdisclaimerreportStatus200 = {
 	/**
 	 * @description Array of disclaimer records.
-	 * @type array | undefined
 	 */
 	disclaimer_records?:
 		| {
 				/**
 				 * @description The disclaimer status.
 				 * @example Agree
-				 * @type string | undefined
 				 */
 				disclaimer_status?:
 					| GetdisclaimerreportStatus200DisclaimerRecordsDisclaimerStatusEnumKey
@@ -19533,13 +17778,11 @@ export type GetdisclaimerreportStatus200 = {
 				/**
 				 * @description The disclaimer's generated time.
 				 * @example 2026-01-15T10:17:35Z
-				 * @type string | undefined
 				 */
 				time?: string | undefined;
 				/**
 				 * @description The disclaimer type.
 				 * @example AI Companion
-				 * @type string | undefined
 				 */
 				disclaimer_type?: string | undefined;
 				/**
@@ -19550,7 +17793,6 @@ export type GetdisclaimerreportStatus200 = {
 				 * - The user is guest. That is the `is_guest` is *true*. The user email will be empty.
 				 * -  The meeting is Zoom Event. That is the `is_zoom_event` is *true*. The user email will be masked.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
@@ -19558,42 +17800,35 @@ export type GetdisclaimerreportStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 93201235621
-				 * @type integer | undefined
 				 */
 				meeting_number?: number | undefined;
 				/**
 				 * @description The disclaimer's meeting ID.
 				 * @example gm8s9L+PTEC+FG3sFbd1Cw==
-				 * @type string | undefined
 				 */
 				meeting_id?: string | undefined;
 				/**
 				 * @description User login client types. When the user is a guest, the client type is empty.
 				 * @example iphone
-				 * @type string | undefined
 				 */
 				client_type?: string | undefined;
 				/**
 				 * @description Whether the meeting is a Zoom Event.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				is_zoom_event?: boolean | undefined;
 				/**
 				 * @description Whether the user is a guest.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_guest?: boolean | undefined;
 				/**
 				 * @description The user's group IDs.
-				 * @type array | undefined
 				 */
 				group_ids?: string[] | undefined;
 				/**
 				 * @description The disclaimer's user name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				display_name?: string | undefined;
 		  }[]
@@ -19601,13 +17836,11 @@ export type GetdisclaimerreportStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned in a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 };
@@ -19640,24 +17873,24 @@ export type GetdisclaimerreportResponses = {
  */
 export type GetdisclaimerreportResponse = GetdisclaimerreportStatus200;
 
-export const gethistorymeetingandwebinarlistDateType = {
+export const gethistorymeetingandwebinarlistDateTypeEnum = {
 	start_time: "start_time",
 	end_time: "end_time",
 } as const;
 
-export type GethistorymeetingandwebinarlistDateTypeKey =
-	(typeof gethistorymeetingandwebinarlistDateType)[keyof typeof gethistorymeetingandwebinarlistDateType];
+export type GethistorymeetingandwebinarlistDateTypeEnumKey =
+	(typeof gethistorymeetingandwebinarlistDateTypeEnum)[keyof typeof gethistorymeetingandwebinarlistDateTypeEnum];
 
-export const gethistorymeetingandwebinarlistMeetingType = {
+export const gethistorymeetingandwebinarlistMeetingTypeEnum = {
 	meeting: "meeting",
 	webinar: "webinar",
 	all: "all",
 } as const;
 
-export type GethistorymeetingandwebinarlistMeetingTypeKey =
-	(typeof gethistorymeetingandwebinarlistMeetingType)[keyof typeof gethistorymeetingandwebinarlistMeetingType];
+export type GethistorymeetingandwebinarlistMeetingTypeEnumKey =
+	(typeof gethistorymeetingandwebinarlistMeetingTypeEnum)[keyof typeof gethistorymeetingandwebinarlistMeetingTypeEnum];
 
-export const gethistorymeetingandwebinarlistReportType = {
+export const gethistorymeetingandwebinarlistReportTypeEnum = {
 	all: "all",
 	poll: "poll",
 	survey: "survey",
@@ -19666,10 +17899,10 @@ export const gethistorymeetingandwebinarlistReportType = {
 	reaction: "reaction",
 } as const;
 
-export type GethistorymeetingandwebinarlistReportTypeKey =
-	(typeof gethistorymeetingandwebinarlistReportType)[keyof typeof gethistorymeetingandwebinarlistReportType];
+export type GethistorymeetingandwebinarlistReportTypeEnumKey =
+	(typeof gethistorymeetingandwebinarlistReportTypeEnum)[keyof typeof gethistorymeetingandwebinarlistReportTypeEnum];
 
-export const gethistorymeetingandwebinarlistMeetingFeature = {
+export const gethistorymeetingandwebinarlistMeetingFeatureEnum = {
 	screen_sharing: "screen_sharing",
 	video_on: "video_on",
 	remote_control: "remote_control",
@@ -19708,20 +17941,18 @@ export const gethistorymeetingandwebinarlistMeetingFeature = {
 	color_themes: "color_themes",
 } as const;
 
-export type GethistorymeetingandwebinarlistMeetingFeatureKey =
-	(typeof gethistorymeetingandwebinarlistMeetingFeature)[keyof typeof gethistorymeetingandwebinarlistMeetingFeature];
+export type GethistorymeetingandwebinarlistMeetingFeatureEnumKey =
+	(typeof gethistorymeetingandwebinarlistMeetingFeatureEnum)[keyof typeof gethistorymeetingandwebinarlistMeetingFeatureEnum];
 
 export type GethistorymeetingandwebinarlistQuery = {
 	/**
 	 * @description The start date in `yyyy-mm-dd` format. The date range defined by the `from` and `to` parameters should only be one month, as the report includes only one month worth of data at once.
 	 * @example 2024-12-23
-	 * @type string
 	 */
 	from: string;
 	/**
 	 * @description The end date in `yyyy-mm-dd` format.
 	 * @example 2024-12-24
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -19731,18 +17962,16 @@ export type GethistorymeetingandwebinarlistQuery = {
 	 *
 	 * This value defaults to `start_time`.
 	 * @example end_time
-	 * @type string | undefined
 	 */
-	date_type?: GethistorymeetingandwebinarlistDateTypeKey | undefined;
+	date_type?: GethistorymeetingandwebinarlistDateTypeEnumKey | undefined;
 	/**
 	 * @description The meeting type to query.
 	 * - `all` - rerturn meetings and webinars
 	 * - `meeting` - only return meetings
 	 * - `webinar` - only return webinars
 	 * @example meeting
-	 * @type string | undefined
 	 */
-	meeting_type?: GethistorymeetingandwebinarlistMeetingTypeKey | undefined;
+	meeting_type?: GethistorymeetingandwebinarlistMeetingTypeEnumKey | undefined;
 	/**
 	 * @description Query meetings that have this type of report.
 	 * - `all` - all meetings
@@ -19752,25 +17981,21 @@ export type GethistorymeetingandwebinarlistQuery = {
 	 * - `resource` - meetings with resource link data
 	 * - `reaction` - meetings with reaction data
 	 * @example poll
-	 * @type string | undefined
 	 */
-	report_type?: GethistorymeetingandwebinarlistReportTypeKey | undefined;
+	report_type?: GethistorymeetingandwebinarlistReportTypeEnumKey | undefined;
 	/**
 	 * @description The keywords of meeting topic or meeting ID.
 	 * @example my meeting
-	 * @type string | undefined
 	 */
 	search_key?: string | undefined;
 	/**
 	 * @description The number of records to be returned within a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -19778,15 +18003,13 @@ export type GethistorymeetingandwebinarlistQuery = {
 	 *
 	 *  **Note:** The API response will only contain users who are members of the queried group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 	/**
 	 * @description The meeting features to query and return history meetings that use one or more of these features. To provide multiple values, separate them with commas, like `meeting_summary,meeting_questions`
 	 * @example meeting_summary
-	 * @type string | undefined
 	 */
-	meeting_feature?: GethistorymeetingandwebinarlistMeetingFeatureKey | undefined;
+	meeting_feature?: GethistorymeetingandwebinarlistMeetingFeatureEnumKey | undefined;
 };
 
 export const gethistorymeetingandwebinarlistStatus200HistoryMeetingsTypeEnum = {
@@ -19801,25 +18024,21 @@ export type GethistorymeetingandwebinarlistStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned with a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Array of history meetings.
-	 * @type array | undefined
 	 */
 	history_meetings?:
 		| {
 				/**
 				 * @description The meeting unique universal identifier (UUID). Double encode your UUID when using it for API calls if the UUID begins with a '/'or contains '//' in it.
 				 * @example gm8s9L+PTEC+FG3sFbd1Cw==
-				 * @type string | undefined
 				 */
 				meeting_uuid?: string | undefined;
 				/**
@@ -19827,73 +18046,61 @@ export type GethistorymeetingandwebinarlistStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 93201235621
-				 * @type integer | undefined
 				 */
 				meeting_id?: number | undefined;
 				/**
 				 * @description The meeting type, either Meeting or Webinar.
 				 * @example Meeting
-				 * @type string | undefined
 				 */
 				type?: GethistorymeetingandwebinarlistStatus200HistoryMeetingsTypeEnumKey | undefined;
 				/**
 				 * @description The host's display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				host_display_name?: string | undefined;
 				/**
 				 * @description The host's email address.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				host_email?: string | undefined;
 				/**
 				 * @description The meeting's start date and time.
 				 * @example 2024-12-23T07:09:03Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description The meeting's end date and time.
 				 * @example 2024-12-23T08:09:03Z
-				 * @type string | undefined
 				 */
 				end_time?: string | undefined;
 				/**
 				 * @description The meeting's topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
 				 * @description The number of meeting participants.
 				 * @example 5
-				 * @type integer | undefined
 				 */
 				participants?: number | undefined;
 				/**
 				 * @description The meeting's duration, in minutes.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description The total duration of all participants, in minutes.
 				 * @example 83
-				 * @type integer | undefined
 				 */
 				total_participant_minutes?: number | undefined;
 				/**
 				 * @description The host's department.
 				 * @example Developers
-				 * @type string | undefined
 				 */
 				department?: string | undefined;
 				/**
 				 * @description The host's groups
 				 * @example group_01
-				 * @type array | undefined
 				 */
 				group?: string[] | undefined;
 				/**
@@ -19901,293 +18108,245 @@ export type GethistorymeetingandwebinarlistStatus200 = {
 				 * * If the meeting was created via an OAuth app, this field returns the OAuth app's name.
 				 * * If the meeting was created via JWT or the Zoom Web Portal, this returns the `Zoom` value.
 				 * @example Zoom
-				 * @type string | undefined
 				 */
 				source?: string | undefined;
 				/**
 				 * @description This value shows how many people viewed the webinar on their computer. It does not include panelists or attendees who only listened by phone. Viewers who joined the meeting multiple times or from multiple devices are counted only once.
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				unique_viewers?: number | undefined;
 				/**
 				 * @description The maximum number of online viewers at the same time during the webinar, excluding panelists.
 				 * @example 3
-				 * @type integer | undefined
 				 */
 				max_concurrent_views?: number | undefined;
 				/**
 				 * @description The meeting's create date and time.
 				 * @example 2024-12-23T06:09:03Z
-				 * @type string | undefined
 				 */
 				create_time?: string | undefined;
 				/**
 				 * @description The custom attributes that the host is assigned
-				 * @type array | undefined
 				 */
 				custom_fields?:
 					| {
 							/**
 							 * @description The custom attribute's name.
 							 * @example attribute 1
-							 * @type string | undefined
 							 */
 							key?: string | undefined;
 							/**
 							 * @description The custom attribute's value.
 							 * @example test
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
 					| undefined;
 				/**
 				 * @description The tracking fields and values assigned to the meeting.
-				 * @type array | undefined
 				 */
 				tracking_fields?:
 					| {
 							/**
 							 * @description The label of the tracking field.
 							 * @example Meeting purpose.
-							 * @type string | undefined
 							 */
 							field?: string | undefined;
 							/**
 							 * @description The value of the tracking field.
 							 * @example Support
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
 					| undefined;
 				/**
 				 * @description Features used in the meeting.
-				 * @type object | undefined
 				 */
 				feature_used?:
 					| {
 							/**
 							 * @description Whether the screen was shared in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							screen_sharing?: boolean | undefined;
 							/**
 							 * @description Whether the video was on in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							video_on?: boolean | undefined;
 							/**
 							 * @description Whether to use remote control in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							remote_control?: boolean | undefined;
 							/**
 							 * @description Whether closed caption was enabled in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							closed_caption?: boolean | undefined;
 							/**
 							 * @description Whether breakout room was enabled in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							breakout_room?: boolean | undefined;
 							/**
 							 * @description Whether language translation was used in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							language_interpretation?: boolean | undefined;
 							/**
 							 * @description Whether anyone has joined the meeting by telephone.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							telephone_usage?: boolean | undefined;
 							/**
 							 * @description Whether anyone in the meeting has sent a message in the meeting chat.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							in_meeting_chat?: boolean | undefined;
 							/**
 							 * @description Whether the meeting has poll data.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							poll?: boolean | undefined;
 							/**
 							 * @description Whether anyone has joined the meeting by Zoom Room.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							join_by_room?: boolean | undefined;
 							/**
 							 * @description Whether to open the waiting room for the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							waiting_room?: boolean | undefined;
 							/**
 							 * @description Whether live transcription was turned on.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							live_transcription?: boolean | undefined;
 							/**
 							 * @description Whether anyone sent an emoticon.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							reaction?: boolean | undefined;
 							/**
 							 * @description Whether the Zoom app was used in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							zoom_apps?: boolean | undefined;
 							/**
 							 * @description Whether annotation was used in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							annotation?: boolean | undefined;
 							/**
 							 * @description Whether anyone has raised hand in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							raise_hand?: boolean | undefined;
 							/**
 							 * @description Whether anyone used a virtual background in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							virtual_background?: boolean | undefined;
 							/**
 							 * @description Whether a whiteboard was used in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							whiteboard?: boolean | undefined;
 							/**
 							 * @description Whether immersive scene was enabled in then meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							immersive_scene?: boolean | undefined;
 							/**
 							 * @description Whether anyone used an avatar in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							avatar?: boolean | undefined;
 							/**
 							 * @description Whether anyone switched the meeting to their mobile phone.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							switch_to_mobile?: boolean | undefined;
 							/**
 							 * @description Whether anyone sent files in the meeting chat.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							file_sharing?: boolean | undefined;
 							/**
 							 * @description Whether the meeting summary was enabled.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							meeting_summary?: boolean | undefined;
 							/**
 							 * @description Whether the meeting questions was enabled.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							meeting_questions?: boolean | undefined;
 							/**
 							 * @description Whether to record the meeting to the local computer.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							record_to_computer?: boolean | undefined;
 							/**
 							 * @description Whether to record the meeting to the cloud.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							record_to_cloud?: boolean | undefined;
 							/**
 							 * @description Whether live translation was used in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							live_translation?: boolean | undefined;
 							/**
 							 * @description Whether registration was enabled for the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							registration?: boolean | undefined;
 							/**
 							 * @description Whether smart recording was enabled for the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							smart_recording?: boolean | undefined;
 							/**
 							 * @description Whether anyone used the multi-speaker view in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							multi_speaker?: boolean | undefined;
 							/**
 							 * @description Whether host set wallpaper in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							meeting_wallpaper?: boolean | undefined;
 							/**
 							 * @description Whether anyone used the GenAI virtual background in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							gen_ai_virtual_background?: boolean | undefined;
 							/**
 							 * @description Whether multi-share was used in the meeting
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							multi_share?: boolean | undefined;
 							/**
 							 * @description Whether anyone shared the document in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							document_collaboration?: boolean | undefined;
 							/**
 							 * @description Whether anyone used portrait lighting in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							portrait_lighting?: boolean | undefined;
 							/**
 							 * @description Whether anyone used personalized audio isolation in the meeting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							personalized_audio_isolation?: boolean | undefined;
 							/**
 							 * @description Whether anyone used color themes in the meeting.
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							color_themes?: boolean | undefined;
 					  }
@@ -20224,7 +18383,7 @@ export type GethistorymeetingandwebinarlistResponses = {
  */
 export type GethistorymeetingandwebinarlistResponse = GethistorymeetingandwebinarlistStatus200;
 
-export const reportMeetingactivitylogsActivityType = {
+export const reportMeetingactivitylogsActivityTypeEnum = {
 	"All Activities": "All Activities",
 	"Meeting Created": "Meeting Created",
 	"Meeting Started": "Meeting Started",
@@ -20235,8 +18394,8 @@ export const reportMeetingactivitylogsActivityType = {
 	"Meeting Ended": "Meeting Ended",
 } as const;
 
-export type ReportMeetingactivitylogsActivityTypeKey =
-	(typeof reportMeetingactivitylogsActivityType)[keyof typeof reportMeetingactivitylogsActivityType];
+export type ReportMeetingactivitylogsActivityTypeEnumKey =
+	(typeof reportMeetingactivitylogsActivityTypeEnum)[keyof typeof reportMeetingactivitylogsActivityTypeEnum];
 
 export type ReportMeetingactivitylogsQuery = {
 	/**
@@ -20244,7 +18403,6 @@ export type ReportMeetingactivitylogsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2024-03-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -20252,7 +18410,6 @@ export type ReportMeetingactivitylogsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2024-03-04
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -20260,25 +18417,21 @@ export type ReportMeetingactivitylogsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The meeting's number.
 	 * @example 4221901192
-	 * @type string | undefined
 	 */
 	meeting_number?: string | undefined;
 	/**
 	 * @description An operator's name or email.
 	 * @example Eileen
-	 * @type string | undefined
 	 */
 	search_key?: string | undefined;
 	/**
@@ -20293,44 +18446,37 @@ export type ReportMeetingactivitylogsQuery = {
 	 * 9 - Meeting ended.
 	 * @default 'All Activities'
 	 * @example All Activities
-	 * @type string
 	 */
-	activity_type: ReportMeetingactivitylogsActivityTypeKey;
+	activity_type: ReportMeetingactivitylogsActivityTypeEnumKey;
 };
 
 /**
  * @description Report object
- * @type object
  */
 export type ReportMeetingactivitylogsStatus200 = {
 	/**
 	 * @description Array of meeting activity logs.
-	 * @type array | undefined
 	 */
 	meeting_activity_logs?:
 		| {
 				/**
 				 * @description The meeting number.
 				 * @example 982 610 0285
-				 * @type string
 				 */
 				meeting_number: string;
 				/**
 				 * @description The operator's activity time.
 				 * @example 2024-03-21 07:09:03:216
-				 * @type string
 				 */
 				activity_time: string;
 				/**
 				 * @description The operator's display name.
 				 * @example Jill Chill
-				 * @type string
 				 */
 				operator: string;
 				/**
 				 * @description The operator's email.
 				 * @example jillchill@example.com
-				 * @type string
 				 */
 				operator_email: string;
 				/**
@@ -20344,13 +18490,11 @@ export type ReportMeetingactivitylogsStatus200 = {
 				 * 5 - In-meeting chat.
 				 * 9 - Meeting ended.
 				 * @example Meeting Started
-				 * @type string
 				 */
 				activity_category: string;
 				/**
 				 * @description The operator's activity detail.
 				 * @example Meeting Started
-				 * @type string
 				 */
 				activity_detail: string;
 		  }[]
@@ -20358,14 +18502,12 @@ export type ReportMeetingactivitylogsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example z5qFlq5cvH7C46k7PT7BQmpnW6izoOUWWt3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned with a single API call.
 	 * @default 30
 	 * @example 30
-	 * @type number | undefined
 	 */
 	page_size?: number | undefined;
 };
@@ -20403,7 +18545,6 @@ export type ReportMeetingDetailsPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API returns a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) the meeting UUID before making an API request.
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -20411,7 +18552,6 @@ export type ReportMeetingDetailsPath = {
 export type ReportMeetingDetailsStatus200 = {
 	/**
 	 * @description Custom keys and values assigned to the meeting.
-	 * @type array | undefined
 	 */
 	custom_keys?:
 		| {
@@ -20419,14 +18559,12 @@ export type ReportMeetingDetailsStatus200 = {
 				 * @description Custom key associated with the user.
 				 * @maxLength 64
 				 * @example Host Nation
-				 * @type string | undefined
 				 */
 				key?: string | undefined;
 				/**
 				 * @description Value of the custom key associated with the user.
 				 * @maxLength 256
 				 * @example US
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -20434,13 +18572,11 @@ export type ReportMeetingDetailsStatus200 = {
 	/**
 	 * @description Department of the host.
 	 * @example HR
-	 * @type string | undefined
 	 */
 	dept?: string | undefined;
 	/**
 	 * @description Meeting duration.
 	 * @example 2
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
@@ -20448,7 +18584,6 @@ export type ReportMeetingDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:42:22Z
-	 * @type string | undefined
 	 */
 	end_time?: string | undefined;
 	/**
@@ -20456,13 +18591,11 @@ export type ReportMeetingDetailsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 3927350525
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Number of meeting participants.
 	 * @example 2
-	 * @type integer | undefined
 	 */
 	participants_count?: number | undefined;
 	/**
@@ -20470,13 +18603,11 @@ export type ReportMeetingDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:40:46Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Meeting topic.
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
@@ -20484,25 +18615,21 @@ export type ReportMeetingDetailsStatus200 = {
 	 *
 	 * **total_minutes** = Total Meeting Attendance Minutes of A + Total Meeting Attendance Minutes of B
 	 * @example 3
-	 * @type integer | undefined
 	 */
 	total_minutes?: number | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description Tracking fields type.
 				 * @example Host Nation
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description Tracking fields value.
 				 * @example US
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -20510,25 +18637,21 @@ export type ReportMeetingDetailsStatus200 = {
 	/**
 	 * @description Meeting type.
 	 * @example 2
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description User email.
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	user_email?: string | undefined;
 	/**
 	 * @description User display name.
 	 * @example Jill Chill
-	 * @type string | undefined
 	 */
 	user_name?: string | undefined;
 	/**
 	 * @description Meeting UUID. Each meeting instance will generate its own UUID(i.e., after a meeting ends, a new UUID will be generated for the next instance of the meeting). [Double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a '/' or contains '//' in it.
 	 * @example iOTQZPmhTUq5a232ETb9eg==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -20564,7 +18687,6 @@ export type ReportMeetingParticipantsPath = {
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -20575,19 +18697,16 @@ export type ReportMeetingParticipantsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description Provide `registrant_id` as the value for this field if you would like to see the registrant ID attribute in the response of this API call. A registrant ID is a unique identifier of a [meeting registrant](/docs/api-reference/zoom-api/methods#operation/meetingRegistrants).
 	 * @example registrant_id
-	 * @type string | undefined
 	 */
 	include_fields?: "registrant_id" | undefined;
 };
@@ -20604,13 +18723,11 @@ export type ReportMeetingParticipantsStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -20618,19 +18735,16 @@ export type ReportMeetingParticipantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The number of all records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description Array of meeting participant objects.
-	 * @type array | undefined
 	 */
 	participants?:
 		| {
@@ -20638,19 +18752,16 @@ export type ReportMeetingParticipantsStatus200 = {
 				 * @description The participant's SDK identifier. This value can be alphanumeric, up to a maximum length of 35 characters.
 				 * @maxLength 35
 				 * @example 349589LkJyeW
-				 * @type string | undefined
 				 */
 				customer_key?: string | undefined;
 				/**
 				 * @description Participant duration, in seconds, calculated by subtracting the `leave_time` from the `join_time` for the `user_id`. If the participant leaves and rejoins the same meeting, they are assigned a different `user_id` and Zoom displays their new duration in a separate object. Because of this, the duration may not reflect the total time the user was in the meeting.
 				 * @example 259
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Indicates if failover happened during the meeting.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				failover?: boolean | undefined;
 				/**
@@ -20660,7 +18771,6 @@ export type ReportMeetingParticipantsStatus200 = {
 				 *
 				 * **Note:** Use the `participant_user_id` value instead of this value. We will remove this response in a future release.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -20668,7 +18778,6 @@ export type ReportMeetingParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T06:58:09Z
-				 * @type string | undefined
 				 */
 				join_time?: string | undefined;
 				/**
@@ -20676,7 +18785,6 @@ export type ReportMeetingParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-23T07:02:28Z
-				 * @type string | undefined
 				 */
 				leave_time?: string | undefined;
 				/**
@@ -20684,13 +18792,11 @@ export type ReportMeetingParticipantsStatus200 = {
 				 *
 				 * This returns an empty string value if the account calling the API is a BAA account.
 				 * @example example
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description Unique identifier of the registrant. This field is only returned if you entered &quot;registrant_id&quot; as the value of `include_fields` query parameter.
 				 * @example abcdefghij0-klmnopq23456
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 				/**
@@ -20698,7 +18804,6 @@ export type ReportMeetingParticipantsStatus200 = {
 				 * * `in_meeting` - In a meeting.
 				 * * `in_waiting_room` - In a waiting room.
 				 * @example in_meeting
-				 * @type string | undefined
 				 */
 				status?: ReportMeetingParticipantsStatus200ParticipantsStatusEnumKey | undefined;
 				/**
@@ -20706,19 +18811,16 @@ export type ReportMeetingParticipantsStatus200 = {
 				 *
 				 * If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](/docs/api-reference/using-zoom-apis#email-address) for details. This returns an empty string value if the account calling the API is a BAA account.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
 				 * @description Participant ID. This is a unique ID assigned to the participant joining a meeting and is valid for that meeting only.
 				 * @example 27423744
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
 				 * @description The [breakout room](https://support.zoom.us/hc/en-us/articles/206476313-Managing-breakout-rooms) ID. Each breakout room is assigned a unique ID.
 				 * @example 27423744
-				 * @type string | undefined
 				 */
 				bo_mtg_id?: string | undefined;
 				/**
@@ -20726,7 +18828,6 @@ export type ReportMeetingParticipantsStatus200 = {
 				 * * If the participant joins the meeting by logging into Zoom, this value is the `id` value in the [**Get a user**](/docs/api-reference/zoom-api/methods#operation/user) API response.
 				 * * If the participant joins the meeting **without** logging into Zoom, this returns an empty string value.
 				 * @example DYHrdpjrS3uaOf7dPkkg8w
-				 * @type string | undefined
 				 */
 				participant_user_id?: string | undefined;
 		  }[]
@@ -20773,13 +18874,11 @@ export type ReportMeetingPollsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 123456
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
@@ -20787,12 +18886,10 @@ export type ReportMeetingPollsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-02-01T12:34:12.66Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Information about the meeting questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -20801,55 +18898,46 @@ export type ReportMeetingPollsStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The participant's display name. If the **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's first name. If the **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `first_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill
-				 * @type string | undefined
 				 */
 				first_name?: string | undefined;
 				/**
 				 * @description The participant's last name. If the **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `last_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
 				 * @description Information about the user's questions and answers.
-				 * @type array | undefined
 				 */
 				question_details?:
 					| {
 							/**
 							 * @description The user's given answer.
 							 * @example I am wonderful.
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description The date and time at which the user answered the poll question.
 							 * @example 2022-02-01T12:37:12.660Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 							/**
 							 * @description The poll's ID.
 							 * @example 798fGJEWrA
-							 * @type string | undefined
 							 */
 							polling_id?: string | undefined;
 							/**
 							 * @description The poll question.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -20888,7 +18976,6 @@ export type ReportMeetingQAPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -20921,25 +19008,21 @@ export type ReportMeetingQAStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 245603123123
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Array of meeting question objects.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
 				/**
 				 * @description The user ID of the user who asked the question. This value returns blank for external users.
 				 * @example hyROrs0TRCSvwmadI7L13w
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
 				 * @description Participant's email. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchilll@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
@@ -20948,12 +19031,10 @@ export type ReportMeetingQAStatus200 = {
 				 *
 				 * If the anonymous [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Getting-Started-with-Question-Answer) option is enabled and if a participant submits the Q&amp;A without providing their name, the value of the `name` field is &quot;Anonymous Attendee&quot;.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description Array of questions from user.
-				 * @type array | undefined
 				 */
 				question_details?:
 					| {
@@ -20962,78 +19043,66 @@ export type ReportMeetingQAStatus200 = {
 							 * **Note:** All answers will be returned together and separated by semicolons. For more detailed answer information, please see the "answer_details" field.
 							 * @deprecated
 							 * @example fine
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description Asked question.
 							 * @example how are you
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 							/**
 							 * @description Question UUID.
 							 * @example zxU4wOwnlxs
-							 * @type string | undefined
 							 */
 							question_id?: string | undefined;
 							/**
 							 * @description Question create time.
 							 * @example 2022-03-15T07:48:00Z
-							 * @type string | undefined
 							 */
 							create_time?: string | undefined;
 							/**
 							 * @description Question status.
 							 * If not supported, the value will be `default`.
 							 * @example open
-							 * @type string | undefined
 							 */
 							question_status?:
 								| ReportMeetingQAStatus200QuestionsQuestionDetailsQuestionStatusEnumKey
 								| undefined;
 							/**
 							 * @description Array of answers from the user.
-							 * @type array | undefined
 							 */
 							answer_details?:
 								| {
 										/**
 										 * @description The user ID of the user who answered the question. This value returns blank for external users.
 										 * @example Cn_5wJ9mRNGyYOmpjVufBQ
-										 * @type string | undefined
 										 */
 										user_id?: string | undefined;
 										/**
 										 * @description User display name, including the host or participant.
 										 * @example Paul
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 										/**
 										 * @description Participant's email. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 										 * @example paul@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
 										 * @description The answer from host or the comment from participant.
 										 * @maxLength 1024
 										 * @example fine
-										 * @type string | undefined
 										 */
 										content?: string | undefined;
 										/**
 										 * @description Content submit time.
 										 * @example 2022-03-15T07:50:00Z
-										 * @type string | undefined
 										 */
 										create_time?: string | undefined;
 										/**
 										 * @description Type of answer.
 										 * @default 'default'
 										 * @example default
-										 * @type string | undefined
 										 */
 										type?:
 											| ReportMeetingQAStatus200QuestionsQuestionDetailsAnswerDetailsTypeEnumKey
@@ -21049,13 +19118,11 @@ export type ReportMeetingQAStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:40:46Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The meeting UUID. Each meeting instance will generate its own UUID - for example, after a meeting ends, a new UUID will be generated for the next instance of the meeting. Double-encode your UUID when using it for API calls if the UUID begins with a '/' or contains '//'.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -21090,7 +19157,6 @@ export type ReportMeetingSurveyPath = {
 	 * @description The meeting's ID or universally unique ID (UUID).
 	 * * If you provide a meeting ID, the API will return a response for the latest meeting instance.
 	 * * If you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -21101,13 +19167,11 @@ export type ReportMeetingSurveyStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 123456
-	 * @type integer | undefined
 	 */
 	meeting_id?: number | undefined;
 	/**
 	 * @description The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	meeting_uuid?: string | undefined;
 	/**
@@ -21115,24 +19179,20 @@ export type ReportMeetingSurveyStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-02-01T12:34:12.66Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The survey's ID
 	 * @example 8SFHRTGHAAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	survey_id?: string | undefined;
 	/**
 	 * @description The name of survey
 	 * @example Survey of this meeting
-	 * @type string | undefined
 	 */
 	survey_name?: string | undefined;
 	/**
 	 * @description Information about the survey questions and answers.
-	 * @type array | undefined
 	 */
 	survey_answers?:
 		| {
@@ -21141,55 +19201,46 @@ export type ReportMeetingSurveyStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The participant's display name. **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's first name. If the **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `first_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill
-				 * @type string | undefined
 				 */
 				first_name?: string | undefined;
 				/**
 				 * @description The participant's last name. If the **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `last_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
 				 * @description Information about the user's questions and answers.
-				 * @type array | undefined
 				 */
 				answer_details?:
 					| {
 							/**
 							 * @description The survey question.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 							/**
 							 * @description The question's ID
 							 * @example 798fGJEWrA
-							 * @type string | undefined
 							 */
 							question_id?: string | undefined;
 							/**
 							 * @description The user's given answer.
 							 * @example I am wonderful.
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description The date and time at which the user answered the survey question.
 							 * @example 2022-02-01T12:37:12.660Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 					  }[]
@@ -21223,7 +19274,7 @@ export type ReportMeetingSurveyResponses = {
  */
 export type ReportMeetingSurveyResponse = ReportMeetingSurveyStatus200;
 
-export const reportOperationLogsCategoryType = {
+export const reportOperationLogsCategoryTypeEnum = {
 	all: "all",
 	user: "user",
 	user_settings: "user_settings",
@@ -21238,8 +19289,8 @@ export const reportOperationLogsCategoryType = {
 	zoom_rooms: "zoom_rooms",
 } as const;
 
-export type ReportOperationLogsCategoryTypeKey =
-	(typeof reportOperationLogsCategoryType)[keyof typeof reportOperationLogsCategoryType];
+export type ReportOperationLogsCategoryTypeEnumKey =
+	(typeof reportOperationLogsCategoryTypeEnum)[keyof typeof reportOperationLogsCategoryTypeEnum];
 
 export type ReportOperationLogsQuery = {
 	/**
@@ -21247,7 +19298,6 @@ export type ReportOperationLogsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -21255,7 +19305,6 @@ export type ReportOperationLogsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -21263,13 +19312,11 @@ export type ReportOperationLogsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -21290,16 +19337,14 @@ export type ReportOperationLogsQuery = {
 	 *  `role`
 	 *  `zoom_rooms`
 	 * @example user
-	 * @type string | undefined
 	 */
-	category_type?: ReportOperationLogsCategoryTypeKey | undefined;
+	category_type?: ReportOperationLogsCategoryTypeEnumKey | undefined;
 };
 
 export type ReportOperationLogsStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of the available result list exceeds the page size. The expiration period is 15 minutes.
 	 * @example uBTK3NzNksdkuCUAQaFVFd86kyOr59zg4U2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -21307,38 +19352,32 @@ export type ReportOperationLogsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 } & {
 	/**
 	 * @description Array of operation log objects
-	 * @type array | undefined
 	 */
 	operation_logs?:
 		| {
 				/**
 				 * @description Action
 				 * @example delete
-				 * @type string | undefined
 				 */
 				action?: string | undefined;
 				/**
 				 * @description Category type
 				 * @example user
-				 * @type string | undefined
 				 */
 				category_type?: string | undefined;
 				/**
 				 * @description Operation detail
 				 * @example delete user - user2@example.com
-				 * @type string | undefined
 				 */
 				operation_detail?: string | undefined;
 				/**
 				 * @description The user who performed the operation.
 				 * @example admin@example.com
-				 * @type string | undefined
 				 */
 				operator?: string | undefined;
 				/**
@@ -21346,7 +19385,6 @@ export type ReportOperationLogsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-01-25T17:52:16Z
-				 * @type string | undefined
 				 */
 				time?: string | undefined;
 		  }[]
@@ -21379,25 +19417,21 @@ export type GetremotesupportreportQuery = {
 	/**
 	 * @description The start date in `yyyy-MM-dd` format. The date range defined by the `from` and `to` parameters should only be one month, as the report includes only one month's worth of data at once. It is the date range for remote support to start.
 	 * @example 2025-09-15
-	 * @type string
 	 */
 	from: string;
 	/**
 	 * @description The end date in `yyyy-MM-dd` format.
 	 * @example 2025-09-16
-	 * @type string
 	 */
 	to: string;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records to be returned within a single API call.
 	 * @example 30
-	 * @type string | undefined
 	 */
 	page_size?: string | undefined;
 };
@@ -21405,92 +19439,77 @@ export type GetremotesupportreportQuery = {
 export type GetremotesupportreportStatus200 = {
 	/**
 	 * @description Array of remote support logs.
-	 * @type array | undefined
 	 */
 	remote_support_logs?:
 		| {
 				/**
 				 * @description The meeting's start time.
 				 * @example 2025-09-15T13:20:12Z
-				 * @type string | undefined
 				 */
 				meeting_start_time?: string | undefined;
 				/**
 				 * @description The meeting's unique universal identifier (UUID). Double encode your UUID when using it for API calls if the UUID begins with a '/'or contains '//' in it.
 				 * @example gm8s9L+PTEC+FG3sFbd1Cw==
-				 * @type string | undefined
 				 */
 				meeting_uuid?: string | undefined;
 				/**
 				 * @description The meeting number.
 				 * @example 93201235621
-				 * @type integer | undefined
 				 */
 				meeting_number?: number | undefined;
 				/**
 				 * @description The meeting's topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
 				 * @description The meeting's host id.
 				 * @example FyOCGDLEShWSihPcupWHtA
-				 * @type string | undefined
 				 */
 				meeting_host_id?: string | undefined;
 				/**
 				 * @description The supporter's user name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				supporter_name?: string | undefined;
 				/**
 				 * @description The supporter's user email.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				supporter_email?: string | undefined;
 				/**
 				 * @description The supportee's user name.
 				 * @example Tom
-				 * @type string | undefined
 				 */
 				supportee_name?: string | undefined;
 				/**
 				 * @description The supportee's user email.
 				 * @example tom@example.com
-				 * @type string | undefined
 				 */
 				supportee_email?: string | undefined;
 				/**
 				 * @description The time to request remote support.
 				 * @example 2025-09-15T13:21:29Z
-				 * @type string | undefined
 				 */
 				request_time?: string | undefined;
 				/**
 				 * @description The waiting time for remote support from request to start, formatted in `hh:mm:ss`.
 				 * @example 01:28
-				 * @type string | undefined
 				 */
 				wait_time?: string | undefined;
 				/**
 				 * @description Remote support start time.
 				 * @example 2025-09-15T13:22:57Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Remote support end time
 				 * @example 2025-09-15T13:42:34Z
-				 * @type string | undefined
 				 */
 				end_time?: string | undefined;
 				/**
 				 * @description The duration of remote support, formatted in `hh:mm:ss`.
 				 * @example 19:37
-				 * @type string | undefined
 				 */
 				duration?: string | undefined;
 		  }[]
@@ -21498,13 +19517,11 @@ export type GetremotesupportreportStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of records returned with a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 };
@@ -21534,23 +19551,24 @@ export type GetremotesupportreportResponses = {
  */
 export type GetremotesupportreportResponse = GetremotesupportreportStatus200;
 
-export const reportTelephoneType = {
+export const reportTelephoneTypeEnum = {
 	"1": "1",
 	"2": "2",
 	"3": "3",
 } as const;
 
-export type ReportTelephoneTypeKey = (typeof reportTelephoneType)[keyof typeof reportTelephoneType];
+export type ReportTelephoneTypeEnumKey =
+	(typeof reportTelephoneTypeEnum)[keyof typeof reportTelephoneTypeEnum];
 
-export const reportTelephoneQueryDateType = {
+export const reportTelephoneQueryDateTypeEnum = {
 	start_time: "start_time",
 	end_time: "end_time",
 	meeting_start_time: "meeting_start_time",
 	meeting_end_time: "meeting_end_time",
 } as const;
 
-export type ReportTelephoneQueryDateTypeKey =
-	(typeof reportTelephoneQueryDateType)[keyof typeof reportTelephoneQueryDateType];
+export type ReportTelephoneQueryDateTypeEnumKey =
+	(typeof reportTelephoneQueryDateTypeEnum)[keyof typeof reportTelephoneQueryDateTypeEnum];
 
 export type ReportTelephoneQuery = {
 	/**
@@ -21561,9 +19579,8 @@ export type ReportTelephoneQuery = {
 	 * `3` - SIP Connected Audio
 	 * @default '1'
 	 * @example 3
-	 * @type string | undefined
 	 */
-	type?: ReportTelephoneTypeKey | undefined;
+	type?: ReportTelephoneTypeEnumKey | undefined;
 	/**
 	 * @description The type of date to query.
 	 * * `start_time` &mdash; Query by call start time.
@@ -21574,15 +19591,13 @@ export type ReportTelephoneQuery = {
 	 * This value defaults to `start_time`.
 	 * @default 'start_time'
 	 * @example start_time
-	 * @type string | undefined
 	 */
-	query_date_type?: ReportTelephoneQueryDateTypeKey | undefined;
+	query_date_type?: ReportTelephoneQueryDateTypeEnumKey | undefined;
 	/**
 	 * @description Start date in 'yyyy-mm-dd' format. The date range defined by the &quot;from&quot; and &quot;to&quot; parameters should only be one month as the report includes only one month worth of data at once.
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -21590,7 +19605,6 @@ export type ReportTelephoneQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -21598,7 +19612,6 @@ export type ReportTelephoneQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -21607,13 +19620,11 @@ export type ReportTelephoneQuery = {
 	 * This field is deprecated. Use the `next_page_token` query parameter for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -21638,25 +19649,21 @@ export type ReportTelephoneStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2019-06-20
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example w7587w4eiyfsudgk
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made. This field does **not** return if the `query_date_type` parameter is the `meeting_start_time` or `meeting_end_time` value.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
 	 * @description The number of records returned with a single API call.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -21664,44 +19671,37 @@ export type ReportTelephoneStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2019-07-20
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The total number of all the records available across pages. This field does **not** return if the `query_date_type` parameter is the `meeting_start_time` or `meeting_end_time` value.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description Array of telephony objects.
-	 * @type array | undefined
 	 */
 	telephony_usage?:
 		| {
 				/**
 				 * @description Caller's call-in number.
 				 * @example ZoomGW
-				 * @type string | undefined
 				 */
 				call_in_number?: string | undefined;
 				/**
 				 * @description Country name.
 				 * @example US
-				 * @type string | undefined
 				 */
 				country_name?: string | undefined;
 				/**
 				 * @description User department.
 				 * @example HR
-				 * @type string | undefined
 				 */
 				dept?: string | undefined;
 				/**
 				 * @description Call leg duration
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
@@ -21709,25 +19709,21 @@ export type ReportTelephoneStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-15T07:42:22Z
-				 * @type string | undefined
 				 */
 				end_time?: string | undefined;
 				/**
 				 * @description User email.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				host_email?: string | undefined;
 				/**
 				 * @description The user ID of the meeting host.
 				 * @example _Rn_hal7ToG5p0AWwIIsjQ
-				 * @type string | undefined
 				 */
 				host_id?: string | undefined;
 				/**
 				 * @description User display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				host_name?: string | undefined;
 				/**
@@ -21735,31 +19731,26 @@ export type ReportTelephoneStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 94908911701
-				 * @type integer | undefined
 				 */
 				meeting_id?: number | undefined;
 				/**
 				 * @description Meeting type.
 				 * @example Meeting
-				 * @type string | undefined
 				 */
 				meeting_type?: string | undefined;
 				/**
 				 * @description Toll-free telephone number.
 				 * @example +1 8243
-				 * @type string | undefined
 				 */
 				phone_number?: string | undefined;
 				/**
 				 * @description Calling rate for the telephone call.
 				 * @example 0.03
-				 * @type number | undefined
 				 */
 				rate?: number | undefined;
 				/**
 				 * @description The number that is signaled to Zoom.
 				 * @example +1 8243
-				 * @type string | undefined
 				 */
 				signaled_number?: string | undefined;
 				/**
@@ -21767,25 +19758,21 @@ export type ReportTelephoneStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-15T07:40:46Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Total cost (USD) for Call Out. Calculated as plan rate by duration.
 				 * @example 0.03
-				 * @type number | undefined
 				 */
 				total?: number | undefined;
 				/**
 				 * @description Call type.
 				 * @example call-out
-				 * @type string | undefined
 				 */
 				type?: ReportTelephoneStatus200TelephonyUsageTypeEnumKey | undefined;
 				/**
 				 * @description Meeting UUID.
 				 * @example 4444AAAiAAAAAiAiAiiAii==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 		  }[]
@@ -21820,14 +19807,14 @@ export type ReportTelephoneResponses = {
  */
 export type ReportTelephoneResponse = ReportTelephoneStatus200;
 
-export const reportUpcomingEventsType = {
+export const reportUpcomingEventsTypeEnum = {
 	meeting: "meeting",
 	webinar: "webinar",
 	all: "all",
 } as const;
 
-export type ReportUpcomingEventsTypeKey =
-	(typeof reportUpcomingEventsType)[keyof typeof reportUpcomingEventsType];
+export type ReportUpcomingEventsTypeEnumKey =
+	(typeof reportUpcomingEventsTypeEnum)[keyof typeof reportUpcomingEventsTypeEnum];
 
 export type ReportUpcomingEventsQuery = {
 	/**
@@ -21835,7 +19822,6 @@ export type ReportUpcomingEventsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -21843,7 +19829,6 @@ export type ReportUpcomingEventsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -21851,13 +19836,11 @@ export type ReportUpcomingEventsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -21869,15 +19852,13 @@ export type ReportUpcomingEventsQuery = {
 	 * This value defaults to `all`.
 	 * @default 'all'
 	 * @example meeting
-	 * @type string | undefined
 	 */
-	type?: ReportUpcomingEventsTypeKey | undefined;
+	type?: ReportUpcomingEventsTypeEnumKey | undefined;
 	/**
 	 * @description The group ID. To get a group ID, use the [**List groups**](/api-reference/zoom-api/methods#operation/groups) API.
 	 *
 	 *  **Note:** The API response will only contain meetings where the host is a member of the queried group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 };
@@ -21888,13 +19869,11 @@ export type ReportUpcomingEventsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-03-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token returns when the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -21902,7 +19881,6 @@ export type ReportUpcomingEventsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -21910,49 +19888,41 @@ export type ReportUpcomingEventsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-03-25
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description Information about the upcoming event.
-	 * @type array | undefined
 	 */
 	upcoming_events?:
 		| {
 				/**
 				 * @description The event host's department.
 				 * @example HR
-				 * @type string | undefined
 				 */
 				dept?: string | undefined;
 				/**
 				 * @description The event host's ID.
 				 * @example Or4-ZeV_SHCOfWRC71O1Fg
-				 * @type string | undefined
 				 */
 				host_id?: string | undefined;
 				/**
 				 * @description The event host's name.
 				 * @example chi chi
-				 * @type string | undefined
 				 */
 				host_name?: string | undefined;
 				/**
 				 * @description The event's unique ID.
 				 * @example vawMH9zAQLytjCnQiQXSUg==
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The event's start time.
 				 * @example 2022-03-15T07:40:46Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description The event's topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 		  }[]
@@ -21981,12 +19951,12 @@ export type ReportUpcomingEventsResponses = {
  */
 export type ReportUpcomingEventsResponse = ReportUpcomingEventsStatus200;
 
-export const reportUsersType = {
+export const reportUsersTypeEnum = {
 	active: "active",
 	inactive: "inactive",
 } as const;
 
-export type ReportUsersTypeKey = (typeof reportUsersType)[keyof typeof reportUsersType];
+export type ReportUsersTypeEnumKey = (typeof reportUsersTypeEnum)[keyof typeof reportUsersTypeEnum];
 
 export type ReportUsersQuery = {
 	/**
@@ -21994,15 +19964,13 @@ export type ReportUsersQuery = {
 	 *  `active` - Active hosts.
 	 *  `inactive` - Inactive hosts.
 	 * @example active
-	 * @type string | undefined
 	 */
-	type?: ReportUsersTypeKey | undefined;
+	type?: ReportUsersTypeEnumKey | undefined;
 	/**
 	 * @description Start date in 'yyyy-mm-dd' format. The date range defined by the `from` and `to` parameters should only be one month as the report includes only one month worth of data at once.
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -22010,7 +19978,6 @@ export type ReportUsersQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -22018,20 +19985,17 @@ export type ReportUsersQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The page number of the current page in the returned records.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -22039,7 +20003,6 @@ export type ReportUsersQuery = {
 	 *
 	 *  **Note:** The API response will only contain users who are members of the queried group ID.
 	 * @example TaVA8QKik_1233
-	 * @type string | undefined
 	 */
 	group_id?: string | undefined;
 };
@@ -22050,26 +20013,22 @@ export type ReportUsersStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-03-01
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example b43YBRLJFg3V4vsSpxvGdKIGtNbxn9h9If2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
 	 * @description The page number of the current results.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -22077,7 +20036,6 @@ export type ReportUsersStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
@@ -22085,62 +20043,52 @@ export type ReportUsersStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2022-03-25
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 850
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description Number of meeting minutes for this range.
 	 * @example 345
-	 * @type integer | undefined
 	 */
 	total_meeting_minutes?: number | undefined;
 	/**
 	 * @description Number of meetings for this range.
 	 * @example 34
-	 * @type integer | undefined
 	 */
 	total_meetings?: number | undefined;
 	/**
 	 * @description Number of participants for this range.
 	 * @example 56
-	 * @type integer | undefined
 	 */
 	total_participants?: number | undefined;
 	/**
 	 * @description Array of user objects.
-	 * @type array | undefined
 	 */
 	users?:
 		| {
 				/**
 				 * @description Custom attributes that have been assigned to the user.
-				 * @type array | undefined
 				 */
 				custom_attributes?:
 					| {
 							/**
 							 * @description Identifier for the custom attribute.
 							 * @example 4444AAAiAAAAAiAiAiiAii==
-							 * @type string | undefined
 							 */
 							key?: string | undefined;
 							/**
 							 * @description Name of the custom attribute.
 							 * @example age
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description Value of the custom attribute.
 							 * @example 18
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -22148,49 +20096,41 @@ export type ReportUsersStatus200 = {
 				/**
 				 * @description User department.
 				 * @example HR
-				 * @type string | undefined
 				 */
 				dept?: string | undefined;
 				/**
 				 * @description User email.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description User ID.
 				 * @example 2pyjK5VNQHadb2BY6Z4GbA
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description Number of meeting minutes for user.
 				 * @example 342
-				 * @type integer | undefined
 				 */
 				meeting_minutes?: number | undefined;
 				/**
 				 * @description Number of meetings for user.
 				 * @example 45
-				 * @type integer | undefined
 				 */
 				meetings?: number | undefined;
 				/**
 				 * @description Number of participants in meetings for user.
 				 * @example 56
-				 * @type integer | undefined
 				 */
 				participants?: number | undefined;
 				/**
 				 * @description User type.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				type?: number | undefined;
 				/**
 				 * @description User display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				user_name?: string | undefined;
 		  }[]
@@ -22223,18 +20163,18 @@ export type ReportMeetingsPath = {
 	/**
 	 * @description The user ID or email address of the user. For user-level apps, pass the `me` value.
 	 * @example --7IvCwkQWqn67wBsjsWiQ
-	 * @type string
 	 */
 	userId: string;
 };
 
-export const reportMeetingsType = {
+export const reportMeetingsTypeEnum = {
 	past: "past",
 	pastOne: "pastOne",
 	pastJoined: "pastJoined",
 } as const;
 
-export type ReportMeetingsTypeKey = (typeof reportMeetingsType)[keyof typeof reportMeetingsType];
+export type ReportMeetingsTypeEnumKey =
+	(typeof reportMeetingsTypeEnum)[keyof typeof reportMeetingsTypeEnum];
 
 export type ReportMeetingsQuery = {
 	/**
@@ -22242,7 +20182,6 @@ export type ReportMeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-01
-	 * @type string
 	 */
 	from: string;
 	/**
@@ -22250,7 +20189,6 @@ export type ReportMeetingsQuery = {
 	 *
 	 * Format: `date`
 	 * @example 2022-01-28
-	 * @type string
 	 */
 	to: string;
 	/**
@@ -22258,13 +20196,11 @@ export type ReportMeetingsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -22274,9 +20210,8 @@ export type ReportMeetingsQuery = {
 	 * * `pastJoined` - All past meetings the account's users hosted or joined.
 	 * @default 'past'
 	 * @example past
-	 * @type string | undefined
 	 */
-	type?: ReportMeetingsTypeKey | undefined;
+	type?: ReportMeetingsTypeEnumKey | undefined;
 };
 
 export const reportMeetingsStatus200MeetingsTypeEnum = {
@@ -22306,13 +20241,11 @@ export type ReportMeetingsStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -22320,7 +20253,6 @@ export type ReportMeetingsStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -22328,13 +20260,11 @@ export type ReportMeetingsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
@@ -22343,18 +20273,15 @@ export type ReportMeetingsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-07-14
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description Information about the meeting.
-	 * @type array | undefined
 	 */
 	meetings?:
 		| {
 				/**
 				 * @description Information about the meeting's assigned custom keys and values. This returns a maximum of 10 items.
-				 * @type array | undefined
 				 */
 				custom_keys?:
 					| {
@@ -22362,14 +20289,12 @@ export type ReportMeetingsStatus200 = {
 							 * @description The custom key name.
 							 * @maxLength 64
 							 * @example Host Nation
-							 * @type string | undefined
 							 */
 							key?: string | undefined;
 							/**
 							 * @description The custom key's value.
 							 * @maxLength 256
 							 * @example US
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -22377,7 +20302,6 @@ export type ReportMeetingsStatus200 = {
 				/**
 				 * @description The meeting's duration.
 				 * @example 6
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
@@ -22385,25 +20309,21 @@ export type ReportMeetingsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				end_time?: string | undefined;
 				/**
 				 * @description The [meeting ID](https://support.zoom.us/hc/en-us/articles/201362373-What-is-a-Meeting-ID).
 				 * @example 12345
-				 * @type integer | undefined
 				 */
 				id?: number | undefined;
 				/**
 				 * @description The number of meeting participants.
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				participants_count?: number | undefined;
 				/**
 				 * @description The Video SDK custom session ID.
 				 * @example ABC36jaBI145
-				 * @type string | undefined
 				 */
 				session_key?: string | undefined;
 				/**
@@ -22411,7 +20331,6 @@ export type ReportMeetingsStatus200 = {
 				 * * If the meeting was created via an OAuth app, this field returns the OAuth app's name.
 				 * * If the meeting was created via JWT or the Zoom Web Portal, this returns the `Zoom` value.
 				 * @example Zoom
-				 * @type string | undefined
 				 */
 				source?: string | undefined;
 				/**
@@ -22419,19 +20338,16 @@ export type ReportMeetingsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description The meeting's topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
 				 * @description The sum of meeting minutes from all meeting participants in the meeting.
 				 * @example 11
-				 * @type integer | undefined
 				 */
 				total_minutes?: number | undefined;
 				/**
@@ -22450,7 +20366,6 @@ export type ReportMeetingsStatus200 = {
 				 * * `6` - A recurring webinar without a fixed time
 				 * * `9` - A recurring webinar with a fixed time.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				type?: ReportMeetingsStatus200MeetingsTypeEnumKey | undefined;
 				/**
@@ -22458,73 +20373,61 @@ export type ReportMeetingsStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
 				 * @description The user's display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				user_name?: string | undefined;
 				/**
 				 * @description The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID.
 				 * @example 4444AAAiAAAAAiAiAiiAii==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 				/**
 				 * @description The meeting's scheduled date and time.
 				 * @example 12/22/2021 16:20
-				 * @type string | undefined
 				 */
 				schedule_time?: string | undefined;
 				/**
 				 * @description The date and time at which the attendee joined the waiting room.
 				 * @example 02/11/2022 16:15
-				 * @type string | undefined
 				 */
 				join_waiting_room_time?: string | undefined;
 				/**
 				 * @description The date and time at which the attendee joined the meeting.
 				 * @example 12/22/2021 16:20
-				 * @type string | undefined
 				 */
 				join_time?: string | undefined;
 				/**
 				 * @description The date and time at which the attendee left the meeting.
 				 * @example 12/22/2021 17:13
-				 * @type string | undefined
 				 */
 				leave_time?: string | undefined;
 				/**
 				 * @description Host Account Name of Hosting Organization.
 				 * @example org
-				 * @type string | undefined
 				 */
 				host_organization?: string | undefined;
 				/**
 				 * @description Host's name.
 				 * @example Jill
-				 * @type string | undefined
 				 */
 				host_name?: string | undefined;
 				/**
 				 * @description Whether or not the screenshare feature was used by this user in the meeting. This is meeting feature for attendee level.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				has_screen_share?: boolean | undefined;
 				/**
 				 * @description Whether or not the recording feature was enabled by this user in the meeting. This is meeting feature for attendee level.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				has_recording?: boolean | undefined;
 				/**
 				 * @description Whether or not the chat feature was used by this user in the meeting. This is meeting feature for attendee level.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				has_chat?: boolean | undefined;
 				/**
@@ -22532,7 +20435,6 @@ export type ReportMeetingsStatus200 = {
 				 * * `1` - E2E encryption.
 				 * * `2` - Enhanced encryption.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				meeting_encryption_status?:
 					| ReportMeetingsStatus200MeetingsMeetingEncryptionStatusEnumKey
@@ -22540,7 +20442,6 @@ export type ReportMeetingsStatus200 = {
 				/**
 				 * @description The number of meeting participants from my account.
 				 * @example 2
-				 * @type integer | undefined
 				 */
 				participants_count_my_account?: number | undefined;
 		  }[]
@@ -22548,7 +20449,6 @@ export type ReportMeetingsStatus200 = {
 	/**
 	 * @description The next page token is used to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes.
 	 * @example w7587w4eiyfsudgk
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -22556,7 +20456,6 @@ export type ReportMeetingsStatus200 = {
 	 *
 	 * Format: `date`
 	 * @example 2020-08-14
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -22592,7 +20491,6 @@ export type ReportWebinarDetailsPath = {
 	 * * If you provide a webinar ID, the API will return a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -22600,7 +20498,6 @@ export type ReportWebinarDetailsPath = {
 export type ReportWebinarDetailsStatus200 = {
 	/**
 	 * @description Custom keys and values assigned to the meeting.
-	 * @type array | undefined
 	 */
 	custom_keys?:
 		| {
@@ -22608,14 +20505,12 @@ export type ReportWebinarDetailsStatus200 = {
 				 * @description Custom key associated with the user.
 				 * @maxLength 64
 				 * @example Host Nation
-				 * @type string | undefined
 				 */
 				key?: string | undefined;
 				/**
 				 * @description Value of the custom key associated with the user.
 				 * @maxLength 256
 				 * @example US
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -22623,13 +20518,11 @@ export type ReportWebinarDetailsStatus200 = {
 	/**
 	 * @description Department of the host.
 	 * @example HR
-	 * @type string | undefined
 	 */
 	dept?: string | undefined;
 	/**
 	 * @description Meeting duration.
 	 * @example 2
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
@@ -22637,7 +20530,6 @@ export type ReportWebinarDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:42:22Z
-	 * @type string | undefined
 	 */
 	end_time?: string | undefined;
 	/**
@@ -22645,13 +20537,11 @@ export type ReportWebinarDetailsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 345678902224
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Number of meeting participants.
 	 * @example 4
-	 * @type integer | undefined
 	 */
 	participants_count?: number | undefined;
 	/**
@@ -22659,13 +20549,11 @@ export type ReportWebinarDetailsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:40:46Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Meeting topic.
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
@@ -22673,25 +20561,21 @@ export type ReportWebinarDetailsStatus200 = {
 	 *
 	 * **total_minutes** = Total Webinar Attendance Minutes of A + Total Webinar Attendance Minutes of B
 	 * @example 3
-	 * @type integer | undefined
 	 */
 	total_minutes?: number | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description Tracking fields type.
 				 * @example Host Nation
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description Tracking fields value.
 				 * @example US
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -22699,25 +20583,21 @@ export type ReportWebinarDetailsStatus200 = {
 	/**
 	 * @description Meeting type.
 	 * @example 4
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description User email.
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	user_email?: string | undefined;
 	/**
 	 * @description User display name.
 	 * @example Jill Chill
-	 * @type string | undefined
 	 */
 	user_name?: string | undefined;
 	/**
 	 * @description Webinar UUID. Each webinar instance will generate its own UUID(i.e., after a meeting ends, a new UUID will be generated when the next instance of the webinar starts). [double encode](https://marketplace.zoom.us/docs/api-reference/using-zoom-apis/#meeting-id-and-uuid) the UUID when using it for API calls if the UUID begins with a '/' or contains '//' in it.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -22753,7 +20633,6 @@ export type ReportWebinarParticipantsPath = {
 	 * * If you provide a webinar ID, the API will return a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -22764,20 +20643,17 @@ export type ReportWebinarParticipantsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The additional query parameters to include.
 	 * * `registrant_id` - Include the registrant's ID in the API response. The registrant ID is the webinar participant's unique ID.
 	 * @example registrant_id
-	 * @type string | undefined
 	 */
 	include_fields?: "registrant_id" | undefined;
 };
@@ -22794,13 +20670,11 @@ export type ReportWebinarParticipantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -22808,19 +20682,16 @@ export type ReportWebinarParticipantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The number of all records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description Information about the webinar participant.
-	 * @type array | undefined
 	 */
 	participants?:
 		| {
@@ -22828,19 +20699,16 @@ export type ReportWebinarParticipantsStatus200 = {
 				 * @description The participant's SDK identifier. This value can be alphanumeric, up to a maximum length of 35 characters.
 				 * @maxLength 35
 				 * @example 349589LkJyeW
-				 * @type string | undefined
 				 */
 				customer_key?: string | undefined;
 				/**
 				 * @description Participant duration, in seconds, calculated by subtracting the `leave_time` from the `join_time` for the `user_id`. If the participant leaves and rejoins the same meeting, they will be assigned a different `user_id` and Zoom displays their new duration in a separate object. Note that because of this, the duration may not reflect the total time the user was in the meeting.
 				 * @example 20
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Whether failover occurred during the webinar.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				failover?: boolean | undefined;
 				/**
@@ -22850,7 +20718,6 @@ export type ReportWebinarParticipantsStatus200 = {
 				 *
 				 * **Note:** Use the `participant_user_id` value instead of this value. We will remove this response in a future release.
 				 * @example ABCDEF123456
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -22858,7 +20725,6 @@ export type ReportWebinarParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-02-01T12:34:12.66Z
-				 * @type string | undefined
 				 */
 				join_time?: string | undefined;
 				/**
@@ -22866,19 +20732,16 @@ export type ReportWebinarParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-02-01T12:54:12.66Z
-				 * @type string | undefined
 				 */
 				leave_time?: string | undefined;
 				/**
 				 * @description The participant's display name. This returns an empty string value if the account calling the API is a BAA account.
 				 * @example jchill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The registrant's ID. This field only returns if you provide the `registrant_id` value for the `include_fields` query parameter.
 				 * @example 123456FEDCBA
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 				/**
@@ -22886,20 +20749,17 @@ export type ReportWebinarParticipantsStatus200 = {
 				 * * `in_meeting` - In a meeting.
 				 * * `in_waiting_room` - In a waiting room.
 				 * @example in_meeting
-				 * @type string | undefined
 				 */
 				status?: ReportWebinarParticipantsStatus200ParticipantsStatusEnumKey | undefined;
 				/**
 				 * @description The participant's email address. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](/docs/api-reference/using-zoom-apis#email-address) for details. This returns an empty string value if the account calling the API is a BAA account.
 				 * @pattern (^\s*$|^[A-Za-z0-9!#$%&''*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&''*+/=?^_`{|}~-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(\.[A-Za-z]{2,})$)
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
 				 * @description The participant's ID. This ID is assigned to the participant upon joining the webinar and is only valid for that webinar.
 				 * @example ABCDEF123456
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
@@ -22907,13 +20767,11 @@ export type ReportWebinarParticipantsStatus200 = {
 				 * * If the participant joins the meeting by logging into Zoom, this value is the `id` value in the [**Get a user**](/docs/api-reference/zoom-api/methods#operation/user) API response.
 				 * * If the participant joins the meeting **without** logging into Zoom, this returns an empty string value.
 				 * @example DYHrdpjrS3uaOf7dPkkg8w
-				 * @type string | undefined
 				 */
 				participant_user_id?: string | undefined;
 				/**
 				 * @description The [breakout room](https://support.zoom.us/hc/en-us/articles/206476313-Managing-breakout-rooms) ID. Each breakout room is assigned a unique ID.
 				 * @example Dkgwu8nm/ExG1vM+GhLRhA==
-				 * @type string | undefined
 				 */
 				bo_mtg_id?: string | undefined;
 		  }[]
@@ -22951,7 +20809,6 @@ export type ReportWebinarPollsPath = {
 	 * * If you provide a webinar ID, the API will return a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -22962,12 +20819,10 @@ export type ReportWebinarPollsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 123456
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Information about the webinar questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -22976,55 +20831,46 @@ export type ReportWebinarPollsStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The participant's display name. **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's first name. If the **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `first_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill
-				 * @type string | undefined
 				 */
 				first_name?: string | undefined;
 				/**
 				 * @description The participant's last name. If the **Allow participants to answer questions anonymously** setting is enabled for a [poll](https://support.zoom.us/hc/en-us/articles/213756303-Polling-for-Meet), the participant's polling information is kept anonymous and the `last_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
 				 * @description Information about the user's questions and answers.
-				 * @type array | undefined
 				 */
 				question_details?:
 					| {
 							/**
 							 * @description The user's given answer.
 							 * @example I am wonderful.
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description The date and time at which the user answered the poll question.
 							 * @example 2022-02-01T12:37:12.660Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 							/**
 							 * @description The poll's ID.
 							 * @example 798fGJEWrA
-							 * @type string | undefined
 							 */
 							polling_id?: string | undefined;
 							/**
 							 * @description The poll question.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -23036,13 +20882,11 @@ export type ReportWebinarPollsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-02-01T12:34:12.66Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The webinar's universally unique identifier (UUID). Each webinar instance generates a webinar UUID.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -23078,7 +20922,6 @@ export type ReportWebinarQAPath = {
 	 * * If you provide a webinar ID, the API will return a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -23111,25 +20954,21 @@ export type ReportWebinarQAStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 245603123123
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description Array of webinar question objects.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
 				/**
 				 * @description The user ID of the user who asked the question. This value returns blank for external users.
 				 * @example hyROrs0TRCSvwmadI7L13w
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
 				 * @description Participant's email. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchilll@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
@@ -23138,12 +20977,10 @@ export type ReportWebinarQAStatus200 = {
 				 *
 				 * If anonymous [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Getting-Started-with-Question-Answer) option is enabled and if a participant submits the Q&amp;A without providing their name, the value of the `name` field will be &quot;Anonymous Attendee&quot;.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description Array of questions from the user.
-				 * @type array | undefined
 				 */
 				question_details?:
 					| {
@@ -23152,78 +20989,66 @@ export type ReportWebinarQAStatus200 = {
 							 * **Note:** All answers will be returned together and separated by semicolons. For more detailed answer information, please see the "answer_details" field.
 							 * @deprecated
 							 * @example fine
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description Asked question.
 							 * @example how are you
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 							/**
 							 * @description Question UUID.
 							 * @example zxU4wOwnlxs
-							 * @type string | undefined
 							 */
 							question_id?: string | undefined;
 							/**
 							 * @description Question creation time.
 							 * @example 2022-03-15T07:48:00Z
-							 * @type string | undefined
 							 */
 							create_time?: string | undefined;
 							/**
 							 * @description Question status.
 							 * If not supported, the value will be `default`.
 							 * @example open
-							 * @type string | undefined
 							 */
 							question_status?:
 								| ReportWebinarQAStatus200QuestionsQuestionDetailsQuestionStatusEnumKey
 								| undefined;
 							/**
 							 * @description Array of answers from user.
-							 * @type array | undefined
 							 */
 							answer_details?:
 								| {
 										/**
 										 * @description The user ID of the user who answered the question. This value returns blank for external users.
 										 * @example Cn_5wJ9mRNGyYOmpjVufBQ
-										 * @type string | undefined
 										 */
 										user_id?: string | undefined;
 										/**
 										 * @description User display name, including the host or participant.
 										 * @example Paul
-										 * @type string | undefined
 										 */
 										name?: string | undefined;
 										/**
 										 * @description Participant's email. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 										 * @example paul@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
 										 * @description The answer from the host or the comment from a participant.
 										 * @maxLength 1024
 										 * @example fine
-										 * @type string | undefined
 										 */
 										content?: string | undefined;
 										/**
 										 * @description Content submission time.
 										 * @example 2022-03-15T07:50:00Z
-										 * @type string | undefined
 										 */
 										create_time?: string | undefined;
 										/**
 										 * @description Type of answer.
 										 * @default 'default'
 										 * @example default
-										 * @type string | undefined
 										 */
 										type?:
 											| ReportWebinarQAStatus200QuestionsQuestionDetailsAnswerDetailsTypeEnumKey
@@ -23239,13 +21064,11 @@ export type ReportWebinarQAStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-15T07:40:46Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Webinar UUID. Each webinar instance will generate its own UUID - after a webinar ends, a new UUID will be generated for the next instance of the webinar. Double-encode your UUID when using it for API calls if the UUID begins with a '/' or contains '//' in it.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -23281,7 +21104,6 @@ export type ReportWebinarSurveyPath = {
 	 * * If you provide a webinar ID, the API returns a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -23292,13 +21114,11 @@ export type ReportWebinarSurveyStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 123456
-	 * @type integer | undefined
 	 */
 	webinar_id?: number | undefined;
 	/**
 	 * @description The webinar's universally unique identifier (UUID). Each webinar instance generates a webinar UUID.
 	 * @example 4444AAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	webinar_uuid?: string | undefined;
 	/**
@@ -23306,24 +21126,20 @@ export type ReportWebinarSurveyStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-02-01T12:34:12.66Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The survey's ID
 	 * @example 8SFHRTGHAAAiAAAAAiAiAiiAii==
-	 * @type string | undefined
 	 */
 	survey_id?: string | undefined;
 	/**
 	 * @description The name of survey
 	 * @example Survey of this meeting
-	 * @type string | undefined
 	 */
 	survey_name?: string | undefined;
 	/**
 	 * @description Information about the survey questions and answers.
-	 * @type array | undefined
 	 */
 	survey_answers?:
 		| {
@@ -23332,55 +21148,46 @@ export type ReportWebinarSurveyStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description The participant's display name. **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's first name. If the **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `first_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Jill
-				 * @type string | undefined
 				 */
 				first_name?: string | undefined;
 				/**
 				 * @description The participant's last name. If the **Allow participants to answer questions anonymously** setting is enabled for a [survey](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057559), the participant's survey information is kept anonymous and the `last_name` field will return the &quot;Anonymous Attendee&quot; value.
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
 				 * @description Information about the user's questions and answers.
-				 * @type array | undefined
 				 */
 				answer_details?:
 					| {
 							/**
 							 * @description The survey question.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 							/**
 							 * @description The question's ID
 							 * @example 798fGJEWrA
-							 * @type string | undefined
 							 */
 							question_id?: string | undefined;
 							/**
 							 * @description The user's given answer.
 							 * @example I am wonderful.
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description The date and time at which the user answered the survey question.
 							 * @example 2022-02-01T12:37:12.660Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 					  }[]
@@ -23418,7 +21225,6 @@ export type ListSIPPhonePhonesQuery = {
 	/**
 	 * @description A user's user name or email address. If this parameter is provided, only the SIP phone system integration enabled for that specific user will be returned. Otherwise, all SIP phones on an account will be returned.
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	search_key?: string | undefined;
 	/**
@@ -23426,13 +21232,11 @@ export type ListSIPPhonePhonesQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. This tokan's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -23470,7 +21274,6 @@ export type ListSIPPhonePhonesStatus200PhonesServer3TransportProtocolEnumKey =
 export type ListSIPPhonePhonesStatus200 = {
 	/**
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -23478,44 +21281,37 @@ export type ListSIPPhonePhonesStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description SIP phones object.
-	 * @type array | undefined
 	 */
 	phones?:
 		| {
 				/**
 				 * @description The authorization name of the user that is registered for SIP phone.
 				 * @example testname
-				 * @type string | undefined
 				 */
 				authorization_name?: string | undefined;
 				/**
 				 * @description The name or IP address of your provider's SIP domain.
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				domain?: string | undefined;
 				/**
 				 * @description The SIP phone ID.
 				 * @example 123456
-				 * @type string | undefined
 				 */
 				phone_id?: string | undefined;
 				/**
 				 * @description The password generated for the user in the SIP account.
 				 *
 				 * @example apassword1
-				 * @type string | undefined
 				 */
 				password?: string | undefined;
 				/**
 				 * @description The number of minutes after which the SIP registration of the Zoom client user will expire, and the client will auto register to the SIP server.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				registration_expire_time?: number | undefined;
 				/**
@@ -23523,51 +21319,43 @@ export type ListSIPPhonePhonesStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
 				 * @description The phone number associated with the user in the SIP account.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				user_name?: string | undefined;
 				/**
 				 * @description The number to dial for checking voicemail.
 				 * @example 4000
-				 * @type string | undefined
 				 */
 				voice_mail?: string | undefined;
 				/**
 				 * @description The displayed phone number associated with the user can be either in extension format or E.164 format. You can specify the displayed number when the dialable number differs from the SIP username.
 				 * @maxLength 64
 				 * @example 5551110105
-				 * @type string | undefined
 				 */
 				display_number?: string | undefined;
 				/**
 				 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-				 * @type object | undefined
 				 */
 				server?:
 					| {
 							/**
 							 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							proxy_server?: string | undefined;
 							/**
 							 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							register_server?: string | undefined;
 							/**
 							 * @description Protocols supported by the SIP provider.
 							 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 							 * @example UDP
-							 * @type string | undefined
 							 */
 							transport_protocol?:
 								| ListSIPPhonePhonesStatus200PhonesServerTransportProtocolEnumKey
@@ -23576,27 +21364,23 @@ export type ListSIPPhonePhonesStatus200 = {
 					| undefined;
 				/**
 				 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-				 * @type object | undefined
 				 */
 				server_2?:
 					| {
 							/**
 							 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							proxy_server?: string | undefined;
 							/**
 							 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							register_server?: string | undefined;
 							/**
 							 * @description Protocols supported by the SIP provider.
 							 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 							 * @example UDP
-							 * @type string | undefined
 							 */
 							transport_protocol?:
 								| ListSIPPhonePhonesStatus200PhonesServer2TransportProtocolEnumKey
@@ -23605,27 +21389,23 @@ export type ListSIPPhonePhonesStatus200 = {
 					| undefined;
 				/**
 				 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-				 * @type object | undefined
 				 */
 				server_3?:
 					| {
 							/**
 							 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							proxy_server?: string | undefined;
 							/**
 							 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 							 * @example 192.0.2.2
-							 * @type string | undefined
 							 */
 							register_server?: string | undefined;
 							/**
 							 * @description Protocols supported by the SIP provider.
 							 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 							 * @example UDP
-							 * @type string | undefined
 							 */
 							transport_protocol?:
 								| ListSIPPhonePhonesStatus200PhonesServer3TransportProtocolEnumKey
@@ -23698,27 +21478,23 @@ export type EnableSIPPhonePhonesStatus201 = {
 	/**
 	 * @description The SIP phone ID.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	phone_id?: string | undefined;
 	/**
 	 * @description The authorization name of the user that is registered for SIP phone.
 	 * @maxLength 64
 	 * @example testname
-	 * @type string | undefined
 	 */
 	authorization_name?: string | undefined;
 	/**
 	 * @description The name or IP address of your provider's SIP domain (example: CDC.WEB).
 	 * @maxLength 64
 	 * @example example.com
-	 * @type string | undefined
 	 */
 	domain?: string | undefined;
 	/**
 	 * @description The password generated for the user in the SIP account.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
@@ -23727,7 +21503,6 @@ export type EnableSIPPhonePhonesStatus201 = {
 	 * @maximum 127
 	 * @default 60
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	registration_expire_time?: number | undefined;
 	/**
@@ -23736,53 +21511,45 @@ export type EnableSIPPhonePhonesStatus201 = {
 	 * Format: `email`
 	 * @maxLength 64
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	user_email?: string | undefined;
 	/**
 	 * @description The phone number associated with the user in the SIP account.
 	 * @maxLength 64
 	 * @example Jill Chill
-	 * @type string | undefined
 	 */
 	user_name?: string | undefined;
 	/**
 	 * @description The number to dial for checking voicemail.
 	 * @maxLength 255
 	 * @example 4000
-	 * @type string | undefined
 	 */
 	voice_mail?: string | undefined;
 	/**
 	 * @description The displayed phone number associated with the user can be either in extension format or E.164 format. You can specify the displayed number when the dialable number differs from the SIP username.
 	 * @maxLength 64
 	 * @example 5551110105
-	 * @type string | undefined
 	 */
 	display_number?: string | undefined;
 	/**
 	 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-	 * @type object | undefined
 	 */
 	server?:
 		| {
 				/**
 				 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				proxy_server?: string | undefined;
 				/**
 				 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				register_server?: string | undefined;
 				/**
 				 * @description Protocols supported by the SIP provider.
 				 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 				 * @example UDP
-				 * @type string | undefined
 				 */
 				transport_protocol?:
 					| EnableSIPPhonePhonesStatus201ServerTransportProtocolEnumKey
@@ -23791,27 +21558,23 @@ export type EnableSIPPhonePhonesStatus201 = {
 		| undefined;
 	/**
 	 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-	 * @type object | undefined
 	 */
 	server_2?:
 		| {
 				/**
 				 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				proxy_server?: string | undefined;
 				/**
 				 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				register_server?: string | undefined;
 				/**
 				 * @description Protocols supported by the SIP provider.
 				 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 				 * @example UDP
-				 * @type string | undefined
 				 */
 				transport_protocol?:
 					| EnableSIPPhonePhonesStatus201Server2TransportProtocolEnumKey
@@ -23820,27 +21583,23 @@ export type EnableSIPPhonePhonesStatus201 = {
 		| undefined;
 	/**
 	 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-	 * @type object | undefined
 	 */
 	server_3?:
 		| {
 				/**
 				 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				proxy_server?: string | undefined;
 				/**
 				 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				register_server?: string | undefined;
 				/**
 				 * @description Protocols supported by the SIP provider.
 				 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 				 * @example UDP
-				 * @type string | undefined
 				 */
 				transport_protocol?:
 					| EnableSIPPhonePhonesStatus201Server3TransportProtocolEnumKey
@@ -23895,20 +21654,17 @@ export type EnableSIPPhonePhonesBody =
 			 * @description The authorization name of the user that is registered for SIP phone.
 			 * @maxLength 64
 			 * @example testname
-			 * @type string
 			 */
 			authorization_name: string;
 			/**
 			 * @description The name or IP address of your provider's SIP domain, such as example.com.
 			 * @maxLength 64
 			 * @example example.com
-			 * @type string
 			 */
 			domain: string;
 			/**
 			 * @description The password generated for the user in the SIP account.
 			 * @example 123456
-			 * @type string
 			 */
 			password: string;
 			/**
@@ -23917,7 +21673,6 @@ export type EnableSIPPhonePhonesBody =
 			 * @maximum 127
 			 * @default 60
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			registration_expire_time?: number | undefined;
 			/**
@@ -23926,78 +21681,66 @@ export type EnableSIPPhonePhonesBody =
 			 * Format: `email`
 			 * @maxLength 64
 			 * @example jchill@example.com
-			 * @type string
 			 */
 			user_email: string;
 			/**
 			 * @description The phone number associated with the user in the SIP account.
 			 * @maxLength 64
 			 * @example Jill Chill
-			 * @type string
 			 */
 			user_name: string;
 			/**
 			 * @description The number to dial for checking voicemail.
 			 * @maxLength 255
 			 * @example 4000
-			 * @type string | undefined
 			 */
 			voice_mail?: string | undefined;
 			/**
 			 * @description The displayed phone number associated with the user can be either in extension format or E.164 format. You can specify the displayed number when the dialable number differs from the SIP username.
 			 * @maxLength 64
 			 * @example 5551110105
-			 * @type string | undefined
 			 */
 			display_number?: string | undefined;
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object
 			 */
 			server: {
 				/**
 				 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				proxy_server?: string | undefined;
 				/**
 				 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 				 * @example 192.0.2.2
-				 * @type string | undefined
 				 */
 				register_server?: string | undefined;
 				/**
 				 * @description Protocols supported by the SIP provider.
 				 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 				 * @example UDP
-				 * @type string | undefined
 				 */
 				transport_protocol?: EnableSIPPhonePhonesRequestServerTransportProtocolEnumKey | undefined;
 			};
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object | undefined
 			 */
 			server_2?:
 				| {
 						/**
 						 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						proxy_server?: string | undefined;
 						/**
 						 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						register_server?: string | undefined;
 						/**
 						 * @description Protocols supported by the SIP provider.
 						 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 						 * @example UDP
-						 * @type string | undefined
 						 */
 						transport_protocol?:
 							| EnableSIPPhonePhonesRequestServer2TransportProtocolEnumKey
@@ -24006,27 +21749,23 @@ export type EnableSIPPhonePhonesBody =
 				| undefined;
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object | undefined
 			 */
 			server_3?:
 				| {
 						/**
 						 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						proxy_server?: string | undefined;
 						/**
 						 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						register_server?: string | undefined;
 						/**
 						 * @description Protocols supported by the SIP provider.
 						 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 						 * @example UDP
-						 * @type string | undefined
 						 */
 						transport_protocol?:
 							| EnableSIPPhonePhonesRequestServer3TransportProtocolEnumKey
@@ -24061,7 +21800,6 @@ export type DeleteSIPPhonePhonesPath = {
 	/**
 	 * @description The SIP phone ID. It can be retrieved from the **List SIP phones** API.
 	 * @example 123456
-	 * @type string
 	 */
 	phoneId: string;
 };
@@ -24100,7 +21838,6 @@ export type UpdateSIPPhonePhonesPath = {
 	/**
 	 * @description The SIP phone ID. Retrieve this with the **List SIP phones** API.
 	 * @example 123456
-	 * @type string
 	 */
 	phoneId: string;
 };
@@ -24153,20 +21890,17 @@ export type UpdateSIPPhonePhonesBody =
 			 * @description The authorization name of the user that is registered for SIP phone.
 			 * @maxLength 64
 			 * @example testname
-			 * @type string | undefined
 			 */
 			authorization_name?: string | undefined;
 			/**
 			 * @description The name or IP address of your provider's SIP domain, such as example.com.
 			 * @maxLength 64
 			 * @example example.com
-			 * @type string | undefined
 			 */
 			domain?: string | undefined;
 			/**
 			 * @description The password generated for the user in the SIP account.
 			 * @example 123456
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
@@ -24175,53 +21909,45 @@ export type UpdateSIPPhonePhonesBody =
 			 * @maximum 127
 			 * @default 60
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			registration_expire_time?: number | undefined;
 			/**
 			 * @description The phone number associated with the user in the SIP account.
 			 * @maxLength 64
 			 * @example Jill Chill
-			 * @type string | undefined
 			 */
 			user_name?: string | undefined;
 			/**
 			 * @description The number to dial for checking voicemail.
 			 * @maxLength 255
 			 * @example 4000
-			 * @type string | undefined
 			 */
 			voice_mail?: string | undefined;
 			/**
 			 * @description The displayed phone number associated with the user can be either in extension format or E.164 format. You can specify the displayed number when the dialable number differs from the SIP username.
 			 * @maxLength 64
 			 * @example 5551110105
-			 * @type string | undefined
 			 */
 			display_number?: string | undefined;
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object | undefined
 			 */
 			server?:
 				| {
 						/**
 						 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						proxy_server?: string | undefined;
 						/**
 						 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						register_server?: string | undefined;
 						/**
 						 * @description Protocols supported by the SIP provider.
 						 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 						 * @example UDP
-						 * @type string | undefined
 						 */
 						transport_protocol?:
 							| UpdateSIPPhonePhonesRequestServerTransportProtocolEnumKey
@@ -24230,27 +21956,23 @@ export type UpdateSIPPhonePhonesBody =
 				| undefined;
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object | undefined
 			 */
 			server_2?:
 				| {
 						/**
 						 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						proxy_server?: string | undefined;
 						/**
 						 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						register_server?: string | undefined;
 						/**
 						 * @description Protocols supported by the SIP provider.
 						 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 						 * @example UDP
-						 * @type string | undefined
 						 */
 						transport_protocol?:
 							| UpdateSIPPhonePhonesRequestServer2TransportProtocolEnumKey
@@ -24259,27 +21981,23 @@ export type UpdateSIPPhonePhonesBody =
 				| undefined;
 			/**
 			 * @description Defined a set of basic components of SIP network architecture, including proxy_server, register_server and transport_protocol.
-			 * @type object | undefined
 			 */
 			server_3?:
 				| {
 						/**
 						 * @description The IP address of the proxy server for SIP requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address. If you are not using a proxy server, this value can be the same as the Register Server.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						proxy_server?: string | undefined;
 						/**
 						 * @description The IP address of the server that accepts REGISTER requests. Note that if you are using the UDP transport protocol, the default port is 5060. If you are using UDP with a different port number, that port number must be included with the IP address.
 						 * @example 192.0.2.2
-						 * @type string | undefined
 						 */
 						register_server?: string | undefined;
 						/**
 						 * @description Protocols supported by the SIP provider.
 						 *   The value must be either `UDP`, `TCP`, `TLS`, `AUTO`.
 						 * @example UDP
-						 * @type string | undefined
 						 */
 						transport_protocol?:
 							| UpdateSIPPhonePhonesRequestServer3TransportProtocolEnumKey
@@ -24310,13 +22028,13 @@ export type UpdateSIPPhonePhonesResponses = {
  */
 export type UpdateSIPPhonePhonesResponse = UpdateSIPPhonePhonesStatus204;
 
-export const listmeetingsummariesTimeFilterField = {
+export const listmeetingsummariesTimeFilterFieldEnum = {
 	summary_start_time: "summary_start_time",
 	summary_created_time: "summary_created_time",
 } as const;
 
-export type ListmeetingsummariesTimeFilterFieldKey =
-	(typeof listmeetingsummariesTimeFilterField)[keyof typeof listmeetingsummariesTimeFilterField];
+export type ListmeetingsummariesTimeFilterFieldEnumKey =
+	(typeof listmeetingsummariesTimeFilterFieldEnum)[keyof typeof listmeetingsummariesTimeFilterFieldEnum];
 
 export type ListmeetingsummariesQuery = {
 	/**
@@ -24324,13 +22042,11 @@ export type ListmeetingsummariesQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through a large set of results. The next page token returns whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -24338,7 +22054,6 @@ export type ListmeetingsummariesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-19T07:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -24346,16 +22061,14 @@ export type ListmeetingsummariesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-20T07:00:00Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description Which summary time field to use to filter results by the `from` and `to` parameters.
 	 * @default 'summary_start_time'
 	 * @example summary_created_time
-	 * @type string | undefined
 	 */
-	time_filter_field?: ListmeetingsummariesTimeFilterFieldKey | undefined;
+	time_filter_field?: ListmeetingsummariesTimeFilterFieldEnumKey | undefined;
 };
 
 export type ListmeetingsummariesStatus200 = {
@@ -24364,13 +22077,11 @@ export type ListmeetingsummariesStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through a large set of results. The next page token returns whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -24378,7 +22089,6 @@ export type ListmeetingsummariesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-19T07:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -24386,19 +22096,16 @@ export type ListmeetingsummariesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-20T07:00:00Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description List of meeting summary objects.
-	 * @type array | undefined
 	 */
 	summaries?:
 		| {
 				/**
 				 * @description The ID of the user who is set as the meeting host.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				meeting_host_id?: string | undefined;
 				/**
@@ -24406,14 +22113,12 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				meeting_host_email?: string | undefined;
 				/**
 				 * @description Unique meeting ID. Each meeting instance generates its own meeting UUID. After a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](/docs/api-reference/zoom-api/methods#operation/pastMeetings) API. [Double encode](/docs/api/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it.
 				 *
 				 * @example aDYlohsHRtCd4ii1uC2+hA==
-				 * @type string | undefined
 				 */
 				meeting_uuid?: string | undefined;
 				/**
@@ -24421,13 +22126,11 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 97763643886
-				 * @type integer | undefined
 				 */
 				meeting_id?: number | undefined;
 				/**
 				 * @description Meeting topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				meeting_topic?: string | undefined;
 				/**
@@ -24435,7 +22138,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				meeting_start_time?: string | undefined;
 				/**
@@ -24443,7 +22145,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				meeting_end_time?: string | undefined;
 				/**
@@ -24451,7 +22152,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				summary_start_time?: string | undefined;
 				/**
@@ -24459,7 +22159,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				summary_end_time?: string | undefined;
 				/**
@@ -24467,7 +22166,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				summary_created_time?: string | undefined;
 				/**
@@ -24475,7 +22173,6 @@ export type ListmeetingsummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				summary_last_modified_time?: string | undefined;
 		  }[]
@@ -24511,7 +22208,6 @@ export type GetameetingsummaryPath = {
 	/**
 	 * @description The meeting's universally unique ID (UUID). When you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
 	 * @example aDYlohsHRtCd4ii1uC2+hA==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -24520,7 +22216,6 @@ export type GetameetingsummaryStatus200 = {
 	/**
 	 * @description The ID of the user who is set as the meeting host.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string | undefined
 	 */
 	meeting_host_id?: string | undefined;
 	/**
@@ -24528,7 +22223,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	meeting_host_email?: string | undefined;
 	/**
@@ -24539,7 +22233,6 @@ export type GetameetingsummaryStatus200 = {
 	 *  Use the [**List past meeting instances**](/docs/api-reference/zoom-api/methods#operation/pastMeetings) API to retrieve a list of UUIDs from past meeting instances. [Double encode](/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it.
 	 *
 	 * @example aDYlohsHRtCd4ii1uC2+hA==
-	 * @type string | undefined
 	 */
 	meeting_uuid?: string | undefined;
 	/**
@@ -24548,13 +22241,11 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 97763643886
-	 * @type integer | undefined
 	 */
 	meeting_id?: number | undefined;
 	/**
 	 * @description The meeting topic.
 	 * @example My Meeting
-	 * @type string | undefined
 	 */
 	meeting_topic?: string | undefined;
 	/**
@@ -24562,7 +22253,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2019-07-15T23:24:52Z
-	 * @type string | undefined
 	 */
 	meeting_start_time?: string | undefined;
 	/**
@@ -24570,7 +22260,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2020-07-15T23:30:19Z
-	 * @type string | undefined
 	 */
 	meeting_end_time?: string | undefined;
 	/**
@@ -24578,7 +22267,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2019-07-15T23:24:52Z
-	 * @type string | undefined
 	 */
 	summary_start_time?: string | undefined;
 	/**
@@ -24586,7 +22274,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2020-07-15T23:30:19Z
-	 * @type string | undefined
 	 */
 	summary_end_time?: string | undefined;
 	/**
@@ -24594,7 +22281,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2019-07-15T23:24:52Z
-	 * @type string | undefined
 	 */
 	summary_created_time?: string | undefined;
 	/**
@@ -24602,51 +22288,43 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2020-07-15T23:30:19Z
-	 * @type string | undefined
 	 */
 	summary_last_modified_time?: string | undefined;
 	/**
 	 * @description The user ID of the user who last modified the meeting summary.
 	 * @example Lfi0BlBQTM-bbktE9BRUvA
-	 * @type string | undefined
 	 */
 	summary_last_modified_user_id?: string | undefined;
 	/**
 	 * @description The user email of the user who last modified the meeting summary.
 	 * @example user@example.com
-	 * @type string | undefined
 	 */
 	summary_last_modified_user_email?: string | undefined;
 	/**
 	 * @description The summary title.
 	 * @example Meeting summary for my meeting
-	 * @type string | undefined
 	 */
 	summary_title?: string | undefined;
 	/**
 	 * @description The summary overview.
 	 * @deprecated
 	 * @example Meeting overview
-	 * @type string | undefined
 	 */
 	summary_overview?: string | undefined;
 	/**
 	 * @description The summary content details.
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	summary_details?:
 		| {
 				/**
 				 * @description The summary label.
 				 * @example Meeting overview
-				 * @type string | undefined
 				 */
 				label?: string | undefined;
 				/**
 				 * @description The summary content.
 				 * @example Meeting overview
-				 * @type string | undefined
 				 */
 				summary?: string | undefined;
 		  }[]
@@ -24654,31 +22332,26 @@ export type GetameetingsummaryStatus200 = {
 	/**
 	 * @description The next steps.
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	next_steps?: string[] | undefined;
 	/**
 	 * @description The edited summary content.
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	edited_summary?:
 		| {
 				/**
 				 * @description The user edited summary overview.
 				 * @example Meeting overview
-				 * @type string | undefined
 				 */
 				summary_overview?: string | undefined;
 				/**
 				 * @description The user edited summary details.
 				 * @example Meeting overview
-				 * @type string | undefined
 				 */
 				summary_details?: string | undefined;
 				/**
 				 * @description The user edited next steps.
-				 * @type array | undefined
 				 */
 				next_steps?: string[] | undefined;
 		  }
@@ -24738,7 +22411,6 @@ export type GetameetingsummaryStatus200 = {
 	 * - **Rachel**
 	 *   - Prepare onboarding analytics dashboard
 	 *   - Document beta testing findings
-	 * @type string | undefined
 	 */
 	summary_content?: string | undefined;
 	/**
@@ -24746,7 +22418,6 @@ export type GetameetingsummaryStatus200 = {
 	 *
 	 * Format: `uri`
 	 * @example https://docs.zoom.us/doc/1aBcDeFgHiJkLmNoPqRsTu
-	 * @type string | undefined
 	 */
 	summary_doc_url?: string | undefined;
 };
@@ -24783,7 +22454,6 @@ export type DeletemeetingorwebinarsummaryPath = {
 	/**
 	 * @description The meeting's universally unique ID (UUID). When you provide a meeting UUID that begins with a `/` character or contains the `//` characters, you **must** double-encode the meeting UUID before making an API request.
 	 * @example aDYlohsHRtCd4ii1uC2+hA==
-	 * @type string
 	 */
 	meetingId: string;
 };
@@ -24822,18 +22492,17 @@ export type ListUserMeetingSummariesPath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass [the `me` value](/docs/api/rest/using-zoom-apis/#the-me-keyword).
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
 
-export const listUserMeetingSummariesTimeFilterField = {
+export const listUserMeetingSummariesTimeFilterFieldEnum = {
 	summary_start_time: "summary_start_time",
 	summary_created_time: "summary_created_time",
 } as const;
 
-export type ListUserMeetingSummariesTimeFilterFieldKey =
-	(typeof listUserMeetingSummariesTimeFilterField)[keyof typeof listUserMeetingSummariesTimeFilterField];
+export type ListUserMeetingSummariesTimeFilterFieldEnumKey =
+	(typeof listUserMeetingSummariesTimeFilterFieldEnum)[keyof typeof listUserMeetingSummariesTimeFilterFieldEnum];
 
 export type ListUserMeetingSummariesQuery = {
 	/**
@@ -24841,13 +22510,11 @@ export type ListUserMeetingSummariesQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through a large set of results. The next page token returns whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -24855,7 +22522,6 @@ export type ListUserMeetingSummariesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-19T07:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -24863,16 +22529,14 @@ export type ListUserMeetingSummariesQuery = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-20T07:00:00Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description Which summary time field to use to filter results by the `from` and `to` parameters.
 	 * @default 'summary_start_time'
 	 * @example summary_created_time
-	 * @type string | undefined
 	 */
-	time_filter_field?: ListUserMeetingSummariesTimeFilterFieldKey | undefined;
+	time_filter_field?: ListUserMeetingSummariesTimeFilterFieldEnumKey | undefined;
 };
 
 export type ListUserMeetingSummariesStatus200 = {
@@ -24881,13 +22545,11 @@ export type ListUserMeetingSummariesStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through a large set of results. The next page token returns whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
@@ -24895,7 +22557,6 @@ export type ListUserMeetingSummariesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-19T07:00:00Z
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
@@ -24903,19 +22564,16 @@ export type ListUserMeetingSummariesStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2023-10-20T07:00:00Z
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 	/**
 	 * @description List of meeting summary objects.
-	 * @type array | undefined
 	 */
 	summaries?:
 		| {
 				/**
 				 * @description The ID of the user who is set as the meeting host.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				meeting_host_id?: string | undefined;
 				/**
@@ -24923,13 +22581,11 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				meeting_host_email?: string | undefined;
 				/**
 				 * @description Unique meeting ID. Each meeting instance generates its own meeting UUID. After a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](/docs/api-reference/zoom-api/methods#operation/pastMeetings) API. [Double encode](/docs/api/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it.
 				 * @example aDYlohsHRtCd4ii1uC2+hA==
-				 * @type string | undefined
 				 */
 				meeting_uuid?: string | undefined;
 				/**
@@ -24937,13 +22593,11 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 97763643886
-				 * @type integer | undefined
 				 */
 				meeting_id?: number | undefined;
 				/**
 				 * @description The meeting topic.
 				 * @example My Meeting
-				 * @type string | undefined
 				 */
 				meeting_topic?: string | undefined;
 				/**
@@ -24951,7 +22605,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				meeting_start_time?: string | undefined;
 				/**
@@ -24959,7 +22612,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				meeting_end_time?: string | undefined;
 				/**
@@ -24967,7 +22619,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				summary_start_time?: string | undefined;
 				/**
@@ -24975,7 +22626,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				summary_end_time?: string | undefined;
 				/**
@@ -24983,7 +22633,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-07-15T23:24:52Z
-				 * @type string | undefined
 				 */
 				summary_created_time?: string | undefined;
 				/**
@@ -24991,7 +22640,6 @@ export type ListUserMeetingSummariesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2020-07-15T23:30:19Z
-				 * @type string | undefined
 				 */
 				summary_last_modified_time?: string | undefined;
 		  }[]
@@ -25034,7 +22682,6 @@ export type MeetingSurveyGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -25079,12 +22726,10 @@ export type MeetingSurveyGetStatus200CustomSurveyQuestionsTypeEnumKey =
 
 /**
  * @description Information about the meeting survey.
- * @type object
  */
 export type MeetingSurveyGetStatus200 = {
 	/**
 	 * @description Information about the customized meeting survey.
-	 * @type object | undefined
 	 */
 	custom_survey?:
 		| {
@@ -25092,7 +22737,6 @@ export type MeetingSurveyGetStatus200 = {
 				 * @description The survey's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
@@ -25101,7 +22745,6 @@ export type MeetingSurveyGetStatus200 = {
 				 *  This value defaults to `true`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				anonymous?: boolean | undefined;
 				/**
@@ -25110,7 +22753,6 @@ export type MeetingSurveyGetStatus200 = {
 				 *  This value defaults to `true`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				numbered_questions?: boolean | undefined;
 				/**
@@ -25119,7 +22761,6 @@ export type MeetingSurveyGetStatus200 = {
 				 *  This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_question_type?: boolean | undefined;
 				/**
@@ -25128,19 +22769,16 @@ export type MeetingSurveyGetStatus200 = {
 				 *  This value defaults to `Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.`.
 				 * @maxLength 320
 				 * @example Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.
-				 * @type string | undefined
 				 */
 				feedback?: string | undefined;
 				/**
 				 * @description Information about the meeting survey's questions.
-				 * @type array | undefined
 				 */
 				questions?:
 					| {
 							/**
 							 * @description The survey question, up to 420 characters.
 							 * @example How useful was this meeting?
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
@@ -25154,7 +22792,6 @@ export type MeetingSurveyGetStatus200 = {
 							 * * `fill_in_the_blank` - Fill in the blank
 							 * * `rating_scale` - Rating scale.
 							 * @example single
-							 * @type string | undefined
 							 */
 							type?: MeetingSurveyGetStatus200CustomSurveyQuestionsTypeEnumKey | undefined;
 							/**
@@ -25165,7 +22802,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							answer_required?: boolean | undefined;
 							/**
@@ -25176,7 +22812,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							show_as_dropdown?: boolean | undefined;
 							/**
@@ -25185,12 +22820,10 @@ export type MeetingSurveyGetStatus200 = {
 							 * * For `single` and `multiple` questions, you can only provide a maximum of 50 answers.
 							 * * For `matching` polls, you can only provide a maximum of 16 answers.
 							 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-							 * @type array | undefined
 							 */
 							answers?: string[] | undefined;
 							/**
 							 * @description Information about the prompt questions. This field only applies to `matching` and `rank_order` questions. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-							 * @type array | undefined
 							 */
 							prompts?:
 								| {
@@ -25198,7 +22831,6 @@ export type MeetingSurveyGetStatus200 = {
 										 * @description The question prompt's title.
 										 * @maxLength 200
 										 * @example How are you?
-										 * @type string | undefined
 										 */
 										prompt_question?: string | undefined;
 								  }[]
@@ -25207,7 +22839,6 @@ export type MeetingSurveyGetStatus200 = {
 							 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` questions. You must provide at least a **one** character minimum value.
 							 * @minimum 1
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							answer_min_character?: number | undefined;
 							/**
@@ -25215,7 +22846,6 @@ export type MeetingSurveyGetStatus200 = {
 							 * * For `short_answer` question, a maximum of 500 characters.
 							 * * For `long_answer` question, a maximum of 2,000 characters.
 							 * @example 200
-							 * @type integer | undefined
 							 */
 							answer_max_character?: number | undefined;
 							/**
@@ -25224,7 +22854,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @minimum 0
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							rating_min_value?: number | undefined;
 							/**
@@ -25233,7 +22862,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maximum 10
 							 * @example 4
-							 * @type integer | undefined
 							 */
 							rating_max_value?: number | undefined;
 							/**
@@ -25242,7 +22870,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maxLength 50
 							 * @example Not likely
-							 * @type string | undefined
 							 */
 							rating_min_label?: string | undefined;
 							/**
@@ -25251,7 +22878,6 @@ export type MeetingSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maxLength 50
 							 * @example Extremely Likely
-							 * @type string | undefined
 							 */
 							rating_max_label?: string | undefined;
 					  }[]
@@ -25266,14 +22892,12 @@ export type MeetingSurveyGetStatus200 = {
 	 *  This value defaults to `true`.
 	 * @default true
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	show_in_the_browser?: boolean | undefined;
 	/**
 	 * @description The link to the third party meeting survey.
 	 * @maxLength 64
 	 * @example https://example.com
-	 * @type string | undefined
 	 */
 	third_party_survey?: string | undefined;
 };
@@ -25311,7 +22935,6 @@ export type MeetingSurveyDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -25351,7 +22974,6 @@ export type MeetingSurveyUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	meetingId: number;
 };
@@ -25404,13 +23026,11 @@ export type MeetingSurveyUpdateRequestCustomSurveyQuestionsTypeEnumKey =
 
 /**
  * @description Information about the meeting survey.
- * @type object | undefined
  */
 export type MeetingSurveyUpdateBody =
 	| {
 			/**
 			 * @description Information about the customized meeting survey.
-			 * @type object | undefined
 			 */
 			custom_survey?:
 				| {
@@ -25418,7 +23038,6 @@ export type MeetingSurveyUpdateBody =
 						 * @description The survey's title, up to 64 characters.
 						 * @maxLength 64
 						 * @example Learn something new
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
@@ -25427,7 +23046,6 @@ export type MeetingSurveyUpdateBody =
 						 *  This value defaults to `true`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						anonymous?: boolean | undefined;
 						/**
@@ -25436,7 +23054,6 @@ export type MeetingSurveyUpdateBody =
 						 *  This value defaults to `true`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						numbered_questions?: boolean | undefined;
 						/**
@@ -25445,7 +23062,6 @@ export type MeetingSurveyUpdateBody =
 						 *  This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_question_type?: boolean | undefined;
 						/**
@@ -25454,19 +23070,16 @@ export type MeetingSurveyUpdateBody =
 						 *  This value defaults to `Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.`.
 						 * @maxLength 320
 						 * @example Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.
-						 * @type string | undefined
 						 */
 						feedback?: string | undefined;
 						/**
 						 * @description Information about the meeting survey's questions.
-						 * @type array | undefined
 						 */
 						questions?:
 							| {
 									/**
 									 * @description The survey question, up to 420 characters.
 									 * @example How useful was this meeting?
-									 * @type string | undefined
 									 */
 									name?: string | undefined;
 									/**
@@ -25480,7 +23093,6 @@ export type MeetingSurveyUpdateBody =
 									 * * `fill_in_the_blank` - Fill in the blank
 									 * * `rating_scale` - Rating scale.
 									 * @example single
-									 * @type string | undefined
 									 */
 									type?: MeetingSurveyUpdateRequestCustomSurveyQuestionsTypeEnumKey | undefined;
 									/**
@@ -25491,7 +23103,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									answer_required?: boolean | undefined;
 									/**
@@ -25502,7 +23113,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									show_as_dropdown?: boolean | undefined;
 									/**
@@ -25511,12 +23121,10 @@ export type MeetingSurveyUpdateBody =
 									 * * For `single` and `multiple` questions, you can only provide a maximum of 50 answers.
 									 * * For `matching` polls, you can only provide a maximum of 16 answers.
 									 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-									 * @type array | undefined
 									 */
 									answers?: string[] | undefined;
 									/**
 									 * @description Information about the prompt questions. This field only applies to `matching` and `rank_order` questions. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-									 * @type array | undefined
 									 */
 									prompts?:
 										| {
@@ -25524,7 +23132,6 @@ export type MeetingSurveyUpdateBody =
 												 * @description The question prompt's title.
 												 * @maxLength 200
 												 * @example How are you?
-												 * @type string | undefined
 												 */
 												prompt_question?: string | undefined;
 										  }[]
@@ -25533,7 +23140,6 @@ export type MeetingSurveyUpdateBody =
 									 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` questions. You must provide at least a **one** character minimum value.
 									 * @minimum 1
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									answer_min_character?: number | undefined;
 									/**
@@ -25541,7 +23147,6 @@ export type MeetingSurveyUpdateBody =
 									 * * For `short_answer` question, a maximum of 500 characters.
 									 * * For `long_answer` question, a maximum of 2,000 characters.
 									 * @example 200
-									 * @type integer | undefined
 									 */
 									answer_max_character?: number | undefined;
 									/**
@@ -25550,7 +23155,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @minimum 0
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									rating_min_value?: number | undefined;
 									/**
@@ -25559,7 +23163,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maximum 10
 									 * @example 4
-									 * @type integer | undefined
 									 */
 									rating_max_value?: number | undefined;
 									/**
@@ -25568,7 +23171,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maxLength 50
 									 * @example Not likely
-									 * @type string | undefined
 									 */
 									rating_min_label?: string | undefined;
 									/**
@@ -25577,7 +23179,6 @@ export type MeetingSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maxLength 50
 									 * @example Extremely Likely
-									 * @type string | undefined
 									 */
 									rating_max_label?: string | undefined;
 							  }[]
@@ -25592,14 +23193,12 @@ export type MeetingSurveyUpdateBody =
 			 *  This value defaults to `true`.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			show_in_the_browser?: boolean | undefined;
 			/**
 			 * @description The link to the third party meeting survey.
 			 * @maxLength 64
 			 * @example https://example.com
-			 * @type string | undefined
 			 */
 			third_party_survey?: string | undefined;
 	  }
@@ -25636,32 +23235,27 @@ export type TspStatus200 = {
 	/**
 	 * @description Control restriction on account users adding a TSP number outside of account's dial in numbers.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	dial_in_number_unrestricted?: boolean | undefined;
 	/**
 	 * @description List of dial in numbers.
-	 * @type array | undefined
 	 */
 	dial_in_numbers?:
 		| {
 				/**
 				 * @description Country code.
 				 * @example 1
-				 * @type string | undefined
 				 */
 				code?: string | undefined;
 				/**
 				 * @description Dial-in number. Length is less than 16.
 				 * @maxLength 16
 				 * @example +1 1000200200
-				 * @type string | undefined
 				 */
 				number?: string | undefined;
 				/**
 				 * @description Dial-in number type.
 				 * @example toll
-				 * @type string | undefined
 				 */
 				type?: string | undefined;
 		  }[]
@@ -25669,37 +23263,31 @@ export type TspStatus200 = {
 	/**
 	 * @description Enable Telephony Service Provider for account users.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	enable?: boolean | undefined;
 	/**
 	 * @description For master account, extend its TSP setting to all sub accounts. For sub account, extend TSP setting from master account.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	master_account_setting_extended?: boolean | undefined;
 	/**
 	 * @description Control restriction on account users being able to modify their TSP credentials.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	modify_credential_forbidden?: boolean | undefined;
 	/**
 	 * @description Telephony bridge zone
 	 * @example US_TSP_TB
-	 * @type string | undefined
 	 */
 	tsp_bridge?: TspStatus200TspBridgeEnumKey | undefined;
 	/**
 	 * @description Enable TSP feature for account. This has to be enabled to use any other tsp settings/features.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	tsp_enabled?: boolean | undefined;
 	/**
 	 * @description Telephony service provider.
 	 * @example someprovidername
-	 * @type string | undefined
 	 */
 	tsp_provider?: string | undefined;
 };
@@ -25739,50 +23327,42 @@ export type TspUpdateRequestTspBridgeEnumKey =
 
 /**
  * @description TSP Account
- * @type object | undefined
  */
 export type TspUpdateBody =
 	| {
 			/**
 			 * @description Control restriction on account users adding a TSP number outside of account's dial in numbers.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			dial_in_number_unrestricted?: boolean | undefined;
 			/**
 			 * @description Enable 3rd party audio conferencing for account users
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			enable?: boolean | undefined;
 			/**
 			 * @description For master account, extend its TSP setting to all sub accounts. For sub account, extend TSP setting from master account.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			master_account_setting_extended?: boolean | undefined;
 			/**
 			 * @description Control restriction on account users being able to modify their TSP credentials.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			modify_credential_forbidden?: boolean | undefined;
 			/**
 			 * @description Telephony bridge
 			 * @example US_TSP_TB
-			 * @type string | undefined
 			 */
 			tsp_bridge?: TspUpdateRequestTspBridgeEnumKey | undefined;
 			/**
 			 * @description Enable TSP feature for account. This has to be enabled to use any other tsp settings/features.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			tsp_enabled?: boolean | undefined;
 			/**
 			 * @description 3rd party audio conferencing provider
 			 * @example someprovidername
-			 * @type string | undefined
 			 */
 			tsp_provider?: string | undefined;
 	  }
@@ -25810,7 +23390,6 @@ export type UserTSPsPath = {
 	/**
 	 * @description The user ID or email address of the user. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -25852,7 +23431,6 @@ export type UserTSPsStatus200TspAccountsTspBridgeEnumKey =
 export type UserTSPsStatus200 = {
 	/**
 	 * @description List of the user's TSP accounts.
-	 * @type array | undefined
 	 */
 	tsp_accounts?:
 		| {
@@ -25861,12 +23439,10 @@ export type UserTSPsStatus200 = {
 				 * @minLength 1
 				 * @maxLength 16
 				 * @example 0125
-				 * @type string
 				 */
 				conference_code: string;
 				/**
 				 * @description List of dial in numbers.
-				 * @type array | undefined
 				 */
 				dial_in_numbers?:
 					| {
@@ -25874,14 +23450,12 @@ export type UserTSPsStatus200 = {
 							 * @description Country code.
 							 * @maxLength 6
 							 * @example 1
-							 * @type string | undefined
 							 */
 							code?: string | undefined;
 							/**
 							 * @description Country label, if passed, will display in place of code.
 							 * @maxLength 10
 							 * @example America
-							 * @type string | undefined
 							 */
 							country_label?: string | undefined;
 							/**
@@ -25889,7 +23463,6 @@ export type UserTSPsStatus200 = {
 							 * @minLength 1
 							 * @maxLength 16
 							 * @example +1 1000200200
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 							/**
@@ -25899,7 +23472,6 @@ export type UserTSPsStatus200 = {
 							 *
 							 * `media_link` - Media link.
 							 * @example toll
-							 * @type string | undefined
 							 */
 							type?: UserTSPsStatus200TspAccountsDialInNumbersTypeEnumKey | undefined;
 					  }[]
@@ -25907,7 +23479,6 @@ export type UserTSPsStatus200 = {
 				/**
 				 * @description The TSP account's ID.
 				 * @example 1
-				 * @type string | undefined
 				 */
 				id?: UserTSPsStatus200TspAccountsIdEnumKey | undefined;
 				/**
@@ -25915,14 +23486,12 @@ export type UserTSPsStatus200 = {
 				 * @minLength 1
 				 * @maxLength 16
 				 * @example 11189898
-				 * @type string
 				 */
 				leader_pin: string;
 				/**
 				 * @description Telephony bridge
 				 *
 				 * @example US_TSP_TB
-				 * @type string | undefined
 				 */
 				tsp_bridge?: UserTSPsStatus200TspAccountsTspBridgeEnumKey | undefined;
 		  }[]
@@ -25958,7 +23527,6 @@ export type UserTSPCreatePath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -25993,7 +23561,6 @@ export type UserTSPCreateStatus201 = {
 	/**
 	 * @description The ID of the TSP account.
 	 * @example 1
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 } & {
@@ -26002,12 +23569,10 @@ export type UserTSPCreateStatus201 = {
 	 * @minLength 1
 	 * @maxLength 16
 	 * @example 0125
-	 * @type string
 	 */
 	conference_code: string;
 	/**
 	 * @description List of dial in numbers.
-	 * @type array | undefined
 	 */
 	dial_in_numbers?:
 		| {
@@ -26015,14 +23580,12 @@ export type UserTSPCreateStatus201 = {
 				 * @description Country code.
 				 * @maxLength 6
 				 * @example 1
-				 * @type string | undefined
 				 */
 				code?: string | undefined;
 				/**
 				 * @description Country Label, if passed, will display in place of code.
 				 * @maxLength 10
 				 * @example America
-				 * @type string | undefined
 				 */
 				country_label?: string | undefined;
 				/**
@@ -26030,7 +23593,6 @@ export type UserTSPCreateStatus201 = {
 				 * @minLength 1
 				 * @maxLength 16
 				 * @example +1 1000200200
-				 * @type string | undefined
 				 */
 				number?: string | undefined;
 				/**
@@ -26040,7 +23602,6 @@ export type UserTSPCreateStatus201 = {
 				 *
 				 * `media_link` - Media link.
 				 * @example toll
-				 * @type string | undefined
 				 */
 				type?: UserTSPCreateStatus201DialInNumbersTypeEnumKey | undefined;
 		  }[]
@@ -26050,13 +23611,11 @@ export type UserTSPCreateStatus201 = {
 	 * @minLength 1
 	 * @maxLength 16
 	 * @example US_TSP_TB
-	 * @type string
 	 */
 	leader_pin: string;
 	/**
 	 * @description Telephony bridge
 	 * @example US_TSP_TB
-	 * @type string | undefined
 	 */
 	tsp_bridge?: UserTSPCreateStatus201TspBridgeEnumKey | undefined;
 };
@@ -26095,7 +23654,6 @@ export type UserTSPCreateRequestTspBridgeEnumKey =
 
 /**
  * @description List of TSP accounts.
- * @type object | undefined
  */
 export type UserTSPCreateBody =
 	| {
@@ -26104,12 +23662,10 @@ export type UserTSPCreateBody =
 			 * @minLength 1
 			 * @maxLength 16
 			 * @example 0125
-			 * @type string
 			 */
 			conference_code: string;
 			/**
 			 * @description List of dial in numbers.
-			 * @type array | undefined
 			 */
 			dial_in_numbers?:
 				| {
@@ -26117,14 +23673,12 @@ export type UserTSPCreateBody =
 						 * @description Country code.
 						 * @maxLength 6
 						 * @example 1
-						 * @type string | undefined
 						 */
 						code?: string | undefined;
 						/**
 						 * @description Country Label, if passed, will display in place of code.
 						 * @maxLength 10
 						 * @example America
-						 * @type string | undefined
 						 */
 						country_label?: string | undefined;
 						/**
@@ -26132,7 +23686,6 @@ export type UserTSPCreateBody =
 						 * @minLength 1
 						 * @maxLength 16
 						 * @example +1 1000200200
-						 * @type string | undefined
 						 */
 						number?: string | undefined;
 						/**
@@ -26142,7 +23695,6 @@ export type UserTSPCreateBody =
 						 *
 						 * `media_link` - Media link.
 						 * @example toll
-						 * @type string | undefined
 						 */
 						type?: UserTSPCreateRequestDialInNumbersTypeEnumKey | undefined;
 				  }[]
@@ -26152,13 +23704,11 @@ export type UserTSPCreateBody =
 			 * @minLength 1
 			 * @maxLength 16
 			 * @example US_TSP_TB
-			 * @type string
 			 */
 			leader_pin: string;
 			/**
 			 * @description Telephony bridge
 			 * @example US_TSP_TB
-			 * @type string | undefined
 			 */
 			tsp_bridge?: UserTSPCreateRequestTspBridgeEnumKey | undefined;
 	  }
@@ -26187,7 +23737,6 @@ export type TspUrlUpdatePath = {
 	/**
 	 * @description The user's user ID or email address.
 	 * @example 6dfgdfgdg444447b0egga
-	 * @type string
 	 */
 	userId: string;
 };
@@ -26202,7 +23751,6 @@ export type TspUrlUpdateStatus429 = unknown;
 
 /**
  * @description The user's global dial-in URL.
- * @type object | undefined
  */
 export type TspUrlUpdateBody =
 	| {
@@ -26210,7 +23758,6 @@ export type TspUrlUpdateBody =
 			 * @description The global dial-in URL for a TSP enabled account. The URL must be valid, with a maximum length of 512 characters.
 			 * @maxLength 512
 			 * @example https://example.com
-			 * @type string | undefined
 			 */
 			audio_url?: string | undefined;
 	  }
@@ -26235,26 +23782,24 @@ export type TspUrlUpdateResponses = {
  */
 export type TspUrlUpdateResponse = TspUrlUpdateStatus204;
 
-export const userTSPTspId = {
+export const userTSPTspIdEnum = {
 	"1": "1",
 	"2": "2",
 } as const;
 
-export type UserTSPTspIdKey = (typeof userTSPTspId)[keyof typeof userTSPTspId];
+export type UserTSPTspIdEnumKey = (typeof userTSPTspIdEnum)[keyof typeof userTSPTspIdEnum];
 
 export type UserTSPPath = {
 	/**
 	 * @description The user ID or email address of the user. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 	/**
 	 * @description TSP account ID.
 	 * @example 1
-	 * @type string
 	 */
-	tspId: UserTSPTspIdKey;
+	tspId: UserTSPTspIdEnumKey;
 };
 
 export const userTSPStatus200DialInNumbersTypeEnum = {
@@ -26285,7 +23830,6 @@ export type UserTSPStatus200TspBridgeEnumKey =
 
 /**
  * @description TSP account of the user.
- * @type object
  */
 export type UserTSPStatus200 = {
 	/**
@@ -26293,12 +23837,10 @@ export type UserTSPStatus200 = {
 	 * @minLength 1
 	 * @maxLength 16
 	 * @example 0125
-	 * @type string
 	 */
 	conference_code: string;
 	/**
 	 * @description List of dial in numbers.
-	 * @type array | undefined
 	 */
 	dial_in_numbers?:
 		| {
@@ -26306,14 +23848,12 @@ export type UserTSPStatus200 = {
 				 * @description Country code.
 				 * @maxLength 6
 				 * @example 1
-				 * @type string | undefined
 				 */
 				code?: string | undefined;
 				/**
 				 * @description Country Label, if passed, will display in place of code.
 				 * @maxLength 10
 				 * @example America
-				 * @type string | undefined
 				 */
 				country_label?: string | undefined;
 				/**
@@ -26321,7 +23861,6 @@ export type UserTSPStatus200 = {
 				 * @minLength 1
 				 * @maxLength 16
 				 * @example +1 1000200200
-				 * @type string | undefined
 				 */
 				number?: string | undefined;
 				/**
@@ -26330,7 +23869,6 @@ export type UserTSPStatus200 = {
 				 *  `tollfree` -Toll free number.
 				 *   `media_link` - Media link phone number. This is used for PSTN integration instead of a paid bridge number.
 				 * @example toll
-				 * @type string | undefined
 				 */
 				type?: UserTSPStatus200DialInNumbersTypeEnumKey | undefined;
 		  }[]
@@ -26338,7 +23876,6 @@ export type UserTSPStatus200 = {
 	/**
 	 * @description The TSP account's ID.
 	 * @example 1
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -26346,13 +23883,11 @@ export type UserTSPStatus200 = {
 	 * @minLength 1
 	 * @maxLength 16
 	 * @example 11189898
-	 * @type string
 	 */
 	leader_pin: string;
 	/**
 	 * @description Telephony bridge
 	 * @example US_TSP_TB
-	 * @type string | undefined
 	 */
 	tsp_bridge?: UserTSPStatus200TspBridgeEnumKey | undefined;
 };
@@ -26382,26 +23917,25 @@ export type UserTSPResponses = {
  */
 export type UserTSPResponse = UserTSPStatus200;
 
-export const userTSPDeleteTspId = {
+export const userTSPDeleteTspIdEnum = {
 	"1": "1",
 	"2": "2",
 } as const;
 
-export type UserTSPDeleteTspIdKey = (typeof userTSPDeleteTspId)[keyof typeof userTSPDeleteTspId];
+export type UserTSPDeleteTspIdEnumKey =
+	(typeof userTSPDeleteTspIdEnum)[keyof typeof userTSPDeleteTspIdEnum];
 
 export type UserTSPDeletePath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 	/**
 	 * @description TSP account ID.
 	 * @example 1
-	 * @type string
 	 */
-	tspId: UserTSPDeleteTspIdKey;
+	tspId: UserTSPDeleteTspIdEnumKey;
 };
 
 export type UserTSPDeleteStatus204 = void;
@@ -26431,26 +23965,25 @@ export type UserTSPDeleteResponses = {
  */
 export type UserTSPDeleteResponse = UserTSPDeleteStatus204;
 
-export const userTSPUpdateTspId = {
+export const userTSPUpdateTspIdEnum = {
 	"1": "1",
 	"2": "2",
 } as const;
 
-export type UserTSPUpdateTspIdKey = (typeof userTSPUpdateTspId)[keyof typeof userTSPUpdateTspId];
+export type UserTSPUpdateTspIdEnumKey =
+	(typeof userTSPUpdateTspIdEnum)[keyof typeof userTSPUpdateTspIdEnum];
 
 export type UserTSPUpdatePath = {
 	/**
 	 * @description The user ID or email address of the user. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 	/**
 	 * @description TSP account ID.
 	 * @example 1
-	 * @type string
 	 */
-	tspId: UserTSPUpdateTspIdKey;
+	tspId: UserTSPUpdateTspIdEnumKey;
 };
 
 export type UserTSPUpdateStatus204 = void;
@@ -26489,7 +24022,6 @@ export type UserTSPUpdateRequestTspBridgeEnumKey =
 
 /**
  * @description TSP account.
- * @type object | undefined
  */
 export type UserTSPUpdateBody =
 	| {
@@ -26498,12 +24030,10 @@ export type UserTSPUpdateBody =
 			 * @minLength 1
 			 * @maxLength 16
 			 * @example 0125
-			 * @type string
 			 */
 			conference_code: string;
 			/**
 			 * @description List of dial in numbers.
-			 * @type array | undefined
 			 */
 			dial_in_numbers?:
 				| {
@@ -26511,14 +24041,12 @@ export type UserTSPUpdateBody =
 						 * @description Country code.
 						 * @maxLength 6
 						 * @example 1
-						 * @type string | undefined
 						 */
 						code?: string | undefined;
 						/**
 						 * @description Country label, if passed, will display in place of code.
 						 * @maxLength 10
 						 * @example America
-						 * @type string | undefined
 						 */
 						country_label?: string | undefined;
 						/**
@@ -26526,7 +24054,6 @@ export type UserTSPUpdateBody =
 						 * @minLength 1
 						 * @maxLength 16
 						 * @example +1 1000200200
-						 * @type string | undefined
 						 */
 						number?: string | undefined;
 						/**
@@ -26535,7 +24062,6 @@ export type UserTSPUpdateBody =
 						 *  `tollfree` -Toll free number.
 						 *  `media_link` - Media Link Phone Number. It is used for PSTN integration instead of paid bridge number.
 						 * @example toll
-						 * @type string | undefined
 						 */
 						type?: UserTSPUpdateRequestDialInNumbersTypeEnumKey | undefined;
 				  }[]
@@ -26545,13 +24071,11 @@ export type UserTSPUpdateBody =
 			 * @minLength 1
 			 * @maxLength 16
 			 * @example 11189898
-			 * @type string
 			 */
 			leader_pin: string;
 			/**
 			 * @description Telephony bridge.
 			 * @example US_TSP_TB
-			 * @type string | undefined
 			 */
 			tsp_bridge?: UserTSPUpdateRequestTspBridgeEnumKey | undefined;
 	  }
@@ -26580,7 +24104,6 @@ export type ListMeetingTemplatesPath = {
 	/**
 	 * @description The user ID retrievable from the [List users](/api-reference/zoom-api/methods#operation/users) API.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -26591,13 +24114,11 @@ export type ListMeetingTemplatesStatus200 = {
 				/**
 				 * @description The template ID.
 				 * @example AdxbhxCzKgSiWAw
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The template name.
 				 * @example My meeting template
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
@@ -26607,7 +24128,6 @@ export type ListMeetingTemplatesStatus200 = {
 				 *
 				 * `2`: Admin meeting template
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				type?: number | undefined;
 		  }[]
@@ -26615,7 +24135,6 @@ export type ListMeetingTemplatesStatus200 = {
 	/**
 	 * @description Total records found for this request.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -26649,7 +24168,6 @@ export type MeetingTemplateCreatePath = {
 	/**
 	 * @description The user ID retrievable from the [List users](/docs/api/rest/reference/user/methods/#operation/users) API.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -26658,13 +24176,11 @@ export type MeetingTemplateCreateStatus201 = {
 	/**
 	 * @description The template ID.
 	 * @example AdxbhxCzKgSiWAw
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The template name.
 	 * @example My Meeting Template
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 };
@@ -26682,27 +24198,23 @@ export type MeetingTemplateCreateBody =
 			 *
 			 * Format: `int64`
 			 * @example 96172769962
-			 * @type integer | undefined
 			 */
 			meeting_id?: number | undefined;
 			/**
 			 * @description The template name.
 			 * @example My Meeting Template
-			 * @type string | undefined
 			 */
 			name?: string | undefined;
 			/**
 			 * @description If the field is set to `true`, the recurrence meeting template will be saved as the scheduled meeting.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			save_recurrence?: boolean | undefined;
 			/**
 			 * @description Overwrite an existing meeting template if the template is created from same existing meeting.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			overwrite?: boolean | undefined;
 	  }
@@ -26729,48 +24241,40 @@ export type MeetingTemplateCreateResponse = MeetingTemplateCreateStatus201;
 
 /**
  * @description Tracking field list.
- * @type object
  */
 export type TrackingfieldListStatus200 = {
 	/**
 	 * @description The number of all records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description Array of tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description Tracking field's ID.
 				 * @example a32CJji-weJ92
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description Label or name for the tracking field.
 				 * @example field1
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description Array of recommended values
-				 * @type array | undefined
 				 */
 				recommended_values?: string[] | undefined;
 				/**
 				 * @description Tracking field required.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 				/**
 				 * @description Tracking field visible.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				visible?: boolean | undefined;
 		  }[]
@@ -26800,31 +24304,26 @@ export type TrackingfieldCreateStatus201 = {
 	/**
 	 * @description Tracking Field ID
 	 * @example a32CJji-weJ92
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 } & {
 	/**
 	 * @description Label/ Name for the tracking field.
 	 * @example field1
-	 * @type string | undefined
 	 */
 	field?: string | undefined;
 	/**
 	 * @description Array of recommended values
-	 * @type array | undefined
 	 */
 	recommended_values?: string[] | undefined;
 	/**
 	 * @description Tracking Field Required
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	required?: boolean | undefined;
 	/**
 	 * @description Tracking Field Visible
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	visible?: boolean | undefined;
 };
@@ -26833,31 +24332,26 @@ export type TrackingfieldCreateStatus429 = unknown;
 
 /**
  * @description Tracking Field
- * @type object | undefined
  */
 export type TrackingfieldCreateBody =
 	| {
 			/**
 			 * @description Label/ Name for the tracking field.
 			 * @example field1
-			 * @type string | undefined
 			 */
 			field?: string | undefined;
 			/**
 			 * @description Array of recommended values
-			 * @type array | undefined
 			 */
 			recommended_values?: string[] | undefined;
 			/**
 			 * @description Tracking Field Required
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			required?: boolean | undefined;
 			/**
 			 * @description Tracking Field Visible
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			visible?: boolean | undefined;
 	  }
@@ -26884,43 +24378,36 @@ export type TrackingfieldGetPath = {
 	/**
 	 * @description The tracking field ID.
 	 * @example a32CJji-weJ92
-	 * @type string
 	 */
 	fieldId: string;
 };
 
 /**
  * @description Tracking field
- * @type object
  */
 export type TrackingfieldGetStatus200 = {
 	/**
 	 * @description Tracking field ID.
 	 * @example a32CJji-weJ92
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description Label or name for the tracking field.
 	 * @example field1
-	 * @type string | undefined
 	 */
 	field?: string | undefined;
 	/**
 	 * @description Array of recommended values.
-	 * @type array | undefined
 	 */
 	recommended_values?: string[] | undefined;
 	/**
 	 * @description Tracking field required.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	required?: boolean | undefined;
 	/**
 	 * @description Tracking field visible.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	visible?: boolean | undefined;
 };
@@ -26951,7 +24438,6 @@ export type TrackingfieldDeletePath = {
 	/**
 	 * @description The tracking field ID.
 	 * @example a32CJji-weJ92
-	 * @type string
 	 */
 	fieldId: string;
 };
@@ -26984,7 +24470,6 @@ export type TrackingfieldUpdatePath = {
 	/**
 	 * @description The tracking field ID.
 	 * @example a32CJji-weJ92
-	 * @type string
 	 */
 	fieldId: string;
 };
@@ -26999,31 +24484,26 @@ export type TrackingfieldUpdateStatus429 = unknown;
 
 /**
  * @description Tracking field
- * @type object | undefined
  */
 export type TrackingfieldUpdateBody =
 	| {
 			/**
 			 * @description Label or name for the tracking field.
 			 * @example field1
-			 * @type string | undefined
 			 */
 			field?: string | undefined;
 			/**
 			 * @description Array of recommended values.
-			 * @type array | undefined
 			 */
 			recommended_values?: string[] | undefined;
 			/**
 			 * @description Tracking field required.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			required?: boolean | undefined;
 			/**
 			 * @description Tracking field visible.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			visible?: boolean | undefined;
 	  }
@@ -27054,13 +24534,11 @@ export type DeleteWebinarChatMessageByIdPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The live webinar chat message's unique identifier (UUID), in base64-encoded format.
 	 * @example MS17MDQ5NjE4QjYtRjk4Ny00REEwLUFBQUItMTg3QTY0RjU2MzhFfQ==
-	 * @type string
 	 */
 	messageId: string;
 };
@@ -27069,7 +24547,6 @@ export type DeleteWebinarChatMessageByIdQuery = {
 	/**
 	 * @description The live webinar chat file's universally unique identifier (UUID), in base64-encoded format. Separate multiple values with commas.
 	 * @example MS17RDk0QTY3QUQtQkFGQy04QTJFLTI2RUEtNkYxQjRBRTU1MTk5fQ==,MS17NDQ0OEU5MjMtM0JFOS1CMDA1LTQ0NDAtQjdGOTU0Rjk5MTkyfQ==
-	 * @type string | undefined
 	 */
 	file_ids?: string | undefined;
 };
@@ -27107,7 +24584,6 @@ export type WebinarAbsenteesPath = {
 	 * * If you provide a webinar ID, the API will return a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -27116,7 +24592,6 @@ export type WebinarAbsenteesQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
@@ -27124,13 +24599,11 @@ export type WebinarAbsenteesQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -27190,13 +24663,11 @@ export type WebinarAbsenteesStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -27204,7 +24675,6 @@ export type WebinarAbsenteesStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -27212,70 +24682,59 @@ export type WebinarAbsenteesStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of registrant objects.
-	 * @type array | undefined
 	 */
 	registrants?:
 		| ({
 				/**
 				 * @description Registrant ID.
 				 * @example 9tboDiHUQAeOnbmudzWa5g
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
 				/**
 				 * @description The registrant's address.
 				 * @example 1800 Amphibious Blvd.
-				 * @type string | undefined
 				 */
 				address?: string | undefined;
 				/**
 				 * @description The registrant's city.
 				 * @example Mountain View
-				 * @type string | undefined
 				 */
 				city?: string | undefined;
 				/**
 				 * @description The registrant's questions and comments.
 				 * @example Looking forward to the discussion.
-				 * @type string | undefined
 				 */
 				comments?: string | undefined;
 				/**
 				 * @description The registrant's two-letter ISO [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 				 * @example US
-				 * @type string | undefined
 				 */
 				country?: string | undefined;
 				/**
 				 * @description Information about custom questions.
-				 * @type array | undefined
 				 */
 				custom_questions?:
 					| {
 							/**
 							 * @description The title of the custom question.
 							 * @example What do you hope to learn from this?
-							 * @type string | undefined
 							 */
 							title?: string | undefined;
 							/**
 							 * @description The custom question's response value. This has a limit of 128 characters.
 							 * @maxLength 128
 							 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -27286,33 +24745,28 @@ export type WebinarAbsenteesStatus200 = {
 				 * Format: `email`
 				 * @maxLength 128
 				 * @example jchill@example.com
-				 * @type string
 				 */
 				email: string;
 				/**
 				 * @description The registrant's first name.
 				 * @maxLength 64
 				 * @example Jill
-				 * @type string
 				 */
 				first_name: string;
 				/**
 				 * @description The registrant's industry.
 				 * @example Food
-				 * @type string | undefined
 				 */
 				industry?: string | undefined;
 				/**
 				 * @description The registrant's job title.
 				 * @example Chef
-				 * @type string | undefined
 				 */
 				job_title?: string | undefined;
 				/**
 				 * @description The registrant's last name.
 				 * @maxLength 64
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
@@ -27327,19 +24781,16 @@ export type WebinarAbsenteesStatus200 = {
 				 * * `5,001-10,000`
 				 * * `More than 10,000`
 				 * @example 1-20
-				 * @type string | undefined
 				 */
 				no_of_employees?: WebinarAbsenteesStatus200RegistrantsNoOfEmployeesEnumKey | undefined;
 				/**
 				 * @description The registrant's organization.
 				 * @example Cooking Org
-				 * @type string | undefined
 				 */
 				org?: string | undefined;
 				/**
 				 * @description The registrant's phone number.
 				 * @example 5550100
-				 * @type string | undefined
 				 */
 				phone?: string | undefined;
 				/**
@@ -27350,7 +24801,6 @@ export type WebinarAbsenteesStatus200 = {
 				 * * `More than 6 months`
 				 * * `No timeframe`
 				 * @example 1-3 months
-				 * @type string | undefined
 				 */
 				purchasing_time_frame?:
 					| WebinarAbsenteesStatus200RegistrantsPurchasingTimeFrameEnumKey
@@ -27362,7 +24812,6 @@ export type WebinarAbsenteesStatus200 = {
 				 * * `Influencer`
 				 * * `Not involved`
 				 * @example Influencer
-				 * @type string | undefined
 				 */
 				role_in_purchase_process?:
 					| WebinarAbsenteesStatus200RegistrantsRoleInPurchaseProcessEnumKey
@@ -27370,7 +24819,6 @@ export type WebinarAbsenteesStatus200 = {
 				/**
 				 * @description The registrant's state or province.
 				 * @example CA
-				 * @type string | undefined
 				 */
 				state?: string | undefined;
 				/**
@@ -27379,13 +24827,11 @@ export type WebinarAbsenteesStatus200 = {
 				 * * `denied` - Registrant is denied.
 				 * * `pending` - Registrant is waiting for approval.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: WebinarAbsenteesStatus200RegistrantsStatusEnumKey | undefined;
 				/**
 				 * @description The registrant's ZIP or postal code.
 				 * @example 94045
-				 * @type string | undefined
 				 */
 				zip?: string | undefined;
 		  } & {
@@ -27394,7 +24840,6 @@ export type WebinarAbsenteesStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-22T05:59:09Z
-				 * @type string | undefined
 				 */
 				create_time?: string | undefined;
 				/**
@@ -27402,7 +24847,6 @@ export type WebinarAbsenteesStatus200 = {
 				 *
 				 * Format: `string`
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
@@ -27411,7 +24855,6 @@ export type WebinarAbsenteesStatus200 = {
 				 *   `pending` -  The registration is still pending.
 				 *   `denied` - User has been denied from joining the webinar.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: string | undefined;
 		  })[]
@@ -27449,19 +24892,16 @@ export type PastWebinarsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description List of webinars.
- * @type object
  */
 export type PastWebinarsStatus200 = {
 	/**
 	 * @description List of ended webinar instances.
-	 * @type array | undefined
 	 */
 	webinars?:
 		| {
@@ -27470,19 +24910,16 @@ export type PastWebinarsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-26T06:44:14Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Webinar UUID.
 				 * @example Bznyg8KZTdCVbQxvS/oZ7w==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 				/**
 				 * @description Occurrence ID. The unique identifier for an occurrence of a recurring webinar.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 		  }[]
@@ -27520,7 +24957,6 @@ export type ListWebinarParticipantsPath = {
 	 * * If you provide a webinar ID, the API returns a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -27531,13 +24967,11 @@ export type ListWebinarParticipantsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -27554,13 +24988,11 @@ export type ListWebinarParticipantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for this request.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -27568,31 +25000,26 @@ export type ListWebinarParticipantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description Array of webinar participant objects.
-	 * @type array | undefined
 	 */
 	participants?:
 		| {
 				/**
 				 * @description The participant's unique identifier.
 				 * @example 30R7kT7bTIKSNUFEuH_Qlg
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The participant's name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The participant's ID. This ID is assigned to the participant upon joining the webinar and is only valid for that webinar.
 				 * @example ABCDEF123456
-				 * @type string | undefined
 				 */
 				user_id?: string | undefined;
 				/**
@@ -27600,7 +25027,6 @@ export type ListWebinarParticipantsStatus200 = {
 				 *
 				 * This field does not return if the `type` query parameter is the `live` value.
 				 * @example _f08HhPJS82MIVLuuFaJPg
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 				/**
@@ -27608,7 +25034,6 @@ export type ListWebinarParticipantsStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				user_email?: string | undefined;
 				/**
@@ -27616,7 +25041,6 @@ export type ListWebinarParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-02-01T12:34:12.66Z
-				 * @type string | undefined
 				 */
 				join_time?: string | undefined;
 				/**
@@ -27624,19 +25048,16 @@ export type ListWebinarParticipantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2019-02-01T12:54:12.66Z
-				 * @type string | undefined
 				 */
 				leave_time?: string | undefined;
 				/**
 				 * @description Participant duration, in seconds, calculated by subtracting the `leave_time` from the `join_time` for the `user_id`. If the participant leaves and rejoins the same meeting, they will be assigned a different `user_id` and Zoom displays their new duration in a separate object. Note that because of this, the duration may not reflect the total time the user was in the meeting.
 				 * @example 20
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Whether failover occurred during the webinar.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				failover?: boolean | undefined;
 				/**
@@ -27644,14 +25065,12 @@ export type ListWebinarParticipantsStatus200 = {
 				 * * `in_meeting` - In a meeting.
 				 * * `in_waiting_room` - In a waiting room.
 				 * @example in_meeting
-				 * @type string | undefined
 				 */
 				status?: ListWebinarParticipantsStatus200ParticipantsStatusEnumKey | undefined;
 				/**
 				 * @description Whether the webinar participant is an internal user.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				internal_user?: boolean | undefined;
 		  }[]
@@ -27659,7 +25078,6 @@ export type ListWebinarParticipantsStatus200 = {
 	/**
 	 * @description The total number of records available across all pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -27695,7 +25113,6 @@ export type ListPastWebinarPollResultsPath = {
 	 * * If you provide a webinar ID, the API returns a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -27706,7 +25123,6 @@ export type ListPastWebinarPollResultsStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	questions?:
@@ -27714,13 +25130,11 @@ export type ListPastWebinarPollResultsStatus200 = {
 				/**
 				 * @description Email address of the user who submitted answers to the poll. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description Name of the user who submitted answers to the poll. If the `anonymous` option is enabled for a poll, the participant's polling information will be kept anonymous and the value of `name` field will be `Anonymous Attendee`.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				question_details?:
@@ -27728,7 +25142,6 @@ export type ListPastWebinarPollResultsStatus200 = {
 							/**
 							 * @description Answer submitted by the user.
 							 * @example Good
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
@@ -27736,19 +25149,16 @@ export type ListPastWebinarPollResultsStatus200 = {
 							 *
 							 * Format: `date-time`
 							 * @example 2022-03-26T05:37:59Z
-							 * @type string | undefined
 							 */
 							date_time?: string | undefined;
 							/**
 							 * @description Unique identifier of the poll.
 							 * @example QalIoKWLTJehBJ8e1xRrbQ
-							 * @type string | undefined
 							 */
 							polling_id?: string | undefined;
 							/**
 							 * @description Question asked during the poll.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -27760,13 +25170,11 @@ export type ListPastWebinarPollResultsStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T05:37:59Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Webinar UUID.
 	 * @example Bznyg8KZTdCVbQxvS/oZ7w==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -27802,7 +25210,6 @@ export type ListPastWebinarQAPath = {
 	 * * If you provide a webinar ID, the API returns a response for the latest webinar instance.
 	 * * If you provide a webinar UUID that begins with a `/` character or contains the `//` characters, you **must** [double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) the webinar UUID before making an API request.
 	 * @example ABCDE12345
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -27813,7 +25220,6 @@ export type ListPastWebinarQAStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	questions?:
@@ -27821,13 +25227,11 @@ export type ListPastWebinarQAStatus200 = {
 				/**
 				 * @description Email address of the user. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#email-address-display-rules) for details.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description Name of the user. If `anonymous` option is enabled for the Q&amp;A, the participant's information will be kept anonymous and the value of `name` field will be `Anonymous Attendee`.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				question_details?:
@@ -27835,13 +25239,11 @@ export type ListPastWebinarQAStatus200 = {
 							/**
 							 * @description Answer submitted for the question. The value will be 'live answered' if this is a live answer.
 							 * @example Good
-							 * @type string | undefined
 							 */
 							answer?: string | undefined;
 							/**
 							 * @description Question asked during the Q&amp;A.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							question?: string | undefined;
 					  }[]
@@ -27853,13 +25255,11 @@ export type ListPastWebinarQAStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T06:44:14Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description Webinar UUID.
 	 * @example Bznyg8KZTdCVbQxvS/oZ7w==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 };
@@ -27893,7 +25293,6 @@ export type ListWebinarTemplatesPath = {
 	/**
 	 * @description The user's ID. To get a user's ID, use the [**List users**](/docs/api-reference/zoom-api/ma#operation/users) API. For user-level apps, pass the `me` value instead of the user ID value.
 	 * @example abcD3ojfdbjfg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -27901,26 +25300,22 @@ export type ListWebinarTemplatesPath = {
 export type ListWebinarTemplatesStatus200 = {
 	/**
 	 * @description Information about the webinar templates.
-	 * @type array | undefined
 	 */
 	templates?:
 		| {
 				/**
 				 * @description The webinar template's ID.
 				 * @example ull6574eur
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The webinar template's name.
 				 * @example Weekly Meeting Template
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The webinar template type.  `1`: Webinar template    `2`: Admin webinar template
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				type?: number | undefined;
 		  }[]
@@ -27928,7 +25323,6 @@ export type ListWebinarTemplatesStatus200 = {
 	/**
 	 * @description The total number of records returned.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -27962,7 +25356,6 @@ export type WebinarTemplateCreatePath = {
 	/**
 	 * @description The user ID retrievable from the [List users](/api-reference/zoom-api/methods#operation/users) API.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -27971,13 +25364,11 @@ export type WebinarTemplateCreateStatus201 = {
 	/**
 	 * @description The webinar template's ID.
 	 * @example ull6574eur
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The webinar template's name.
 	 * @example Weekly Meeting Template
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 };
@@ -27995,27 +25386,23 @@ export type WebinarTemplateCreateBody =
 			 *
 			 * Format: `int64`
 			 * @example 96172769962
-			 * @type integer | undefined
 			 */
 			webinar_id?: number | undefined;
 			/**
 			 * @description The webinar template's name.
 			 * @example Weekly Meeting Template
-			 * @type string | undefined
 			 */
 			name?: string | undefined;
 			/**
 			 * @description If the field is set to true, the recurrence webinar template will be saved as the scheduled webinar.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			save_recurrence?: boolean | undefined;
 			/**
 			 * @description Overwrite an existing webinar template if the template is created from same existing webinar.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			overwrite?: boolean | undefined;
 	  }
@@ -28043,17 +25430,16 @@ export type WebinarTemplateCreateResponse = WebinarTemplateCreateStatus201;
 export type WebinarsPath = {
 	/**
 	 * @description The user's user ID or email address. For user-level apps, pass the `me` value.
-	 * @type string
 	 */
 	userId: string;
 };
 
-export const webinarsType = {
+export const webinarsTypeEnum = {
 	scheduled: "scheduled",
 	upcoming: "upcoming",
 } as const;
 
-export type WebinarsTypeKey = (typeof webinarsType)[keyof typeof webinarsType];
+export type WebinarsTypeEnumKey = (typeof webinarsTypeEnum)[keyof typeof webinarsTypeEnum];
 
 export type WebinarsQuery = {
 	/**
@@ -28062,28 +25448,24 @@ export type WebinarsQuery = {
 	 * * `upcoming` - All upcoming webinars, including live webinars.
 	 * @default 'scheduled'
 	 * @example scheduled
-	 * @type string | undefined
 	 */
-	type?: WebinarsTypeKey | undefined;
+	type?: WebinarsTypeEnumKey | undefined;
 	/**
 	 * @description The number of records returned within a single API call.
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description **Deprecated** We will no longer support this field in a future release. Instead, use the `next_page_token` for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Include Zoom events webinar in searches. The default is `true`.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	include_events_webinar?: boolean | undefined;
 };
@@ -28104,13 +25486,11 @@ export type WebinarsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -28118,7 +25498,6 @@ export type WebinarsStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -28126,26 +25505,22 @@ export type WebinarsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of webinar objects.
-	 * @type array | undefined
 	 */
 	webinars?:
 		| {
 				/**
 				 * @description Webinar description. The agenda length gets truncated to 250 characters when you list all webinars for a user. To view the complete agenda, retrieve details for a single webinar, use the [**Get a webinar**](/docs/api-reference/zoom-api/methods#operation/webinar) API.
 				 * @example Learn more about Zoom APIs
-				 * @type string | undefined
 				 */
 				agenda?: string | undefined;
 				/**
@@ -28153,19 +25528,16 @@ export type WebinarsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2021-07-01T22:00:00Z
-				 * @type string | undefined
 				 */
 				created_at?: string | undefined;
 				/**
 				 * @description The webinar's duration, in minutes.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description The host's ID.
 				 * @example x1yCzABCDEfg23HiJKl4mN
-				 * @type string | undefined
 				 */
 				host_id?: string | undefined;
 				/**
@@ -28173,13 +25545,11 @@ export type WebinarsStatus200 = {
 				 *
 				 * Format: `int64`
 				 * @example 1234567890
-				 * @type integer | undefined
 				 */
 				id?: number | undefined;
 				/**
 				 * @description The URL to join the webinar.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
@@ -28187,19 +25557,16 @@ export type WebinarsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2021-07-13T21:00:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description The webinar's [timezone](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#timezones).
 				 * @example America/Los_Angeles
-				 * @type string | undefined
 				 */
 				timezone?: string | undefined;
 				/**
 				 * @description The webinar's topic.
 				 * @example My Webinar
-				 * @type string | undefined
 				 */
 				topic?: string | undefined;
 				/**
@@ -28209,25 +25576,21 @@ export type WebinarsStatus200 = {
 				 * * `9` - A recurring webinar with a fixed time.
 				 * @default 5
 				 * @example 9
-				 * @type number | undefined
 				 */
 				type?: WebinarsStatus200WebinarsTypeEnumKey | undefined;
 				/**
 				 * @description The webinar's universally unique identifier (UUID). Each webinar instance generates a webinar UUID.
 				 * @example 4444AAAiAAAAAiAiAiiAii==
-				 * @type string | undefined
 				 */
 				uuid?: string | undefined;
 				/**
 				 * @description Whether the webinar is `simulive`.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_simulive?: boolean | undefined;
 				/**
 				 * @description The webinar is created from zoom events
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_events_webinar?: boolean | undefined;
 		  }[]
@@ -28263,7 +25626,6 @@ export type WebinarCreatePath = {
 	/**
 	 * @description The user ID or email address of the user. For user-level apps, pass the `me` value.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string
 	 */
 	userId: string;
 };
@@ -28582,7 +25944,6 @@ export type WebinarCreateStatus201CreationSourceEnumKey =
 
 /**
  * @description Webinar object.
- * @type object
  */
 export type WebinarCreateStatus201 = {
 	/**
@@ -28590,13 +25951,11 @@ export type WebinarCreateStatus201 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	host_email?: string | undefined;
 	/**
 	 * @description ID of the user set as host of the webinar.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
@@ -28604,26 +25963,22 @@ export type WebinarCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 95204914252
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The webinar template's unique identifier. Use this field only if you would like to [schedule the webinar using an existing template](https://support.zoom.us/hc/en-us/articles/115001079746-Webinar-Templates#schedule). The value of this field can be retrieved from [**List webinar templates**](/docs/api/rest/reference/zoom-api/methods#operation/listWebinarTemplates) API.
 	 * You must provide the user ID of the host instead of the email address in the `userId` path parameter in order to use a template for scheduling a Webinar.
 	 * @example ull6574eur
-	 * @type string | undefined
 	 */
 	template_id?: string | undefined;
 	/**
 	 * @description A webinar's unique identifier. Each webinar instance will generate its own UUID. Ror example, after a webinar ends, a new UUID is generated for the next instance of the webinar. Once a webinar ends, the value of the UUID for the same webinar will be different from when it was scheduled.
 	 * @example Bznyg8KZTdCVbQxvS/oZ7w==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description The webinar's agenda.
 	 * @example My Webinar
-	 * @type string | undefined
 	 */
 	agenda?: string | undefined;
 	/**
@@ -28631,43 +25986,36 @@ export type WebinarCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T07:18:32Z
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description The webinar's duration.
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description The URL that registrants can use to register for a webinar. This field is only returned for webinars that have enabled registration.
 	 * @example https://example.com/webinar/register/7ksAkRCoEpt1Jm0wa-E6lICLur9e7Lde5oW6
-	 * @type string | undefined
 	 */
 	registration_url?: string | undefined;
 	/**
 	 * @description URL to join the webinar. Only share this URL with the users who should be invited to the webinar.
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Occurrence ID: a unique identifier that identifies an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -28675,7 +26023,6 @@ export type WebinarCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
@@ -28683,7 +26030,6 @@ export type WebinarCreateStatus201 = {
 				 *  `available` - Available occurrence.
 				 *  `deleted` -  Deleted occurrence.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: WebinarCreateStatus201OccurrencesStatusEnumKey | undefined;
 		  }[]
@@ -28692,24 +26038,20 @@ export type WebinarCreateStatus201 = {
 	 * @description The webinar passcode. By default, it can be up to 10 characters in length and may contain alphanumeric characters as well as special characters such as !, @, #, etc.
 	 * @maxLength 10
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description Encrypted passcode for third party endpoints (H323/SIP).
 	 * @example 8pEkRweVXPV3Ob2KJYgFTRlDtl1gSn.1
-	 * @type string | undefined
 	 */
 	encrypted_passcode?: string | undefined;
 	/**
 	 * @description H.323/SIP room system passcode.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	h323_passcode?: string | undefined;
 	/**
 	 * @description Recurrence object. Use this object only for a webinar of type `9` i.e., a recurring webinar with fixed time.
-	 * @type object | undefined
 	 */
 	recurrence?:
 		| {
@@ -28718,7 +26060,6 @@ export type WebinarCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-04-02T15:59:00Z
-				 * @type string | undefined
 				 */
 				end_date_time?: string | undefined;
 				/**
@@ -28726,7 +26067,6 @@ export type WebinarCreateStatus201 = {
 				 * @maximum 60
 				 * @default 1
 				 * @example 7
-				 * @type integer | undefined
 				 */
 				end_times?: number | undefined;
 				/**
@@ -28734,7 +26074,6 @@ export type WebinarCreateStatus201 = {
 				 *
 				 * For instance, if you would like the webinar to recur on 23rd of each month, provide `23` as the value of this field and `1` as the value of the `repeat_interval` field. Instead, if you would like the webinar to recur once every three months, on 23rd of the month, change the value of the `repeat_interval` field to `3`.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				monthly_day?: number | undefined;
 				/**
@@ -28745,7 +26084,6 @@ export type WebinarCreateStatus201 = {
 				 *  `3` - Third week of the month.
 				 *  `4` - Fourth week of the month.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week?: WebinarCreateStatus201RecurrenceMonthlyWeekEnumKey | undefined;
 				/**
@@ -28758,7 +26096,6 @@ export type WebinarCreateStatus201 = {
 				 *  `6` - Friday.
 				 *  `7` - Saturday.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week_day?: WebinarCreateStatus201RecurrenceMonthlyWeekDayEnumKey | undefined;
 				/**
@@ -28766,7 +26103,6 @@ export type WebinarCreateStatus201 = {
 				 *
 				 * For a daily webinar, the maximum interval you can set is `90` days. For a weekly webinar, the maximum interval that you can set is `12` weeks. For a monthly webinar, the maximum interval that you can set is `3` months.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				repeat_interval?: number | undefined;
 				/**
@@ -28775,7 +26111,6 @@ export type WebinarCreateStatus201 = {
 				 *  `2` - Weekly.
 				 *  `3` - Monthly.
 				 * @example 1
-				 * @type number
 				 */
 				type: WebinarCreateStatus201RecurrenceTypeEnumKey;
 				/**
@@ -28795,14 +26130,12 @@ export type WebinarCreateStatus201 = {
 				 *
 				 *
 				 * @example 1
-				 * @type string | undefined
 				 */
 				weekly_days?: string | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Webinar settings.
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -28812,25 +26145,21 @@ export type WebinarCreateStatus201 = {
 				 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 				 *
 				 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-				 * @type array | undefined
 				 */
 				additional_data_center_regions?: string[] | undefined;
 				/**
 				 * @description Allow attendees to join from multiple devices.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				allow_multiple_devices?: boolean | undefined;
 				/**
 				 * @description Alternative host emails or IDs. Multiple values separated by comma.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				alternative_hosts?: string | undefined;
 				/**
 				 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_update_polls?: boolean | undefined;
 				/**
@@ -28839,12 +26168,10 @@ export type WebinarCreateStatus201 = {
 				 *  `2` - No registration required.
 				 * @default 2
 				 * @example 0
-				 * @type number | undefined
 				 */
 				approval_type?: WebinarCreateStatus201SettingsApprovalTypeEnumKey | undefined;
 				/**
 				 * @description Send reminder email to attendees and panelists.
-				 * @type object | undefined
 				 */
 				attendees_and_panelists_reminder_email_notification?:
 					| {
@@ -28853,7 +26180,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Do not send reminder email to attendees and panelists.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -28866,7 +26192,6 @@ export type WebinarCreateStatus201 = {
 							 *  `6` - Send 1 day and 1 week before webinar.
 							 *  `7` - Send 1 hour, 1 day and 1 week before webinar.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarCreateStatus201SettingsAttendeesAndPanelistsReminderEmailNotificationTypeEnumKey
@@ -28877,32 +26202,27 @@ export type WebinarCreateStatus201 = {
 				 * @description Determine how participants can join the audio portion of the webinar.
 				 * @default 'both'
 				 * @example telephony
-				 * @type string | undefined
 				 */
 				audio?: WebinarCreateStatus201SettingsAudioEnumKey | undefined;
 				/**
 				 * @description Third party audio conference info.
 				 * @maxLength 2048
 				 * @example test
-				 * @type string | undefined
 				 */
 				audio_conference_info?: string | undefined;
 				/**
 				 * @description If user has configured [**Sign Into Zoom with Specified Domains**](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				authentication_domains?: string | undefined;
 				/**
 				 * @description Authentication name set in the [authentication profile](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f).
 				 * @example Sign in to Zoom
-				 * @type string | undefined
 				 */
 				authentication_name?: string | undefined;
 				/**
 				 * @description Webinar authentication option ID.
 				 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-				 * @type string | undefined
 				 */
 				authentication_option?: string | undefined;
 				/**
@@ -28912,33 +26232,28 @@ export type WebinarCreateStatus201 = {
 				 *  `none` - Disabled.
 				 * @default 'none'
 				 * @example cloud
-				 * @type string | undefined
 				 */
 				auto_recording?: WebinarCreateStatus201SettingsAutoRecordingEnumKey | undefined;
 				/**
 				 * @description Close registration after event date.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				close_registration?: boolean | undefined;
 				/**
 				 * @description Contact email for registration
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				contact_email?: string | undefined;
 				/**
 				 * @description Contact name for registration
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				contact_name?: string | undefined;
 				/**
 				 * @description Set the email language.
 				 * `en-US`,`de-DE`,`es-ES`,`fr-FR`,`jp-JP`,`pt-PT`,`ru-RU`,`zh-CN`, `zh-TW`, `ko-KO`, `it-IT`, `vi-VN`.
 				 * @example en-US
-				 * @type string | undefined
 				 */
 				email_language?: string | undefined;
 				/**
@@ -28949,7 +26264,6 @@ export type WebinarCreateStatus201 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option` and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enforce_login?: boolean | undefined;
 				/**
@@ -28960,12 +26274,10 @@ export type WebinarCreateStatus201 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option` and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 				 * @deprecated
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				enforce_login_domains?: string | undefined;
 				/**
 				 * @description Send follow-up email to absentees.
-				 * @type object | undefined
 				 */
 				follow_up_absentees_email_notification?:
 					| {
@@ -28974,7 +26286,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Do not send follow-up email to absentees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -28987,7 +26298,6 @@ export type WebinarCreateStatus201 = {
 							 *  `6` - Send 6 days after the scheduled end date.
 							 *  `7` - Send 7 days after the scheduled end date.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarCreateStatus201SettingsFollowUpAbsenteesEmailNotificationTypeEnumKey
@@ -28996,7 +26306,6 @@ export type WebinarCreateStatus201 = {
 					| undefined;
 				/**
 				 * @description Send follow-up email to attendees.
-				 * @type object | undefined
 				 */
 				follow_up_attendees_email_notification?:
 					| {
@@ -29005,7 +26314,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Do not send follow-up email to attendees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -29018,7 +26326,6 @@ export type WebinarCreateStatus201 = {
 							 *  `6` - Send 6 days after the scheduled end date.
 							 *  `7` - Send 7 days after the scheduled end date.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarCreateStatus201SettingsFollowUpAttendeesEmailNotificationTypeEnumKey
@@ -29027,43 +26334,36 @@ export type WebinarCreateStatus201 = {
 					| undefined;
 				/**
 				 * @description List of global dial-in countries
-				 * @type array | undefined
 				 */
 				global_dial_in_countries?: string[] | undefined;
 				/**
 				 * @description A list of available dial-in numbers for different countries or regions.
-				 * @type array | undefined
 				 */
 				global_dial_in_numbers?:
 					| {
 							/**
 							 * @description City of the number.
 							 * @example New York
-							 * @type string | undefined
 							 */
 							city?: string | undefined;
 							/**
 							 * @description The country code.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description Full name of country.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country_name?: string | undefined;
 							/**
 							 * @description Dial-in phone number.
 							 * @example +1 1000200200
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 							/**
 							 * @description Dial-in number type.
 							 * @example toll
-							 * @type string | undefined
 							 */
 							type?: WebinarCreateStatus201SettingsGlobalDialInNumbersTypeEnumKey | undefined;
 					  }[]
@@ -29072,39 +26372,33 @@ export type WebinarCreateStatus201 = {
 				 * @description Default to HD video.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				hd_video?: boolean | undefined;
 				/**
 				 * @description Whether HD video for attendees is enabled.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				hd_video_for_attendees?: boolean | undefined;
 				/**
 				 * @description Start video when host joins webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_video?: boolean | undefined;
 				/**
 				 * @description The webinar's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** This feature is only available for certain Webinar add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar. This is not supported for simulive webinars.
-				 * @type object | undefined
 				 */
 				language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the webinar. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the webinar's language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -29113,7 +26407,6 @@ export type WebinarCreateStatus201 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -29124,7 +26417,6 @@ export type WebinarCreateStatus201 = {
 										 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 										 * @deprecated
 										 * @example US,FR
-										 * @type string | undefined
 										 */
 										languages?: string | undefined;
 										/**
@@ -29138,7 +26430,6 @@ export type WebinarCreateStatus201 = {
 										 *
 										 * For example, an interpreter translating between English and French should use `English,French`.
 										 * @example English,French
-										 * @type string | undefined
 										 */
 										interpreter_languages?: string | undefined;
 								  }[]
@@ -29149,19 +26440,16 @@ export type WebinarCreateStatus201 = {
 				 * @description The webinar's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar.
-				 * @type object | undefined
 				 */
 				sign_language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the webinar. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the webinar's sign language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -29170,7 +26458,6 @@ export type WebinarCreateStatus201 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -29178,7 +26465,6 @@ export type WebinarCreateStatus201 = {
 										 *
 										 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/docs/api/rest/reference/zoom-api/methods#operation/userSettings) API response.
 										 * @example American
-										 * @type string | undefined
 										 */
 										sign_language?: string | undefined;
 								  }[]
@@ -29188,62 +26474,52 @@ export type WebinarCreateStatus201 = {
 				/**
 				 * @description Require panelists to authenticate to join. If not provided, the default value will be based on the user's setting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelist_authentication?: boolean | undefined;
 				/**
 				 * @description Only authenticated users can join Webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				meeting_authentication?: boolean | undefined;
 				/**
 				 * @description Add watermark that identifies the viewing participant. If not provided, the default value will be based on the user's setting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				add_watermark?: boolean | undefined;
 				/**
 				 * @description Add audio watermark that identifies the participants. If not provided, the default value will be based on the user's setting.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				add_audio_watermark?: boolean | undefined;
 				/**
 				 * @description Make the webinar on demand.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				on_demand?: boolean | undefined;
 				/**
 				 * @description Send invitation email to panelists. If `false`, do not send invitation email to panelists.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelists_invitation_email_notification?: boolean | undefined;
 				/**
 				 * @description Start video when panelists join the webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelists_video?: boolean | undefined;
 				/**
 				 * @description Zoom will open a survey page in attendees' browsers after leaving the webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				post_webinar_survey?: boolean | undefined;
 				/**
 				 * @description Enable practice session.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				practice_session?: boolean | undefined;
 				/**
 				 * @description [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Using-Q-A-as-the-webinar-host#:~:text=Overview,and%20upvote%20each%20other's%20questions.) for webinar.
-				 * @type object | undefined
 				 */
 				question_and_answer?:
 					| {
@@ -29252,7 +26528,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Do not allow submit questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_submit_questions?: boolean | undefined;
 							/**
@@ -29260,7 +26535,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Do not allow anonymous questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_anonymous_questions?: boolean | undefined;
 							/**
@@ -29270,7 +26544,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 							 * @example all
-							 * @type string | undefined
 							 */
 							answer_questions?:
 								| WebinarCreateStatus201SettingsQuestionAndAnswerAnswerQuestionsEnumKey
@@ -29280,7 +26553,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_comment?: boolean | undefined;
 							/**
@@ -29288,7 +26560,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - Attendees can not click the thumbs up button on questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_upvote?: boolean | undefined;
 							/**
@@ -29298,13 +26569,11 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false` - don't allow auto-reply to the attendees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_auto_reply?: boolean | undefined;
 							/**
 							 * @description If `allow_auto_reply` = true, the text to be included in the automatic response.
 							 * @example Thank you for your question. We will get back to you shortly.
-							 * @type string | undefined
 							 */
 							auto_reply_text?: string | undefined;
 							/**
@@ -29312,7 +26581,6 @@ export type WebinarCreateStatus201 = {
 							 *
 							 * * `false`: Disable Q&amp;A for webinar. If not provided, the default value will be based on the user's setting.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 					  }
@@ -29320,13 +26588,11 @@ export type WebinarCreateStatus201 = {
 				/**
 				 * @description Send confirmation email to registrants.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_confirmation_email?: boolean | undefined;
 				/**
 				 * @description Send email notifications to registrants about approval, cancellation, denial of the registration. The value of this field must be set to true in order to use the `registrants_confirmation_email` field.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_email_notification?: boolean | undefined;
 				/**
@@ -29335,7 +26601,6 @@ export type WebinarCreateStatus201 = {
 				 * @maximum 20000
 				 * @default 0
 				 * @example 100
-				 * @type integer | undefined
 				 */
 				registrants_restrict_number?: number | undefined;
 				/**
@@ -29345,57 +26610,48 @@ export type WebinarCreateStatus201 = {
 				 *  `3` - Attendees register once and can choose one or more sessions to attend.
 				 * @default 1
 				 * @example 1
-				 * @type number | undefined
 				 */
 				registration_type?: WebinarCreateStatus201SettingsRegistrationTypeEnumKey | undefined;
 				/**
 				 * @description Always send 1080p video to attendees.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				send_1080p_video_to_attendees?: boolean | undefined;
 				/**
 				 * @description Show social share buttons on the registration page.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_share_button?: boolean | undefined;
 				/**
 				 * @description Whether to show the webinar's join information on the registration confirmation page. This setting is only applied to webinars with registration enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_join_info?: boolean | undefined;
 				/**
 				 * @description Survey url for post webinar survey.
 				 * @example https://example.com
-				 * @type string | undefined
 				 */
 				survey_url?: string | undefined;
 				/**
 				 * @description Whether the **Webinar Session Branding** setting is enabled. This setting lets hosts visually customize a webinar by setting a session background. This also lets hosts use [Webinar Session Branding](https://support.zoom.us/hc/en-us/articles/4836268732045-Using-Webinar-Session-Branding) to set the Virtual Background for and apply name tags to hosts, alternative hosts, panelists, interpreters, and speakers.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enable_session_branding?: boolean | undefined;
 				/**
 				 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. Not supported for simulive webinar. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				request_permission_to_unmute_participants?: boolean | undefined;
 				/**
 				 * @description Whether to allow the host and cohosts to fully control the mute state of participants. Not supported for simulive webinar. If not provided, the default value will be based on the user's setting. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				allow_host_control_participant_mute_state?: boolean | undefined;
 				/**
 				 * @description Whether to include guest's email addresses in attendee reports for webinars.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_in_attendee_report?: boolean | undefined;
 		  }
@@ -29405,7 +26661,6 @@ export type WebinarCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T07:18:32Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
@@ -29421,38 +26676,32 @@ export type WebinarCreateStatus201 = {
 	 *
 	 *
 	 * @example https://example.com/s/11111
-	 * @type string | undefined
 	 */
 	start_url?: string | undefined;
 	/**
 	 * @description Time zone to format `start_time`.
 	 * @example America/Los_Angeles
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 	/**
 	 * @description The webinar's topic.
 	 * @maxLength 200
 	 * @example My Webinar
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description Tracking fields type.
 				 * @example field1
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description Tracking fields value.
 				 * @example value1
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
@@ -29461,7 +26710,6 @@ export type WebinarCreateStatus201 = {
 				 * * `true` - Tracking field is visible.
 				 * * `false` - Tracking field is not visible to the users in the webinar options in the Zoom Web Portal but the field was used while scheduling this webinar via API. An invisible tracking field can be used by users while scheduling webinars via API only.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				visible?: boolean | undefined;
 		  }[]
@@ -29473,49 +26721,41 @@ export type WebinarCreateStatus201 = {
 	 *  `9` - Recurring webinar with a fixed time.
 	 * @default 5
 	 * @example 5
-	 * @type number | undefined
 	 */
 	type?: WebinarCreateStatus201TypeEnumKey | undefined;
 	/**
 	 * @description Whether the webinar is `simulive`.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	is_simulive?: boolean | undefined;
 	/**
 	 * @description The previously recorded file's ID for `simulive`.
 	 * @example f09340e1-cdc3-4eae-9a74-98f9777ed908
-	 * @type string | undefined
 	 */
 	record_file_id?: string | undefined;
 	/**
 	 * @description Whether to transition a simulive webinar to live. The host must be present at the time of transition.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	transition_to_live?: boolean | undefined;
 	/**
 	 * @description {"enable":false,"time":0,"timeunit":"second"}
-	 * @type object | undefined
 	 */
 	simulive_delay_start?:
 		| {
 				/**
 				 * @description Whether simulive need delay playback.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enable?: boolean | undefined;
 				/**
 				 * @description The time for delayed playback.
 				 * @example 10
-				 * @type integer | undefined
 				 */
 				time?: number | undefined;
 				/**
 				 * @description The time unit for delayed playback.
 				 * @example second or minute
-				 * @type string | undefined
 				 */
 				timeunit?: string | undefined;
 		  }
@@ -29526,7 +26766,6 @@ export type WebinarCreateStatus201 = {
 	 * * `open_api` - Created through Open API.
 	 * * `web_portal` - Created through the web portal.
 	 * @example open_api
-	 * @type string | undefined
 	 */
 	creation_source?: WebinarCreateStatus201CreationSourceEnumKey | undefined;
 };
@@ -29832,20 +27071,17 @@ export type WebinarCreateRequestSimuliveDelayStartTimeunitEnumKey =
 
 /**
  * @description Webinar object.
- * @type object | undefined
  */
 export type WebinarCreateBody =
 	| {
 			/**
 			 * @description Webinar description.
 			 * @example My Webinar
-			 * @type string | undefined
 			 */
 			agenda?: string | undefined;
 			/**
 			 * @description Webinar duration, in minutes. Used for scheduled webinars only.
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			duration?: number | undefined;
 			/**
@@ -29857,19 +27093,16 @@ export type WebinarCreateBody =
 			 * - If the **Passcode** setting is enabled and [locked](https://support.zoom.us/hc/en-us/articles/115005269866-Using-Tiered-Settings#locked) for the user, a passcode will be automatically generated when one is not provided.
 			 * @maxLength 10
 			 * @example 123456
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
 			 * @description Determines whether to automatically generate a passcode for the webinar when no passcode is provided and the user's **Passcode** setting is enabled. Defaults to `true`. When set to `false`, webinars will only have a passcode if one is explicitly provided.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			default_passcode?: boolean | undefined;
 			/**
 			 * @description Recurrence object. Use this object only for a webinar of type `9`, a recurring webinar with fixed time.
-			 * @type object | undefined
 			 */
 			recurrence?:
 				| {
@@ -29878,7 +27111,6 @@ export type WebinarCreateBody =
 						 *
 						 * Format: `date-time`
 						 * @example 2022-04-02T15:59:00Z
-						 * @type string | undefined
 						 */
 						end_date_time?: string | undefined;
 						/**
@@ -29886,7 +27118,6 @@ export type WebinarCreateBody =
 						 * @maximum 60
 						 * @default 1
 						 * @example 7
-						 * @type integer | undefined
 						 */
 						end_times?: number | undefined;
 						/**
@@ -29894,7 +27125,6 @@ export type WebinarCreateBody =
 						 *
 						 * For instance, if you would like the webinar to recur on 23rd of each month, provide `23` as the value of this field and `1` as the value of the `repeat_interval` field. Instead, if you would like the webinar to recur once every three months, on 23rd of the month, change the value of the `repeat_interval` field to `3`.
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						monthly_day?: number | undefined;
 						/**
@@ -29905,7 +27135,6 @@ export type WebinarCreateBody =
 						 *  `3` - Third week of the month.
 						 *  `4` - Fourth week of the month.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week?: WebinarCreateRequestRecurrenceMonthlyWeekEnumKey | undefined;
 						/**
@@ -29918,7 +27147,6 @@ export type WebinarCreateBody =
 						 *  `6` - Friday.
 						 *  `7` - Saturday.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week_day?: WebinarCreateRequestRecurrenceMonthlyWeekDayEnumKey | undefined;
 						/**
@@ -29926,7 +27154,6 @@ export type WebinarCreateBody =
 						 *
 						 * For a daily webinar, the maximum interval you can set is `90` days. For a weekly webinar, the maximum interval that you can set is `12` weeks. For a monthly webinar, the maximum interval that you can set is `3` months.
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						repeat_interval?: number | undefined;
 						/**
@@ -29935,7 +27162,6 @@ export type WebinarCreateBody =
 						 *  `2` - Weekly.
 						 *  `3` - Monthly.
 						 * @example 1
-						 * @type number
 						 */
 						type: WebinarCreateRequestRecurrenceTypeEnumKey;
 						/**
@@ -29955,7 +27181,6 @@ export type WebinarCreateBody =
 						 *
 						 *
 						 * @example 1
-						 * @type string | undefined
 						 */
 						weekly_days?: string | undefined;
 				  }
@@ -29963,12 +27188,10 @@ export type WebinarCreateBody =
 			/**
 			 * @description The email address or user ID of the user to schedule a webinar for.
 			 * @example jchill@example.com
-			 * @type string | undefined
 			 */
 			schedule_for?: string | undefined;
 			/**
 			 * @description Create webinar settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
@@ -29978,25 +27201,21 @@ export type WebinarCreateBody =
 						 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 						 *
 						 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-						 * @type array | undefined
 						 */
 						additional_data_center_regions?: string[] | undefined;
 						/**
 						 * @description Allow attendees to join from multiple devices.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						allow_multiple_devices?: boolean | undefined;
 						/**
 						 * @description Alternative host emails or IDs. Multiple values separated by comma.
 						 * @example jchill@example.com;thill@example.com
-						 * @type string | undefined
 						 */
 						alternative_hosts?: string | undefined;
 						/**
 						 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_update_polls?: boolean | undefined;
 						/**
@@ -30008,12 +27227,10 @@ export type WebinarCreateBody =
 						 *  `2` - No registration required.
 						 * @default 2
 						 * @example 0
-						 * @type number | undefined
 						 */
 						approval_type?: WebinarCreateRequestSettingsApprovalTypeEnumKey | undefined;
 						/**
 						 * @description Send reminder email to attendees and panelists.
-						 * @type object | undefined
 						 */
 						attendees_and_panelists_reminder_email_notification?:
 							| {
@@ -30022,7 +27239,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Do not send reminder email to attendees and panelists.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -30035,7 +27251,6 @@ export type WebinarCreateBody =
 									 *  `6` - Send 1 day and 1 week before webinar.
 									 *  `7` - Send 1 hour, 1 day and 1 week before webinar.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarCreateRequestSettingsAttendeesAndPanelistsReminderEmailNotificationTypeEnumKey
@@ -30046,26 +27261,22 @@ export type WebinarCreateBody =
 						 * @description Determine how participants can join the audio portion of the meeting.(Not supported for simulive webinar.)
 						 * @default 'both'
 						 * @example telephony
-						 * @type string | undefined
 						 */
 						audio?: WebinarCreateRequestSettingsAudioEnumKey | undefined;
 						/**
 						 * @description Third party audio conference information.
 						 * @maxLength 2048
 						 * @example test
-						 * @type string | undefined
 						 */
 						audio_conference_info?: string | undefined;
 						/**
 						 * @description Meeting authentication domains. This option allows you to specify the rule so that Zoom users whose email address contains a certain domain can join the webinar. You can either provide multiple comma-separated domains, use a wildcard for listing domains, or use both methods.
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						authentication_domains?: string | undefined;
 						/**
 						 * @description Specify the authentication type for users to join a webinar with `meeting_authentication` setting set to `true`. The value of this field can be retrieved from the `id` field within `authentication_options` array in the response of [**Get user settings**](/docs/api/rest/reference/zoom-api/methods#operation/userSettings) API.
 						 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-						 * @type string | undefined
 						 */
 						authentication_option?: string | undefined;
 						/**
@@ -30075,33 +27286,28 @@ export type WebinarCreateBody =
 						 *  `none` - Disabled.
 						 * @default 'none'
 						 * @example cloud
-						 * @type string | undefined
 						 */
 						auto_recording?: WebinarCreateRequestSettingsAutoRecordingEnumKey | undefined;
 						/**
 						 * @description Close registration after event date.
 						 * @deprecated
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						close_registration?: boolean | undefined;
 						/**
 						 * @description Contact email for registration
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						contact_email?: string | undefined;
 						/**
 						 * @description Contact name for registration
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						contact_name?: string | undefined;
 						/**
 						 * @description Set the email language.
 						 * `en-US`,`de-DE`,`es-ES`,`fr-FR`,`id-ID`,`jp-JP`,`nl-NL`,`pl-PL`,`pt-PT`,`ru-RU`,`tr-TR`,`zh-CN`, `zh-TW`, `ko-KO`, `it-IT`, `vi-VN`.
 						 * @example en-US
-						 * @type string | undefined
 						 */
 						email_language?: string | undefined;
 						/**
@@ -30112,7 +27318,6 @@ export type WebinarCreateBody =
 						 *   Instead of this field, use the `meeting_authentication`, `authentication_option`, or `authentication_domains` fields to establish the authentication mechanism for this Webinar.
 						 * @deprecated
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enforce_login?: boolean | undefined;
 						/**
@@ -30123,12 +27328,10 @@ export type WebinarCreateBody =
 						 *   Instead of this field, use the `authentication_domains` field for this webinar.
 						 * @deprecated
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						enforce_login_domains?: string | undefined;
 						/**
 						 * @description Send follow-up email to absentees.
-						 * @type object | undefined
 						 */
 						follow_up_absentees_email_notification?:
 							| {
@@ -30137,7 +27340,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Do not send follow-up email to absentees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -30150,7 +27352,6 @@ export type WebinarCreateBody =
 									 *  `6` - Send 6 days after the scheduled end date.
 									 *  `7` - Send 7 days after the scheduled end date.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarCreateRequestSettingsFollowUpAbsenteesEmailNotificationTypeEnumKey
@@ -30159,7 +27360,6 @@ export type WebinarCreateBody =
 							| undefined;
 						/**
 						 * @description Send follow-up email to attendees.
-						 * @type object | undefined
 						 */
 						follow_up_attendees_email_notification?:
 							| {
@@ -30168,7 +27368,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false`: Do not send follow-up email to attendees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -30181,7 +27380,6 @@ export type WebinarCreateBody =
 									 *  `6` - Send 6 days after the scheduled end date.
 									 *  `7` - Send 7 days after the scheduled end date.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarCreateRequestSettingsFollowUpAttendeesEmailNotificationTypeEnumKey
@@ -30190,46 +27388,39 @@ export type WebinarCreateBody =
 							| undefined;
 						/**
 						 * @description List of global dial-in countries
-						 * @type array | undefined
 						 */
 						global_dial_in_countries?: string[] | undefined;
 						/**
 						 * @description Default to HD video. Not supported for simulive webinar.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						hd_video?: boolean | undefined;
 						/**
 						 * @description Whether HD video for attendees is enabled. This value defaults to `false`. Not supported for simulive webinar.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						hd_video_for_attendees?: boolean | undefined;
 						/**
 						 * @description Start video when host joins webinar. Not supported for simulive webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_video?: boolean | undefined;
 						/**
 						 * @description The webinar's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** This feature is only available for certain Webinar add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar. This is not supported for simulive webinars.
-						 * @type object | undefined
 						 */
 						language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the webinar. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the webinar's language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -30238,7 +27429,6 @@ export type WebinarCreateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -30249,7 +27439,6 @@ export type WebinarCreateBody =
 												 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 												 * @deprecated
 												 * @example US,FR
-												 * @type string | undefined
 												 */
 												languages?: string | undefined;
 												/**
@@ -30263,7 +27452,6 @@ export type WebinarCreateBody =
 												 *
 												 * For example, an interpreter translating between English and French should use `English,French`.
 												 * @example English,French
-												 * @type string | undefined
 												 */
 												interpreter_languages?: string | undefined;
 										  }[]
@@ -30274,19 +27462,16 @@ export type WebinarCreateBody =
 						 * @description The webinar's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar.
-						 * @type object | undefined
 						 */
 						sign_language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the webinar. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the webinar's sign language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -30295,7 +27480,6 @@ export type WebinarCreateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -30303,7 +27487,6 @@ export type WebinarCreateBody =
 												 *
 												 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/docs/api/rest/reference/zoom-api/methods#operation/userSettings) API response.
 												 * @example American
-												 * @type string | undefined
 												 */
 												sign_language?: string | undefined;
 										  }[]
@@ -30313,62 +27496,52 @@ export type WebinarCreateBody =
 						/**
 						 * @description Require panelists to authenticate to join. If not provided, the default value will be based on the user's setting.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelist_authentication?: boolean | undefined;
 						/**
 						 * @description Only [authenticated](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) users can join meeting if the value of this field is set to `true`.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						meeting_authentication?: boolean | undefined;
 						/**
 						 * @description Add watermark that identifies the viewing participant. Not supported for simulive webinar. If not provided, the default value will be based on the user's setting.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						add_watermark?: boolean | undefined;
 						/**
 						 * @description Add audio watermark that identifies the participants. Not supported for simulive webinar. If not provided, the default value will be based on the user's setting.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						add_audio_watermark?: boolean | undefined;
 						/**
 						 * @description Make the webinar on-demand. Not supported for simulive webinar.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						on_demand?: boolean | undefined;
 						/**
 						 * @description Send invitation email to panelists. If `false`, do not send invitation email to panelists.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelists_invitation_email_notification?: boolean | undefined;
 						/**
 						 * @description Start video when panelists join webinar. Not supported for simulive webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelists_video?: boolean | undefined;
 						/**
 						 * @description Zoom will open a survey page in attendees' browsers after leaving the webinar
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						post_webinar_survey?: boolean | undefined;
 						/**
 						 * @description Enable practice session.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						practice_session?: boolean | undefined;
 						/**
 						 * @description [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Using-Q-A-as-the-webinar-host#:~:text=Overview,and%20upvote%20each%20other's%20questions.) for webinar.
-						 * @type object | undefined
 						 */
 						question_and_answer?:
 							| {
@@ -30377,7 +27550,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Do not allow submit questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_submit_questions?: boolean | undefined;
 									/**
@@ -30385,7 +27557,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Do not allow anonymous questions.(Not supported for simulive webinar.)
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_anonymous_questions?: boolean | undefined;
 									/**
@@ -30395,7 +27566,6 @@ export type WebinarCreateBody =
 									 *
 									 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 									 * @example all
-									 * @type string | undefined
 									 */
 									answer_questions?:
 										| WebinarCreateRequestSettingsQuestionAndAnswerAnswerQuestionsEnumKey
@@ -30405,7 +27575,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_comment?: boolean | undefined;
 									/**
@@ -30413,7 +27582,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Attendees can not click the thumbs up button on questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_upvote?: boolean | undefined;
 									/**
@@ -30423,13 +27591,11 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - don't allow auto-reply to the attendees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_auto_reply?: boolean | undefined;
 									/**
 									 * @description If `allow_auto_reply` = true, the text to be included in the automatic response.
 									 * @example Thank you for your question. We will get back to you shortly.
-									 * @type string | undefined
 									 */
 									auto_reply_text?: string | undefined;
 									/**
@@ -30437,7 +27603,6 @@ export type WebinarCreateBody =
 									 *
 									 * * `false` - Disable Q&amp;A for webinar. If not provided, the default value will be based on the user's setting.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 							  }
@@ -30445,13 +27610,11 @@ export type WebinarCreateBody =
 						/**
 						 * @description Send confirmation email to registrants.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_confirmation_email?: boolean | undefined;
 						/**
 						 * @description Send email notifications to registrants about approval, cancellation, denial of the registration. The value of this field must be set to true in order to use the `registrants_confirmation_email` field.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_email_notification?: boolean | undefined;
 						/**
@@ -30460,7 +27623,6 @@ export type WebinarCreateBody =
 						 * @maximum 20000
 						 * @default 0
 						 * @example 100
-						 * @type integer | undefined
 						 */
 						registrants_restrict_number?: number | undefined;
 						/**
@@ -30470,57 +27632,48 @@ export type WebinarCreateBody =
 						 *  `3` - Attendees register once and can choose one or more sessions to attend.
 						 * @default 1
 						 * @example 1
-						 * @type number | undefined
 						 */
 						registration_type?: WebinarCreateRequestSettingsRegistrationTypeEnumKey | undefined;
 						/**
 						 * @description Whether to always send 1080p video to attendees. This value defaults to `false`.(Not supported for simulive webinar.)
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						send_1080p_video_to_attendees?: boolean | undefined;
 						/**
 						 * @description Show social share buttons on the registration page.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_share_button?: boolean | undefined;
 						/**
 						 * @description Whether to show the webinar's join information on the registration confirmation page. This setting is only applied to webinars with registration enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_join_info?: boolean | undefined;
 						/**
 						 * @description Survey URL for post webinar survey.
 						 * @example https://example.com
-						 * @type string | undefined
 						 */
 						survey_url?: string | undefined;
 						/**
 						 * @description Whether the **Webinar Session Branding** setting is enabled. This setting lets hosts visually customize a webinar by setting a session background. This also lets hosts set Virtual Background and apply name tags to hosts, alternative hosts, panelists, interpreters, and speakers.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enable_session_branding?: boolean | undefined;
 						/**
 						 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. Not supported for simulive webinar. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 						 * @default false
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						request_permission_to_unmute_participants?: boolean | undefined;
 						/**
 						 * @description Whether to allow the host and cohosts to fully control the mute state of participants. Not supported for simulive webinar. If not provided, the default value will be based on the user's setting. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						allow_host_control_participant_mute_state?: boolean | undefined;
 						/**
 						 * @description Whether to include guest's email addresses in webinars' attendee reports.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_in_attendee_report?: boolean | undefined;
 				  }
@@ -30537,13 +27690,11 @@ export type WebinarCreateBody =
 			 *
 			 * Format: `date-time`
 			 * @example 2022-03-26T06:44:14Z
-			 * @type string | undefined
 			 */
 			start_time?: string | undefined;
 			/**
 			 * @description The webinar template ID to schedule a webinar using a [webinar template](https://support.zoom.us/hc/en-us/articles/115001079746-Webinar-Templates) or a [admin webinar template](https://support.zoom.us/hc/en-us/articles/8137753618957-Configuring-admin-webinar-templates). For a list of webinar templates, use the [**List webinar templates**](/docs/api/rest/reference/zoom-api/methods#operation/listWebinarTemplates) API.
 			 * @example 5Cj3ceXoStO6TGOVvIOVPA==
-			 * @type string | undefined
 			 */
 			template_id?: string | undefined;
 			/**
@@ -30551,31 +27702,26 @@ export type WebinarCreateBody =
 			 *
 			 * For a list of supported timezones and their formats, see our [timezone list](/docs/api/references/abbreviations/#timezones).
 			 * @example America/Los_Angeles
-			 * @type string | undefined
 			 */
 			timezone?: string | undefined;
 			/**
 			 * @description The webinar's topic.
 			 * @example My Webinar
-			 * @type string | undefined
 			 */
 			topic?: string | undefined;
 			/**
 			 * @description Tracking fields.
-			 * @type array | undefined
 			 */
 			tracking_fields?:
 				| {
 						/**
 						 * @description Tracking fields type.
 						 * @example field1
-						 * @type string
 						 */
 						field: string;
 						/**
 						 * @description Tracking fields value.
 						 * @example value1
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -30587,37 +27733,31 @@ export type WebinarCreateBody =
 			 *  `9` - Recurring webinar with a fixed time.
 			 * @default 5
 			 * @example 5
-			 * @type number | undefined
 			 */
 			type?: WebinarCreateRequestTypeEnumKey | undefined;
 			/**
 			 * @description Whether to set the webinar to simulive.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			is_simulive?: boolean | undefined;
 			/**
 			 * @description The previously recorded file's ID for `simulive`.
 			 * @example f09340e1-cdc3-4eae-9a74-98f9777ed908
-			 * @type string | undefined
 			 */
 			record_file_id?: string | undefined;
 			/**
 			 * @description Whether to transition a simulive webinar to live. The host must be present at the time of transition.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			transition_to_live?: boolean | undefined;
 			/**
 			 * @description {"enable":false,"time":0,"timeunit":"second"}
-			 * @type object | undefined
 			 */
 			simulive_delay_start?:
 				| {
 						/**
 						 * @description Whether simulive need delay playback.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enable?: boolean | undefined;
 						/**
@@ -30625,7 +27765,6 @@ export type WebinarCreateBody =
 						 * If the time unit is seconds, then the maximum value is 60 and the minimum value is 1.
 						 * If the time unit is minutes, then the maximum value is 10 and the minimum value is 1.
 						 * @example 10
-						 * @type integer | undefined
 						 */
 						time?: number | undefined;
 						/**
@@ -30634,7 +27773,6 @@ export type WebinarCreateBody =
 						 * `minute` - The time unit for delayed playback is minutes.
 						 * @default 'second'
 						 * @example second
-						 * @type string | undefined
 						 */
 						timeunit?: WebinarCreateRequestSimuliveDelayStartTimeunitEnumKey | undefined;
 				  }
@@ -30665,7 +27803,6 @@ export type WebinarPath = {
 	/**
 	 * @description The webinar's ID or universally unique ID (UUID).
 	 * @example 95204914252
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -30674,13 +27811,11 @@ export type WebinarQuery = {
 	/**
 	 * @description Unique identifier for an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences. When you create a recurring Webinar using [**Create a webinar**](/docs/api-reference/zoom-api/methods#operation/webinarCreate) API, you can retrieve the Occurrence ID from the response of the API call.
 	 * @example 1648538280000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
 	 * @description Set the value of this field to `true` to view webinar details of all previous occurrences of a recurring webinar.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	show_previous_occurrences?: boolean | undefined;
 };
@@ -31006,7 +28141,6 @@ export type WebinarStatus200CreationSourceEnumKey =
 
 /**
  * @description Webinar object.
- * @type object
  */
 export type WebinarStatus200 = {
 	/**
@@ -31014,13 +28148,11 @@ export type WebinarStatus200 = {
 	 *
 	 * Format: `email`
 	 * @example jchill@example.com
-	 * @type string | undefined
 	 */
 	host_email?: string | undefined;
 	/**
 	 * @description ID of the user set as host of webinar.
 	 * @example 30R7kT7bTIKSNUFEuH_Qlg
-	 * @type string | undefined
 	 */
 	host_id?: string | undefined;
 	/**
@@ -31028,14 +28160,12 @@ export type WebinarStatus200 = {
 	 *
 	 * Format: `int64`
 	 * @example 97871060099
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The webinar template's unique identifier. Use this field only if you would like to [schedule the webinar using an existing template](https://support.zoom.us/hc/en-us/articles/115001079746-Webinar-Templates#schedule). The value of this field can be retrieved from [**List webinar templates**](/docs/api/rest/reference/zoom-api/methods#operation/listWebinarTemplates) API.
 	 * You must provide the user ID of the host instead of the email address in the `userId` path parameter in order to use a template for scheduling a webinar.
 	 * @example ull6574eur
-	 * @type string | undefined
 	 */
 	template_id?: string | undefined;
 	/**
@@ -31043,13 +28173,11 @@ export type WebinarStatus200 = {
 	 *
 	 *
 	 * @example m3WqMkvuRXyYqH+eKWhk9w==
-	 * @type string | undefined
 	 */
 	uuid?: string | undefined;
 	/**
 	 * @description Webinar agenda.
 	 * @example My webinar
-	 * @type string | undefined
 	 */
 	agenda?: string | undefined;
 	/**
@@ -31057,43 +28185,36 @@ export type WebinarStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T07:18:32Z
-	 * @type string | undefined
 	 */
 	created_at?: string | undefined;
 	/**
 	 * @description Webinar duration.
 	 * @example 60
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description The URL that registrants can use to register for a webinar. This field is only returned for webinars that have enabled registration.
 	 * @example https://example.com/webinar/register/7ksAkRCoEpt1Jm0wa-E6lICLur9e7Lde5oW6
-	 * @type string | undefined
 	 */
 	registration_url?: string | undefined;
 	/**
 	 * @description URL to join the webinar. Only share this URL with the users who should be invited to the webinar.
 	 * @example https://example.com/j/11111
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description The occurrence ID, a unique identifier that identifies an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -31101,7 +28222,6 @@ export type WebinarStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
@@ -31109,7 +28229,6 @@ export type WebinarStatus200 = {
 				 *  `available` - Available occurrence.
 				 *  `deleted` -  Deleted occurrence.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: WebinarStatus200OccurrencesStatusEnumKey | undefined;
 		  }[]
@@ -31124,24 +28243,20 @@ export type WebinarStatus200 = {
 	 *  If the requirements are enabled, you can view those requirements by calling the [**Get account settings**](/docs/api/rest/reference/account/methods/#operation/accountSettings) API.
 	 * @maxLength 10
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description Encrypted passcode for third party endpoints (H323/SIP).
 	 * @example 8pEkRweVXPV3Ob2KJYgFTRlDtl1gSn.1
-	 * @type string | undefined
 	 */
 	encrypted_passcode?: string | undefined;
 	/**
 	 * @description H.323/SIP room system passcode.
 	 * @example 123456
-	 * @type string | undefined
 	 */
 	h323_passcode?: string | undefined;
 	/**
 	 * @description Recurrence object. Use this object only for a webinar of type `9` - a recurring webinar with fixed time.
-	 * @type object | undefined
 	 */
 	recurrence?:
 		| {
@@ -31150,7 +28265,6 @@ export type WebinarStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-04-02T15:59:00Z
-				 * @type string | undefined
 				 */
 				end_date_time?: string | undefined;
 				/**
@@ -31158,7 +28272,6 @@ export type WebinarStatus200 = {
 				 * @maximum 60
 				 * @default 1
 				 * @example 7
-				 * @type integer | undefined
 				 */
 				end_times?: number | undefined;
 				/**
@@ -31166,7 +28279,6 @@ export type WebinarStatus200 = {
 				 *
 				 * For instance, if you would like the webinar to recur on 23rd of each month, provide `23` as the value of this field and `1` as the value of the `repeat_interval` field. Instead, if you would like the webinar to recur once every three months, on 23rd of the month, change the value of the `repeat_interval` field to `3`.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				monthly_day?: number | undefined;
 				/**
@@ -31177,7 +28289,6 @@ export type WebinarStatus200 = {
 				 *  `3` - Third week of the month.
 				 *  `4` - Fourth week of the month.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week?: WebinarStatus200RecurrenceMonthlyWeekEnumKey | undefined;
 				/**
@@ -31190,7 +28301,6 @@ export type WebinarStatus200 = {
 				 *  `6` - Friday.
 				 *  `7` - Saturday.
 				 * @example 1
-				 * @type number | undefined
 				 */
 				monthly_week_day?: WebinarStatus200RecurrenceMonthlyWeekDayEnumKey | undefined;
 				/**
@@ -31198,7 +28308,6 @@ export type WebinarStatus200 = {
 				 *
 				 * For a daily webinar, the maximum interval you can set is `90` days. For a weekly webinar, the maximum interval that you can set is `12` weeks. For a monthly webinar, the maximum interval that you can set is `3` months.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				repeat_interval?: number | undefined;
 				/**
@@ -31207,7 +28316,6 @@ export type WebinarStatus200 = {
 				 *  `2` - Weekly.
 				 *  `3` - Monthly.
 				 * @example 1
-				 * @type number
 				 */
 				type: WebinarStatus200RecurrenceTypeEnumKey;
 				/**
@@ -31227,14 +28335,12 @@ export type WebinarStatus200 = {
 				 *
 				 *
 				 * @example 1
-				 * @type string | undefined
 				 */
 				weekly_days?: string | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Webinar settings.
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -31244,25 +28350,21 @@ export type WebinarStatus200 = {
 				 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 				 *
 				 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-				 * @type array | undefined
 				 */
 				additional_data_center_regions?: string[] | undefined;
 				/**
 				 * @description Allow attendees to join from multiple devices.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				allow_multiple_devices?: boolean | undefined;
 				/**
 				 * @description Alternative host emails or IDs. Multiple values separated by comma.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				alternative_hosts?: string | undefined;
 				/**
 				 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				alternative_host_update_polls?: boolean | undefined;
 				/**
@@ -31271,12 +28373,10 @@ export type WebinarStatus200 = {
 				 *  `2` - No registration required.
 				 * @default 2
 				 * @example 0
-				 * @type number | undefined
 				 */
 				approval_type?: WebinarStatus200SettingsApprovalTypeEnumKey | undefined;
 				/**
 				 * @description Send reminder email to attendees and panelists.
-				 * @type object | undefined
 				 */
 				attendees_and_panelists_reminder_email_notification?:
 					| {
@@ -31285,7 +28385,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Do not send reminder email to attendees and panelists.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -31298,7 +28397,6 @@ export type WebinarStatus200 = {
 							 *  `6` - Send 1 day and 1 week before webinar.
 							 *  `7` - Send 1 hour, 1 day and 1 week before webinar.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarStatus200SettingsAttendeesAndPanelistsReminderEmailNotificationTypeEnumKey
@@ -31309,32 +28407,27 @@ export type WebinarStatus200 = {
 				 * @description Determine how participants can join the audio portion of the webinar.
 				 * @default 'both'
 				 * @example telephony
-				 * @type string | undefined
 				 */
 				audio?: WebinarStatus200SettingsAudioEnumKey | undefined;
 				/**
 				 * @description Third party audio conference info.
 				 * @maxLength 2048
 				 * @example test
-				 * @type string | undefined
 				 */
 				audio_conference_info?: string | undefined;
 				/**
 				 * @description If user has configured [**Sign Into Zoom with Specified Domains**](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				authentication_domains?: string | undefined;
 				/**
 				 * @description Authentication name set in the [authentication profile](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f).
 				 * @example Sign in to Zoom
-				 * @type string | undefined
 				 */
 				authentication_name?: string | undefined;
 				/**
 				 * @description Webinar authentication option ID.
 				 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-				 * @type string | undefined
 				 */
 				authentication_option?: string | undefined;
 				/**
@@ -31344,33 +28437,28 @@ export type WebinarStatus200 = {
 				 *  `none` - Disabled.
 				 * @default 'none'
 				 * @example cloud
-				 * @type string | undefined
 				 */
 				auto_recording?: WebinarStatus200SettingsAutoRecordingEnumKey | undefined;
 				/**
 				 * @description Close registration after event date.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				close_registration?: boolean | undefined;
 				/**
 				 * @description Contact email for registration.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				contact_email?: string | undefined;
 				/**
 				 * @description Contact name for registration.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				contact_name?: string | undefined;
 				/**
 				 * @description Set the email language.
 				 * `en-US`, `de-DE`, `es-ES`, `fr-FR`, `jp-JP`, `pt-PT`, `ru-RU`,`zh-CN`, `zh-TW`, `ko-KO`, `it-IT`, or `vi-VN`.
 				 * @example en-US
-				 * @type string | undefined
 				 */
 				email_language?: string | undefined;
 				/**
@@ -31381,7 +28469,6 @@ export type WebinarStatus200 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option` and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 				 * @deprecated
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enforce_login?: boolean | undefined;
 				/**
@@ -31392,12 +28479,10 @@ export type WebinarStatus200 = {
 				 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 				 * @deprecated
 				 * @example example.com
-				 * @type string | undefined
 				 */
 				enforce_login_domains?: string | undefined;
 				/**
 				 * @description Send follow-up email to absentees.
-				 * @type object | undefined
 				 */
 				follow_up_absentees_email_notification?:
 					| {
@@ -31406,7 +28491,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Do not send follow-up email to absentees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -31419,7 +28503,6 @@ export type WebinarStatus200 = {
 							 *  `6` - Send 6 days after the scheduled end date.
 							 *  `7` - Send 7 days after the scheduled end date.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarStatus200SettingsFollowUpAbsenteesEmailNotificationTypeEnumKey
@@ -31428,7 +28511,6 @@ export type WebinarStatus200 = {
 					| undefined;
 				/**
 				 * @description Send follow-up email to attendees.
-				 * @type object | undefined
 				 */
 				follow_up_attendees_email_notification?:
 					| {
@@ -31437,7 +28519,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Do not send follow-up email to attendees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
@@ -31450,7 +28531,6 @@ export type WebinarStatus200 = {
 							 *  `6` - Send 6 days after the scheduled end date.
 							 *  `7` - Send 7 days after the scheduled end date.
 							 * @example 0
-							 * @type number | undefined
 							 */
 							type?:
 								| WebinarStatus200SettingsFollowUpAttendeesEmailNotificationTypeEnumKey
@@ -31459,43 +28539,36 @@ export type WebinarStatus200 = {
 					| undefined;
 				/**
 				 * @description List of global dial-in countries.
-				 * @type array | undefined
 				 */
 				global_dial_in_countries?: string[] | undefined;
 				/**
 				 * @description A list of available dial-in numbers for different countries or regions.
-				 * @type array | undefined
 				 */
 				global_dial_in_numbers?:
 					| {
 							/**
 							 * @description The number's city.
 							 * @example New York
-							 * @type string | undefined
 							 */
 							city?: string | undefined;
 							/**
 							 * @description The country code.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country?: string | undefined;
 							/**
 							 * @description Full name of country.
 							 * @example US
-							 * @type string | undefined
 							 */
 							country_name?: string | undefined;
 							/**
 							 * @description Dial-in phone number.
 							 * @example +1 1000200200
-							 * @type string | undefined
 							 */
 							number?: string | undefined;
 							/**
 							 * @description Dial-in number type.
 							 * @example toll
-							 * @type string | undefined
 							 */
 							type?: WebinarStatus200SettingsGlobalDialInNumbersTypeEnumKey | undefined;
 					  }[]
@@ -31504,39 +28577,33 @@ export type WebinarStatus200 = {
 				 * @description Default to HD video.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				hd_video?: boolean | undefined;
 				/**
 				 * @description Whether HD video for attendees is enabled.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				hd_video_for_attendees?: boolean | undefined;
 				/**
 				 * @description Start video when the host joins the webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				host_video?: boolean | undefined;
 				/**
 				 * @description The webinar's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** This feature is only available for certain Webinar add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar. This is not supported for simulive webinars.
-				 * @type object | undefined
 				 */
 				language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the webinar.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the webinar's language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -31545,7 +28612,6 @@ export type WebinarStatus200 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -31556,7 +28622,6 @@ export type WebinarStatus200 = {
 										 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 										 * @deprecated
 										 * @example US,FR
-										 * @type string | undefined
 										 */
 										languages?: string | undefined;
 										/**
@@ -31570,7 +28635,6 @@ export type WebinarStatus200 = {
 										 *
 										 * For example, an interpreter translating between English and French should use `English,French`.
 										 * @example English,French
-										 * @type string | undefined
 										 */
 										interpreter_languages?: string | undefined;
 								  }[]
@@ -31581,19 +28645,16 @@ export type WebinarStatus200 = {
 				 * @description The webinar's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 				 *
 				 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar.
-				 * @type object | undefined
 				 */
 				sign_language_interpretation?:
 					| {
 							/**
 							 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the webinar.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 							/**
 							 * @description Information about the webinar's sign language interpreters.
-							 * @type array | undefined
 							 */
 							interpreters?:
 								| {
@@ -31602,7 +28663,6 @@ export type WebinarStatus200 = {
 										 *
 										 * Format: `email`
 										 * @example interpreter@example.com
-										 * @type string | undefined
 										 */
 										email?: string | undefined;
 										/**
@@ -31610,7 +28670,6 @@ export type WebinarStatus200 = {
 										 *
 										 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/api-reference/zoom-api/methods#operation/userSettings) API response.
 										 * @example American
-										 * @type string | undefined
 										 */
 										sign_language?: string | undefined;
 								  }[]
@@ -31620,62 +28679,52 @@ export type WebinarStatus200 = {
 				/**
 				 * @description Require panelists to authenticate to join.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelist_authentication?: boolean | undefined;
 				/**
 				 * @description Only authenticated users can join the webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				meeting_authentication?: boolean | undefined;
 				/**
 				 * @description Add watermark that identifies the viewing participant.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				add_watermark?: boolean | undefined;
 				/**
 				 * @description Add audio watermark that identifies the participants.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				add_audio_watermark?: boolean | undefined;
 				/**
 				 * @description Make the webinar on-demand.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				on_demand?: boolean | undefined;
 				/**
 				 * @description Send invitation email to panelists. If `false`, do not send invitation email to panelists.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelists_invitation_email_notification?: boolean | undefined;
 				/**
 				 * @description Start video when panelists join webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				panelists_video?: boolean | undefined;
 				/**
 				 * @description Zoom will open a survey page in attendees' browsers after leaving the webinar.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				post_webinar_survey?: boolean | undefined;
 				/**
 				 * @description Enable practice session.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				practice_session?: boolean | undefined;
 				/**
 				 * @description [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Using-Q-A-as-the-webinar-host#:~:text=Overview,and%20upvote%20each%20other's%20questions.) for webinar.
-				 * @type object | undefined
 				 */
 				question_and_answer?:
 					| {
@@ -31684,7 +28733,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Do not allow submit questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_submit_questions?: boolean | undefined;
 							/**
@@ -31692,7 +28740,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Do not allow anonymous questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_anonymous_questions?: boolean | undefined;
 							/**
@@ -31702,7 +28749,6 @@ export type WebinarStatus200 = {
 							 *
 							 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 							 * @example all
-							 * @type string | undefined
 							 */
 							answer_questions?:
 								| WebinarStatus200SettingsQuestionAndAnswerAnswerQuestionsEnumKey
@@ -31712,7 +28758,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Attendees can not answer questions or leave a comment in the question thread
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_comment?: boolean | undefined;
 							/**
@@ -31720,7 +28765,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Attendees can not click the thumbs up button on questions.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							attendees_can_upvote?: boolean | undefined;
 							/**
@@ -31730,13 +28774,11 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - don't allow auto-reply to the attendees.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							allow_auto_reply?: boolean | undefined;
 							/**
 							 * @description If `allow_auto_reply` = true, the text to be included in the automatic response.
 							 * @example Thank you for your question. We will get back to you shortly.
-							 * @type string | undefined
 							 */
 							auto_reply_text?: string | undefined;
 							/**
@@ -31744,7 +28786,6 @@ export type WebinarStatus200 = {
 							 *
 							 * * `false` - Disable Q&amp;A for webinar.
 							 * @example true
-							 * @type boolean | undefined
 							 */
 							enable?: boolean | undefined;
 					  }
@@ -31752,13 +28793,11 @@ export type WebinarStatus200 = {
 				/**
 				 * @description Send confirmation email to registrants
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_confirmation_email?: boolean | undefined;
 				/**
 				 * @description Send email notifications to registrants about approval, cancellation, denial of the registration. The value of this field must be set to true in order to use the `registrants_confirmation_email` field.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				registrants_email_notification?: boolean | undefined;
 				/**
@@ -31767,7 +28806,6 @@ export type WebinarStatus200 = {
 				 * @maximum 20000
 				 * @default 0
 				 * @example 100
-				 * @type integer | undefined
 				 */
 				registrants_restrict_number?: number | undefined;
 				/**
@@ -31777,56 +28815,47 @@ export type WebinarStatus200 = {
 				 *  `3` - Attendees register once and can choose one or more sessions to attend.
 				 * @default 1
 				 * @example 1
-				 * @type number | undefined
 				 */
 				registration_type?: WebinarStatus200SettingsRegistrationTypeEnumKey | undefined;
 				/**
 				 * @description Always send 1080p video to attendees.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				send_1080p_video_to_attendees?: boolean | undefined;
 				/**
 				 * @description Show social share buttons on the registration page.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_share_button?: boolean | undefined;
 				/**
 				 * @description Whether to show the webinar's join information on the registration confirmation page. This setting is only applied to webinars with registration enabled.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				show_join_info?: boolean | undefined;
 				/**
 				 * @description Survey URL for post webinar survey.
 				 * @example https://example.com
-				 * @type string | undefined
 				 */
 				survey_url?: string | undefined;
 				/**
 				 * @description Whether the **Webinar Session Branding** setting is enabled. This setting lets hosts visually customize a webinar by setting a session background. This also lets hosts use [webinar session branding](https://support.zoom.us/hc/en-us/articles/4836268732045-Using-Webinar-Session-Branding) to set the Virtual Background for and apply name tags to hosts, alternative hosts, panelists, interpreters, and speakers.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enable_session_branding?: boolean | undefined;
 				/**
 				 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. Not supported for simulive webinar. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				request_permission_to_unmute_participants?: boolean | undefined;
 				/**
 				 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. Not supported for simulive webinar. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				allow_host_control_participant_mute_state?: boolean | undefined;
 				/**
 				 * @description Whether to include guest's email addresses in webinars' attendee reports.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				email_in_attendee_report?: boolean | undefined;
 		  }
@@ -31836,7 +28865,6 @@ export type WebinarStatus200 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T07:18:32Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
@@ -31851,38 +28879,32 @@ export type WebinarStatus200 = {
 	 *
 	 *
 	 * @example https://example.com/s/11111
-	 * @type string | undefined
 	 */
 	start_url?: string | undefined;
 	/**
 	 * @description Time zone to format `start_time`.
 	 * @example America/Los_Angeles
-	 * @type string | undefined
 	 */
 	timezone?: string | undefined;
 	/**
 	 * @description Webinar topic.
 	 * @maxLength 200
 	 * @example My Webinar
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
 	 * @description Tracking fields.
-	 * @type array | undefined
 	 */
 	tracking_fields?:
 		| {
 				/**
 				 * @description Tracking fields type.
 				 * @example field1
-				 * @type string | undefined
 				 */
 				field?: string | undefined;
 				/**
 				 * @description Tracking fields value.
 				 * @example value1
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 				/**
@@ -31891,7 +28913,6 @@ export type WebinarStatus200 = {
 				 * * `true` - Tracking field is visible.
 				 * * `false` - Tracking field is not visible to the users in the webinar options in the Zoom Web Portal but the field was used while scheduling this webinar via API. An invisible tracking field can be used by users while scheduling webinars via API only.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				visible?: boolean | undefined;
 		  }[]
@@ -31903,37 +28924,31 @@ export type WebinarStatus200 = {
 	 *  `9` - Recurring webinar with a fixed time.
 	 * @default 5
 	 * @example 5
-	 * @type number | undefined
 	 */
 	type?: WebinarStatus200TypeEnumKey | undefined;
 	/**
 	 * @description Whether the webinar is `simulive`.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	is_simulive?: boolean | undefined;
 	/**
 	 * @description The previously recorded file's ID for `simulive`.
 	 * @example f09340e1-cdc3-4eae-9a74-98f9777ed908
-	 * @type string | undefined
 	 */
 	record_file_id?: string | undefined;
 	/**
 	 * @description Whether to transition a simulive webinar to live. The host must be present at the time of transition.
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	transition_to_live?: boolean | undefined;
 	/**
 	 * @description {"enable":false,"time":0,"timeunit":"second"}
-	 * @type object | undefined
 	 */
 	simulive_delay_start?:
 		| {
 				/**
 				 * @description Whether simulive needs to delay playback.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				enable?: boolean | undefined;
 				/**
@@ -31941,7 +28956,6 @@ export type WebinarStatus200 = {
 				 * If the time unit is seconds, then the maximum value is 60 and the minimum value is 1.
 				 * If the time unit is minutes, then the maximum value is 10 and the minimum value is 1.
 				 * @example 10
-				 * @type integer | undefined
 				 */
 				time?: number | undefined;
 				/**
@@ -31950,7 +28964,6 @@ export type WebinarStatus200 = {
 				 * `minute` - The time unit for delayed playback is minutes.
 				 * @default 'second'
 				 * @example second
-				 * @type string | undefined
 				 */
 				timeunit?: WebinarStatus200SimuliveDelayStartTimeunitEnumKey | undefined;
 		  }
@@ -31961,7 +28974,6 @@ export type WebinarStatus200 = {
 	 * * `open_api` - Created through Open API.
 	 * * `web_portal` - Created through the web portal.
 	 * @example open_api
-	 * @type string | undefined
 	 */
 	creation_source?: WebinarStatus200CreationSourceEnumKey | undefined;
 };
@@ -31997,7 +29009,6 @@ export type WebinarDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -32006,7 +29017,6 @@ export type WebinarDeleteQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
@@ -32016,7 +29026,6 @@ export type WebinarDeleteQuery = {
 	 *
 	 * The default value of this field is `false`.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	cancel_webinar_reminder?: boolean | undefined;
 };
@@ -32054,7 +29063,6 @@ export type WebinarUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -32063,7 +29071,6 @@ export type WebinarUpdateQuery = {
 	/**
 	 * @description Webinar occurrence ID. Support change of agenda, start time, duration, and settings `host_video`, `panelist_video`, `hd_video, watermark`, `auto_recording`.
 	 * @example 1648538280000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -32384,20 +29391,17 @@ export type WebinarUpdateRequestSimuliveDelayStartTimeunitEnumKey =
 
 /**
  * @description Webinar.
- * @type object | undefined
  */
 export type WebinarUpdateBody =
 	| {
 			/**
 			 * @description Webinar description.
 			 * @example My Webinar
-			 * @type string | undefined
 			 */
 			agenda?: string | undefined;
 			/**
 			 * @description Webinar duration, in minutes. Used for scheduled webinar only.
 			 * @example 60
-			 * @type integer | undefined
 			 */
 			duration?: number | undefined;
 			/**
@@ -32410,18 +29414,15 @@ export type WebinarUpdateBody =
 			 *  If the requirements are enabled, you can view those requirements by calling the [**Get account settings**](/docs/api/rest/reference/account/methods/#operation/accountSettings) API.
 			 * @maxLength 10
 			 * @example 123456
-			 * @type string | undefined
 			 */
 			password?: string | undefined;
 			/**
 			 * @description The user's email address or `userId` to schedule a webinar for.
 			 * @example jchill@example.com
-			 * @type string | undefined
 			 */
 			schedule_for?: string | undefined;
 			/**
 			 * @description Recurrence object. Use this object only for a meeting with type `8`, a recurring meeting with fixed time.
-			 * @type object | undefined
 			 */
 			recurrence?:
 				| {
@@ -32430,7 +29431,6 @@ export type WebinarUpdateBody =
 						 *
 						 * Format: `date-time`
 						 * @example 2022-04-02T15:59:00Z
-						 * @type string | undefined
 						 */
 						end_date_time?: string | undefined;
 						/**
@@ -32438,7 +29438,6 @@ export type WebinarUpdateBody =
 						 * @maximum 60
 						 * @default 1
 						 * @example 7
-						 * @type integer | undefined
 						 */
 						end_times?: number | undefined;
 						/**
@@ -32447,7 +29446,6 @@ export type WebinarUpdateBody =
 						 * If you would like the meeting to recur on 23rd of each month, provide `23` as the value of this field and `1` as the value of the `repeat_interval` field. If you would like the meeting to recur every three months, on 23rd of the month, change the value of the `repeat_interval` field to `3`.
 						 * @default 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						monthly_day?: number | undefined;
 						/**
@@ -32458,7 +29456,6 @@ export type WebinarUpdateBody =
 						 *  `3` - Third week of the month.
 						 *  `4` - Fourth week of the month.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week?: WebinarUpdateRequestRecurrenceMonthlyWeekEnumKey | undefined;
 						/**
@@ -32473,7 +29470,6 @@ export type WebinarUpdateBody =
 						 *  `6` - Friday.
 						 *  `7` - Saturday.
 						 * @example 1
-						 * @type number | undefined
 						 */
 						monthly_week_day?: WebinarUpdateRequestRecurrenceMonthlyWeekDayEnumKey | undefined;
 						/**
@@ -32483,7 +29479,6 @@ export type WebinarUpdateBody =
 						 *
 						 *
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						repeat_interval?: number | undefined;
 						/**
@@ -32492,7 +29487,6 @@ export type WebinarUpdateBody =
 						 *  `2` - Weekly.
 						 *  `3` - Monthly.
 						 * @example 1
-						 * @type number
 						 */
 						type: WebinarUpdateRequestRecurrenceTypeEnumKey;
 						/**
@@ -32512,14 +29506,12 @@ export type WebinarUpdateBody =
 						 *  `7` - Saturday.
 						 * @default '1'
 						 * @example 1
-						 * @type string | undefined
 						 */
 						weekly_days?: WebinarUpdateRequestRecurrenceWeeklyDaysEnumKey | undefined;
 				  }
 				| undefined;
 			/**
 			 * @description Webinar settings.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
@@ -32529,25 +29521,21 @@ export type WebinarUpdateBody =
 						 * For example, the data center regions selected in your [**Account Profile**](https://zoom.us/account) are `Europe`, `Hong Kong SAR`, `Australia`, `India`, `Japan`, `China`, `United States`, and `Canada`. However, in the [**My Profile**](https://zoom.us/profile) settings, you did **not** select `India` and `Japan` for meeting and webinar traffic routing.
 						 *
 						 * To include `India` and `Japan` as additional data centers, use the `[IN, TY]` value for this field.
-						 * @type array | undefined
 						 */
 						additional_data_center_regions?: string[] | undefined;
 						/**
 						 * @description Allow attendees to join from multiple devices.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						allow_multiple_devices?: boolean | undefined;
 						/**
 						 * @description Alternative host emails or IDs. Separate multiple values by commas.
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						alternative_hosts?: string | undefined;
 						/**
 						 * @description Whether the **Allow alternative hosts to add or edit polls** feature is enabled. This requires Zoom version 5.8.0 or higher.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						alternative_host_update_polls?: boolean | undefined;
 						/**
@@ -32556,12 +29544,10 @@ export type WebinarUpdateBody =
 						 *  `2` - No registration required.
 						 * @default 2
 						 * @example 0
-						 * @type number | undefined
 						 */
 						approval_type?: WebinarUpdateRequestSettingsApprovalTypeEnumKey | undefined;
 						/**
 						 * @description Send reminder email to attendees and panelists.
-						 * @type object | undefined
 						 */
 						attendees_and_panelists_reminder_email_notification?:
 							| {
@@ -32570,7 +29556,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Do not send reminder email to attendees and panelists.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -32583,7 +29568,6 @@ export type WebinarUpdateBody =
 									 *  `6` - Send 1 day and 1 week before webinar.
 									 *  `7` - Send 1 hour, 1 day and 1 week before webinar.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarUpdateRequestSettingsAttendeesAndPanelistsReminderEmailNotificationTypeEnumKey
@@ -32594,26 +29578,22 @@ export type WebinarUpdateBody =
 						 * @description Determine how participants can join the audio portion of the webinar.
 						 * @default 'both'
 						 * @example telephony
-						 * @type string | undefined
 						 */
 						audio?: WebinarUpdateRequestSettingsAudioEnumKey | undefined;
 						/**
 						 * @description Third party audio conference info.
 						 * @maxLength 2048
 						 * @example test
-						 * @type string | undefined
 						 */
 						audio_conference_info?: string | undefined;
 						/**
 						 * @description If user has configured [**Sign Into Zoom with Specified Domains**](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars#h_5c0df2e1-cfd2-469f-bb4a-c77d7c0cca6f) option, this will list the domains that are authenticated.
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						authentication_domains?: string | undefined;
 						/**
 						 * @description Webinar authentication option ID.
 						 * @example signIn_D8cJuqWVQ623CI4Q8yQK0Q
-						 * @type string | undefined
 						 */
 						authentication_option?: string | undefined;
 						/**
@@ -32623,33 +29603,28 @@ export type WebinarUpdateBody =
 						 *  `none` - Disabled.
 						 * @default 'none'
 						 * @example cloud
-						 * @type string | undefined
 						 */
 						auto_recording?: WebinarUpdateRequestSettingsAutoRecordingEnumKey | undefined;
 						/**
 						 * @description Close registration after event date.
 						 * @deprecated
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						close_registration?: boolean | undefined;
 						/**
 						 * @description Contact email for registration
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						contact_email?: string | undefined;
 						/**
 						 * @description Contact name for registration
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						contact_name?: string | undefined;
 						/**
 						 * @description Set the email language to one of the following.
 						 * `en-US`,`de-DE`,`es-ES`,`fr-FR`,`jp-JP`,`pt-PT`,`ru-RU`,`zh-CN`, `zh-TW`, `ko-KO`, `it-IT`, `vi-VN`.
 						 * @example en-US
-						 * @type string | undefined
 						 */
 						email_language?: string | undefined;
 						/**
@@ -32660,7 +29635,6 @@ export type WebinarUpdateBody =
 						 *  As an alternative, use the ``meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 						 * @deprecated
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enforce_login?: boolean | undefined;
 						/**
@@ -32671,12 +29645,10 @@ export type WebinarUpdateBody =
 						 *  As an alternative, use the `meeting_authentication`, `authentication_option`, and `authentication_domains` fields to understand the [authentication configurations](https://support.zoom.us/hc/en-us/articles/360037117472-Authentication-Profiles-for-Meetings-and-Webinars) set for the webinar.
 						 * @deprecated
 						 * @example example.com
-						 * @type string | undefined
 						 */
 						enforce_login_domains?: string | undefined;
 						/**
 						 * @description Send follow-up email to absentees.
-						 * @type object | undefined
 						 */
 						follow_up_absentees_email_notification?:
 							| {
@@ -32685,7 +29657,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Do not send follow-up email to absentees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -32698,7 +29669,6 @@ export type WebinarUpdateBody =
 									 *  `6` - Send 6 days after the scheduled end date.
 									 *  `7` - Send 7 days after the scheduled end date.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarUpdateRequestSettingsFollowUpAbsenteesEmailNotificationTypeEnumKey
@@ -32707,7 +29677,6 @@ export type WebinarUpdateBody =
 							| undefined;
 						/**
 						 * @description Send follow-up email to attendees.
-						 * @type object | undefined
 						 */
 						follow_up_attendees_email_notification?:
 							| {
@@ -32716,7 +29685,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Do not send follow-up email to attendees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
@@ -32729,7 +29697,6 @@ export type WebinarUpdateBody =
 									 *  `6` - Send 6 days after the scheduled end date.
 									 *  `7` - Send 7 days after the scheduled end date.
 									 * @example 0
-									 * @type number | undefined
 									 */
 									type?:
 										| WebinarUpdateRequestSettingsFollowUpAttendeesEmailNotificationTypeEnumKey
@@ -32738,46 +29705,39 @@ export type WebinarUpdateBody =
 							| undefined;
 						/**
 						 * @description List of global dial-in countries
-						 * @type array | undefined
 						 */
 						global_dial_in_countries?: string[] | undefined;
 						/**
 						 * @description Default to HD video.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						hd_video?: boolean | undefined;
 						/**
 						 * @description Whether HD video for attendees is enabled.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						hd_video_for_attendees?: boolean | undefined;
 						/**
 						 * @description Start video when host joins the webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						host_video?: boolean | undefined;
 						/**
 						 * @description The webinar's [language interpretation settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** This feature is only available for certain Webinar add-on, Education, and Business and higher plans. If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar. This is not supported for simulive webinars.
-						 * @type object | undefined
 						 */
 						language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [language interpretation](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064768) for the webinar.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the webinar's language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -32786,7 +29746,6 @@ export type WebinarUpdateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -32797,7 +29756,6 @@ export type WebinarUpdateBody =
 												 * For example, to set an interpreter translating from English to Chinese, use `US,CN`.
 												 * @deprecated
 												 * @example US,FR
-												 * @type string | undefined
 												 */
 												languages?: string | undefined;
 												/**
@@ -32811,7 +29769,6 @@ export type WebinarUpdateBody =
 												 *
 												 * For example, an interpreter translating between English and French should use `English,French`.
 												 * @example English,French
-												 * @type string | undefined
 												 */
 												interpreter_languages?: string | undefined;
 										  }[]
@@ -32822,19 +29779,16 @@ export type WebinarUpdateBody =
 						 * @description The webinar's [sign language interpretation settings](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar). Make sure to add the language in the web portal in order to use it in the API. See link for details.
 						 *
 						 * **Note:** If this feature is not enabled on the host's account, this setting will **not** be applied to the webinar.
-						 * @type object | undefined
 						 */
 						sign_language_interpretation?:
 							| {
 									/**
 									 * @description Whether to enable [sign language interpretation](https://support.zoom.us/hc/en-us/articles/9644962487309-Using-sign-language-interpretation-in-a-meeting-or-webinar) for the webinar.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 									/**
 									 * @description Information about the webinar's sign language interpreters.
-									 * @type array | undefined
 									 */
 									interpreters?:
 										| {
@@ -32843,7 +29797,6 @@ export type WebinarUpdateBody =
 												 *
 												 * Format: `email`
 												 * @example interpreter@example.com
-												 * @type string | undefined
 												 */
 												email?: string | undefined;
 												/**
@@ -32851,7 +29804,6 @@ export type WebinarUpdateBody =
 												 *
 												 *  To get this value, use the `sign_language_interpretation` object's `languages` and `custom_languages` values in the [**Get user settings**](/api-reference/zoom-api/methods#operation/userSettings) API response.
 												 * @example American
-												 * @type string | undefined
 												 */
 												sign_language?: string | undefined;
 										  }[]
@@ -32861,68 +29813,57 @@ export type WebinarUpdateBody =
 						/**
 						 * @description Require panelists to authenticate to join.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelist_authentication?: boolean | undefined;
 						/**
 						 * @description Only authenticated users can join the webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						meeting_authentication?: boolean | undefined;
 						/**
 						 * @description Add watermark that identifies the viewing participant.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						add_watermark?: boolean | undefined;
 						/**
 						 * @description Add audio watermark that identifies the participants.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						add_audio_watermark?: boolean | undefined;
 						/**
 						 * @description Send notification email to registrants when the host updates a webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						notify_registrants?: boolean | undefined;
 						/**
 						 * @description Make the webinar on-demand.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						on_demand?: boolean | undefined;
 						/**
 						 * @description Send invitation email to panelists. If `false`, do not send invitation email to panelists.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelists_invitation_email_notification?: boolean | undefined;
 						/**
 						 * @description Start video when panelists join the webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						panelists_video?: boolean | undefined;
 						/**
 						 * @description Zoom will open a survey page in attendees' browsers after leaving the webinar.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						post_webinar_survey?: boolean | undefined;
 						/**
 						 * @description Enable practice session.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						practice_session?: boolean | undefined;
 						/**
 						 * @description [Q&amp;A](https://support.zoom.us/hc/en-us/articles/203686015-Using-Q-A-as-the-webinar-host#:~:text=Overview,and%20upvote%20each%20other's%20questions.) for webinar.
-						 * @type object | undefined
 						 */
 						question_and_answer?:
 							| {
@@ -32931,7 +29872,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Do not allow submit questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_submit_questions?: boolean | undefined;
 									/**
@@ -32939,7 +29879,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Do not allow anonymous questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_anonymous_questions?: boolean | undefined;
 									/**
@@ -32949,7 +29888,6 @@ export type WebinarUpdateBody =
 									 *
 									 * *  `all` - Attendees are able to view all questions submitted in the Q&amp;A.
 									 * @example all
-									 * @type string | undefined
 									 */
 									answer_questions?:
 										| WebinarUpdateRequestSettingsQuestionAndAnswerAnswerQuestionsEnumKey
@@ -32959,7 +29897,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Attendees can't answer questions or leave a comment in the question thread.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_comment?: boolean | undefined;
 									/**
@@ -32967,7 +29904,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Attendees can't click the thumbs up button on questions.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									attendees_can_upvote?: boolean | undefined;
 									/**
@@ -32977,13 +29913,11 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - don't allow auto-reply to the attendees.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									allow_auto_reply?: boolean | undefined;
 									/**
 									 * @description If `allow_auto_reply` = true, the text to be included in the automatic response.
 									 * @example Thank you for your question. We will get back to you shortly.
-									 * @type string | undefined
 									 */
 									auto_reply_text?: string | undefined;
 									/**
@@ -32991,7 +29925,6 @@ export type WebinarUpdateBody =
 									 *
 									 * * `false` - Disable Q&amp;A for webinar.
 									 * @example true
-									 * @type boolean | undefined
 									 */
 									enable?: boolean | undefined;
 							  }
@@ -32999,13 +29932,11 @@ export type WebinarUpdateBody =
 						/**
 						 * @description Send confirmation email to registrants
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_confirmation_email?: boolean | undefined;
 						/**
 						 * @description Send email notifications to registrants about approval, cancellation, denial of the registration. The value of this field must be set to true in order to use the `registrants_confirmation_email` field.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						registrants_email_notification?: boolean | undefined;
 						/**
@@ -33014,7 +29945,6 @@ export type WebinarUpdateBody =
 						 * @maximum 20000
 						 * @default 0
 						 * @example 100
-						 * @type integer | undefined
 						 */
 						registrants_restrict_number?: number | undefined;
 						/**
@@ -33024,56 +29954,47 @@ export type WebinarUpdateBody =
 						 *  `3` - Attendees register once and can choose one or more sessions to attend.
 						 * @default 1
 						 * @example 1
-						 * @type number | undefined
 						 */
 						registration_type?: WebinarUpdateRequestSettingsRegistrationTypeEnumKey | undefined;
 						/**
 						 * @description Always send 1080p video to attendees.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						send_1080p_video_to_attendees?: boolean | undefined;
 						/**
 						 * @description Show social share buttons on the registration page.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_share_button?: boolean | undefined;
 						/**
 						 * @description Whether to show the webinar's join information on the registration confirmation page. This setting is only applied to webinars with registration enabled.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						show_join_info?: boolean | undefined;
 						/**
 						 * @description Survey url for post webinar survey
 						 * @example https://example.com
-						 * @type string | undefined
 						 */
 						survey_url?: string | undefined;
 						/**
 						 * @description Whether the **Webinar Session Branding** setting is enabled. This setting lets hosts visually customize a webinar by setting a session background. This also lets hosts use [Webinar Session Branding](https://support.zoom.us/hc/en-us/articles/4836268732045-Using-Webinar-Session-Branding) to set the virtual background for and apply name tags to hosts, alternative hosts, panelists, interpreters, and speakers.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enable_session_branding?: boolean | undefined;
 						/**
 						 * @description Whether to enable the [**Request permission to unmute participants**](https://support.zoom.us/hc/en-us/articles/203435537-Muting-and-unmuting-participants-in-a-meeting) setting. Not supported for simulive webinar. This option cannot be used together with `allow_host_control_participant_mute_state`, only one of the two can be enabled at a time.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						request_permission_to_unmute_participants?: boolean | undefined;
 						/**
 						 * @description Whether to allow the host and co-hosts to fully control the mute state of participants. Not supported for simulive webinar. This option cannot be used together with `request_permission_to_unmute_participants`, only one of the two can be enabled at a time.
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						allow_host_control_participant_mute_state?: boolean | undefined;
 						/**
 						 * @description Whether to include guest's email addresses in webinars' attendee reports.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						email_in_attendee_report?: boolean | undefined;
 				  }
@@ -33083,7 +30004,6 @@ export type WebinarUpdateBody =
 			 *
 			 * Format: `date-time`
 			 * @example 2022-03-26T07:18:32Z
-			 * @type string | undefined
 			 */
 			start_time?: string | undefined;
 			/**
@@ -33091,31 +30011,26 @@ export type WebinarUpdateBody =
 			 *
 			 * For a list of supported timezones and their formats, see our [timezone list](/docs/api/references/abbreviations/#timezones).
 			 * @example America/Los_Angeles
-			 * @type string | undefined
 			 */
 			timezone?: string | undefined;
 			/**
 			 * @description The webinar topic.
 			 * @example My webinar
-			 * @type string | undefined
 			 */
 			topic?: string | undefined;
 			/**
 			 * @description Tracking fields.
-			 * @type array | undefined
 			 */
 			tracking_fields?:
 				| {
 						/**
 						 * @description Tracking fields type.
 						 * @example field1
-						 * @type string | undefined
 						 */
 						field?: string | undefined;
 						/**
 						 * @description Tracking fields value.
 						 * @example value1
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -33127,37 +30042,31 @@ export type WebinarUpdateBody =
 			 *  `9` - Recurring webinar with a fixed time.
 			 * @default 5
 			 * @example 5
-			 * @type number | undefined
 			 */
 			type?: WebinarUpdateRequestTypeEnumKey | undefined;
 			/**
 			 * @description Whether to set the webinar to simulive.
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			is_simulive?: boolean | undefined;
 			/**
 			 * @description The previously recorded file's ID for `simulive`.
 			 * @example f09340e1-cdc3-4eae-9a74-98f9777ed908
-			 * @type string | undefined
 			 */
 			record_file_id?: string | undefined;
 			/**
 			 * @description Whether to transition a simulive webinar to live. The host must be present at the time of transition.
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			transition_to_live?: boolean | undefined;
 			/**
 			 * @description {"enable":false,"time":0,"timeunit":"second"}
-			 * @type object | undefined
 			 */
 			simulive_delay_start?:
 				| {
 						/**
 						 * @description Whether simulive need delay playback.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						enable?: boolean | undefined;
 						/**
@@ -33165,7 +30074,6 @@ export type WebinarUpdateBody =
 						 * If the time unit is seconds, then the maximum value is 60 and the minimum value is 1.
 						 * If the time unit is minutes, then the maximum value is 10 and the minimum value is 1.
 						 * @example 10
-						 * @type integer | undefined
 						 */
 						time?: number | undefined;
 						/**
@@ -33174,7 +30082,6 @@ export type WebinarUpdateBody =
 						 * `minute` - The time unit for delayed playback is minutes.
 						 * @default 'second'
 						 * @example second
-						 * @type string | undefined
 						 */
 						timeunit?: WebinarUpdateRequestSimuliveDelayStartTimeunitEnumKey | undefined;
 				  }
@@ -33205,7 +30112,6 @@ export type AddBatchWebinarRegistrantsPath = {
 	/**
 	 * @description The webinar's unique identifier.
 	 * @example 97871060099
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -33216,19 +30122,16 @@ export type AddBatchWebinarRegistrantsStatus201 = {
 				/**
 				 * @description The registrant's email address.
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
 				 * @description Unique URL using which registrant can join the webinar.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description The registrant's unique identifier.
 				 * @example -rOym-zdTHOdbT3A7u7u5g
-				 * @type string | undefined
 				 */
 				registrant_id?: string | undefined;
 		  }[]
@@ -33248,7 +30151,6 @@ export type AddBatchWebinarRegistrantsBody =
 			 *
 			 * You **cannot** use this field to change approval setting for a meeting that was originally scheduled with approval_type `0` (automatic approval).
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			auto_approve?: boolean | undefined;
 			registrants?:
@@ -33258,19 +30160,16 @@ export type AddBatchWebinarRegistrantsBody =
 						 *
 						 * Format: `email`
 						 * @example jchill@example.com
-						 * @type string
 						 */
 						email: string;
 						/**
 						 * @description The registrant's first name.
 						 * @example Jill
-						 * @type string
 						 */
 						first_name: string;
 						/**
 						 * @description The registrant's last name.
 						 * @example Chill
-						 * @type string | undefined
 						 */
 						last_name?: string | undefined;
 				  }[]
@@ -33303,96 +30202,81 @@ export type GetWebinarBrandingPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Information about the webinar's sessions branding.
- * @type object
  */
 export type GetWebinarBrandingStatus200 = {
 	/**
 	 * @description Information about the webinar's [wallpaper] file.
-	 * @type object | undefined
 	 */
 	wallpaper?:
 		| {
 				/**
 				 * @description The wallpaper's file ID.
 				 * @example zazQjwDuQkS3Q2EprNd7jQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Information about the webinar's [virtual background](https://support.zoom.us/hc/en-us/articles/210707503-Virtual-Background) files.
-	 * @type array | undefined
 	 */
 	virtual_backgrounds?:
 		| {
 				/**
 				 * @description The virtual background's file ID.
 				 * @example zazQjwDuQkS3Q2EprNd7jQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The virtual background's file name.
 				 * @example beach.jpg
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description Whether the file is the default virtual background file.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_default?: boolean | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Information about the webinar's name tag.
-	 * @type array | undefined
 	 */
 	name_tags?:
 		| {
 				/**
 				 * @description The name tag's ID.
 				 * @example zazQjwDuQkS3Q2EprNd7jQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description The name tag's name.
 				 * @example name
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The name tag's text color.
 				 * @example 0e72ed
-				 * @type string | undefined
 				 */
 				text_color?: string | undefined;
 				/**
 				 * @description The name tag's accent color.
 				 * @example 0e72ed
-				 * @type string | undefined
 				 */
 				accent_color?: string | undefined;
 				/**
 				 * @description The name tag's background color.
 				 * @example 0e72ed
-				 * @type string | undefined
 				 */
 				background_color?: string | undefined;
 				/**
 				 * @description Whether the file is the default name tag or not.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				is_default?: boolean | undefined;
 		  }[]
@@ -33430,7 +30314,6 @@ export type CreateWebinarBrandingNameTagPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33439,37 +30322,31 @@ export type CreateWebinarBrandingNameTagStatus201 = {
 	/**
 	 * @description The name tag's ID.
 	 * @example J0sFXN2PSOCGrqTqLRwgAQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The name tag's name.
 	 * @example name
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The name tag's text color.
 	 * @example 0e72ed
-	 * @type string | undefined
 	 */
 	text_color?: string | undefined;
 	/**
 	 * @description The name tag's accent color.
 	 * @example 0e72ed
-	 * @type string | undefined
 	 */
 	accent_color?: string | undefined;
 	/**
 	 * @description The name tag's background_color color.
 	 * @example 0e72ed
-	 * @type string | undefined
 	 */
 	background_color?: string | undefined;
 	/**
 	 * @description Whether the name tag is the default name tag or not.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	is_default?: boolean | undefined;
 };
@@ -33482,7 +30359,6 @@ export type CreateWebinarBrandingNameTagStatus429 = unknown;
 
 /**
  * @description Name tag information
- * @type object | undefined
  */
 export type CreateWebinarBrandingNameTagBody =
 	| {
@@ -33491,7 +30367,6 @@ export type CreateWebinarBrandingNameTagBody =
 			 *
 			 * **Note:** This value cannot exceed more than 50 characters.
 			 * @example name
-			 * @type string
 			 */
 			name: string;
 			/**
@@ -33499,7 +30374,6 @@ export type CreateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string
 			 */
 			text_color: string;
 			/**
@@ -33507,7 +30381,6 @@ export type CreateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string
 			 */
 			accent_color: string;
 			/**
@@ -33515,21 +30388,18 @@ export type CreateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string
 			 */
 			background_color: string;
 			/**
 			 * @description Whether set the name tag as the default name tag or not.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			is_default?: boolean | undefined;
 			/**
 			 * @description Whether to set the name tag as the new default for all panelists or not. This includes panelists not currently assigned a default name tag.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			set_default_for_all_panelists?: boolean | undefined;
 	  }
@@ -33560,7 +30430,6 @@ export type DeleteWebinarBrandingNameTagPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33569,7 +30438,6 @@ export type DeleteWebinarBrandingNameTagQuery = {
 	/**
 	 * @description A comma-separated list of the name tag IDs to delete.
 	 * @example zazQjwDuQkS3Q2EprNd7jQ,AsfE0cx2TFSfqqKbE0BUZg
-	 * @type string | undefined
 	 */
 	name_tag_ids?: string | undefined;
 };
@@ -33607,13 +30475,11 @@ export type UpdateWebinarBrandingNameTagPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The name tag's ID.
 	 * @example J0sFXN2PSOCGrqTqLRwgAQ
-	 * @type string
 	 */
 	nameTagId: string;
 };
@@ -33628,7 +30494,6 @@ export type UpdateWebinarBrandingNameTagStatus429 = unknown;
 
 /**
  * @description Name tag information.
- * @type object | undefined
  */
 export type UpdateWebinarBrandingNameTagBody =
 	| {
@@ -33637,7 +30502,6 @@ export type UpdateWebinarBrandingNameTagBody =
 			 *
 			 * **Note:** This value cannot exceed more than 50 characters.
 			 * @example name
-			 * @type string | undefined
 			 */
 			name?: string | undefined;
 			/**
@@ -33645,7 +30509,6 @@ export type UpdateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string | undefined
 			 */
 			text_color?: string | undefined;
 			/**
@@ -33653,7 +30516,6 @@ export type UpdateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string | undefined
 			 */
 			accent_color?: string | undefined;
 			/**
@@ -33661,21 +30523,18 @@ export type UpdateWebinarBrandingNameTagBody =
 			 *
 			 * Format: `Hex color code`
 			 * @example 0e72ed
-			 * @type string | undefined
 			 */
 			background_color?: string | undefined;
 			/**
 			 * @description Whether set the name tag as the default name tag or not.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			is_default?: boolean | undefined;
 			/**
 			 * @description Whether to set the name tag as the new default for all panelists or not, including panelists not currently assigned a default name tag.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			set_default_for_all_panelists?: boolean | undefined;
 	  }
@@ -33706,7 +30565,6 @@ export type UploadWebinarBrandingVBPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33715,32 +30573,27 @@ export type UploadWebinarBrandingVBStatus201 = {
 	/**
 	 * @description The virtual background file's ID.
 	 * @example J0sFXN2PSOCGrqTqLRwgAQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The virtual background file's name.
 	 * @example beach.jpg
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Whether the file is the default virtual background file.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	is_default?: boolean | undefined;
 	/**
 	 * @description The virtual background file's size, in bytes.
 	 * @example 524288
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description The virtual background file's file type.
 	 * * `image` - An image file.
 	 * @example image
-	 * @type string | undefined
 	 */
 	type?: "image" | undefined;
 };
@@ -33763,14 +30616,12 @@ export type UploadWebinarBrandingVBBody =
 			 * @description Whether set the file as the default virtual background file.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			default?: boolean | undefined;
 			/**
 			 * @description Whether to set the virtual background file as the new default for all panelists. This includes panelists not currently assigned a default virtual background.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			set_default_for_all_panelists?: boolean | undefined;
 	  }
@@ -33801,7 +30652,6 @@ export type DeleteWebinarBrandingVBPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33810,7 +30660,6 @@ export type DeleteWebinarBrandingVBQuery = {
 	/**
 	 * @description A comma-separated list of the virtual background file IDs to delete.
 	 * @example zazQjwDuQkS3Q2EprNd7jQ,AsfE0cx2TFSfqqKbE0BUZg
-	 * @type string | undefined
 	 */
 	ids?: string | undefined;
 };
@@ -33848,7 +30697,6 @@ export type SetWebinarBrandingVBPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33857,13 +30705,11 @@ export type SetWebinarBrandingVBQuery = {
 	/**
 	 * @description The virtual background file ID to update.
 	 * @example zazQjwDuQkS3Q2EprNd7jQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description Whether to set the virtual background file as the new default for all panelists. This includes panelists not currently assigned a default virtual background.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	set_default_for_all_panelists?: boolean | undefined;
 };
@@ -33901,7 +30747,6 @@ export type UploadWebinarBrandingWallpaperPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -33910,26 +30755,22 @@ export type UploadWebinarBrandingWallpaperStatus201 = {
 	/**
 	 * @description The wallpaper file's ID.
 	 * @example zazQjwDuQkS3Q2EprNd7jQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description The wallpaper file's name.
 	 * @example logo.jpg
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The wallpaper file's size, in bytes.
 	 * @example 262144
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description The wallpaper file's file type.
 	 * * `image` - An image file.
 	 * @example image
-	 * @type string | undefined
 	 */
 	type?: "image" | undefined;
 };
@@ -33975,7 +30816,6 @@ export type DeleteWebinarBrandingWallpaperPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34013,32 +30853,27 @@ export type WebinarInviteLinksCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Invite links response.
- * @type object
  */
 export type WebinarInviteLinksCreateStatus201 = {
 	/**
 	 * @description The attendee list.
-	 * @type array | undefined
 	 */
 	attendees?:
 		| {
 				/**
 				 * @description The URL to join the meeting.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
 				 * @description The user's display name.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 		  }[]
@@ -34053,13 +30888,11 @@ export type WebinarInviteLinksCreateStatus429 = unknown;
 
 /**
  * @description Webinar invite link object.
- * @type object | undefined
  */
 export type WebinarInviteLinksCreateBody =
 	| {
 			/**
 			 * @description The attendees list.
-			 * @type array | undefined
 			 */
 			attendees?:
 				| {
@@ -34067,21 +30900,18 @@ export type WebinarInviteLinksCreateBody =
 						 * @description User display name.
 						 * @maxLength 64
 						 * @example Jill Chill
-						 * @type string
 						 */
 						name: string;
 						/**
 						 * @description Whether to disable participant video when joining the meeting. If not provided or set to `false`, the participant video will follow the meeting's default settings.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_video?: boolean | undefined;
 						/**
 						 * @description Whether to disable participant audio when joining the meeting. If not provided or set to `false`, the participant audio will follow the meeting's default settings.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						disable_audio?: boolean | undefined;
 				  }[]
@@ -34096,7 +30926,6 @@ export type WebinarInviteLinksCreateBody =
 			 * @maximum 7776000
 			 * @default 7200
 			 * @example 1000
-			 * @type integer | undefined
 			 */
 			ttl?: number | undefined;
 	  }
@@ -34127,14 +30956,12 @@ export type WebinarLiveStreamingJoinTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Information about the webinar's join token.
- * @type object
  */
 export type WebinarLiveStreamingJoinTokenStatus200 = {
 	/**
@@ -34147,7 +30974,6 @@ export type WebinarLiveStreamingJoinTokenStatus200 = {
 	/**
 	 * @description The join token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -34183,14 +31009,12 @@ export type WebinarLocalArchivingArchiveTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Information about the webinar's local archive token.
- * @type object
  */
 export type WebinarLocalArchivingArchiveTokenStatus200 = {
 	/**
@@ -34203,7 +31027,6 @@ export type WebinarLocalArchivingArchiveTokenStatus200 = {
 	/**
 	 * @description The archive token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -34239,14 +31062,12 @@ export type WebinarLocalRecordingJoinTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Information about the webinar's local recorder join token.
- * @type object
  */
 export type WebinarLocalRecordingJoinTokenStatus200 = {
 	/**
@@ -34259,7 +31080,6 @@ export type WebinarLocalRecordingJoinTokenStatus200 = {
 	/**
 	 * @description The join token.
 	 * @example 2njt50mj
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -34293,7 +31113,6 @@ export type GetWebinarLiveStreamDetailsPath = {
 	/**
 	 * @description The webinar's unique ID.
 	 * @example 95204914252
-	 * @type string
 	 */
 	webinarId: string;
 };
@@ -34302,25 +31121,21 @@ export type GetWebinarLiveStreamDetailsStatus200 = {
 	/**
 	 * @description Live streaming page URL. This is the URL using which anyone can view the live stream of the webinar.
 	 * @example https://example.com/livestream/123
-	 * @type string | undefined
 	 */
 	page_url?: string | undefined;
 	/**
 	 * @description Stream key.
 	 * @example contact-it@example.com
-	 * @type string | undefined
 	 */
 	stream_key?: string | undefined;
 	/**
 	 * @description Stream URL.
 	 * @example https://example.com/livestream
-	 * @type string | undefined
 	 */
 	stream_url?: string | undefined;
 	/**
 	 * @description The number of pixels in each dimension that the video camera can display.
 	 * @example 720p
-	 * @type string | undefined
 	 */
 	resolution?: string | undefined;
 };
@@ -34356,7 +31171,6 @@ export type WebinarLiveStreamUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34371,7 +31185,6 @@ export type WebinarLiveStreamUpdateStatus429 = unknown;
 
 /**
  * @description Webinar
- * @type object | undefined
  */
 export type WebinarLiveStreamUpdateBody =
 	| {
@@ -34381,27 +31194,23 @@ export type WebinarLiveStreamUpdateBody =
 			 * Format: `uri`
 			 * @maxLength 1024
 			 * @example https://example.com/livestream/123
-			 * @type string
 			 */
 			page_url: string;
 			/**
 			 * @description The webinar live stream name and key.
 			 * @maxLength 512
 			 * @example contact-it@example.com
-			 * @type string
 			 */
 			stream_key: string;
 			/**
 			 * @description The webinar live stream URL.
 			 * @maxLength 1024
 			 * @example https://example.com/livestream
-			 * @type string
 			 */
 			stream_url: string;
 			/**
 			 * @description The number of pixels in each dimension that the video camera can display, required when a user enables 1080p. Use a value of `720p` or `1080p`
 			 * @example 720p
-			 * @type string | undefined
 			 */
 			resolution?: string | undefined;
 	  }
@@ -34432,7 +31241,6 @@ export type WebinarLiveStreamStatusUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34464,7 +31272,6 @@ export type WebinarLiveStreamStatusUpdateRequestSettingsCloseCaptionEnumKey =
 
 /**
  * @description Webinar
- * @type object | undefined
  */
 export type WebinarLiveStreamStatusUpdateBody =
 	| {
@@ -34473,19 +31280,16 @@ export type WebinarLiveStreamStatusUpdateBody =
 			 * * `start` - Start a webinar live stream.
 			 * * `stop` - Stop an ongoing webinar live stream.
 			 * @example start
-			 * @type string | undefined
 			 */
 			action?: WebinarLiveStreamStatusUpdateRequestActionEnumKey | undefined;
 			/**
 			 * @description Update the live stream session's settings. **Only** settings for a stopped live stream can be updated.
-			 * @type object | undefined
 			 */
 			settings?:
 				| {
 						/**
 						 * @description Display the name of the active speaker during a live stream.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						active_speaker_name?: boolean | undefined;
 						/**
@@ -34493,7 +31297,6 @@ export type WebinarLiveStreamStatusUpdateBody =
 						 * @minLength 1
 						 * @maxLength 50
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						display_name?: string | undefined;
 						/**
@@ -34503,7 +31306,6 @@ export type WebinarLiveStreamStatusUpdateBody =
 						 * * `off` - Turn off captions.
 						 * @default 'burnt-in'
 						 * @example burnt-in
-						 * @type string | undefined
 						 */
 						close_caption?:
 							| WebinarLiveStreamStatusUpdateRequestSettingsCloseCaptionEnumKey
@@ -34538,26 +31340,22 @@ export type WebinarPanelistsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Webinar panelist.
- * @type object
  */
 export type WebinarPanelistsStatus200 = {
 	/**
 	 * @description List of panelist objects.
-	 * @type array | undefined
 	 */
 	panelists?:
 		| ({
 				/**
 				 * @description Panelist's ID.
 				 * @example Tg2b6GhcQKKbV7nSCbDKug
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
@@ -34566,7 +31364,6 @@ export type WebinarPanelistsStatus200 = {
 				 *
 				 * Format: `email`
 				 * @example jchill@example.com
-				 * @type string | undefined
 				 */
 				email?: string | undefined;
 				/**
@@ -34574,45 +31371,38 @@ export type WebinarPanelistsStatus200 = {
 				 *
 				 * **Note** This value cannot exceed more than 12 Chinese characters.
 				 * @example Jill Chill
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 		  } & {
 				/**
 				 * @description Join URL.
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 		  } & {
 				/**
 				 * @description The virtual background's ID.
 				 * @example xHhPyb8ERMCmiC5njPjFdQ
-				 * @type string | undefined
 				 */
 				virtual_background_id?: string | undefined;
 				/**
 				 * @description The name tag ID to bind.
 				 * @example xHhPyb8ERMCmiC5njPjFdQ
-				 * @type string | undefined
 				 */
 				name_tag_id?: string | undefined;
 				/**
 				 * @description The panelist's name to display in the name tag.
 				 * @example name
-				 * @type string | undefined
 				 */
 				name_tag_name?: string | undefined;
 				/**
 				 * @description The pronouns to display in the name tag.
 				 * @example pronouns
-				 * @type string | undefined
 				 */
 				name_tag_pronouns?: string | undefined;
 				/**
 				 * @description The description for the name tag, such as the person's title.
 				 * @example description
-				 * @type string | undefined
 				 */
 				name_tag_description?: string | undefined;
 		  })[]
@@ -34620,7 +31410,6 @@ export type WebinarPanelistsStatus200 = {
 	/**
 	 * @description Total records.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -34656,7 +31445,6 @@ export type WebinarPanelistCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34665,7 +31453,6 @@ export type WebinarPanelistCreateStatus201 = {
 	/**
 	 * @description Webinar ID.
 	 * @example 95204914252
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -34673,7 +31460,6 @@ export type WebinarPanelistCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2022-03-26T07:30:16Z
-	 * @type string | undefined
 	 */
 	updated_at?: string | undefined;
 };
@@ -34686,13 +31472,11 @@ export type WebinarPanelistCreateStatus429 = unknown;
 
 /**
  * @description Webinar panelist.
- * @type object | undefined
  */
 export type WebinarPanelistCreateBody =
 	| {
 			/**
 			 * @description List of panelist objects.
-			 * @type array | undefined
 			 */
 			panelists?:
 				| ({
@@ -34701,7 +31485,6 @@ export type WebinarPanelistCreateBody =
 						 *
 						 * Format: `email`
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						email?: string | undefined;
 						/**
@@ -34709,38 +31492,32 @@ export type WebinarPanelistCreateBody =
 						 *
 						 * **Note:** This value cannot exceed more than 12 Chinese characters.
 						 * @example Jill Chill
-						 * @type string | undefined
 						 */
 						name?: string | undefined;
 				  } & {
 						/**
 						 * @description The virtual background ID to bind.
 						 * @example xHhPyb8ERMCmiC5njPjFdQ
-						 * @type string | undefined
 						 */
 						virtual_background_id?: string | undefined;
 						/**
 						 * @description The name tag ID to bind.
 						 * @example xHhPyb8ERMCmiC5njPjFdQ
-						 * @type string | undefined
 						 */
 						name_tag_id?: string | undefined;
 						/**
 						 * @description The panelist's name to display in the name tag.
 						 * @example xHhPyb8ERMCmiC5njPjFdQ
-						 * @type string | undefined
 						 */
 						name_tag_name?: string | undefined;
 						/**
 						 * @description The pronouns to display in the name tag.
 						 * @example pronouns
-						 * @type string | undefined
 						 */
 						name_tag_pronouns?: string | undefined;
 						/**
 						 * @description The description for the name tag, such the person's title.
 						 * @example description
-						 * @type string | undefined
 						 */
 						name_tag_description?: string | undefined;
 				  })[]
@@ -34773,7 +31550,6 @@ export type WebinarPanelistsDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34811,13 +31587,11 @@ export type WebinarPanelistDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The panelist's ID or email.
 	 * @example Tg2b6GhcQKKbV7nSCbDKug
-	 * @type string
 	 */
 	panelistId: string;
 };
@@ -34855,7 +31629,6 @@ export type WebinarPollsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -34866,7 +31639,6 @@ export type WebinarPollsQuery = {
 	 * * `true` &mdash; Query for polls with the **Anonymous** option enabled.
 	 * * `false` &mdash; Do not query for polls with the **Anonymous** option enabled.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 };
@@ -34931,19 +31703,16 @@ export type WebinarPollsStatus200PollsQuestionsTypeEnumKey =
 
 /**
  * @description The poll List.
- * @type object
  */
 export type WebinarPollsStatus200 = {
 	/**
 	 * @description An array of polls.
-	 * @type array | undefined
 	 */
 	polls?:
 		| ({
 				/**
 				 * @description The poll ID.
 				 * @example QalIoKWLTJehBJ8e1xRrbQ
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
@@ -34954,7 +31723,6 @@ export type WebinarPollsStatus200 = {
 				 * `sharing` - Sharing poll results
 				 * `deactivated` - Poll deactivated
 				 * @example notstart
-				 * @type string | undefined
 				 */
 				status?: WebinarPollsStatus200PollsStatusEnumKey | undefined;
 		  } & {
@@ -34964,7 +31732,6 @@ export type WebinarPollsStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				anonymous?: boolean | undefined;
 				/**
@@ -34975,12 +31742,10 @@ export type WebinarPollsStatus200 = {
 				 *
 				 *  This value defaults to `1`.
 				 * @example 2
-				 * @type number | undefined
 				 */
 				poll_type?: WebinarPollsStatus200PollsPollTypeEnumKey | undefined;
 				/**
 				 * @description The information about the poll's questions.
-				 * @type array | undefined
 				 */
 				questions?:
 					| {
@@ -34989,14 +31754,12 @@ export type WebinarPollsStatus200 = {
 							 * * For `short_answer` polls, a maximum of 500 characters.
 							 * * For `long_answer` polls, a maximum of 2,000 characters.
 							 * @example 200
-							 * @type integer | undefined
 							 */
 							answer_max_character?: number | undefined;
 							/**
 							 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 							 * @minimum 1
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							answer_min_character?: number | undefined;
 							/**
@@ -35009,7 +31772,6 @@ export type WebinarPollsStatus200 = {
 							 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							answer_required?: boolean | undefined;
 							/**
@@ -35018,7 +31780,6 @@ export type WebinarPollsStatus200 = {
 							 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 							 * * For `matching` polls, you can only provide a maximum of 16 answers.
 							 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-							 * @type array | undefined
 							 */
 							answers?: string[] | undefined;
 							/**
@@ -35029,7 +31790,6 @@ export type WebinarPollsStatus200 = {
 							 * This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							case_sensitive?: boolean | undefined;
 							/**
@@ -35038,26 +31798,22 @@ export type WebinarPollsStatus200 = {
 							 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 							 * @maxLength 1024
 							 * @example How useful was this meeting?
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
 							 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-							 * @type array | undefined
 							 */
 							prompts?:
 								| {
 										/**
 										 * @description The question prompt's title.
 										 * @example How are you?
-										 * @type string | undefined
 										 */
 										prompt_question?: string | undefined;
 										/**
 										 * @description The question prompt's correct answers:
 										 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 										 * * For `rank_order` polls, you can only provide one correct answer.
-										 * @type array | undefined
 										 */
 										prompt_right_answers?: string[] | undefined;
 								  }[]
@@ -35067,7 +31823,6 @@ export type WebinarPollsStatus200 = {
 							 *
 							 * This field only applies to the `rating_scale` poll.
 							 * @example Extremely Likely
-							 * @type string | undefined
 							 */
 							rating_max_label?: string | undefined;
 							/**
@@ -35076,7 +31831,6 @@ export type WebinarPollsStatus200 = {
 							 * This field only applies to the `rating_scale` poll.
 							 * @maximum 10
 							 * @example 4
-							 * @type integer | undefined
 							 */
 							rating_max_value?: number | undefined;
 							/**
@@ -35084,7 +31838,6 @@ export type WebinarPollsStatus200 = {
 							 *
 							 * This field only applies to the `rating_scale` poll.
 							 * @example Not likely
-							 * @type string | undefined
 							 */
 							rating_min_label?: string | undefined;
 							/**
@@ -35093,14 +31846,12 @@ export type WebinarPollsStatus200 = {
 							 * This field only applies to the `rating_scale` poll.
 							 * @minimum 0
 							 * @example 0
-							 * @type integer | undefined
 							 */
 							rating_min_value?: number | undefined;
 							/**
 							 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 							 *
 							 *  For `single` and `matching` polls, this field only accepts one answer.
-							 * @type array | undefined
 							 */
 							right_answers?: string[] | undefined;
 							/**
@@ -35111,7 +31862,6 @@ export type WebinarPollsStatus200 = {
 							 * This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							show_as_dropdown?: boolean | undefined;
 							/**
@@ -35125,7 +31875,6 @@ export type WebinarPollsStatus200 = {
 							 * * `fill_in_the_blank` &mdash; Fill in the blank.
 							 * * `rating_scale` &mdash; Rating scale.
 							 * @example single
-							 * @type string | undefined
 							 */
 							type?: WebinarPollsStatus200PollsQuestionsTypeEnumKey | undefined;
 					  }[]
@@ -35134,7 +31883,6 @@ export type WebinarPollsStatus200 = {
 				 * @description The poll's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 		  })[]
@@ -35142,7 +31890,6 @@ export type WebinarPollsStatus200 = {
 	/**
 	 * @description The number of all records available across pages.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 };
@@ -35178,7 +31925,6 @@ export type WebinarPollCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -35256,7 +32002,6 @@ export type WebinarPollCreateStatus201 = {
 	/**
 	 * @description The webinar poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -35266,7 +32011,6 @@ export type WebinarPollCreateStatus201 = {
 	 *  `ended` - Poll ended
 	 *  `sharing` - Sharing poll results
 	 * @example notstart
-	 * @type string | undefined
 	 */
 	status?: WebinarPollCreateStatus201StatusEnumKey | undefined;
 } & {
@@ -35276,7 +32020,6 @@ export type WebinarPollCreateStatus201 = {
 	 * This value defaults to `false`.
 	 * @default false
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 	/**
@@ -35287,12 +32030,10 @@ export type WebinarPollCreateStatus201 = {
 	 *
 	 *  This value defaults to `1`.
 	 * @example 2
-	 * @type number | undefined
 	 */
 	poll_type?: WebinarPollCreateStatus201PollTypeEnumKey | undefined;
 	/**
 	 * @description The information about the poll's questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -35301,14 +32042,12 @@ export type WebinarPollCreateStatus201 = {
 				 * * For `short_answer` polls, a maximum of 500 characters.
 				 * * For `long_answer` polls, a maximum of 2,000 characters.
 				 * @example 200
-				 * @type integer | undefined
 				 */
 				answer_max_character?: number | undefined;
 				/**
 				 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 				 * @minimum 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				answer_min_character?: number | undefined;
 				/**
@@ -35321,7 +32060,6 @@ export type WebinarPollCreateStatus201 = {
 				 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				answer_required?: boolean | undefined;
 				/**
@@ -35330,7 +32068,6 @@ export type WebinarPollCreateStatus201 = {
 				 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 				 * * For `matching` polls, you can only provide a maximum of 16 answers.
 				 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
@@ -35341,7 +32078,6 @@ export type WebinarPollCreateStatus201 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				case_sensitive?: boolean | undefined;
 				/**
@@ -35350,26 +32086,22 @@ export type WebinarPollCreateStatus201 = {
 				 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 				 * @maxLength 1024
 				 * @example How useful was this meeting?
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-				 * @type array | undefined
 				 */
 				prompts?:
 					| {
 							/**
 							 * @description The question prompt's title.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							prompt_question?: string | undefined;
 							/**
 							 * @description The question prompt's correct answers:
 							 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 							 * * For `rank_order` polls, you can only provide one correct answer.
-							 * @type array | undefined
 							 */
 							prompt_right_answers?: string[] | undefined;
 					  }[]
@@ -35379,7 +32111,6 @@ export type WebinarPollCreateStatus201 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Extremely Likely
-				 * @type string | undefined
 				 */
 				rating_max_label?: string | undefined;
 				/**
@@ -35388,7 +32119,6 @@ export type WebinarPollCreateStatus201 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @maximum 10
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				rating_max_value?: number | undefined;
 				/**
@@ -35396,7 +32126,6 @@ export type WebinarPollCreateStatus201 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Not likely
-				 * @type string | undefined
 				 */
 				rating_min_label?: string | undefined;
 				/**
@@ -35405,14 +32134,12 @@ export type WebinarPollCreateStatus201 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @minimum 0
 				 * @example 0
-				 * @type integer | undefined
 				 */
 				rating_min_value?: number | undefined;
 				/**
 				 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 				 *
 				 *  For `single` and `matching` polls, this field only accepts one answer.
-				 * @type array | undefined
 				 */
 				right_answers?: string[] | undefined;
 				/**
@@ -35423,7 +32150,6 @@ export type WebinarPollCreateStatus201 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_as_dropdown?: boolean | undefined;
 				/**
@@ -35437,7 +32163,6 @@ export type WebinarPollCreateStatus201 = {
 				 * * `fill_in_the_blank` - Fill in the blank.
 				 * * `rating_scale` - Rating scale.
 				 * @example single
-				 * @type string | undefined
 				 */
 				type?: WebinarPollCreateStatus201QuestionsTypeEnumKey | undefined;
 		  }[]
@@ -35446,7 +32171,6 @@ export type WebinarPollCreateStatus201 = {
 	 * @description The poll's title, up to 64 characters.
 	 * @maxLength 64
 	 * @example Learn something new
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 };
@@ -35506,7 +32230,6 @@ export type WebinarPollCreateRequestQuestionsTypeEnumKey =
 
 /**
  * @description The Webinar poll object.
- * @type object | undefined
  */
 export type WebinarPollCreateBody =
 	| {
@@ -35516,7 +32239,6 @@ export type WebinarPollCreateBody =
 			 * This value defaults to `false`.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			anonymous?: boolean | undefined;
 			/**
@@ -35527,12 +32249,10 @@ export type WebinarPollCreateBody =
 			 *
 			 *  This value defaults to `1`.
 			 * @example 2
-			 * @type number | undefined
 			 */
 			poll_type?: WebinarPollCreateRequestPollTypeEnumKey | undefined;
 			/**
 			 * @description The information about the poll's questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
@@ -35541,14 +32261,12 @@ export type WebinarPollCreateBody =
 						 * * For `short_answer` polls, a maximum of 500 characters.
 						 * * For `long_answer` polls, a maximum of 2,000 characters.
 						 * @example 200
-						 * @type integer | undefined
 						 */
 						answer_max_character?: number | undefined;
 						/**
 						 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 						 * @minimum 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						answer_min_character?: number | undefined;
 						/**
@@ -35561,7 +32279,6 @@ export type WebinarPollCreateBody =
 						 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						answer_required?: boolean | undefined;
 						/**
@@ -35570,7 +32287,6 @@ export type WebinarPollCreateBody =
 						 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 						 * * For `matching` polls, you can only provide a maximum of 16 answers.
 						 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
@@ -35581,7 +32297,6 @@ export type WebinarPollCreateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						case_sensitive?: boolean | undefined;
 						/**
@@ -35590,26 +32305,22 @@ export type WebinarPollCreateBody =
 						 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 						 * @maxLength 1024
 						 * @example How useful was this meeting?
-						 * @type string | undefined
 						 */
 						name?: string | undefined;
 						/**
 						 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-						 * @type array | undefined
 						 */
 						prompts?:
 							| {
 									/**
 									 * @description The question prompt's title.
 									 * @example How are you?
-									 * @type string | undefined
 									 */
 									prompt_question?: string | undefined;
 									/**
 									 * @description The question prompt's correct answers:
 									 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 									 * * For `rank_order` polls, you can only provide one correct answer.
-									 * @type array | undefined
 									 */
 									prompt_right_answers?: string[] | undefined;
 							  }[]
@@ -35619,7 +32330,6 @@ export type WebinarPollCreateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Extremely Likely
-						 * @type string | undefined
 						 */
 						rating_max_label?: string | undefined;
 						/**
@@ -35628,7 +32338,6 @@ export type WebinarPollCreateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @maximum 10
 						 * @example 4
-						 * @type integer | undefined
 						 */
 						rating_max_value?: number | undefined;
 						/**
@@ -35636,7 +32345,6 @@ export type WebinarPollCreateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Not likely
-						 * @type string | undefined
 						 */
 						rating_min_label?: string | undefined;
 						/**
@@ -35645,14 +32353,12 @@ export type WebinarPollCreateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @minimum 0
 						 * @example 0
-						 * @type integer | undefined
 						 */
 						rating_min_value?: number | undefined;
 						/**
 						 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 						 *
 						 *  For `single` and `matching` polls, this field only accepts one answer.
-						 * @type array | undefined
 						 */
 						right_answers?: string[] | undefined;
 						/**
@@ -35663,7 +32369,6 @@ export type WebinarPollCreateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_as_dropdown?: boolean | undefined;
 						/**
@@ -35677,7 +32382,6 @@ export type WebinarPollCreateBody =
 						 * * `fill_in_the_blank` - Fill in the blank.
 						 * * `rating_scale` - Rating scale.
 						 * @example single
-						 * @type string | undefined
 						 */
 						type?: WebinarPollCreateRequestQuestionsTypeEnumKey | undefined;
 				  }[]
@@ -35686,7 +32390,6 @@ export type WebinarPollCreateBody =
 			 * @description The poll's title, up to 64 characters.
 			 * @maxLength 64
 			 * @example Learn something new
-			 * @type string | undefined
 			 */
 			title?: string | undefined;
 	  }
@@ -35717,13 +32420,11 @@ export type WebinarPollGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -35790,7 +32491,6 @@ export type WebinarPollGetStatus200 = {
 	/**
 	 * @description The webinar poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
@@ -35801,7 +32501,6 @@ export type WebinarPollGetStatus200 = {
 	 * `sharing` - Sharing poll results
 	 * `deactivated` - Poll deactivated
 	 * @example notstart
-	 * @type string | undefined
 	 */
 	status?: WebinarPollGetStatus200StatusEnumKey | undefined;
 } & {
@@ -35811,7 +32510,6 @@ export type WebinarPollGetStatus200 = {
 	 * This value defaults to `false`.
 	 * @default false
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	anonymous?: boolean | undefined;
 	/**
@@ -35822,12 +32520,10 @@ export type WebinarPollGetStatus200 = {
 	 *
 	 *  This value defaults to `1`.
 	 * @example 2
-	 * @type number | undefined
 	 */
 	poll_type?: WebinarPollGetStatus200PollTypeEnumKey | undefined;
 	/**
 	 * @description The information about the poll's questions.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
@@ -35836,14 +32532,12 @@ export type WebinarPollGetStatus200 = {
 				 * * For `short_answer` polls, a maximum of 500 characters.
 				 * * For `long_answer` polls, a maximum of 2,000 characters.
 				 * @example 200
-				 * @type integer | undefined
 				 */
 				answer_max_character?: number | undefined;
 				/**
 				 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 				 * @minimum 1
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				answer_min_character?: number | undefined;
 				/**
@@ -35856,7 +32550,6 @@ export type WebinarPollGetStatus200 = {
 				 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				answer_required?: boolean | undefined;
 				/**
@@ -35865,7 +32558,6 @@ export type WebinarPollGetStatus200 = {
 				 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 				 * * For `matching` polls, you can only provide a maximum of 16 answers.
 				 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
@@ -35876,7 +32568,6 @@ export type WebinarPollGetStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				case_sensitive?: boolean | undefined;
 				/**
@@ -35885,26 +32576,22 @@ export type WebinarPollGetStatus200 = {
 				 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 				 * @maxLength 1024
 				 * @example How useful was this meeting?
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-				 * @type array | undefined
 				 */
 				prompts?:
 					| {
 							/**
 							 * @description The question prompt's title.
 							 * @example How are you?
-							 * @type string | undefined
 							 */
 							prompt_question?: string | undefined;
 							/**
 							 * @description The question prompt's correct answers:
 							 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 							 * * For `rank_order` polls, you can only provide one correct answer.
-							 * @type array | undefined
 							 */
 							prompt_right_answers?: string[] | undefined;
 					  }[]
@@ -35914,7 +32601,6 @@ export type WebinarPollGetStatus200 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Extremely Likely
-				 * @type string | undefined
 				 */
 				rating_max_label?: string | undefined;
 				/**
@@ -35923,7 +32609,6 @@ export type WebinarPollGetStatus200 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @maximum 10
 				 * @example 4
-				 * @type integer | undefined
 				 */
 				rating_max_value?: number | undefined;
 				/**
@@ -35931,7 +32616,6 @@ export type WebinarPollGetStatus200 = {
 				 *
 				 * This field only applies to the `rating_scale` poll.
 				 * @example Not likely
-				 * @type string | undefined
 				 */
 				rating_min_label?: string | undefined;
 				/**
@@ -35940,14 +32624,12 @@ export type WebinarPollGetStatus200 = {
 				 * This field only applies to the `rating_scale` poll.
 				 * @minimum 0
 				 * @example 0
-				 * @type integer | undefined
 				 */
 				rating_min_value?: number | undefined;
 				/**
 				 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 				 *
 				 *  For `single` and `matching` polls, this field only accepts one answer.
-				 * @type array | undefined
 				 */
 				right_answers?: string[] | undefined;
 				/**
@@ -35958,7 +32640,6 @@ export type WebinarPollGetStatus200 = {
 				 * This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_as_dropdown?: boolean | undefined;
 				/**
@@ -35972,7 +32653,6 @@ export type WebinarPollGetStatus200 = {
 				 * * `fill_in_the_blank` &mdash; Fill in the blank.
 				 * * `rating_scale` &mdash; Rating scale.
 				 * @example single
-				 * @type string | undefined
 				 */
 				type?: WebinarPollGetStatus200QuestionsTypeEnumKey | undefined;
 		  }[]
@@ -35981,7 +32661,6 @@ export type WebinarPollGetStatus200 = {
 	 * @description The poll's title, up to 64 characters.
 	 * @maxLength 64
 	 * @example Learn something new
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 };
@@ -36017,13 +32696,11 @@ export type WebinarPollUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The poll ID.
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -36085,7 +32762,6 @@ export type WebinarPollUpdateRequestQuestionsTypeEnumKey =
 
 /**
  * @description The webinar poll.
- * @type object | undefined
  */
 export type WebinarPollUpdateBody =
 	| {
@@ -36095,7 +32771,6 @@ export type WebinarPollUpdateBody =
 			 * This value defaults to `false`.
 			 * @default false
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			anonymous?: boolean | undefined;
 			/**
@@ -36106,12 +32781,10 @@ export type WebinarPollUpdateBody =
 			 *
 			 *  This value defaults to `1`.
 			 * @example 2
-			 * @type number | undefined
 			 */
 			poll_type?: WebinarPollUpdateRequestPollTypeEnumKey | undefined;
 			/**
 			 * @description The information about the poll's questions.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
@@ -36120,14 +32793,12 @@ export type WebinarPollUpdateBody =
 						 * * For `short_answer` polls, a maximum of 500 characters.
 						 * * For `long_answer` polls, a maximum of 2,000 characters.
 						 * @example 200
-						 * @type integer | undefined
 						 */
 						answer_max_character?: number | undefined;
 						/**
 						 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` polls. You must provide at least a **one** character minimum value.
 						 * @minimum 1
 						 * @example 1
-						 * @type integer | undefined
 						 */
 						answer_min_character?: number | undefined;
 						/**
@@ -36140,7 +32811,6 @@ export type WebinarPollUpdateBody =
 						 * * When the poll's `type` value is the `2` (Advanced Poll) or `3` (Quiz) values, this value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						answer_required?: boolean | undefined;
 						/**
@@ -36149,7 +32819,6 @@ export type WebinarPollUpdateBody =
 						 * * For `single` and `multiple` polls, you can only provide a maximum of 10 answers.
 						 * * For `matching` polls, you can only provide a maximum of 16 answers.
 						 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
@@ -36160,7 +32829,6 @@ export type WebinarPollUpdateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						case_sensitive?: boolean | undefined;
 						/**
@@ -36169,26 +32837,22 @@ export type WebinarPollUpdateBody =
 						 * For `fill_in_the_blank` polls, this field is the poll's question. For each value that the user must fill in, ensure that there are the same number of `right_answers` values.
 						 * @maxLength 1024
 						 * @example How useful was this meeting?
-						 * @type string | undefined
 						 */
 						name?: string | undefined;
 						/**
 						 * @description The information about the prompt questions. This field only applies to `matching` and `rank_order` polls. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-						 * @type array | undefined
 						 */
 						prompts?:
 							| {
 									/**
 									 * @description The question prompt's title.
 									 * @example How are you?
-									 * @type string | undefined
 									 */
 									prompt_question?: string | undefined;
 									/**
 									 * @description The question prompt's correct answers:
 									 * * For `matching` polls, you must provide a minimum of two correct answers, up to a maximum of 10 correct answers.
 									 * * For `rank_order` polls, you can only provide one correct answer.
-									 * @type array | undefined
 									 */
 									prompt_right_answers?: string[] | undefined;
 							  }[]
@@ -36198,7 +32862,6 @@ export type WebinarPollUpdateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Extremely Likely
-						 * @type string | undefined
 						 */
 						rating_max_label?: string | undefined;
 						/**
@@ -36207,7 +32870,6 @@ export type WebinarPollUpdateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @maximum 10
 						 * @example 4
-						 * @type integer | undefined
 						 */
 						rating_max_value?: number | undefined;
 						/**
@@ -36215,7 +32877,6 @@ export type WebinarPollUpdateBody =
 						 *
 						 * This field only applies to the `rating_scale` poll.
 						 * @example Not likely
-						 * @type string | undefined
 						 */
 						rating_min_label?: string | undefined;
 						/**
@@ -36224,14 +32885,12 @@ export type WebinarPollUpdateBody =
 						 * This field only applies to the `rating_scale` poll.
 						 * @minimum 0
 						 * @example 0
-						 * @type integer | undefined
 						 */
 						rating_min_value?: number | undefined;
 						/**
 						 * @description The poll question's correct answer(s). This field is **required** if the poll's `type` value is `3` (Quiz).
 						 *
 						 *  For `single` and `matching` polls, this field only accepts one answer.
-						 * @type array | undefined
 						 */
 						right_answers?: string[] | undefined;
 						/**
@@ -36242,7 +32901,6 @@ export type WebinarPollUpdateBody =
 						 * This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_as_dropdown?: boolean | undefined;
 						/**
@@ -36256,7 +32914,6 @@ export type WebinarPollUpdateBody =
 						 * * `fill_in_the_blank` &mdash; Fill in the blank.
 						 * * `rating_scale` &mdash; Rating scale.
 						 * @example single
-						 * @type string | undefined
 						 */
 						type?: WebinarPollUpdateRequestQuestionsTypeEnumKey | undefined;
 				  }[]
@@ -36265,7 +32922,6 @@ export type WebinarPollUpdateBody =
 			 * @description The poll's title, up to 64 characters.
 			 * @maxLength 64
 			 * @example Learn something new
-			 * @type string | undefined
 			 */
 			title?: string | undefined;
 	  }
@@ -36296,13 +32952,11 @@ export type WebinarPollDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The poll ID
 	 * @example QalIoKWLTJehBJ8e1xRrbQ
-	 * @type string
 	 */
 	pollId: string;
 };
@@ -36340,25 +32994,23 @@ export type WebinarRegistrantsPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
-export const webinarRegistrantsStatus = {
+export const webinarRegistrantsStatusEnum = {
 	pending: "pending",
 	approved: "approved",
 	denied: "denied",
 } as const;
 
-export type WebinarRegistrantsStatusKey =
-	(typeof webinarRegistrantsStatus)[keyof typeof webinarRegistrantsStatus];
+export type WebinarRegistrantsStatusEnumKey =
+	(typeof webinarRegistrantsStatusEnum)[keyof typeof webinarRegistrantsStatusEnum];
 
 export type WebinarRegistrantsQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 	/**
@@ -36368,13 +33020,11 @@ export type WebinarRegistrantsQuery = {
 	 * * `denied` - The registration is denied.
 	 * @default 'approved'
 	 * @example pending
-	 * @type string | undefined
 	 */
-	status?: WebinarRegistrantsStatusKey | undefined;
+	status?: WebinarRegistrantsStatusEnumKey | undefined;
 	/**
 	 * @description The tracking source ID for the registrants. Useful if you share the webinar registration page in multiple locations. See [Creating source tracking links for webinar registration](https://support.zoom.us/hc/en-us/articles/360000315683-Creating-source-tracking-links-for-webinar-registration) for details.
 	 * @example 5516482804110
-	 * @type string | undefined
 	 */
 	tracking_source_id?: string | undefined;
 	/**
@@ -36382,20 +33032,17 @@ export type WebinarRegistrantsQuery = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description **Deprecated** This field will be deprecated. We will no longer support this field in a future release. Instead, use the `next_page_token` for pagination.
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 };
@@ -36455,13 +33102,11 @@ export type WebinarRegistrantsStatus200 = {
 	/**
 	 * @description Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes.
 	 * @example w7587w4eiyfsudgf
-	 * @type string | undefined
 	 */
 	next_page_token?: string | undefined;
 	/**
 	 * @description The number of pages returned for the request made.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_count?: number | undefined;
 	/**
@@ -36469,7 +33114,6 @@ export type WebinarRegistrantsStatus200 = {
 	 * @deprecated
 	 * @default 1
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	page_number?: number | undefined;
 	/**
@@ -36477,70 +33121,59 @@ export type WebinarRegistrantsStatus200 = {
 	 * @maximum 300
 	 * @default 30
 	 * @example 30
-	 * @type integer | undefined
 	 */
 	page_size?: number | undefined;
 	/**
 	 * @description The total number of all the records available across pages.
 	 * @example 20
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 } & {
 	/**
 	 * @description List of registrant objects.
-	 * @type array | undefined
 	 */
 	registrants?:
 		| ({
 				/**
 				 * @description Registrant ID.
 				 * @example 9tboDiHUQAeOnbmudzWa5g
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 		  } & {
 				/**
 				 * @description The registrant's address.
 				 * @example 1800 Amphibious Blvd.
-				 * @type string | undefined
 				 */
 				address?: string | undefined;
 				/**
 				 * @description The registrant's city.
 				 * @example Mountain View
-				 * @type string | undefined
 				 */
 				city?: string | undefined;
 				/**
 				 * @description The registrant's questions and comments.
 				 * @example Looking forward to the discussion.
-				 * @type string | undefined
 				 */
 				comments?: string | undefined;
 				/**
 				 * @description The registrant's two-letter ISO [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 				 * @example US
-				 * @type string | undefined
 				 */
 				country?: string | undefined;
 				/**
 				 * @description Information about custom questions.
-				 * @type array | undefined
 				 */
 				custom_questions?:
 					| {
 							/**
 							 * @description The title of the custom question.
 							 * @example What do you hope to learn from this?
-							 * @type string | undefined
 							 */
 							title?: string | undefined;
 							/**
 							 * @description The custom question's response value. This has a limit of 128 characters.
 							 * @maxLength 128
 							 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-							 * @type string | undefined
 							 */
 							value?: string | undefined;
 					  }[]
@@ -36551,33 +33184,28 @@ export type WebinarRegistrantsStatus200 = {
 				 * Format: `email`
 				 * @maxLength 128
 				 * @example jchill@example.com
-				 * @type string
 				 */
 				email: string;
 				/**
 				 * @description The registrant's first name.
 				 * @maxLength 64
 				 * @example Jill
-				 * @type string
 				 */
 				first_name: string;
 				/**
 				 * @description The registrant's industry.
 				 * @example Food
-				 * @type string | undefined
 				 */
 				industry?: string | undefined;
 				/**
 				 * @description The registrant's job title.
 				 * @example Chef
-				 * @type string | undefined
 				 */
 				job_title?: string | undefined;
 				/**
 				 * @description The registrant's last name.
 				 * @maxLength 64
 				 * @example Chill
-				 * @type string | undefined
 				 */
 				last_name?: string | undefined;
 				/**
@@ -36592,19 +33220,16 @@ export type WebinarRegistrantsStatus200 = {
 				 * * `5,001-10,000`
 				 * * `More than 10,000`
 				 * @example 1-20
-				 * @type string | undefined
 				 */
 				no_of_employees?: WebinarRegistrantsStatus200RegistrantsNoOfEmployeesEnumKey | undefined;
 				/**
 				 * @description The registrant's organization.
 				 * @example Cooking Org
-				 * @type string | undefined
 				 */
 				org?: string | undefined;
 				/**
 				 * @description The registrant's phone number.
 				 * @example 5550100
-				 * @type string | undefined
 				 */
 				phone?: string | undefined;
 				/**
@@ -36615,7 +33240,6 @@ export type WebinarRegistrantsStatus200 = {
 				 * * `More than 6 months.`
 				 * * `No timeframe.`
 				 * @example 1-3 months
-				 * @type string | undefined
 				 */
 				purchasing_time_frame?:
 					| WebinarRegistrantsStatus200RegistrantsPurchasingTimeFrameEnumKey
@@ -36627,7 +33251,6 @@ export type WebinarRegistrantsStatus200 = {
 				 * * `Influencer.`
 				 * * `Not involved.`
 				 * @example Influencer
-				 * @type string | undefined
 				 */
 				role_in_purchase_process?:
 					| WebinarRegistrantsStatus200RegistrantsRoleInPurchaseProcessEnumKey
@@ -36635,7 +33258,6 @@ export type WebinarRegistrantsStatus200 = {
 				/**
 				 * @description The registrant's state or province.
 				 * @example CA
-				 * @type string | undefined
 				 */
 				state?: string | undefined;
 				/**
@@ -36644,13 +33266,11 @@ export type WebinarRegistrantsStatus200 = {
 				 * * `denied` - Registrant is denied.
 				 * * `pending` - Registrant is waiting for approval.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: WebinarRegistrantsStatus200RegistrantsStatusEnumKey | undefined;
 				/**
 				 * @description The registrant's ZIP or postal code.
 				 * @example 94045
-				 * @type string | undefined
 				 */
 				zip?: string | undefined;
 		  } & {
@@ -36659,7 +33279,6 @@ export type WebinarRegistrantsStatus200 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-22T05:59:09Z
-				 * @type string | undefined
 				 */
 				create_time?: string | undefined;
 				/**
@@ -36667,7 +33286,6 @@ export type WebinarRegistrantsStatus200 = {
 				 *
 				 * Format: `string`
 				 * @example https://example.com/j/11111
-				 * @type string | undefined
 				 */
 				join_url?: string | undefined;
 				/**
@@ -36676,7 +33294,6 @@ export type WebinarRegistrantsStatus200 = {
 				 *   `pending` -  The registration is still pending.
 				 *   `denied` - User has been denied from joining the webinar.
 				 * @example approved
-				 * @type string | undefined
 				 */
 				status?: string | undefined;
 		  })[]
@@ -36714,7 +33331,6 @@ export type WebinarRegistrantCreatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -36723,7 +33339,6 @@ export type WebinarRegistrantCreateQuery = {
 	/**
 	 * @description A comma-separated list of webinar occurrence IDs. Get this value with the [Get a webinar](/docs/api/rest/reference/zoom-api/methods/#operation/webinar) API. Make sure the `registration_type` is 3 if updating multiple occurrences with this API.
 	 * @example 1648538280000
-	 * @type string | undefined
 	 */
 	occurrence_ids?: string | undefined;
 };
@@ -36742,19 +33357,16 @@ export type WebinarRegistrantCreateStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 92674392836
-	 * @type integer | undefined
 	 */
 	id?: number | undefined;
 	/**
 	 * @description The URL the registrant can use to join the webinar.
 	 * @example https://example.com/j/22222
-	 * @type string | undefined
 	 */
 	join_url?: string | undefined;
 	/**
 	 * @description The registrant's ID.
 	 * @example fdgsfh2ey82fuh
-	 * @type string | undefined
 	 */
 	registrant_id?: string | undefined;
 	/**
@@ -36762,14 +33374,12 @@ export type WebinarRegistrantCreateStatus201 = {
 	 *
 	 * Format: `date-time`
 	 * @example 2021-07-13T21:44:51Z
-	 * @type string | undefined
 	 */
 	start_time?: string | undefined;
 	/**
 	 * @description The webinar's topic.
 	 * @maxLength 200
 	 * @example My Webinar
-	 * @type string | undefined
 	 */
 	topic?: string | undefined;
 	/**
@@ -36777,31 +33387,26 @@ export type WebinarRegistrantCreateStatus201 = {
 	 * * `approved` — The registrant is approved and can access the webinar or on-demand recording.
 	 * * `pending` — The registrant is waiting for host approval.
 	 * @example approved
-	 * @type string | undefined
 	 */
 	status?: WebinarRegistrantCreateStatus201StatusEnumKey | undefined;
 	/**
 	 * @description The recording share URL. Only returned for ended on-demand webinars when the registrant is approved. Not returned when the status is `pending`.
 	 * @example https://zoom.us/rec/share/_tAT_GxAx3F4pyo7g6aZiLuwmcmJZFQ3G3xSBqLgEQ-T_SAXn1N_ANFuKDwidYFf.E5fr6UgzTYx_OF4N
-	 * @type string | undefined
 	 */
 	share_url?: string | undefined;
 	/**
 	 * @description Array of occurrence objects.
-	 * @type array | undefined
 	 */
 	occurrences?:
 		| {
 				/**
 				 * @description Duration.
 				 * @example 60
-				 * @type integer | undefined
 				 */
 				duration?: number | undefined;
 				/**
 				 * @description Occurrence ID: Unique identifier that identifies an occurrence of a recurring webinar. [Recurring webinars](https://support.zoom.us/hc/en-us/articles/216354763-How-to-Schedule-A-Recurring-Webinar) can have a maximum of 50 occurrences.
 				 * @example 1648194360000
-				 * @type string | undefined
 				 */
 				occurrence_id?: string | undefined;
 				/**
@@ -36809,13 +33414,11 @@ export type WebinarRegistrantCreateStatus201 = {
 				 *
 				 * Format: `date-time`
 				 * @example 2022-03-25T07:46:00Z
-				 * @type string | undefined
 				 */
 				start_time?: string | undefined;
 				/**
 				 * @description Occurrence status.
 				 * @example available
-				 * @type string | undefined
 				 */
 				status?: string | undefined;
 		  }[]
@@ -36888,7 +33491,6 @@ export type WebinarRegistrantCreateRequestLanguageEnumKey =
 
 /**
  * @description Information about the webinar registrant.
- * @type object | undefined
  */
 export type WebinarRegistrantCreateBody =
 	| {
@@ -36896,14 +33498,12 @@ export type WebinarRegistrantCreateBody =
 			 * @description The registrant's first name.
 			 * @maxLength 64
 			 * @example Jill
-			 * @type string
 			 */
 			first_name: string;
 			/**
 			 * @description The registrant's last name.
 			 * @maxLength 64
 			 * @example Chill
-			 * @type string | undefined
 			 */
 			last_name?: string | undefined;
 			/**
@@ -36912,68 +33512,57 @@ export type WebinarRegistrantCreateBody =
 			 * Format: `email`
 			 * @maxLength 128
 			 * @example jchill@example.com
-			 * @type string
 			 */
 			email: string;
 			/**
 			 * @description The registrant's address.
 			 * @example 1800 Amphibious Blvd.
-			 * @type string | undefined
 			 */
 			address?: string | undefined;
 			/**
 			 * @description The registrant's city.
 			 * @example Mountain View
-			 * @type string | undefined
 			 */
 			city?: string | undefined;
 			/**
 			 * @description The registrant's state or province.
 			 * @example CA
-			 * @type string | undefined
 			 */
 			state?: string | undefined;
 			/**
 			 * @description The registrant's ZIP or postal code.
 			 * @example 94045
-			 * @type string | undefined
 			 */
 			zip?: string | undefined;
 			/**
 			 * @description The registrant's two-letter [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 			 * @example US
-			 * @type string | undefined
 			 */
 			country?: string | undefined;
 			/**
 			 * @description The registrant's phone number.
 			 * @example 5550100
-			 * @type string | undefined
 			 */
 			phone?: string | undefined;
 			/**
 			 * @description The registrant's questions and comments.
 			 * @example Looking forward to the discussion.
-			 * @type string | undefined
 			 */
 			comments?: string | undefined;
 			/**
 			 * @description Information about custom questions.
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description The custom question's title.
 						 * @example What do you hope to learn from this?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The custom question's response value. This has a limit of 128 characters.
 						 * @maxLength 128
 						 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-						 * @type string | undefined
 						 */
 						value?: string | undefined;
 				  }[]
@@ -36981,13 +33570,11 @@ export type WebinarRegistrantCreateBody =
 			/**
 			 * @description The registrant's industry.
 			 * @example Food
-			 * @type string | undefined
 			 */
 			industry?: string | undefined;
 			/**
 			 * @description The registrant's job title.
 			 * @example Chef
-			 * @type string | undefined
 			 */
 			job_title?: string | undefined;
 			/**
@@ -37001,13 +33588,11 @@ export type WebinarRegistrantCreateBody =
 			 * * `5,001-10,000`
 			 * * `More than 10,000`
 			 * @example 1-20
-			 * @type string | undefined
 			 */
 			no_of_employees?: WebinarRegistrantCreateRequestNoOfEmployeesEnumKey | undefined;
 			/**
 			 * @description The registrant's organization.
 			 * @example Cooking Org
-			 * @type string | undefined
 			 */
 			org?: string | undefined;
 			/**
@@ -37018,7 +33603,6 @@ export type WebinarRegistrantCreateBody =
 			 * * `More than 6 months`
 			 * * `No timeframe`
 			 * @example 1-3 months
-			 * @type string | undefined
 			 */
 			purchasing_time_frame?: WebinarRegistrantCreateRequestPurchasingTimeFrameEnumKey | undefined;
 			/**
@@ -37028,7 +33612,6 @@ export type WebinarRegistrantCreateBody =
 			 * * `Influencer`
 			 * * `Not involved`
 			 * @example Influencer
-			 * @type string | undefined
 			 */
 			role_in_purchase_process?:
 				| WebinarRegistrantCreateRequestRoleInPurchaseProcessEnumKey
@@ -37055,13 +33638,11 @@ export type WebinarRegistrantCreateBody =
 			 * * `pl-PL` - Polish
 			 * * `Tr-TR` - Turkish
 			 * @example en-US
-			 * @type string | undefined
 			 */
 			language?: WebinarRegistrantCreateRequestLanguageEnumKey | undefined;
 			/**
 			 * @description The tracking source's unique identifier.
 			 * @example 4816766181770
-			 * @type string | undefined
 			 */
 			source_id?: string | undefined;
 	  }
@@ -37092,7 +33673,6 @@ export type WebinarRegistrantsQuestionsGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -37183,56 +33763,47 @@ export type WebinarRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey =
 
 /**
  * @description Webinar Registrant Questions
- * @type object
  */
 export type WebinarRegistrantsQuestionsGetStatus200 = {
 	/**
 	 * @description Array of Registrant Custom Questions.
-	 * @type array | undefined
 	 */
 	custom_questions?:
 		| {
 				/**
 				 * @description An array of answer choices. Can't be used for short answer type.
-				 * @type array | undefined
 				 */
 				answers?: string[] | undefined;
 				/**
 				 * @description State whether or not the custom question is required to be answered by a registrant.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 				/**
 				 * @description Custom question.
 				 * @example How are you?
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
 				 * @description The question-answer type.
 				 * @example short
-				 * @type string | undefined
 				 */
 				type?: WebinarRegistrantsQuestionsGetStatus200CustomQuestionsTypeEnumKey | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description Array of registration fields whose values should be provided by registrants during registration.
-	 * @type array | undefined
 	 */
 	questions?:
 		| {
 				/**
 				 * @description Field name
 				 * @example last_name
-				 * @type string | undefined
 				 */
 				field_name?: WebinarRegistrantsQuestionsGetStatus200QuestionsFieldNameEnumKey | undefined;
 				/**
 				 * @description State whether the selected fields are required or optional.
 				 * @example true
-				 * @type boolean | undefined
 				 */
 				required?: boolean | undefined;
 		  }[]
@@ -37270,7 +33841,6 @@ export type WebinarRegistrantQuestionUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -37369,51 +33939,43 @@ export type WebinarRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey =
 
 /**
  * @description Webinar registrant questions
- * @type object | undefined
  */
 export type WebinarRegistrantQuestionUpdateBody =
 	| {
 			/**
 			 * @description Array of custom questions for registrants.
-			 * @type array | undefined
 			 */
 			custom_questions?:
 				| {
 						/**
 						 * @description An array of answer choices. Can't be used for short answer type.
-						 * @type array | undefined
 						 */
 						answers?: string[] | undefined;
 						/**
 						 * @description State whether or not a registrant is required to answer the custom question.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 						/**
 						 * @description Custom question.
 						 * @example How are you?
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
 						 * @description The question-answer type.
 						 * @example short
-						 * @type string | undefined
 						 */
 						type?: WebinarRegistrantQuestionUpdateRequestCustomQuestionsTypeEnumKey | undefined;
 				  }[]
 				| undefined;
 			/**
 			 * @description Array of registration fields whose values should be provided by registrants.
-			 * @type array | undefined
 			 */
 			questions?:
 				| {
 						/**
 						 * @description Field name
 						 * @example last_name
-						 * @type string | undefined
 						 */
 						field_name?:
 							| WebinarRegistrantQuestionUpdateRequestQuestionsFieldNameEnumKey
@@ -37421,7 +33983,6 @@ export type WebinarRegistrantQuestionUpdateBody =
 						/**
 						 * @description State whether the selected fields are required or optional.
 						 * @example true
-						 * @type boolean | undefined
 						 */
 						required?: boolean | undefined;
 				  }[]
@@ -37454,7 +34015,6 @@ export type WebinarRegistrantStatusPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -37463,7 +34023,6 @@ export type WebinarRegistrantStatusQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -37502,12 +34061,10 @@ export type WebinarRegistrantStatusBody =
 			 * * `deny` - Reject the registrant.
 			 * * `cancel` - Cancel the registrant's approval.
 			 * @example approve
-			 * @type string
 			 */
 			action: WebinarRegistrantStatusRequestActionEnumKey;
 			/**
 			 * @description The registrant information.
-			 * @type array | undefined
 			 */
 			registrants?:
 				| {
@@ -37516,13 +34073,11 @@ export type WebinarRegistrantStatusBody =
 						 *
 						 * Format: `email`
 						 * @example jchill@example.com
-						 * @type string | undefined
 						 */
 						email?: string | undefined;
 						/**
 						 * @description The registrant's ID.
 						 * @example 9tboDiHUQAeOnbmudzWa5g
-						 * @type string | undefined
 						 */
 						id?: string | undefined;
 				  }[]
@@ -37555,13 +34110,11 @@ export type WebinarRegistrantGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The registrant ID.
 	 * @example 9tboDiHUQAeOnbmudzWa5g
-	 * @type string
 	 */
 	registrantId: string;
 };
@@ -37570,7 +34123,6 @@ export type WebinarRegistrantGetQuery = {
 	/**
 	 * @description The meeting or webinar occurrence ID.
 	 * @example 1648194360000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -37646,51 +34198,43 @@ export type WebinarRegistrantGetStatus200LanguageEnumKey =
 export type WebinarRegistrantGetStatus200 = {
 	/**
 	 * @example 95204914252
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 } & ({
 	/**
 	 * @description The registrant's address.
 	 * @example 1800 Amphibious Blvd.
-	 * @type string | undefined
 	 */
 	address?: string | undefined;
 	/**
 	 * @description The registrant's city.
 	 * @example Mountain View
-	 * @type string | undefined
 	 */
 	city?: string | undefined;
 	/**
 	 * @description The registrant's questions and comments.
 	 * @example Looking forward to the discussion.
-	 * @type string | undefined
 	 */
 	comments?: string | undefined;
 	/**
 	 * @description The registrant's two-letter ISO [country code](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#countries).
 	 * @example US
-	 * @type string | undefined
 	 */
 	country?: string | undefined;
 	/**
 	 * @description Information about custom questions.
-	 * @type array | undefined
 	 */
 	custom_questions?:
 		| {
 				/**
 				 * @description The title of the custom question.
 				 * @example What do you hope to learn from this?
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
 				 * @description The custom question's response value. This has a limit of 128 characters.
 				 * @maxLength 128
 				 * @example Look forward to learning how you come up with new recipes and what other services you offer.
-				 * @type string | undefined
 				 */
 				value?: string | undefined;
 		  }[]
@@ -37701,33 +34245,28 @@ export type WebinarRegistrantGetStatus200 = {
 	 * Format: `email`
 	 * @maxLength 128
 	 * @example jchill@example.com
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The registrant's first name.
 	 * @maxLength 64
 	 * @example Jill
-	 * @type string
 	 */
 	first_name: string;
 	/**
 	 * @description The registrant's industry.
 	 * @example Food
-	 * @type string | undefined
 	 */
 	industry?: string | undefined;
 	/**
 	 * @description The registrant's job title.
 	 * @example Chef
-	 * @type string | undefined
 	 */
 	job_title?: string | undefined;
 	/**
 	 * @description The registrant's last name.
 	 * @maxLength 64
 	 * @example Chill
-	 * @type string | undefined
 	 */
 	last_name?: string | undefined;
 	/**
@@ -37742,19 +34281,16 @@ export type WebinarRegistrantGetStatus200 = {
 	 * * `5,001-10,000`
 	 * * `More than 10,000`
 	 * @example 1-20
-	 * @type string | undefined
 	 */
 	no_of_employees?: WebinarRegistrantGetStatus200NoOfEmployeesEnumKey | undefined;
 	/**
 	 * @description The registrant's organization.
 	 * @example Cooking Org
-	 * @type string | undefined
 	 */
 	org?: string | undefined;
 	/**
 	 * @description The registrant's phone number.
 	 * @example 5550100
-	 * @type string | undefined
 	 */
 	phone?: string | undefined;
 	/**
@@ -37765,7 +34301,6 @@ export type WebinarRegistrantGetStatus200 = {
 	 * * `More than 6 months`
 	 * * `No timeframe`
 	 * @example 1-3 months
-	 * @type string | undefined
 	 */
 	purchasing_time_frame?: WebinarRegistrantGetStatus200PurchasingTimeFrameEnumKey | undefined;
 	/**
@@ -37775,13 +34310,11 @@ export type WebinarRegistrantGetStatus200 = {
 	 * * `Influencer`
 	 * * `Not involved`
 	 * @example Influencer
-	 * @type string | undefined
 	 */
 	role_in_purchase_process?: WebinarRegistrantGetStatus200RoleInPurchaseProcessEnumKey | undefined;
 	/**
 	 * @description The registrant's state or province.
 	 * @example CA
-	 * @type string | undefined
 	 */
 	state?: string | undefined;
 	/**
@@ -37790,19 +34323,16 @@ export type WebinarRegistrantGetStatus200 = {
 	 * * `denied` &mdash; Registrant is denied.
 	 * * `pending` &mdash; Registrant is waiting for approval.
 	 * @example approved
-	 * @type string | undefined
 	 */
 	status?: WebinarRegistrantGetStatus200StatusEnumKey | undefined;
 	/**
 	 * @description The recording share URL. Only returned for ended on-demand webinars when the registrant is approved. Not returned when the status is `pending`.
 	 * @example https://example.com/rec/share/xxxxx
-	 * @type string | undefined
 	 */
 	share_url?: string | undefined;
 	/**
 	 * @description The registrant's ZIP or postal code.
 	 * @example 94045
-	 * @type string | undefined
 	 */
 	zip?: string | undefined;
 } & {
@@ -37823,7 +34353,6 @@ export type WebinarRegistrantGetStatus200 = {
 	 * * `pl-PL` &mdash; Polish
 	 * * `Tr-TR` &mdash; Turkish
 	 * @example en-US
-	 * @type string | undefined
 	 */
 	language?: WebinarRegistrantGetStatus200LanguageEnumKey | undefined;
 }) & {
@@ -37831,19 +34360,16 @@ export type WebinarRegistrantGetStatus200 = {
 		 * @description
 		 * Format: `date-time`
 		 * @example 2022-03-26T06:44:14Z
-		 * @type string | undefined
 		 */
 		create_time?: string | undefined;
 		/**
 		 * @description
 		 * Format: `string`
 		 * @example https://example.com/j/11111
-		 * @type string | undefined
 		 */
 		join_url?: string | undefined;
 		/**
 		 * @example approved
-		 * @type string | undefined
 		 */
 		status?: string | undefined;
 	};
@@ -37877,13 +34403,11 @@ export type DeleteWebinarRegistrantPath = {
 	/**
 	 * @description The webinar ID.
 	 * @example 95204914252
-	 * @type integer
 	 */
 	webinarId: number;
 	/**
 	 * @description The registrant ID.
 	 * @example 9tboDiHUQAeOnbmudzWa5g
-	 * @type string
 	 */
 	registrantId: string;
 };
@@ -37892,7 +34416,6 @@ export type DeleteWebinarRegistrantQuery = {
 	/**
 	 * @description The webinar occurrence ID.
 	 * @example 1648538280000
-	 * @type string | undefined
 	 */
 	occurrence_id?: string | undefined;
 };
@@ -37932,32 +34455,27 @@ export type GetWebinarSipDialingWithPasscodePath = {
 	 *
 	 * Format: `int64`
 	 * @example 85746065
-	 * @type integer
 	 */
 	webinarId: number;
 };
 
 /**
  * @description Information about the webinar's encoded SIP URI.
- * @type object
  */
 export type GetWebinarSipDialingWithPasscodeStatus201 = {
 	/**
 	 * @description The webinar's encoded SIP URI.
 	 * @example 9678722567.xxxx....30qonrvgy@zoomcrc.com
-	 * @type string | undefined
 	 */
 	sip_dialing?: string | undefined;
 	/**
 	 * @description Whether the API caller has a Conference Room Connector (CRC) plan.
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	paid_crc_plan_participant?: boolean | undefined;
 	/**
 	 * @description This value identifies the webinar participant. It is automatically embedded in the SIP URI if the API caller has a CRC plan.
 	 * @example 30qonrvgy
-	 * @type string | undefined
 	 */
 	participant_identifier_code?: string | undefined;
 	/**
@@ -37965,7 +34483,6 @@ export type GetWebinarSipDialingWithPasscodeStatus201 = {
 	 *
 	 * Format: `int64`
 	 * @example 7200
-	 * @type integer | undefined
 	 */
 	expire_in?: number | undefined;
 };
@@ -37979,7 +34496,6 @@ export type GetWebinarSipDialingWithPasscodeBody =
 			/**
 			 * @description If customers want a passcode to be embedded in the SIP URI dial string, they must supply the passcode. Zoom will not validate the passcode.
 			 * @example xxxx
-			 * @type string | undefined
 			 */
 			passcode?: string | undefined;
 	  }
@@ -38009,7 +34525,6 @@ export type WebinarStatusPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38026,7 +34541,6 @@ export type WebinarStatusBody =
 	| {
 			/**
 			 * @example end
-			 * @type string | undefined
 			 */
 			action?: "end" | undefined;
 	  }
@@ -38057,7 +34571,6 @@ export type WebinarSurveyGetPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38102,12 +34615,10 @@ export type WebinarSurveyGetStatus200CustomSurveyQuestionsTypeEnumKey =
 
 /**
  * @description Information about the webinar survey.
- * @type object
  */
 export type WebinarSurveyGetStatus200 = {
 	/**
 	 * @description Information about the customized webinar survey.
-	 * @type object | undefined
 	 */
 	custom_survey?:
 		| {
@@ -38115,7 +34626,6 @@ export type WebinarSurveyGetStatus200 = {
 				 * @description The survey's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
-				 * @type string | undefined
 				 */
 				title?: string | undefined;
 				/**
@@ -38126,7 +34636,6 @@ export type WebinarSurveyGetStatus200 = {
 				 *  This value defaults to `true`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				anonymous?: boolean | undefined;
 				/**
@@ -38135,7 +34644,6 @@ export type WebinarSurveyGetStatus200 = {
 				 *  This value defaults to `true`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				numbered_questions?: boolean | undefined;
 				/**
@@ -38144,7 +34652,6 @@ export type WebinarSurveyGetStatus200 = {
 				 *  This value defaults to `false`.
 				 * @default false
 				 * @example false
-				 * @type boolean | undefined
 				 */
 				show_question_type?: boolean | undefined;
 				/**
@@ -38153,19 +34660,16 @@ export type WebinarSurveyGetStatus200 = {
 				 *  This value defaults to `Thank you so much for taking the time to complete the survey, your feedback really makes a difference.`.
 				 * @maxLength 320
 				 * @example Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.
-				 * @type string | undefined
 				 */
 				feedback?: string | undefined;
 				/**
 				 * @description Information about the webinar survey's questions.
-				 * @type array | undefined
 				 */
 				questions?:
 					| {
 							/**
 							 * @description The survey question, up to 420 characters.
 							 * @example How useful was this webinar?
-							 * @type string | undefined
 							 */
 							name?: string | undefined;
 							/**
@@ -38179,7 +34683,6 @@ export type WebinarSurveyGetStatus200 = {
 							 * * `fill_in_the_blank` - Fill in the blank
 							 * * `rating_scale` - Rating scale.
 							 * @example single
-							 * @type string | undefined
 							 */
 							type?: WebinarSurveyGetStatus200CustomSurveyQuestionsTypeEnumKey | undefined;
 							/**
@@ -38190,7 +34693,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							answer_required?: boolean | undefined;
 							/**
@@ -38201,7 +34703,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This value defaults to `false`.
 							 * @default false
 							 * @example false
-							 * @type boolean | undefined
 							 */
 							show_as_dropdown?: boolean | undefined;
 							/**
@@ -38210,12 +34711,10 @@ export type WebinarSurveyGetStatus200 = {
 							 * * For `single` and `multiple` questions, you can only provide a maximum of 50 answers.
 							 * * For `matching` polls, you can only provide a maximum of 16 answers.
 							 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-							 * @type array | undefined
 							 */
 							answers?: string[] | undefined;
 							/**
 							 * @description Information about the prompt questions. This field only applies to `matching` and `rank_order` questions. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-							 * @type array | undefined
 							 */
 							prompts?:
 								| {
@@ -38223,7 +34722,6 @@ export type WebinarSurveyGetStatus200 = {
 										 * @description The question prompt's title.
 										 * @maxLength 200
 										 * @example How are you?
-										 * @type string | undefined
 										 */
 										prompt_question?: string | undefined;
 								  }[]
@@ -38232,7 +34730,6 @@ export type WebinarSurveyGetStatus200 = {
 							 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` questions. You must provide at least a **one** character minimum value.
 							 * @minimum 1
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							answer_min_character?: number | undefined;
 							/**
@@ -38240,7 +34737,6 @@ export type WebinarSurveyGetStatus200 = {
 							 * * For `short_answer` question, a maximum of 500 characters.
 							 * * For `long_answer` question, a maximum of 2,000 characters.
 							 * @example 200
-							 * @type integer | undefined
 							 */
 							answer_max_character?: number | undefined;
 							/**
@@ -38249,7 +34745,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @minimum 0
 							 * @example 1
-							 * @type integer | undefined
 							 */
 							rating_min_value?: number | undefined;
 							/**
@@ -38258,7 +34753,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maximum 10
 							 * @example 4
-							 * @type integer | undefined
 							 */
 							rating_max_value?: number | undefined;
 							/**
@@ -38267,7 +34761,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maxLength 50
 							 * @example Not likely
-							 * @type string | undefined
 							 */
 							rating_min_label?: string | undefined;
 							/**
@@ -38276,7 +34769,6 @@ export type WebinarSurveyGetStatus200 = {
 							 *  This field only applies to the `rating_scale` survey.
 							 * @maxLength 50
 							 * @example Extremely Likely
-							 * @type string | undefined
 							 */
 							rating_max_label?: string | undefined;
 					  }[]
@@ -38291,7 +34783,6 @@ export type WebinarSurveyGetStatus200 = {
 	 *  This value defaults to `true`.
 	 * @default true
 	 * @example true
-	 * @type boolean | undefined
 	 */
 	show_in_the_browser?: boolean | undefined;
 	/**
@@ -38302,14 +34793,12 @@ export type WebinarSurveyGetStatus200 = {
 	 *  This value defaults to `false`.
 	 * @default false
 	 * @example false
-	 * @type boolean | undefined
 	 */
 	show_in_the_follow_up_email?: boolean | undefined;
 	/**
 	 * @description The link to the third party webinar survey.
 	 * @maxLength 64
 	 * @example https://example.com
-	 * @type string | undefined
 	 */
 	third_party_survey?: string | undefined;
 };
@@ -38345,7 +34834,6 @@ export type WebinarSurveyDeletePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38383,7 +34871,6 @@ export type WebinarSurveyUpdatePath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38436,13 +34923,11 @@ export type WebinarSurveyUpdateRequestCustomSurveyQuestionsTypeEnumKey =
 
 /**
  * @description Information about the webinar survey.
- * @type object | undefined
  */
 export type WebinarSurveyUpdateBody =
 	| {
 			/**
 			 * @description Information about the customized webinar survey.
-			 * @type object | undefined
 			 */
 			custom_survey?:
 				| {
@@ -38450,7 +34935,6 @@ export type WebinarSurveyUpdateBody =
 						 * @description The survey's title, up to 64 characters.
 						 * @maxLength 64
 						 * @example Learn something new
-						 * @type string | undefined
 						 */
 						title?: string | undefined;
 						/**
@@ -38461,7 +34945,6 @@ export type WebinarSurveyUpdateBody =
 						 *  This value defaults to `true`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						anonymous?: boolean | undefined;
 						/**
@@ -38470,7 +34953,6 @@ export type WebinarSurveyUpdateBody =
 						 *  This value defaults to `true`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						numbered_questions?: boolean | undefined;
 						/**
@@ -38479,7 +34961,6 @@ export type WebinarSurveyUpdateBody =
 						 *  This value defaults to `false`.
 						 * @default false
 						 * @example false
-						 * @type boolean | undefined
 						 */
 						show_question_type?: boolean | undefined;
 						/**
@@ -38488,19 +34969,16 @@ export type WebinarSurveyUpdateBody =
 						 *  This value defaults to `Thank you so much for taking the time to complete the survey, your feedback really makes a difference.`.
 						 * @maxLength 320
 						 * @example Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.
-						 * @type string | undefined
 						 */
 						feedback?: string | undefined;
 						/**
 						 * @description Information about the webinar survey's questions.
-						 * @type array | undefined
 						 */
 						questions?:
 							| {
 									/**
 									 * @description The survey question, up to 420 characters.
 									 * @example How useful was this webinar?
-									 * @type string | undefined
 									 */
 									name?: string | undefined;
 									/**
@@ -38514,7 +34992,6 @@ export type WebinarSurveyUpdateBody =
 									 * * `fill_in_the_blank` - Fill in the blank
 									 * * `rating_scale` - Rating scale.
 									 * @example single
-									 * @type string | undefined
 									 */
 									type?: WebinarSurveyUpdateRequestCustomSurveyQuestionsTypeEnumKey | undefined;
 									/**
@@ -38525,7 +35002,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									answer_required?: boolean | undefined;
 									/**
@@ -38536,7 +35012,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This value defaults to `false`.
 									 * @default false
 									 * @example false
-									 * @type boolean | undefined
 									 */
 									show_as_dropdown?: boolean | undefined;
 									/**
@@ -38545,12 +35020,10 @@ export type WebinarSurveyUpdateBody =
 									 * * For `single` and `multiple` questions, you can only provide a maximum of 50 answers.
 									 * * For `matching` polls, you can only provide a maximum of 16 answers.
 									 * * For `rank_order` polls, you can only provide a maximum of seven answers.
-									 * @type array | undefined
 									 */
 									answers?: string[] | undefined;
 									/**
 									 * @description Information about the prompt questions. This field only applies to `matching` and `rank_order` questions. You **must** provide a minimum of two prompts, up to a maximum of 10 prompts.
-									 * @type array | undefined
 									 */
 									prompts?:
 										| {
@@ -38558,7 +35031,6 @@ export type WebinarSurveyUpdateBody =
 												 * @description The question prompt's title.
 												 * @maxLength 200
 												 * @example How are you?
-												 * @type string | undefined
 												 */
 												prompt_question?: string | undefined;
 										  }[]
@@ -38567,7 +35039,6 @@ export type WebinarSurveyUpdateBody =
 									 * @description The allowed minimum number of characters. This field only applies to `short_answer` and `long_answer` questions. You must provide at least a **one** character minimum value.
 									 * @minimum 1
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									answer_min_character?: number | undefined;
 									/**
@@ -38575,7 +35046,6 @@ export type WebinarSurveyUpdateBody =
 									 * * For `short_answer` question, a maximum of 500 characters.
 									 * * For `long_answer` question, a maximum of 2,000 characters.
 									 * @example 200
-									 * @type integer | undefined
 									 */
 									answer_max_character?: number | undefined;
 									/**
@@ -38584,7 +35054,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @minimum 0
 									 * @example 1
-									 * @type integer | undefined
 									 */
 									rating_min_value?: number | undefined;
 									/**
@@ -38593,7 +35062,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maximum 10
 									 * @example 4
-									 * @type integer | undefined
 									 */
 									rating_max_value?: number | undefined;
 									/**
@@ -38602,7 +35070,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maxLength 50
 									 * @example Not likely
-									 * @type string | undefined
 									 */
 									rating_min_label?: string | undefined;
 									/**
@@ -38611,7 +35078,6 @@ export type WebinarSurveyUpdateBody =
 									 *  This field only applies to the `rating_scale` survey.
 									 * @maxLength 50
 									 * @example Extremely Likely
-									 * @type string | undefined
 									 */
 									rating_max_label?: string | undefined;
 							  }[]
@@ -38626,7 +35092,6 @@ export type WebinarSurveyUpdateBody =
 			 *  This value defaults to `true`.
 			 * @default true
 			 * @example true
-			 * @type boolean | undefined
 			 */
 			show_in_the_browser?: boolean | undefined;
 			/**
@@ -38637,14 +35102,12 @@ export type WebinarSurveyUpdateBody =
 			 *  This value defaults to `false`.
 			 * @default false
 			 * @example false
-			 * @type boolean | undefined
 			 */
 			show_in_the_follow_up_email?: boolean | undefined;
 			/**
 			 * @description The link to the third party webinar survey.
 			 * @maxLength 64
 			 * @example https://example.com
-			 * @type string | undefined
 			 */
 			third_party_survey?: string | undefined;
 	  }
@@ -38675,7 +35138,6 @@ export type WebinarTokenPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38688,20 +35150,17 @@ export type WebinarTokenQuery = {
 	 * This defaults to `closed_caption_token`.
 	 * @default 'closed_caption_token'
 	 * @example closed_caption_token
-	 * @type string | undefined
 	 */
 	type?: "closed_caption_token" | undefined;
 };
 
 /**
  * @description Information about the webinar token.
- * @type object
  */
 export type WebinarTokenStatus200 = {
 	/**
 	 * @description The generated webinar token.
 	 * @example https://example.com/closedcaption?id=200610693&ns=GZHkEA==&expire=86400&spparams=id%2Cns%2Cexpire&signature=nYtXJqRKCW
-	 * @type string | undefined
 	 */
 	token?: string | undefined;
 };
@@ -38737,7 +35196,6 @@ export type GetTrackingSourcesPath = {
 	 *
 	 * Format: `int64`
 	 * @example 99289110036
-	 * @type integer
 	 */
 	webinarId: number;
 };
@@ -38746,43 +35204,36 @@ export type GetTrackingSourcesStatus200 = {
 	/**
 	 * @description The total number of registration records for this Webinar.
 	 * @example 1
-	 * @type integer | undefined
 	 */
 	total_records?: number | undefined;
 	/**
 	 * @description Tracking Sources object.
-	 * @type array | undefined
 	 */
 	tracking_sources?:
 		| {
 				/**
 				 * @description Unique Identifier of the tracking source.
 				 * @example 5516482804110
-				 * @type string | undefined
 				 */
 				id?: string | undefined;
 				/**
 				 * @description Number of registrations made from this source.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				registration_count?: number | undefined;
 				/**
 				 * @description Name of the source (platform) where the registration URL was shared.
 				 * @example https://example.com
-				 * @type string | undefined
 				 */
 				source_name?: string | undefined;
 				/**
 				 * @description Tracking URL. The URL that was shared for the registration.
 				 * @example https://example.com/webinar/register/5516482804110/WN_juM2BGyLQMyQ_ZrqiGRhLg
-				 * @type string | undefined
 				 */
 				tracking_url?: string | undefined;
 				/**
 				 * @description Number of visitors who visited the registration page from this source.
 				 * @example 1
-				 * @type integer | undefined
 				 */
 				visitor_count?: number | undefined;
 		  }[]
