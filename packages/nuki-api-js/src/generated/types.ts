@@ -6,19 +6,16 @@
 export type AccountConfig = {
 	/**
 	 * @description The alexa pin - used by alexa for unlock actions
-	 * @type string
 	 */
 	alexaPin: string;
 	/**
 	 * @description The google smart home pin - used for unlock actions
-	 * @type string
 	 */
 	gactionsHomePin: string;
 	/**
 	 * @description The opt enabled date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	otpEnabledDate?: string | undefined;
 };
@@ -26,32 +23,26 @@ export type AccountConfig = {
 export type AccountProfile = {
 	/**
 	 * @description The first name
-	 * @type string
 	 */
 	firstName: string;
 	/**
 	 * @description The last name
-	 * @type string
 	 */
 	lastName: string;
 	/**
 	 * @description The address
-	 * @type string
 	 */
 	address: string;
 	/**
 	 * @description The postal code
-	 * @type string
 	 */
 	zip: string;
 	/**
 	 * @description The city
-	 * @type string
 	 */
 	city: string;
 	/**
 	 * @description The 2-letter country code
-	 * @type string
 	 */
 	country: string;
 };
@@ -67,7 +58,6 @@ export type AccountDescentOriginEnumKey =
 export type AccountDescent = {
 	/**
 	 * @description The account origin source
-	 * @type string
 	 */
 	readonly origin: AccountDescentOriginEnumKey;
 };
@@ -84,13 +74,11 @@ export type TermsOfUse = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	publishDate?: string | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	acceptanceDate?: string | undefined;
 };
@@ -110,7 +98,6 @@ export type Account = {
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
@@ -119,29 +106,24 @@ export type Account = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 2
-	 * @type integer
 	 */
 	type: number;
 	/**
 	 * @description The email address
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description true, if the email is verified
-	 * @type boolean | undefined
 	 */
 	emailVerified?: boolean | undefined;
 	/**
 	 * @description The name
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The master account id if it's a sub account
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	masterAccountId?: number | undefined;
 	/**
@@ -150,47 +132,39 @@ export type Account = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	rights?: number | undefined;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string | undefined
 	 */
 	language?: string | undefined;
 	/**
 	 * @description The optional config
-	 * @type object | undefined
 	 */
 	config?: AccountConfig | undefined;
 	/**
 	 * @description The optional profile
-	 * @type object | undefined
 	 */
 	profile?: AccountProfile | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 	/**
 	 * @description Set, if your account is not a standard Nuki Web account
-	 * @type object | undefined
 	 */
 	readonly descent?: AccountDescent | undefined;
 	/**
 	 * @description subscription type of the account (b2b)
-	 * @type string | undefined
 	 */
 	shsSubscriptionType?: AccountShsSubscriptionTypeEnumKey | undefined;
 	b2bActive?: boolean | undefined;
@@ -200,7 +174,6 @@ export type Account = {
 export type AccountEmailChange = {
 	/**
 	 * @description The new email for the account
-	 * @type string
 	 */
 	email: string;
 };
@@ -216,95 +189,78 @@ export type AccountIntegrationVersionEnumKey =
 export type AccountIntegration = {
 	/**
 	 * @description If the integration/device is an legacy or from the new oauth implementation
-	 * @type string
 	 */
 	version: AccountIntegrationVersionEnumKey;
 	/**
 	 * @description Enum key identifying the integration/device, values are e.g. ALEXA, IOS, NUKI_WEB, API_TOKEN etc
-	 * @type string
 	 */
 	vendorKey: string;
 	/**
 	 * @description Name of the sub-account or null if there is none, which is associated with this token
-	 * @type string | undefined
 	 */
 	subAccountName?: string | undefined;
 	/**
 	 * @description Id of the sub-account or null if there is none, which is associated with this token
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	subAccountId?: number | undefined;
 	/**
 	 * @description True if the integration is done via a sub-account
-	 * @type boolean | undefined
 	 */
 	subAccount?: boolean | undefined;
 	/**
 	 * @description Name of the token
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description Description given by the user, usually only set for api tokens
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description First creation date of the token
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	createdAt?: string | undefined;
 	/**
 	 * @description Last refresh date of the token
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	lastActiveAt?: string | undefined;
 	/**
 	 * @description The scopes which have been granted to the token
-	 * @type array | undefined
 	 */
 	scopes?: string[] | undefined;
 	/**
 	 * @description If this is from a legacy integration this is set to true
-	 * @type boolean | undefined
 	 */
 	warning?: boolean | undefined;
 	/**
 	 * @description The tokenId if this a manual generated api token
-	 * @type string | undefined
 	 */
 	tokenId?: string | undefined;
 	/**
 	 * @description The enum advanced type (HEALTHCARE e.g.) if this integration is a advanced one
-	 * @type string | undefined
 	 */
 	advancedType?: string | undefined;
 	/**
 	 * @description The enum advanced state (TESTING e.g.) if this integration is a advanced one
-	 * @type string | undefined
 	 */
 	advancedState?: string | undefined;
 	/**
 	 * @description The clientId of this integration/device used for deleting the integration
-	 * @type string
 	 */
 	clientId: string;
 	/**
 	 * @description Sort order by which the entry should be sorted, is being set by the vendor key enum
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	sortOrder?: number | undefined;
 	/**
 	 * @description True this is a device and false this is an integration
-	 * @type boolean | undefined
 	 */
 	device?: boolean | undefined;
 };
@@ -312,7 +268,6 @@ export type AccountIntegration = {
 export type AccountOtpEnable = {
 	/**
 	 * @description The one time password (otp)
-	 * @type string
 	 */
 	otp: string;
 };
@@ -326,7 +281,6 @@ export type StaleDevice = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	smartlockId?: number | undefined;
 	name?: string | undefined;
@@ -354,23 +308,19 @@ export type AccountSettingWebDeviceSortTypeEnumKey =
 export type AccountSettingWeb = {
 	/**
 	 * @description The initial view type of the device page
-	 * @type string | undefined
 	 */
 	deviceViewType?: AccountSettingWebDeviceViewTypeEnumKey | undefined;
 	/**
 	 * @description The initial sort type of the device page
-	 * @type string | undefined
 	 */
 	deviceSortType?: AccountSettingWebDeviceSortTypeEnumKey | undefined;
 	/**
 	 * @description If true, Nuki Club info is dismissed and no banner is shown
-	 * @type boolean | undefined
 	 */
 	nukiClubDismissed?: boolean | undefined;
 	/**
 	 * @description Additional generic settings. Key/Value Pair, key consists of a prefix (DNS subdomain) and a name (can contains alphanumeric characters with dashes, underscores and dots in between) separated by a dash ("/")
 	 * @example {"web.nuki.io/nfcBannerDismissed": true}
-	 * @type object | undefined
 	 */
 	annotations?:
 		| {
@@ -379,12 +329,10 @@ export type AccountSettingWeb = {
 		| undefined;
 	/**
 	 * @description List of removed staled devices
-	 * @type array | undefined
 	 */
 	removedStaledDevices?: StaleDevice[] | undefined;
 	/**
 	 * @description List of marked staled devices
-	 * @type array | undefined
 	 */
 	markedStaledDevices?: StaleDevice[] | undefined;
 };
@@ -392,7 +340,6 @@ export type AccountSettingWeb = {
 export type AccountSetting = {
 	/**
 	 * @description The account settings for Nuki Web
-	 * @type object | undefined
 	 */
 	web?: AccountSettingWeb | undefined;
 };
@@ -401,17 +348,14 @@ export type AccountSubCreate = {
 	/**
 	 * @description The email address
 	 * @example test@test.at
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The password (must be at least 7 chars long)
-	 * @type string
 	 */
 	password: string;
 	/**
 	 * @description The name of the sub account
-	 * @type string
 	 */
 	name: string;
 	/**
@@ -420,18 +364,15 @@ export type AccountSubCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 31
-	 * @type integer
 	 */
 	rights: number;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string
 	 */
 	language: string;
 	/**
 	 * @description The optional profile
-	 * @type object | undefined
 	 */
 	profile?: AccountProfile | undefined;
 };
@@ -440,17 +381,14 @@ export type AccountSubUpdate = {
 	/**
 	 * @description The new email address
 	 * @example test@test.at
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description The new password (must be at least 7 chars long)
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description The new name of the sub account
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
@@ -459,23 +397,19 @@ export type AccountSubUpdate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	rights?: number | undefined;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string
 	 */
 	language: string;
 	/**
 	 * @description The optional config
-	 * @type object | undefined
 	 */
 	config?: AccountConfig | undefined;
 	/**
 	 * @description The optional profile
-	 * @type object | undefined
 	 */
 	profile?: AccountProfile | undefined;
 };
@@ -484,33 +418,27 @@ export type AccountUpdate = {
 	/**
 	 * @description The new email address
 	 * @example test@test.at
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description The password (must be at least 7 chars long)
-	 * @type string | undefined
 	 */
 	password?: string | undefined;
 	/**
 	 * @description The name of the account
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string
 	 */
 	language: string;
 	/**
 	 * @description The optional config
-	 * @type object | undefined
 	 */
 	config?: AccountConfig | undefined;
 	/**
 	 * @description The optional profile
-	 * @type object | undefined
 	 */
 	profile?: AccountProfile | undefined;
 };
@@ -520,14 +448,12 @@ export type AccountUser = {
 	 * @description The account user id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountUserId: number;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
@@ -536,42 +462,35 @@ export type AccountUser = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 1
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description The email address
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The name
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string | undefined
 	 */
 	language?: string | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 };
@@ -597,22 +516,18 @@ export type AccountUserCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 1
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description The email address
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The name
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The language code
-	 * @type string | undefined
 	 */
 	language?: AccountUserCreateLanguageEnumKey | undefined;
 };
@@ -635,17 +550,14 @@ export type AccountUserUpdate = {
 	/**
 	 * @description The new email address
 	 * @example test@test.at
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description The new name of the sub account
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The new language code
-	 * @type string | undefined
 	 */
 	language?: AccountUserUpdateLanguageEnumKey | undefined;
 };
@@ -663,53 +575,44 @@ export type Address = {
 	 * @description The address id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description The name of the address
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The smartlocks for this address
-	 * @type array
 	 */
 	smartlockIds: number[];
 	/**
 	 * @description The optional service id if the address is from an partner service
-	 * @type string | undefined
 	 */
 	serviceId?: AddressServiceIdEnumKey | undefined;
 	/**
 	 * @description The timezone
-	 * @type string | undefined
 	 */
 	timeZone?: string | undefined;
 	/**
 	 * @description The optional check in time (minutes of the day)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	checkInTime?: number | undefined;
 	/**
 	 * @description The optional check out time (minutes of the day)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	checkOutTime?: number | undefined;
 	/**
 	 * @description The optional settings object
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -720,14 +623,12 @@ export type Address = {
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 };
@@ -735,12 +636,10 @@ export type Address = {
 export type AddressCreate = {
 	/**
 	 * @description The name of the address
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The smartlocks for this address
-	 * @type array
 	 */
 	smartlockIds: number[];
 };
@@ -764,98 +663,82 @@ export type AddressReservationServiceIdEnumKey =
 export type AddressReservation = {
 	/**
 	 * @description The id
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The address id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description The email of the guest
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The name of the guest
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The number of guests
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	guests: number;
 	/**
 	 * @description The number of guests issued
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	guestsIssued: number;
 	/**
 	 * @description True if a keypad authorization was issued
-	 * @type boolean
 	 */
 	keypadIssued: boolean;
 	/**
 	 * @description The state
-	 * @type string
 	 */
 	state: AddressReservationStateEnumKey;
 	/**
 	 * @description The optional service id if the address is from an partner service
-	 * @type string | undefined
 	 */
 	serviceId?: AddressReservationServiceIdEnumKey | undefined;
 	/**
 	 * @description The reference (booking code)
-	 * @type string | undefined
 	 */
 	reference?: string | undefined;
 	/**
 	 * @description The automation state
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	automation: number;
 	/**
 	 * @description True if the user has checked in, false if the check in is pending, null if it isn't monitored
-	 * @type boolean | undefined
 	 */
 	checkedIn?: boolean | undefined;
 	/**
 	 * @description The start date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	startDate: string;
 	/**
 	 * @description The end date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	endDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 	isCurrentlyIssuingAuth: boolean;
@@ -876,45 +759,38 @@ export type AddressTokenRedeemResultEnumKey =
 export type AddressToken = {
 	/**
 	 * @description The id
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The address id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The redeem date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	redeemDate: string;
 	/**
 	 * @description The redeem account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	redeemAccountId: number;
 	/**
 	 * @description The list of invite keys
-	 * @type array | undefined
 	 */
 	inviteKeys?: string[] | undefined;
 	/**
 	 * @description The redeem result
-	 * @type string | undefined
 	 */
 	redeemResult?: AddressTokenRedeemResultEnumKey | undefined;
 };
@@ -922,17 +798,14 @@ export type AddressToken = {
 export type AddressTokenInfo = {
 	/**
 	 * @description The id
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The address name
-	 * @type string
 	 */
 	addressName: string;
 	/**
 	 * @description The associated smartlock names
-	 * @type array
 	 */
 	smartlockNames: string[];
 };
@@ -940,29 +813,24 @@ export type AddressTokenInfo = {
 export type AddressUnit = {
 	/**
 	 * @description The id
-	 * @type string | undefined
 	 */
 	readonly id?: string | undefined;
 	/**
 	 * @description The name of the address unit
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The address id
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly addressId?: number | undefined;
 	/**
 	 * @description The address token id
-	 * @type string | undefined
 	 */
 	readonly addressTokenId?: string | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 };
@@ -978,48 +846,40 @@ export type AddressUnitResponseRedeemResultEnumKey =
 export type AddressUnitResponse = {
 	/**
 	 * @description The id
-	 * @type string | undefined
 	 */
 	readonly id?: string | undefined;
 	/**
 	 * @description The name of the address unit
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The address id
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly addressId?: number | undefined;
 	/**
 	 * @description The address token id
-	 * @type string | undefined
 	 */
 	readonly addressTokenId?: string | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The redeem date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	redeemDate: string;
 	/**
 	 * @description The redeem result
-	 * @type string | undefined
 	 */
 	redeemResult?: AddressUnitResponseRedeemResultEnumKey | undefined;
 };
@@ -1027,17 +887,14 @@ export type AddressUnitResponse = {
 export type AddressUpdate = {
 	/**
 	 * @description The name of the address
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The smartlocks for this address
-	 * @type array | undefined
 	 */
 	smartlockIds?: number[] | undefined;
 	/**
 	 * @description The optional settings
-	 * @type object | undefined
 	 */
 	settings?:
 		| {
@@ -1090,76 +947,62 @@ export type AdvancedApiKeyStatusEnumKey =
 export type AdvancedApiKey = {
 	/**
 	 * @description The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The country of the headquarter or the country where you are mainly doing business in
-	 * @type string
 	 */
 	country: string;
 	/**
 	 * @description Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes
-	 * @type string
 	 */
 	description: string;
 	/**
 	 * @description The application type
-	 * @type string
 	 */
 	type: AdvancedApiKeyTypeEnumKey;
 	/**
 	 * @description The status of the webhook posting automation
-	 * @type string | undefined
 	 */
 	readonly webhookStatus?: AdvancedApiKeyWebhookStatusEnumKey | undefined;
 	/**
 	 * @description A website where we can find more information on the company and its business model
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An email address where we can contact you for checks on your application
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The URL where our webhooks should point to
-	 * @type string
 	 */
 	webhookUrl: string;
 	/**
 	 * @description The features to trigger webhooks, for all types except 'ONLY_SECRET'
-	 * @type array
 	 */
 	webhookFeatures: AdvancedApiKeyWebhookFeaturesEnumKey[];
 	/**
 	 * @description Whether the advanced API key is restricted
-	 * @type boolean
 	 */
 	restricted: boolean;
 	/**
 	 * @description The client secret, visible if application is approved (status >= 'TESTING')
-	 * @type string
 	 */
 	secret: string;
 	/**
 	 * @description The application status
-	 * @type string
 	 */
 	status: AdvancedApiKeyStatusEnumKey;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 };
@@ -1198,52 +1041,42 @@ export type AdvancedApiKeyCreateWebhookFeaturesEnumKey =
 export type AdvancedApiKeyCreate = {
 	/**
 	 * @description The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The country of the headquarter or the country where you are mainly doing business in
-	 * @type string
 	 */
 	country: string;
 	/**
 	 * @description Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes
-	 * @type string
 	 */
 	description: string;
 	/**
 	 * @description The application type
-	 * @type string
 	 */
 	type: AdvancedApiKeyCreateTypeEnumKey;
 	/**
 	 * @description The status of the webhook posting automation
-	 * @type string | undefined
 	 */
 	readonly webhookStatus?: AdvancedApiKeyCreateWebhookStatusEnumKey | undefined;
 	/**
 	 * @description A website where we can find more information on the company and its business model
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An email address where we can contact you for checks on your application
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description The URL where our webhooks should point to
-	 * @type string
 	 */
 	webhookUrl: string;
 	/**
 	 * @description The features to trigger webhooks, for all types except 'ONLY_SECRET'
-	 * @type array
 	 */
 	webhookFeatures: AdvancedApiKeyCreateWebhookFeaturesEnumKey[];
 	/**
 	 * @description Whether the advanced API key is restricted
-	 * @type boolean
 	 */
 	restricted: boolean;
 };
@@ -1263,12 +1096,10 @@ export type AdvancedApiKeyUpdateWebhookFeaturesEnumKey =
 export type AdvancedApiKeyUpdate = {
 	/**
 	 * @description The URL where our webhooks should point to
-	 * @type string
 	 */
 	webhookUrl: string;
 	/**
 	 * @description The features to trigger webhooks, for all types except 'ONLY_SECRET'
-	 * @type array
 	 */
 	webhookFeatures: AdvancedApiKeyUpdateWebhookFeaturesEnumKey[];
 };
@@ -1276,12 +1107,10 @@ export type AdvancedApiKeyUpdate = {
 export type AdvancedConfirmationResponse = {
 	/**
 	 * @description A UUID to identify the upcoming asynchronously web hook response
-	 * @type string
 	 */
 	requestId: string;
 	/**
 	 * @description Contains error message and smartlock IDs, if auths can not be created because they need subscription.
-	 * @type string | undefined
 	 */
 	error?: string | undefined;
 };
@@ -1291,36 +1120,30 @@ export type ApiKey = {
 	 * @description The id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	apiKeyId: number;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The redirect uris
-	 * @type array | undefined
 	 */
 	redirectUris?: string[] | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The api key
-	 * @type string | undefined
 	 */
 	apiKey?: string | undefined;
 };
@@ -1378,25 +1201,21 @@ export type ApiKeyAdvanced = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	webhookSentSuccessfully?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	webhookSentErroneous?: number | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	lastSuccessfulPost?: string | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	lastPostDuration?: number | undefined;
 	lastPostSuccesful?: boolean | undefined;
@@ -1405,13 +1224,11 @@ export type ApiKeyAdvanced = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	creationDate?: string | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updateDate?: string | undefined;
 	restricted?: boolean | undefined;
@@ -1420,12 +1237,10 @@ export type ApiKeyAdvanced = {
 export type ApiKeyCreate = {
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The list of redirect uris
-	 * @type array | undefined
 	 */
 	redirectUris?: string[] | undefined;
 };
@@ -1435,7 +1250,6 @@ export type CompletableFutureListApiKey = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	numberOfDependents?: number | undefined;
 	done?: boolean | undefined;
@@ -1449,36 +1263,30 @@ export type ApiKeyService = {
 export type ApiKeyToken = {
 	/**
 	 * @description The id
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The access token
-	 * @type string | undefined
 	 */
 	accessToken?: string | undefined;
 	/**
 	 * @description The list of scopes
-	 * @type array
 	 */
 	scopes: string[];
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 };
@@ -1486,12 +1294,10 @@ export type ApiKeyToken = {
 export type ApiKeyTokenCreate = {
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The list of scopes
-	 * @type array | undefined
 	 */
 	scopes?: string[] | undefined;
 };
@@ -1499,12 +1305,10 @@ export type ApiKeyTokenCreate = {
 export type ApiKeyTokenUpdate = {
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The list of scopes
-	 * @type array | undefined
 	 */
 	scopes?: string[] | undefined;
 };
@@ -1512,12 +1316,10 @@ export type ApiKeyTokenUpdate = {
 export type ApiKeyUpdate = {
 	/**
 	 * @description The description
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The list of redirect uris
-	 * @type array | undefined
 	 */
 	redirectUris?: string[] | undefined;
 };
@@ -1712,7 +1514,6 @@ export type Protocol = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	defaultPort?: number | undefined;
 	description?: string | undefined;
@@ -1743,7 +1544,6 @@ export type Reference = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	hostPort?: number | undefined;
 	lastSegment?: string | undefined;
@@ -1780,7 +1580,6 @@ export type TaskService = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	corePoolSize?: number | undefined;
 	daemon?: boolean | undefined;
@@ -1834,7 +1633,6 @@ export type EncoderService = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	minimumSize?: number | undefined;
 	stopped?: boolean | undefined;
@@ -1872,7 +1670,6 @@ export type AuthenticationInfo = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	nonceCount?: number | undefined;
 	clientNonce?: string | undefined;
@@ -1883,12 +1680,10 @@ export type AuthenticationInfo = {
 export type SmartlockWebConfig = {
 	/**
 	 * @description True if a battery warning is send via email, if null/not send, the value is not being updated
-	 * @type boolean | undefined
 	 */
 	batteryWarningPerMailEnabled?: boolean | undefined;
 	/**
 	 * @description Contains the account ids which have dismissed the lift up handle warning, if null/not send, the value is not being updated. To clear send a empty array []
-	 * @type array | undefined
 	 */
 	dismissedLiftUpHandleWarning?: number[] | undefined;
 };
@@ -1897,7 +1692,6 @@ export type WebConfigRequest = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	smartlockId?: number | undefined;
 	webConfig?: SmartlockWebConfig | undefined;
@@ -1965,13 +1759,11 @@ export type ChallengeResponse = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	serverNounceCount?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	timeIssued?: number | undefined;
 	principal?: Principal | undefined;
@@ -1984,7 +1776,6 @@ export type PreferenceCharacterSet = {
 	/**
 	 * @description
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	quality?: number | undefined;
 };
@@ -1995,7 +1786,6 @@ export type PreferenceEncoding = {
 	/**
 	 * @description
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	quality?: number | undefined;
 };
@@ -2006,7 +1796,6 @@ export type PreferenceLanguage = {
 	/**
 	 * @description
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	quality?: number | undefined;
 };
@@ -2017,7 +1806,6 @@ export type PreferenceMediaType = {
 	/**
 	 * @description
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	quality?: number | undefined;
 };
@@ -2066,7 +1854,6 @@ export type ClientInfo = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	port?: number | undefined;
 	principals?: Principal[] | undefined;
@@ -2088,7 +1875,6 @@ export type CompletableFuture = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	numberOfDependents?: number | undefined;
 	done?: boolean | undefined;
@@ -2105,21 +1891,18 @@ export type Conditions = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	modifiedSince?: string | undefined;
 	noneMatch?: Tag[] | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	rangeDate?: string | undefined;
 	rangeTag?: Tag | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	unmodifiedSince?: string | undefined;
 };
@@ -2132,7 +1915,6 @@ export type Cookie = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	version?: number | undefined;
 };
@@ -2145,7 +1927,6 @@ export type CookieSetting = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	version?: number | undefined;
 	accessRestricted?: boolean | undefined;
@@ -2153,7 +1934,6 @@ export type CookieSetting = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxAge?: number | undefined;
 	secure?: boolean | undefined;
@@ -2177,22 +1957,18 @@ export type DecentralWebhook = {
 	 * @description The identifier
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly id?: number | undefined;
 	/**
 	 * @description The secret to sign the webhook's payload
-	 * @type string | undefined
 	 */
 	readonly secret?: string | undefined;
 	/**
 	 * @description The URL where our webhooks (POST requests) should point to (needs to be https)
-	 * @type string
 	 */
 	webhookUrl: string;
 	/**
 	 * @description The features to trigger webhooks, set values: DEVICE_STATUS, DEVICE_MASTERDATA, DEVICE_CONFIG, DEVICE_LOGS, DEVICE_AUTHS, ACCOUNT_USER
-	 * @type array
 	 */
 	webhookFeatures: DecentralWebhookWebhookFeaturesEnumKey[];
 };
@@ -2241,7 +2017,6 @@ export type MyAccount = {
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
@@ -2250,29 +2025,24 @@ export type MyAccount = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 2
-	 * @type integer
 	 */
 	type: number;
 	/**
 	 * @description The email address
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description true, if the email is verified
-	 * @type boolean | undefined
 	 */
 	emailVerified?: boolean | undefined;
 	/**
 	 * @description The name
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The master account id if it's a sub account
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	masterAccountId?: number | undefined;
 	/**
@@ -2281,52 +2051,43 @@ export type MyAccount = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	rights?: number | undefined;
 	/**
 	 * @description The language code
 	 * @example de
-	 * @type string | undefined
 	 */
 	language?: string | undefined;
 	/**
 	 * @description The optional config
-	 * @type object | undefined
 	 */
 	config?: AccountConfig | undefined;
 	/**
 	 * @description The optional profile
-	 * @type object | undefined
 	 */
 	profile?: AccountProfile | undefined;
 	/**
 	 * @description The secret base64 encoded
-	 * @type array | undefined
 	 */
 	secret?: string[] | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	creationDate: string;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updateDate: string;
 	/**
 	 * @description Set, if your account is not a standard Nuki Web account
-	 * @type object | undefined
 	 */
 	readonly descent?: AccountDescent | undefined;
 	/**
 	 * @description subscription type of the account (b2b)
-	 * @type string | undefined
 	 */
 	shsSubscriptionType?: MyAccountShsSubscriptionTypeEnumKey | undefined;
 	b2bActive?: boolean | undefined;
@@ -2348,17 +2109,14 @@ export type NotificationSetting = {
 	 * @description The smartlock ID, if not set all Smart Locks of the account  are enabled for push notifications
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	smartlockId?: number | undefined;
 	/**
 	 * @description A set on which push notifications should be triggered: lock, unlock, unlatch, lockngo, open, openSSR2 (second output of a Smart Module), ring, doorsensor, warnings, smartlock
-	 * @type array
 	 */
 	triggerEvents: string[];
 	/**
 	 * @description A set of auth IDs to filter push notifications to certain  users or keypads. If no entry push notifications are triggered for all users and keypads
-	 * @type array | undefined
 	 */
 	authIds?: string[] | undefined;
 };
@@ -2366,54 +2124,45 @@ export type NotificationSetting = {
 export type Notification = {
 	/**
 	 * @description The unique notificationId for the notification
-	 * @type string | undefined
 	 */
 	notificationId?: string | undefined;
 	/**
 	 * @description The reference ID, an ID to identify a foreign system
-	 * @type string | undefined
 	 */
 	referenceId?: string | undefined;
 	/**
 	 * @description The push ID or the POST URL for a webhook
-	 * @type string
 	 */
 	pushId: string;
 	/**
 	 * @description The 40 byte hex string to sign the checksumof the POST payload if the notification is webhook (os=2)
 	 * @example 8d41a187c3954f886f9de3a88c2ef22df0eac190
-	 * @type string | undefined
 	 */
 	secret?: string | undefined;
 	/**
 	 * @description The operating system: 0 .. Android, 1 .. iOS, 2 .. web hook
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	os: number;
 	/**
 	 * @description The language of push messages: cs, de, en (default), es, fr, it, nl, sk
-	 * @type string | undefined
 	 */
 	language?: string | undefined;
 	/**
 	 * @description Current state: 0 .. init, 1 .. active, 2 .. failed
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	status?: number | undefined;
 	/**
 	 * @description The last active date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	lastActiveDate?: string | undefined;
 	/**
 	 * @description Settings per Smart Lock
-	 * @type array
 	 */
 	settings: NotificationSetting[];
 };
@@ -2422,43 +2171,36 @@ export type ObjectId = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	timestamp?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	counter?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	time?: number | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	date?: string | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	machineIdentifier?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	processIdentifier?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	timeSecond?: number | undefined;
 };
@@ -2468,12 +2210,10 @@ export type OpenerIntercomBrand = {
 	 * @description The brand ID
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	brandId: number;
 	/**
 	 * @description The brand name
-	 * @type string
 	 */
 	brand: string;
 };
@@ -2483,96 +2223,80 @@ export type OpenerIntercomModel = {
 	 * @description The intercom ID
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	intercomId: number;
 	/**
 	 * @description The related brand ID
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	brandId: number;
 	/**
 	 * @description The type of the model
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	type: number;
 	/**
 	 * @description The model name
-	 * @type string
 	 */
 	model: string;
 	/**
 	 * @description Verified Nuki intercom: 1 .. verified to work, 2 .. may be compatible, but not verified, 3 .. not compatible
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	verified: number;
 	/**
 	 * @description Connection for ground BUS
-	 * @type string
 	 */
 	conGndBus: string;
 	/**
 	 * @description Connection for audio BUS
-	 * @type string
 	 */
 	conBusAudio: string;
 	/**
 	 * @description Connection for audio out
-	 * @type string
 	 */
 	conAudioout: string;
 	/**
 	 * @description Connection for doorbell plus
-	 * @type string
 	 */
 	conDoorbellPlus: string;
 	/**
 	 * @description Connection for doorbell minus
-	 * @type string
 	 */
 	conDoorbellMinus: string;
 	/**
 	 * @description Connection for open the door
-	 * @type string
 	 */
 	conOpendoor: string;
 	/**
 	 * @description Connection for ground analogue
-	 * @type string
 	 */
 	conGndAnalogue: string;
 	/**
 	 * @description Settings value for BUS mode switch
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	busModeSwitch: number;
 	/**
 	 * @description Settings value for BUS mode switch short cicuit duration
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	busModeSwitchShortCircuitDuration: number;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	creationDate?: string | undefined;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updateDate?: string | undefined;
 };
@@ -2581,19 +2305,16 @@ export type Pagination = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	totalItems?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	totalPages?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	currentPage?: number | undefined;
 	nextPage?: string | undefined;
@@ -2601,7 +2322,6 @@ export type Pagination = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	pageSize?: number | undefined;
 };
@@ -2617,7 +2337,6 @@ export type Preference = {
 	/**
 	 * @description
 	 * Format: `float`
-	 * @type number | undefined
 	 */
 	quality?: number | undefined;
 };
@@ -2626,19 +2345,16 @@ export type Range = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	index?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	instanceSize?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	unitName?: string | undefined;
@@ -2671,14 +2387,12 @@ export type SelectionRegistration = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	interestOperations?: number | undefined;
 	selectionListener?: SelectionListener | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readyOperations?: number | undefined;
 	selectableChannel?: SelectableChannel | undefined;
@@ -2698,7 +2412,6 @@ export type Representation = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	modificationDate?: string | undefined;
 	tag?: Tag | undefined;
@@ -2708,14 +2421,12 @@ export type Representation = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	expirationDate?: string | undefined;
 	range?: Range | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	empty?: boolean | undefined;
@@ -2726,7 +2437,6 @@ export type Representation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	availableSize?: number | undefined;
 	registration?: SelectionRegistration | undefined;
@@ -2745,7 +2455,6 @@ export type StackTraceElement = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	lineNumber?: number | undefined;
 	className?: string | undefined;
@@ -2764,7 +2473,6 @@ export type Status = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	description?: string | undefined;
@@ -2787,7 +2495,6 @@ export type Warning = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	date?: string | undefined;
 	status?: Status | undefined;
@@ -2804,7 +2511,6 @@ export type Request = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	date?: string | undefined;
 	entity?: Representation | undefined;
@@ -2823,7 +2529,6 @@ export type Request = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxForwards?: number | undefined;
 	method?: Method | undefined;
@@ -2849,14 +2554,12 @@ export type ReservationAccessTimesUpdate = {
 	 * @description Custom check in time in minutes from midnight
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	checkInTime?: number | undefined;
 	/**
 	 * @description Custom check out time in minutes from midnight
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	checkOutTime?: number | undefined;
 };
@@ -2868,7 +2571,6 @@ export type ServerInfo = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	port?: number | undefined;
 };
@@ -2899,7 +2601,6 @@ export type Response = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	date?: string | undefined;
 	entity?: Representation | undefined;
@@ -2915,13 +2616,11 @@ export type Response = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessControlMaxAge?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	age?: number | undefined;
 	allowedMethods?: Method[] | undefined;
@@ -2937,7 +2636,6 @@ export type Response = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	retryAfter?: string | undefined;
 	serverInfo?: ServerInfo | undefined;
@@ -2988,19 +2686,16 @@ export type ShsSubscription = {
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updateDate?: string | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	creationDate?: string | undefined;
 	/**
 	 * @description
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	expirationDate?: string | undefined;
 	isInGracePeriod?: boolean | undefined;
@@ -3009,7 +2704,6 @@ export type ShsSubscription = {
 	/**
 	 * @description
 	 * Format: `uuid`
-	 * @type string | undefined
 	 */
 	contractId?: string | undefined;
 };
@@ -3017,21 +2711,18 @@ export type ShsSubscription = {
 export type SmartlockConfig = {
 	/**
 	 * @description The name of the smartlock for new users
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The latitude of the smartlock position
 	 *
 	 * Format: `float`
-	 * @type number
 	 */
 	latitude: number;
 	/**
 	 * @description The longitude of the smartlock position
 	 *
 	 * Format: `float`
-	 * @type number
 	 */
 	longitude: number;
 	/**
@@ -3040,58 +2731,48 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 2
-	 * @type integer | undefined
 	 */
 	readonly capabilities?: number | undefined;
 	/**
 	 * @description True if the door should be unlatched on unlocking (knob) (only for type=1 and type=3)
-	 * @type boolean | undefined
 	 */
 	autoUnlatch?: boolean | undefined;
 	/**
 	 * @description True if the door has a lift up handle, which is required to be lifted up to lock the door
-	 * @type boolean | undefined
 	 */
 	liftUpHandle?: boolean | undefined;
 	/**
 	 * @description True if the pairing is allowed via the smartlock button
-	 * @type boolean | undefined
 	 */
 	pairingEnabled?: boolean | undefined;
 	/**
 	 * @description True if the button on the smartlock is enabled
-	 * @type boolean | undefined
 	 */
 	buttonEnabled?: boolean | undefined;
 	/**
 	 * @description True if the LED on the smartlock is enabled
-	 * @type boolean | undefined
 	 */
 	ledEnabled?: boolean | undefined;
 	/**
 	 * @description The brightness of the LED: 0 .. off, 5 .. max (only for type=1 and type=3)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ledBrightness?: number | undefined;
 	/**
 	 * @description [deprecated] The timezone offset (in minutes)
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	timezoneOffset: number;
 	/**
 	 * @description [deprecated] The daylight saving mode: 0 .. off, 1 .. european
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	daylightSavingMode?: number | undefined;
 	/**
 	 * @description True if a fob is paired with the smartlock
-	 * @type boolean | undefined
 	 */
 	readonly fobPaired?: boolean | undefined;
 	/**
@@ -3100,7 +2781,6 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 8
-	 * @type integer | undefined
 	 */
 	readonly fobAction1?: number | undefined;
 	/**
@@ -3109,7 +2789,6 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 8
-	 * @type integer | undefined
 	 */
 	readonly fobAction2?: number | undefined;
 	/**
@@ -3118,19 +2797,16 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 8
-	 * @type integer | undefined
 	 */
 	readonly fobAction3?: number | undefined;
 	/**
 	 * @description True if the smartlock should only lock once (instead of twice) (only for type=1)
-	 * @type boolean
 	 */
 	singleLock: boolean;
 	/**
 	 * @description The operating mode of the opener (only for type=2): 0x00 .. generic door opener, 0x01 .. analogue intercom, 0x02 .. digital intercom, 0x03 .. digital intercom Siedle, 0x04 .. digital intercom TCS, 0x05 .. digital intercom Bticino, 0x06 .. analog intercom Siedle HTS, 0x07 .. digital intercom STR, 0x08 .. digital intercom Ritto, 0x09 .. digital intercom Fermax, 0x0A .. digital intercom Comelit, 0x0B .. digital intercom Urmet BiBus, 0x0C .. digital intercom Urmet 2Voice, 0x0D .. digital intercom Golmar, 0x0E .. digital intercom SKS, 0x0F .. digital intercom Spare
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly operatingMode?: number | undefined;
 	/**
@@ -3139,17 +2815,14 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 3
-	 * @type integer
 	 */
 	advertisingMode: number;
 	/**
 	 * @description True if a keypad is paired with the smartlock
-	 * @type boolean | undefined
 	 */
 	readonly keypadPaired?: boolean | undefined;
 	/**
 	 * @description True if a keypad 2 is paired with the smartlock
-	 * @type boolean | undefined
 	 */
 	readonly keypad2Paired?: boolean | undefined;
 	/**
@@ -3158,7 +2831,6 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 3
-	 * @type integer | undefined
 	 */
 	readonly homekitState?: number | undefined;
 	/**
@@ -3167,7 +2839,6 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 4
-	 * @type integer | undefined
 	 */
 	readonly matterState?: number | undefined;
 	/**
@@ -3176,24 +2847,20 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 45
-	 * @type integer
 	 */
 	timezoneId: number;
 	/**
 	 * @description The device type of a Nuki device
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly deviceType?: number | undefined;
 	/**
 	 * @description Flag that indicates if the devices internal WIFI module can be used
-	 * @type boolean | undefined
 	 */
 	readonly wifiEnabled?: boolean | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
@@ -3202,7 +2869,6 @@ export type SmartlockConfig = {
 	 * Format: `int32`
 	 * @minimum 1
 	 * @maximum 3
-	 * @type integer | undefined
 	 */
 	readonly productVariant?: number | undefined;
 };
@@ -3218,19 +2884,16 @@ export type SmartlockAdvancedConfig = {
 	 * @description The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	singleButtonPressAction?: number | undefined;
 	/**
 	 * @description The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	doubleButtonPressAction?: number | undefined;
 	/**
 	 * @description Flag that indicates if the automatic detection of the battery type is enabled
-	 * @type boolean | undefined
 	 */
 	automaticBatteryTypeDetection?: boolean | undefined;
 	/**
@@ -3241,83 +2904,70 @@ export type SmartlockAdvancedConfig = {
 	unlatchDuration?: (1 | 3 | 5 | 7 | 10 | 15 | 20 | 30) | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
 	 * @description The absolute total position in degrees that has been reached during calibration
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	readonly totalDegrees: number;
 	/**
 	 * @description Offset that alters the single locked position
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	singleLockedPositionOffsetDegrees: number;
 	/**
 	 * @description Offset that alters the position where transition from unlocked to locked happens
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	unlockedToLockedTransitionOffsetDegrees?: number | undefined;
 	/**
 	 * @description Offset that alters the unlocked position
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	unlockedPositionOffsetDegrees: number;
 	/**
 	 * @description Offset that alters the locked position
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	lockedPositionOffsetDegrees: number;
 	/**
 	 * @description Flag that indicates that the inner side of the used cylinder is detached from the outer side
-	 * @type boolean | undefined
 	 */
 	detachedCylinder?: boolean | undefined;
 	/**
 	 * @description The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	batteryType: number;
 	/**
 	 * @description New separate flag with FW >= 2.7.8/1.9.1: The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time
-	 * @type boolean | undefined
 	 */
 	autoLock?: boolean | undefined;
 	/**
 	 * @description Seconds until the smart lock relocks itself after it has been unlocked. FW < 2.7.8/1.9.1: No auto relock if value is 0, FW >= 2.7.8/1.9.1: has to be >=2 (defaults to 2 for values <2 if autoLock is set to true)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	autoLockTimeout?: number | undefined;
 	/**
 	 * @description Flag that indicates if available firmware updates for the deviceshould be installed automatically
-	 * @type boolean | undefined
 	 */
 	autoUpdateEnabled?: boolean | undefined;
 	/**
 	 * @description Field used for setting the motor speed. 0x00 ... standard, 0x01 ... fast, 0x02 ... slow
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	motorSpeed?: number | undefined;
 	/**
 	 * @description Flag indicating if the slow speed shall be applied during NightMode
-	 * @type boolean | undefined
 	 */
 	enableSlowSpeedDuringNightmode?: boolean | undefined;
 };
@@ -3327,7 +2977,6 @@ export type SmartlockOpenerAdvancedConfig = {
 	 * @description The database ID of the connected intercom
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	readonly intercomId: number;
 	/**
@@ -3340,52 +2989,44 @@ export type SmartlockOpenerAdvancedConfig = {
 	 * @description Duration of the short circuit for BUS mode switching in ms
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	shortCircuitDuration: number;
 	/**
 	 * @description Delay of electric strike activation in ms after lock action 3 'electric strike actuation'
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	electricStrikeDelay: number;
 	/**
 	 * @description Random electricStrikeDelay (range 3000 - 7000 ms) in order to simulate a person inside actuating the electric strike
-	 * @type boolean
 	 */
 	randomElectricStrikeDelay: boolean;
 	/**
 	 * @description Duration in ms of electric strike actuation lock action 3 'electric strike actuation'
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	electricStrikeDuration: number;
 	/**
 	 * @description Flag to disable RTO after ring
-	 * @type boolean
 	 */
 	disableRtoAfterRing: boolean;
 	/**
 	 * @description After this period of time in minutes, RTO gets deactivated automatically
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	rtoTimeout: number;
 	/**
 	 * @description The doorbell supression bitmask: first bit (least significant) .. whenever the doorbell rings and CM and RTO are inactive, second bit .. RTO is active, third bit .. CM is active
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	doorbellSuppression: number;
 	/**
 	 * @description Duration in ms of doorbell suppression (only in Operating mode 2 'digital Intercom')
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	doorbellSuppressionDuration: number;
 	/**
@@ -3422,43 +3063,36 @@ export type SmartlockOpenerAdvancedConfig = {
 	 * @description The sound level
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	soundLevel: number;
 	/**
 	 * @description The desired action, if the button is pressed once: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	singleButtonPressAction: number;
 	/**
 	 * @description The desired action, if the button is pressed twice: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	doubleButtonPressAction: number;
 	/**
 	 * @description The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	batteryType: number;
 	/**
 	 * @description Flag that indicates if the automatic detection of the battery type is enabled
-	 * @type boolean | undefined
 	 */
 	automaticBatteryTypeDetection?: boolean | undefined;
 	/**
 	 * @description Flag that indicates if available firmware updates for the deviceshould be installed automatically
-	 * @type boolean | undefined
 	 */
 	autoUpdateEnabled?: boolean | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 };
@@ -3474,19 +3108,16 @@ export type SmartlockSmartdoorAdvancedConfig = {
 	 * @description The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	singleButtonPressAction?: number | undefined;
 	/**
 	 * @description The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	doubleButtonPressAction?: number | undefined;
 	/**
 	 * @description Flag that indicates if the automatic detection of the battery type is enabled
-	 * @type boolean | undefined
 	 */
 	automaticBatteryTypeDetection?: boolean | undefined;
 	/**
@@ -3497,7 +3128,6 @@ export type SmartlockSmartdoorAdvancedConfig = {
 	unlatchDuration?: (1 | 3 | 5 | 7 | 10 | 15 | 20 | 30) | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
@@ -3508,26 +3138,22 @@ export type SmartlockSmartdoorAdvancedConfig = {
 	buzzerVolume?: (0 | 1 | 2) | undefined;
 	/**
 	 * @description Set of supported battery types: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 254 .. automatic, 255 .. unknown
-	 * @type array | undefined
 	 */
 	readonly supportedBatteryTypes?: number[] | undefined;
 	/**
 	 * @description The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 255 .. unknown
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	batteryType: number;
 	/**
 	 * @description Seconds until the smart lock relocks itself after it has been unlocked. No auto relock if value is 0
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	autoLockTimeout?: number | undefined;
 	/**
 	 * @description The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time
-	 * @type boolean
 	 */
 	autoLock: boolean;
 };
@@ -3539,7 +3165,6 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 4
-	 * @type integer
 	 */
 	mode: number;
 	/**
@@ -3548,7 +3173,6 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 255
-	 * @type integer
 	 */
 	state: number;
 	/**
@@ -3557,7 +3181,6 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 6
-	 * @type integer
 	 */
 	trigger: number;
 	/**
@@ -3566,17 +3189,14 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 5
-	 * @type integer
 	 */
 	lastAction: number;
 	/**
 	 * @description True if the battery state of the device is critical
-	 * @type boolean
 	 */
 	batteryCritical: boolean;
 	/**
 	 * @description True if a Nuki battery pack in a Smart Lock is currently charging
-	 * @type boolean | undefined
 	 */
 	batteryCharging?: boolean | undefined;
 	/**
@@ -3585,17 +3205,14 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 100
-	 * @type integer | undefined
 	 */
 	batteryCharge?: number | undefined;
 	/**
 	 * @description True if the battery of a paired Keypad is critical (only available for supported devices)
-	 * @type boolean | undefined
 	 */
 	keypadBatteryCritical?: boolean | undefined;
 	/**
 	 * @description True if the battery of a paired doorsensor is critical (only available for supported devices)
-	 * @type boolean | undefined
 	 */
 	doorsensorBatteryCritical?: boolean | undefined;
 	/**
@@ -3604,7 +3221,6 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 255
-	 * @type integer
 	 */
 	doorState: number;
 	/**
@@ -3613,7 +3229,6 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 255
-	 * @type integer | undefined
 	 */
 	keypadMountingState?: number | undefined;
 	/**
@@ -3622,24 +3237,20 @@ export type SmartlockState = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 65535
-	 * @type integer
 	 */
 	ringToOpenTimer: number;
 	/**
 	 * @description End date of ring to open timeout; null if ring to open is not active (type=2 only)
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	ringToOpenEnd?: string | undefined;
 	/**
 	 * @description True if night mode currently active
-	 * @type boolean
 	 */
 	nightMode: boolean;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 };
@@ -3649,94 +3260,78 @@ export type Smartlock = {
 	 * @description The smartlock id
 	 *
 	 * Format: `int64`
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description The type: 0 .. Smartlock 1/2, 1 .. Box, 2 .. Opener, 3 .. Smartdoor, 4 .. Smartlock 3/4, 5 .. Smartlock 5
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	type: number;
 	/**
 	 * @description The lock mechanism used in the smart door lock: 1 .. MyEVO, 2 .. KFV Genius (only for type = 3)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	lmType?: number | undefined;
 	/**
 	 * @description The authorization id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	authId: number;
 	/**
 	 * @description The name of the smartlock
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The favorite flag
-	 * @type boolean
 	 */
 	favorite: boolean;
 	/**
 	 * @description The config
-	 * @type object | undefined
 	 */
 	config?: SmartlockConfig | undefined;
 	/**
 	 * @description The advanced config
-	 * @type object | undefined
 	 */
 	advancedConfig?: SmartlockAdvancedConfig | undefined;
 	/**
 	 * @description The opener advanced config
-	 * @type object | undefined
 	 */
 	openerAdvancedConfig?: SmartlockOpenerAdvancedConfig | undefined;
 	/**
 	 * @description The smartdoor advanced config
-	 * @type object | undefined
 	 */
 	smartdoorAdvancedConfig?: SmartlockSmartdoorAdvancedConfig | undefined;
 	/**
 	 * @description The web config
-	 * @type object | undefined
 	 */
 	webConfig?: SmartlockWebConfig | undefined;
 	/**
 	 * @description The state
-	 * @type object | undefined
 	 */
 	state?: SmartlockState | undefined;
 	/**
 	 * @description The firmware version
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly firmwareVersion?: number | undefined;
 	/**
 	 * @description The hardware version
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	readonly hardwareVersion?: number | undefined;
 	/**
 	 * @description The operation id - if set it's locked for another operation
-	 * @type string | undefined
 	 */
 	readonly operationId?: string | undefined;
 	/**
@@ -3745,7 +3340,6 @@ export type Smartlock = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 4
-	 * @type integer
 	 */
 	serverState: number;
 	/**
@@ -3754,55 +3348,46 @@ export type Smartlock = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 2
-	 * @type integer
 	 */
 	adminPinState: number;
 	/**
 	 * @description The flag indicating a virtual Smart Lock
-	 * @type boolean | undefined
 	 */
 	readonly virtualDevice?: boolean | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	creationDate?: string | undefined;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updateDate?: string | undefined;
 	/**
 	 * @description In case of any error, it contains the error message
-	 * @type string | undefined
 	 */
 	error?: string | undefined;
 	/**
 	 * @description Previous Subscriptions
-	 * @type array | undefined
 	 */
 	readonly previousSubscriptions?: ShsSubscription[] | undefined;
 	/**
 	 * @description Current Subscription
-	 * @type object | undefined
 	 */
 	readonly currentSubscription?: ShsSubscription | undefined;
 	/**
 	 * @description The region
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	region?: number | undefined;
 	/**
 	 * @description The mounting variant
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	mountingVariant?: number | undefined;
 	opener?: boolean | undefined;
@@ -3818,7 +3403,6 @@ export type SmartlockAction = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 7
-	 * @type integer
 	 */
 	action: number;
 	/**
@@ -3827,7 +3411,6 @@ export type SmartlockAction = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 7
-	 * @type integer | undefined
 	 */
 	option?: number | undefined;
 };
@@ -3839,7 +3422,6 @@ export type SmartlockAdminPinUpdate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 9999
-	 * @type integer
 	 */
 	adminPin: number;
 };
@@ -3847,35 +3429,30 @@ export type SmartlockAdminPinUpdate = {
 export type SmartlockAuth = {
 	/**
 	 * @description The unique id for the smartlock authorization
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The smartlock id
 	 *
 	 * Format: `int64`
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description The smartlock authorization id
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	authId?: number | undefined;
 	/**
 	 * @description The keypad code (only for type keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	fingerprints?:
@@ -3889,43 +3466,36 @@ export type SmartlockAuth = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 2
-	 * @type integer
 	 */
 	readonly type: number;
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description True if the auth is enabled
-	 * @type boolean
 	 */
 	enabled: boolean;
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean
 	 */
 	remoteAllowed: boolean;
 	/**
 	 * @description The lock count
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	lockCount: number;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -3934,59 +3504,50 @@ export type SmartlockAuth = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The last active date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	lastActiveDate?: string | undefined;
 	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	creationDate?: string | undefined;
 	/**
 	 * @description The update date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updateDate?: string | undefined;
 	/**
 	 * @description The operation id - if set the auth is locked for another operations.
-	 * @type object | undefined
 	 */
 	readonly operationId?: ObjectId | undefined;
 	/**
 	 * @description In case of any error, it contains the error message
-	 * @type string | undefined
 	 */
 	error?: string | undefined;
 	/**
 	 * @description The ID of the Nuki App
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	appId?: number | undefined;
 	authTypeAsString?: string | undefined;
@@ -3995,21 +3556,18 @@ export type SmartlockAuth = {
 export type SmartlockAuthCreate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4018,52 +3576,44 @@ export type SmartlockAuthCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user (required if type is NOT 13 .. keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean
 	 */
 	remoteAllowed: boolean;
 	/**
 	 * @description The smart actions enabled flag
-	 * @type boolean | undefined
 	 */
 	smartActionsEnabled?: boolean | undefined;
 	/**
 	 * @description The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description The code of the keypad authorization (only for keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 };
@@ -4071,21 +3621,18 @@ export type SmartlockAuthCreate = {
 export type SmartlockAuthMultiUpdate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4094,50 +3641,42 @@ export type SmartlockAuthMultiUpdate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description True if the auth is enabled
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean | undefined
 	 */
 	remoteAllowed?: boolean | undefined;
 	/**
 	 * @description The code of the keypad authorization (only for keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 	/**
 	 * @description The unique id for the smartlock authorization
-	 * @type string
 	 */
 	id: string;
 };
@@ -4145,21 +3684,18 @@ export type SmartlockAuthMultiUpdate = {
 export type SmartlockAuthUpdate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4168,45 +3704,38 @@ export type SmartlockAuthUpdate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description True if the auth is enabled
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean | undefined
 	 */
 	remoteAllowed?: boolean | undefined;
 	/**
 	 * @description The code of the keypad authorization (only for keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 };
@@ -4214,21 +3743,18 @@ export type SmartlockAuthUpdate = {
 export type SmartlockAuthWithSharedKeyCreate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4237,28 +3763,24 @@ export type SmartlockAuthWithSharedKeyCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 };
@@ -4266,12 +3788,10 @@ export type SmartlockAuthWithSharedKeyCreate = {
 export type SmartlockLogOpenerLog = {
 	/**
 	 * @description Flag indicating if continuous mode was active
-	 * @type boolean
 	 */
 	activeCm: boolean;
 	/**
 	 * @description Flag indicating if ring to open was active
-	 * @type boolean
 	 */
 	activeRto: boolean;
 	/**
@@ -4280,22 +3800,18 @@ export type SmartlockLogOpenerLog = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 6
-	 * @type integer
 	 */
 	source: number;
 	/**
 	 * @description Flag indicating a geo fence induced action
-	 * @type boolean
 	 */
 	flagGeoFence: boolean;
 	/**
 	 * @description Flag indicating a force induced action
-	 * @type boolean
 	 */
 	flagForce: boolean;
 	/**
 	 * @description Flag indicating if doorbell suppression was active
-	 * @type boolean
 	 */
 	flagDoorbellSuppression: boolean;
 };
@@ -4303,14 +3819,12 @@ export type SmartlockLogOpenerLog = {
 export type SmartlockLog = {
 	/**
 	 * @description The unique id for the smartlock log
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The smartlock id
 	 *
 	 * Format: `int64`
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
@@ -4323,17 +3837,14 @@ export type SmartlockLog = {
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description The id of the linked smartlock auth
-	 * @type string | undefined
 	 */
 	authId?: string | undefined;
 	/**
 	 * @description The name
-	 * @type string
 	 */
 	name: string;
 	/**
@@ -4342,7 +3853,6 @@ export type SmartlockLog = {
 	 * Format: `int32`
 	 * @minimum 1
 	 * @maximum 255
-	 * @type integer
 	 */
 	action: number;
 	/**
@@ -4351,7 +3861,6 @@ export type SmartlockLog = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 255
-	 * @type integer
 	 */
 	trigger: number;
 	/**
@@ -4361,50 +3870,42 @@ export type SmartlockLog = {
 	 * Format: `int32`
 	 * @minimum 1
 	 * @maximum 255
-	 * @type integer
 	 */
 	state: number;
 	/**
 	 * @description True if it was an auto unlock
-	 * @type boolean
 	 */
 	autoUnlock: boolean;
 	/**
 	 * @description The log date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	date: string;
 	/**
 	 * @description The opener specific log
-	 * @type object | undefined
 	 */
 	openerLog?: SmartlockLogOpenerLog | undefined;
 	/**
 	 * @description The door sensor warning ajar timeout (in minutes, only for action = 208)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ajarTimeout?: number | undefined;
 	/**
 	 * @description The source of action: 1 .. Keypad code, 2 .. Fingerprint, 3 .. Tap to Unlock, 0 .. Default
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	source?: number | undefined;
 	/**
 	 * @description In case of any error, it contains the error message
-	 * @type string | undefined
 	 */
 	error?: string | undefined;
 	/**
 	 * @description The index of the entry in the activity log of the device. Null for entries stored before the index was recorded
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	logIndex?: number | undefined;
 };
@@ -4412,12 +3913,10 @@ export type SmartlockLog = {
 export type SmartlockUpdate = {
 	/**
 	 * @description The new name of the smartlock
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description True if the smartlock is favorite
-	 * @type boolean | undefined
 	 */
 	favorite?: boolean | undefined;
 };
@@ -4425,21 +3924,18 @@ export type SmartlockUpdate = {
 export type SmartlocksAuthAdvancedCreate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4448,43 +3944,36 @@ export type SmartlocksAuthAdvancedCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountUserId: number;
 	/**
 	 * @description The list of smartlock ids
-	 * @type array
 	 */
 	smartlockIds: number[];
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean
 	 */
 	remoteAllowed: boolean;
 	/**
 	 * @description The smart actions enabled flag
-	 * @type boolean | undefined
 	 */
 	smartActionsEnabled?: boolean | undefined;
 };
@@ -4492,21 +3981,18 @@ export type SmartlocksAuthAdvancedCreate = {
 export type SmartlocksAuthCreate = {
 	/**
 	 * @description The name of the authorization (max 32 chars)
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The allowed from date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedFromDate?: string | undefined;
 	/**
 	 * @description The allowed until date
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	allowedUntilDate?: string | undefined;
 	/**
@@ -4515,57 +4001,48 @@ export type SmartlocksAuthCreate = {
 	 * Format: `int32`
 	 * @minimum 0
 	 * @maximum 127
-	 * @type integer | undefined
 	 */
 	allowedWeekDays?: number | undefined;
 	/**
 	 * @description The allowed from time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedFromTime?: number | undefined;
 	/**
 	 * @description The allowed until time (in minutes from midnight)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	allowedUntilTime?: number | undefined;
 	/**
 	 * @description The id of the linked account user (required if type is NOT 13 .. keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description The list of smartlock ids
-	 * @type array | undefined
 	 */
 	smartlockIds?: number[] | undefined;
 	/**
 	 * @description True if the auth has remote access
-	 * @type boolean
 	 */
 	remoteAllowed: boolean;
 	/**
 	 * @description The smart actions enabled flag
-	 * @type boolean | undefined
 	 */
 	smartActionsEnabled?: boolean | undefined;
 	/**
 	 * @description The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 	/**
 	 * @description The code of the keypad authorization (only for keypad)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	code?: number | undefined;
 };
@@ -4581,14 +4058,12 @@ export type Variant = {
 export type WebhookMessage = {
 	/**
 	 * @description Http Headers as key value pairs
-	 * @type object
 	 */
 	headers: {
 		[key: string]: string;
 	};
 	/**
 	 * @description Http Body as Json
-	 * @type object | undefined
 	 */
 	body?:
 		| {
@@ -4599,12 +4074,10 @@ export type WebhookMessage = {
 	 * @description The timestamp when the message was created
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	timestamp?: string | undefined;
 	/**
 	 * @description Path of the message
-	 * @type string
 	 */
 	path: string;
 };
@@ -4612,69 +4085,58 @@ export type WebhookMessage = {
 export type WebhookLog = {
 	/**
 	 * @description The WebhookLog id
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Request id, set when api-triggered request otherwise empty
-	 * @type string | undefined
 	 */
 	requestId?: string | undefined;
 	/**
 	 * @description If the webhooks sends the data successfully
-	 * @type boolean | undefined
 	 */
 	succeeded?: boolean | undefined;
 	/**
 	 * @description Http Status code of the webhook response
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	responseStatus?: number | undefined;
 	/**
 	 * @description The duration of the webhook in milli seconds
 	 *
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	duration?: number | undefined;
 	/**
 	 * @description The account id
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	accountId: number;
 	/**
 	 * @description Only set if webhook triggered by user
-	 * @type object | undefined
 	 */
 	request?: WebhookMessage | undefined;
 	/**
 	 * @description Set if webhook sent
-	 * @type object | undefined
 	 */
 	response?: WebhookMessage | undefined;
 	/**
 	 * @description Used Api Key for the webhook
 	 *
 	 * Format: `int32`
-	 * @type integer
 	 */
 	apiKeyId: number;
 	/**
 	 * @description last updated time
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	updated: string;
 	/**
 	 * @description Creation Date
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	created: string;
 };
@@ -4704,7 +4166,6 @@ export type PostAccountsResourceQuery = {
 	/**
 	 * @description If false existing API tokens are not deleted if the password is changed
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	deleteApiTokens?: boolean | undefined;
 };
@@ -4719,7 +4180,6 @@ export type PostAccountsResourceStatus409 = unknown;
 
 /**
  * @description Account update representation
- * @type object
  */
 export type PostAccountsResourceBody = AccountUpdate;
 
@@ -4773,7 +4233,6 @@ export type PostAccountEmailChangeResourceStatus409 = unknown;
 
 /**
  * @description Account email change representation
- * @type object
  */
 export type PostAccountEmailChangeResourceBody = AccountEmailChange;
 
@@ -4847,12 +4306,10 @@ export type GetAccountIntegrationsResourceResponse = GetAccountIntegrationsResou
 export type DeleteAccountIntegrationsResourceQuery = {
 	/**
 	 * @description The api key id to delete (this also removes all tokens if no specific tokenId is given)
-	 * @type integer | undefined
 	 */
 	apiKeyId?: number | undefined;
 	/**
 	 * @description The token id if a specific token has to be deleted but not the full api key
-	 * @type integer | undefined
 	 */
 	tokenId?: number | undefined;
 };
@@ -4888,7 +4345,6 @@ export type PostAccountOtpResourceStatus429 = unknown;
 
 /**
  * @description Account one time password enable representation
- * @type object
  */
 export type PostAccountOtpResourceBody = AccountOtpEnable;
 
@@ -4959,7 +4415,6 @@ export type PostAccountPasswordResetResourceStatus401 = unknown;
 
 /**
  * @description Account password reset representation
- * @type object
  */
 export type PostAccountPasswordResetResourceBody = AccountPasswordReset;
 
@@ -5015,7 +4470,6 @@ export type PutAccountSettingResourceStatus401 = unknown;
 
 /**
  * @description Account setting representation
- * @type object
  */
 export type PutAccountSettingResourceBody = AccountSetting;
 
@@ -5064,7 +4518,6 @@ export type DeleteAccountSettingResourceResponse = DeleteAccountSettingResourceS
 export type GetAccountSubsResourceQuery = {
 	/**
 	 * @description The optional email (regex)
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 };
@@ -5096,7 +4549,6 @@ export type PutAccountSubsResourceStatus400 = unknown;
 
 /**
  * @description Account sub create representation
- * @type object
  */
 export type PutAccountSubsResourceBody = AccountSubCreate;
 
@@ -5120,7 +4572,6 @@ export type PutAccountSubsResourceResponse = PutAccountSubsResourceStatus200;
 export type GetAccountSubResourcePath = {
 	/**
 	 * @description The account ID
-	 * @type integer
 	 */
 	accountId: number;
 };
@@ -5149,7 +4600,6 @@ export type GetAccountSubResourceResponse = GetAccountSubResourceStatus200;
 export type PostAccountSubResourcePath = {
 	/**
 	 * @description The account ID
-	 * @type integer
 	 */
 	accountId: number;
 };
@@ -5164,7 +4614,6 @@ export type PostAccountSubResourceStatus409 = unknown;
 
 /**
  * @description Account update representation
- * @type object
  */
 export type PostAccountSubResourceBody = AccountSubUpdate;
 
@@ -5190,7 +4639,6 @@ export type PostAccountSubResourceResponse = PostAccountSubResourceStatus204;
 export type DeleteAccountSubResourcePath = {
 	/**
 	 * @description The account ID
-	 * @type integer
 	 */
 	accountId: number;
 };
@@ -5219,17 +4667,14 @@ export type DeleteAccountSubResourceResponse = DeleteAccountSubResourceStatus204
 export type GetAccountUsersResourceQuery = {
 	/**
 	 * @description Filter for email
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description The offset of the first user in the collection to return
-	 * @type integer | undefined
 	 */
 	offset?: number | undefined;
 	/**
 	 * @description The maximum number of users to return. If the value exceeds the maximum, then the maximum value will be used.
-	 * @type integer | undefined
 	 */
 	limit?: number | undefined;
 };
@@ -5261,7 +4706,6 @@ export type PutAccountUsersResourceStatus400 = unknown;
 
 /**
  * @description Account sub create representation
- * @type object
  */
 export type PutAccountUsersResourceBody = AccountUserCreate;
 
@@ -5285,7 +4729,6 @@ export type PutAccountUsersResourceResponse = PutAccountUsersResourceStatus200;
 export type GetAccountUserResourcePath = {
 	/**
 	 * @description The account user ID
-	 * @type integer
 	 */
 	accountUserId: number;
 };
@@ -5314,7 +4757,6 @@ export type GetAccountUserResourceResponse = GetAccountUserResourceStatus200;
 export type PostAccountUserResourcePath = {
 	/**
 	 * @description The account user ID
-	 * @type integer
 	 */
 	accountUserId: number;
 };
@@ -5331,7 +4773,6 @@ export type PostAccountUserResourceStatus409 = unknown;
 
 /**
  * @description Account update representation
- * @type object
  */
 export type PostAccountUserResourceBody = AccountUserUpdate;
 
@@ -5360,7 +4801,6 @@ export type PostAccountUserResourceResponse =
 export type DeleteAccountUserResourcePath = {
 	/**
 	 * @description The account user ID
-	 * @type integer
 	 */
 	accountUserId: number;
 };
@@ -5418,7 +4858,6 @@ export type PutAddressesResourceStatus401 = unknown;
 
 /**
  * @description Address create representation
- * @type object
  */
 export type PutAddressesResourceBody = AddressCreate;
 
@@ -5443,7 +4882,6 @@ export type PutAddressesResourceResponse = PutAddressesResourceStatus200;
 export type GetAddressTokenResourcePath = {
 	/**
 	 * @description The token ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5475,7 +4913,6 @@ export type GetAddressTokenResourceResponse = GetAddressTokenResourceStatus200;
 export type GetAddressTokenRedeemResourcePath = {
 	/**
 	 * @description The token ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5507,7 +4944,6 @@ export type GetAddressTokenRedeemResourceResponse = GetAddressTokenRedeemResourc
 export type PostAddressTokenRedeemResourcePath = {
 	/**
 	 * @description The token ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5515,7 +4951,6 @@ export type PostAddressTokenRedeemResourcePath = {
 export type PostAddressTokenRedeemResourceQuery = {
 	/**
 	 * @description If false, no email will be sent
-	 * @type boolean | undefined
 	 */
 	email?: boolean | undefined;
 };
@@ -5550,7 +4985,6 @@ export type PostAddressTokenRedeemResourceResponse = PostAddressTokenRedeemResou
 export type PostAddressResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5565,7 +4999,6 @@ export type PostAddressResourceStatus403 = unknown;
 
 /**
  * @description Address update representation
- * @type object
  */
 export type PostAddressResourceBody = AddressUpdate;
 
@@ -5591,7 +5024,6 @@ export type PostAddressResourceResponse = PostAddressResourceStatus204;
 export type DeleteAddressResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5623,7 +5055,6 @@ export type DeleteAddressResourceResponse = DeleteAddressResourceStatus204;
 export type GetAddressReservationsResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5652,12 +5083,10 @@ export type GetAddressReservationsResourceResponse = GetAddressReservationsResou
 export type PostAddressReservationIssueResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The address reservation ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5690,12 +5119,10 @@ export type PostAddressReservationIssueResourceResponse =
 export type PostAddressReservationRevokeResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The address reservation ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5728,12 +5155,10 @@ export type PostAddressReservationRevokeResourceResponse =
 export type PostReservationAccessTimesUpdateResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The reservation ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5746,7 +5171,6 @@ export type PostReservationAccessTimesUpdateResourceStatus401 = unknown;
 
 /**
  * @description Reservation access times update representation
- * @type object
  */
 export type PostReservationAccessTimesUpdateResourceBody = ReservationAccessTimesUpdate;
 
@@ -5772,7 +5196,6 @@ export type PostReservationAccessTimesUpdateResourceResponse =
 export type GetAddressTokensResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5804,7 +5227,6 @@ export type GetAddressTokensResourceResponse = GetAddressTokensResourceStatus200
 export type GetAddressUnitsResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5836,7 +5258,6 @@ export type GetAddressUnitsResourceResponse = GetAddressUnitsResourceStatus200;
 export type PutAddressUnitsResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5851,7 +5272,6 @@ export type PutAddressUnitsResourceStatus403 = unknown;
 
 /**
  * @description Address unit representation
- * @type object
  */
 export type PutAddressUnitsResourceBody = Omit<
 	NonNullable<AddressUnit>,
@@ -5880,7 +5300,6 @@ export type PutAddressUnitsResourceResponse = PutAddressUnitsResourceStatus200;
 export type DeleteAddressUnitsResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 };
@@ -5897,7 +5316,6 @@ export type DeleteAddressUnitsResourceStatus423 = unknown;
 
 /**
  * @description Address unit IDs to delete
- * @type array
  */
 export type DeleteAddressUnitsResourceBody = string[];
 
@@ -5924,12 +5342,10 @@ export type DeleteAddressUnitsResourceResponse = DeleteAddressUnitsResourceStatu
 export type DeleteAddressUnitResourcePath = {
 	/**
 	 * @description The address ID
-	 * @type integer
 	 */
 	addressId: number;
 	/**
 	 * @description The address unit ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -5995,7 +5411,6 @@ export type PutDecentralWebhooksResourceStatus403 = unknown;
 
 /**
  * @description Decentral webhook representation
- * @type object
  */
 export type PutDecentralWebhooksResourceBody = Omit<NonNullable<DecentralWebhook>, "id" | "secret">;
 
@@ -6021,7 +5436,6 @@ export type PutDecentralWebhooksResourceResponse = PutDecentralWebhooksResourceS
 export type DeleteDecentralWebhookResourcePath = {
 	/**
 	 * @description The ID of the decentral webhook
-	 * @type integer
 	 */
 	id: number;
 };
@@ -6079,7 +5493,6 @@ export type PutApiKeysResourceStatus401 = unknown;
 
 /**
  * @description Api key create representation
- * @type object
  */
 export type PutApiKeysResourceBody = ApiKeyCreate;
 
@@ -6104,7 +5517,6 @@ export type PutApiKeysResourceResponse = PutApiKeysResourceStatus200;
 export type PostApiKeyResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6119,7 +5531,6 @@ export type PostApiKeyResourceStatus503 = unknown;
 
 /**
  * @description Api key update representation
- * @type object
  */
 export type PostApiKeyResourceBody = ApiKeyUpdate;
 
@@ -6145,7 +5556,6 @@ export type PostApiKeyResourceResponse = PostApiKeyResourceStatus204;
 export type DeleteApiKeyResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6174,7 +5584,6 @@ export type DeleteApiKeyResourceResponse = DeleteApiKeyResourceStatus204;
 export type GetApiKeyAdvancedResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6209,7 +5618,6 @@ export type GetApiKeyAdvancedResourceResponse = GetApiKeyAdvancedResourceStatus2
 export type PostApiKeyAdvancedResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6222,7 +5630,6 @@ export type PostApiKeyAdvancedResourceStatus401 = unknown;
 
 /**
  * @description Update for advaced api key representation
- * @type object
  */
 export type PostApiKeyAdvancedResourceBody = AdvancedApiKeyUpdate;
 
@@ -6247,7 +5654,6 @@ export type PostApiKeyAdvancedResourceResponse = PostApiKeyAdvancedResourceStatu
 export type PutApiKeyAdvancedResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6260,7 +5666,6 @@ export type PutApiKeyAdvancedResourceStatus401 = unknown;
 
 /**
  * @description Apply for advaced api key representation
- * @type object
  */
 export type PutApiKeyAdvancedResourceBody = Omit<
 	NonNullable<AdvancedApiKeyCreate>,
@@ -6288,7 +5693,6 @@ export type PutApiKeyAdvancedResourceResponse = PutApiKeyAdvancedResourceStatus2
 export type DeleteApiKeyAdvancedResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6317,7 +5721,6 @@ export type DeleteApiKeyAdvancedResourceResponse = DeleteApiKeyAdvancedResourceS
 export type PostApiKeyAdvancedReactivateResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6350,7 +5753,6 @@ export type PostApiKeyAdvancedReactivateResourceResponse =
 export type GetApiKeyTokensResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6379,7 +5781,6 @@ export type GetApiKeyTokensResourceResponse = GetApiKeyTokensResourceStatus200;
 export type PutApiKeyTokensResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6392,7 +5793,6 @@ export type PutApiKeyTokensResourceStatus401 = unknown;
 
 /**
  * @description Api key token create representation
- * @type object
  */
 export type PutApiKeyTokensResourceBody = ApiKeyTokenCreate;
 
@@ -6417,12 +5817,10 @@ export type PutApiKeyTokensResourceResponse = PutApiKeyTokensResourceStatus200;
 export type PostApiKeyTokenResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 	/**
 	 * @description The API key token ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -6435,7 +5833,6 @@ export type PostApiKeyTokenResourceStatus401 = unknown;
 
 /**
  * @description Api key token update representation
- * @type object
  */
 export type PostApiKeyTokenResourceBody = ApiKeyTokenUpdate;
 
@@ -6460,12 +5857,10 @@ export type PostApiKeyTokenResourceResponse = PostApiKeyTokenResourceStatus204;
 export type DeleteApiKeyTokenResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 	/**
 	 * @description The API key token ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -6494,7 +5889,6 @@ export type DeleteApiKeyTokenResourceResponse = DeleteApiKeyTokenResourceStatus2
 export type GetWebhookLogsResourcePath = {
 	/**
 	 * @description The API key ID
-	 * @type integer
 	 */
 	apiKeyId: number;
 };
@@ -6502,13 +5896,11 @@ export type GetWebhookLogsResourcePath = {
 export type GetWebhookLogsResourceQuery = {
 	/**
 	 * @description Optionally filter for older logs
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description Amount of logs (max: 100)
 	 * @default 50
-	 * @type integer | undefined
 	 */
 	limit?: number | undefined;
 };
@@ -6542,7 +5934,6 @@ export type PostSmartlockBulkWebConfigResourceStatus401 = unknown;
 
 /**
  * @description Smartlocks web config update representation
- * @type object
  */
 export type PostSmartlockBulkWebConfigResourceBody = BulkWebConfigRequest;
 
@@ -6592,7 +5983,6 @@ export type GetCompaniesResourceResponse = GetCompaniesResourceStatus200;
 export type GetNotificationsResourceQuery = {
 	/**
 	 * @description The reference ID to the third party system
-	 * @type string | undefined
 	 */
 	referenceId?: string | undefined;
 };
@@ -6628,7 +6018,6 @@ export type PutNotificationsResourceStatus403 = unknown;
 
 /**
  * @description Notification representation
- * @type object
  */
 export type PutNotificationsResourceBody = Notification;
 
@@ -6654,7 +6043,6 @@ export type PutNotificationsResourceResponse = PutNotificationsResourceStatus200
 export type GetNotificationResourcePath = {
 	/**
 	 * @description The unique notification ID
-	 * @type string
 	 */
 	notificationId: string;
 };
@@ -6689,7 +6077,6 @@ export type GetNotificationResourceResponse = GetNotificationResourceStatus200;
 export type PostNotificationResourcePath = {
 	/**
 	 * @description The unique notification ID
-	 * @type string
 	 */
 	notificationId: string;
 };
@@ -6704,7 +6091,6 @@ export type PostNotificationResourceStatus403 = unknown;
 
 /**
  * @description Notification update representation
- * @type object
  */
 export type PostNotificationResourceBody = Notification;
 
@@ -6730,7 +6116,6 @@ export type PostNotificationResourceResponse = PostNotificationResourceStatus200
 export type DeleteNotificationResourcePath = {
 	/**
 	 * @description The unique notification ID
-	 * @type string
 	 */
 	notificationId: string;
 };
@@ -6783,7 +6168,6 @@ export type GetOpenerBrandsResourceResponse = GetOpenerBrandsResourceStatus200;
 export type GetOpenerBrandResourcePath = {
 	/**
 	 * @description The brand ID
-	 * @type integer
 	 */
 	brandId: number;
 };
@@ -6809,17 +6193,14 @@ export type GetOpenerBrandResourceResponse = GetOpenerBrandResourceStatus200;
 export type GetOpenerIntercomsResourceQuery = {
 	/**
 	 * @description Filter for brandId. Required if 'recentlyChanged' is not set
-	 * @type integer | undefined
 	 */
 	brandId?: number | undefined;
 	/**
 	 * @description If true, return intercoms ignoring their verified value
-	 * @type boolean | undefined
 	 */
 	ignoreVerified?: boolean | undefined;
 	/**
 	 * @description If true, return all intercoms which recently were updated
-	 * @type boolean | undefined
 	 */
 	recentlyChanged?: boolean | undefined;
 };
@@ -6845,7 +6226,6 @@ export type GetOpenerIntercomsResourceResponse = GetOpenerIntercomsResourceStatu
 export type GetOpenerIntercomResourcePath = {
 	/**
 	 * @description The intercom ID
-	 * @type integer
 	 */
 	intercomId: number;
 };
@@ -6871,7 +6251,6 @@ export type GetOpenerIntercomResourceResponse = GetOpenerIntercomResourceStatus2
 export type GetServicesResourceQuery = {
 	/**
 	 * @description Filter for service IDs (comma-separated eg: airbnb,guesty,smoobu)
-	 * @type string | undefined
 	 */
 	serviceIds?: string | undefined;
 };
@@ -6900,7 +6279,6 @@ export type GetServicesResourceResponse = GetServicesResourceStatus200;
 export type GetServiceResourcePath = {
 	/**
 	 * @description The service ID
-	 * @type string
 	 */
 	serviceId: string;
 };
@@ -6929,7 +6307,6 @@ export type GetServiceResourceResponse = GetServiceResourceStatus200;
 export type PostServiceLinkResourcePath = {
 	/**
 	 * @description The service ID
-	 * @type string
 	 */
 	serviceId: string;
 };
@@ -6961,7 +6338,6 @@ export type PostServiceLinkResourceResponse = PostServiceLinkResourceStatus200;
 export type PostServiceSyncResourcePath = {
 	/**
 	 * @description The service ID
-	 * @type string
 	 */
 	serviceId: string;
 };
@@ -6993,7 +6369,6 @@ export type PostServiceSyncResourceResponse = PostServiceSyncResourceStatus204;
 export type PostServiceUnlinkResourcePath = {
 	/**
 	 * @description The service ID
-	 * @type string
 	 */
 	serviceId: string;
 };
@@ -7025,12 +6400,10 @@ export type PostServiceUnlinkResourceResponse = PostServiceUnlinkResourceStatus2
 export type GetSmartlocksResourceQuery = {
 	/**
 	 * @description Filter for authId
-	 * @type integer | undefined
 	 */
 	authId?: number | undefined;
 	/**
 	 * @description Filter for type
-	 * @type integer | undefined
 	 */
 	type?: number | undefined;
 };
@@ -7059,12 +6432,10 @@ export type GetSmartlocksResourceResponse = GetSmartlocksResourceStatus200;
 export type GetSmartlocksAuthsResourceQuery = {
 	/**
 	 * @description Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description Filter for authorization's types (comma-separated eg: 0,2,3)
-	 * @type string | undefined
 	 */
 	types?: string | undefined;
 };
@@ -7104,7 +6475,6 @@ export type PostSmartlocksAuthsResourceStatus423 = unknown;
 
 /**
  * @description Smartlock authorization update representations
- * @type array
  */
 export type PostSmartlocksAuthsResourceBody = SmartlockAuthMultiUpdate[];
 
@@ -7141,7 +6511,6 @@ export type PutSmartlocksAuthsResourceStatus426 = unknown;
 
 /**
  * @description Smartlock authorization create representation
- * @type object
  */
 export type PutSmartlocksAuthsResourceBody = SmartlocksAuthCreate;
 
@@ -7177,7 +6546,6 @@ export type DeleteSmartlocksAuthsResourceStatus423 = unknown;
 
 /**
  * @description Smartlock authorization IDs to delete
- * @type array
  */
 export type DeleteSmartlocksAuthsResourceBody = string[];
 
@@ -7213,7 +6581,6 @@ export type PutSmartlockAuthsAdvancedResourceStatus426 = unknown;
 
 /**
  * @description Smartlock authorization create representation
- * @type object
  */
 export type PutSmartlockAuthsAdvancedResourceBody = SmartlocksAuthAdvancedCreate;
 
@@ -7241,23 +6608,19 @@ export type GetSmartlocksAuthsPaginatedResourceQuery = {
 	/**
 	 * @description The page number, starting from 0
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	page?: number | undefined;
 	/**
 	 * @description The number of items in one page
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	size?: number | undefined;
 	/**
 	 * @description Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description Filter for authorization's types (comma-separated eg: 0,2,3)
-	 * @type string | undefined
 	 */
 	types?: string | undefined;
 };
@@ -7287,33 +6650,27 @@ export type GetSmartlocksAuthsPaginatedResourceResponse =
 export type GetSmartlocksLogsResourceQuery = {
 	/**
 	 * @description Filter for account users
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description Filter for date (RFC3339)
-	 * @type string | undefined
 	 */
 	fromDate?: string | undefined;
 	/**
 	 * @description Filter for date (RFC3339)
-	 * @type string | undefined
 	 */
 	toDate?: string | undefined;
 	/**
 	 * @description Filter for action
-	 * @type integer | undefined
 	 */
 	action?: number | undefined;
 	/**
 	 * @description Filter for older logs
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description Amount of logs (max: 50)
 	 * @default 20
-	 * @type integer | undefined
 	 */
 	limit?: number | undefined;
 };
@@ -7342,7 +6699,6 @@ export type GetSmartlocksLogsResourceResponse = GetSmartlocksLogsResourceStatus2
 export type GetSmartlockResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7377,7 +6733,6 @@ export type GetSmartlockResourceResponse = GetSmartlockResourceStatus200;
 export type PostSmartlockResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7392,7 +6747,6 @@ export type PostSmartlockResourceStatus403 = unknown;
 
 /**
  * @description Smartlock update representation
- * @type object
  */
 export type PostSmartlockResourceBody = SmartlockUpdate;
 
@@ -7418,7 +6772,6 @@ export type PostSmartlockResourceResponse = PostSmartlockResourceStatus204;
 export type DeleteSmartlockResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7453,7 +6806,6 @@ export type DeleteSmartlockResourceResponse = DeleteSmartlockResourceStatus204;
 export type PostSmartlockActionResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7468,7 +6820,6 @@ export type PostSmartlockActionResourceStatus402 = unknown;
 
 /**
  * @description Smartlock action representation
- * @type object
  */
 export type PostSmartlockActionResourceBody = SmartlockAction;
 
@@ -7494,7 +6845,6 @@ export type PostSmartlockActionResourceResponse = PostSmartlockActionResourceSta
 export type PostSmartlockActionAdvancedResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7511,7 +6861,6 @@ export type PostSmartlockActionAdvancedResourceStatus426 = unknown;
 
 /**
  * @description Smartlock action representation
- * @type object
  */
 export type PostSmartlockActionAdvancedResourceBody = SmartlockAction;
 
@@ -7539,7 +6888,6 @@ export type PostSmartlockActionAdvancedResourceResponse =
 export type PostSmartlockLockActionResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7574,7 +6922,6 @@ export type PostSmartlockLockActionResourceResponse = PostSmartlockLockActionRes
 export type PostSmartlockLockActionAdvancedResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7610,7 +6957,6 @@ export type PostSmartlockLockActionAdvancedResourceResponse =
 export type PostSmartlockUnlockActionResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7645,7 +6991,6 @@ export type PostSmartlockUnlockActionResourceResponse = PostSmartlockUnlockActio
 export type PostSmartlockUnlockActionAdvancedResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -7681,7 +7026,6 @@ export type PostSmartlockUnlockActionAdvancedResourceResponse =
 export type PostSmartlockAdminPinResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7694,7 +7038,6 @@ export type PostSmartlockAdminPinResourceStatus401 = unknown;
 
 /**
  * @description Smartlock admin pin update representation
- * @type object
  */
 export type PostSmartlockAdminPinResourceBody = SmartlockAdminPinUpdate;
 
@@ -7719,7 +7062,6 @@ export type PostSmartlockAdminPinResourceResponse = PostSmartlockAdminPinResourc
 export type PostSmartlockAdvancedConfigResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7732,7 +7074,6 @@ export type PostSmartlockAdvancedConfigResourceStatus401 = unknown;
 
 /**
  * @description Smartlock config update representation
- * @type object
  */
 export type PostSmartlockAdvancedConfigResourceBody = Omit<
 	NonNullable<SmartlockAdvancedConfig>,
@@ -7761,7 +7102,6 @@ export type PostSmartlockAdvancedConfigResourceResponse =
 export type PostSmartlockOpenerAdvancedConfigResourcePath = {
 	/**
 	 * @description The smartlock (opener) ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7774,7 +7114,6 @@ export type PostSmartlockOpenerAdvancedConfigResourceStatus401 = unknown;
 
 /**
  * @description Opener advanced config update representation
- * @type object
  */
 export type PostSmartlockOpenerAdvancedConfigResourceBody = Omit<
 	NonNullable<SmartlockOpenerAdvancedConfig>,
@@ -7803,7 +7142,6 @@ export type PostSmartlockOpenerAdvancedConfigResourceResponse =
 export type PostSmartdoorAdvancedConfigResourcePath = {
 	/**
 	 * @description The smartdoor ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7816,7 +7154,6 @@ export type PostSmartdoorAdvancedConfigResourceStatus401 = unknown;
 
 /**
  * @description Smartdoor advanced config update representation
- * @type object
  */
 export type PostSmartdoorAdvancedConfigResourceBody = Omit<
 	NonNullable<SmartlockSmartdoorAdvancedConfig>,
@@ -7845,7 +7182,6 @@ export type PostSmartdoorAdvancedConfigResourceResponse =
 export type GetSmartlockAuthsResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7853,12 +7189,10 @@ export type GetSmartlockAuthsResourcePath = {
 export type GetSmartlockAuthsResourceQuery = {
 	/**
 	 * @description Filter for smartlock authorization's types (comma-separated eg: 0,2,3)
-	 * @type string | undefined
 	 */
 	types?: string | undefined;
 	/**
 	 * @description Indicates if email should be included in the response
-	 * @type boolean | undefined
 	 */
 	includeEmail?: boolean | undefined;
 };
@@ -7890,7 +7224,6 @@ export type GetSmartlockAuthsResourceResponse = GetSmartlockAuthsResourceStatus2
 export type PutSmartlockAuthsResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7907,7 +7240,6 @@ export type PutSmartlockAuthsResourceStatus426 = unknown;
 
 /**
  * @description Smartlock authorization create representation
- * @type object
  */
 export type PutSmartlockAuthsResourceBody = SmartlockAuthCreate;
 
@@ -7934,7 +7266,6 @@ export type PutSmartlockAuthsResourceResponse = PutSmartlockAuthsResourceStatus2
 export type PostSmartlockAuthWithSharedKeyResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -7949,7 +7280,6 @@ export type PostSmartlockAuthWithSharedKeyResourceStatus404 = unknown;
 
 /**
  * @description Smartlock auth create with shared key
- * @type object
  */
 export type PostSmartlockAuthWithSharedKeyResourceBody = SmartlockAuthWithSharedKeyCreate;
 
@@ -7976,12 +7306,10 @@ export type PostSmartlockAuthWithSharedKeyResourceResponse =
 export type GetSmartlockAuthResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
 	 * @description The smartlock auth unique ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -8013,12 +7341,10 @@ export type GetSmartlockAuthResourceResponse = GetSmartlockAuthResourceStatus200
 export type PostSmartlockAuthResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
 	 * @description The smartlock authorization unique ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -8037,7 +7363,6 @@ export type PostSmartlockAuthResourceStatus423 = unknown;
 
 /**
  * @description Smartlock authorization update representation
- * @type object
  */
 export type PostSmartlockAuthResourceBody = SmartlockAuthUpdate;
 
@@ -8065,12 +7390,10 @@ export type PostSmartlockAuthResourceResponse = PostSmartlockAuthResourceStatus2
 export type DeleteSmartlockAuthResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 	/**
 	 * @description The smartlock authorization unique ID
-	 * @type string
 	 */
 	id: string;
 };
@@ -8105,7 +7428,6 @@ export type DeleteSmartlockAuthResourceResponse = DeleteSmartlockAuthResourceSta
 export type PostSmartlockConfigResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -8118,7 +7440,6 @@ export type PostSmartlockConfigResourceStatus401 = unknown;
 
 /**
  * @description Smartlock config update representation
- * @type object
  */
 export type PostSmartlockConfigResourceBody = Omit<
 	NonNullable<SmartlockConfig>,
@@ -8159,7 +7480,6 @@ export type PostSmartlockConfigResourceResponse = PostSmartlockConfigResourceSta
 export type GetSmartlockLogsResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -8167,38 +7487,31 @@ export type GetSmartlockLogsResourcePath = {
 export type GetSmartlockLogsResourceQuery = {
 	/**
 	 * @description Filter for auths
-	 * @type string | undefined
 	 */
 	authId?: string | undefined;
 	/**
 	 * @description Filter for account users
-	 * @type integer | undefined
 	 */
 	accountUserId?: number | undefined;
 	/**
 	 * @description Filter for date (RFC3339)
-	 * @type string | undefined
 	 */
 	fromDate?: string | undefined;
 	/**
 	 * @description Filter for date (RFC3339)
-	 * @type string | undefined
 	 */
 	toDate?: string | undefined;
 	/**
 	 * @description Filter for action
-	 * @type integer | undefined
 	 */
 	action?: number | undefined;
 	/**
 	 * @description Filter for older logs
-	 * @type string | undefined
 	 */
 	id?: string | undefined;
 	/**
 	 * @description Amount of logs (max: 50)
 	 * @default 20
-	 * @type integer | undefined
 	 */
 	limit?: number | undefined;
 };
@@ -8227,7 +7540,6 @@ export type GetSmartlockLogsResourceResponse = GetSmartlockLogsResourceStatus200
 export type PostSmartlockSyncResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type string
 	 */
 	smartlockId: string;
 };
@@ -8259,7 +7571,6 @@ export type PostSmartlockSyncResourceResponse = PostSmartlockSyncResourceStatus2
 export type PostSmartlockWebConfigResourcePath = {
 	/**
 	 * @description The smartlock ID
-	 * @type integer
 	 */
 	smartlockId: number;
 };
@@ -8272,7 +7583,6 @@ export type PostSmartlockWebConfigResourceStatus401 = unknown;
 
 /**
  * @description Smartlock web config update representation
- * @type object
  */
 export type PostSmartlockWebConfigResourceBody = SmartlockWebConfig;
 
