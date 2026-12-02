@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -66,6 +66,15 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.cwsFilterSchema.cwsGetFilterSchema` | `GET /cws/filter-schema` | Get filter fields |
+
+## feedback
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.feedback.feedbackDiagnosis` | `GET /feedback/diagnosis` | Get the project feedback prompt |
+| `client.api.feedback.feedbackSend` | `POST /feedback/send` | Send feedback |
+| `client.api.feedback.botManagementZoneFeedbackList` | `GET /zones/{zoneId}/bot_management/feedback` | List zone feedback reports |
+| `client.api.feedback.botManagementZoneFeedbackCreate` | `POST /zones/{zoneId}/bot_management/feedback` | Submit a feedback report |
 
 ## brandProtection
 
@@ -182,25 +191,25 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.pagesAssets.pagesAssetsUpload` | `POST /pages/assets/upload` | Upload asset |
 | `client.api.pagesAssets.pagesAssetsUpsertHashes` | `POST /pages/assets/upsert-hashes` | Upsert asset hashes |
 
-## workersK2Other
+## cloudflareK2Other
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.workersK2Other.postK2Produce` | `POST /produce` | Produce records |
-| `client.api.workersK2Other.getK2Subscriptions` | `GET /subscriptions` | List subscriptions |
-| `client.api.workersK2Other.postK2Subscriptions` | `POST /subscriptions` | Create subscription |
-| `client.api.workersK2Other.getV4AccountsByAccountIdK2Streams` | `GET /accounts/{accountId}/k2/streams` | List K2 streams |
-| `client.api.workersK2Other.postV4AccountsByAccountIdK2Streams` | `POST /accounts/{accountId}/k2/streams` | Create K2 stream |
-| `client.api.workersK2Other.deleteV4AccountsByAccountIdK2StreamsByStreamId` | `DELETE /accounts/{accountId}/k2/streams/{streamId}` | Delete K2 stream |
-| `client.api.workersK2Other.getV4AccountsByAccountIdK2StreamsByStreamId` | `GET /accounts/{accountId}/k2/streams/{streamId}` | Get K2 stream |
-| `client.api.workersK2Other.patchV4AccountsByAccountIdK2StreamsByStreamId` | `PATCH /accounts/{accountId}/k2/streams/{streamId}` | Update K2 stream |
-| `client.api.workersK2Other.getV4AccountsByAccountIdK2StreamsByStreamIdSubscriptions` | `GET /accounts/{accountId}/k2/streams/{streamId}/subscriptions` | List subscriptions with consumer lag |
-| `client.api.workersK2Other.deleteK2SubscriptionsBySubscriptionId` | `DELETE /subscriptions/{subscriptionId}` | Delete subscription |
-| `client.api.workersK2Other.getK2SubscriptionsBySubscriptionId` | `GET /subscriptions/{subscriptionId}` | Get subscription |
-| `client.api.workersK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdAck` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/ack` | Acknowledge batch |
-| `client.api.workersK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdExtend` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/extend` | Extend batch lease |
-| `client.api.workersK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdNack` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/nack` | Release batch |
-| `client.api.workersK2Other.postK2SubscriptionsBySubscriptionIdConsume` | `POST /subscriptions/{subscriptionId}/consume` | Consume records |
+| `client.api.cloudflareK2Other.postK2Produce` | `POST /produce` | Produce records |
+| `client.api.cloudflareK2Other.getK2Subscriptions` | `GET /subscriptions` | List subscriptions |
+| `client.api.cloudflareK2Other.postK2Subscriptions` | `POST /subscriptions` | Create subscription |
+| `client.api.cloudflareK2Other.getV4AccountsByAccountIdK2Streams` | `GET /accounts/{accountId}/k2/streams` | List K2 streams |
+| `client.api.cloudflareK2Other.postV4AccountsByAccountIdK2Streams` | `POST /accounts/{accountId}/k2/streams` | Create K2 stream |
+| `client.api.cloudflareK2Other.deleteV4AccountsByAccountIdK2StreamsByStreamId` | `DELETE /accounts/{accountId}/k2/streams/{streamId}` | Delete K2 stream |
+| `client.api.cloudflareK2Other.getV4AccountsByAccountIdK2StreamsByStreamId` | `GET /accounts/{accountId}/k2/streams/{streamId}` | Get K2 stream |
+| `client.api.cloudflareK2Other.patchV4AccountsByAccountIdK2StreamsByStreamId` | `PATCH /accounts/{accountId}/k2/streams/{streamId}` | Update K2 stream |
+| `client.api.cloudflareK2Other.getV4AccountsByAccountIdK2StreamsByStreamIdSubscriptions` | `GET /accounts/{accountId}/k2/streams/{streamId}/subscriptions` | List subscriptions with consumer lag |
+| `client.api.cloudflareK2Other.deleteK2SubscriptionsBySubscriptionId` | `DELETE /subscriptions/{subscriptionId}` | Delete subscription |
+| `client.api.cloudflareK2Other.getK2SubscriptionsBySubscriptionId` | `GET /subscriptions/{subscriptionId}` | Get subscription |
+| `client.api.cloudflareK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdAck` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/ack` | Acknowledge batch |
+| `client.api.cloudflareK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdExtend` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/extend` | Extend batch lease |
+| `client.api.cloudflareK2Other.postK2SubscriptionsBySubscriptionIdBatchesByBatchIdNack` | `POST /subscriptions/{subscriptionId}/batches/{batchId}/nack` | Release batch |
+| `client.api.cloudflareK2Other.postK2SubscriptionsBySubscriptionIdConsume` | `POST /subscriptions/{subscriptionId}/consume` | Consume records |
 
 ## radarAgentReadiness
 
@@ -804,6 +813,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.userSubscription.userSubscriptionGetUserSubscriptions` | `GET /user/subscriptions` | Get User Subscriptions |
 | `client.api.userSubscription.userSubscriptionCreateUserSubscription` | `POST /user/subscriptions` | Create User Subscription |
 | `client.api.userSubscription.userSubscriptionDeleteUserSubscription` | `DELETE /user/subscriptions/{identifier}` | Delete User Subscription |
+| `client.api.userSubscription.userSubscriptionGetUserSubscription` | `GET /user/subscriptions/{identifier}` | Get User Subscription |
 | `client.api.userSubscription.userSubscriptionUpdateUserSubscription` | `PUT /user/subscriptions/{identifier}` | Update User Subscription |
 
 ## userApiTokens
@@ -843,20 +853,20 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.zone.zoneInvalidate` | `POST /zones/{zoneId}/invalidate_cache` | Invalidate Cached Content |
 | `client.api.zone.zonePurge` | `POST /zones/{zoneId}/purge_cache` | Purge Cached Content |
 
-## tsengAbuseComplaintProcessorOther
+## abuseReportsOther
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.tsengAbuseComplaintProcessorOther.listAbuseReports` | `GET /accounts/{accountId}/abuse-reports` | List abuse reports against the account |
-| `client.api.tsengAbuseComplaintProcessorOther.listSubmittedAbuseReports` | `GET /accounts/{accountId}/abuse-reports/submitted` | List submitted abuse reports |
-| `client.api.tsengAbuseComplaintProcessorOther.getSubmittedAbuseReport` | `GET /accounts/{accountId}/abuse-reports/submitted/{reportId}` | Get a submitted abuse report |
-| `client.api.tsengAbuseComplaintProcessorOther.listSubmittedAbuseReportEmails` | `GET /accounts/{accountId}/abuse-reports/submitted/{reportId}/emails` | List emails sent to an abuse report submitter |
-| `client.api.tsengAbuseComplaintProcessorOther.checkAppealEligibility` | `GET /accounts/{accountId}/abuse-reports/{reportId}/appeals/eligibility` | Check whether a report can be appealed |
-| `client.api.tsengAbuseComplaintProcessorOther.listEmails` | `GET /accounts/{accountId}/abuse-reports/{reportId}/emails` | List abuse report emails |
-| `client.api.tsengAbuseComplaintProcessorOther.listMitigations` | `GET /accounts/{accountId}/abuse-reports/{reportId}/mitigations` | List abuse report mitigations |
-| `client.api.tsengAbuseComplaintProcessorOther.requestReview` | `POST /accounts/{accountId}/abuse-reports/{reportId}/mitigations/appeal` | Request review on mitigations |
-| `client.api.tsengAbuseComplaintProcessorOther.getAbuseReport` | `GET /accounts/{accountId}/abuse-reports/{reportParam}` | Get an abuse report against the account |
-| `client.api.tsengAbuseComplaintProcessorOther.submitAbuseReport` | `POST /accounts/{accountId}/abuse-reports/{reportParam}` | Submit an abuse report |
+| `client.api.abuseReportsOther.listAbuseReports` | `GET /accounts/{accountId}/abuse-reports` | List abuse reports against the account |
+| `client.api.abuseReportsOther.listSubmittedAbuseReports` | `GET /accounts/{accountId}/abuse-reports/submitted` | List submitted abuse reports |
+| `client.api.abuseReportsOther.getSubmittedAbuseReport` | `GET /accounts/{accountId}/abuse-reports/submitted/{reportId}` | Get a submitted abuse report |
+| `client.api.abuseReportsOther.listSubmittedAbuseReportEmails` | `GET /accounts/{accountId}/abuse-reports/submitted/{reportId}/emails` | List emails sent to an abuse report submitter |
+| `client.api.abuseReportsOther.checkAppealEligibility` | `GET /accounts/{accountId}/abuse-reports/{reportId}/appeals/eligibility` | Check whether a report can be appealed |
+| `client.api.abuseReportsOther.listEmails` | `GET /accounts/{accountId}/abuse-reports/{reportId}/emails` | List abuse report emails |
+| `client.api.abuseReportsOther.listMitigations` | `GET /accounts/{accountId}/abuse-reports/{reportId}/mitigations` | List abuse report mitigations |
+| `client.api.abuseReportsOther.requestReview` | `POST /accounts/{accountId}/abuse-reports/{reportId}/mitigations/appeal` | Request review on mitigations |
+| `client.api.abuseReportsOther.getAbuseReport` | `GET /accounts/{accountId}/abuse-reports/{reportParam}` | Get an abuse report against the account |
+| `client.api.abuseReportsOther.submitAbuseReport` | `POST /accounts/{accountId}/abuse-reports/{reportParam}` | Submit an abuse report |
 
 ## mcpPortalAnalytics
 
@@ -901,6 +911,15 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessApplications.accessApplicationsPatchUpdateAccessApplicationSettings` | `PATCH /accounts/{accountId}/access/apps/{appId}/settings` | Update Access application settings |
 | `client.api.accessApplications.accessApplicationsPutUpdateAccessApplicationSettings` | `PUT /accounts/{accountId}/access/apps/{appId}/settings` | Update Access application settings |
 | `client.api.accessApplications.accessApplicationsTestAccessPolicies` | `GET /accounts/{accountId}/access/apps/{appId}/user_policy_checks` | Test Access policies |
+| `client.api.accessApplications.generatedGetAccountOrZoneAccountOrZoneIdAccessApps` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps` | List Access applications |
+| `client.api.accessApplications.generatedPostAccountOrZoneAccountOrZoneIdAccessApps` | `POST /{accountOrZone}/{accountOrZoneId}/access/apps` | Add an Access application |
+| `client.api.accessApplications.generatedDeleteAccountOrZoneAccountOrZoneIdAccessAppsAppId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}` | Delete an Access application |
+| `client.api.accessApplications.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsAppId` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}` | Get an Access application |
+| `client.api.accessApplications.generatedPutAccountOrZoneAccountOrZoneIdAccessAppsAppId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}` | Update an Access application |
+| `client.api.accessApplications.generatedPostAccountOrZoneAccountOrZoneIdAccessAppsAppIdRevokeTokens` | `POST /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/revoke_tokens` | Revoke application tokens |
+| `client.api.accessApplications.generatedPatchAccountOrZoneAccountOrZoneIdAccessAppsAppIdSettings` | `PATCH /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/settings` | Update Access application settings |
+| `client.api.accessApplications.generatedPutAccountOrZoneAccountOrZoneIdAccessAppsAppIdSettings` | `PUT /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/settings` | Update Access application settings |
+| `client.api.accessApplications.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdUserPolicyChecks` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/user_policy_checks` | Test Access policies |
 
 ## accessShortLivedCertificateCas
 
@@ -910,6 +929,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessShortLivedCertificateCas.accessShortLivedCertificateCAsDeleteAShortLivedCertificateCa` | `DELETE /accounts/{accountId}/access/apps/{appId}/ca` | Delete a short-lived certificate CA |
 | `client.api.accessShortLivedCertificateCas.accessShortLivedCertificateCAsGetAShortLivedCertificateCa` | `GET /accounts/{accountId}/access/apps/{appId}/ca` | Get a short-lived certificate CA |
 | `client.api.accessShortLivedCertificateCas.accessShortLivedCertificateCAsCreateAShortLivedCertificateCa` | `POST /accounts/{accountId}/access/apps/{appId}/ca` | Create a short-lived certificate CA |
+| `client.api.accessShortLivedCertificateCas.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsCa` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/ca` | List short-lived certificate CAs |
+| `client.api.accessShortLivedCertificateCas.generatedDeleteAccountOrZoneAccountOrZoneIdAccessAppsAppIdCa` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/ca` | Delete a short-lived certificate CA |
+| `client.api.accessShortLivedCertificateCas.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdCa` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/ca` | Get a short-lived certificate CA |
+| `client.api.accessShortLivedCertificateCas.generatedPostAccountOrZoneAccountOrZoneIdAccessAppsAppIdCa` | `POST /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/ca` | Create a short-lived certificate CA |
 
 ## accessApplicationScopedPolicies
 
@@ -921,6 +944,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessApplicationScopedPolicies.accessPoliciesGetAnAccessPolicy` | `GET /accounts/{accountId}/access/apps/{appId}/policies/{policyId}` | Get an Access application policy |
 | `client.api.accessApplicationScopedPolicies.accessPoliciesUpdateAnAccessPolicy` | `PUT /accounts/{accountId}/access/apps/{appId}/policies/{policyId}` | Update an Access application policy |
 | `client.api.accessApplicationScopedPolicies.accessPoliciesConvertReusable` | `PUT /accounts/{accountId}/access/apps/{appId}/policies/{policyId}/make_reusable` | Convert an Access application policy to a reusable policy |
+| `client.api.accessApplicationScopedPolicies.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPolicies` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/policies` | List Access application policies |
+| `client.api.accessApplicationScopedPolicies.generatedPostAccountOrZoneAccountOrZoneIdAccessAppsAppIdPolicies` | `POST /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/policies` | Create an Access application policy |
+| `client.api.accessApplicationScopedPolicies.generatedDeleteAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesPolicyId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/policies/{policyId}` | Delete an Access application policy |
+| `client.api.accessApplicationScopedPolicies.generatedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesPolicyId` | `GET /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/policies/{policyId}` | Get an Access application policy |
+| `client.api.accessApplicationScopedPolicies.generatedPutAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesPolicyId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/apps/{appId}/policies/{policyId}` | Update an Access application policy |
 
 ## accessAuthenticatorDeviceAaguids
 
@@ -949,6 +977,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessMtlsAuthentication.accessMtlsAuthenticationDeleteAnMtlsCertificate` | `DELETE /accounts/{accountId}/access/certificates/{certificateId}` | Delete an mTLS certificate |
 | `client.api.accessMtlsAuthentication.accessMtlsAuthenticationGetAnMtlsCertificate` | `GET /accounts/{accountId}/access/certificates/{certificateId}` | Get an mTLS certificate |
 | `client.api.accessMtlsAuthentication.accessMtlsAuthenticationUpdateAnMtlsCertificate` | `PUT /accounts/{accountId}/access/certificates/{certificateId}` | Update an mTLS certificate |
+| `client.api.accessMtlsAuthentication.generatedGetAccountOrZoneAccountOrZoneIdAccessCertificates` | `GET /{accountOrZone}/{accountOrZoneId}/access/certificates` | List mTLS certificates |
+| `client.api.accessMtlsAuthentication.generatedPostAccountOrZoneAccountOrZoneIdAccessCertificates` | `POST /{accountOrZone}/{accountOrZoneId}/access/certificates` | Add an mTLS certificate |
+| `client.api.accessMtlsAuthentication.generatedGetAccountOrZoneAccountOrZoneIdAccessCertificatesSettings` | `GET /{accountOrZone}/{accountOrZoneId}/access/certificates/settings` | List all mTLS hostname settings |
+| `client.api.accessMtlsAuthentication.generatedPutAccountOrZoneAccountOrZoneIdAccessCertificatesSettings` | `PUT /{accountOrZone}/{accountOrZoneId}/access/certificates/settings` | Update an mTLS certificate's hostname settings |
+| `client.api.accessMtlsAuthentication.generatedDeleteAccountOrZoneAccountOrZoneIdAccessCertificatesCertificateId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/certificates/{certificateId}` | Delete an mTLS certificate |
+| `client.api.accessMtlsAuthentication.generatedGetAccountOrZoneAccountOrZoneIdAccessCertificatesCertificateId` | `GET /{accountOrZone}/{accountOrZoneId}/access/certificates/{certificateId}` | Get an mTLS certificate |
+| `client.api.accessMtlsAuthentication.generatedPutAccountOrZoneAccountOrZoneIdAccessCertificatesCertificateId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/certificates/{certificateId}` | Update an mTLS certificate |
 
 ## accessCustomPages
 
@@ -978,6 +1013,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessGroups.accessGroupsDeleteAnAccessGroup` | `DELETE /accounts/{accountId}/access/groups/{groupId}` | Delete an Access group |
 | `client.api.accessGroups.accessGroupsGetAnAccessGroup` | `GET /accounts/{accountId}/access/groups/{groupId}` | Get an Access group |
 | `client.api.accessGroups.accessGroupsUpdateAnAccessGroup` | `PUT /accounts/{accountId}/access/groups/{groupId}` | Update an Access group |
+| `client.api.accessGroups.generatedGetAccountOrZoneAccountOrZoneIdAccessGroups` | `GET /{accountOrZone}/{accountOrZoneId}/access/groups` | List Access groups |
+| `client.api.accessGroups.generatedPostAccountOrZoneAccountOrZoneIdAccessGroups` | `POST /{accountOrZone}/{accountOrZoneId}/access/groups` | Create an Access group |
+| `client.api.accessGroups.generatedDeleteAccountOrZoneAccountOrZoneIdAccessGroupsGroupId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/groups/{groupId}` | Delete an Access group |
+| `client.api.accessGroups.generatedGetAccountOrZoneAccountOrZoneIdAccessGroupsGroupId` | `GET /{accountOrZone}/{accountOrZoneId}/access/groups/{groupId}` | Get an Access group |
+| `client.api.accessGroups.generatedPutAccountOrZoneAccountOrZoneIdAccessGroupsGroupId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/groups/{groupId}` | Update an Access group |
 
 ## accessIdentityProviders
 
@@ -995,6 +1035,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessIdentityProviders.accessIdentityProvidersListScimUserResources` | `GET /accounts/{accountId}/access/identity_providers/{identityProviderId}/scim/users` | List SCIM User resources |
 | `client.api.accessIdentityProviders.accessIdentityProvidersDeleteScimUserResource` | `DELETE /accounts/{accountId}/access/identity_providers/{identityProviderId}/scim/users/{userId}` | Delete a SCIM User resource |
 | `client.api.accessIdentityProviders.accessIdentityProvidersGetScimUserResource` | `GET /accounts/{accountId}/access/identity_providers/{identityProviderId}/scim/users/{userId}` | Get a SCIM User resource |
+| `client.api.accessIdentityProviders.generatedGetAccountOrZoneAccountOrZoneIdAccessIdentityProviders` | `GET /{accountOrZone}/{accountOrZoneId}/access/identity_providers` | List Access identity providers |
+| `client.api.accessIdentityProviders.generatedPostAccountOrZoneAccountOrZoneIdAccessIdentityProviders` | `POST /{accountOrZone}/{accountOrZoneId}/access/identity_providers` | Add an Access identity provider |
+| `client.api.accessIdentityProviders.generatedDeleteAccountOrZoneAccountOrZoneIdAccessIdentityProvidersIdentityProviderId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/identity_providers/{identityProviderId}` | Delete an Access identity provider |
+| `client.api.accessIdentityProviders.generatedGetAccountOrZoneAccountOrZoneIdAccessIdentityProvidersIdentityProviderId` | `GET /{accountOrZone}/{accountOrZoneId}/access/identity_providers/{identityProviderId}` | Get an Access identity provider |
+| `client.api.accessIdentityProviders.generatedPutAccountOrZoneAccountOrZoneIdAccessIdentityProvidersIdentityProviderId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/identity_providers/{identityProviderId}` | Update an Access identity provider |
 
 ## accessIdpFederationGrants
 
@@ -1047,6 +1092,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.zeroTrustOrganization.zeroTrustOrganizationGetTrustSettings` | `GET /accounts/{accountId}/access/organizations/trust_settings` | Get Zero Trust organization trust settings |
 | `client.api.zeroTrustOrganization.zeroTrustOrganizationUpdateTrustSettings` | `PATCH /accounts/{accountId}/access/organizations/trust_settings` | Update Zero Trust organization trust settings |
 | `client.api.zeroTrustOrganization.zeroTrustOrganizationReplaceTrustSettings` | `PUT /accounts/{accountId}/access/organizations/trust_settings` | Replace Zero Trust organization trust settings |
+| `client.api.zeroTrustOrganization.generatedGetAccountOrZoneAccountOrZoneIdAccessOrganizations` | `GET /{accountOrZone}/{accountOrZoneId}/access/organizations` | Get your Zero Trust organization |
+| `client.api.zeroTrustOrganization.generatedPatchAccountOrZoneAccountOrZoneIdAccessOrganizations` | `PATCH /{accountOrZone}/{accountOrZoneId}/access/organizations` | Partially update your Zero Trust organization |
+| `client.api.zeroTrustOrganization.generatedPostAccountOrZoneAccountOrZoneIdAccessOrganizations` | `POST /{accountOrZone}/{accountOrZoneId}/access/organizations` | Create your Zero Trust organization |
+| `client.api.zeroTrustOrganization.generatedPutAccountOrZoneAccountOrZoneIdAccessOrganizations` | `PUT /{accountOrZone}/{accountOrZoneId}/access/organizations` | Update your Zero Trust organization |
+| `client.api.zeroTrustOrganization.generatedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUser` | `POST /{accountOrZone}/{accountOrZoneId}/access/organizations/revoke_user` | Revoke all Access tokens for a user |
 
 ## accessReusablePolicies
 
@@ -1092,6 +1142,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accessServiceTokens.accessServiceTokensUpdateAServiceToken` | `PUT /accounts/{accountId}/access/service_tokens/{serviceTokenId}` | Update a service token |
 | `client.api.accessServiceTokens.accessServiceTokensRefreshAServiceToken` | `POST /accounts/{accountId}/access/service_tokens/{serviceTokenId}/refresh` | Refresh a service token |
 | `client.api.accessServiceTokens.accessServiceTokensRotateAServiceToken` | `POST /accounts/{accountId}/access/service_tokens/{serviceTokenId}/rotate` | Rotate a service token |
+| `client.api.accessServiceTokens.generatedGetAccountOrZoneAccountOrZoneIdAccessServiceTokens` | `GET /{accountOrZone}/{accountOrZoneId}/access/service_tokens` | List service tokens |
+| `client.api.accessServiceTokens.generatedPostAccountOrZoneAccountOrZoneIdAccessServiceTokens` | `POST /{accountOrZone}/{accountOrZoneId}/access/service_tokens` | Create a service token |
+| `client.api.accessServiceTokens.generatedDeleteAccountOrZoneAccountOrZoneIdAccessServiceTokensServiceTokenId` | `DELETE /{accountOrZone}/{accountOrZoneId}/access/service_tokens/{serviceTokenId}` | Delete a service token |
+| `client.api.accessServiceTokens.generatedGetAccountOrZoneAccountOrZoneIdAccessServiceTokensServiceTokenId` | `GET /{accountOrZone}/{accountOrZoneId}/access/service_tokens/{serviceTokenId}` | Get a service token |
+| `client.api.accessServiceTokens.generatedPutAccountOrZoneAccountOrZoneIdAccessServiceTokensServiceTokenId` | `PUT /{accountOrZone}/{accountOrZoneId}/access/service_tokens/{serviceTokenId}` | Update a service token |
 
 ## accessTags
 
@@ -1262,10 +1317,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.aiGateway.aigBillingSetSpendingLimit` | `POST /accounts/{accountId}/ai-gateway/billing/spending-limit` | Set spending limit (deprecated) |
 | `client.api.aiGateway.aigBillingCreateTopup` | `POST /accounts/{accountId}/ai-gateway/billing/topup` | Create a top-up |
 | `client.api.aiGateway.aigBillingDeleteTopupConfig` | `DELETE /accounts/{accountId}/ai-gateway/billing/topup/config` | Delete auto top-up configuration |
-| `client.api.aiGateway.aigBillingGetTopupConfig` | `GET /accounts/{accountId}/ai-gateway/billing/topup/config` | Get auto top-up configuration |
+| `client.api.aiGateway.aigBillingGetTopupConfig` | `GET /accounts/{accountId}/ai-gateway/billing/topup/config` | Get auto top-up configuration (deprecated) |
 | `client.api.aiGateway.aigBillingSetTopupConfig` | `POST /accounts/{accountId}/ai-gateway/billing/topup/config` | Set auto top-up configuration |
-| `client.api.aiGateway.aigBillingTopupEligibility` | `POST /accounts/{accountId}/ai-gateway/billing/topup/eligibility` | Get top-up eligibility |
-| `client.api.aiGateway.aigBillingGetTopupLimits` | `GET /accounts/{accountId}/ai-gateway/billing/topup/limits` | Get account top-up limits |
+| `client.api.aiGateway.aigBillingGetTopupEligibility` | `GET /accounts/{accountId}/ai-gateway/billing/topup/eligibility` | Get top-up eligibility |
+| `client.api.aiGateway.aigBillingTopupEligibility` | `POST /accounts/{accountId}/ai-gateway/billing/topup/eligibility` | Check top-up eligibility (deprecated) |
+| `client.api.aiGateway.aigBillingGetTopupLimits` | `GET /accounts/{accountId}/ai-gateway/billing/topup/limits` | Get account top-up limits (deprecated) |
 | `client.api.aiGateway.aigBillingCheckTopupStatus` | `POST /accounts/{accountId}/ai-gateway/billing/topup/status` | Check top-up status |
 | `client.api.aiGateway.aigBillingGetUsageHistory` | `GET /accounts/{accountId}/ai-gateway/billing/usage-history` | Get usage history |
 | `client.api.aiGateway.workersAiAiGatewayWebSearch` | `POST /accounts/{accountId}/ai/websearch` | Search the web through AI Gateway |
@@ -1340,6 +1396,16 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.aiGatewayLogs.aigConfigPatchGatewayLog` | `PATCH /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/logs/{id}` | Patch Gateway Log |
 | `client.api.aiGatewayLogs.aigConfigGetGatewayLogRequest` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/logs/{id}/request` | Get Gateway Log Request |
 | `client.api.aiGatewayLogs.aigConfigGetGatewayLogResponse` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/logs/{id}/response` | Get Gateway Log Response |
+
+## aiGatewayModelAliases
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.aiGatewayModelAliases.aigConfigListModelAliases` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases` | List model aliases |
+| `client.api.aiGatewayModelAliases.aigConfigCreateModelAlias` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases` | Create a model alias |
+| `client.api.aiGatewayModelAliases.aigConfigDeleteModelAlias` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}` | Delete a model alias |
+| `client.api.aiGatewayModelAliases.aigConfigGetModelAlias` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}` | Get a model alias |
+| `client.api.aiGatewayModelAliases.aigConfigUpdateModelAlias` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}` | Update a model alias |
 
 ## aiGatewayProviderConfigs
 
@@ -1723,6 +1789,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.usageAnalytics.usageAnalyticsGetAccountStreamUsage` | `GET /accounts/{accountId}/stream/usage` | Get account Stream usage |
 | `client.api.usageAnalytics.usageAnalyticsGetZoneMediaUsage` | `GET /zones/{zoneId}/media/usage` | Get zone Media usage |
 | `client.api.usageAnalytics.usageAnalyticsGetZoneStreamUsage` | `GET /zones/{zoneId}/stream/usage` | Get zone Stream usage |
+| `client.api.usageAnalytics.generatedGetAccountOrZoneAccountOrZoneIdMediaUsage` | `GET /{accountOrZone}/{accountOrZoneId}/media/usage` | Get account or zone Media usage |
+| `client.api.usageAnalytics.generatedGetAccountOrZoneAccountOrZoneIdStreamUsage` | `GET /{accountOrZone}/{accountOrZoneId}/stream/usage` | Get account or zone Stream usage |
 
 ## botnetThreatFeed
 
@@ -1799,7 +1867,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.brapi.brapiPostScreenshot` | `POST /accounts/{accountId}/browser-rendering/screenshot` | Get screenshot. |
 | `client.api.brapi.brapiPostScript` | `POST /accounts/{accountId}/browser-rendering/script` | Dynamic Script - execute code and return browser session details. |
 | `client.api.brapi.brapiPostScriptSessionExecute` | `POST /accounts/{accountId}/browser-rendering/script/{sessionId}` | Dynamic Script - execute code in an existing browser session. |
-| `client.api.brapi.brapiPostSnapshot` | `POST /accounts/{accountId}/browser-rendering/snapshot` | Get HTML content and screenshot. |
+| `client.api.brapi.brapiPostSnapshot` | `POST /accounts/{accountId}/browser-rendering/snapshot` | Capture multiple page formats. |
 
 ## builds
 
@@ -1901,6 +1969,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accountSubscriptions.accountSubscriptionsActionAppendSubscription` | `POST /accounts/{accountId}/subscriptions/{subscriptionIdentifier}/action/append` | Append Subscription Action |
 | `client.api.accountSubscriptions.accountSubscriptionsGetCancelReason` | `GET /accounts/{accountId}/subscriptions/{subscriptionIdentifier}/cancel-reason` | Get Cancel Reason |
 | `client.api.accountSubscriptions.accountSubscriptionsCreateCancelReason` | `POST /accounts/{accountId}/subscriptions/{subscriptionIdentifier}/cancel-reason` | Create Cancel Reason |
+| `client.api.accountSubscriptions.generatedGetAccountOrZoneAccountOrZoneIdSubscriptions` | `GET /{accountOrZone}/{accountOrZoneId}/subscriptions` | List Subscriptions |
+| `client.api.accountSubscriptions.generatedPostAccountOrZoneAccountOrZoneIdSubscriptions` | `POST /{accountOrZone}/{accountOrZoneId}/subscriptions` | Create Subscription |
 
 ## realtimeSfuApps
 
@@ -2000,7 +2070,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.event.getEventRelationships` | `GET /accounts/{accountId}/cloudforce-one/events/by-id/{eventId}/relationships` | List related events |
 | `client.api.event.postEventCreate` | `POST /accounts/{accountId}/cloudforce-one/events/create` | Create an event |
 | `client.api.event.postEventCreateBulk` | `POST /accounts/{accountId}/cloudforce-one/events/create/bulk` | Create events in bulk |
-| `client.api.event.postDOSEventCreateBulkWithRelationships` | `POST /accounts/{accountId}/cloudforce-one/events/create/bulk/relationships` | Create events with relationships in bulk (legacy) |
 | `client.api.event.postEventCopyToNewDS` | `POST /accounts/{accountId}/cloudforce-one/events/dataset/{datasetId}/copy` | Copy events to another dataset |
 | `client.api.event.getEventRead` | `GET /accounts/{accountId}/cloudforce-one/events/dataset/{datasetId}/events/{eventId}` | Get an event |
 | `client.api.event.postEventMoveToNewDS` | `POST /accounts/{accountId}/cloudforce-one/events/dataset/{datasetId}/move` | Move events to another dataset |
@@ -2434,6 +2503,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.settings.getSettings` | `GET /accounts/{accountId}/cni/settings` | Get the current settings for the active account |
 | `client.api.settings.updateSettings` | `PUT /accounts/{accountId}/cni/settings` | Update the current settings for the active account |
+| `client.api.settings.networkQualityGetSettings` | `GET /accounts/{accountId}/networkquality/settings` | Get account Network Quality Test settings |
+| `client.api.settings.networkQualityUpdateSettings` | `PUT /accounts/{accountId}/networkquality/settings` | Update account Network Quality Test settings |
 
 ## slots
 
@@ -2472,6 +2543,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.applications.deleteResourceLibraryApplication` | `DELETE /accounts/{accountId}/resource-library/applications/{id}` | Delete application |
 | `client.api.applications.getResourceLibraryApplicationById` | `GET /accounts/{accountId}/resource-library/applications/{id}` | Get application |
 | `client.api.applications.updateResourceLibraryApplication` | `PATCH /accounts/{accountId}/resource-library/applications/{id}` | Update application |
+| `client.api.applications.getResourceLibraryApplicationReferences` | `GET /accounts/{accountId}/resource-library/applications/{id}/references` | Get application references |
 
 ## containerInstances
 
@@ -2510,6 +2582,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.customCsrsForAnAccount.customCsrsForAnAccountCreateCustomCsr` | `POST /accounts/{accountId}/custom_csrs` | Create Custom CSR |
 | `client.api.customCsrsForAnAccount.customCsrsForAnAccountDeleteCustomCsr` | `DELETE /accounts/{accountId}/custom_csrs/{customCsrId}` | Delete Custom CSR |
 | `client.api.customCsrsForAnAccount.customCsrsForAnAccountCustomCsrDetails` | `GET /accounts/{accountId}/custom_csrs/{customCsrId}` | Custom CSR Details |
+| `client.api.customCsrsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomCsrs` | `GET /{accountOrZone}/{accountOrZoneId}/custom_csrs` | List Custom CSRs |
+| `client.api.customCsrsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdCustomCsrs` | `POST /{accountOrZone}/{accountOrZoneId}/custom_csrs` | Create Custom CSR |
+| `client.api.customCsrsForAnAccount.generatedDeleteAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrId` | `DELETE /{accountOrZone}/{accountOrZoneId}/custom_csrs/{customCsrId}` | Delete Custom CSR |
+| `client.api.customCsrsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomCsrsCustomCsrId` | `GET /{accountOrZone}/{accountOrZoneId}/custom_csrs/{customCsrId}` | Custom CSR Details |
 
 ## accountLevelCustomNameservers
 
@@ -2518,6 +2594,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accountLevelCustomNameservers.accountLevelCustomNameserversListAccountCustomNameservers` | `GET /accounts/{accountId}/custom_ns` | List Account Custom Nameservers |
 | `client.api.accountLevelCustomNameservers.accountLevelCustomNameserversAddAccountCustomNameserver` | `POST /accounts/{accountId}/custom_ns` | Add Account Custom Nameserver |
 | `client.api.accountLevelCustomNameservers.accountLevelCustomNameserversDeleteAccountCustomNameserver` | `DELETE /accounts/{accountId}/custom_ns/{customNsId}` | Delete Account Custom Nameserver |
+| `client.api.accountLevelCustomNameservers.generatedGetAccountOrZoneAccountOrZoneIdCustomNs` | `GET /{accountOrZone}/{accountOrZoneId}/custom_ns` | List account or zone Custom Nameservers |
+| `client.api.accountLevelCustomNameservers.generatedPostAccountOrZoneAccountOrZoneIdCustomNs` | `POST /{accountOrZone}/{accountOrZoneId}/custom_ns` | Add account or zone Custom Nameserver |
 
 ## customPagesForAnAccount
 
@@ -2527,6 +2605,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.customPagesForAnAccount.customPagesForAnAccountCreatePreviewToken` | `POST /accounts/{accountId}/custom_pages/preview_tokens` | Create a preview token |
 | `client.api.customPagesForAnAccount.customPagesForAnAccountGetACustomPage` | `GET /accounts/{accountId}/custom_pages/{identifier}` | Get a custom page |
 | `client.api.customPagesForAnAccount.customPagesForAnAccountUpdateACustomPage` | `PUT /accounts/{accountId}/custom_pages/{identifier}` | Update a custom page |
+| `client.api.customPagesForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomPages` | `GET /{accountOrZone}/{accountOrZoneId}/custom_pages` | List custom pages |
+| `client.api.customPagesForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdCustomPagesPreviewTokens` | `POST /{accountOrZone}/{accountOrZoneId}/custom_pages/preview_tokens` | Create a preview token |
+| `client.api.customPagesForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomPagesIdentifier` | `GET /{accountOrZone}/{accountOrZoneId}/custom_pages/{identifier}` | Get a custom page |
+| `client.api.customPagesForAnAccount.generatedPutAccountOrZoneAccountOrZoneIdCustomPagesIdentifier` | `PUT /{accountOrZone}/{accountOrZoneId}/custom_pages/{identifier}` | Update a custom page |
 
 ## customAssetsForAnAccount
 
@@ -2537,6 +2619,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.customAssetsForAnAccount.customAssetsForAnAccountDeleteACustomAsset` | `DELETE /accounts/{accountId}/custom_pages/assets/{assetName}` | Delete a custom asset |
 | `client.api.customAssetsForAnAccount.customAssetsForAnAccountGetACustomAsset` | `GET /accounts/{accountId}/custom_pages/assets/{assetName}` | Get a custom asset |
 | `client.api.customAssetsForAnAccount.customAssetsForAnAccountUpdateACustomAsset` | `PUT /accounts/{accountId}/custom_pages/assets/{assetName}` | Update a custom asset |
+| `client.api.customAssetsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomPagesAssets` | `GET /{accountOrZone}/{accountOrZoneId}/custom_pages/assets` | List custom assets |
+| `client.api.customAssetsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdCustomPagesAssets` | `POST /{accountOrZone}/{accountOrZoneId}/custom_pages/assets` | Create a custom asset |
+| `client.api.customAssetsForAnAccount.generatedDeleteAccountOrZoneAccountOrZoneIdCustomPagesAssetsAssetName` | `DELETE /{accountOrZone}/{accountOrZoneId}/custom_pages/assets/{assetName}` | Delete a custom asset |
+| `client.api.customAssetsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdCustomPagesAssetsAssetName` | `GET /{accountOrZone}/{accountOrZoneId}/custom_pages/assets/{assetName}` | Get a custom asset |
+| `client.api.customAssetsForAnAccount.generatedPutAccountOrZoneAccountOrZoneIdCustomPagesAssetsAssetName` | `PUT /{accountOrZone}/{accountOrZoneId}/custom_pages/assets/{assetName}` | Update a custom asset |
 
 ## cwsBasicAuthCredentials
 
@@ -2656,6 +2743,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.d1.d1UndeleteDatabase` | `POST /accounts/{accountId}/d1/database/{databaseId}/undelete` | Undelete D1 Database |
 | `client.api.d1.d1ListInsightsDatabases` | `GET /accounts/{accountId}/d1/insights/databases` | List D1 Databases by Usage |
 | `client.api.d1.d1ListInsightsQueries` | `GET /accounts/{accountId}/d1/insights/queries` | List Top D1 Queries |
+| `client.api.d1.d1ListInsightsRecommendations` | `GET /accounts/{accountId}/d1/insights/recommendations` | List D1 Index Recommendations |
+| `client.api.d1.d1GetInsightsSettings` | `GET /accounts/{accountId}/d1/insights/settings` | Get D1 Insights Settings |
+| `client.api.d1.d1UpdateInsightsSettings` | `PUT /accounts/{accountId}/d1/insights/settings` | Update D1 Insights Settings |
 
 ## assetSchemas
 
@@ -2865,11 +2955,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.registrations.deleteRegistration` | `DELETE /accounts/{accountId}/devices/registrations/{registrationId}` | Delete registration |
 | `client.api.registrations.getRegistration` | `GET /accounts/{accountId}/devices/registrations/{registrationId}` | Get registration |
 
-## warpTeamsDeviceApiOther
+## teamsDevicesOther
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.warpTeamsDeviceApiOther.getRegistrationOverrideCodes` | `GET /accounts/{accountId}/devices/registrations/{registrationId}/override_codes` | Get override codes |
+| `client.api.teamsDevicesOther.getRegistrationOverrideCodes` | `GET /accounts/{accountId}/devices/registrations/{registrationId}/override_codes` | Get override codes |
 
 ## devicesResilience
 
@@ -3205,6 +3295,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.dnsRecordsForAnAccount.dnsRecordsForAnAccountGetUsage` | `GET /accounts/{accountId}/dns_records/usage` | Get DNS Record Usage for Account |
+| `client.api.dnsRecordsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdDnsRecordsUsage` | `GET /{accountOrZone}/{accountOrZoneId}/dns_records/usage` | Get DNS Record Usage for account or zone |
 
 ## dnsSettingsForAnAccount
 
@@ -3212,6 +3303,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.dnsSettingsForAnAccount.dnsSettingsForAnAccountListDnsSettings` | `GET /accounts/{accountId}/dns_settings` | Show DNS Settings |
 | `client.api.dnsSettingsForAnAccount.dnsSettingsForAnAccountUpdateDnsSettings` | `PATCH /accounts/{accountId}/dns_settings` | Update DNS Settings |
+| `client.api.dnsSettingsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdDnsSettings` | `GET /{accountOrZone}/{accountOrZoneId}/dns_settings` | Show DNS Settings |
+| `client.api.dnsSettingsForAnAccount.generatedPatchAccountOrZoneAccountOrZoneIdDnsSettings` | `PATCH /{accountOrZone}/{accountOrZoneId}/dns_settings` | Update DNS Settings |
 
 ## customNameserverSetsForAnAccount
 
@@ -3323,17 +3416,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.emailSecuritySettings.emailSecurityGetUrlIgnorePattern` | `GET /accounts/{accountId}/email-security/settings/url_ignore_patterns/{patternId}` | Get a URL ignore pattern |
 | `client.api.emailSecuritySettings.emailSecurityUpdateUrlIgnorePattern` | `PATCH /accounts/{accountId}/email-security/settings/url_ignore_patterns/{patternId}` | Update a URL ignore pattern |
 
-## emailForPlatforms
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.emailForPlatforms.emailDomainsChanges` | `GET /accounts/{accountId}/email/domain-changes` | List Email Domain changes |
-| `client.api.emailForPlatforms.emailDomainsList` | `GET /accounts/{accountId}/email/domains` | List Email Domains |
-| `client.api.emailForPlatforms.emailDomainsCreate` | `POST /accounts/{accountId}/email/domains` | Create an Email Domain |
-| `client.api.emailForPlatforms.emailDomainsDelete` | `DELETE /accounts/{accountId}/email/domains/{emailDomainId}` | Delete an Email Domain |
-| `client.api.emailForPlatforms.emailDomainsGet` | `GET /accounts/{accountId}/email/domains/{emailDomainId}` | Get an Email Domain |
-| `client.api.emailForPlatforms.emailDomainsVerify` | `POST /accounts/{accountId}/email/domains/{emailDomainId}/verify` | Verify an Email Domain |
-
 ## emailRoutingDestinationAddresses
 
 | Call | Request | Summary |
@@ -3357,6 +3439,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.emailRoutingRoutingRules.emailRoutingRoutingRulesDeleteRoutingRule` | `DELETE /zones/{zoneId}/email/routing/rules/{ruleIdentifier}` | Delete routing rule |
 | `client.api.emailRoutingRoutingRules.emailRoutingRoutingRulesGetRoutingRule` | `GET /zones/{zoneId}/email/routing/rules/{ruleIdentifier}` | Get routing rule |
 | `client.api.emailRoutingRoutingRules.emailRoutingRoutingRulesUpdateRoutingRule` | `PUT /zones/{zoneId}/email/routing/rules/{ruleIdentifier}` | Update routing rule |
+| `client.api.emailRoutingRoutingRules.generatedGetAccountOrZoneAccountOrZoneIdEmailRoutingRules` | `GET /{accountOrZone}/{accountOrZoneId}/email/routing/rules` | List account or zone routing rules |
 
 ## emailSending
 
@@ -3384,6 +3467,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.accountEntitlements.entitlementsGetAccountEntitlements` | `GET /accounts/{accountId}/entitlements` | Get Account Entitlements |
+| `client.api.accountEntitlements.generatedGetAccountOrZoneAccountOrZoneIdEntitlements` | `GET /{accountOrZone}/{accountOrZoneId}/entitlements` | Get account or zone Entitlements |
 
 ## r2Bucket
 
@@ -3402,6 +3486,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.r2Bucket.r2DeleteBucketCorsPolicy` | `DELETE /accounts/{accountId}/r2/buckets/{bucketName}/cors` | Delete Bucket CORS Policy |
 | `client.api.r2Bucket.r2GetBucketCorsPolicy` | `GET /accounts/{accountId}/r2/buckets/{bucketName}/cors` | Get Bucket CORS Policy |
 | `client.api.r2Bucket.r2PutBucketCorsPolicy` | `PUT /accounts/{accountId}/r2/buckets/{bucketName}/cors` | Set Bucket CORS Policy |
+| `client.api.r2Bucket.r2ListCustomDomainsLegacy` | `GET /accounts/{accountId}/r2/buckets/{bucketName}/custom_domains` | List Custom Domains of Bucket (Deprecated) |
+| `client.api.r2Bucket.r2AddCustomDomainLegacy` | `POST /accounts/{accountId}/r2/buckets/{bucketName}/custom_domains` | Attach Custom Domain To Bucket (Deprecated) |
+| `client.api.r2Bucket.r2DeleteCustomDomainLegacy` | `DELETE /accounts/{accountId}/r2/buckets/{bucketName}/custom_domains/{domain}` | Remove Custom Domain From Bucket (Deprecated) |
 | `client.api.r2Bucket.r2ListCustomDomains` | `GET /accounts/{accountId}/r2/buckets/{bucketName}/domains/custom` | List Custom Domains of Bucket |
 | `client.api.r2Bucket.r2AddCustomDomain` | `POST /accounts/{accountId}/r2/buckets/{bucketName}/domains/custom` | Attach Custom Domain To Bucket |
 | `client.api.r2Bucket.r2DeleteCustomDomain` | `DELETE /accounts/{accountId}/r2/buckets/{bucketName}/domains/custom/{domain}` | Remove Custom Domain From Bucket |
@@ -3474,6 +3561,11 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.ipAccessRulesForAnAccount.ipAccessRulesForAnAccountDeleteAnIpAccessRule` | `DELETE /accounts/{accountId}/firewall/access_rules/rules/{ruleId}` | Delete an IP Access rule |
 | `client.api.ipAccessRulesForAnAccount.ipAccessRulesForAnAccountGetAnIpAccessRule` | `GET /accounts/{accountId}/firewall/access_rules/rules/{ruleId}` | Get an IP Access rule |
 | `client.api.ipAccessRulesForAnAccount.ipAccessRulesForAnAccountUpdateAnIpAccessRule` | `PATCH /accounts/{accountId}/firewall/access_rules/rules/{ruleId}` | Update an IP Access rule |
+| `client.api.ipAccessRulesForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdFirewallAccessRulesRules` | `GET /{accountOrZone}/{accountOrZoneId}/firewall/access_rules/rules` | List IP Access rules |
+| `client.api.ipAccessRulesForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdFirewallAccessRulesRules` | `POST /{accountOrZone}/{accountOrZoneId}/firewall/access_rules/rules` | Create an IP Access rule |
+| `client.api.ipAccessRulesForAnAccount.generatedDeleteAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleId` | `DELETE /{accountOrZone}/{accountOrZoneId}/firewall/access_rules/rules/{ruleId}` | Delete an IP Access rule |
+| `client.api.ipAccessRulesForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleId` | `GET /{accountOrZone}/{accountOrZoneId}/firewall/access_rules/rules/{ruleId}` | Get an IP Access rule |
+| `client.api.ipAccessRulesForAnAccount.generatedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleId` | `PATCH /{accountOrZone}/{accountOrZoneId}/firewall/access_rules/rules/{ruleId}` | Update an IP Access rule |
 
 ## payloadLoggingKeysForAnAccount
 
@@ -3482,6 +3574,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.payloadLoggingKeysForAnAccount.payloadLoggingKeysForAnAccountDeleteThePayloadLoggingKey` | `DELETE /accounts/{accountId}/firewall/payload_logging/key` | Delete the payload logging key |
 | `client.api.payloadLoggingKeysForAnAccount.payloadLoggingKeysForAnAccountGetThePayloadLoggingKey` | `GET /accounts/{accountId}/firewall/payload_logging/key` | Get the payload logging key |
 | `client.api.payloadLoggingKeysForAnAccount.payloadLoggingKeysForAnAccountSetThePayloadLoggingKey` | `PUT /accounts/{accountId}/firewall/payload_logging/key` | Set the payload logging key |
+| `client.api.payloadLoggingKeysForAnAccount.generatedDeleteAccountOrZoneAccountOrZoneIdFirewallPayloadLoggingKey` | `DELETE /{accountOrZone}/{accountOrZoneId}/firewall/payload_logging/key` | Delete the payload logging key |
+| `client.api.payloadLoggingKeysForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdFirewallPayloadLoggingKey` | `GET /{accountOrZone}/{accountOrZoneId}/firewall/payload_logging/key` | Get the payload logging key |
+| `client.api.payloadLoggingKeysForAnAccount.generatedPutAccountOrZoneAccountOrZoneIdFirewallPayloadLoggingKey` | `PUT /{accountOrZone}/{accountOrZoneId}/firewall/payload_logging/key` | Set the payload logging key |
 
 ## apps
 
@@ -3509,6 +3604,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.evaluation.flagshipEvaluateFlag` | `GET /accounts/{accountId}/flagship/apps/{appId}/evaluate` | Evaluate flag from query context |
 | `client.api.evaluation.flagshipEvaluateFlagPost` | `POST /accounts/{accountId}/flagship/apps/{appId}/evaluate` | Evaluate flag with JSON context |
+| `client.api.evaluation.flagshipOfrepEvaluateFlags` | `POST /accounts/{accountId}/flagship/apps/{appId}/ofrep/v1/evaluate/flags` | Evaluate all flags (OFREP) |
+| `client.api.evaluation.flagshipOfrepEvaluateFlag` | `POST /accounts/{accountId}/flagship/apps/{appId}/ofrep/v1/evaluate/flags/{flagKey}` | Evaluate flag (OFREP) |
 
 ## flags
 
@@ -3647,6 +3744,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.hyperdrive.updateHyperdrive` | `PUT /accounts/{accountId}/hyperdrive/configs/{hyperdriveId}` | Replace Hyperdrive |
 | `client.api.hyperdrive.restartHyperdrive` | `POST /accounts/{accountId}/hyperdrive/configs/{hyperdriveId}/restart` | Restart Hyperdrive |
 | `client.api.hyperdrive.createHyperdriveDatabaseSignature` | `POST /accounts/{accountId}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature` | Create Database Signature |
+| `client.api.hyperdrive.bindHyperdriveMtlsCertificate` | `POST /accounts/{accountId}/hyperdrive/mtls/bind` | Bind mTLS Certificate |
 
 ## accountPermissionGroups
 
@@ -3700,6 +3798,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.cloudflareImages.cloudflareImagesListImagesV2` | `GET /accounts/{accountId}/images/v2` | List images V2 |
 | `client.api.cloudflareImages.cloudflareImagesCreateAuthenticatedDirectUploadUrlV2` | `POST /accounts/{accountId}/images/v2/direct_upload` | Create authenticated direct upload URL V2 |
 | `client.api.cloudflareImages.cloudflareImagesListMetadataKeys` | `GET /accounts/{accountId}/images/v2/metadata/keys` | List image metadata keys |
+
+## cloudflareImagesConfig
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.cloudflareImagesConfig.cloudflareImagesConfigGet` | `GET /accounts/{accountId}/images/v1/config` | Get Images account configuration |
+| `client.api.cloudflareImagesConfig.cloudflareImagesConfigEdit` | `PATCH /accounts/{accountId}/images/v1/config` | Update Images account configuration |
 
 ## cloudflareImagesKeys
 
@@ -3788,6 +3893,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.securityCenterInsights.getZoneSecurityCenterInsightCountsByType` | `GET /zones/{zoneId}/security-center/insights/type` | Retrieves Zone Security Center Insight Counts by Type |
 | `client.api.securityCenterInsights.updateZoneSecurityCenterInsightClassification` | `PATCH /zones/{zoneId}/security-center/insights/{issueId}/classification` | Updates Zone Security Center Insight Classification |
 | `client.api.securityCenterInsights.archiveZoneSecurityCenterInsight` | `PUT /zones/{zoneId}/security-center/insights/{issueId}/dismiss` | Archives Zone Security Center Insight |
+| `client.api.securityCenterInsights.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsights` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights` | Retrieves Security Center Insights |
+| `client.api.securityCenterInsights.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsClass` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/class` | Retrieves Security Center Insight Counts by Class |
+| `client.api.securityCenterInsights.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsPartnerCount` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/partner-count` | Retrieves a Partner Security Center Insight Count |
+| `client.api.securityCenterInsights.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsSeverity` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/severity` | Retrieves Security Center Insight Counts by Severity |
+| `client.api.securityCenterInsights.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsType` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/type` | Retrieves Security Center Insight Counts by Type |
+| `client.api.securityCenterInsights.generatedPatchAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssueIdClassification` | `PATCH /{accountOrZone}/{accountOrZoneId}/security-center/insights/{issueId}/classification` | Updates Security Center Insight Classification |
+| `client.api.securityCenterInsights.generatedPutAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssueIdDismiss` | `PUT /{accountOrZone}/{accountOrZoneId}/security-center/insights/{issueId}/dismiss` | Archives Security Center Insight |
 
 ## passiveDnsByIp
 
@@ -3857,6 +3969,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.sinkholeConfig.sinkholeConfigDeleteIngress` | `DELETE /zones/{zoneId}/intel/sinkholes/{sinkholeId}/ingresses/{ingressId}` | Delete an ingress rule |
 | `client.api.sinkholeConfig.sinkholeConfigGetIngress` | `GET /zones/{zoneId}/intel/sinkholes/{sinkholeId}/ingresses/{ingressId}` | Get an ingress rule |
 | `client.api.sinkholeConfig.sinkholeConfigUpdateIngress` | `PUT /zones/{zoneId}/intel/sinkholes/{sinkholeId}/ingresses/{ingressId}` | Update an ingress rule |
+| `client.api.sinkholeConfig.generatedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngresses` | `GET /{accountOrZone}/{accountOrZoneId}/intel/sinkholes/{sinkholeId}/ingresses` | List ingresses for a sinkhole |
 
 ## urlIntelligence
 
@@ -3881,6 +3994,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accountLoadBalancers.accountLoadBalancersAccountLoadBalancerDetails` | `GET /accounts/{accountId}/load_balancers/{loadBalancerId}` | Account Load Balancer Details |
 | `client.api.accountLoadBalancers.accountLoadBalancersPatchAccountLoadBalancer` | `PATCH /accounts/{accountId}/load_balancers/{loadBalancerId}` | Patch Account Load Balancer |
 | `client.api.accountLoadBalancers.accountLoadBalancersUpdateAccountLoadBalancer` | `PUT /accounts/{accountId}/load_balancers/{loadBalancerId}` | Update Account Load Balancer |
+| `client.api.accountLoadBalancers.generatedGetAccountOrZoneAccountOrZoneIdLoadBalancers` | `GET /{accountOrZone}/{accountOrZoneId}/load_balancers` | List account or zone Load Balancers |
+| `client.api.accountLoadBalancers.generatedPostAccountOrZoneAccountOrZoneIdLoadBalancers` | `POST /{accountOrZone}/{accountOrZoneId}/load_balancers` | Create account or zone Load Balancer |
+| `client.api.accountLoadBalancers.generatedDeleteAccountOrZoneAccountOrZoneIdLoadBalancersLoadBalancerId` | `DELETE /{accountOrZone}/{accountOrZoneId}/load_balancers/{loadBalancerId}` | Delete account or zone Load Balancer |
+| `client.api.accountLoadBalancers.generatedGetAccountOrZoneAccountOrZoneIdLoadBalancersLoadBalancerId` | `GET /{accountOrZone}/{accountOrZoneId}/load_balancers/{loadBalancerId}` | account or zone Load Balancer Details |
+| `client.api.accountLoadBalancers.generatedPatchAccountOrZoneAccountOrZoneIdLoadBalancersLoadBalancerId` | `PATCH /{accountOrZone}/{accountOrZoneId}/load_balancers/{loadBalancerId}` | Patch account or zone Load Balancer |
+| `client.api.accountLoadBalancers.generatedPutAccountOrZoneAccountOrZoneIdLoadBalancersLoadBalancerId` | `PUT /{accountOrZone}/{accountOrZoneId}/load_balancers/{loadBalancerId}` | Update account or zone Load Balancer |
 
 ## accountLoadBalancerMonitorGroups
 
@@ -3945,6 +4064,18 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.logpushJobsForAnAccount.deleteAccountsAccountIdLogpushValidateDestination` | `POST /accounts/{accountId}/logpush/validate/destination` | Validate destination |
 | `client.api.logpushJobsForAnAccount.deleteAccountsAccountIdLogpushValidateDestinationExists` | `POST /accounts/{accountId}/logpush/validate/destination/exists` | Check destination exists |
 | `client.api.logpushJobsForAnAccount.postAccountsAccountIdLogpushValidateOrigin` | `POST /accounts/{accountId}/logpush/validate/origin` | Validate origin |
+| `client.api.logpushJobsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdLogpushDatasetsDatasetIdFields` | `GET /{accountOrZone}/{accountOrZoneId}/logpush/datasets/{datasetId}/fields` | List fields |
+| `client.api.logpushJobsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdLogpushDatasetsDatasetIdJobs` | `GET /{accountOrZone}/{accountOrZoneId}/logpush/datasets/{datasetId}/jobs` | List Logpush jobs for a dataset |
+| `client.api.logpushJobsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdLogpushJobs` | `GET /{accountOrZone}/{accountOrZoneId}/logpush/jobs` | List Logpush jobs |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushJobs` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/jobs` | Create Logpush job |
+| `client.api.logpushJobsForAnAccount.generatedDeleteAccountOrZoneAccountOrZoneIdLogpushJobsJobId` | `DELETE /{accountOrZone}/{accountOrZoneId}/logpush/jobs/{jobId}` | Delete Logpush job |
+| `client.api.logpushJobsForAnAccount.generatedGetAccountOrZoneAccountOrZoneIdLogpushJobsJobId` | `GET /{accountOrZone}/{accountOrZoneId}/logpush/jobs/{jobId}` | Get Logpush job details |
+| `client.api.logpushJobsForAnAccount.generatedPutAccountOrZoneAccountOrZoneIdLogpushJobsJobId` | `PUT /{accountOrZone}/{accountOrZoneId}/logpush/jobs/{jobId}` | Update Logpush job |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushOwnership` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/ownership` | Get ownership challenge |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushOwnershipValidate` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/ownership/validate` | Validate ownership challenge |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushValidateDestination` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/validate/destination` | Validate destination |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushValidateDestinationExists` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/validate/destination/exists` | Check destination exists |
+| `client.api.logpushJobsForAnAccount.generatedPostAccountOrZoneAccountOrZoneIdLogpushValidateOrigin` | `POST /{accountOrZone}/{accountOrZoneId}/logpush/validate/origin` | Validate origin |
 
 ## logpushTransformers
 
@@ -3983,6 +4114,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.logExplorerDatasets.zonesLogsExplorerDatasetsDelete` | `DELETE /zones/{zoneId}/logs/explorer/datasets/{datasetId}` | Delete a zone dataset |
 | `client.api.logExplorerDatasets.zonesLogsExplorerDatasetsGet` | `GET /zones/{zoneId}/logs/explorer/datasets/{datasetId}` | Get a zone dataset |
 | `client.api.logExplorerDatasets.zonesLogsExplorerDatasetsUpdate` | `PUT /zones/{zoneId}/logs/explorer/datasets/{datasetId}` | Update a zone dataset |
+| `client.api.logExplorerDatasets.generatedGetAccountOrZoneAccountOrZoneIdLogsExplorerDatasets` | `GET /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets` | List account or zone datasets |
+| `client.api.logExplorerDatasets.generatedPostAccountOrZoneAccountOrZoneIdLogsExplorerDatasets` | `POST /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets` | Create an account or zone dataset |
+| `client.api.logExplorerDatasets.generatedGetAccountOrZoneAccountOrZoneIdLogsExplorerDatasetsAvailable` | `GET /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets/available` | List available account or zone datasets |
+| `client.api.logExplorerDatasets.generatedDeleteAccountOrZoneAccountOrZoneIdLogsExplorerDatasetsDatasetId` | `DELETE /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets/{datasetId}` | Delete an account or zone dataset |
+| `client.api.logExplorerDatasets.generatedGetAccountOrZoneAccountOrZoneIdLogsExplorerDatasetsDatasetId` | `GET /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets/{datasetId}` | Get an account or zone dataset |
+| `client.api.logExplorerDatasets.generatedPutAccountOrZoneAccountOrZoneIdLogsExplorerDatasetsDatasetId` | `PUT /{accountOrZone}/{accountOrZoneId}/logs/explorer/datasets/{datasetId}` | Update an account or zone dataset |
 
 ## logExplorerQueries
 
@@ -3992,6 +4129,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.logExplorerQueries.accountsLogsExplorerQueryPost` | `POST /accounts/{accountId}/logs/explorer/query/sql` | Run a log query |
 | `client.api.logExplorerQueries.zonesLogsExplorerQueryGet` | `GET /zones/{zoneId}/logs/explorer/query/sql` | Run a log query |
 | `client.api.logExplorerQueries.zonesLogsExplorerQueryPost` | `POST /zones/{zoneId}/logs/explorer/query/sql` | Run a log query |
+| `client.api.logExplorerQueries.generatedGetAccountOrZoneAccountOrZoneIdLogsExplorerQuerySql` | `GET /{accountOrZone}/{accountOrZoneId}/logs/explorer/query/sql` | Run a log query |
+| `client.api.logExplorerQueries.generatedPostAccountOrZoneAccountOrZoneIdLogsExplorerQuerySql` | `POST /{accountOrZone}/{accountOrZoneId}/logs/explorer/query/sql` | Run a log query |
 
 ## logpull
 
@@ -4000,55 +4139,55 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.logpull.logpullListLogFiles` | `GET /accounts/{accountId}/logs/list` | List log files |
 | `client.api.logpull.logpullRetrieveLogs` | `GET /accounts/{accountId}/logs/retrieve` | Retrieve logs |
 
-## dosFlowtrackdApiOther
+## advancedDdosProtectionOther
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.dosFlowtrackdApiOther.deleteDnsProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | Delete all DNS Protection rules. |
-| `client.api.dosFlowtrackdApiOther.listDnsProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | List all DNS Protection rules. |
-| `client.api.dosFlowtrackdApiOther.createDnsProtectionRule` | `POST /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | Create DNS Protection rule. |
-| `client.api.dosFlowtrackdApiOther.deleteDnsProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Delete DNS Protection rule. |
-| `client.api.dosFlowtrackdApiOther.getDnsProtectionRule` | `GET /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Get DNS Protection rule. |
-| `client.api.dosFlowtrackdApiOther.updateDnsProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Update DNS Protection rule. |
-| `client.api.dosFlowtrackdApiOther.deleteAllowlistPrefixesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | Delete all allowlist prefixes. |
-| `client.api.dosFlowtrackdApiOther.listAllowlistPrefixesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | List all allowlist prefixes. |
-| `client.api.dosFlowtrackdApiOther.createAllowlistedPrefix` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | Create allowlist prefix. |
-| `client.api.dosFlowtrackdApiOther.deleteAllowlistPrefix` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Delete allowlist prefix. |
-| `client.api.dosFlowtrackdApiOther.getAllowlistPrefix` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Get allowlist prefix. |
-| `client.api.dosFlowtrackdApiOther.updateAllowlistPrefix` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Update allowlist prefix. |
-| `client.api.dosFlowtrackdApiOther.deletePrefixesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | Delete all prefixes. |
-| `client.api.dosFlowtrackdApiOther.listPrefixesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | List all prefixes. |
-| `client.api.dosFlowtrackdApiOther.createPrefix` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | Create prefix. |
-| `client.api.dosFlowtrackdApiOther.bulkCreatePrefixes` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/bulk` | Create multiple prefixes. |
-| `client.api.dosFlowtrackdApiOther.deletePrefix` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Delete prefix. |
-| `client.api.dosFlowtrackdApiOther.getPrefix` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Get prefix. |
-| `client.api.dosFlowtrackdApiOther.updatePrefix` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Update prefix. |
-| `client.api.dosFlowtrackdApiOther.deleteSynProtectionFiltersForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | Delete all SYN Protection filters. |
-| `client.api.dosFlowtrackdApiOther.listSynProtectionFiltersForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | List all SYN Protection filters. |
-| `client.api.dosFlowtrackdApiOther.createSynProtectionFilter` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | Create a SYN Protection filter. |
-| `client.api.dosFlowtrackdApiOther.deleteSynProtectionFilter` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Delete SYN Protection filter. |
-| `client.api.dosFlowtrackdApiOther.getSynProtectionFilter` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Get SYN Protection filter. |
-| `client.api.dosFlowtrackdApiOther.updateSynProtectionFilter` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Update SYN Protection filter. |
-| `client.api.dosFlowtrackdApiOther.deleteSynProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | Delete all SYN Protection rules. |
-| `client.api.dosFlowtrackdApiOther.listSynProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | List all SYN Protection rules. |
-| `client.api.dosFlowtrackdApiOther.createSynProtectionRule` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | Create SYN Protection rule. |
-| `client.api.dosFlowtrackdApiOther.deleteSynProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Delete SYN Protection rule. |
-| `client.api.dosFlowtrackdApiOther.getSynProtectionRule` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Get SYN Protection rule. |
-| `client.api.dosFlowtrackdApiOther.updateSynProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Update SYN Protection rule. |
-| `client.api.dosFlowtrackdApiOther.deleteTcpFlowProtectionFiltersForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | Delete all TCP Flow Protection filters. |
-| `client.api.dosFlowtrackdApiOther.listTcpFlowProtectionFiltersForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | List all TCP Flow Protection filters. |
-| `client.api.dosFlowtrackdApiOther.createTcpFlowProtectionFilter` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | Create a TCP Flow Protection filter. |
-| `client.api.dosFlowtrackdApiOther.deleteTcpFlowProtectionFilter` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Delete TCP Flow Protection filter. |
-| `client.api.dosFlowtrackdApiOther.getTcpFlowProtectionFilter` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Get TCP Flow Protection filter. |
-| `client.api.dosFlowtrackdApiOther.updateTcpFlowProtectionFilter` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Update TCP Flow Protection filter. |
-| `client.api.dosFlowtrackdApiOther.deleteTcpFlowProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | Delete all TCP Flow Protection rules. |
-| `client.api.dosFlowtrackdApiOther.listTcpFlowProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | List all TCP Flow Protection rules. |
-| `client.api.dosFlowtrackdApiOther.createTcpFlowProtectionRule` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | Create TCP Flow Protection rule. |
-| `client.api.dosFlowtrackdApiOther.deleteTcpFlowProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Delete TCP Flow Protection rule. |
-| `client.api.dosFlowtrackdApiOther.getTcpFlowProtectionRule` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Get TCP Flow Protection rule. |
-| `client.api.dosFlowtrackdApiOther.updateTcpFlowProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Update TCP Flow Protection rule. |
-| `client.api.dosFlowtrackdApiOther.getProtectionStatus` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_protection_status` | Get protection status. |
-| `client.api.dosFlowtrackdApiOther.updateProtectionStatus` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_protection_status` | Update protection status. |
+| `client.api.advancedDdosProtectionOther.deleteDnsProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | Delete all DNS Protection rules. |
+| `client.api.advancedDdosProtectionOther.listDnsProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | List all DNS Protection rules. |
+| `client.api.advancedDdosProtectionOther.createDnsProtectionRule` | `POST /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules` | Create DNS Protection rule. |
+| `client.api.advancedDdosProtectionOther.deleteDnsProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Delete DNS Protection rule. |
+| `client.api.advancedDdosProtectionOther.getDnsProtectionRule` | `GET /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Get DNS Protection rule. |
+| `client.api.advancedDdosProtectionOther.updateDnsProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_dns_protection/configs/dns_protection/rules/{ruleId}` | Update DNS Protection rule. |
+| `client.api.advancedDdosProtectionOther.deleteAllowlistPrefixesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | Delete all allowlist prefixes. |
+| `client.api.advancedDdosProtectionOther.listAllowlistPrefixesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | List all allowlist prefixes. |
+| `client.api.advancedDdosProtectionOther.createAllowlistedPrefix` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist` | Create allowlist prefix. |
+| `client.api.advancedDdosProtectionOther.deleteAllowlistPrefix` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Delete allowlist prefix. |
+| `client.api.advancedDdosProtectionOther.getAllowlistPrefix` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Get allowlist prefix. |
+| `client.api.advancedDdosProtectionOther.updateAllowlistPrefix` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/allowlist/{prefixId}` | Update allowlist prefix. |
+| `client.api.advancedDdosProtectionOther.deletePrefixesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | Delete all prefixes. |
+| `client.api.advancedDdosProtectionOther.listPrefixesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | List all prefixes. |
+| `client.api.advancedDdosProtectionOther.createPrefix` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes` | Create prefix. |
+| `client.api.advancedDdosProtectionOther.bulkCreatePrefixes` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/bulk` | Create multiple prefixes. |
+| `client.api.advancedDdosProtectionOther.deletePrefix` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Delete prefix. |
+| `client.api.advancedDdosProtectionOther.getPrefix` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Get prefix. |
+| `client.api.advancedDdosProtectionOther.updatePrefix` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/prefixes/{prefixId}` | Update prefix. |
+| `client.api.advancedDdosProtectionOther.deleteSynProtectionFiltersForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | Delete all SYN Protection filters. |
+| `client.api.advancedDdosProtectionOther.listSynProtectionFiltersForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | List all SYN Protection filters. |
+| `client.api.advancedDdosProtectionOther.createSynProtectionFilter` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters` | Create a SYN Protection filter. |
+| `client.api.advancedDdosProtectionOther.deleteSynProtectionFilter` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Delete SYN Protection filter. |
+| `client.api.advancedDdosProtectionOther.getSynProtectionFilter` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Get SYN Protection filter. |
+| `client.api.advancedDdosProtectionOther.updateSynProtectionFilter` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filterId}` | Update SYN Protection filter. |
+| `client.api.advancedDdosProtectionOther.deleteSynProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | Delete all SYN Protection rules. |
+| `client.api.advancedDdosProtectionOther.listSynProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | List all SYN Protection rules. |
+| `client.api.advancedDdosProtectionOther.createSynProtectionRule` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules` | Create SYN Protection rule. |
+| `client.api.advancedDdosProtectionOther.deleteSynProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Delete SYN Protection rule. |
+| `client.api.advancedDdosProtectionOther.getSynProtectionRule` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Get SYN Protection rule. |
+| `client.api.advancedDdosProtectionOther.updateSynProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/syn_protection/rules/{ruleId}` | Update SYN Protection rule. |
+| `client.api.advancedDdosProtectionOther.deleteTcpFlowProtectionFiltersForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | Delete all TCP Flow Protection filters. |
+| `client.api.advancedDdosProtectionOther.listTcpFlowProtectionFiltersForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | List all TCP Flow Protection filters. |
+| `client.api.advancedDdosProtectionOther.createTcpFlowProtectionFilter` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters` | Create a TCP Flow Protection filter. |
+| `client.api.advancedDdosProtectionOther.deleteTcpFlowProtectionFilter` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Delete TCP Flow Protection filter. |
+| `client.api.advancedDdosProtectionOther.getTcpFlowProtectionFilter` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Get TCP Flow Protection filter. |
+| `client.api.advancedDdosProtectionOther.updateTcpFlowProtectionFilter` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filterId}` | Update TCP Flow Protection filter. |
+| `client.api.advancedDdosProtectionOther.deleteTcpFlowProtectionRulesForAccount` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | Delete all TCP Flow Protection rules. |
+| `client.api.advancedDdosProtectionOther.listTcpFlowProtectionRulesForAccount` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | List all TCP Flow Protection rules. |
+| `client.api.advancedDdosProtectionOther.createTcpFlowProtectionRule` | `POST /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules` | Create TCP Flow Protection rule. |
+| `client.api.advancedDdosProtectionOther.deleteTcpFlowProtectionRule` | `DELETE /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Delete TCP Flow Protection rule. |
+| `client.api.advancedDdosProtectionOther.getTcpFlowProtectionRule` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Get TCP Flow Protection rule. |
+| `client.api.advancedDdosProtectionOther.updateTcpFlowProtectionRule` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{ruleId}` | Update TCP Flow Protection rule. |
+| `client.api.advancedDdosProtectionOther.getProtectionStatus` | `GET /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_protection_status` | Get protection status. |
+| `client.api.advancedDdosProtectionOther.updateProtectionStatus` | `PATCH /accounts/{accountId}/magic/advanced_tcp_protection/configs/tcp_protection_status` | Update protection status. |
 
 ## magicAccountApps
 
@@ -4303,6 +4442,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.monetization.monetizationDeleteRule` | `DELETE /zones/{zoneId}/monetization/rules/{ruleId}` | Delete a payment rule |
 | `client.api.monetization.monetizationGetRule` | `GET /zones/{zoneId}/monetization/rules/{ruleId}` | Get a payment rule |
 | `client.api.monetization.monetizationPatchRule` | `PATCH /zones/{zoneId}/monetization/rules/{ruleId}` | Update a payment rule |
+| `client.api.monetization.generatedGetAccountOrZoneAccountOrZoneIdMonetization` | `GET /{accountOrZone}/{accountOrZoneId}/monetization` | Get account or zone monetization eligibility |
+| `client.api.monetization.generatedPostAccountOrZoneAccountOrZoneIdMonetization` | `POST /{accountOrZone}/{accountOrZoneId}/monetization` | Check account or zone monetization eligibility |
 
 ## moqRelays
 
@@ -4326,6 +4467,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.mtlsCertificateManagement.mTlsCertificateManagementDeleteMTlsCertificate` | `DELETE /accounts/{accountId}/mtls_certificates/{mtlsCertificateId}` | Delete mTLS certificate |
 | `client.api.mtlsCertificateManagement.mTlsCertificateManagementGetMTlsCertificate` | `GET /accounts/{accountId}/mtls_certificates/{mtlsCertificateId}` | Get mTLS certificate |
 | `client.api.mtlsCertificateManagement.mTlsCertificateManagementListMTlsCertificateAssociations` | `GET /accounts/{accountId}/mtls_certificates/{mtlsCertificateId}/associations` | List mTLS certificate associations |
+
+## tokens
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.tokens.networkQualityCreateAuthorizationToken` | `POST /accounts/{accountId}/networkquality/token` | Create a Network Quality Test authorization token |
 
 ## observability
 
@@ -4431,11 +4578,24 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.ppcConfig.payPerCrawlPatchConfig` | `PATCH /zones/{zoneId}/pay-per-crawl/configuration` | Changes pay-per-crawl config for a zone |
 | `client.api.ppcConfig.payPerCrawlCreateConfig` | `POST /zones/{zoneId}/pay-per-crawl/configuration` | Creates pay-per-crawl config for a zone |
 
+## ppuAgreements
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuAgreements.payPerCrawlListPPUAgreements` | `GET /accounts/{accountId}/pay-per-use/agreements` | List pay-per-use agreements |
+| `client.api.ppuAgreements.payPerCrawlPostPPUAgreement` | `POST /accounts/{accountId}/pay-per-use/agreements` | Propose a pay-per-use agreement |
+
 ## ppuEnabledDomains
 
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.ppuEnabledDomains.payPerUseListEnabledDomains` | `GET /accounts/{accountId}/pay-per-use/enabled-domains` | List enabled Pay Per Use domains |
+
+## ppuEnabledPublishers
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuEnabledPublishers.payPerUseListEnabledPublishers` | `GET /accounts/{accountId}/pay-per-use/enabled-publishers` | List enabled Pay Per Use publishers |
 
 ## ppuConfiguration
 
@@ -4471,6 +4631,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.ppuUsageStats.payPerCrawlGetPPUUsageStats` | `GET /accounts/{accountId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
 | `client.api.ppuUsageStats.payPerCrawlGetPPUZoneUsageStats` | `GET /zones/{zoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics for a zone |
+| `client.api.ppuUsageStats.generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats` | `GET /{accountOrZone}/{accountOrZoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
 
 ## accountPaymentMethods
 
@@ -4497,31 +4658,31 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.magicPcapCollection.magicPcapCollectionDownloadSimplePcap` | `GET /accounts/{accountId}/pcaps/{pcapId}/download` | Download Simple PCAP |
 | `client.api.magicPcapCollection.magicPcapCollectionStopFullPcap` | `PUT /accounts/{accountId}/pcaps/{pcapId}/stop` | Stop full PCAP |
 
-## workersPipelinesOther
+## cloudflarePipelinesOther
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesDeprecated` | `GET /accounts/{accountId}/pipelines` | [DEPRECATED] List Pipelines |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesDeprecated` | `POST /accounts/{accountId}/pipelines` | [DEPRECATED] Create Pipeline |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1Pipelines` | `GET /accounts/{accountId}/pipelines/v1/pipelines` | List Pipelines |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesV1Pipelines` | `POST /accounts/{accountId}/pipelines/v1/pipelines` | Create Pipeline |
-| `client.api.workersPipelinesOther.deleteV4AccountsByAccountIdPipelinesV1PipelinesByPipelineId` | `DELETE /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}` | Delete Pipeline |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1PipelinesByPipelineId` | `GET /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}` | Get Pipeline Details |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesV1PipelinesByPipelineIdUpdateTables` | `POST /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}/update_tables` | Update Pipeline Tables |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1Sinks` | `GET /accounts/{accountId}/pipelines/v1/sinks` | List Sinks |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesV1Sinks` | `POST /accounts/{accountId}/pipelines/v1/sinks` | Create Sink |
-| `client.api.workersPipelinesOther.deleteV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `DELETE /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Delete Sink |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `GET /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Get Sink Details |
-| `client.api.workersPipelinesOther.patchV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `PATCH /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Update Sink |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1Streams` | `GET /accounts/{accountId}/pipelines/v1/streams` | List Streams |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesV1Streams` | `POST /accounts/{accountId}/pipelines/v1/streams` | Create Stream |
-| `client.api.workersPipelinesOther.deleteV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `DELETE /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Delete Stream |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `GET /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Get Stream Details |
-| `client.api.workersPipelinesOther.patchV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `PATCH /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Update Stream |
-| `client.api.workersPipelinesOther.postV4AccountsByAccountIdPipelinesV1ValidateSql` | `POST /accounts/{accountId}/pipelines/v1/validate_sql` | Validate SQL |
-| `client.api.workersPipelinesOther.deleteV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `DELETE /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Delete Pipeline |
-| `client.api.workersPipelinesOther.getV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `GET /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Get Pipeline |
-| `client.api.workersPipelinesOther.putV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `PUT /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Update Pipeline |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesDeprecated` | `GET /accounts/{accountId}/pipelines` | [DEPRECATED] List Pipelines |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesDeprecated` | `POST /accounts/{accountId}/pipelines` | [DEPRECATED] Create Pipeline |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1Pipelines` | `GET /accounts/{accountId}/pipelines/v1/pipelines` | List Pipelines |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesV1Pipelines` | `POST /accounts/{accountId}/pipelines/v1/pipelines` | Create Pipeline |
+| `client.api.cloudflarePipelinesOther.deleteV4AccountsByAccountIdPipelinesV1PipelinesByPipelineId` | `DELETE /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}` | Delete Pipeline |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1PipelinesByPipelineId` | `GET /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}` | Get Pipeline Details |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesV1PipelinesByPipelineIdUpdateTables` | `POST /accounts/{accountId}/pipelines/v1/pipelines/{pipelineId}/update_tables` | Update Pipeline Tables |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1Sinks` | `GET /accounts/{accountId}/pipelines/v1/sinks` | List Sinks |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesV1Sinks` | `POST /accounts/{accountId}/pipelines/v1/sinks` | Create Sink |
+| `client.api.cloudflarePipelinesOther.deleteV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `DELETE /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Delete Sink |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `GET /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Get Sink Details |
+| `client.api.cloudflarePipelinesOther.patchV4AccountsByAccountIdPipelinesV1SinksBySinkId` | `PATCH /accounts/{accountId}/pipelines/v1/sinks/{sinkId}` | Update Sink |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1Streams` | `GET /accounts/{accountId}/pipelines/v1/streams` | List Streams |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesV1Streams` | `POST /accounts/{accountId}/pipelines/v1/streams` | Create Stream |
+| `client.api.cloudflarePipelinesOther.deleteV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `DELETE /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Delete Stream |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `GET /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Get Stream Details |
+| `client.api.cloudflarePipelinesOther.patchV4AccountsByAccountIdPipelinesV1StreamsByStreamId` | `PATCH /accounts/{accountId}/pipelines/v1/streams/{streamId}` | Update Stream |
+| `client.api.cloudflarePipelinesOther.postV4AccountsByAccountIdPipelinesV1ValidateSql` | `POST /accounts/{accountId}/pipelines/v1/validate_sql` | Validate SQL |
+| `client.api.cloudflarePipelinesOther.deleteV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `DELETE /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Delete Pipeline |
+| `client.api.cloudflarePipelinesOther.getV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `GET /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Get Pipeline |
+| `client.api.cloudflarePipelinesOther.putV4AccountsByAccountIdPipelinesByPipelineNameDeprecated` | `PUT /accounts/{accountId}/pipelines/{pipelineName}` | [DEPRECATED] Update Pipeline |
 
 ## r2CatalogManagement
 
@@ -4746,6 +4907,22 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.accountRulesets.deleteAccountRulesetVersion` | `DELETE /accounts/{accountId}/rulesets/{rulesetId}/versions/{rulesetVersion}` | Delete an account ruleset version |
 | `client.api.accountRulesets.getAccountRulesetVersion` | `GET /accounts/{accountId}/rulesets/{rulesetId}/versions/{rulesetVersion}` | Get an account ruleset version |
 | `client.api.accountRulesets.listAccountRulesetVersionRulesByTag` | `GET /accounts/{accountId}/rulesets/{rulesetId}/versions/{rulesetVersion}/by_tag/{ruleTag}` | List an account ruleset version's rules by tag |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesets` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets` | List account or zone rulesets |
+| `client.api.accountRulesets.generatedPostAccountOrZoneAccountOrZoneIdRulesets` | `POST /{accountOrZone}/{accountOrZoneId}/rulesets` | Create an account or zone ruleset |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypoint` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/phases/{rulesetPhase}/entrypoint` | Get an account or zone entry point ruleset |
+| `client.api.accountRulesets.generatedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypoint` | `PUT /{accountOrZone}/{accountOrZoneId}/rulesets/phases/{rulesetPhase}/entrypoint` | Update an account or zone entry point ruleset |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointVersions` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/phases/{rulesetPhase}/entrypoint/versions` | List an account or zone entry point ruleset's versions |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointVersionsRulesetVersion` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/phases/{rulesetPhase}/entrypoint/versions/{rulesetVersion}` | Get an account or zone entry point ruleset version |
+| `client.api.accountRulesets.generatedDeleteAccountOrZoneAccountOrZoneIdRulesetsRulesetId` | `DELETE /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}` | Delete an account or zone ruleset |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsRulesetId` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}` | Get an account or zone ruleset |
+| `client.api.accountRulesets.generatedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetId` | `PUT /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}` | Update an account or zone ruleset |
+| `client.api.accountRulesets.generatedPostAccountOrZoneAccountOrZoneIdRulesetsRulesetIdRules` | `POST /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/rules` | Create an account or zone ruleset rule |
+| `client.api.accountRulesets.generatedDeleteAccountOrZoneAccountOrZoneIdRulesetsRulesetIdRulesRuleId` | `DELETE /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/rules/{ruleId}` | Delete an account or zone ruleset rule |
+| `client.api.accountRulesets.generatedPatchAccountOrZoneAccountOrZoneIdRulesetsRulesetIdRulesRuleId` | `PATCH /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/rules/{ruleId}` | Update an account or zone ruleset rule |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsRulesetIdVersions` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/versions` | List an account or zone ruleset's versions |
+| `client.api.accountRulesets.generatedDeleteAccountOrZoneAccountOrZoneIdRulesetsRulesetIdVersionsRulesetVersion` | `DELETE /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/versions/{rulesetVersion}` | Delete an account or zone ruleset version |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsRulesetIdVersionsRulesetVersion` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/versions/{rulesetVersion}` | Get an account or zone ruleset version |
+| `client.api.accountRulesets.generatedGetAccountOrZoneAccountOrZoneIdRulesetsRulesetIdVersionsRulesetVersionByTagRuleTag` | `GET /{accountOrZone}/{accountOrZoneId}/rulesets/{rulesetId}/versions/{rulesetVersion}/by_tag/{ruleTag}` | List an account or zone ruleset version's rules by tag |
 
 ## webAnalytics
 
@@ -4854,6 +5031,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.securityCenterAuditLog.getSecurityCenterIssueAuditLog` | `GET /accounts/{accountId}/security-center/insights/{issueId}/audit-log` | Retrieves Issue Audit Log |
 | `client.api.securityCenterAuditLog.getZoneSecurityCenterAuditLog` | `GET /zones/{zoneId}/security-center/insights/audit-log` | Retrieves Zone Audit Log |
 | `client.api.securityCenterAuditLog.getZoneSecurityCenterIssueAuditLog` | `GET /zones/{zoneId}/security-center/insights/{issueId}/audit-log` | Retrieves Zone Issue Audit Log |
+| `client.api.securityCenterAuditLog.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsAuditLog` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/audit-log` | Retrieves account or zone Audit Log |
+| `client.api.securityCenterAuditLog.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsIssueIdAuditLog` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/{issueId}/audit-log` | Retrieves Issue Audit Log |
 
 ## securityCenterScans
 
@@ -4863,6 +5042,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.securityCenterScans.startSecurityCenterAccountScan` | `POST /accounts/{accountId}/security-center/insights/scans` | Start On-Demand Account Scan |
 | `client.api.securityCenterScans.getSecurityCenterZoneScans` | `GET /zones/{zoneId}/security-center/insights/scans` | Get Recent Zone Scans |
 | `client.api.securityCenterScans.startSecurityCenterZoneScan` | `POST /zones/{zoneId}/security-center/insights/scans` | Start On-Demand Zone Scan |
+| `client.api.securityCenterScans.generatedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsScans` | `GET /{accountOrZone}/{accountOrZoneId}/security-center/insights/scans` | Get Recent account or zone Scans |
+| `client.api.securityCenterScans.generatedPostAccountOrZoneAccountOrZoneIdSecurityCenterInsightsScans` | `POST /{accountOrZone}/{accountOrZoneId}/security-center/insights/scans` | Start On-Demand account or zone Scan |
 
 ## securityCenterPartners
 
@@ -4879,6 +5060,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.accountSettings.accountSettingsListTransformations` | `GET /accounts/{accountId}/settings/transformations` | List Image Resizing configurations for account |
+| `client.api.accountSettings.accountSettingsDeleteWorkerTransformations` | `DELETE /accounts/{accountId}/settings/transformations/workers/{scriptName}` | Delete Image Transformations setting for a Worker |
+| `client.api.accountSettings.accountSettingsGetWorkerTransformations` | `GET /accounts/{accountId}/settings/transformations/workers/{scriptName}` | Get Image Transformations setting for a Worker |
+| `client.api.accountSettings.accountSettingsUpdateWorkerTransformations` | `PUT /accounts/{accountId}/settings/transformations/workers/{scriptName}` | Set Image Transformations setting for a Worker |
 | `client.api.accountSettings.accountSettingsGetUtBillingSetting` | `GET /accounts/{accountId}/settings/ut-billing` | Get Unique Transformations billing setting |
 | `client.api.accountSettings.accountSettingsChangeUtBillingSetting` | `PATCH /accounts/{accountId}/settings/ut-billing` | Change Unique Transformations billing setting |
 
@@ -5062,6 +5246,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.resourceTagging.tagsZoneDelete` | `DELETE /zones/{zoneId}/tags` | Delete tags from a zone-level resource |
 | `client.api.resourceTagging.tagsZoneGet` | `GET /zones/{zoneId}/tags` | Get tags for a zone-level resource |
 | `client.api.resourceTagging.tagsZoneSet` | `PUT /zones/{zoneId}/tags` | Set tags for a zone-level resource |
+| `client.api.resourceTagging.generatedDeleteAccountOrZoneAccountOrZoneIdTags` | `DELETE /{accountOrZone}/{accountOrZoneId}/tags` | Delete tags from an account or zone-level resource |
+| `client.api.resourceTagging.generatedGetAccountOrZoneAccountOrZoneIdTags` | `GET /{accountOrZone}/{accountOrZoneId}/tags` | Get tags for an account or zone-level resource |
+| `client.api.resourceTagging.generatedPutAccountOrZoneAccountOrZoneIdTags` | `PUT /{accountOrZone}/{accountOrZoneId}/tags` | Set tags for an account or zone-level resource |
 
 ## tunnelRouting
 
@@ -5135,6 +5322,16 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.workflows.worDescribeWorkflowVersions` | `GET /accounts/{accountId}/workflows/{workflowName}/versions/{versionId}` | Get Workflow version details |
 | `client.api.workflows.worDescribeWorkflowVersionsDag` | `GET /accounts/{accountId}/workflows/{workflowName}/versions/{versionId}/dag` | Get Workflow version dag |
 | `client.api.workflows.worDescribeWorkflowVersionsGraph` | `GET /accounts/{accountId}/workflows/{workflowName}/versions/{versionId}/graph` | Get Workflow version graph |
+
+## cloudflareTunnelHostname
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameList` | `GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames` | List tunnel hostnames |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameCreate` | `POST /accounts/{accountId}/tunnels/{tunnelId}/hostnames` | Create a tunnel hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameDelete` | `DELETE /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Delete a tunnel hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameGet` | `GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Get a tunnel hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameUpdate` | `PATCH /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Update a tunnel hostname |
 
 ## urlScannerDeprecated
 
@@ -5255,6 +5452,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.waitingRoom.waitingRoomDeleteWaitingRoomRule` | `DELETE /zones/{zoneId}/waiting_rooms/{waitingRoomId}/rules/{ruleId}` | Delete Waiting Room Rule |
 | `client.api.waitingRoom.waitingRoomPatchWaitingRoomRule` | `PATCH /zones/{zoneId}/waiting_rooms/{waitingRoomId}/rules/{ruleId}` | Patch Waiting Room Rule |
 | `client.api.waitingRoom.waitingRoomGetWaitingRoomStatus` | `GET /zones/{zoneId}/waiting_rooms/{waitingRoomId}/status` | Get waiting room status |
+| `client.api.waitingRoom.generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms` | `GET /{accountOrZone}/{accountOrZoneId}/waiting_rooms` | List waiting rooms for account or zone |
 
 ## workersAccountSettings
 
@@ -5356,6 +5554,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.destinations.destinationList` | `GET /accounts/{accountId}/workers/observability/destinations` | Get Destinations |
 | `client.api.destinations.destinationCreate` | `POST /accounts/{accountId}/workers/observability/destinations` | Create Destination |
 | `client.api.destinations.destinationsDelete` | `DELETE /accounts/{accountId}/workers/observability/destinations/{slug}` | Delete Destination |
+| `client.api.destinations.destinationGet` | `GET /accounts/{accountId}/workers/observability/destinations/{slug}` | Get Destination |
 | `client.api.destinations.destinationUpdate` | `PATCH /accounts/{accountId}/workers/observability/destinations/{slug}` | Update Destination |
 
 ## issues
@@ -5516,6 +5715,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.previewDeployments.workersPreviewsDeploymentsDelete` | `DELETE /accounts/{accountId}/workers/workers/{workerId}/previews/{previewId}/deployments/{deploymentId}` | Delete Preview Deployment |
 | `client.api.previewDeployments.workersPreviewsDeploymentsGet` | `GET /accounts/{accountId}/workers/workers/{workerId}/previews/{previewId}/deployments/{deploymentId}` | Get Preview Deployment |
 
+## workerProfiling
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.workerProfiling.profileWorkerPreviewDeployment` | `POST /accounts/{accountId}/workers/workers/{workerId}/previews/{previewId}/deployments/{deploymentId}/profile` | Profile Preview Deployment |
+| `client.api.workerProfiling.profileWorkerVersion` | `POST /accounts/{accountId}/workers/workers/{workerId}/versions/{versionId}/profile` | Profile Worker Version |
+
 ## versions
 
 | Call | Request | Summary |
@@ -5526,12 +5732,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.versions.patchLatestWorkerVersion` | `PATCH /accounts/{accountId}/workers/workers/{workerId}/versions/latest` | Patch Latest Worker Version |
 | `client.api.versions.deleteWorkerVersion` | `DELETE /accounts/{accountId}/workers/workers/{workerId}/versions/{versionId}` | Delete Worker Version |
 | `client.api.versions.getWorkerVersion` | `GET /accounts/{accountId}/workers/workers/{workerId}/versions/{versionId}` | Get Worker Version |
-
-## workerProfiling
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.workerProfiling.profileWorkerVersion` | `POST /accounts/{accountId}/workers/workers/{workerId}/versions/{versionId}/profile` | Profile Worker Version |
 
 ## zeroTrustConnectivitySettings
 
@@ -5579,8 +5779,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorsGet` | `GET /accounts/{accountId}/zt_risk_scoring/behaviors` | Get all behaviors and associated configuration |
 | `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorsPut` | `PUT /accounts/{accountId}/zt_risk_scoring/behaviors` | Update configuration for risk behaviors |
+| `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorsHighDlpGet` | `GET /accounts/{accountId}/zt_risk_scoring/behaviors/high_dlp` | Get the high_dlp risk behavior |
+| `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorsHighDlpPut` | `PUT /accounts/{accountId}/zt_risk_scoring/behaviors/high_dlp` | Update the high_dlp risk behavior |
+| `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorGet` | `GET /accounts/{accountId}/zt_risk_scoring/behaviors/{behaviorId}` | Get a risk behavior |
+| `client.api.zeroTrustRiskScoring.dlpRiskScoreBehaviorPut` | `PUT /accounts/{accountId}/zt_risk_scoring/behaviors/{behaviorId}` | Update a risk behavior |
 | `client.api.zeroTrustRiskScoring.dlpRiskScoreSummaryGet` | `GET /accounts/{accountId}/zt_risk_scoring/summary` | Get risk score info for all users in the account |
 | `client.api.zeroTrustRiskScoring.dlpRiskScoreSummaryGetForUser` | `GET /accounts/{accountId}/zt_risk_scoring/{userId}` | Get risk event/score information for a specific user |
+| `client.api.zeroTrustRiskScoring.dlpRiskScoreEventClustersListForUser` | `GET /accounts/{accountId}/zt_risk_scoring/{userId}/event_clusters` | List risk event clusters for a specific user |
 | `client.api.zeroTrustRiskScoring.dlpRiskScoreResetPost` | `POST /accounts/{accountId}/zt_risk_scoring/{userId}/reset` | Clear the risk score for a particular user |
 
 ## zeroTrustRiskScoringIntegrations
@@ -5609,6 +5814,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | `client.api.organizationmembers.membersDelete` | `DELETE /organizations/{organizationId}/members/{memberId}` | Delete organization member |
 | `client.api.organizationmembers.membersRetrieve` | `GET /organizations/{organizationId}/members/{memberId}` | Get organization member |
 | `client.api.organizationmembers.membersBatchCreate` | `POST /organizations/{organizationId}/members:batchCreate` | Batch create organization members |
+
+## pagesDeployHooks
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.pagesDeployHooks.pagesDeployHookTrigger` | `POST /pages/webhooks/deploy_hooks/{deployHookId}` | Trigger deploy hook |
 
 ## tenants
 
@@ -5854,13 +6065,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | --- | --- | --- |
 | `client.api.botSettings.botManagementForAZoneGetConfig` | `GET /zones/{zoneId}/bot_management` | Get Zone Bot Management Config |
 | `client.api.botSettings.botManagementForAZoneUpdateConfig` | `PUT /zones/{zoneId}/bot_management` | Update Zone Bot Management Config |
-
-## feedback
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.feedback.botManagementZoneFeedbackList` | `GET /zones/{zoneId}/bot_management/feedback` | List zone feedback reports |
-| `client.api.feedback.botManagementZoneFeedbackCreate` | `POST /zones/{zoneId}/bot_management/feedback` | Submit a feedback report |
 
 ## zoneCacheSettings
 
@@ -6692,7 +6896,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3778 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.sslVerification.sslVerificationSslVerificationDetails` | `GET /zones/{zoneId}/ssl/verification` | SSL Verification Details |
-| `client.api.sslVerification.sslVerificationEditSslCertificatePackValidationMethod` | `PATCH /zones/{zoneId}/ssl/verification/{certificatePackId}` | Edit SSL Certificate Pack Validation Method |
+| `client.api.sslVerification.sslVerificationEditSslCertificatePackValidationMethod` | `PATCH /zones/{zoneId}/ssl/verification/{certificatePackId}` | Update SSL Certificate Pack Validation Method |
 
 ## zoneSubscription
 
