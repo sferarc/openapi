@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 493 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 490 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accessGroups
 
@@ -173,6 +173,7 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 493 operations. C
 | `client.api.integrations.getBillingPlans` | `GET /v1/integrations/integration/{integrationIdOrSlug}/products/{productIdOrSlug}/plans` | List integration billing plans |
 | `client.api.integrations.connectIntegrationResourceToProject` | `POST /v1/integrations/installations/{integrationConfigurationId}/resources/{resourceId}/connections` | Connect integration resource to project |
 | `client.api.integrations.getConfigurations` | `GET /v1/integrations/configurations` | Get configurations for the authenticated user or team |
+| `client.api.integrations.resolveConfiguration` | `POST /v1/integrations/configuration/resolve` | Resolve the installation of an access token |
 | `client.api.integrations.getConfiguration` | `GET /v1/integrations/configuration/{id}` | Retrieve an integration configuration |
 | `client.api.integrations.deleteConfiguration` | `DELETE /v1/integrations/configuration/{id}` | Delete an integration configuration |
 | `client.api.integrations.getConfigurationProducts` | `GET /v1/integrations/configuration/{id}/products` | List products for integration configuration |
@@ -592,10 +593,6 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 493 operations. C
 | `client.api.security.getBypassIp` | `GET /v1/security/firewall/bypass` | Read System Bypass |
 | `client.api.security.addBypassIp` | `POST /v1/security/firewall/bypass` | Create System Bypass Rule |
 | `client.api.security.removeBypassIp` | `DELETE /v1/security/firewall/bypass` | Remove System Bypass Rule |
-| `client.api.security.getConditionalBypass` | `GET /v1/security/firewall/bypass/rules` | Get conditional firewall bypasses |
-| `client.api.security.createConditionalBypass` | `POST /v1/security/firewall/bypass/rules` | Create conditional firewall bypass |
-| `client.api.security.updateConditionalBypass` | `PUT /v1/security/firewall/bypass/rules` | Update conditional firewall bypass |
-| `client.api.security.deleteConditionalBypass` | `DELETE /v1/security/firewall/bypass/rules` | Delete conditional firewall bypass |
 | `client.api.security.getSecurityFirewallEvents` | `GET /v1/security/firewall/events` | Read Firewall Actions by Project |
 | `client.api.security.getSecurityFirewallEventsSummary` | `GET /v1/security/firewall/events/summary` | Read Firewall Actions Summary by Project |
 | `client.api.security.generateFirewallRule` | `POST /v1/security/firewall/config/generate-rule` | Generate a firewall rule from natural language |
