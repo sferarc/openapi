@@ -108,150 +108,122 @@ export type ChatDetailModelConfigurationThinkingEffortKey =
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatDetail = {
 	/**
 	 * @description A unique identifier for the chat.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a chat.
-	 * @type string
 	 */
 	object: "chat";
 	/**
 	 * @description Indicates whether the chat can be shared via public link.
-	 * @type boolean
 	 */
 	shareable: boolean;
 	/**
 	 * @description Defines the visibility of the chat—private, team-only, or public.
-	 * @type string
 	 */
 	privacy: ChatDetailPrivacyEnumKey;
 	/**
 	 * @description An optional name assigned to the chat by the user.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Deprecated title field preserved for backward compatibility.
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 	/**
 	 * @description The ISO timestamp representing when the chat was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the last update to the chat.
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description Indicates whether the chat is marked as a favorite.
-	 * @type boolean
 	 */
 	favorite: boolean;
 	/**
 	 * @description The ID of the user who created the chat.
-	 * @type string
 	 */
 	authorId: string;
 	/**
 	 * @description Optional ID of the v0 project associated with this chat.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description Optional ID of the linked Vercel project, if connected.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description Web URL to view this chat in the browser.
-	 * @type string
 	 */
 	webUrl: string;
 	/**
 	 * @description API URL to access this chat via the API.
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description Full details of the most recent generated version, if available.
-	 * @type object | undefined
 	 */
 	latestVersion?:
 		| {
 				/**
 				 * @description A unique identifier for the version.
-				 * @type string
 				 */
 				id: string;
 				/**
 				 * @description Fixed value identifying this object as a version.
-				 * @type string
 				 */
 				object: "version";
 				/**
 				 * @description The current status of the version generation process.
-				 * @type string
 				 */
 				status: ChatDetailLatestVersionStatusEnumKey;
 				/**
 				 * @description Optional URL for previewing the generated output.
-				 * @type string | undefined
 				 */
 				demoUrl?: string | undefined;
 				/**
 				 * @description URL to retrieve a screenshot of this version.
-				 * @type string | undefined
 				 */
 				screenshotUrl?: string | undefined;
 				/**
 				 * @description The date and time when the version was created, in ISO 8601 format.
 				 *
 				 * Format: `date-time`
-				 * @type string
 				 */
 				createdAt: string;
 				/**
 				 * @description The date and time when the version was last updated, in ISO 8601 format.
 				 *
 				 * Format: `date-time`
-				 * @type string | undefined
 				 */
 				updatedAt?: string | undefined;
 				/**
 				 * @description A list of files that were generated or included in this version.
-				 * @type array
 				 */
 				files: {
 					/**
 					 * @description Fixed value identifying this object as a file.
-					 * @type string
 					 */
 					object: "file";
 					/**
 					 * @description The name of the file, including its extension.
-					 * @type string
 					 */
 					name: string;
 					/**
 					 * @description The full contents of the file as a raw string.
-					 * @type string
 					 */
 					content: string;
 					/**
 					 * @description Whether the file is locked to prevent AI from overwriting it during new version generation.
-					 * @type boolean
 					 */
 					locked: boolean;
 				}[];
@@ -259,7 +231,6 @@ export type ChatDetail = {
 		| undefined;
 	/**
 	 * @description Arbitrary key-value data associated with this chat.
-	 * @type object
 	 */
 	metadata: {
 		[key: string]: string;
@@ -267,32 +238,26 @@ export type ChatDetail = {
 	/**
 	 * @description The canonical URL to access this chat.
 	 * @deprecated
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description All messages exchanged in the chat, including user and assistant entries.
-	 * @type array
 	 */
 	messages: {
 		/**
 		 * @description A unique identifier for the message.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Fixed value identifying this object as a message.
-		 * @type string
 		 */
 		object: "message";
 		/**
 		 * @description The main text content of the message.
-		 * @type string
 		 */
 		content: string;
 		/**
 		 * @description The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
-		 * @type array | undefined
 		 */
 		experimental_content?:
 			| (
@@ -363,90 +328,74 @@ export type ChatDetail = {
 			| undefined;
 		/**
 		 * @description The ISO timestamp representing when the message was created.
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The ISO timestamp representing when the message was last updated.
 		 *
 		 * Format: `date-time`
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 		/**
 		 * @description Indicates the format or category of the message, such as plain text or code.
-		 * @type string
 		 */
 		type: ChatDetailMessagesTypeEnumKey;
 		/**
 		 * @description Specifies whether the message was sent by the user or the assistant.
-		 * @type string
 		 */
 		role: ChatDetailMessagesRoleEnumKey;
 		/**
 		 * @description The reason why the message generation finished.
-		 * @type string | undefined
 		 */
 		finishReason?: ChatDetailMessagesFinishReasonEnumKey | undefined;
 		/**
 		 * @description API URL to access this message via the API.
-		 * @type string
 		 */
 		apiUrl: string;
 		/**
 		 * @description The ID of the user who sent the message.
-		 * @type string
 		 */
 		authorId: string | null;
 		/**
 		 * @description The ID of the parent message.
-		 * @type string | undefined
 		 */
 		parentId?: (string | null) | undefined;
 		attachments?:
 			| {
 					/**
 					 * @description The URL where the attachment file can be accessed.
-					 * @type string
 					 */
 					url: string;
 					/**
 					 * @description The original filename of the attachment.
-					 * @type string | undefined
 					 */
 					name?: string | undefined;
 					/**
 					 * @description The MIME type of the attachment file (e.g., image/png, application/pdf).
-					 * @type string | undefined
 					 */
 					contentType?: string | undefined;
 					imageDimensions?:
 						| {
 								/**
 								 * @maximum 65535
-								 * @type integer
 								 */
 								width: number;
 								/**
 								 * @maximum 65535
-								 * @type integer
 								 */
 								height: number;
 						  }
 						| undefined;
 					/**
 					 * @description The size of the attachment file in bytes.
-					 * @type number
 					 */
 					size: number;
 					/**
 					 * @description The base64-encoded content of the attachment file, if available.
-					 * @type string | undefined
 					 */
 					content?: string | undefined;
 					/**
 					 * @description Optional v0-specific attachment type for enhanced processing.
-					 * @type string | undefined
 					 */
 					type?: ChatDetailMessagesAttachmentsTypeEnumKey | undefined;
 			  }[]
@@ -454,25 +403,21 @@ export type ChatDetail = {
 	}[];
 	/**
 	 * @description Optional array of files associated with the chat context.
-	 * @type array | undefined
 	 */
 	files?:
 		| {
 				/**
 				 * @description Programming language used in the file (e.g., JavaScript, Python).
-				 * @type string
 				 */
 				lang: string;
 				/**
 				 * @description A key-value map of metadata associated with the file (e.g., path, type).
-				 * @type object
 				 */
 				meta: {
 					[key: string]: string;
 				};
 				/**
 				 * @description The origin or identifier of the file source (e.g., path or upload label).
-				 * @type string
 				 */
 				source: string;
 		  }[]
@@ -480,17 +425,14 @@ export type ChatDetail = {
 	/**
 	 * @description Deprecated demo URL used for previewing the chat result.
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	demo?: string | undefined;
 	/**
 	 * @description The main user prompt or instruction that started the chat.
-	 * @type string
 	 */
 	text: string;
 	/**
 	 * @description The configuration used to generate responses in this chat.
-	 * @type object | undefined
 	 */
 	modelConfiguration?:
 		| {
@@ -502,25 +444,20 @@ export type ChatDetail = {
 				/**
 				 * @description Enables image generations to generate up to 5 images per version.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				imageGenerations?: boolean | undefined;
 				/**
 				 * @description Enables thinking to generate a response in multiple steps.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				thinking?: boolean | undefined;
-				thinkingEffort?:
-					| (ChatDetailModelConfigurationThinkingEffortKey | (null | null))
-					| undefined;
+				thinkingEffort?: (ChatDetailModelConfigurationThinkingEffortKey | null) | undefined;
 				fast?: boolean | undefined;
 		  }
 		| undefined;
 	permissions: {
 		/**
 		 * @description If true, the user has write access to the chat.
-		 * @type boolean
 		 */
 		write: boolean;
 	};
@@ -548,132 +485,108 @@ export type ChatSummaryLatestVersionStatusEnumKey =
 
 /**
  * @description Summary of a chat, including metadata like privacy, author, latest version, and URLs.
- * @type object
  */
 export type ChatSummary = {
 	/**
 	 * @description A unique identifier for the chat.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a chat.
-	 * @type string
 	 */
 	object: "chat";
 	/**
 	 * @description Indicates whether the chat can be shared via public link.
-	 * @type boolean
 	 */
 	shareable: boolean;
 	/**
 	 * @description Defines the visibility of the chat—private, team-only, or public.
-	 * @type string
 	 */
 	privacy: ChatSummaryPrivacyEnumKey;
 	/**
 	 * @description An optional name assigned to the chat by the user.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Deprecated title field preserved for backward compatibility.
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	title?: string | undefined;
 	/**
 	 * @description The ISO timestamp representing when the chat was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the last update to the chat.
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description Indicates whether the chat is marked as a favorite.
-	 * @type boolean
 	 */
 	favorite: boolean;
 	/**
 	 * @description The ID of the user who created the chat.
-	 * @type string
 	 */
 	authorId: string;
 	/**
 	 * @description Optional ID of the v0 project associated with this chat.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description Optional ID of the linked Vercel project, if connected.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description Web URL to view this chat in the browser.
-	 * @type string
 	 */
 	webUrl: string;
 	/**
 	 * @description API URL to access this chat via the API.
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The most recent generated version of the chat, if available.
-	 * @type object | undefined
 	 */
 	latestVersion?:
 		| {
 				/**
 				 * @description A unique identifier for the version.
-				 * @type string
 				 */
 				id: string;
 				/**
 				 * @description Fixed value identifying this object as a version.
-				 * @type string
 				 */
 				object: "version";
 				/**
 				 * @description The current status of the version generation process.
-				 * @type string
 				 */
 				status: ChatSummaryLatestVersionStatusEnumKey;
 				/**
 				 * @description Optional URL for previewing the generated output.
-				 * @type string | undefined
 				 */
 				demoUrl?: string | undefined;
 				/**
 				 * @description URL to retrieve a screenshot of this version.
-				 * @type string | undefined
 				 */
 				screenshotUrl?: string | undefined;
 				/**
 				 * @description The date and time when the version was created, in ISO 8601 format.
 				 *
 				 * Format: `date-time`
-				 * @type string
 				 */
 				createdAt: string;
 				/**
 				 * @description The date and time when the version was last updated, in ISO 8601 format.
 				 *
 				 * Format: `date-time`
-				 * @type string | undefined
 				 */
 				updatedAt?: string | undefined;
 		  }
 		| undefined;
 	/**
 	 * @description Arbitrary key-value data associated with this chat.
-	 * @type object
 	 */
 	metadata: {
 		[key: string]: string;
@@ -683,46 +596,38 @@ export type ChatSummary = {
 export type DeploymentDetail = {
 	/**
 	 * @description A unique identifier for the deployment.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a deployment.
-	 * @type string
 	 */
 	object: "deployment";
 	/**
 	 * @description URL to the deployment inspector.
-	 * @type string
 	 */
 	inspectorUrl: string;
 	/**
 	 * @description The ID of the chat that this deployment is scoped to.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The ID of the project that this deployment is scoped to.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description The ID of the version that this deployment is scoped to.
-	 * @type string
 	 */
 	versionId: string;
 	/**
 	 * @description The API endpoint URL for accessing this deployment programmatically.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The web URL where the deployment can be viewed or managed.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	webUrl: string;
 };
@@ -730,182 +635,148 @@ export type DeploymentDetail = {
 export type DeploymentSummary = {
 	/**
 	 * @description A unique identifier for the deployment.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a deployment.
-	 * @type string
 	 */
 	object: "deployment";
 	/**
 	 * @description URL to the deployment inspector.
-	 * @type string
 	 */
 	inspectorUrl: string;
 	/**
 	 * @description The ID of the chat that this deployment is scoped to.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The ID of the project that this deployment is scoped to.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description The ID of the version that this deployment is scoped to.
-	 * @type string
 	 */
 	versionId: string;
 	/**
 	 * @description The API endpoint URL for accessing this deployment programmatically.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The web URL where the deployment can be viewed or managed.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	webUrl: string;
 };
 
 /**
  * @description Detailed information for an environment variable including its value.
- * @type object
  */
 export type EnvironmentVariableDetailSchema = {
 	/**
 	 * @description A unique identifier for the environment variable.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "environment_variable";
 	/**
 	 * @description The name of the environment variable.
-	 * @type string
 	 */
 	key: string;
 	/**
 	 * @description The value of the environment variable.
-	 * @type string
 	 */
 	value: string;
 	/**
 	 * @description Whether the value is decrypted or encrypted.
-	 * @type boolean
 	 */
 	decrypted: boolean;
 	/**
 	 * @description The timestamp when the environment variable was created.
-	 * @type number
 	 */
 	createdAt: number;
 	/**
 	 * @description The timestamp when the environment variable was last updated.
-	 * @type number | undefined
 	 */
 	updatedAt?: number | undefined;
 };
 
 /**
  * @description Summary information for an environment variable.
- * @type object
  */
 export type EnvironmentVariableSummarySchema = {
 	/**
 	 * @description A unique identifier for the environment variable.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "environment_variable";
 	/**
 	 * @description The name of the environment variable.
-	 * @type string
 	 */
 	key: string;
 	/**
 	 * @description The value of the environment variable.
-	 * @type string
 	 */
 	value: string;
 	/**
 	 * @description Whether the value is decrypted or encrypted.
-	 * @type boolean
 	 */
 	decrypted: boolean;
 	/**
 	 * @description The timestamp when the environment variable was created.
-	 * @type number
 	 */
 	createdAt: number;
 	/**
 	 * @description The timestamp when the environment variable was last updated.
-	 * @type number | undefined
 	 */
 	updatedAt?: number | undefined;
 };
 
 /**
  * @description List response containing environment variables.
- * @type object
  */
 export type EnvironmentVariablesListSchema = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of environment variable details.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description A unique identifier for the environment variable.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "environment_variable";
 		/**
 		 * @description The name of the environment variable.
-		 * @type string
 		 */
 		key: string;
 		/**
 		 * @description The value of the environment variable.
-		 * @type string
 		 */
 		value: string;
 		/**
 		 * @description Whether the value is decrypted or encrypted.
-		 * @type boolean
 		 */
 		decrypted: boolean;
 		/**
 		 * @description The timestamp when the environment variable was created.
-		 * @type number
 		 */
 		createdAt: number;
 		/**
 		 * @description The timestamp when the environment variable was last updated.
-		 * @type number | undefined
 		 */
 		updatedAt?: number | undefined;
 	}[];
@@ -913,44 +784,36 @@ export type EnvironmentVariablesListSchema = {
 
 /**
  * @description Detailed representation of a file, including its content and lock status.
- * @type object
  */
 export type FileDetail = {
 	/**
 	 * @description Fixed value identifying this object as a file.
-	 * @type string
 	 */
 	object: "file";
 	/**
 	 * @description The name of the file, including its extension.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The full contents of the file as a raw string.
-	 * @type string
 	 */
 	content: string;
 	/**
 	 * @description Whether the file is locked to prevent AI from overwriting it during new version generation.
-	 * @type boolean
 	 */
 	locked: boolean;
 };
 
 /**
  * @description Basic metadata about a file, such as its type and name.
- * @type object
  */
 export type FileSummary = {
 	/**
 	 * @description Fixed value identifying this object as a file.
-	 * @type string
 	 */
 	object: "file";
 	/**
 	 * @description The name of the file, including its extension.
-	 * @type string
 	 */
 	name: string;
 };
@@ -970,37 +833,30 @@ export type HookDetailEventsEnumKey =
 
 /**
  * @description Full configuration details for a webhook, including its scope and subscription.
- * @type object
  */
 export type HookDetail = {
 	/**
 	 * @description A unique identifier for the webhook.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a webhook.
-	 * @type string
 	 */
 	object: "hook";
 	/**
 	 * @description A user-defined name to label the webhook.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description List of event types this webhook is subscribed to.
-	 * @type array
 	 */
 	events: HookDetailEventsEnumKey[];
 	/**
 	 * @description Optional ID of the chat that this webhook is scoped to.
-	 * @type string | undefined
 	 */
 	chatId?: string | undefined;
 	/**
 	 * @description Target URL that receives event payloads for this webhook.
-	 * @type string
 	 */
 	url: string;
 };
@@ -1029,110 +885,90 @@ export type HookEventDetailStatusEnumKey =
 
 /**
  * @description Detailed record of a webhook event, including its type, status, and timestamp.
- * @type object
  */
 export type HookEventDetail = {
 	/**
 	 * @description A unique identifier for the webhook event log entry.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a webhook event.
-	 * @type string
 	 */
 	object: "hook_event";
 	/**
 	 * @description The type of event that triggered the webhook.
-	 * @type string
 	 */
 	event: HookEventDetailEventEnumKey;
 	/**
 	 * @description The delivery status of the webhook (e.g., delivered, failed).
 	 * @default 'pending'
-	 * @type string | undefined
 	 */
 	status?: HookEventDetailStatusEnumKey | undefined;
 	/**
 	 * @description Timestamp of when the webhook event was triggered.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 };
 
 /**
  * @description Summary of a webhook, including its ID and display name.
- * @type object
  */
 export type HookSummary = {
 	/**
 	 * @description A unique identifier for the webhook.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a webhook.
-	 * @type string
 	 */
 	object: "hook";
 	/**
 	 * @description A user-defined name to label the webhook.
-	 * @type string
 	 */
 	name: string;
 };
 
 /**
  * @description Detailed information about an integration connection to a project.
- * @type object
  */
 export type IntegrationConnectionDetailSchema = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "integration_connection";
 	/**
 	 * @description The unique ID of the integration connection (format: {projectId}_{integrationId}).
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Whether the integration is connected to the project.
-	 * @type boolean
 	 */
 	connected: boolean;
 	/**
 	 * @description Information about the connected integration.
-	 * @type object
 	 */
 	integration: {
 		/**
 		 * @description The ID of the integration.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "integration";
 		/**
 		 * @description The slug of the integration.
-		 * @type string
 		 */
 		slug: string;
 		/**
 		 * @description The name of the integration.
-		 * @type string
 		 */
 		name: string;
 	};
 	/**
 	 * @description Additional metadata about the integration connection.
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -1143,57 +979,46 @@ export type IntegrationConnectionDetailSchema = {
 
 /**
  * @description List response containing integration connections.
- * @type object
  */
 export type IntegrationConnectionListSchema = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of integration connection summaries.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "integration_connection";
 		/**
 		 * @description The unique ID of the integration connection (format: {projectId}_{integrationId}).
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Whether the integration is connected to the project.
-		 * @type boolean
 		 */
 		connected: boolean;
 		/**
 		 * @description Information about the connected integration.
-		 * @type object
 		 */
 		integration: {
 			/**
 			 * @description The ID of the integration.
-			 * @type string
 			 */
 			id: string;
 			/**
 			 * @description The object type.
-			 * @type string
 			 */
 			object: "integration";
 			/**
 			 * @description The slug of the integration.
-			 * @type string
 			 */
 			slug: string;
 			/**
 			 * @description The name of the integration.
-			 * @type string
 			 */
 			name: string;
 		};
@@ -1202,47 +1027,38 @@ export type IntegrationConnectionListSchema = {
 
 /**
  * @description Summary information about an integration connection to a project.
- * @type object
  */
 export type IntegrationConnectionSummarySchema = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "integration_connection";
 	/**
 	 * @description The unique ID of the integration connection (format: {projectId}_{integrationId}).
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Whether the integration is connected to the project.
-	 * @type boolean
 	 */
 	connected: boolean;
 	/**
 	 * @description Information about the connected integration.
-	 * @type object
 	 */
 	integration: {
 		/**
 		 * @description The ID of the integration.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "integration";
 		/**
 		 * @description The slug of the integration.
-		 * @type string
 		 */
 		slug: string;
 		/**
 		 * @description The name of the integration.
-		 * @type string
 		 */
 		name: string;
 	};
@@ -1250,84 +1066,68 @@ export type IntegrationConnectionSummarySchema = {
 
 /**
  * @description Detailed information about an integration.
- * @type object
  */
 export type IntegrationDetailSchema = {
 	/**
 	 * @description The ID of the integration.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "integration";
 	/**
 	 * @description The slug of the integration.
-	 * @type string
 	 */
 	slug: string;
 	/**
 	 * @description The name of the integration.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description A short description of the integration.
-	 * @type string
 	 */
 	description: string;
 	/**
 	 * @description URL to the integration icon.
-	 * @type string
 	 */
 	iconUrl: string;
 };
 
 /**
  * @description List of available integrations.
- * @type object
  */
 export type IntegrationListSchema = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of integration details.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description The ID of the integration.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "integration";
 		/**
 		 * @description The slug of the integration.
-		 * @type string
 		 */
 		slug: string;
 		/**
 		 * @description The name of the integration.
-		 * @type string
 		 */
 		name: string;
 		/**
 		 * @description A short description of the integration.
-		 * @type string
 		 */
 		description: string;
 		/**
 		 * @description URL to the integration icon.
-		 * @type string
 		 */
 		iconUrl: string;
 	}[];
@@ -1335,27 +1135,22 @@ export type IntegrationListSchema = {
 
 /**
  * @description Basic information about an integration.
- * @type object
  */
 export type IntegrationSummarySchema = {
 	/**
 	 * @description The ID of the integration.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "integration";
 	/**
 	 * @description The slug of the integration.
-	 * @type string
 	 */
 	slug: string;
 	/**
 	 * @description The name of the integration.
-	 * @type string
 	 */
 	name: string;
 };
@@ -1419,27 +1214,22 @@ export type MessageDetailAttachmentsTypeEnumKey =
 
 /**
  * @description Detailed message object extending MessageSummary with chat metadata.
- * @type object
  */
 export type MessageDetail = {
 	/**
 	 * @description A unique identifier for the message.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a message.
-	 * @type string
 	 */
 	object: "message";
 	/**
 	 * @description The main text content of the message.
-	 * @type string
 	 */
 	content: string;
 	/**
 	 * @description The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
-	 * @type array | undefined
 	 */
 	experimental_content?:
 		| (
@@ -1510,97 +1300,80 @@ export type MessageDetail = {
 		| undefined;
 	/**
 	 * @description The ISO timestamp representing when the message was created.
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp representing when the message was last updated.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description Indicates the format or category of the message, such as plain text or code.
-	 * @type string
 	 */
 	type: MessageDetailTypeEnumKey;
 	/**
 	 * @description Specifies whether the message was sent by the user or the assistant.
-	 * @type string
 	 */
 	role: MessageDetailRoleEnumKey;
 	/**
 	 * @description The reason why the message generation finished.
-	 * @type string | undefined
 	 */
 	finishReason?: MessageDetailFinishReasonEnumKey | undefined;
 	/**
 	 * @description API URL to access this message via the API.
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The ID of the user who sent the message.
-	 * @type string
 	 */
 	authorId: string | null;
 	/**
 	 * @description The ID of the parent message.
-	 * @type string | undefined
 	 */
 	parentId?: (string | null) | undefined;
 	attachments?:
 		| {
 				/**
 				 * @description The URL where the attachment file can be accessed.
-				 * @type string
 				 */
 				url: string;
 				/**
 				 * @description The original filename of the attachment.
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The MIME type of the attachment file (e.g., image/png, application/pdf).
-				 * @type string | undefined
 				 */
 				contentType?: string | undefined;
 				imageDimensions?:
 					| {
 							/**
 							 * @maximum 65535
-							 * @type integer
 							 */
 							width: number;
 							/**
 							 * @maximum 65535
-							 * @type integer
 							 */
 							height: number;
 					  }
 					| undefined;
 				/**
 				 * @description The size of the attachment file in bytes.
-				 * @type number
 				 */
 				size: number;
 				/**
 				 * @description The base64-encoded content of the attachment file, if available.
-				 * @type string | undefined
 				 */
 				content?: string | undefined;
 				/**
 				 * @description Optional v0-specific attachment type for enhanced processing.
-				 * @type string | undefined
 				 */
 				type?: MessageDetailAttachmentsTypeEnumKey | undefined;
 		  }[]
 		| undefined;
 	/**
 	 * @description The ID of the chat to which this message belongs.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -1664,27 +1437,22 @@ export type MessageSummaryAttachmentsTypeEnumKey =
 
 /**
  * @description Summary of a single message within a chat, including role, content, type, timestamp, and API URL.
- * @type object
  */
 export type MessageSummary = {
 	/**
 	 * @description A unique identifier for the message.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a message.
-	 * @type string
 	 */
 	object: "message";
 	/**
 	 * @description The main text content of the message.
-	 * @type string
 	 */
 	content: string;
 	/**
 	 * @description The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
-	 * @type array | undefined
 	 */
 	experimental_content?:
 		| (
@@ -1755,90 +1523,74 @@ export type MessageSummary = {
 		| undefined;
 	/**
 	 * @description The ISO timestamp representing when the message was created.
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp representing when the message was last updated.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description Indicates the format or category of the message, such as plain text or code.
-	 * @type string
 	 */
 	type: MessageSummaryTypeEnumKey;
 	/**
 	 * @description Specifies whether the message was sent by the user or the assistant.
-	 * @type string
 	 */
 	role: MessageSummaryRoleEnumKey;
 	/**
 	 * @description The reason why the message generation finished.
-	 * @type string | undefined
 	 */
 	finishReason?: MessageSummaryFinishReasonEnumKey | undefined;
 	/**
 	 * @description API URL to access this message via the API.
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The ID of the user who sent the message.
-	 * @type string
 	 */
 	authorId: string | null;
 	/**
 	 * @description The ID of the parent message.
-	 * @type string | undefined
 	 */
 	parentId?: (string | null) | undefined;
 	attachments?:
 		| {
 				/**
 				 * @description The URL where the attachment file can be accessed.
-				 * @type string
 				 */
 				url: string;
 				/**
 				 * @description The original filename of the attachment.
-				 * @type string | undefined
 				 */
 				name?: string | undefined;
 				/**
 				 * @description The MIME type of the attachment file (e.g., image/png, application/pdf).
-				 * @type string | undefined
 				 */
 				contentType?: string | undefined;
 				imageDimensions?:
 					| {
 							/**
 							 * @maximum 65535
-							 * @type integer
 							 */
 							width: number;
 							/**
 							 * @maximum 65535
-							 * @type integer
 							 */
 							height: number;
 					  }
 					| undefined;
 				/**
 				 * @description The size of the attachment file in bytes.
-				 * @type number
 				 */
 				size: number;
 				/**
 				 * @description The base64-encoded content of the attachment file, if available.
-				 * @type string | undefined
 				 */
 				content?: string | undefined;
 				/**
 				 * @description Optional v0-specific attachment type for enhanced processing.
-				 * @type string | undefined
 				 */
 				type?: MessageSummaryAttachmentsTypeEnumKey | undefined;
 		  }[]
@@ -1904,37 +1656,30 @@ export type MessageSummaryListDataAttachmentsTypeEnumKey =
 
 /**
  * @description List response containing multiple message summaries with cursor-based pagination.
- * @type object
  */
 export type MessageSummaryList = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of message summaries in this page of results.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description A unique identifier for the message.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Fixed value identifying this object as a message.
-		 * @type string
 		 */
 		object: "message";
 		/**
 		 * @description The main text content of the message.
-		 * @type string
 		 */
 		content: string;
 		/**
 		 * @description The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
-		 * @type array | undefined
 		 */
 		experimental_content?:
 			| (
@@ -2005,90 +1750,74 @@ export type MessageSummaryList = {
 			| undefined;
 		/**
 		 * @description The ISO timestamp representing when the message was created.
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The ISO timestamp representing when the message was last updated.
 		 *
 		 * Format: `date-time`
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 		/**
 		 * @description Indicates the format or category of the message, such as plain text or code.
-		 * @type string
 		 */
 		type: MessageSummaryListDataTypeEnumKey;
 		/**
 		 * @description Specifies whether the message was sent by the user or the assistant.
-		 * @type string
 		 */
 		role: MessageSummaryListDataRoleEnumKey;
 		/**
 		 * @description The reason why the message generation finished.
-		 * @type string | undefined
 		 */
 		finishReason?: MessageSummaryListDataFinishReasonEnumKey | undefined;
 		/**
 		 * @description API URL to access this message via the API.
-		 * @type string
 		 */
 		apiUrl: string;
 		/**
 		 * @description The ID of the user who sent the message.
-		 * @type string
 		 */
 		authorId: string | null;
 		/**
 		 * @description The ID of the parent message.
-		 * @type string | undefined
 		 */
 		parentId?: (string | null) | undefined;
 		attachments?:
 			| {
 					/**
 					 * @description The URL where the attachment file can be accessed.
-					 * @type string
 					 */
 					url: string;
 					/**
 					 * @description The original filename of the attachment.
-					 * @type string | undefined
 					 */
 					name?: string | undefined;
 					/**
 					 * @description The MIME type of the attachment file (e.g., image/png, application/pdf).
-					 * @type string | undefined
 					 */
 					contentType?: string | undefined;
 					imageDimensions?:
 						| {
 								/**
 								 * @maximum 65535
-								 * @type integer
 								 */
 								width: number;
 								/**
 								 * @maximum 65535
-								 * @type integer
 								 */
 								height: number;
 						  }
 						| undefined;
 					/**
 					 * @description The size of the attachment file in bytes.
-					 * @type number
 					 */
 					size: number;
 					/**
 					 * @description The base64-encoded content of the attachment file, if available.
-					 * @type string | undefined
 					 */
 					content?: string | undefined;
 					/**
 					 * @description Optional v0-specific attachment type for enhanced processing.
-					 * @type string | undefined
 					 */
 					type?: MessageSummaryListDataAttachmentsTypeEnumKey | undefined;
 			  }[]
@@ -2096,22 +1825,18 @@ export type MessageSummaryList = {
 	}[];
 	/**
 	 * @description Pagination metadata for navigating through multiple pages of results.
-	 * @type object
 	 */
 	pagination: {
 		/**
 		 * @description Indicates if there are more results available beyond this page.
-		 * @type boolean
 		 */
 		hasMore: boolean;
 		/**
 		 * @description Cursor for fetching the next page of results.
-		 * @type string | undefined
 		 */
 		nextCursor?: string | undefined;
 		/**
 		 * @description API URL for retrieving the next page of results.
-		 * @type string | undefined
 		 */
 		nextUrl?: string | undefined;
 	};
@@ -2119,17 +1844,14 @@ export type MessageSummaryList = {
 
 /**
  * @description User preference for notification delivery methods.
- * @type object
  */
 export type NotificationPreferenceSchema = {
 	/**
 	 * @description Whether the user wants to receive live activities.
-	 * @type boolean
 	 */
 	liveActivity: boolean;
 	/**
 	 * @description Whether the user wants to receive push notifications.
-	 * @type boolean
 	 */
 	pushNotifications: boolean;
 };
@@ -2144,47 +1866,38 @@ export type ProductDetailSchemaV0AvailabilityEnumKey =
 
 /**
  * @description Detailed information about a marketplace or store product.
- * @type object
  */
 export type ProductDetailSchema = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "product";
 	/**
 	 * @description The unique ID of the product.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The URL-friendly slug of the product.
-	 * @type string
 	 */
 	slug: string;
 	/**
 	 * @description The name of the product.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description A short description of the product.
-	 * @type string
 	 */
 	description: string;
 	/**
 	 * @description URL to the product icon.
-	 * @type string
 	 */
 	iconUrl: string;
 	/**
 	 * @description The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
-	 * @type string | undefined
 	 */
 	v0Availability?: ProductDetailSchemaV0AvailabilityEnumKey | undefined;
 	/**
 	 * @description Background color for the product icon.
-	 * @type string | undefined
 	 */
 	iconBackgroundColor?: string | undefined;
 };
@@ -2199,52 +1912,42 @@ export type ProductListSchemaDataV0AvailabilityEnumKey =
 
 /**
  * @description List of available marketplace and store products.
- * @type object
  */
 export type ProductListSchema = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of product summaries.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "product";
 		/**
 		 * @description The unique ID of the product.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The URL-friendly slug of the product.
-		 * @type string
 		 */
 		slug: string;
 		/**
 		 * @description The name of the product.
-		 * @type string
 		 */
 		name: string;
 		/**
 		 * @description A short description of the product.
-		 * @type string
 		 */
 		description: string;
 		/**
 		 * @description URL to the product icon.
-		 * @type string
 		 */
 		iconUrl: string;
 		/**
 		 * @description The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
-		 * @type string | undefined
 		 */
 		v0Availability?: ProductListSchemaDataV0AvailabilityEnumKey | undefined;
 	}[];
@@ -2260,42 +1963,34 @@ export type ProductSummarySchemaV0AvailabilityEnumKey =
 
 /**
  * @description Summary information about a marketplace or store product.
- * @type object
  */
 export type ProductSummarySchema = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "product";
 	/**
 	 * @description The unique ID of the product.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The URL-friendly slug of the product.
-	 * @type string
 	 */
 	slug: string;
 	/**
 	 * @description The name of the product.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description A short description of the product.
-	 * @type string
 	 */
 	description: string;
 	/**
 	 * @description URL to the product icon.
-	 * @type string
 	 */
 	iconUrl: string;
 	/**
 	 * @description The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
-	 * @type string | undefined
 	 */
 	v0Availability?: ProductSummarySchemaV0AvailabilityEnumKey | undefined;
 };
@@ -2330,200 +2025,164 @@ export type ProjectDetailChatsLatestVersionStatusEnumKey =
 
 /**
  * @description Full representation of a project, including its associated chats.
- * @type object
  */
 export type ProjectDetail = {
 	/**
 	 * @description A unique identifier for the project.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a project.
-	 * @type string
 	 */
 	object: "project";
 	/**
 	 * @description The name of the project as defined by the user.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The privacy setting for the project - either private or team.
-	 * @type string
 	 */
 	privacy: ProjectDetailPrivacyEnumKey;
 	/**
 	 * @description Optional ID of the linked Vercel project, if connected.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description The ISO timestamp representing when the project was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the most recent update, if available.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description The API endpoint URL for accessing this project programmatically.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The web URL where the project can be viewed or managed.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	webUrl: string;
 	/**
 	 * @description The description of the project.
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description The instructions for the project.
-	 * @type string | undefined
 	 */
 	instructions?: string | undefined;
 	/**
 	 * @description List of all chats that are associated with this project.
-	 * @type array
 	 */
 	chats: {
 		/**
 		 * @description A unique identifier for the chat.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Fixed value identifying this object as a chat.
-		 * @type string
 		 */
 		object: "chat";
 		/**
 		 * @description Indicates whether the chat can be shared via public link.
-		 * @type boolean
 		 */
 		shareable: boolean;
 		/**
 		 * @description Defines the visibility of the chat—private, team-only, or public.
-		 * @type string
 		 */
 		privacy: ProjectDetailChatsPrivacyEnumKey;
 		/**
 		 * @description An optional name assigned to the chat by the user.
-		 * @type string | undefined
 		 */
 		name?: string | undefined;
 		/**
 		 * @description Deprecated title field preserved for backward compatibility.
 		 * @deprecated
-		 * @type string | undefined
 		 */
 		title?: string | undefined;
 		/**
 		 * @description The ISO timestamp representing when the chat was created.
 		 *
 		 * Format: `date-time`
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The ISO timestamp of the last update to the chat.
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 		/**
 		 * @description Indicates whether the chat is marked as a favorite.
-		 * @type boolean
 		 */
 		favorite: boolean;
 		/**
 		 * @description The ID of the user who created the chat.
-		 * @type string
 		 */
 		authorId: string;
 		/**
 		 * @description Optional ID of the v0 project associated with this chat.
-		 * @type string | undefined
 		 */
 		projectId?: string | undefined;
 		/**
 		 * @description Optional ID of the linked Vercel project, if connected.
-		 * @type string | undefined
 		 */
 		vercelProjectId?: string | undefined;
 		/**
 		 * @description Web URL to view this chat in the browser.
-		 * @type string
 		 */
 		webUrl: string;
 		/**
 		 * @description API URL to access this chat via the API.
-		 * @type string
 		 */
 		apiUrl: string;
 		/**
 		 * @description The most recent generated version of the chat, if available.
-		 * @type object | undefined
 		 */
 		latestVersion?:
 			| {
 					/**
 					 * @description A unique identifier for the version.
-					 * @type string
 					 */
 					id: string;
 					/**
 					 * @description Fixed value identifying this object as a version.
-					 * @type string
 					 */
 					object: "version";
 					/**
 					 * @description The current status of the version generation process.
-					 * @type string
 					 */
 					status: ProjectDetailChatsLatestVersionStatusEnumKey;
 					/**
 					 * @description Optional URL for previewing the generated output.
-					 * @type string | undefined
 					 */
 					demoUrl?: string | undefined;
 					/**
 					 * @description URL to retrieve a screenshot of this version.
-					 * @type string | undefined
 					 */
 					screenshotUrl?: string | undefined;
 					/**
 					 * @description The date and time when the version was created, in ISO 8601 format.
 					 *
 					 * Format: `date-time`
-					 * @type string
 					 */
 					createdAt: string;
 					/**
 					 * @description The date and time when the version was last updated, in ISO 8601 format.
 					 *
 					 * Format: `date-time`
-					 * @type string | undefined
 					 */
 					updatedAt?: string | undefined;
 			  }
 			| undefined;
 		/**
 		 * @description Arbitrary key-value data associated with this chat.
-		 * @type object
 		 */
 		metadata: {
 			[key: string]: string;
@@ -2541,82 +2200,68 @@ export type ProjectSummaryPrivacyEnumKey =
 
 /**
  * @description Summary of a project, including metadata, timestamps, and optional Vercel linkage.
- * @type object
  */
 export type ProjectSummary = {
 	/**
 	 * @description A unique identifier for the project.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a project.
-	 * @type string
 	 */
 	object: "project";
 	/**
 	 * @description The name of the project as defined by the user.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The privacy setting for the project - either private or team.
-	 * @type string
 	 */
 	privacy: ProjectSummaryPrivacyEnumKey;
 	/**
 	 * @description Optional ID of the linked Vercel project, if connected.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description The ISO timestamp representing when the project was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the most recent update, if available.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description The API endpoint URL for accessing this project programmatically.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description The web URL where the project can be viewed or managed.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	webUrl: string;
 };
 
 /**
  * @description Basic information about a workspace or identity context for projects and chats.
- * @type object
  */
 export type ScopeSummary = {
 	/**
 	 * @description A unique identifier for the scope (e.g., user or team workspace).
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a scope.
-	 * @type string
 	 */
 	object: "scope";
 	/**
 	 * @description An optional human-readable name for the scope.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 };
@@ -2631,46 +2276,38 @@ export type SearchResultItemObjectEnumKey =
 
 /**
  * @description Generic result returned from a search query, representing either a chat or a project.
- * @type object
  */
 export type SearchResultItem = {
 	/**
 	 * @description The unique ID of the item returned in the search result.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Type of item returned, either 'chat' or 'project'.
-	 * @type string
 	 */
 	object: SearchResultItemObjectEnumKey;
 	/**
 	 * @description The display name of the item.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The ISO timestamp representing when the item was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the last update to the item.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description API endpoint for accessing the item programmatically.
-	 * @type string
 	 */
 	apiUrl: string;
 	/**
 	 * @description Web URL for viewing the item in the interface.
-	 * @type string
 	 */
 	webUrl: string;
 };
@@ -2678,133 +2315,108 @@ export type SearchResultItem = {
 export type UserDetailSchema = {
 	/**
 	 * @description A unique identifier for the user.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a user.
-	 * @type string
 	 */
 	object: "user";
 	/**
 	 * @description Optional full name of the user.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The user's email address.
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description URL to the user's avatar image.
-	 * @type string
 	 */
 	avatar: string;
 	/**
 	 * @description The ISO timestamp representing when the user was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the last update to the user.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
 
 /**
  * @description Response schema for updating user preferences.
- * @type object
  */
 export type UserPreferencesPostResponseSchema = {
 	/**
 	 * @description Object type identifier.
-	 * @type string
 	 */
 	object: "user_preferences";
 	/**
 	 * @description The updated preferences if successful, or null if failed.
 	 */
-	preferences:
-		| {
-				/**
-				 * @description The user's preferred method for receiving notifications.
-				 * @type object
-				 */
-				notifications: {
-					/**
-					 * @description Whether the user wants to receive live activities.
-					 * @type boolean
-					 */
-					liveActivity: boolean;
-					/**
-					 * @description Whether the user wants to receive push notifications.
-					 * @type boolean
-					 */
-					pushNotifications: boolean;
-				};
-		  }
-		| (null | null);
+	preferences: {
+		/**
+		 * @description The user's preferred method for receiving notifications.
+		 */
+		notifications: {
+			/**
+			 * @description Whether the user wants to receive live activities.
+			 */
+			liveActivity: boolean;
+			/**
+			 * @description Whether the user wants to receive push notifications.
+			 */
+			pushNotifications: boolean;
+		};
+	} | null;
 };
 
 /**
  * @description Response schema for retrieving user preferences.
- * @type object
  */
 export type UserPreferencesResponseSchema = {
 	/**
 	 * @description Object type identifier.
-	 * @type string
 	 */
 	object: "user_preferences";
 	/**
 	 * @description The user's current preferences, or null if errored.
 	 */
-	preferences:
-		| {
-				/**
-				 * @description The user's preferred method for receiving notifications.
-				 * @type object
-				 */
-				notifications: {
-					/**
-					 * @description Whether the user wants to receive live activities.
-					 * @type boolean
-					 */
-					liveActivity: boolean;
-					/**
-					 * @description Whether the user wants to receive push notifications.
-					 * @type boolean
-					 */
-					pushNotifications: boolean;
-				};
-		  }
-		| (null | null);
+	preferences: {
+		/**
+		 * @description The user's preferred method for receiving notifications.
+		 */
+		notifications: {
+			/**
+			 * @description Whether the user wants to receive live activities.
+			 */
+			liveActivity: boolean;
+			/**
+			 * @description Whether the user wants to receive push notifications.
+			 */
+			pushNotifications: boolean;
+		};
+	} | null;
 };
 
 /**
  * @description User preferences configuration including notification settings.
- * @type object
  */
 export type UserPreferencesSchema = {
 	/**
 	 * @description The user's preferred method for receiving notifications.
-	 * @type object
 	 */
 	notifications: {
 		/**
 		 * @description Whether the user wants to receive live activities.
-		 * @type boolean
 		 */
 		liveActivity: boolean;
 		/**
 		 * @description Whether the user wants to receive push notifications.
-		 * @type boolean
 		 */
 		pushNotifications: boolean;
 	};
@@ -2812,46 +2424,38 @@ export type UserPreferencesSchema = {
 
 /**
  * @description Details of the authenticated user, including profile and contact information.
- * @type object
  */
 export type UserSummarySchema = {
 	/**
 	 * @description A unique identifier for the user.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a user.
-	 * @type string
 	 */
 	object: "user";
 	/**
 	 * @description Optional full name of the user.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description The user's email address.
-	 * @type string
 	 */
 	email: string;
 	/**
 	 * @description URL to the user's avatar image.
-	 * @type string
 	 */
 	avatar: string;
 	/**
 	 * @description The ISO timestamp representing when the user was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp of the last update to the user.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
@@ -2859,39 +2463,32 @@ export type UserSummarySchema = {
 export type VercelProjectDetail = {
 	/**
 	 * @description A unique identifier for the linked Vercel project.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a Vercel project.
-	 * @type string
 	 */
 	object: "vercel_project";
 	/**
 	 * @description The name of the Vercel project.
-	 * @type string
 	 */
 	name: string;
 };
 
 /**
  * @description Basic metadata about a Vercel project connected to a v0 project.
- * @type object
  */
 export type VercelProjectSummary = {
 	/**
 	 * @description A unique identifier for the linked Vercel project.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a Vercel project.
-	 * @type string
 	 */
 	object: "vercel_project";
 	/**
 	 * @description The name of the Vercel project.
-	 * @type string
 	 */
 	name: string;
 };
@@ -2907,71 +2504,58 @@ export type VersionDetailStatusEnumKey =
 
 /**
  * @description Detailed version data including file contents.
- * @type object
  */
 export type VersionDetail = {
 	/**
 	 * @description A unique identifier for the version.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a version.
-	 * @type string
 	 */
 	object: "version";
 	/**
 	 * @description The current status of the version generation process.
-	 * @type string
 	 */
 	status: VersionDetailStatusEnumKey;
 	/**
 	 * @description Optional URL for previewing the generated output.
-	 * @type string | undefined
 	 */
 	demoUrl?: string | undefined;
 	/**
 	 * @description URL to retrieve a screenshot of this version.
-	 * @type string | undefined
 	 */
 	screenshotUrl?: string | undefined;
 	/**
 	 * @description The date and time when the version was created, in ISO 8601 format.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The date and time when the version was last updated, in ISO 8601 format.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 	/**
 	 * @description A list of files that were generated or included in this version.
-	 * @type array
 	 */
 	files: {
 		/**
 		 * @description Fixed value identifying this object as a file.
-		 * @type string
 		 */
 		object: "file";
 		/**
 		 * @description The name of the file, including its extension.
-		 * @type string
 		 */
 		name: string;
 		/**
 		 * @description The full contents of the file as a raw string.
-		 * @type string
 		 */
 		content: string;
 		/**
 		 * @description Whether the file is locked to prevent AI from overwriting it during new version generation.
-		 * @type boolean
 		 */
 		locked: boolean;
 	}[];
@@ -2988,46 +2572,38 @@ export type VersionSummaryStatusEnumKey =
 
 /**
  * @description Summary of a generated version of a chat, including its status and optional demo link.
- * @type object
  */
 export type VersionSummary = {
 	/**
 	 * @description A unique identifier for the version.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a version.
-	 * @type string
 	 */
 	object: "version";
 	/**
 	 * @description The current status of the version generation process.
-	 * @type string
 	 */
 	status: VersionSummaryStatusEnumKey;
 	/**
 	 * @description Optional URL for previewing the generated output.
-	 * @type string | undefined
 	 */
 	demoUrl?: string | undefined;
 	/**
 	 * @description URL to retrieve a screenshot of this version.
-	 * @type string | undefined
 	 */
 	screenshotUrl?: string | undefined;
 	/**
 	 * @description The date and time when the version was created, in ISO 8601 format.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The date and time when the version was last updated, in ISO 8601 format.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
@@ -3043,77 +2619,63 @@ export type VersionSummaryListDataStatusEnumKey =
 
 /**
  * @description List response containing multiple version summaries with cursor-based pagination.
- * @type object
  */
 export type VersionSummaryList = {
 	/**
 	 * @description Fixed value identifying this as a list response.
-	 * @type string
 	 */
 	object: "list";
 	/**
 	 * @description Array of version summaries in this page of results.
-	 * @type array
 	 */
 	data: {
 		/**
 		 * @description A unique identifier for the version.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Fixed value identifying this object as a version.
-		 * @type string
 		 */
 		object: "version";
 		/**
 		 * @description The current status of the version generation process.
-		 * @type string
 		 */
 		status: VersionSummaryListDataStatusEnumKey;
 		/**
 		 * @description Optional URL for previewing the generated output.
-		 * @type string | undefined
 		 */
 		demoUrl?: string | undefined;
 		/**
 		 * @description URL to retrieve a screenshot of this version.
-		 * @type string | undefined
 		 */
 		screenshotUrl?: string | undefined;
 		/**
 		 * @description The date and time when the version was created, in ISO 8601 format.
 		 *
 		 * Format: `date-time`
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The date and time when the version was last updated, in ISO 8601 format.
 		 *
 		 * Format: `date-time`
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 	}[];
 	/**
 	 * @description Pagination metadata for navigating through multiple pages of results.
-	 * @type object
 	 */
 	pagination: {
 		/**
 		 * @description Indicates if there are more results available beyond this page.
-		 * @type boolean
 		 */
 		hasMore: boolean;
 		/**
 		 * @description Cursor for fetching the next page of results.
-		 * @type string | undefined
 		 */
 		nextCursor?: string | undefined;
 		/**
 		 * @description API URL for retrieving the next page of results.
-		 * @type string | undefined
 		 */
 		nextUrl?: string | undefined;
 	};
@@ -3177,7 +2739,6 @@ export type InternalServerError = {
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsCreateStatus200 = ChatDetail;
 
@@ -3252,41 +2813,34 @@ export type ChatsCreateRequestSkillsScopeEnumKey =
 export type ChatsCreateBody = {
 	/**
 	 * @description Creates a new chat using a user message, optional system context, and model configuration. Useful for prompting the model within the scope of a specific project.
-	 * @type string
 	 */
 	message: string;
 	/**
 	 * @description A list of files or assets to be included in the conversation context. Useful when the chat or task requires referencing documents, images, or other resources.
-	 * @type array | undefined
 	 */
 	attachments?:
 		| {
 				/**
 				 * @description The URL or data URI of the file or asset to include with the message.
-				 * @type string
 				 */
 				url: string;
 		  }[]
 		| undefined;
 	/**
 	 * @description Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.
-	 * @type string | undefined
 	 */
 	system?: string | undefined;
 	/**
 	 * @description Determines the privacy setting of the chat. This can control whether the chat is visible only to the user, to team members, or is public.
 	 * @default 'private'
-	 * @type string | undefined
 	 */
 	chatPrivacy?: ChatsCreateRequestChatPrivacyEnumKey | undefined;
 	/**
 	 * @description Associates the chat with a specific project in your workspace. Helps organize and group related chats under a common project context.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description Settings that control how the model behaves in the chat.
-	 * @type object | undefined
 	 */
 	modelConfiguration?:
 		| {
@@ -3298,18 +2852,14 @@ export type ChatsCreateBody = {
 				/**
 				 * @description Enables image generations to generate up to 5 images per version.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				imageGenerations?: boolean | undefined;
 				/**
 				 * @description Enables thinking to generate a response in multiple steps.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				thinking?: boolean | undefined;
-				thinkingEffort?:
-					| (ChatsCreateRequestModelConfigurationThinkingEffortKey | (null | null))
-					| undefined;
+				thinkingEffort?: (ChatsCreateRequestModelConfigurationThinkingEffortKey | null) | undefined;
 				fast?: boolean | undefined;
 		  }
 		| undefined;
@@ -3320,68 +2870,56 @@ export type ChatsCreateBody = {
 	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
-	 * @type string | undefined
 	 */
 	responseMode?: ChatsCreateRequestResponseModeEnumKey | undefined;
 	/**
 	 * @description The ID of a design system to apply to this chat. Design systems provide consistent styling and components for generated UI.
-	 * @type string | undefined
 	 */
 	designSystemId?: (string | null) | undefined;
 	/**
 	 * @description Array of MCP server IDs to enable for this chat. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.
-	 * @type array | undefined
 	 */
 	mcpServerIds?: string[] | undefined;
 	/**
 	 * @description Array of skill IDs (from skills.sh) to attach to this chat. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.
-	 * @type array | undefined
 	 */
 	attachedSkillIds?: string[] | undefined;
 	/**
 	 * @description Skills to force-attach to this chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.
-	 * @type array | undefined
 	 */
 	skills?:
 		| (
 				| {
 						/**
 						 * @description Discriminator: a skills.sh skill.
-						 * @type string
 						 */
 						type: "remote";
 						/**
 						 * @description Skill ID from skills.sh.
-						 * @type string
 						 */
 						id: string;
 				  }
 				| {
 						/**
 						 * @description Discriminator: a user- or team-scoped memory skill.
-						 * @type string
 						 */
 						type: "memory";
 						/**
 						 * @description Whether the skill lives in user or team memory.
-						 * @type string
 						 */
 						scope: ChatsCreateRequestSkillsScopeEnumKey;
 						/**
 						 * @description Name of the memory skill to attach.
-						 * @type string
 						 */
 						skillName: string;
 				  }
 				| {
 						/**
 						 * @description Discriminator: a skill defined in the project repo.
-						 * @type string
 						 */
 						type: "project";
 						/**
 						 * @description Name of the project skill to attach.
-						 * @type string
 						 */
 						skillName: string;
 				  }
@@ -3390,7 +2928,6 @@ export type ChatsCreateBody = {
 	/**
 	 * @description Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.
 	 * @default {}
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -3423,25 +2960,24 @@ export type ChatsCreateResponses = {
  */
 export type ChatsCreateResponse = ChatsCreateStatus200;
 
-export const chatsFindIsFavorite = {
+export const chatsFindIsFavoriteEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ChatsFindIsFavoriteKey = (typeof chatsFindIsFavorite)[keyof typeof chatsFindIsFavorite];
+export type ChatsFindIsFavoriteEnumKey =
+	(typeof chatsFindIsFavoriteEnum)[keyof typeof chatsFindIsFavoriteEnum];
 
 export type ChatsFindQuery = {
 	/**
 	 * @description Specifies the maximum number of chat records to return in a single response. Useful for paginating results when there are many chats.
 	 * @maximum 60
 	 * @default 60
-	 * @type number | undefined
 	 */
 	limit?: number | undefined;
 	/**
 	 * @description Determines the starting point for pagination. Used in conjunction with limit to retrieve a specific page of chat results.
 	 * @default 0
-	 * @type number | undefined
 	 */
 	offset?: number | undefined;
 	/**
@@ -3449,22 +2985,18 @@ export type ChatsFindQuery = {
 	 *
 	 * - `"true"`: returns only chats marked as favorites.
 	 * - `"false"`: returns only non-favorite chats.
-	 * @type string | undefined
 	 */
-	isFavorite?: ChatsFindIsFavoriteKey | undefined;
+	isFavorite?: ChatsFindIsFavoriteEnumKey | undefined;
 	/**
 	 * @description Filters chats by the linked Vercel project ID. Only returns chats associated with the specified Vercel project.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description Filters chats by the Git branch name. Only returns chats that have an active Git connection with the specified branch as the head.
-	 * @type string | undefined
 	 */
 	branch?: string | undefined;
 	/**
 	 * @description Filters chats by metadata. Returns chats matching every supplied key-value pair.
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -3498,132 +3030,108 @@ export type ChatsFindStatus200 = {
 	data: {
 		/**
 		 * @description A unique identifier for the chat.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Fixed value identifying this object as a chat.
-		 * @type string
 		 */
 		object: "chat";
 		/**
 		 * @description Indicates whether the chat can be shared via public link.
-		 * @type boolean
 		 */
 		shareable: boolean;
 		/**
 		 * @description Defines the visibility of the chat—private, team-only, or public.
-		 * @type string
 		 */
 		privacy: ChatsFindStatus200DataPrivacyEnumKey;
 		/**
 		 * @description An optional name assigned to the chat by the user.
-		 * @type string | undefined
 		 */
 		name?: string | undefined;
 		/**
 		 * @description Deprecated title field preserved for backward compatibility.
 		 * @deprecated
-		 * @type string | undefined
 		 */
 		title?: string | undefined;
 		/**
 		 * @description The ISO timestamp representing when the chat was created.
 		 *
 		 * Format: `date-time`
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The ISO timestamp of the last update to the chat.
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 		/**
 		 * @description Indicates whether the chat is marked as a favorite.
-		 * @type boolean
 		 */
 		favorite: boolean;
 		/**
 		 * @description The ID of the user who created the chat.
-		 * @type string
 		 */
 		authorId: string;
 		/**
 		 * @description Optional ID of the v0 project associated with this chat.
-		 * @type string | undefined
 		 */
 		projectId?: string | undefined;
 		/**
 		 * @description Optional ID of the linked Vercel project, if connected.
-		 * @type string | undefined
 		 */
 		vercelProjectId?: string | undefined;
 		/**
 		 * @description Web URL to view this chat in the browser.
-		 * @type string
 		 */
 		webUrl: string;
 		/**
 		 * @description API URL to access this chat via the API.
-		 * @type string
 		 */
 		apiUrl: string;
 		/**
 		 * @description The most recent generated version of the chat, if available.
-		 * @type object | undefined
 		 */
 		latestVersion?:
 			| {
 					/**
 					 * @description A unique identifier for the version.
-					 * @type string
 					 */
 					id: string;
 					/**
 					 * @description Fixed value identifying this object as a version.
-					 * @type string
 					 */
 					object: "version";
 					/**
 					 * @description The current status of the version generation process.
-					 * @type string
 					 */
 					status: ChatsFindStatus200DataLatestVersionStatusEnumKey;
 					/**
 					 * @description Optional URL for previewing the generated output.
-					 * @type string | undefined
 					 */
 					demoUrl?: string | undefined;
 					/**
 					 * @description URL to retrieve a screenshot of this version.
-					 * @type string | undefined
 					 */
 					screenshotUrl?: string | undefined;
 					/**
 					 * @description The date and time when the version was created, in ISO 8601 format.
 					 *
 					 * Format: `date-time`
-					 * @type string
 					 */
 					createdAt: string;
 					/**
 					 * @description The date and time when the version was last updated, in ISO 8601 format.
 					 *
 					 * Format: `date-time`
-					 * @type string | undefined
 					 */
 					updatedAt?: string | undefined;
 					/**
 					 * @description URL to retrieve a dark mode screenshot of this version.
-					 * @type string | undefined
 					 */
 					darkScreenshotUrl?: string | undefined;
 			  }
 			| undefined;
 		/**
 		 * @description Arbitrary key-value data associated with this chat.
-		 * @type object
 		 */
 		metadata: {
 			[key: string]: string;
@@ -3673,7 +3181,6 @@ export type ChatsFindResponse = ChatsFindStatus200;
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsInitStatus200 = ChatDetail;
 
@@ -3707,24 +3214,20 @@ export type ChatsInitRequestChatPrivacyEnumKey =
 export type ChatsInitBody = {
 	/**
 	 * @description A user-defined name for the chat. Helps identify or describe the purpose of the chat session in the UI or API responses.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Controls the visibility of the chat. Defines whether the chat is private, shared with a team, or publicly accessible.
 	 * @default 'private'
-	 * @type string | undefined
 	 */
 	chatPrivacy?: ChatsInitRequestChatPrivacyEnumKey | undefined;
 	/**
 	 * @description Associates the chat with a specific project. Useful for organizing and grouping chats in a workspace.
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.
 	 * @default {}
-	 * @type object | undefined
 	 */
 	metadata?:
 		| {
@@ -3735,12 +3238,10 @@ export type ChatsInitBody = {
 	| {
 			/**
 			 * @description Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
-			 * @type string
 			 */
 			type: "files";
 			/**
 			 * @description An array of inline file objects used to initialize the chat. Each object must contain a file `name` and its `content`.
-			 * @type array
 			 */
 			files: (
 				| {
@@ -3748,7 +3249,6 @@ export type ChatsInitBody = {
 						url: string;
 						/**
 						 * @description Whether to lock this file to prevent AI from overwriting it during generation
-						 * @type boolean | undefined
 						 */
 						locked?: boolean | undefined;
 				  }
@@ -3757,7 +3257,6 @@ export type ChatsInitBody = {
 						content: string;
 						/**
 						 * @description Whether to lock this file to prevent AI from overwriting it during generation
-						 * @type boolean | undefined
 						 */
 						locked?: boolean | undefined;
 				  }
@@ -3766,79 +3265,66 @@ export type ChatsInitBody = {
 	| {
 			/**
 			 * @description Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
-			 * @type string
 			 */
 			type: "repo";
 			/**
 			 * @description Specifies a repository source for initialization. Supports both public and private GitHub repositories. For private repositories, ensure your GitHub account is connected through Vercel.
-			 * @type object
 			 */
 			repo: {
 				url: string;
 				/**
 				 * @maxLength 250
-				 * @type string | undefined
 				 */
 				branch?: string | undefined;
 			};
 			/**
 			 * @description Whether to lock all files in the repository to prevent AI from overwriting them during generation
-			 * @type boolean | undefined
 			 */
 			lockAllFiles?: boolean | undefined;
 	  }
 	| {
 			/**
 			 * @description Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
-			 * @type string
 			 */
 			type: "registry";
 			/**
 			 * @description Allows initialization from a predefined component or code registry. Includes the registry source and identifier for the desired component/module.
-			 * @type object
 			 */
 			registry: {
 				url: string;
 			};
 			/**
 			 * @description Whether to lock all files from the registry to prevent AI from overwriting them during generation
-			 * @type boolean | undefined
 			 */
 			lockAllFiles?: boolean | undefined;
 	  }
 	| {
 			/**
 			 * @description Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
-			 * @type string
 			 */
 			type: "zip";
 			/**
 			 * @description Provides a zipped bundle of files as the input source. Typically includes a base64-encoded archive or a remote URL reference.
-			 * @type object
 			 */
 			zip: {
 				/**
 				 * @description
 				 * Format: `uri`
-				 * @type string
 				 */
 				url: string;
 			};
 			/**
 			 * @description Whether to lock all files from the zip archive to prevent AI from overwriting them during generation
-			 * @type boolean | undefined
 			 */
 			lockAllFiles?: boolean | undefined;
 	  }
 	| {
 			/**
 			 * @description Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
-			 * @type string
 			 */
 			type: "template";
 			/**
 			 * @description The ID of the template to initialize the chat from. This should be a valid template ID from the v0 template system.
-			 * @type string
 			 */
 			templateId: string;
 	  }
@@ -3871,7 +3357,6 @@ export type ChatsInitResponse = ChatsInitStatus200;
 export type ChatsDeletePath = {
 	/**
 	 * @description The unique identifier of the chat to delete. This must be passed as a path parameter in the URL.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -3925,14 +3410,12 @@ export type ChatsDeleteResponse = ChatsDeleteStatus200;
 export type ChatsGetByIdPath = {
 	/**
 	 * @description The unique identifier of the chat to retrieve. Must be provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsGetByIdStatus200 = ChatDetail;
 
@@ -3979,14 +3462,12 @@ export type ChatsGetByIdResponse = ChatsGetByIdStatus200;
 export type ChatsUpdatePath = {
 	/**
 	 * @description The unique identifier of the chat to update. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsUpdateStatus200 = ChatDetail;
 
@@ -4020,24 +3501,19 @@ export type ChatsUpdateRequestPrivacyEnumKey =
 export type ChatsUpdateBody = {
 	/**
 	 * @description A new name to assign to the chat. Helps with identification and organization.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Sets the privacy level of the chat.
-	 * @type string | undefined
 	 */
 	privacy?: ChatsUpdateRequestPrivacyEnumKey | undefined;
 	/**
 	 * @description Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs. Metadata added will be merged with existing attributes. Pass `null` as the value to delete a specific key, or pass `null` instead of an object to delete all existing metadata.
 	 */
 	metadata?:
-		| (
-				| {
-						[key: string]: string | (null | null);
-				  }
-				| (null | null)
-		  )
+		| ({
+				[key: string]: string | null;
+		  } | null)
 		| undefined;
 };
 
@@ -4068,7 +3544,6 @@ export type ChatsUpdateResponse = ChatsUpdateStatus200;
 export type ChatsFavoritePath = {
 	/**
 	 * @description The unique identifier of the chat to update. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -4101,7 +3576,6 @@ export type ChatsFavoriteBody = {
 	 *
 	 * - `"true"`: mark as favorite
 	 * - `"false"`: remove from favorites
-	 * @type boolean
 	 */
 	isFavorite: boolean;
 };
@@ -4133,14 +3607,12 @@ export type ChatsFavoriteResponse = ChatsFavoriteStatus200;
 export type ChatsForkPath = {
 	/**
 	 * @description The unique identifier of the chat to fork. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsForkStatus200 = ChatDetail;
 
@@ -4175,13 +3647,11 @@ export type ChatsForkBody = {
 	/**
 	 * @description The identifier of the specific chat version to fork from. If omitted, the latest version will be used.
 	 * @maxLength 32
-	 * @type string | undefined
 	 */
 	versionId?: string | undefined;
 	/**
 	 * @description Determines the privacy setting of the forked chat. This can control whether the chat is visible only to the user, to team members, or is public.
 	 * @default 'private'
-	 * @type string | undefined
 	 */
 	privacy?: ChatsForkRequestPrivacyEnumKey | undefined;
 };
@@ -4213,14 +3683,12 @@ export type ChatsForkResponse = ChatsForkStatus200;
 export type ProjectsGetByChatIdPath = {
 	/**
 	 * @description The ID of the chat to retrieve the associated project for.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Full representation of a project, including its associated chats.
- * @type object
  */
 export type ProjectsGetByChatIdStatus200 = ProjectDetail;
 
@@ -4267,7 +3735,6 @@ export type ProjectsGetByChatIdResponse = ProjectsGetByChatIdStatus200;
 export type ChatsFindMessagesPath = {
 	/**
 	 * @description The unique identifier of the chat to retrieve messages for. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -4278,12 +3745,10 @@ export type ChatsFindMessagesQuery = {
 	 * @minimum 1
 	 * @maximum 150
 	 * @default 20
-	 * @type number | undefined
 	 */
 	limit?: number | undefined;
 	/**
 	 * @description Base64 encoded cursor containing pagination data
-	 * @type string | undefined
 	 */
 	cursor?: string | undefined;
 };
@@ -4341,14 +3806,12 @@ export type ChatsFindMessagesResponse = ChatsFindMessagesStatus200;
 export type ChatsSendMessagePath = {
 	/**
 	 * @description The unique identifier of the chat to send the message to. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsSendMessageStatus200 = ChatDetail;
 
@@ -4412,31 +3875,26 @@ export type ChatsSendMessageRequestSkillsScopeEnumKey =
 export type ChatsSendMessageBody = {
 	/**
 	 * @description The prompt or instruction to send to the model as part of the chat.
-	 * @type string
 	 */
 	message: string;
 	/**
 	 * @description A list of files or assets to include with the message.
 	 * @default []
-	 * @type array | undefined
 	 */
 	attachments?:
 		| {
 				/**
 				 * @description The URL or data URI of the file or asset to include with the message.
-				 * @type string
 				 */
 				url: string;
 		  }[]
 		| undefined;
 	/**
 	 * @description Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.
-	 * @type string | undefined
 	 */
 	system?: string | undefined;
 	/**
 	 * @description Overrides for the model behavior.
-	 * @type object | undefined
 	 */
 	modelConfiguration?:
 		| {
@@ -4448,17 +3906,15 @@ export type ChatsSendMessageBody = {
 				/**
 				 * @description Enables image generations to generate up to 5 images per version.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				imageGenerations?: boolean | undefined;
 				/**
 				 * @description Enables thinking to generate a response in multiple steps.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				thinking?: boolean | undefined;
 				thinkingEffort?:
-					| (ChatsSendMessageRequestModelConfigurationThinkingEffortKey | (null | null))
+					| (ChatsSendMessageRequestModelConfigurationThinkingEffortKey | null)
 					| undefined;
 				fast?: boolean | undefined;
 		  }
@@ -4470,63 +3926,52 @@ export type ChatsSendMessageBody = {
 	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
-	 * @type string | undefined
 	 */
 	responseMode?: ChatsSendMessageRequestResponseModeEnumKey | undefined;
 	/**
 	 * @description Array of MCP server IDs to enable for this message. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.
-	 * @type array | undefined
 	 */
 	mcpServerIds?: string[] | undefined;
 	/**
 	 * @description Array of skill IDs (from skills.sh) to attach to this message. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.
-	 * @type array | undefined
 	 */
 	attachedSkillIds?: string[] | undefined;
 	/**
 	 * @description Skills to force-attach to this message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.
-	 * @type array | undefined
 	 */
 	skills?:
 		| (
 				| {
 						/**
 						 * @description Discriminator: a skills.sh skill.
-						 * @type string
 						 */
 						type: "remote";
 						/**
 						 * @description Skill ID from skills.sh.
-						 * @type string
 						 */
 						id: string;
 				  }
 				| {
 						/**
 						 * @description Discriminator: a user- or team-scoped memory skill.
-						 * @type string
 						 */
 						type: "memory";
 						/**
 						 * @description Whether the skill lives in user or team memory.
-						 * @type string
 						 */
 						scope: ChatsSendMessageRequestSkillsScopeEnumKey;
 						/**
 						 * @description Name of the memory skill to attach.
-						 * @type string
 						 */
 						skillName: string;
 				  }
 				| {
 						/**
 						 * @description Discriminator: a skill defined in the project repo.
-						 * @type string
 						 */
 						type: "project";
 						/**
 						 * @description Name of the project skill to attach.
-						 * @type string
 						 */
 						skillName: string;
 				  }
@@ -4534,7 +3979,6 @@ export type ChatsSendMessageBody = {
 		| undefined;
 	/**
 	 * @description An optional action to perform. Use `fix-with-v0` to trigger automatic error fixing — the message should contain the error logs or context to fix.
-	 * @type object | undefined
 	 */
 	action?:
 		| {
@@ -4570,19 +4014,16 @@ export type ChatsSendMessageResponse = ChatsSendMessageStatus200;
 export type ChatsGetMessagePath = {
 	/**
 	 * @description The unique identifier of the chat containing the message. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the message to retrieve. Provided as a path parameter.
-	 * @type string
 	 */
 	messageId: string;
 };
 
 /**
  * @description Detailed message object extending MessageSummary with chat metadata.
- * @type object
  */
 export type ChatsGetMessageStatus200 = MessageDetail;
 
@@ -4629,7 +4070,6 @@ export type ChatsGetMessageResponse = ChatsGetMessageStatus200;
 export type ChatsFindVersionsPath = {
 	/**
 	 * @description The unique identifier of the chat to retrieve versions for. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -4640,12 +4080,10 @@ export type ChatsFindVersionsQuery = {
 	 * @minimum 1
 	 * @maximum 150
 	 * @default 20
-	 * @type number | undefined
 	 */
 	limit?: number | undefined;
 	/**
 	 * @description Base64 encoded cursor containing pagination data
-	 * @type string | undefined
 	 */
 	cursor?: string | undefined;
 };
@@ -4706,35 +4144,31 @@ export type ChatsFindVersionsResponse = ChatsFindVersionsStatus200;
 export type ChatsGetVersionPath = {
 	/**
 	 * @description The unique identifier of the chat containing the version. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the version to retrieve. Provided as a path parameter.
-	 * @type string
 	 */
 	versionId: string;
 };
 
-export const chatsGetVersionIncludeDefaultFiles = {
+export const chatsGetVersionIncludeDefaultFilesEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ChatsGetVersionIncludeDefaultFilesKey =
-	(typeof chatsGetVersionIncludeDefaultFiles)[keyof typeof chatsGetVersionIncludeDefaultFiles];
+export type ChatsGetVersionIncludeDefaultFilesEnumKey =
+	(typeof chatsGetVersionIncludeDefaultFilesEnum)[keyof typeof chatsGetVersionIncludeDefaultFilesEnum];
 
 export type ChatsGetVersionQuery = {
 	/**
 	 * @description When true, includes all default files (package.json, configuration files, etc.) that would be part of a ZIP download. When false or omitted, returns only the generated source files.
-	 * @type string | undefined
 	 */
-	includeDefaultFiles?: ChatsGetVersionIncludeDefaultFilesKey | undefined;
+	includeDefaultFiles?: ChatsGetVersionIncludeDefaultFilesEnumKey | undefined;
 };
 
 /**
  * @description Detailed version data including file contents.
- * @type object
  */
 export type ChatsGetVersionStatus200 = VersionDetail;
 
@@ -4781,19 +4215,16 @@ export type ChatsGetVersionResponse = ChatsGetVersionStatus200;
 export type ChatsUpdateVersionPath = {
 	/**
 	 * @description The unique identifier of the chat containing the version to update. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the version (block) to update. Provided as a path parameter.
-	 * @type string
 	 */
 	versionId: string;
 };
 
 /**
  * @description Detailed version data including file contents.
- * @type object
  */
 export type ChatsUpdateVersionStatus200 = VersionDetail;
 
@@ -4816,22 +4247,18 @@ export type ChatsUpdateVersionStatus500 = InternalServerError;
 export type ChatsUpdateVersionBody = {
 	/**
 	 * @description Array of files to update with their new content
-	 * @type array
 	 */
 	files: {
 		/**
 		 * @description The full file path including extension (e.g., "components/test.tsx")
-		 * @type string
 		 */
 		name: string;
 		/**
 		 * @description The new content for the file
-		 * @type string
 		 */
 		content: string;
 		/**
 		 * @description Whether to lock or unlock the file to prevent AI from overwriting it during generation
-		 * @type boolean | undefined
 		 */
 		locked?: boolean | undefined;
 	}[];
@@ -4864,44 +4291,40 @@ export type ChatsUpdateVersionResponse = ChatsUpdateVersionStatus200;
 export type ChatsDownloadVersionPath = {
 	/**
 	 * @description The unique identifier of the chat containing the version. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the version to download. Provided as a path parameter.
-	 * @type string
 	 */
 	versionId: string;
 };
 
-export const chatsDownloadVersionFormat = {
+export const chatsDownloadVersionFormatEnum = {
 	zip: "zip",
 	tarball: "tarball",
 } as const;
 
-export type ChatsDownloadVersionFormatKey =
-	(typeof chatsDownloadVersionFormat)[keyof typeof chatsDownloadVersionFormat];
+export type ChatsDownloadVersionFormatEnumKey =
+	(typeof chatsDownloadVersionFormatEnum)[keyof typeof chatsDownloadVersionFormatEnum];
 
-export const chatsDownloadVersionIncludeDefaultFiles = {
+export const chatsDownloadVersionIncludeDefaultFilesEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ChatsDownloadVersionIncludeDefaultFilesKey =
-	(typeof chatsDownloadVersionIncludeDefaultFiles)[keyof typeof chatsDownloadVersionIncludeDefaultFiles];
+export type ChatsDownloadVersionIncludeDefaultFilesEnumKey =
+	(typeof chatsDownloadVersionIncludeDefaultFilesEnum)[keyof typeof chatsDownloadVersionIncludeDefaultFilesEnum];
 
 export type ChatsDownloadVersionQuery = {
 	/**
 	 * @description The archive format for the download. Choose "zip" for broad compatibility or "tarball" for Unix/Linux systems.
 	 * @default 'zip'
-	 * @type string | undefined
 	 */
-	format?: ChatsDownloadVersionFormatKey | undefined;
+	format?: ChatsDownloadVersionFormatEnumKey | undefined;
 	/**
 	 * @description When true, includes all default files (package.json, configuration files, etc.) that would be part of a complete deployment. When false or omitted, returns only the generated source files.
-	 * @type string | undefined
 	 */
-	includeDefaultFiles?: ChatsDownloadVersionIncludeDefaultFilesKey | undefined;
+	includeDefaultFiles?: ChatsDownloadVersionIncludeDefaultFilesEnumKey | undefined;
 };
 
 /**
@@ -4952,19 +4375,16 @@ export type ChatsDownloadVersionResponse = ChatsDownloadVersionStatus200;
 export type ChatsDeleteVersionFilesPath = {
 	/**
 	 * @description The unique identifier of the chat containing the version to delete files from.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the version (block) to delete files from.
-	 * @type string
 	 */
 	versionId: string;
 };
 
 /**
  * @description Detailed version data including file contents.
- * @type object
  */
 export type ChatsDeleteVersionFilesStatus200 = VersionDetail;
 
@@ -4987,7 +4407,6 @@ export type ChatsDeleteVersionFilesStatus500 = InternalServerError;
 export type ChatsDeleteVersionFilesBody = {
 	/**
 	 * @description Array of file paths to delete (e.g., ["components/test.tsx", "lib/utils.ts"])
-	 * @type array
 	 */
 	filePaths: string[];
 };
@@ -5019,19 +4438,16 @@ export type ChatsDeleteVersionFilesResponse = ChatsDeleteVersionFilesStatus200;
 export type ChatsResumePath = {
 	/**
 	 * @description The unique identifier of the chat containing the message to resume. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The identifier of the specific message to resume. Provided as a path parameter.
-	 * @type string
 	 */
 	messageId: string;
 };
 
 /**
  * @description A Server-Sent Events stream of chat and message delta events.
- * @type string
  */
 export type ChatsResumeStatus200 = string;
 
@@ -5078,12 +4494,10 @@ export type ChatsResumeResponse = ChatsResumeStatus200;
 export type ChatsStopPath = {
 	/**
 	 * @description The unique identifier of the chat containing the message to stop. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The identifier of the specific message to stop. Provided as a path parameter.
-	 * @type string
 	 */
 	messageId: string;
 };
@@ -5135,14 +4549,12 @@ export type ChatsStopResponse = ChatsStopStatus200;
 export type ChatsResolveTaskPath = {
 	/**
 	 * @description The unique identifier of the chat containing the pending task. Provided as a path parameter.
-	 * @type string
 	 */
 	chatId: string;
 };
 
 /**
  * @description Detailed representation of a chat, including its messages, files, versions, and model configuration.
- * @type object
  */
 export type ChatsResolveTaskStatus200 = ChatDetail;
 
@@ -5235,19 +4647,16 @@ export type ChatsResolveTaskBody = {
 				/**
 				 * @description Names of integrations that were successfully connected (e.g. "Neon"). Pass an empty array to skip.
 				 * @default []
-				 * @type array | undefined
 				 */
 				connectedIntegrationNames?: string[] | undefined;
 				/**
 				 * @description Deprecated. npm registry connections are no longer supported; this field is accepted for compatibility and ignored.
 				 * @default []
-				 * @type array | undefined
 				 */
 				connectedNpmRegistryIds?: string[] | undefined;
 				/**
 				 * @description Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
 				 * @default []
-				 * @type array | undefined
 				 */
 				connectedMcpPresetNames?:
 					| ChatsResolveTaskRequestTaskConnectedMcpPresetNamesEnumKey[]
@@ -5255,13 +4664,11 @@ export type ChatsResolveTaskBody = {
 				/**
 				 * @description Names of scripts that were applied.
 				 * @default []
-				 * @type array | undefined
 				 */
 				appliedScripts?: string[] | undefined;
 				/**
 				 * @description Names of environment variables that were added.
 				 * @default []
-				 * @type array | undefined
 				 */
 				addedEnvVars?: string[] | undefined;
 		  }
@@ -5269,13 +4676,11 @@ export type ChatsResolveTaskBody = {
 				type: "plan-exit-response";
 				/**
 				 * @description Whether the plan is approved, rejected, or needs changes.
-				 * @type string
 				 */
 				status: ChatsResolveTaskRequestTaskStatusEnumKey;
 				/**
 				 * @description Feedback or instructions for the agent.
 				 * @minLength 1
-				 * @type string
 				 */
 				content: string;
 		  }
@@ -5283,30 +4688,25 @@ export type ChatsResolveTaskBody = {
 				type: "answered-questions";
 				/**
 				 * @description Answers to the questions the agent asked.
-				 * @type array
 				 */
 				answers: {
 					/**
 					 * @description The ID of the question being answered.
 					 * @minLength 1
-					 * @type string
 					 */
 					questionId: string;
 					/**
 					 * @description The text of the question being answered.
 					 * @minLength 1
-					 * @type string
 					 */
 					questionText: string;
 					/**
 					 * @description The labels of the selected options. For single-select questions, pass one item.
-					 * @type array
 					 */
 					selectedLabels: string[];
 					/**
 					 * @description Free-form text input, used when the user selects "Other" or wants to add context.
 					 * @minLength 1
-					 * @type string | undefined
 					 */
 					customText?: string | undefined;
 				}[];
@@ -5315,44 +4715,39 @@ export type ChatsResolveTaskBody = {
 				type: "confirmed-permissions";
 				/**
 				 * @description The permissions to grant. Pass the suggestedPermissions from the stopped task.
-				 * @type array
 				 */
 				permissions: {
 					type: "ALLOW_DYNAMIC_TOOL_STRICT";
 					/**
 					 * @description The name of the tool being permitted.
 					 * @minLength 1
-					 * @type string
 					 */
 					toolName: string;
 					/**
 					 * @description The tool call input arguments. Pass the exact input from the stopped task.
-					 * @type unknown
 					 */
 					input: unknown;
 					/**
 					 * @description The tool's original human-readable name from the stopped task. Display-only; pass back unchanged. Capped at 100 characters, matching the cap applied when the name is ingested from the server.
 					 */
-					toolDisplayName?: (string | (null | null)) | undefined;
+					toolDisplayName?: (string | null) | undefined;
 					/**
 					 * @description Label shown while the tool is running (e.g. "Running migration").
 					 */
-					taskNameActive?: (string | (null | null)) | undefined;
+					taskNameActive?: (string | null) | undefined;
 					/**
 					 * @description Label shown after the tool completes (e.g. "Migration complete").
 					 */
-					taskNameComplete?: (string | (null | null)) | undefined;
+					taskNameComplete?: (string | null) | undefined;
 					/**
 					 * @description Optional message from the user about this permission.
 					 * @minLength 1
-					 * @type string | undefined
 					 */
 					userMessage?: string | undefined;
 				}[];
 				/**
 				 * @description Optional message from the user about the permission grant.
 				 * @minLength 1
-				 * @type string | undefined
 				 */
 				userMessage?: string | undefined;
 		  }
@@ -5369,12 +4764,10 @@ export type ChatsResolveTaskBody = {
 	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
-	 * @type string | undefined
 	 */
 	responseMode?: ChatsResolveTaskRequestResponseModeEnumKey | undefined;
 	/**
 	 * @description Overrides for the model behavior.
-	 * @type object | undefined
 	 */
 	modelConfiguration?:
 		| {
@@ -5386,17 +4779,15 @@ export type ChatsResolveTaskBody = {
 				/**
 				 * @description Enables image generations to generate up to 5 images per version.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				imageGenerations?: boolean | undefined;
 				/**
 				 * @description Enables thinking to generate a response in multiple steps.
 				 * @default false
-				 * @type boolean | undefined
 				 */
 				thinking?: boolean | undefined;
 				thinkingEffort?:
-					| (ChatsResolveTaskRequestModelConfigurationThinkingEffortKey | (null | null))
+					| (ChatsResolveTaskRequestModelConfigurationThinkingEffortKey | null)
 					| undefined;
 				fast?: boolean | undefined;
 		  }
@@ -5430,17 +4821,14 @@ export type ChatsResolveTaskResponse = ChatsResolveTaskStatus200;
 export type DeploymentsFindQuery = {
 	/**
 	 * @description The ID of the project to find deployments for
-	 * @type string | undefined
 	 */
 	projectId?: string | undefined;
 	/**
 	 * @description The ID of the chat to find deployments for
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The ID of the version to find deployments for
-	 * @type string
 	 */
 	versionId: string;
 };
@@ -5541,7 +4929,6 @@ export type DeploymentsCreateResponse = DeploymentsCreateStatus200;
 export type DeploymentsGetByIdPath = {
 	/**
 	 * @description Path parameter "deploymentId"
-	 * @type string
 	 */
 	deploymentId: string;
 };
@@ -5591,7 +4978,6 @@ export type DeploymentsGetByIdResponse = DeploymentsGetByIdStatus200;
 export type DeploymentsDeletePath = {
 	/**
 	 * @description Path parameter "deploymentId"
-	 * @type string
 	 */
 	deploymentId: string;
 };
@@ -5645,7 +5031,6 @@ export type DeploymentsDeleteResponse = DeploymentsDeleteStatus200;
 export type DeploymentsFindLogsPath = {
 	/**
 	 * @description The unique identifier of the deployment to retrieve logs for. Provided as a path parameter.
-	 * @type string
 	 */
 	deploymentId: string;
 };
@@ -5653,7 +5038,6 @@ export type DeploymentsFindLogsPath = {
 export type DeploymentsFindLogsQuery = {
 	/**
 	 * @description A UNIX timestamp (in seconds) used to filter logs. Returns only log entries generated after the specified time.
-	 * @type number | undefined
 	 */
 	since?: number | undefined;
 };
@@ -5678,54 +5062,44 @@ export type DeploymentsFindLogsStatus200LogsLevelEnumKey =
 export type DeploymentsFindLogsStatus200 = {
 	/**
 	 * @description Array of log entries.
-	 * @type array
 	 */
 	logs: {
 		/**
 		 * @description Log creation timestamp.
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description Deployment ID.
-		 * @type string
 		 */
 		deploymentId: string;
 		/**
 		 * @description Log entry ID.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description Log message content.
-		 * @type string
 		 */
 		text: string;
 		/**
 		 * @description Output stream type.
-		 * @type string
 		 */
 		type: DeploymentsFindLogsStatus200LogsTypeEnumKey;
 		/**
 		 * @description Log severity level.
 		 * @default 'info'
-		 * @type string | undefined
 		 */
 		level?: DeploymentsFindLogsStatus200LogsLevelEnumKey | undefined;
 		/**
 		 * @description Object type identifier.
-		 * @type string
 		 */
 		object: "deployment_log";
 	}[];
 	/**
 	 * @description Timestamp for pagination.
-	 * @type number | undefined
 	 */
 	nextSince?: number | undefined;
 	/**
 	 * @description Object type identifier.
-	 * @type string
 	 */
 	object: "list";
 };
@@ -5773,7 +5147,6 @@ export type DeploymentsFindLogsResponse = DeploymentsFindLogsStatus200;
 export type DeploymentsFindErrorsPath = {
 	/**
 	 * @description The unique identifier of the deployment to inspect for errors. Provided as a path parameter.
-	 * @type string
 	 */
 	deploymentId: string;
 };
@@ -5871,7 +5244,6 @@ export type HooksFindResponse = HooksFindStatus200;
 
 /**
  * @description Full configuration details for a webhook, including its scope and subscription.
- * @type object
  */
 export type HooksCreateStatus200 = HookDetail;
 
@@ -5907,24 +5279,20 @@ export type HooksCreateRequestEventsEnumKey =
 export type HooksCreateBody = {
 	/**
 	 * @description A human-readable name for the hook.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description List of event types the hook should subscribe to.
-	 * @type array
 	 */
 	events: HooksCreateRequestEventsEnumKey[];
 	/**
 	 * @description The ID of a chat to scope the hook to.
-	 * @type string | undefined
 	 */
 	chatId?: string | undefined;
 	/**
 	 * @description The target URL to receive the webhook payloads.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	url: string;
 };
@@ -5956,14 +5324,12 @@ export type HooksCreateResponse = HooksCreateStatus200;
 export type HooksGetByIdPath = {
 	/**
 	 * @description The unique identifier of the hook to retrieve.
-	 * @type string
 	 */
 	hookId: string;
 };
 
 /**
  * @description Full configuration details for a webhook, including its scope and subscription.
- * @type object
  */
 export type HooksGetByIdStatus200 = HookDetail;
 
@@ -6010,14 +5376,12 @@ export type HooksGetByIdResponse = HooksGetByIdStatus200;
 export type HooksUpdatePath = {
 	/**
 	 * @description The ID of the webhook to update. Provided as a path parameter.
-	 * @type string
 	 */
 	hookId: string;
 };
 
 /**
  * @description Full configuration details for a webhook, including its scope and subscription.
- * @type object
  */
 export type HooksUpdateStatus200 = HookDetail;
 
@@ -6053,19 +5417,16 @@ export type HooksUpdateRequestEventsEnumKey =
 export type HooksUpdateBody = {
 	/**
 	 * @description A new name for the hook.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description Updated list of event types to subscribe to.
-	 * @type array | undefined
 	 */
 	events?: HooksUpdateRequestEventsEnumKey[] | undefined;
 	/**
 	 * @description A new URL to send webhook payloads to.
 	 *
 	 * Format: `uri`
-	 * @type string | undefined
 	 */
 	url?: string | undefined;
 };
@@ -6097,7 +5458,6 @@ export type HooksUpdateResponse = HooksUpdateStatus200;
 export type HooksDeletePath = {
 	/**
 	 * @description The ID of the webhook to delete. Provided as a path parameter.
-	 * @type string
 	 */
 	hookId: string;
 };
@@ -6214,12 +5574,10 @@ export type IntegrationsVercelProjectsCreateStatus500 = InternalServerError;
 export type IntegrationsVercelProjectsCreateBody = {
 	/**
 	 * @description The ID of the v0 project to link to the new Vercel project.
-	 * @type string
 	 */
 	projectId: string;
 	/**
 	 * @description The name to assign to the new Vercel project.
-	 * @type string
 	 */
 	name: string;
 };
@@ -6295,7 +5653,6 @@ export type ProjectsFindResponse = ProjectsFindStatus200;
 
 /**
  * @description Full representation of a project, including its associated chats.
- * @type object
  */
 export type ProjectsCreateStatus200 = ProjectDetail;
 
@@ -6327,35 +5684,29 @@ export type ProjectsCreateBody = {
 	/**
 	 * @description The name of the project.
 	 * @maxLength 255
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description A brief summary of the project’s purpose.
 	 * @maxLength 1000
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description An icon identifier to visually represent the project.
 	 * @default 'icon-wand-sparkles'
-	 * @type string | undefined
 	 */
 	icon?: string | undefined;
 	/**
 	 * @description A list of key-value pairs used to define runtime variables for the project.
-	 * @type array | undefined
 	 */
 	environmentVariables?:
 		| {
 				/**
 				 * @maxLength 255
-				 * @type string
 				 */
 				key: string;
 				/**
 				 * @maxLength 1000
-				 * @type string
 				 */
 				value: string;
 		  }[]
@@ -6363,17 +5714,14 @@ export type ProjectsCreateBody = {
 	/**
 	 * @description Guidance or goals that provide context for the model when working within the project.
 	 * @maxLength 2000
-	 * @type string | undefined
 	 */
 	instructions?: string | undefined;
 	/**
 	 * @description The ID of an existing Vercel project to link to. If not provided, a new Vercel project will be created.
-	 * @type string | undefined
 	 */
 	vercelProjectId?: string | undefined;
 	/**
 	 * @description The privacy setting for the project. For user accounts, this is always "private". For team/enterprise accounts, this can be either "private" or "team".
-	 * @type string | undefined
 	 */
 	privacy?: ProjectsCreateRequestPrivacyEnumKey | undefined;
 };
@@ -6405,14 +5753,12 @@ export type ProjectsCreateResponse = ProjectsCreateStatus200;
 export type ProjectsGetByIdPath = {
 	/**
 	 * @description The unique identifier of the project to retrieve.
-	 * @type string
 	 */
 	projectId: string;
 };
 
 /**
  * @description Full representation of a project, including its associated chats.
- * @type object
  */
 export type ProjectsGetByIdStatus200 = ProjectDetail;
 
@@ -6459,14 +5805,12 @@ export type ProjectsGetByIdResponse = ProjectsGetByIdStatus200;
 export type ProjectsUpdatePath = {
 	/**
 	 * @description The unique identifier of the project to update. Provided as a path parameter.
-	 * @type string
 	 */
 	projectId: string;
 };
 
 /**
  * @description Full representation of a project, including its associated chats.
- * @type object
  */
 export type ProjectsUpdateStatus200 = ProjectDetail;
 
@@ -6497,22 +5841,18 @@ export type ProjectsUpdateRequestPrivacyEnumKey =
 export type ProjectsUpdateBody = {
 	/**
 	 * @description A new name to assign to the project. Helps with identification and organization.
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
 	 * @description A new description to assign to the project. Helps with identification and organization.
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Guidance or goals that provide context for the model when working within the project.
-	 * @type string | undefined
 	 */
 	instructions?: string | undefined;
 	/**
 	 * @description The privacy setting for the project. For user accounts, this must be "private". For team/enterprise accounts, this can be either "private" or "team".
-	 * @type string | undefined
 	 */
 	privacy?: ProjectsUpdateRequestPrivacyEnumKey | undefined;
 };
@@ -6544,42 +5884,37 @@ export type ProjectsUpdateResponse = ProjectsUpdateStatus200;
 export type ProjectsDeletePath = {
 	/**
 	 * @description The unique identifier of the project to delete. This must be passed as a path parameter in the URL.
-	 * @type string
 	 */
 	projectId: string;
 };
 
-export const projectsDeleteDeleteAllChats = {
+export const projectsDeleteDeleteAllChatsEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ProjectsDeleteDeleteAllChatsKey =
-	(typeof projectsDeleteDeleteAllChats)[keyof typeof projectsDeleteDeleteAllChats];
+export type ProjectsDeleteDeleteAllChatsEnumKey =
+	(typeof projectsDeleteDeleteAllChatsEnum)[keyof typeof projectsDeleteDeleteAllChatsEnum];
 
 export type ProjectsDeleteQuery = {
 	/**
 	 * @description If true, deletes all the chats associated with the given project ID. Deleting is permanent. Defaults to false.
 	 * @default 'false'
-	 * @type string | undefined
 	 */
-	deleteAllChats?: ProjectsDeleteDeleteAllChatsKey | undefined;
+	deleteAllChats?: ProjectsDeleteDeleteAllChatsEnumKey | undefined;
 };
 
 export type ProjectsDeleteStatus200 = {
 	/**
 	 * @description The unique identifier of the deleted project.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Fixed value identifying this object as a project.
-	 * @type string
 	 */
 	object: "project";
 	/**
 	 * @description Confirmation that the project has been deleted.
-	 * @type boolean
 	 */
 	deleted: true;
 };
@@ -6627,7 +5962,6 @@ export type ProjectsDeleteResponse = ProjectsDeleteStatus200;
 export type ProjectsAssignPath = {
 	/**
 	 * @description The ID of the project to assign.
-	 * @type string
 	 */
 	projectId: string;
 };
@@ -6657,7 +5991,6 @@ export type ProjectsAssignStatus500 = InternalServerError;
 export type ProjectsAssignBody = {
 	/**
 	 * @description The ID of the chat to assign the project to.
-	 * @type string
 	 */
 	chatId: string;
 };
@@ -6689,25 +6022,23 @@ export type ProjectsAssignResponse = ProjectsAssignStatus200;
 export type ProjectsFindEnvVarsPath = {
 	/**
 	 * @description The unique identifier of the project whose environment variables should be retrieved.
-	 * @type string
 	 */
 	projectId: string;
 };
 
-export const projectsFindEnvVarsDecrypted = {
+export const projectsFindEnvVarsDecryptedEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ProjectsFindEnvVarsDecryptedKey =
-	(typeof projectsFindEnvVarsDecrypted)[keyof typeof projectsFindEnvVarsDecrypted];
+export type ProjectsFindEnvVarsDecryptedEnumKey =
+	(typeof projectsFindEnvVarsDecryptedEnum)[keyof typeof projectsFindEnvVarsDecryptedEnum];
 
 export type ProjectsFindEnvVarsQuery = {
 	/**
 	 * @description Whether to return decrypted values. Defaults to false (encrypted).
-	 * @type string | undefined
 	 */
-	decrypted?: ProjectsFindEnvVarsDecryptedKey | undefined;
+	decrypted?: ProjectsFindEnvVarsDecryptedEnumKey | undefined;
 };
 
 export type ProjectsFindEnvVarsStatus200 = {
@@ -6758,25 +6089,23 @@ export type ProjectsFindEnvVarsResponse = ProjectsFindEnvVarsStatus200;
 export type ProjectsCreateEnvVarsPath = {
 	/**
 	 * @description The unique identifier of the project where environment variables should be created.
-	 * @type string
 	 */
 	projectId: string;
 };
 
-export const projectsCreateEnvVarsDecrypted = {
+export const projectsCreateEnvVarsDecryptedEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ProjectsCreateEnvVarsDecryptedKey =
-	(typeof projectsCreateEnvVarsDecrypted)[keyof typeof projectsCreateEnvVarsDecrypted];
+export type ProjectsCreateEnvVarsDecryptedEnumKey =
+	(typeof projectsCreateEnvVarsDecryptedEnum)[keyof typeof projectsCreateEnvVarsDecryptedEnum];
 
 export type ProjectsCreateEnvVarsQuery = {
 	/**
 	 * @description Whether to return decrypted values. Defaults to false (encrypted).
-	 * @type string | undefined
 	 */
-	decrypted?: ProjectsCreateEnvVarsDecryptedKey | undefined;
+	decrypted?: ProjectsCreateEnvVarsDecryptedEnumKey | undefined;
 };
 
 export type ProjectsCreateEnvVarsStatus200 = {
@@ -6803,24 +6132,20 @@ export type ProjectsCreateEnvVarsStatus500 = InternalServerError;
 export type ProjectsCreateEnvVarsBody = {
 	/**
 	 * @description An array of environment variables to create with key and value fields.
-	 * @type array
 	 */
 	environmentVariables: {
 		/**
 		 * @description The name of the environment variable.
 		 * @minLength 1
-		 * @type string
 		 */
 		key: string;
 		/**
 		 * @description The value of the environment variable.
-		 * @type string
 		 */
 		value: string;
 	}[];
 	/**
 	 * @description Whether to overwrite existing environment variables with the same keys. Defaults to false.
-	 * @type boolean | undefined
 	 */
 	upsert?: boolean | undefined;
 };
@@ -6852,25 +6177,23 @@ export type ProjectsCreateEnvVarsResponse = ProjectsCreateEnvVarsStatus200;
 export type ProjectsUpdateEnvVarsPath = {
 	/**
 	 * @description The unique identifier of the project whose environment variables should be updated.
-	 * @type string
 	 */
 	projectId: string;
 };
 
-export const projectsUpdateEnvVarsDecrypted = {
+export const projectsUpdateEnvVarsDecryptedEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ProjectsUpdateEnvVarsDecryptedKey =
-	(typeof projectsUpdateEnvVarsDecrypted)[keyof typeof projectsUpdateEnvVarsDecrypted];
+export type ProjectsUpdateEnvVarsDecryptedEnumKey =
+	(typeof projectsUpdateEnvVarsDecryptedEnum)[keyof typeof projectsUpdateEnvVarsDecryptedEnum];
 
 export type ProjectsUpdateEnvVarsQuery = {
 	/**
 	 * @description Whether to return decrypted values. Defaults to false (encrypted).
-	 * @type string | undefined
 	 */
-	decrypted?: ProjectsUpdateEnvVarsDecryptedKey | undefined;
+	decrypted?: ProjectsUpdateEnvVarsDecryptedEnumKey | undefined;
 };
 
 export type ProjectsUpdateEnvVarsStatus200 = {
@@ -6897,17 +6220,14 @@ export type ProjectsUpdateEnvVarsStatus500 = InternalServerError;
 export type ProjectsUpdateEnvVarsBody = {
 	/**
 	 * @description An array of environment variables to update with id and value fields.
-	 * @type array
 	 */
 	environmentVariables: {
 		/**
 		 * @description The unique identifier of the environment variable to update.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The new value of the environment variable.
-		 * @type string
 		 */
 		value: string;
 	}[];
@@ -6940,7 +6260,6 @@ export type ProjectsUpdateEnvVarsResponse = ProjectsUpdateEnvVarsStatus200;
 export type ProjectsDeleteEnvVarsPath = {
 	/**
 	 * @description The unique identifier of the project whose environment variables should be deleted.
-	 * @type string
 	 */
 	projectId: string;
 };
@@ -6973,7 +6292,6 @@ export type ProjectsDeleteEnvVarsStatus500 = InternalServerError;
 export type ProjectsDeleteEnvVarsBody = {
 	/**
 	 * @description An array of environment variable IDs to delete.
-	 * @type array
 	 */
 	environmentVariableIds: string[];
 };
@@ -7005,37 +6323,33 @@ export type ProjectsDeleteEnvVarsResponse = ProjectsDeleteEnvVarsStatus200;
 export type ProjectsGetEnvVarPath = {
 	/**
 	 * @description The unique identifier of the project that owns the environment variable.
-	 * @type string
 	 */
 	projectId: string;
 	/**
 	 * @description The unique identifier of the environment variable to retrieve.
-	 * @type string
 	 */
 	environmentVariableId: string;
 };
 
-export const projectsGetEnvVarDecrypted = {
+export const projectsGetEnvVarDecryptedEnum = {
 	true: "true",
 	false: "false",
 } as const;
 
-export type ProjectsGetEnvVarDecryptedKey =
-	(typeof projectsGetEnvVarDecrypted)[keyof typeof projectsGetEnvVarDecrypted];
+export type ProjectsGetEnvVarDecryptedEnumKey =
+	(typeof projectsGetEnvVarDecryptedEnum)[keyof typeof projectsGetEnvVarDecryptedEnum];
 
 export type ProjectsGetEnvVarQuery = {
 	/**
 	 * @description Whether to return decrypted values. Defaults to false (encrypted).
-	 * @type string | undefined
 	 */
-	decrypted?: ProjectsGetEnvVarDecryptedKey | undefined;
+	decrypted?: ProjectsGetEnvVarDecryptedEnumKey | undefined;
 };
 
 export type ProjectsGetEnvVarStatus200 = {
 	object: "environment_variable";
 	/**
 	 * @description Detailed information for an environment variable including its value.
-	 * @type object
 	 */
 	data: EnvironmentVariableDetailSchema;
 };
@@ -7083,7 +6397,6 @@ export type ProjectsGetEnvVarResponse = ProjectsGetEnvVarStatus200;
 export type RateLimitsFindQuery = {
 	/**
 	 * @description The context or namespace to check rate limits for (e.g., a project slug or feature area).
-	 * @type string | undefined
 	 */
 	scope?: string | undefined;
 };
@@ -7094,28 +6407,23 @@ export type RateLimitsFindStatus200 = {
 	limit: number;
 	/**
 	 * @description Daily message limit information for free users.
-	 * @type object | undefined
 	 */
 	dailyLimit?:
 		| {
 				/**
 				 * @description The maximum number of daily messages allowed for free users.
-				 * @type number
 				 */
 				limit: number;
 				/**
 				 * @description The number of messages the user has remaining for the day.
-				 * @type number
 				 */
 				remaining: number;
 				/**
 				 * @description Unix timestamp (in milliseconds) when the daily limit resets.
-				 * @type number
 				 */
 				reset: number;
 				/**
 				 * @description Whether the user is within the 48-hour grace period for new users, during which usage tracking is disabled.
-				 * @type boolean
 				 */
 				isWithinGracePeriod: boolean;
 		  }
@@ -7164,7 +6472,6 @@ export type RateLimitsFindResponse = RateLimitsFindStatus200;
 
 /**
  * @description Details of the authenticated user, including profile and contact information.
- * @type object
  */
 export type UserGetStatus200 = UserSummarySchema;
 
@@ -7211,7 +6518,6 @@ export type UserGetResponse = UserGetStatus200;
 export type UserGetBillingQuery = {
 	/**
 	 * @description Filters billing data by a specific scope, such as a project ID or slug.
-	 * @type string | undefined
 	 */
 	scope?: string | undefined;
 };
@@ -7394,19 +6700,16 @@ export type UserGetScopesResponse = UserGetScopesStatus200;
 export type ChatsRestorePath = {
 	/**
 	 * @description The unique identifier of the chat containing the version to restore.
-	 * @type string
 	 */
 	chatId: string;
 	/**
 	 * @description The unique identifier of the version to restore.
-	 * @type string
 	 */
 	versionId: string;
 };
 
 /**
  * @description Detailed version data including file contents.
- * @type object
  */
 export type ChatsRestoreStatus200 = VersionDetail;
 
@@ -7455,29 +6758,24 @@ export type ReportsGetUsageQuery = {
 	 * @description Query parameter "startDate"
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	startDate?: string | undefined;
 	/**
 	 * @description Query parameter "endDate"
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	endDate?: string | undefined;
 	/**
 	 * @description Query parameter "chatId"
-	 * @type string | undefined
 	 */
 	chatId?: string | undefined;
 	/**
 	 * @description Query parameter "messageId"
-	 * @type string | undefined
 	 */
 	messageId?: string | undefined;
 	/**
 	 * @description Query parameter "userId"
-	 * @type string | undefined
 	 */
 	userId?: string | undefined;
 	/**
@@ -7485,12 +6783,10 @@ export type ReportsGetUsageQuery = {
 	 * @minimum 1
 	 * @maximum 150
 	 * @default 20
-	 * @type number | undefined
 	 */
 	limit?: number | undefined;
 	/**
 	 * @description Base64 encoded cursor containing pagination data
-	 * @type string | undefined
 	 */
 	cursor?: string | undefined;
 };
@@ -7528,7 +6824,6 @@ export type ReportsGetUsageStatus200 = {
 		completionCost?: string | undefined;
 		/**
 		 * @description Whether the cost components are estimated or unavailable. Unavailable components are omitted; totalCost remains authoritative.
-		 * @type string | undefined
 		 */
 		costBreakdownStatus?: ReportsGetUsageStatus200DataCostBreakdownStatusEnumKey | undefined;
 		totalCost: string;
@@ -7536,19 +6831,16 @@ export type ReportsGetUsageStatus200 = {
 		messageId?: string | undefined;
 		/**
 		 * @description Deprecated - use user object instead
-		 * @type string | undefined
 		 */
 		userId?: string | undefined;
 		/**
 		 * @description Details of the authenticated user, including profile and contact information.
-		 * @type object | undefined
 		 */
 		user?: UserSummarySchema | undefined;
 		/**
 		 * @description The ISO timestamp representing when the usage event was created.
 		 *
 		 * Format: `date-time`
-		 * @type string
 		 */
 		createdAt: string;
 	}[];
@@ -7560,7 +6852,6 @@ export type ReportsGetUsageStatus200 = {
 	meta: {
 		/**
 		 * @description Number of events in THIS page only, counted after events are rolled up per message. Not a total across the query, and not a page size — do not use it to track progress or to decide whether to stop paginating. Use `pagination.hasMore` for that.
-		 * @type number
 		 */
 		totalCount: number;
 	};
@@ -7611,19 +6902,16 @@ export type ReportsGetAIUsageQuery = {
 	 * @description Inclusive start datetime filter.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	start?: string | undefined;
 	/**
 	 * @description Exclusive end datetime filter.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	end?: string | undefined;
 	/**
 	 * @description Opaque cursor returned by a previous request for forward pagination.
-	 * @type string | undefined
 	 */
 	cursor?: string | undefined;
 	/**
@@ -7631,7 +6919,6 @@ export type ReportsGetAIUsageQuery = {
 	 * @minimum 1
 	 * @maximum 5000
 	 * @default 1000
-	 * @type integer | undefined
 	 */
 	limit?: number | undefined;
 };
@@ -7647,7 +6934,6 @@ export type ReportsGetAIUsageStatus200 = {
 		cacheCreationInputTokens: number;
 		/**
 		 * @default 0
-		 * @type number | undefined
 		 */
 		cacheCreationInputTokens1h?: number | undefined;
 		cacheReadInputTokens: number;
@@ -7713,14 +6999,12 @@ export type ReportsGetUserActivityQuery = {
 	 * @description Inclusive ISO timestamp lower bound for activity.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	startDate?: string | undefined;
 	/**
 	 * @description Exclusive ISO timestamp upper bound for activity. Pass the end of the last day (e.g. 23:59:59.999) to include it.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	endDate?: string | undefined;
 };
@@ -7742,77 +7026,67 @@ export type ReportsGetUserActivityStatus200 = {
 		user: {
 			/**
 			 * @description A unique identifier for the user.
-			 * @type string
 			 */
 			id: string;
 			/**
 			 * @description Fixed value identifying this object as a user.
-			 * @type string
 			 */
 			object: "user";
 			/**
 			 * @description Optional full name of the user.
-			 * @type string | undefined
 			 */
 			name?: string | undefined;
 			/**
 			 * @description The user's email address.
-			 * @type string
 			 */
 			email: string;
 			/**
 			 * @description URL to the user's avatar image.
-			 * @type string
 			 */
 			avatar: string;
 			/**
 			 * @description The ISO timestamp representing when the user was created.
 			 *
 			 * Format: `date-time`
-			 * @type string
 			 */
 			createdAt: string;
 			/**
 			 * @description The ISO timestamp of the last update to the user.
 			 *
 			 * Format: `date-time`
-			 * @type string | undefined
 			 */
 			updatedAt?: string | undefined;
 			/**
 			 * @description The user's v0 role
 			 */
-			teamV0Role: ReportsGetUserActivityStatus200DataUserTeamV0RoleKey | (null | null);
+			teamV0Role: ReportsGetUserActivityStatus200DataUserTeamV0RoleKey | null;
 		};
 		/**
 		 * @description Total number of chats created by the user
-		 * @type number
 		 */
 		chatCount: number;
 		/**
 		 * @description Total number of messages sent by the user
-		 * @type number
 		 */
 		messageCount: number;
 		/**
 		 * @description Number of distinct days the user was active
-		 * @type number
 		 */
 		activeDays: number;
 		/**
 		 * @description Timestamp of the user's first activity
 		 */
-		firstActivity: string | (null | null);
+		firstActivity: string | null;
 		/**
 		 * @description Timestamp of the user's last activity
 		 */
-		lastActivity: string | (null | null);
+		lastActivity: string | null;
 	}[];
 	meta: {
 		totalCount: number;
 		dateRange: {
-			start: string | (null | null);
-			end: string | (null | null);
+			start: string | null;
+			end: string | null;
 		};
 	};
 };
@@ -7877,71 +7151,59 @@ export type McpServersFindStatus200DataScopeEnumKey =
 
 /**
  * @description List of MCP servers for the authenticated user.
- * @type object
  */
 export type McpServersFindStatus200 = {
 	object: "list";
 	data: {
 		/**
 		 * @description The object type.
-		 * @type string
 		 */
 		object: "mcp_server";
 		/**
 		 * @description The unique identifier for the MCP server.
-		 * @type string
 		 */
 		id: string;
 		/**
 		 * @description The display name of the MCP server.
-		 * @type string
 		 */
 		name: string;
 		/**
 		 * @description The URL of the MCP server.
 		 *
 		 * Format: `uri`
-		 * @type string
 		 */
 		url: string;
 		/**
 		 * @description An optional description of the MCP server.
-		 * @type string | undefined
 		 */
 		description?: string | undefined;
 		/**
 		 * @description Whether the MCP server is enabled for use in chats.
-		 * @type boolean
 		 */
 		enabled: boolean;
 		/**
 		 * @description Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
-		 * @type object
 		 */
 		auth: {
 			/**
 			 * @description The type of authentication configured.
-			 * @type string
 			 */
 			type: McpServersFindStatus200DataAuthTypeEnumKey;
 		};
 		/**
 		 * @description The scope of the MCP server (user or team).
-		 * @type string
 		 */
 		scope: McpServersFindStatus200DataScopeEnumKey;
 		/**
 		 * @description The ISO timestamp when the MCP server was created.
 		 *
 		 * Format: `date-time`
-		 * @type string
 		 */
 		createdAt: string;
 		/**
 		 * @description The ISO timestamp when the MCP server was last updated.
 		 *
 		 * Format: `date-time`
-		 * @type string | undefined
 		 */
 		updatedAt?: string | undefined;
 	}[];
@@ -8007,69 +7269,57 @@ export type McpServersCreateStatus200ScopeEnumKey =
 
 /**
  * @description Summary information about an MCP server.
- * @type object
  */
 export type McpServersCreateStatus200 = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "mcp_server";
 	/**
 	 * @description The unique identifier for the MCP server.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The display name of the MCP server.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The URL of the MCP server.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An optional description of the MCP server.
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Whether the MCP server is enabled for use in chats.
-	 * @type boolean
 	 */
 	enabled: boolean;
 	/**
 	 * @description Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
-	 * @type object
 	 */
 	auth: {
 		/**
 		 * @description The type of authentication configured.
-		 * @type string
 		 */
 		type: McpServersCreateStatus200AuthTypeEnumKey;
 	};
 	/**
 	 * @description The scope of the MCP server (user or team).
-	 * @type string
 	 */
 	scope: McpServersCreateStatus200ScopeEnumKey;
 	/**
 	 * @description The ISO timestamp when the MCP server was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp when the MCP server was last updated.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
@@ -8103,7 +7353,6 @@ export type McpServersCreateBody = {
 	 * @description The display name of the MCP server.
 	 * @minLength 1
 	 * @maxLength 100
-	 * @type string
 	 */
 	name: string;
 	/**
@@ -8111,19 +7360,16 @@ export type McpServersCreateBody = {
 	 *
 	 * Format: `uri`
 	 * @maxLength 500
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An optional description of the MCP server.
 	 * @maxLength 500
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Whether the MCP server is enabled. Defaults to true.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
@@ -8135,33 +7381,28 @@ export type McpServersCreateBody = {
 				| {
 						/**
 						 * @description No authentication required.
-						 * @type string
 						 */
 						type: "none";
 				  }
 				| {
 						/**
 						 * @description Bearer token authentication.
-						 * @type string
 						 */
 						type: "bearer";
 						/**
 						 * @description The bearer token for authentication.
 						 * @minLength 1
 						 * @maxLength 1000
-						 * @type string
 						 */
 						token: string;
 				  }
 				| {
 						/**
 						 * @description Custom headers authentication.
-						 * @type string
 						 */
 						type: "custom-headers";
 						/**
 						 * @description Key-value pairs of custom headers to include in requests.
-						 * @type object
 						 */
 						headers: {
 							[key: string]: string;
@@ -8170,71 +7411,59 @@ export type McpServersCreateBody = {
 				| {
 						/**
 						 * @description OAuth 2.1 authentication.
-						 * @type string
 						 */
 						type: "oauth";
 						/**
 						 * @description OAuth configuration for the MCP server.
-						 * @type object
 						 */
 						config: {
 							/**
 							 * @description The OAuth authorization endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string
 							 */
 							authorizationUrl: string;
 							/**
 							 * @description The OAuth token endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string
 							 */
 							tokenUrl: string;
 							/**
 							 * @description The optional dynamic client registration endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string | undefined
 							 */
 							registrationUrl?: string | undefined;
 							/**
 							 * @description The OAuth client ID.
 							 * @minLength 1
-							 * @type string
 							 */
 							clientId: string;
 							/**
 							 * @description The optional OAuth client secret. This value is stored securely and is never returned by the API.
-							 * @type string | undefined
 							 */
 							clientSecret?: string | undefined;
 							/**
 							 * @description OAuth scopes to request during authorization.
 							 * @default []
-							 * @type array | undefined
 							 */
 							scopes?: string[] | undefined;
 							/**
 							 * @description Whether to use PKCE for the authorization code flow.
 							 * @default true
-							 * @type boolean | undefined
 							 */
 							usePKCE?: boolean | undefined;
 							/**
 							 * @description The optional issuer identifier for mix-up protection.
-							 * @type string | undefined
 							 */
 							issuer?: string | undefined;
 							/**
 							 * @description The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.
-							 * @type string | undefined
 							 */
 							resource?: string | undefined;
 							/**
 							 * @description Whether the authorization server supports Client ID Metadata Documents.
-							 * @type boolean | undefined
 							 */
 							clientIdMetadataDocumentSupported?: boolean | undefined;
 						};
@@ -8244,7 +7473,6 @@ export type McpServersCreateBody = {
 	/**
 	 * @description The scope of the MCP server. Defaults to user.
 	 * @default 'user'
-	 * @type string | undefined
 	 */
 	scope?: McpServersCreateRequestScopeEnumKey | undefined;
 };
@@ -8276,7 +7504,6 @@ export type McpServersCreateResponse = McpServersCreateStatus200;
 export type McpServersGetByIdPath = {
 	/**
 	 * @description The ID of the MCP server to retrieve.
-	 * @type string
 	 */
 	mcpServerId: string;
 };
@@ -8301,69 +7528,57 @@ export type McpServersGetByIdStatus200ScopeEnumKey =
 
 /**
  * @description Summary information about an MCP server.
- * @type object
  */
 export type McpServersGetByIdStatus200 = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "mcp_server";
 	/**
 	 * @description The unique identifier for the MCP server.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The display name of the MCP server.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The URL of the MCP server.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An optional description of the MCP server.
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Whether the MCP server is enabled for use in chats.
-	 * @type boolean
 	 */
 	enabled: boolean;
 	/**
 	 * @description Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
-	 * @type object
 	 */
 	auth: {
 		/**
 		 * @description The type of authentication configured.
-		 * @type string
 		 */
 		type: McpServersGetByIdStatus200AuthTypeEnumKey;
 	};
 	/**
 	 * @description The scope of the MCP server (user or team).
-	 * @type string
 	 */
 	scope: McpServersGetByIdStatus200ScopeEnumKey;
 	/**
 	 * @description The ISO timestamp when the MCP server was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp when the MCP server was last updated.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
@@ -8411,7 +7626,6 @@ export type McpServersGetByIdResponse = McpServersGetByIdStatus200;
 export type McpServersUpdatePath = {
 	/**
 	 * @description The ID of the MCP server to update.
-	 * @type string
 	 */
 	mcpServerId: string;
 };
@@ -8436,69 +7650,57 @@ export type McpServersUpdateStatus200ScopeEnumKey =
 
 /**
  * @description Summary information about an MCP server.
- * @type object
  */
 export type McpServersUpdateStatus200 = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "mcp_server";
 	/**
 	 * @description The unique identifier for the MCP server.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description The display name of the MCP server.
-	 * @type string
 	 */
 	name: string;
 	/**
 	 * @description The URL of the MCP server.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description An optional description of the MCP server.
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Whether the MCP server is enabled for use in chats.
-	 * @type boolean
 	 */
 	enabled: boolean;
 	/**
 	 * @description Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
-	 * @type object
 	 */
 	auth: {
 		/**
 		 * @description The type of authentication configured.
-		 * @type string
 		 */
 		type: McpServersUpdateStatus200AuthTypeEnumKey;
 	};
 	/**
 	 * @description The scope of the MCP server (user or team).
-	 * @type string
 	 */
 	scope: McpServersUpdateStatus200ScopeEnumKey;
 	/**
 	 * @description The ISO timestamp when the MCP server was created.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	createdAt: string;
 	/**
 	 * @description The ISO timestamp when the MCP server was last updated.
 	 *
 	 * Format: `date-time`
-	 * @type string | undefined
 	 */
 	updatedAt?: string | undefined;
 };
@@ -8532,7 +7734,6 @@ export type McpServersUpdateBody = {
 	 * @description The display name of the MCP server.
 	 * @minLength 1
 	 * @maxLength 100
-	 * @type string | undefined
 	 */
 	name?: string | undefined;
 	/**
@@ -8540,18 +7741,15 @@ export type McpServersUpdateBody = {
 	 *
 	 * Format: `uri`
 	 * @maxLength 500
-	 * @type string | undefined
 	 */
 	url?: string | undefined;
 	/**
 	 * @description An optional description of the MCP server.
 	 * @maxLength 500
-	 * @type string | undefined
 	 */
 	description?: string | undefined;
 	/**
 	 * @description Whether the MCP server is enabled.
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
@@ -8562,33 +7760,28 @@ export type McpServersUpdateBody = {
 				| {
 						/**
 						 * @description No authentication required.
-						 * @type string
 						 */
 						type: "none";
 				  }
 				| {
 						/**
 						 * @description Bearer token authentication.
-						 * @type string
 						 */
 						type: "bearer";
 						/**
 						 * @description The bearer token for authentication.
 						 * @minLength 1
 						 * @maxLength 1000
-						 * @type string
 						 */
 						token: string;
 				  }
 				| {
 						/**
 						 * @description Custom headers authentication.
-						 * @type string
 						 */
 						type: "custom-headers";
 						/**
 						 * @description Key-value pairs of custom headers to include in requests.
-						 * @type object
 						 */
 						headers: {
 							[key: string]: string;
@@ -8597,71 +7790,59 @@ export type McpServersUpdateBody = {
 				| {
 						/**
 						 * @description OAuth 2.1 authentication.
-						 * @type string
 						 */
 						type: "oauth";
 						/**
 						 * @description OAuth configuration for the MCP server.
-						 * @type object
 						 */
 						config: {
 							/**
 							 * @description The OAuth authorization endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string
 							 */
 							authorizationUrl: string;
 							/**
 							 * @description The OAuth token endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string
 							 */
 							tokenUrl: string;
 							/**
 							 * @description The optional dynamic client registration endpoint URL.
 							 *
 							 * Format: `uri`
-							 * @type string | undefined
 							 */
 							registrationUrl?: string | undefined;
 							/**
 							 * @description The OAuth client ID.
 							 * @minLength 1
-							 * @type string
 							 */
 							clientId: string;
 							/**
 							 * @description The optional OAuth client secret. This value is stored securely and is never returned by the API.
-							 * @type string | undefined
 							 */
 							clientSecret?: string | undefined;
 							/**
 							 * @description OAuth scopes to request during authorization.
 							 * @default []
-							 * @type array | undefined
 							 */
 							scopes?: string[] | undefined;
 							/**
 							 * @description Whether to use PKCE for the authorization code flow.
 							 * @default true
-							 * @type boolean | undefined
 							 */
 							usePKCE?: boolean | undefined;
 							/**
 							 * @description The optional issuer identifier for mix-up protection.
-							 * @type string | undefined
 							 */
 							issuer?: string | undefined;
 							/**
 							 * @description The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.
-							 * @type string | undefined
 							 */
 							resource?: string | undefined;
 							/**
 							 * @description Whether the authorization server supports Client ID Metadata Documents.
-							 * @type boolean | undefined
 							 */
 							clientIdMetadataDocumentSupported?: boolean | undefined;
 						};
@@ -8670,7 +7851,6 @@ export type McpServersUpdateBody = {
 		| undefined;
 	/**
 	 * @description The scope of the MCP server.
-	 * @type string | undefined
 	 */
 	scope?: McpServersUpdateRequestScopeEnumKey | undefined;
 };
@@ -8702,7 +7882,6 @@ export type McpServersUpdateResponse = McpServersUpdateStatus200;
 export type McpServersDeletePath = {
 	/**
 	 * @description The ID of the MCP server to delete.
-	 * @type string
 	 */
 	mcpServerId: string;
 };
@@ -8711,12 +7890,10 @@ export type McpServersDeleteStatus200 = {
 	object: "mcp_server";
 	/**
 	 * @description The ID of the deleted MCP server.
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Indicates the server was deleted.
-	 * @type boolean
 	 */
 	deleted: true;
 };
@@ -8764,7 +7941,6 @@ export type McpServersDeleteResponse = McpServersDeleteStatus200;
 export type McpServersCreateOAuthAuthorizationUrlPath = {
 	/**
 	 * @description The ID of the OAuth MCP server to authorize.
-	 * @type string
 	 */
 	mcpServerId: string;
 };
@@ -8772,31 +7948,26 @@ export type McpServersCreateOAuthAuthorizationUrlPath = {
 export type McpServersCreateOAuthAuthorizationUrlStatus200 = {
 	/**
 	 * @description The object type.
-	 * @type string
 	 */
 	object: "mcp_server_oauth_authorization";
 	/**
 	 * @description The MCP server being authorized.
-	 * @type string
 	 */
 	mcpServerId: string;
 	/**
 	 * @description The provider authorization URL to redirect the user to.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	url: string;
 	/**
 	 * @description The OAuth state value. This expires after 5 minutes.
-	 * @type string
 	 */
 	state: string;
 	/**
 	 * @description The ISO timestamp when the authorization URL expires.
 	 *
 	 * Format: `date-time`
-	 * @type string
 	 */
 	expiresAt: string;
 };
@@ -8822,7 +7993,6 @@ export type McpServersCreateOAuthAuthorizationUrlBody = {
 	 * @description An absolute URL in your application where v0 redirects after OAuth completes. HTTPS is required in production.
 	 *
 	 * Format: `uri`
-	 * @type string
 	 */
 	returnUrl: string;
 };
