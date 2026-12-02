@@ -219,7 +219,6 @@ export type GetApplicationsResponse = GetApplicationsStatus200;
 export type GetConsentPath = {
 	/**
 	 * @description client id
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -245,7 +244,6 @@ export type GetConsentResponse = GetConsentStatus200;
 export type CreateConsentPath = {
 	/**
 	 * @description client id
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -271,7 +269,6 @@ export type CreateConsentResponse = CreateConsentStatus200;
 export type UpdateConsentPath = {
 	/**
 	 * @description client id
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -297,7 +294,6 @@ export type UpdateConsentResponse = UpdateConsentStatus200;
 export type DeleteConsentPath = {
 	/**
 	 * @description client id
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -346,7 +342,6 @@ export type GetCredentialsResponse = GetCredentialsStatus200;
 export type DeleteCredentialPath = {
 	/**
 	 * @description Credential ID
-	 * @type string
 	 */
 	credentialId: string;
 };
@@ -372,7 +367,6 @@ export type DeleteCredentialResponse = DeleteCredentialStatus204;
 export type UpdateCredentialLabelPath = {
 	/**
 	 * @description Credential ID
-	 * @type string
 	 */
 	credentialId: string;
 };
@@ -454,7 +448,6 @@ export type GetDevicesResponse = GetDevicesStatus200;
 export type DeleteSessionPath = {
 	/**
 	 * @description Session ID
-	 * @type string
 	 */
 	sessionId: string;
 };
@@ -498,7 +491,6 @@ export type GetLinkedAccountsResponse = GetLinkedAccountsStatus200;
 export type BuildLinkingUriPath = {
 	/**
 	 * @description Provider ID
-	 * @type string
 	 */
 	providerId: string;
 };
@@ -506,7 +498,6 @@ export type BuildLinkingUriPath = {
 export type BuildLinkingUriQuery = {
 	/**
 	 * @description Redirect URI to return to after account linking
-	 * @type string
 	 */
 	redirectUri: string;
 };
@@ -532,7 +523,6 @@ export type BuildLinkingUriResponse = BuildLinkingUriStatus200;
 export type DeleteLinkedProviderPath = {
 	/**
 	 * @description Provider ID
-	 * @type string
 	 */
 	providerId: string;
 };
@@ -558,7 +548,6 @@ export type DeleteLinkedProviderResponse = DeleteLinkedProviderStatus204;
 export type GetGroupsQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
