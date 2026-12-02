@@ -70,7 +70,6 @@ export type ResourceRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	uri?: string | undefined;
 	scopesUma?: ScopeRepresentation[] | undefined;
@@ -137,19 +136,16 @@ export type AccessToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	exp?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	nbf?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	iat?: number | undefined;
 	iss?: string | undefined;
@@ -165,7 +161,6 @@ export type AccessToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	auth_time?: number | undefined;
 	sid?: string | undefined;
@@ -191,7 +186,6 @@ export type AccessToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	updated_at?: number | undefined;
 	claims_locales?: string | undefined;
@@ -223,7 +217,6 @@ export type AdminEventRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	time?: number | undefined;
 	realmId?: string | undefined;
@@ -247,12 +240,10 @@ export type ProtocolMapperRepresentation = {
 	protocolMapper?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	consentRequired?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	consentText?: string | undefined;
 	config?:
@@ -318,7 +309,6 @@ export type ClaimRepresentation = {
 
 /**
  * @deprecated
- * @type object
  */
 export type ApplicationRepresentation = {
 	id?: string | undefined;
@@ -336,7 +326,6 @@ export type ApplicationRepresentation = {
 	registrationAccessToken?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	defaultRoles?: string[] | undefined;
 	redirectUris?: string[] | undefined;
@@ -344,7 +333,6 @@ export type ApplicationRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	bearerOnly?: boolean | undefined;
@@ -356,7 +344,6 @@ export type ApplicationRepresentation = {
 	authorizationServicesEnabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	directGrantsOnly?: boolean | undefined;
 	publicClient?: boolean | undefined;
@@ -376,7 +363,6 @@ export type ApplicationRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
 	registeredNodes?:
@@ -387,22 +373,18 @@ export type ApplicationRepresentation = {
 	protocolMappers?: ProtocolMapperRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	clientTemplate?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateConfig?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateScope?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateMappers?: boolean | undefined;
 	defaultClientScopes?: string[] | undefined;
@@ -417,7 +399,6 @@ export type ApplicationRepresentation = {
 	name?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	claims?: ClaimRepresentation | undefined;
 };
@@ -430,12 +411,10 @@ export type AuthenticationExecutionExportRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	autheticatorFlow?: boolean | undefined;
 	flowAlias?: string | undefined;
@@ -457,19 +436,16 @@ export type AuthenticationExecutionInfoRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	level?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	index?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 };
@@ -482,12 +458,10 @@ export type AuthenticationExecutionRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	autheticatorFlow?: boolean | undefined;
 	id?: string | undefined;
@@ -553,13 +527,11 @@ export type ClientInitialAccessCreatePresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	expiration?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	count?: number | undefined;
 	webOrigins?: string[] | undefined;
@@ -571,25 +543,21 @@ export type ClientInitialAccessPresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	timestamp?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	expiration?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	count?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	remainingCount?: number | undefined;
 };
@@ -603,7 +571,6 @@ export type Composites = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	application?:
 		| {
@@ -618,7 +585,6 @@ export type RoleRepresentation = {
 	description?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	scopeParamRequired?: boolean | undefined;
 	composite?: boolean | undefined;
@@ -701,7 +667,6 @@ export type ClientRepresentation = {
 	registrationAccessToken?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	defaultRoles?: string[] | undefined;
 	redirectUris?: string[] | undefined;
@@ -709,7 +674,6 @@ export type ClientRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	bearerOnly?: boolean | undefined;
@@ -721,7 +685,6 @@ export type ClientRepresentation = {
 	authorizationServicesEnabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	directGrantsOnly?: boolean | undefined;
 	publicClient?: boolean | undefined;
@@ -741,7 +704,6 @@ export type ClientRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
 	registeredNodes?:
@@ -752,22 +714,18 @@ export type ClientRepresentation = {
 	protocolMappers?: ProtocolMapperRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	clientTemplate?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateConfig?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateScope?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateMappers?: boolean | undefined;
 	defaultClientScopes?: string[] | undefined;
@@ -796,7 +754,6 @@ export type ClientScopeRepresentation = {
 
 /**
  * @deprecated
- * @type object
  */
 export type ClientTemplateRepresentation = {
 	id?: string | undefined;
@@ -887,7 +844,6 @@ export type CredentialRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	createdDate?: number | undefined;
 	secretData?: string | undefined;
@@ -895,62 +851,52 @@ export type CredentialRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	value?: string | undefined;
 	temporary?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	device?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	hashedSaltedValue?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	salt?: string | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @deprecated
-	 * @type integer | undefined
 	 */
 	hashIterations?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @deprecated
-	 * @type integer | undefined
 	 */
 	counter?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	algorithm?: string | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @deprecated
-	 * @type integer | undefined
 	 */
 	digits?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @deprecated
-	 * @type integer | undefined
 	 */
 	period?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	config?: MultivaluedHashMapStringString | undefined;
 	federationLink?: string | undefined;
@@ -992,7 +938,6 @@ export type EventRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	time?: number | undefined;
 	type?: string | undefined;
@@ -1029,7 +974,6 @@ export type GroupRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	subGroupCount?: number | undefined;
 	subGroups?: GroupRepresentation[] | undefined;
@@ -1056,19 +1000,16 @@ export type IDToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	exp?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	nbf?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	iat?: number | undefined;
 	iss?: string | undefined;
@@ -1084,7 +1025,6 @@ export type IDToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	auth_time?: number | undefined;
 	sid?: string | undefined;
@@ -1110,7 +1050,6 @@ export type IDToken = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	updated_at?: number | undefined;
 	claims_locales?: string | undefined;
@@ -1152,7 +1091,6 @@ export type IdentityProviderRepresentation = {
 	enabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	updateProfileFirstLoginMode?: string | undefined;
 	trustEmail?: boolean | undefined;
@@ -1172,12 +1110,10 @@ export type IdentityProviderRepresentation = {
 	types?: string[] | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	updateProfileFirstLogin?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	organizationId?: string | undefined;
 };
@@ -1189,13 +1125,11 @@ export type IssuedVerifiableCredentialRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	issuedAt?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	expiresAt?: number | undefined;
 	clientId?: string | undefined;
@@ -1217,7 +1151,6 @@ export type KeyMetadataRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	providerPriority?: number | undefined;
 	kid?: string | undefined;
@@ -1230,7 +1163,6 @@ export type KeyMetadataRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	validTo?: number | undefined;
 };
@@ -1245,13 +1177,11 @@ export type KeyStoreConfig = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	keySize?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	validity?: number | undefined;
 };
@@ -1328,18 +1258,15 @@ export type UserConsentRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	createdDate?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	lastUpdatedDate?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	grantedRealmRoles?: string[] | undefined;
 };
@@ -1351,13 +1278,11 @@ export type UserVerifiableCredentialRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	createdDate?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	updatedDate?: number | undefined;
 	userAttributes?:
@@ -1399,7 +1324,6 @@ export type MemberRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	createdTimestamp?: number | undefined;
 	totp?: boolean | undefined;
@@ -1419,14 +1343,12 @@ export type MemberRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	verifiableCredentials?: UserVerifiableCredentialRepresentation[] | undefined;
 	issuedVerifiableCredentials?: IssuedVerifiableCredentialRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	applicationRoles?:
 		| {
@@ -1435,7 +1357,6 @@ export type MemberRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	socialLinks?: SocialLinkRepresentation[] | undefined;
 	groups?: string[] | undefined;
@@ -1449,7 +1370,6 @@ export type MemberRepresentation = {
 
 /**
  * @deprecated
- * @type object
  */
 export type OAuthClientRepresentation = {
 	id?: string | undefined;
@@ -1467,7 +1387,6 @@ export type OAuthClientRepresentation = {
 	registrationAccessToken?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	defaultRoles?: string[] | undefined;
 	redirectUris?: string[] | undefined;
@@ -1475,7 +1394,6 @@ export type OAuthClientRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	bearerOnly?: boolean | undefined;
@@ -1487,7 +1405,6 @@ export type OAuthClientRepresentation = {
 	authorizationServicesEnabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	directGrantsOnly?: boolean | undefined;
 	publicClient?: boolean | undefined;
@@ -1507,7 +1424,6 @@ export type OAuthClientRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
 	registeredNodes?:
@@ -1518,22 +1434,18 @@ export type OAuthClientRepresentation = {
 	protocolMappers?: ProtocolMapperRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	clientTemplate?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateConfig?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateScope?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useTemplateMappers?: boolean | undefined;
 	defaultClientScopes?: string[] | undefined;
@@ -1548,7 +1460,6 @@ export type OAuthClientRepresentation = {
 	name?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	claims?: ClaimRepresentation | undefined;
 };
@@ -1576,19 +1487,16 @@ export type OrganizationInvitationRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	sentDate?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	expiresAt?: number | undefined;
 	status?: StatusKey | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	inviteLink?: string | undefined;
 };
@@ -1659,7 +1567,6 @@ export type PublishedRealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	"tokens-not-before"?: number | undefined;
 };
@@ -1669,7 +1576,6 @@ export type RealmEventsConfigRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	eventsExpiration?: number | undefined;
 	eventsListeners?: string[] | undefined;
@@ -1687,7 +1593,6 @@ export type RolesRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	application?:
 		| {
@@ -1715,7 +1620,6 @@ export type UserRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	createdTimestamp?: number | undefined;
 	totp?: boolean | undefined;
@@ -1735,14 +1639,12 @@ export type UserRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	verifiableCredentials?: UserVerifiableCredentialRepresentation[] | undefined;
 	issuedVerifiableCredentials?: IssuedVerifiableCredentialRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	applicationRoles?:
 		| {
@@ -1751,7 +1653,6 @@ export type UserRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	socialLinks?: SocialLinkRepresentation[] | undefined;
 	groups?: string[] | undefined;
@@ -1767,7 +1668,6 @@ export type ScopeMappingRepresentation = {
 	client?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	clientTemplate?: string | undefined;
 	clientScope?: string | undefined;
@@ -1786,25 +1686,21 @@ export type UserFederationProviderRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	fullSyncPeriod?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	changedSyncPeriod?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	lastSync?: number | undefined;
 };
@@ -1830,7 +1726,6 @@ export type RequiredActionProviderRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	priority?: number | undefined;
 	config?:
@@ -1848,7 +1743,6 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	notBefore?: number | undefined;
 	defaultSignatureAlgorithm?: string | undefined;
@@ -1856,129 +1750,108 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	refreshTokenMaxReuse?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessTokenLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessTokenLifespanForImplicitFlow?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ssoSessionIdleTimeout?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ssoSessionMaxLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ssoSessionIdleTimeoutRememberMe?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	ssoSessionMaxLifespanRememberMe?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	offlineSessionIdleTimeout?: number | undefined;
 	offlineSessionMaxLifespanEnabled?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	offlineSessionMaxLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	clientSessionIdleTimeout?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	clientSessionMaxLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	clientOfflineSessionIdleTimeout?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	clientOfflineSessionMaxLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessCodeLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessCodeLifespanUserAction?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	accessCodeLifespanLogin?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	actionTokenGeneratedByAdminLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	actionTokenGeneratedByUserLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	oauth2DeviceCodeLifespan?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	oauth2DevicePollingInterval?: number | undefined;
 	enabled?: boolean | undefined;
 	sslRequired?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	passwordCredentialGrantAllowed?: boolean | undefined;
 	registrationAllowed?: boolean | undefined;
@@ -1991,12 +1864,10 @@ export type RealmRepresentation = {
 	editUsernameAllowed?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	userCacheEnabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	realmCacheEnabled?: boolean | undefined;
 	bruteForceProtected?: boolean | undefined;
@@ -2004,77 +1875,64 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxTemporaryLockouts?: number | undefined;
 	bruteForceStrategy?: BruteForceStrategyKey | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxFailureWaitSeconds?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	minimumQuickLoginWaitSeconds?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	waitIncrementSeconds?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	quickLoginCheckMilliSeconds?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxDeltaTimeSeconds?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	failureFactor?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	maxSecondaryAuthFailures?: number | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	privateKey?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	publicKey?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	certificate?: string | undefined;
 	/**
 	 * @deprecated
-	 * @type string | undefined
 	 */
 	codeSecret?: string | undefined;
 	roles?: RolesRepresentation | undefined;
 	groups?: GroupRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	defaultRoles?: string[] | undefined;
 	defaultRole?: RoleRepresentation | undefined;
@@ -2082,7 +1940,6 @@ export type RealmRepresentation = {
 	defaultGroups?: string[] | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	requiredCredentials?: string[] | undefined;
 	passwordPolicy?: string | undefined;
@@ -2091,25 +1948,21 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	otpPolicyInitialCounter?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	otpPolicyDigits?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	otpPolicyLookAheadWindow?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	otpPolicyPeriod?: number | undefined;
 	otpPolicyCodeReusable?: boolean | undefined;
@@ -2132,7 +1985,6 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	webAuthnPolicyCreateTimeout?: number | undefined;
 	webAuthnPolicyAvoidSameAuthenticatorRegister?: boolean | undefined;
@@ -2149,7 +2001,6 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	webAuthnPolicyPasswordlessCreateTimeout?: number | undefined;
 	webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister?: boolean | undefined;
@@ -2191,7 +2042,6 @@ export type RealmRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	eventsExpiration?: number | undefined;
 	eventsListeners?: string[] | undefined;
@@ -2228,17 +2078,14 @@ export type RealmRepresentation = {
 	adminPermissionsEnabled?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	social?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	updateProfileOnInitialSocialLogin?: boolean | undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	socialProviders?:
 		| {
@@ -2247,7 +2094,6 @@ export type RealmRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type object | undefined
 	 */
 	applicationScopeMappings?:
 		| {
@@ -2256,17 +2102,14 @@ export type RealmRepresentation = {
 		| undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	applications?: ApplicationRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	oauthClients?: OAuthClientRepresentation[] | undefined;
 	/**
 	 * @deprecated
-	 * @type array | undefined
 	 */
 	clientTemplates?: ClientTemplateRepresentation[] | undefined;
 	scimApiEnabled?: boolean | undefined;
@@ -2366,13 +2209,11 @@ export type UserSessionRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	start?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	lastAccess?: number | undefined;
 	rememberMe?: boolean | undefined;
@@ -2400,7 +2241,6 @@ export type WorkflowScheduleRepresentation = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	"batch-size"?: number | undefined;
 };
@@ -2411,7 +2251,6 @@ export type WorkflowStepRepresentation = {
 	/**
 	 * @description
 	 * Format: `int64`
-	 * @type integer | undefined
 	 */
 	"scheduled-at"?: number | undefined;
 	status?: StepExecutionStatusKey | undefined;
@@ -2441,7 +2280,6 @@ export type WorkflowRepresentation = {
 export type GETAdminRealmsQuery = {
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -2502,7 +2340,6 @@ export type POSTAdminRealmsResponse = POSTAdminRealmsStatus201;
 export type GETAdminRealmsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2531,7 +2368,6 @@ export type GETAdminRealmsRealmResponse = GETAdminRealmsRealmStatus200;
 export type PUTAdminRealmsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2574,7 +2410,6 @@ export type PUTAdminRealmsRealmResponse = PUTAdminRealmsRealmStatus204;
 export type DELETEAdminRealmsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2609,7 +2444,6 @@ export type DELETEAdminRealmsRealmResponse = DELETEAdminRealmsRealmStatus204;
 export type GETAdminRealmsRealmAdminEventsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2620,35 +2454,29 @@ export type GETAdminRealmsRealmAdminEventsQuery = {
 	authRealm?: string | undefined;
 	/**
 	 * @description user id
-	 * @type string | undefined
 	 */
 	authUser?: string | undefined;
 	/**
 	 * @description From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
-	 * @type string | undefined
 	 */
 	dateFrom?: string | undefined;
 	/**
 	 * @description To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
-	 * @type string | undefined
 	 */
 	dateTo?: string | undefined;
 	/**
 	 * @description The direction to sort events by (asc or desc)
-	 * @type string | undefined
 	 */
 	direction?: string | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description Maximum results size (defaults to 100)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	operationTypes?: string[] | undefined;
@@ -2683,7 +2511,6 @@ export type GETAdminRealmsRealmAdminEventsResponse = GETAdminRealmsRealmAdminEve
 export type DELETEAdminRealmsRealmAdminEventsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2712,7 +2539,6 @@ export type DELETEAdminRealmsRealmAdminEventsResponse = DELETEAdminRealmsRealmAd
 export type DELETEAdminRealmsRealmAttackDetectionBruteForceUsersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2739,7 +2565,6 @@ export type DELETEAdminRealmsRealmAttackDetectionBruteForceUsersResponse =
 export type GETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -2769,7 +2594,6 @@ export type GETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdResponse =
 export type DELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -2797,7 +2621,6 @@ export type DELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdResponse =
 export type GETAdminRealmsRealmAuthenticationAuthenticatorProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2826,7 +2649,6 @@ export type GETAdminRealmsRealmAuthenticationAuthenticatorProvidersResponse =
 export type GETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2855,7 +2677,6 @@ export type GETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersRespons
 export type POSTAdminRealmsRealmAuthenticationConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -2870,7 +2691,6 @@ export type POSTAdminRealmsRealmAuthenticationConfigBody =
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmAuthenticationConfigOptions = {
 	body?: POSTAdminRealmsRealmAuthenticationConfigBody | undefined;
@@ -2893,7 +2713,6 @@ export type POSTAdminRealmsRealmAuthenticationConfigResponse =
 export type GETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	providerId: string;
@@ -2922,12 +2741,10 @@ export type GETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdResponse
 export type GETAdminRealmsRealmAuthenticationConfigIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Configuration id
-	 * @type string
 	 */
 	id: string;
 };
@@ -2954,12 +2771,10 @@ export type GETAdminRealmsRealmAuthenticationConfigIdResponse =
 export type PUTAdminRealmsRealmAuthenticationConfigIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Configuration id
-	 * @type string
 	 */
 	id: string;
 };
@@ -2990,12 +2805,10 @@ export type PUTAdminRealmsRealmAuthenticationConfigIdResponse =
 export type DELETEAdminRealmsRealmAuthenticationConfigIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Configuration id
-	 * @type string
 	 */
 	id: string;
 };
@@ -3022,7 +2835,6 @@ export type DELETEAdminRealmsRealmAuthenticationConfigIdResponse =
 export type POSTAdminRealmsRealmAuthenticationExecutionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3053,7 +2865,6 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsResponse =
 export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	executionId: string;
@@ -3082,12 +2893,10 @@ export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdResponse =
 export type DELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Execution id
-	 * @type string
 	 */
 	executionId: string;
 };
@@ -3114,12 +2923,10 @@ export type DELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdResponse =
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Execution id
-	 * @type string
 	 */
 	executionId: string;
 };
@@ -3153,17 +2960,14 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigRespons
 export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Execution id
-	 * @type string
 	 */
 	executionId: string;
 	/**
 	 * @description Configuration id
-	 * @type string
 	 */
 	id: string;
 };
@@ -3173,7 +2977,6 @@ export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdStatus
 
 /**
  * @deprecated
- * @type object
  */
 export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdOptions = {
 	body?: never | undefined;
@@ -3195,12 +2998,10 @@ export type GETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdRespon
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorityPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Execution id
-	 * @type string
 	 */
 	executionId: string;
 };
@@ -3227,12 +3028,10 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriority
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorityPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Execution id
-	 * @type string
 	 */
 	executionId: string;
 };
@@ -3259,7 +3058,6 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriority
 export type GETAdminRealmsRealmAuthenticationFlowsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3286,7 +3084,6 @@ export type GETAdminRealmsRealmAuthenticationFlowsResponse =
 export type POSTAdminRealmsRealmAuthenticationFlowsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3320,12 +3117,10 @@ export type POSTAdminRealmsRealmAuthenticationFlowsResponse =
 export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description name of the existing authentication flow
-	 * @type string
 	 */
 	flowAlias: string;
 };
@@ -3361,12 +3156,10 @@ export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyResponse =
 export type GETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Flow alias
-	 * @type string
 	 */
 	flowAlias: string;
 };
@@ -3394,12 +3187,10 @@ export type GETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsResponse =
 export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Flow alias
-	 * @type string
 	 */
 	flowAlias: string;
 };
@@ -3433,12 +3224,10 @@ export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsResponse =
 export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of parent flow
-	 * @type string
 	 */
 	flowAlias: string;
 };
@@ -3471,12 +3260,10 @@ export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionR
 export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of parent authentication flow
-	 * @type string
 	 */
 	flowAlias: string;
 };
@@ -3512,12 +3299,10 @@ export type POSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowRespon
 export type GETAdminRealmsRealmAuthenticationFlowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Flow id
-	 * @type string
 	 */
 	id: string;
 };
@@ -3544,7 +3329,6 @@ export type GETAdminRealmsRealmAuthenticationFlowsIdResponse =
 export type PUTAdminRealmsRealmAuthenticationFlowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -3579,12 +3363,10 @@ export type PUTAdminRealmsRealmAuthenticationFlowsIdResponse =
 export type DELETEAdminRealmsRealmAuthenticationFlowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Flow id
-	 * @type string
 	 */
 	id: string;
 };
@@ -3611,7 +3393,6 @@ export type DELETEAdminRealmsRealmAuthenticationFlowsIdResponse =
 export type GETAdminRealmsRealmAuthenticationFormActionProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3640,7 +3421,6 @@ export type GETAdminRealmsRealmAuthenticationFormActionProvidersResponse =
 export type GETAdminRealmsRealmAuthenticationFormProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3669,7 +3449,6 @@ export type GETAdminRealmsRealmAuthenticationFormProvidersResponse =
 export type GETAdminRealmsRealmAuthenticationPerClientConfigDescriptionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3698,7 +3477,6 @@ export type GETAdminRealmsRealmAuthenticationPerClientConfigDescriptionResponse 
 export type POSTAdminRealmsRealmAuthenticationRegisterRequiredActionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3731,7 +3509,6 @@ export type POSTAdminRealmsRealmAuthenticationRegisterRequiredActionResponse =
 export type GETAdminRealmsRealmAuthenticationRequiredActionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -3759,12 +3536,10 @@ export type GETAdminRealmsRealmAuthenticationRequiredActionsResponse =
 export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3792,12 +3567,10 @@ export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasResponse =
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3828,12 +3601,10 @@ export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasResponse =
 export type DELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3860,12 +3631,10 @@ export type DELETEAdminRealmsRealmAuthenticationRequiredActionsAliasResponse =
 export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3893,12 +3662,10 @@ export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigResponse 
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3929,12 +3696,10 @@ export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigResponse 
 export type DELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3961,12 +3726,10 @@ export type DELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigRespon
 export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescriptionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -3994,12 +3757,10 @@ export type GETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescripti
 export type POSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -4026,12 +3787,10 @@ export type POSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityR
 export type POSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Alias of required action
-	 * @type string
 	 */
 	alias: string;
 };
@@ -4058,7 +3817,6 @@ export type POSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityR
 export type GETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4087,7 +3845,6 @@ export type GETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsResponse
 export type POSTAdminRealmsRealmClientDescriptionConverterPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4122,7 +3879,6 @@ export type POSTAdminRealmsRealmClientDescriptionConverterResponse =
 export type GETAdminRealmsRealmClientPoliciesPoliciesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4153,7 +3909,6 @@ export type GETAdminRealmsRealmClientPoliciesPoliciesResponse =
 export type PUTAdminRealmsRealmClientPoliciesPoliciesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4184,7 +3939,6 @@ export type PUTAdminRealmsRealmClientPoliciesPoliciesResponse =
 export type GETAdminRealmsRealmClientPoliciesProfilesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4215,7 +3969,6 @@ export type GETAdminRealmsRealmClientPoliciesProfilesResponse =
 export type PUTAdminRealmsRealmClientPoliciesProfilesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4246,7 +3999,6 @@ export type PUTAdminRealmsRealmClientPoliciesProfilesResponse =
 export type GETAdminRealmsRealmClientRegistrationPolicyProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4274,7 +4026,6 @@ export type GETAdminRealmsRealmClientRegistrationPolicyProvidersResponse =
 export type GETAdminRealmsRealmClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4303,7 +4054,6 @@ export type GETAdminRealmsRealmClientScopesResponse = GETAdminRealmsRealmClientS
 export type POSTAdminRealmsRealmClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4337,7 +4087,6 @@ export type POSTAdminRealmsRealmClientScopesResponse = POSTAdminRealmsRealmClien
 export type GETAdminRealmsRealmClientSessionStatsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4369,7 +4118,6 @@ export type GETAdminRealmsRealmClientSessionStatsResponse =
 export type GETAdminRealmsRealmClientTemplatesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4399,7 +4147,6 @@ export type GETAdminRealmsRealmClientTemplatesResponse =
 export type POSTAdminRealmsRealmClientTemplatesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4434,7 +4181,6 @@ export type POSTAdminRealmsRealmClientTemplatesResponse =
 export type GETAdminRealmsRealmClientTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4460,7 +4206,6 @@ export type GETAdminRealmsRealmClientTypesResponse = GETAdminRealmsRealmClientTy
 export type PUTAdminRealmsRealmClientTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4488,7 +4233,6 @@ export type PUTAdminRealmsRealmClientTypesResponse = PUTAdminRealmsRealmClientTy
 export type GETAdminRealmsRealmClientsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4496,34 +4240,29 @@ export type GETAdminRealmsRealmClientsPath = {
 export type GETAdminRealmsRealmClientsQuery = {
 	/**
 	 * @description filter by clientId
-	 * @type string | undefined
 	 */
 	clientId?: string | undefined;
 	/**
 	 * @description the first result
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description the max results to return
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	q?: string | undefined;
 	/**
 	 * @description whether this is a search query or a getClientById query
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	search?: boolean | undefined;
 	/**
 	 * @description filter clients that cannot be viewed in full by admin
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	viewableOnly?: boolean | undefined;
 };
@@ -4549,7 +4288,6 @@ export type GETAdminRealmsRealmClientsResponse = GETAdminRealmsRealmClientsStatu
 export type POSTAdminRealmsRealmClientsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4580,7 +4318,6 @@ export type POSTAdminRealmsRealmClientsResponse = POSTAdminRealmsRealmClientsSta
 export type GETAdminRealmsRealmClientsInitialAccessPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4607,7 +4344,6 @@ export type GETAdminRealmsRealmClientsInitialAccessResponse =
 export type POSTAdminRealmsRealmClientsInitialAccessPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4639,7 +4375,6 @@ export type POSTAdminRealmsRealmClientsInitialAccessResponse =
 export type DELETEAdminRealmsRealmClientsInitialAccessIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -4667,7 +4402,6 @@ export type DELETEAdminRealmsRealmClientsInitialAccessIdResponse =
 export type GETAdminRealmsRealmComponentsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4700,7 +4434,6 @@ export type GETAdminRealmsRealmComponentsResponse = GETAdminRealmsRealmComponent
 export type POSTAdminRealmsRealmComponentsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4728,7 +4461,6 @@ export type POSTAdminRealmsRealmComponentsResponse = POSTAdminRealmsRealmCompone
 export type GETAdminRealmsRealmComponentsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -4755,7 +4487,6 @@ export type GETAdminRealmsRealmComponentsIdResponse = GETAdminRealmsRealmCompone
 export type PUTAdminRealmsRealmComponentsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -4784,7 +4515,6 @@ export type PUTAdminRealmsRealmComponentsIdResponse = PUTAdminRealmsRealmCompone
 export type DELETEAdminRealmsRealmComponentsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -4812,7 +4542,6 @@ export type DELETEAdminRealmsRealmComponentsIdResponse =
 export type GETAdminRealmsRealmComponentsIdSubComponentTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	id: string;
@@ -4845,7 +4574,6 @@ export type GETAdminRealmsRealmComponentsIdSubComponentTypesResponse =
 export type GETAdminRealmsRealmCredentialRegistratorsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4875,7 +4603,6 @@ export type GETAdminRealmsRealmCredentialRegistratorsResponse =
 export type GETAdminRealmsRealmDefaultDefaultClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -4905,7 +4632,6 @@ export type GETAdminRealmsRealmDefaultDefaultClientScopesResponse =
 export type PUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -4939,7 +4665,6 @@ export type PUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdResponse =
 export type DELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -4973,7 +4698,6 @@ export type DELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdRespons
 export type GETAdminRealmsRealmDefaultGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5002,7 +4726,6 @@ export type GETAdminRealmsRealmDefaultGroupsResponse = GETAdminRealmsRealmDefaul
 export type PUTAdminRealmsRealmDefaultGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -5036,7 +4759,6 @@ export type PUTAdminRealmsRealmDefaultGroupsGroupIdResponse =
 export type DELETEAdminRealmsRealmDefaultGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -5070,7 +4792,6 @@ export type DELETEAdminRealmsRealmDefaultGroupsGroupIdResponse =
 export type GETAdminRealmsRealmDefaultOptionalClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5100,7 +4821,6 @@ export type GETAdminRealmsRealmDefaultOptionalClientScopesResponse =
 export type PUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -5134,7 +4854,6 @@ export type PUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdResponse 
 export type DELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -5168,7 +4887,6 @@ export type DELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdRespon
 export type GETAdminRealmsRealmEventsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5176,34 +4894,28 @@ export type GETAdminRealmsRealmEventsPath = {
 export type GETAdminRealmsRealmEventsQuery = {
 	/**
 	 * @description App or oauth client name
-	 * @type string | undefined
 	 */
 	client?: string | undefined;
 	/**
 	 * @description From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
-	 * @type string | undefined
 	 */
 	dateFrom?: string | undefined;
 	/**
 	 * @description To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
-	 * @type string | undefined
 	 */
 	dateTo?: string | undefined;
 	/**
 	 * @description The direction to sort events by (asc or desc)
-	 * @type string | undefined
 	 */
 	direction?: string | undefined;
 	/**
 	 * @description Paging offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description IP Address
-	 * @type string | undefined
 	 */
 	ipAddress?: string | undefined;
 	/**
@@ -5211,17 +4923,14 @@ export type GETAdminRealmsRealmEventsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description The types of events to return
-	 * @type array | undefined
 	 */
 	type?: string[] | undefined;
 	/**
 	 * @description User id
-	 * @type string | undefined
 	 */
 	user?: string | undefined;
 };
@@ -5253,7 +4962,6 @@ export type GETAdminRealmsRealmEventsResponse = GETAdminRealmsRealmEventsStatus2
 export type DELETEAdminRealmsRealmEventsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5282,7 +4990,6 @@ export type DELETEAdminRealmsRealmEventsResponse = DELETEAdminRealmsRealmEventsS
 export type GETAdminRealmsRealmEventsConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5311,7 +5018,6 @@ export type GETAdminRealmsRealmEventsConfigResponse = GETAdminRealmsRealmEventsC
 export type PUTAdminRealmsRealmEventsConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5342,12 +5048,10 @@ export type PUTAdminRealmsRealmEventsConfigResponse = PUTAdminRealmsRealmEventsC
 export type GETAdminRealmsRealmGroupByPathPathPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @pattern .*
-	 * @type string
 	 */
 	path: string;
 };
@@ -5380,7 +5084,6 @@ export type GETAdminRealmsRealmGroupByPathPathResponse =
 export type GETAdminRealmsRealmGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5388,29 +5091,24 @@ export type GETAdminRealmsRealmGroupsPath = {
 export type GETAdminRealmsRealmGroupsQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	populateHierarchy?: boolean | undefined;
 	q?: string | undefined;
@@ -5418,7 +5116,6 @@ export type GETAdminRealmsRealmGroupsQuery = {
 	/**
 	 * @description Boolean which defines whether to return the count of subgroups for each group (default: true
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -5444,7 +5141,6 @@ export type GETAdminRealmsRealmGroupsResponse = GETAdminRealmsRealmGroupsStatus2
 export type POSTAdminRealmsRealmGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5483,7 +5179,6 @@ export type POSTAdminRealmsRealmGroupsResponse =
 export type GETAdminRealmsRealmGroupsCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5492,7 +5187,6 @@ export type GETAdminRealmsRealmGroupsCountQuery = {
 	search?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	top?: boolean | undefined;
 };
@@ -5520,7 +5214,6 @@ export type GETAdminRealmsRealmGroupsCountResponse = GETAdminRealmsRealmGroupsCo
 export type POSTAdminRealmsRealmIdentityProviderImportConfigPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5555,7 +5248,6 @@ export type POSTAdminRealmsRealmIdentityProviderImportConfigResponse =
 export type GETAdminRealmsRealmIdentityProviderInstancesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5563,41 +5255,34 @@ export type GETAdminRealmsRealmIdentityProviderInstancesPath = {
 export type GETAdminRealmsRealmIdentityProviderInstancesQuery = {
 	/**
 	 * @description Boolean which defines whether brief representations are returned (default: false)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Filter by identity providers capability
-	 * @type string | undefined
 	 */
 	capability?: string | undefined;
 	/**
 	 * @description Pagination offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description Maximum results size (defaults to 100)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description Boolean which defines if only realm-level IDPs (not associated with orgs) should be returned (default: false)
-	 * @type boolean | undefined
 	 */
 	realmOnly?: boolean | undefined;
 	/**
 	 * @description Filter specific providers by name. Search can be prefix (name*), contains (*name*) or exact ("name"). Default prefixed.
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description Filter by identity providers type
-	 * @type string | undefined
 	 */
 	type?: string | undefined;
 };
@@ -5625,7 +5310,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesResponse =
 export type POSTAdminRealmsRealmIdentityProviderInstancesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -5662,7 +5346,6 @@ export type POSTAdminRealmsRealmIdentityProviderInstancesResponse =
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5693,7 +5376,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasResponse =
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5731,7 +5413,6 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasResponse =
 export type DELETEAdminRealmsRealmIdentityProviderInstancesAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5759,7 +5440,6 @@ export type DELETEAdminRealmsRealmIdentityProviderInstancesAliasResponse =
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasExportPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5768,7 +5448,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasExportPath = {
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasExportQuery = {
 	/**
 	 * @description Format to use
-	 * @type string | undefined
 	 */
 	format?: string | undefined;
 };
@@ -5795,7 +5474,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasExportResponse =
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5824,7 +5502,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissio
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5857,7 +5534,6 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissio
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5887,7 +5563,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesResponse
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasMappersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5916,7 +5591,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasMappersResponse =
 export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5948,7 +5622,6 @@ export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersResponse =
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -5978,13 +5651,11 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdResponse =
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -6015,13 +5686,11 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdResponse =
 export type DELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -6048,7 +5717,6 @@ export type DELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdRespons
 export type GETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	alias: string;
@@ -6076,7 +5744,6 @@ export type GETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysResponse 
 export type POSTAdminRealmsRealmIdentityProviderUploadCertificatePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6104,7 +5771,6 @@ export type POSTAdminRealmsRealmIdentityProviderUploadCertificateResponse =
 export type GETAdminRealmsRealmKeysPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6130,7 +5796,6 @@ export type GETAdminRealmsRealmKeysResponse = GETAdminRealmsRealmKeysStatus200;
 export type GETAdminRealmsRealmLocalizationPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6159,7 +5824,6 @@ export type GETAdminRealmsRealmLocalizationResponse = GETAdminRealmsRealmLocaliz
 export type GETAdminRealmsRealmLocalizationLocalePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	locale: string;
@@ -6168,7 +5832,6 @@ export type GETAdminRealmsRealmLocalizationLocalePath = {
 export type GETAdminRealmsRealmLocalizationLocaleQuery = {
 	/**
 	 * @deprecated
-	 * @type boolean | undefined
 	 */
 	useRealmDefaultLocaleFallback?: boolean | undefined;
 };
@@ -6200,7 +5863,6 @@ export type GETAdminRealmsRealmLocalizationLocaleResponse =
 export type POSTAdminRealmsRealmLocalizationLocalePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	locale: string;
@@ -6240,7 +5902,6 @@ export type POSTAdminRealmsRealmLocalizationLocaleResponse =
 export type DELETEAdminRealmsRealmLocalizationLocalePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	locale: string;
@@ -6274,7 +5935,6 @@ export type DELETEAdminRealmsRealmLocalizationLocaleResponse =
 export type GETAdminRealmsRealmLocalizationLocaleKeyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	key: string;
@@ -6309,7 +5969,6 @@ export type GETAdminRealmsRealmLocalizationLocaleKeyResponse =
 export type PUTAdminRealmsRealmLocalizationLocaleKeyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	key: string;
@@ -6346,7 +6005,6 @@ export type PUTAdminRealmsRealmLocalizationLocaleKeyResponse =
 export type DELETEAdminRealmsRealmLocalizationLocaleKeyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	key: string;
@@ -6381,7 +6039,6 @@ export type DELETEAdminRealmsRealmLocalizationLocaleKeyResponse =
 export type POSTAdminRealmsRealmLogoutAllPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6410,7 +6067,6 @@ export type POSTAdminRealmsRealmLogoutAllResponse = POSTAdminRealmsRealmLogoutAl
 export type GETAdminRealmsRealmOrganizationsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6419,12 +6075,10 @@ export type GETAdminRealmsRealmOrganizationsQuery = {
 	/**
 	 * @description if false, return the full representation. Otherwise, only the basic fields are returned.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Boolean which defines whether the param 'search' must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
@@ -6432,12 +6086,10 @@ export type GETAdminRealmsRealmOrganizationsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description The alias of an identity provider, to only return the organizations linked to it. Cannot be combined with 'q'
-	 * @type string | undefined
 	 */
 	identityProvider?: string | undefined;
 	/**
@@ -6445,17 +6097,14 @@ export type GETAdminRealmsRealmOrganizationsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 10
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A query to search for custom attributes, in the format 'key1:value2 key2:value2'
-	 * @type string | undefined
 	 */
 	q?: string | undefined;
 	/**
 	 * @description A String representing either an organization name or domain
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -6487,7 +6136,6 @@ export type GETAdminRealmsRealmOrganizationsResponse = GETAdminRealmsRealmOrgani
 export type POSTAdminRealmsRealmOrganizationsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6521,7 +6169,6 @@ export type POSTAdminRealmsRealmOrganizationsResponse = POSTAdminRealmsRealmOrga
 export type GETAdminRealmsRealmOrganizationsCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6529,22 +6176,18 @@ export type GETAdminRealmsRealmOrganizationsCountPath = {
 export type GETAdminRealmsRealmOrganizationsCountQuery = {
 	/**
 	 * @description Boolean which defines whether the param 'search' must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description The alias of an identity provider, to only count the organizations linked to it. Cannot be combined with 'q'
-	 * @type string | undefined
 	 */
 	identityProvider?: string | undefined;
 	/**
 	 * @description A query to search for custom attributes, in the format 'key1:value2 key2:value2'
-	 * @type string | undefined
 	 */
 	q?: string | undefined;
 	/**
 	 * @description A String representing either an organization name or domain
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -6552,7 +6195,6 @@ export type GETAdminRealmsRealmOrganizationsCountQuery = {
 /**
  * @description
  * Format: `int64`
- * @type integer
  */
 export type GETAdminRealmsRealmOrganizationsCountStatus200 = number;
 
@@ -6579,7 +6221,6 @@ export type GETAdminRealmsRealmOrganizationsCountResponse =
 export type POSTAdminRealmsRealmPartialExportPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6613,7 +6254,6 @@ export type POSTAdminRealmsRealmPartialExportResponse = POSTAdminRealmsRealmPart
 export type POSTAdminRealmsRealmPartialImportPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6647,7 +6287,6 @@ export type POSTAdminRealmsRealmPartialImportResponse = POSTAdminRealmsRealmPart
 export type POSTAdminRealmsRealmPushRevocationPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6677,7 +6316,6 @@ export type POSTAdminRealmsRealmPushRevocationResponse =
 export type GETAdminRealmsRealmRolesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6685,24 +6323,20 @@ export type GETAdminRealmsRealmRolesPath = {
 export type GETAdminRealmsRealmRolesQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @default ''
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -6731,7 +6365,6 @@ export type GETAdminRealmsRealmRolesResponse = GETAdminRealmsRealmRolesStatus200
 export type POSTAdminRealmsRealmRolesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6774,7 +6407,6 @@ export type POSTAdminRealmsRealmRolesResponse = POSTAdminRealmsRealmRolesStatus2
 export type DELETEAdminRealmsRealmSessionsSessionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	session: string;
@@ -6783,7 +6415,6 @@ export type DELETEAdminRealmsRealmSessionsSessionPath = {
 export type DELETEAdminRealmsRealmSessionsSessionQuery = {
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	isOffline?: boolean | undefined;
 };
@@ -6816,7 +6447,6 @@ export type DELETEAdminRealmsRealmSessionsSessionResponse =
 export type POSTAdminRealmsRealmTestSMTPConnectionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6833,7 +6463,6 @@ export type POSTAdminRealmsRealmTestSMTPConnectionBody =
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmTestSMTPConnectionOptions = {
 	body?: POSTAdminRealmsRealmTestSMTPConnectionBody | undefined;
@@ -6856,7 +6485,6 @@ export type POSTAdminRealmsRealmTestSMTPConnectionResponse =
 export type GETAdminRealmsRealmUsersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -6864,86 +6492,70 @@ export type GETAdminRealmsRealmUsersPath = {
 export type GETAdminRealmsRealmUsersQuery = {
 	/**
 	 * @description Boolean which defines whether brief representations are returned (default: false)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
-	 * @type string | undefined
 	 */
 	createdAfter?: string | undefined;
 	/**
 	 * @description Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
-	 * @type string | undefined
 	 */
 	createdBefore?: string | undefined;
 	/**
 	 * @description A String contained in email, or the complete email, if param "exact" is true
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description whether the email has been verified
-	 * @type boolean | undefined
 	 */
 	emailVerified?: boolean | undefined;
 	/**
 	 * @description Boolean representing if user is enabled or not
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
 	 * @description Boolean which defines whether the params "last", "first", "email" and "username" must match exactly
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description Pagination offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description A String contained in firstName, or the complete firstName, if param "exact" is true
-	 * @type string | undefined
 	 */
 	firstName?: string | undefined;
 	/**
 	 * @description The alias of an Identity Provider linked to the user
-	 * @type string | undefined
 	 */
 	idpAlias?: string | undefined;
 	/**
 	 * @description The userId at an Identity Provider linked to the user
-	 * @type string | undefined
 	 */
 	idpUserId?: string | undefined;
 	/**
 	 * @description A String contained in lastName, or the complete lastName, if param "exact" is true
-	 * @type string | undefined
 	 */
 	lastName?: string | undefined;
 	/**
 	 * @description Maximum results size (defaults to 100)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A query to search for custom attributes, in the format 'key1:value2 key2:value2'
-	 * @type string | undefined
 	 */
 	q?: string | undefined;
 	/**
 	 * @description A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description A String contained in username, or the complete username, if param "exact" is true
-	 * @type string | undefined
 	 */
 	username?: string | undefined;
 };
@@ -6972,7 +6584,6 @@ export type GETAdminRealmsRealmUsersResponse = GETAdminRealmsRealmUsersStatus200
 export type POSTAdminRealmsRealmUsersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7012,7 +6623,6 @@ export type POSTAdminRealmsRealmUsersResponse = POSTAdminRealmsRealmUsersStatus2
 export type GETAdminRealmsRealmUsersManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7042,7 +6652,6 @@ export type GETAdminRealmsRealmUsersManagementPermissionsResponse =
 export type PUTAdminRealmsRealmUsersManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7076,7 +6685,6 @@ export type PUTAdminRealmsRealmUsersManagementPermissionsResponse =
 export type GETAdminRealmsRealmUsersCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7084,67 +6692,54 @@ export type GETAdminRealmsRealmUsersCountPath = {
 export type GETAdminRealmsRealmUsersCountQuery = {
 	/**
 	 * @description Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
-	 * @type string | undefined
 	 */
 	createdAfter?: string | undefined;
 	/**
 	 * @description Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
-	 * @type string | undefined
 	 */
 	createdBefore?: string | undefined;
 	/**
 	 * @description A String contained in email, or the complete email, if param "exact" is true
-	 * @type string | undefined
 	 */
 	email?: string | undefined;
 	/**
 	 * @description whether the email has been verified
-	 * @type boolean | undefined
 	 */
 	emailVerified?: boolean | undefined;
 	/**
 	 * @description Boolean representing if user is enabled or not
-	 * @type boolean | undefined
 	 */
 	enabled?: boolean | undefined;
 	/**
 	 * @description Boolean which defines whether the params "last", "first", "email" and "username" must match exactly
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description A String contained in firstName, or the complete firstName, if param "exact" is true
-	 * @type string | undefined
 	 */
 	firstName?: string | undefined;
 	/**
 	 * @description The alias of an Identity Provider linked to the user
-	 * @type string | undefined
 	 */
 	idpAlias?: string | undefined;
 	/**
 	 * @description The userId at an Identity Provider linked to the user
-	 * @type string | undefined
 	 */
 	idpUserId?: string | undefined;
 	/**
 	 * @description A String contained in lastName, or the complete lastName, if param "exact" is true
-	 * @type string | undefined
 	 */
 	lastName?: string | undefined;
 	/**
 	 * @description A query to search for custom attributes, in the format 'key1:value2 key2:value2'
-	 * @type string | undefined
 	 */
 	q?: string | undefined;
 	/**
 	 * @description A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description A String contained in username, or the complete username, if param "exact" is true
-	 * @type string | undefined
 	 */
 	username?: string | undefined;
 };
@@ -7152,7 +6747,6 @@ export type GETAdminRealmsRealmUsersCountQuery = {
 /**
  * @description
  * Format: `int32`
- * @type integer
  */
 export type GETAdminRealmsRealmUsersCountStatus200 = number;
 
@@ -7178,7 +6772,6 @@ export type GETAdminRealmsRealmUsersCountResponse = GETAdminRealmsRealmUsersCoun
 export type GETAdminRealmsRealmUsersProfilePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7207,7 +6800,6 @@ export type GETAdminRealmsRealmUsersProfileResponse = GETAdminRealmsRealmUsersPr
 export type PUTAdminRealmsRealmUsersProfilePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7238,7 +6830,6 @@ export type PUTAdminRealmsRealmUsersProfileResponse = PUTAdminRealmsRealmUsersPr
 export type GETAdminRealmsRealmUsersProfileMetadataPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7268,7 +6859,6 @@ export type GETAdminRealmsRealmUsersProfileMetadataResponse =
 export type GETAdminRealmsRealmWorkflowsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7276,7 +6866,6 @@ export type GETAdminRealmsRealmWorkflowsPath = {
 export type GETAdminRealmsRealmWorkflowsQuery = {
 	/**
 	 * @description Boolean which defines whether the param 'search' must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
@@ -7284,7 +6873,6 @@ export type GETAdminRealmsRealmWorkflowsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -7292,12 +6880,10 @@ export type GETAdminRealmsRealmWorkflowsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 10
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A String representing the workflow name - either partial or exact
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -7326,7 +6912,6 @@ export type GETAdminRealmsRealmWorkflowsResponse = GETAdminRealmsRealmWorkflowsS
 export type POSTAdminRealmsRealmWorkflowsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7357,7 +6942,6 @@ export type POSTAdminRealmsRealmWorkflowsResponse = POSTAdminRealmsRealmWorkflow
 export type POSTAdminRealmsRealmWorkflowsMigratePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 };
@@ -7365,12 +6949,10 @@ export type POSTAdminRealmsRealmWorkflowsMigratePath = {
 export type POSTAdminRealmsRealmWorkflowsMigrateQuery = {
 	/**
 	 * @description A String representing the id of the step to migrate from
-	 * @type string | undefined
 	 */
 	from?: string | undefined;
 	/**
 	 * @description A String representing the id of the step to migrate to
-	 * @type string | undefined
 	 */
 	to?: string | undefined;
 };
@@ -7400,12 +6982,10 @@ export type POSTAdminRealmsRealmWorkflowsMigrateResponse =
 export type GETAdminRealmsRealmWorkflowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Workflow identifier
-	 * @type string
 	 */
 	id: string;
 };
@@ -7413,7 +6993,6 @@ export type GETAdminRealmsRealmWorkflowsIdPath = {
 export type GETAdminRealmsRealmWorkflowsIdQuery = {
 	/**
 	 * @description Indicates whether the workflow and step ids should be included in the representation or not - defaults to true
-	 * @type boolean | undefined
 	 */
 	includeId?: boolean | undefined;
 };
@@ -7442,12 +7021,10 @@ export type GETAdminRealmsRealmWorkflowsIdResponse = GETAdminRealmsRealmWorkflow
 export type PUTAdminRealmsRealmWorkflowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Workflow identifier
-	 * @type string
 	 */
 	id: string;
 };
@@ -7478,12 +7055,10 @@ export type PUTAdminRealmsRealmWorkflowsIdResponse = PUTAdminRealmsRealmWorkflow
 export type DELETEAdminRealmsRealmWorkflowsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Workflow identifier
-	 * @type string
 	 */
 	id: string;
 };
@@ -7509,41 +7084,36 @@ export type DELETEAdminRealmsRealmWorkflowsIdResponses = {
  */
 export type DELETEAdminRealmsRealmWorkflowsIdResponse = DELETEAdminRealmsRealmWorkflowsIdStatus204;
 
-export const POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdType = {
+export const POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeEnum = {
 	USERS: "USERS",
 	CLIENTS: "CLIENTS",
 } as const;
 
-export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeKey =
-	(typeof POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdType)[keyof typeof POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdType];
+export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeEnumKey =
+	(typeof POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeEnum)[keyof typeof POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeEnum];
 
 export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Workflow identifier
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Resource identifier
-	 * @type string
 	 */
 	resourceId: string;
 	/**
 	 * @description Resource type
-	 * @type string
 	 */
-	type: POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeKey;
+	type: POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdTypeEnumKey;
 };
 
 export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdQuery = {
 	/**
 	 * @description Optional value representing the time to schedule the first workflow step. The value is either an integer representing the seconds from now, an integer followed by 'ms' representing milliseconds from now, or an ISO-8601 date string.
-	 * @type string | undefined
 	 */
 	notBefore?: string | undefined;
 };
@@ -7570,35 +7140,31 @@ export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdResponses = {
 export type POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdResponse =
 	POSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdStatus204;
 
-export const POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdType = {
+export const POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeEnum = {
 	USERS: "USERS",
 	CLIENTS: "CLIENTS",
 } as const;
 
-export type POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeKey =
-	(typeof POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdType)[keyof typeof POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdType];
+export type POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeEnumKey =
+	(typeof POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeEnum)[keyof typeof POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeEnum];
 
 export type POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Workflow identifier
-	 * @type string
 	 */
 	id: string;
 	/**
 	 * @description Resource identifier
-	 * @type string
 	 */
 	resourceId: string;
 	/**
 	 * @description Resource type
-	 * @type string
 	 */
-	type: POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeKey;
+	type: POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdTypeEnumKey;
 };
 
 export type POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdStatus204 = void;
@@ -7626,7 +7192,6 @@ export type POSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdResponse =
 export type GETAdminRealmsRealmClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7657,7 +7222,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdResponse =
 export type PUTAdminRealmsRealmClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7698,7 +7262,6 @@ export type PUTAdminRealmsRealmClientScopesClientScopeIdResponse =
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7735,7 +7298,6 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdResponse =
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7767,7 +7329,6 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModel
 export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7796,7 +7357,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsRes
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7831,13 +7391,11 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsRe
 export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -7865,13 +7423,11 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdR
 export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -7902,13 +7458,11 @@ export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdR
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -7935,7 +7489,6 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModels
 export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersProtocolProtocolPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7965,7 +7518,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersProtocolP
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -7976,7 +7528,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsStatus200 =
 
 /**
  * @deprecated
- * @type object
  */
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsOptions = {
 	body?: never | undefined;
@@ -7998,7 +7549,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsResponse =
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8028,7 +7578,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClie
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8061,7 +7610,6 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8095,7 +7643,6 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsC
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8127,7 +7674,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClie
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8138,7 +7684,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClie
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -8170,7 +7715,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClie
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8199,7 +7743,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmRespon
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8231,7 +7774,6 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmRespo
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8263,7 +7805,6 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmRes
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8292,7 +7833,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmAvaila
 export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8302,7 +7842,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompos
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -8330,7 +7869,6 @@ export type GETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompos
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8361,7 +7899,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdResponse =
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8402,7 +7939,6 @@ export type PUTAdminRealmsRealmClientTemplatesClientScopeIdResponse =
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8439,7 +7975,6 @@ export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdResponse =
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8472,7 +8007,6 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddMo
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8501,7 +8035,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModels
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8538,13 +8071,11 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -8572,13 +8103,11 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModels
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -8609,13 +8138,11 @@ export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModels
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -8643,7 +8170,6 @@ export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersMod
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersProtocolProtocolPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8675,7 +8201,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersProtoc
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8686,7 +8211,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsStatus20
 
 /**
  * @deprecated
- * @type object
  */
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsOptions = {
 	body?: never | undefined;
@@ -8708,7 +8232,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsResponse
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8738,7 +8261,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsC
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8772,7 +8294,6 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8810,7 +8331,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsC
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		clientScopeId: string;
@@ -8843,7 +8363,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsC
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		clientScopeId: string;
@@ -8855,7 +8374,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsC
 		/**
 		 * @description if false, return roles with their attributes
 		 * @default true
-		 * @type boolean | undefined
 		 */
 		briefRepresentation?: boolean | undefined;
 	};
@@ -8887,7 +8405,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsC
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8916,7 +8433,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmRes
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8948,7 +8464,6 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmRe
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -8980,7 +8495,6 @@ export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealm
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -9009,7 +8523,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmAva
 export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientScopeId: string;
@@ -9019,7 +8532,6 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCom
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -9049,12 +8561,10 @@ export type GETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCom
 export type GETAdminRealmsRealmClientsClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9081,12 +8591,10 @@ export type GETAdminRealmsRealmClientsClientUuidResponse =
 export type PUTAdminRealmsRealmClientsClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9121,12 +8629,10 @@ export type PUTAdminRealmsRealmClientsClientUuidResponse =
 export type DELETEAdminRealmsRealmClientsClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9153,12 +8659,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidResponse =
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9186,12 +8690,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResponse =
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9222,12 +8724,10 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResponse =
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9258,12 +8758,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportRespon
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9273,14 +8771,12 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionQue
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9320,12 +8816,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionRes
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9356,12 +8850,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionRe
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluatePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9401,12 +8893,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEv
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9434,12 +8924,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPro
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSearchPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9480,12 +8968,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSea
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9495,14 +8981,12 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyQuery =
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9542,12 +9026,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyRespons
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9578,12 +9060,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyRespon
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluatePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9623,12 +9103,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvalua
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9656,12 +9134,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvide
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9701,12 +9177,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchR
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9718,7 +9192,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuery
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -9726,7 +9199,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuery
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9759,12 +9231,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceRespo
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9776,7 +9246,6 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuer
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -9784,7 +9253,6 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuer
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9826,12 +9294,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResp
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearchPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -9843,7 +9309,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearc
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -9851,7 +9316,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearc
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9894,12 +9358,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearc
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	resourceId: string;
@@ -9912,7 +9374,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -9920,7 +9381,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -9959,12 +9419,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	resourceId: string;
@@ -9977,7 +9435,6 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -9985,7 +9442,6 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -10028,12 +9484,10 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	resourceId: string;
@@ -10046,7 +9500,6 @@ export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceRe
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -10054,7 +9507,6 @@ export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceRe
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -10095,12 +9547,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		/**
 		 * @description id of client (not client-id!)
-		 * @type string
 		 */
 		clientUuid: string;
 		resourceId: string;
@@ -10114,7 +9564,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		/**
 		 * @description
 		 * Format: `int32`
-		 * @type integer | undefined
 		 */
 		first?: number | undefined;
 		matchingUri?: boolean | undefined;
@@ -10122,7 +9571,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		 * @description
 		 * Format: `int32`
 		 * @default 100
-		 * @type integer | undefined
 		 */
 		max?: number | undefined;
 		name?: string | undefined;
@@ -10160,12 +9608,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		/**
 		 * @description id of client (not client-id!)
-		 * @type string
 		 */
 		clientUuid: string;
 		resourceId: string;
@@ -10179,7 +9625,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		/**
 		 * @description
 		 * Format: `int32`
-		 * @type integer | undefined
 		 */
 		first?: number | undefined;
 		matchingUri?: boolean | undefined;
@@ -10187,7 +9632,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		 * @description
 		 * Format: `int32`
 		 * @default 100
-		 * @type integer | undefined
 		 */
 		max?: number | undefined;
 		name?: string | undefined;
@@ -10228,12 +9672,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	resourceId: string;
@@ -10246,7 +9688,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
@@ -10254,7 +9695,6 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	 * @description
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -10295,12 +9735,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10309,13 +9747,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeQuery = 
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	name?: string | undefined;
@@ -10345,12 +9781,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeResponse
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10381,12 +9815,10 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeRespons
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10425,12 +9857,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchRe
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	scopeId: string;
@@ -10462,12 +9892,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdR
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	scopeId: string;
@@ -10499,12 +9927,10 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdR
 export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	scopeId: string;
@@ -10533,12 +9959,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScope
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	scopeId: string;
@@ -10573,12 +9997,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdP
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdResourcesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	scopeId: string;
@@ -10612,12 +10034,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdR
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10645,12 +10065,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsRespo
 export type GETAdminRealmsRealmClientsClientUuidCertificatesAttrPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10679,12 +10097,10 @@ export type GETAdminRealmsRealmClientsClientUuidCertificatesAttrResponse =
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10698,7 +10114,6 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadBody =
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadBody | undefined;
@@ -10720,12 +10135,10 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadRespons
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10736,7 +10149,6 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateStatus2
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateOptions = {
 	body?: never | undefined;
@@ -10758,12 +10170,10 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateRespons
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10778,7 +10188,6 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDown
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadBody | undefined;
@@ -10800,12 +10209,10 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDown
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10816,7 +10223,6 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadStatus200
 
 /**
  * @deprecated
- * @type object
  */
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadOptions = {
 	body?: never | undefined;
@@ -10838,12 +10244,10 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadResponse 
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertificatePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	attr: string;
@@ -10872,12 +10276,10 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertifica
 export type GETAdminRealmsRealmClientsClientUuidClientSecretPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10904,12 +10306,10 @@ export type GETAdminRealmsRealmClientsClientUuidClientSecretResponse =
 export type POSTAdminRealmsRealmClientsClientUuidClientSecretPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10936,12 +10336,10 @@ export type POSTAdminRealmsRealmClientsClientUuidClientSecretResponse =
 export type GETAdminRealmsRealmClientsClientUuidClientSecretRotatedPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -10969,12 +10367,10 @@ export type GETAdminRealmsRealmClientsClientUuidClientSecretRotatedResponse =
 export type DELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11001,12 +10397,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedResponse =
 export type GETAdminRealmsRealmClientsClientUuidDefaultClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11034,12 +10428,10 @@ export type GETAdminRealmsRealmClientsClientUuidDefaultClientScopesResponse =
 export type PUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	clientScopeId: string;
@@ -11067,12 +10459,10 @@ export type PUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeId
 export type DELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	clientScopeId: string;
@@ -11100,12 +10490,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScop
 export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAccessTokenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11150,12 +10538,10 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAcc
 export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleIdTokenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11197,12 +10583,10 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleIdT
 export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSamlResponsePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11239,12 +10623,10 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSam
 export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUserinfoPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11283,12 +10665,10 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUse
 export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11324,17 +10704,14 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleC
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		/**
 		 * @description id of client (not client-id!)
-		 * @type string
 		 */
 		clientUuid: string;
 		/**
 		 * @description either realm name OR client UUID
-		 * @type string
 		 */
 		roleContainerId: string;
 	};
@@ -11376,17 +10753,14 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleC
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		/**
 		 * @description id of client (not client-id!)
-		 * @type string
 		 */
 		clientUuid: string;
 		/**
 		 * @description either realm name OR client UUID
-		 * @type string
 		 */
 		roleContainerId: string;
 	};
@@ -11427,12 +10801,10 @@ export type GETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleC
 export type GETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	providerId: string;
@@ -11460,12 +10832,10 @@ export type GETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdR
 export type GETAdminRealmsRealmClientsClientUuidManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11493,12 +10863,10 @@ export type GETAdminRealmsRealmClientsClientUuidManagementPermissionsResponse =
 export type PUTAdminRealmsRealmClientsClientUuidManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11530,12 +10898,10 @@ export type PUTAdminRealmsRealmClientsClientUuidManagementPermissionsResponse =
 export type POSTAdminRealmsRealmClientsClientUuidNodesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11571,12 +10937,10 @@ export type POSTAdminRealmsRealmClientsClientUuidNodesResponse =
 export type DELETEAdminRealmsRealmClientsClientUuidNodesNodePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	node: string;
@@ -11604,12 +10968,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidNodesNodeResponse =
 export type GETAdminRealmsRealmClientsClientUuidOfflineSessionCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11638,12 +11000,10 @@ export type GETAdminRealmsRealmClientsClientUuidOfflineSessionCountResponse =
 export type GETAdminRealmsRealmClientsClientUuidOfflineSessionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11653,7 +11013,6 @@ export type GETAdminRealmsRealmClientsClientUuidOfflineSessionsQuery = {
 	 * @description Paging offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -11661,7 +11020,6 @@ export type GETAdminRealmsRealmClientsClientUuidOfflineSessionsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -11689,12 +11047,10 @@ export type GETAdminRealmsRealmClientsClientUuidOfflineSessionsResponse =
 export type GETAdminRealmsRealmClientsClientUuidOptionalClientScopesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11722,12 +11078,10 @@ export type GETAdminRealmsRealmClientsClientUuidOptionalClientScopesResponse =
 export type PUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	clientScopeId: string;
@@ -11755,12 +11109,10 @@ export type PUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeI
 export type DELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	clientScopeId: string;
@@ -11789,12 +11141,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientSco
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11825,12 +11175,10 @@ export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsRespons
 export type GETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11858,12 +11206,10 @@ export type GETAdminRealmsRealmClientsClientUuidProtocolMappersModelsResponse =
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -11897,17 +11243,14 @@ export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsResponse =
 export type GETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -11935,17 +11278,14 @@ export type GETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdResponse 
 export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -11976,17 +11316,14 @@ export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdResponse 
 export type DELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description Mapper id
-	 * @type string
 	 */
 	id: string;
 };
@@ -12013,12 +11350,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdRespon
 export type GETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	protocol: string;
@@ -12047,12 +11382,10 @@ export type GETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolR
 export type POSTAdminRealmsRealmClientsClientUuidPushRevocationPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -12079,12 +11412,10 @@ export type POSTAdminRealmsRealmClientsClientUuidPushRevocationResponse =
 export type POSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -12112,12 +11443,10 @@ export type POSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenResponse
 export type GETAdminRealmsRealmClientsClientUuidRolesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -12125,24 +11454,20 @@ export type GETAdminRealmsRealmClientsClientUuidRolesPath = {
 export type GETAdminRealmsRealmClientsClientUuidRolesQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @default ''
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -12172,12 +11497,10 @@ export type GETAdminRealmsRealmClientsClientUuidRolesResponse =
 export type POSTAdminRealmsRealmClientsClientUuidRolesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -12221,17 +11544,14 @@ export type POSTAdminRealmsRealmClientsClientUuidRolesResponse =
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12264,17 +11584,14 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameResponse =
 export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12315,17 +11632,14 @@ export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameResponse =
 export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12361,17 +11675,14 @@ export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameResponse =
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12405,17 +11716,14 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesResponse 
 export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12452,17 +11760,14 @@ export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesResponse
 export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12500,17 +11805,14 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTa
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		/**
 		 * @description id of client (not client-id!)
-		 * @type string
 		 */
 		clientUuid: string;
 		/**
 		 * @description role's name (not id!)
-		 * @type string
 		 */
 		roleName: string;
 		targetClientUuid: string;
@@ -12549,17 +11851,14 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTa
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12593,17 +11892,14 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmResp
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description the role name.
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12612,14 +11908,12 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQuery = {
 	/**
 	 * @description If false, return a full representation of the {@code GroupRepresentation} objects.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description First result to return. Ignored if negative or {@code null}.
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -12627,7 +11921,6 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -12661,12 +11954,10 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsResponse =
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	roleName: string;
@@ -12703,12 +11994,10 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissio
 export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	roleName: string;
@@ -12749,17 +12038,14 @@ export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissio
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	/**
 	 * @description the role name.
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -12767,14 +12053,12 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPath = {
 export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQuery = {
 	/**
 	 * @description Boolean which defines whether brief representations are returned (default: false)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description first result to return. Ignored if negative or {@code null}.
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -12782,7 +12066,6 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -12815,12 +12098,10 @@ export type GETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersResponse =
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -12829,7 +12110,6 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsStatus200 = Mapping
 
 /**
  * @deprecated
- * @type object
  */
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsOptions = {
 	body?: never | undefined;
@@ -12851,12 +12131,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsResponse =
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	client: string;
@@ -12885,12 +12163,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientRespon
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	client: string;
@@ -12922,12 +12198,10 @@ export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientRespo
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	client: string;
@@ -12959,12 +12233,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientRes
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	client: string;
@@ -12993,12 +12265,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvaila
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 	client: string;
@@ -13008,7 +12278,6 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompos
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -13036,12 +12305,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompos
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13068,12 +12335,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmResponse =
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13104,12 +12369,10 @@ export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmResponse =
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13140,12 +12403,10 @@ export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmResponse =
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13173,12 +12434,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailableRespo
 export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13187,7 +12446,6 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositeQuery
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -13215,12 +12473,10 @@ export type GETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositeRespo
 export type GETAdminRealmsRealmClientsClientUuidServiceAccountUserPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13247,12 +12503,10 @@ export type GETAdminRealmsRealmClientsClientUuidServiceAccountUserResponse =
 export type GETAdminRealmsRealmClientsClientUuidSessionCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13281,12 +12535,10 @@ export type GETAdminRealmsRealmClientsClientUuidSessionCountResponse =
 export type GETAdminRealmsRealmClientsClientUuidTestNodesAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13313,12 +12565,10 @@ export type GETAdminRealmsRealmClientsClientUuidTestNodesAvailableResponse =
 export type GETAdminRealmsRealmClientsClientUuidUserSessionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of client (not client-id!)
-	 * @type string
 	 */
 	clientUuid: string;
 };
@@ -13328,7 +12578,6 @@ export type GETAdminRealmsRealmClientsClientUuidUserSessionsQuery = {
 	 * @description Paging offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -13336,7 +12585,6 @@ export type GETAdminRealmsRealmClientsClientUuidUserSessionsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -13363,7 +12611,6 @@ export type GETAdminRealmsRealmClientsClientUuidUserSessionsResponse =
 export type GETAdminRealmsRealmGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13390,7 +12637,6 @@ export type GETAdminRealmsRealmGroupsGroupIdResponse = GETAdminRealmsRealmGroups
 export type PUTAdminRealmsRealmGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13425,7 +12671,6 @@ export type PUTAdminRealmsRealmGroupsGroupIdResponse = PUTAdminRealmsRealmGroups
 export type DELETEAdminRealmsRealmGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13453,7 +12698,6 @@ export type DELETEAdminRealmsRealmGroupsGroupIdResponse =
 export type GETAdminRealmsRealmGroupsGroupIdChildrenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13463,12 +12707,10 @@ export type GETAdminRealmsRealmGroupsGroupIdChildrenQuery = {
 	/**
 	 * @description Boolean which defines whether brief groups representations are returned or not (default: false)
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Boolean which defines whether the params "search" must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
@@ -13476,7 +12718,6 @@ export type GETAdminRealmsRealmGroupsGroupIdChildrenQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -13484,18 +12725,15 @@ export type GETAdminRealmsRealmGroupsGroupIdChildrenQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 10
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A String representing either an exact group name or a partial name, defaults to prefix search.
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description Boolean which defines whether to return the count of subgroups for each subgroup of this group (default: true)
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -13522,7 +12760,6 @@ export type GETAdminRealmsRealmGroupsGroupIdChildrenResponse =
 export type POSTAdminRealmsRealmGroupsGroupIdChildrenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13562,7 +12799,6 @@ export type POSTAdminRealmsRealmGroupsGroupIdChildrenResponse =
 export type GETAdminRealmsRealmGroupsGroupIdManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13591,7 +12827,6 @@ export type GETAdminRealmsRealmGroupsGroupIdManagementPermissionsResponse =
 export type PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13624,7 +12859,6 @@ export type PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsResponse =
 export type GETAdminRealmsRealmGroupsGroupIdMembersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13633,21 +12867,18 @@ export type GETAdminRealmsRealmGroupsGroupIdMembersPath = {
 export type GETAdminRealmsRealmGroupsGroupIdMembersQuery = {
 	/**
 	 * @description Only return basic information (only guaranteed to return id, username, created, first and last name, email, enabled state, email verification state, federation link, and access. Note that it means that namely user attributes, required actions, and not before are not returned.)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Pagination offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description Maximum results size (defaults to 100)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -13674,7 +12905,6 @@ export type GETAdminRealmsRealmGroupsGroupIdMembersResponse =
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13705,13 +12935,11 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsResponse =
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -13739,13 +12967,11 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdResponse 
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -13776,13 +13002,11 @@ export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdResponse
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -13813,13 +13037,11 @@ export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdRespon
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -13847,13 +13069,11 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailable
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -13862,7 +13082,6 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdComposite
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -13890,7 +13109,6 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdComposite
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13921,7 +13139,6 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmResponse =
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -13965,7 +13182,6 @@ export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmResponse =
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -14009,7 +13225,6 @@ export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmResponse =
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -14041,7 +13256,6 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailableResponse =
 export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	groupId: string;
@@ -14051,7 +13265,6 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositeQuery = {
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -14082,12 +13295,10 @@ export type GETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositeResponse =
 export type GETAdminRealmsRealmIdentityProviderProvidersProviderIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description The provider id to get the factory
-	 * @type string
 	 */
 	providerId: string;
 };
@@ -14114,7 +13325,6 @@ export type GETAdminRealmsRealmIdentityProviderProvidersProviderIdResponse =
 export type GETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	memberId: string;
@@ -14124,7 +13334,6 @@ export type GETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsQuery = 
 	/**
 	 * @description if false, return the full representation. Otherwise, only the basic fields are returned.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -14158,7 +13367,6 @@ export type GETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsResponse
 export type GETAdminRealmsRealmOrganizationsOrgIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14189,7 +13397,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdResponse =
 export type PUTAdminRealmsRealmOrganizationsOrgIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14228,7 +13435,6 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdResponse =
 export type DELETEAdminRealmsRealmOrganizationsOrgIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14262,7 +13468,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14271,36 +13476,30 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsPath = {
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	populateHierarchy?: boolean | undefined;
 	q?: string | undefined;
 	search?: string | undefined;
 	/**
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -14330,7 +13529,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14376,13 +13574,11 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
 	/**
 	 * @pattern .*
-	 * @type string
 	 */
 	path: string;
 };
@@ -14391,13 +13587,11 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathQuery = {
 	/**
 	 * @description Whether to return a brief representation (default: true)
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Whether to return the count of subgroups (default: false)
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -14431,7 +13625,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14442,7 +13635,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdQuery = {
 	/**
 	 * @description Whether to return the count of subgroups (default: false)
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -14472,7 +13664,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdResponse =
 export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14514,7 +13705,6 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdResponse =
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14549,7 +13739,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14559,7 +13748,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPath = {
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuery = {
 	/**
 	 * @description Boolean which defines whether the params "search" must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
@@ -14567,7 +13755,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -14575,17 +13762,14 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 10
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A String representing either an exact group name or a partial name
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description Whether to return the count of subgroups (default: false)
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -14616,7 +13800,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14665,7 +13848,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenResponse 
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14675,21 +13857,18 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPath = {
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersQuery = {
 	/**
 	 * @description Only return basic information (only guaranteed to return id, username, created, first and last name, email, enabled state, email verification state, federation link, and access. Note that it means that namely user attributes, required actions, and not before are not returned.)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Pagination offset
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description Maximum results size (defaults to 100)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -14720,7 +13899,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersResponse =
 export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14762,7 +13940,6 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdRespo
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14801,7 +13978,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdRe
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -14834,14 +14010,12 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRespon
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -14870,14 +14044,12 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClient
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -14913,14 +14085,12 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
 	groupId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -14957,14 +14127,12 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClient
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		orgId: string;
 		groupId: string;
 		/**
 		 * @description client id (not clientId!)
-		 * @type string
 		 */
 		clientId: string;
 	};
@@ -14995,14 +14163,12 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClient
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		orgId: string;
 		groupId: string;
 		/**
 		 * @description client id (not clientId!)
-		 * @type string
 		 */
 		clientId: string;
 	};
@@ -15012,7 +14178,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClient
 		/**
 		 * @description if false, return roles with their attributes
 		 * @default true
-		 * @type boolean | undefined
 		 */
 		briefRepresentation?: boolean | undefined;
 	};
@@ -15044,7 +14209,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClient
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15077,7 +14241,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmR
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15122,7 +14285,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15171,7 +14333,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRea
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15206,7 +14367,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmA
 export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15217,7 +14377,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmC
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -15252,7 +14411,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmC
 export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15284,7 +14442,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15300,7 +14457,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersStatus409 = u
 
 /**
  * @description Payload should contain only id or alias of the identity provider to be associated with the organization (id or alias with or without quotes). Surrounding whitespace characters will be trimmed.
- * @type string
  */
 export type POSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersBody = string;
 
@@ -15327,7 +14483,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15365,7 +14520,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasResponse 
 export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15407,7 +14561,6 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasResponse 
 export type DELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15445,13 +14598,11 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasRespon
 export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
 	/**
 	 * @description The alias of the identity provider
-	 * @type string
 	 */
 	alias: string;
 };
@@ -15460,43 +14611,36 @@ export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQue
 	/**
 	 * @description If true, return brief representation; otherwise return full representation
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description If true, perform exact match on the search parameter
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
 	 * @description The position of the first result (pagination offset)
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description The maximum number of results to return
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description A query to search for group attributes, in the format 'key1:value1 key2:value2'
-	 * @type string | undefined
 	 */
 	q?: string | undefined;
 	/**
 	 * @description A string to search for in group names
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 	/**
 	 * @description If true, include subgroups count in the response
 	 * @default false
-	 * @type boolean | undefined
 	 */
 	subGroupsCount?: boolean | undefined;
 };
@@ -15530,7 +14674,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsRes
 export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15541,7 +14684,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	firstName?: string | undefined;
@@ -15549,7 +14691,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	search?: string | undefined;
@@ -15582,7 +14723,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15618,7 +14758,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsIdResponse =
 export type DELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15653,7 +14792,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15688,7 +14826,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15698,12 +14835,10 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersQuery = {
 	/**
 	 * @description Boolean to return either a brief or a full user representation. If not specified, the brief representation is returned by default.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description Boolean which defines whether the param 'search' must match exactly or not
-	 * @type boolean | undefined
 	 */
 	exact?: boolean | undefined;
 	/**
@@ -15711,7 +14846,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 0
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -15719,17 +14853,14 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 10
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	/**
 	 * @description The membership type
-	 * @type string | undefined
 	 */
 	membershipType?: string | undefined;
 	/**
 	 * @description A String representing either a member's username, e-mail, first name, or last name.
-	 * @type string | undefined
 	 */
 	search?: string | undefined;
 };
@@ -15759,7 +14890,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15775,7 +14905,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersStatus409 = unknown;
 
 /**
  * @description Payload should contain only id of the user to be added to the organization (UUID with or without quotes). Surrounding whitespace characters will be trimmed.
- * @type string
  */
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersBody = string;
 
@@ -15802,7 +14931,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15811,7 +14939,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountPath = {
 /**
  * @description
  * Format: `int64`
- * @type integer
  */
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountStatus200 = number;
 
@@ -15838,7 +14965,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountResponse =
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15881,7 +15007,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserRespo
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15890,7 +15015,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPath = {
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserQuery = {
 	/**
 	 * @description Client id
-	 * @type string | undefined
 	 */
 	client_id?: string | undefined;
 };
@@ -15937,7 +15061,6 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -15972,7 +15095,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdResponse =
 export type DELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -16007,7 +15129,6 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdResponse =
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -16017,19 +15138,16 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsPath = {
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	search?: string | undefined;
@@ -16064,7 +15182,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsResponse =
 export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -16106,7 +15223,6 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeRe
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	orgId: string;
@@ -16117,7 +15233,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsQue
 	/**
 	 * @description if false, return the full representation. Otherwise, only the basic fields are returned.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -16151,12 +15266,10 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsRes
 export type GETAdminRealmsRealmRolesByIdRoleIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of role
-	 * @type string
 	 */
 	roleId: string;
 };
@@ -16186,12 +15299,10 @@ export type GETAdminRealmsRealmRolesByIdRoleIdResponse =
 export type PUTAdminRealmsRealmRolesByIdRoleIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of role
-	 * @type string
 	 */
 	roleId: string;
 };
@@ -16226,12 +15337,10 @@ export type PUTAdminRealmsRealmRolesByIdRoleIdResponse =
 export type DELETEAdminRealmsRealmRolesByIdRoleIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description id of role
-	 * @type string
 	 */
 	roleId: string;
 };
@@ -16264,7 +15373,6 @@ export type DELETEAdminRealmsRealmRolesByIdRoleIdResponse =
 export type GETAdminRealmsRealmRolesByIdRoleIdCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleId: string;
@@ -16274,13 +15382,11 @@ export type GETAdminRealmsRealmRolesByIdRoleIdCompositesQuery = {
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	search?: string | undefined;
@@ -16311,7 +15417,6 @@ export type GETAdminRealmsRealmRolesByIdRoleIdCompositesResponse =
 export type POSTAdminRealmsRealmRolesByIdRoleIdCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleId: string;
@@ -16344,12 +15449,10 @@ export type POSTAdminRealmsRealmRolesByIdRoleIdCompositesResponse =
 export type DELETEAdminRealmsRealmRolesByIdRoleIdCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Role id
-	 * @type string
 	 */
 	roleId: string;
 };
@@ -16381,7 +15484,6 @@ export type DELETEAdminRealmsRealmRolesByIdRoleIdCompositesResponse =
 export type GETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	clientUuid: string;
@@ -16417,7 +15519,6 @@ export type GETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidRespons
 export type GETAdminRealmsRealmRolesByIdRoleIdCompositesRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleId: string;
@@ -16448,7 +15549,6 @@ export type GETAdminRealmsRealmRolesByIdRoleIdCompositesRealmResponse =
 export type GETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleId: string;
@@ -16480,7 +15580,6 @@ export type GETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsResponse =
 export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleId: string;
@@ -16516,12 +15615,10 @@ export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsResponse =
 export type GETAdminRealmsRealmRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16553,12 +15650,10 @@ export type GETAdminRealmsRealmRolesRoleNameResponse = GETAdminRealmsRealmRolesR
 export type PUTAdminRealmsRealmRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16598,12 +15693,10 @@ export type PUTAdminRealmsRealmRolesRoleNameResponse = PUTAdminRealmsRealmRolesR
 export type DELETEAdminRealmsRealmRolesRoleNamePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16639,12 +15732,10 @@ export type DELETEAdminRealmsRealmRolesRoleNameResponse =
 export type GETAdminRealmsRealmRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16677,12 +15768,10 @@ export type GETAdminRealmsRealmRolesRoleNameCompositesResponse =
 export type POSTAdminRealmsRealmRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16717,12 +15806,10 @@ export type POSTAdminRealmsRealmRolesRoleNameCompositesResponse =
 export type DELETEAdminRealmsRealmRolesRoleNameCompositesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16757,12 +15844,10 @@ export type DELETEAdminRealmsRealmRolesRoleNameCompositesResponse =
 export type GETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 	targetClientUuid: string;
@@ -16797,12 +15882,10 @@ export type GETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidRes
 export type GETAdminRealmsRealmRolesRoleNameCompositesRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description role's name (not id!)
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16835,12 +15918,10 @@ export type GETAdminRealmsRealmRolesRoleNameCompositesRealmResponse =
 export type GETAdminRealmsRealmRolesRoleNameGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description the role name.
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16849,14 +15930,12 @@ export type GETAdminRealmsRealmRolesRoleNameGroupsQuery = {
 	/**
 	 * @description If false, return a full representation of the {@code GroupRepresentation} objects.
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description First result to return. Ignored if negative or {@code null}.
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -16864,7 +15943,6 @@ export type GETAdminRealmsRealmRolesRoleNameGroupsQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -16897,7 +15975,6 @@ export type GETAdminRealmsRealmRolesRoleNameGroupsResponse =
 export type GETAdminRealmsRealmRolesRoleNameManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleName: string;
@@ -16932,7 +16009,6 @@ export type GETAdminRealmsRealmRolesRoleNameManagementPermissionsResponse =
 export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	roleName: string;
@@ -16971,12 +16047,10 @@ export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsResponse =
 export type GETAdminRealmsRealmRolesRoleNameUsersPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description the role name.
-	 * @type string
 	 */
 	roleName: string;
 };
@@ -16984,14 +16058,12 @@ export type GETAdminRealmsRealmRolesRoleNameUsersPath = {
 export type GETAdminRealmsRealmRolesRoleNameUsersQuery = {
 	/**
 	 * @description Boolean which defines whether brief representations are returned (default: false)
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description first result to return. Ignored if negative or {@code null}.
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
@@ -16999,7 +16071,6 @@ export type GETAdminRealmsRealmRolesRoleNameUsersQuery = {
 	 *
 	 * Format: `int32`
 	 * @default 100
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 };
@@ -17032,7 +16103,6 @@ export type GETAdminRealmsRealmRolesRoleNameUsersResponse =
 export type GETAdminRealmsRealmUsersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17041,7 +16111,6 @@ export type GETAdminRealmsRealmUsersUserIdPath = {
 export type GETAdminRealmsRealmUsersUserIdQuery = {
 	/**
 	 * @description Indicates if the user profile metadata should be added to the response
-	 * @type boolean | undefined
 	 */
 	userProfileMetadata?: boolean | undefined;
 };
@@ -17070,7 +16139,6 @@ export type GETAdminRealmsRealmUsersUserIdResponse = GETAdminRealmsRealmUsersUse
 export type PUTAdminRealmsRealmUsersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17111,7 +16179,6 @@ export type PUTAdminRealmsRealmUsersUserIdResponse = PUTAdminRealmsRealmUsersUse
 export type DELETEAdminRealmsRealmUsersUserIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17144,7 +16211,6 @@ export type DELETEAdminRealmsRealmUsersUserIdResponse = DELETEAdminRealmsRealmUs
 export type GETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17175,7 +16241,6 @@ export type GETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesRe
 export type GETAdminRealmsRealmUsersUserIdConsentsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17208,13 +16273,11 @@ export type GETAdminRealmsRealmUsersUserIdConsentsResponse =
 export type DELETEAdminRealmsRealmUsersUserIdConsentsClientPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description Client id
-	 * @type string
 	 */
 	client: string;
 };
@@ -17247,7 +16310,6 @@ export type DELETEAdminRealmsRealmUsersUserIdConsentsClientResponse =
 export type GETAdminRealmsRealmUsersUserIdCredentialsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17278,7 +16340,6 @@ export type GETAdminRealmsRealmUsersUserIdCredentialsResponse =
 export type DELETEAdminRealmsRealmUsersUserIdCredentialsCredentialIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17314,18 +16375,15 @@ export type POSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPr
 	{
 		/**
 		 * @description realm name (not id!)
-		 * @type string
 		 */
 		realm: string;
 		userId: string;
 		/**
 		 * @description The credential to move
-		 * @type string
 		 */
 		credentialId: string;
 		/**
 		 * @description The credential that will be the previous element in the list. If set to null, the moved credential will be the first element in the list.
-		 * @type string
 		 */
 		newPreviousCredentialId: string;
 	};
@@ -17363,13 +16421,11 @@ export type POSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPr
 export type POSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description The credential to move
-	 * @type string
 	 */
 	credentialId: string;
 };
@@ -17402,7 +16458,6 @@ export type POSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstRes
 export type PUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17439,7 +16494,6 @@ export type PUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelRespon
 export type PUTAdminRealmsRealmUsersUserIdDisableCredentialTypesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17472,7 +16526,6 @@ export type PUTAdminRealmsRealmUsersUserIdDisableCredentialTypesResponse =
 export type PUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17481,19 +16534,16 @@ export type PUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPath = {
 export type PUTAdminRealmsRealmUsersUserIdExecuteActionsEmailQuery = {
 	/**
 	 * @description Client id
-	 * @type string | undefined
 	 */
 	client_id?: string | undefined;
 	/**
 	 * @description Number of seconds after which the generated token expires
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	lifespan?: number | undefined;
 	/**
 	 * @description Redirect uri
-	 * @type string | undefined
 	 */
 	redirect_uri?: string | undefined;
 };
@@ -17534,7 +16584,6 @@ export type PUTAdminRealmsRealmUsersUserIdExecuteActionsEmailResponse =
 export type GETAdminRealmsRealmUsersUserIdFederatedIdentityPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17566,13 +16615,11 @@ export type GETAdminRealmsRealmUsersUserIdFederatedIdentityResponse =
 export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description Social login provider id
-	 * @type string
 	 */
 	provider: string;
 };
@@ -17609,13 +16656,11 @@ export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderResponse =
 export type DELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description Social login provider id
-	 * @type string
 	 */
 	provider: string;
 };
@@ -17648,7 +16693,6 @@ export type DELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderResponse =
 export type GETAdminRealmsRealmUsersUserIdGroupsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17657,19 +16701,16 @@ export type GETAdminRealmsRealmUsersUserIdGroupsPath = {
 export type GETAdminRealmsRealmUsersUserIdGroupsQuery = {
 	/**
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	first?: number | undefined;
 	/**
 	 * @description
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	max?: number | undefined;
 	search?: string | undefined;
@@ -17700,7 +16741,6 @@ export type GETAdminRealmsRealmUsersUserIdGroupsResponse =
 export type GETAdminRealmsRealmUsersUserIdGroupsCountPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17737,7 +16777,6 @@ export type GETAdminRealmsRealmUsersUserIdGroupsCountResponse =
 export type PUTAdminRealmsRealmUsersUserIdGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17772,7 +16811,6 @@ export type PUTAdminRealmsRealmUsersUserIdGroupsGroupIdResponse =
 export type DELETEAdminRealmsRealmUsersUserIdGroupsGroupIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17813,7 +16851,6 @@ export type DELETEAdminRealmsRealmUsersUserIdGroupsGroupIdResponse =
 export type POSTAdminRealmsRealmUsersUserIdImpersonationPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17849,7 +16886,6 @@ export type POSTAdminRealmsRealmUsersUserIdImpersonationResponse =
 export type POSTAdminRealmsRealmUsersUserIdLogoutPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17880,7 +16916,6 @@ export type POSTAdminRealmsRealmUsersUserIdLogoutResponse =
 export type GETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17916,7 +16951,6 @@ export type GETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidResponse =
 export type PUTAdminRealmsRealmUsersUserIdResetPasswordPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17955,7 +16989,6 @@ export type PUTAdminRealmsRealmUsersUserIdResetPasswordResponse =
 export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -17964,12 +16997,10 @@ export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailPath = {
 export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailQuery = {
 	/**
 	 * @description client id
-	 * @type string | undefined
 	 */
 	client_id?: string | undefined;
 	/**
 	 * @description redirect uri
-	 * @type string | undefined
 	 */
 	redirect_uri?: string | undefined;
 };
@@ -17986,7 +17017,6 @@ export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailStatus500 = unknown;
 
 /**
  * @deprecated
- * @type object
  */
 export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailOptions = {
 	body?: never | undefined;
@@ -18012,7 +17042,6 @@ export type PUTAdminRealmsRealmUsersUserIdResetPasswordEmailResponse =
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18043,13 +17072,11 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsResponse =
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -18077,13 +17104,11 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdResponse =
 export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -18114,13 +17139,11 @@ export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdResponse =
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -18151,13 +17174,11 @@ export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdResponse
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -18185,13 +17206,11 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailableRe
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
 	/**
 	 * @description client id (not clientId!)
-	 * @type string
 	 */
 	clientId: string;
 };
@@ -18200,7 +17219,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeQu
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -18228,7 +17246,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeRe
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18259,7 +17276,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmResponse =
 export type POSTAdminRealmsRealmUsersUserIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18301,7 +17317,6 @@ export type POSTAdminRealmsRealmUsersUserIdRoleMappingsRealmResponse =
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18345,7 +17360,6 @@ export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmResponse =
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailablePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18377,7 +17391,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailableResponse =
 export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositePath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18387,7 +17400,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositeQuery = {
 	/**
 	 * @description if false, return roles with their attributes
 	 * @default true
-	 * @type boolean | undefined
 	 */
 	briefRepresentation?: boolean | undefined;
 };
@@ -18418,7 +17430,6 @@ export type GETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositeResponse =
 export type PUTAdminRealmsRealmUsersUserIdSendVerifyEmailPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18427,19 +17438,16 @@ export type PUTAdminRealmsRealmUsersUserIdSendVerifyEmailPath = {
 export type PUTAdminRealmsRealmUsersUserIdSendVerifyEmailQuery = {
 	/**
 	 * @description Client id
-	 * @type string | undefined
 	 */
 	client_id?: string | undefined;
 	/**
 	 * @description Number of seconds after which the generated token expires
 	 *
 	 * Format: `int32`
-	 * @type integer | undefined
 	 */
 	lifespan?: number | undefined;
 	/**
 	 * @description Redirect uri
-	 * @type string | undefined
 	 */
 	redirect_uri?: string | undefined;
 };
@@ -18475,7 +17483,6 @@ export type PUTAdminRealmsRealmUsersUserIdSendVerifyEmailResponse =
 export type GETAdminRealmsRealmUsersUserIdSessionsPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18506,7 +17513,6 @@ export type GETAdminRealmsRealmUsersUserIdSessionsResponse =
 export type GETAdminRealmsRealmUsersUserIdUnmanagedAttributesPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	userId: string;
@@ -18539,12 +17545,10 @@ export type GETAdminRealmsRealmUsersUserIdUnmanagedAttributesResponse =
 export type GETAdminRealmsRealmWorkflowsScheduledResourceIdPath = {
 	/**
 	 * @description realm name (not id!)
-	 * @type string
 	 */
 	realm: string;
 	/**
 	 * @description Identifier of the resource associated with the scheduled workflows
-	 * @type string
 	 */
 	resourceId: string;
 };
