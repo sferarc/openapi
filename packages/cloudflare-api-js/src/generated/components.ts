@@ -1169,6 +1169,12 @@ import type {
 	AigConfigCreateModelAliasPath,
 	AigConfigCreateModelAliasResponse,
 	AigConfigCreateModelAliasStatus400,
+	AigConfigCreatePolicyBody,
+	AigConfigCreatePolicyPath,
+	AigConfigCreatePolicyResponse,
+	AigConfigCreatePolicyStatus400,
+	AigConfigCreatePolicyStatus403,
+	AigConfigCreatePolicyStatus404,
 	AigConfigCreateProvidersBody,
 	AigConfigCreateProvidersPath,
 	AigConfigCreateProvidersResponse,
@@ -1202,9 +1208,17 @@ import type {
 	AigConfigDeleteModelAliasPath,
 	AigConfigDeleteModelAliasResponse,
 	AigConfigDeleteModelAliasStatus400,
+	AigConfigDeletePolicyPath,
+	AigConfigDeletePolicyResponse,
+	AigConfigDeletePolicyStatus404,
 	AigConfigDeleteProvidersPath,
 	AigConfigDeleteProvidersResponse,
 	AigConfigDeleteProvidersStatus404,
+	AigConfigEditPolicyBody,
+	AigConfigEditPolicyPath,
+	AigConfigEditPolicyResponse,
+	AigConfigEditPolicyStatus400,
+	AigConfigEditPolicyStatus404,
 	AigConfigFetchAccountProviderCostPath,
 	AigConfigFetchAccountProviderCostResponse,
 	AigConfigFetchAccountProviderCostStatus404,
@@ -1252,6 +1266,15 @@ import type {
 	AigConfigGetModelAliasPath,
 	AigConfigGetModelAliasResponse,
 	AigConfigGetModelAliasStatus400,
+	AigConfigGetPolicyPath,
+	AigConfigGetPolicyResponse,
+	AigConfigGetPolicyStatus404,
+	AigConfigGetPolicyUsagePath,
+	AigConfigGetPolicyUsageQuery,
+	AigConfigGetPolicyUsageResponse,
+	AigConfigGetPolicyUsageStatus400,
+	AigConfigGetPolicyUsageStatus403,
+	AigConfigGetPolicyUsageStatus404,
 	AigConfigListAccountProviderCostPath,
 	AigConfigListAccountProviderCostQuery,
 	AigConfigListAccountProviderCostResponse,
@@ -1300,6 +1323,11 @@ import type {
 	AigConfigListModelAliasesQuery,
 	AigConfigListModelAliasesResponse,
 	AigConfigListModelAliasesStatus400,
+	AigConfigListPoliciesPath,
+	AigConfigListPoliciesQuery,
+	AigConfigListPoliciesResponse,
+	AigConfigListPoliciesStatus400,
+	AigConfigListPoliciesStatus404,
 	AigConfigListProvidersPath,
 	AigConfigListProvidersQuery,
 	AigConfigListProvidersResponse,
@@ -2320,6 +2348,7 @@ import type {
 	BrapiGetCrawlResultQuery,
 	BrapiGetCrawlResultResponse,
 	BrapiGetCrawlResultStatus400,
+	BrapiGetCrawlResultStatus404,
 	BrapiGetCrawlResultStatus500,
 	BrapiGetDevtoolsJsonActivatePath,
 	BrapiGetDevtoolsJsonActivateResponse,
@@ -2377,6 +2406,7 @@ import type {
 	BrapiPostAccessibilityTreeQuery,
 	BrapiPostAccessibilityTreeResponse,
 	BrapiPostAccessibilityTreeStatus400,
+	BrapiPostAccessibilityTreeStatus413,
 	BrapiPostAccessibilityTreeStatus422,
 	BrapiPostAccessibilityTreeStatus429,
 	BrapiPostAccessibilityTreeStatus500,
@@ -2385,6 +2415,7 @@ import type {
 	BrapiPostContentQuery,
 	BrapiPostContentResponse,
 	BrapiPostContentStatus400,
+	BrapiPostContentStatus413,
 	BrapiPostContentStatus422,
 	BrapiPostContentStatus429,
 	BrapiPostContentStatus500,
@@ -2393,24 +2424,28 @@ import type {
 	BrapiPostCrawlQuery,
 	BrapiPostCrawlResponse,
 	BrapiPostCrawlStatus400,
+	BrapiPostCrawlStatus413,
 	BrapiPostCrawlStatus429,
 	BrapiPostCrawlStatus500,
 	BrapiPostDevtoolsAcquireBody,
 	BrapiPostDevtoolsAcquirePath,
 	BrapiPostDevtoolsAcquireQuery,
 	BrapiPostDevtoolsAcquireResponse,
+	BrapiPostDevtoolsAcquireStatus413,
 	BrapiPostDevtoolsAcquireStatus429,
 	BrapiPostDevtoolsLiveViewBody,
 	BrapiPostDevtoolsLiveViewPath,
 	BrapiPostDevtoolsLiveViewResponse,
 	BrapiPostDevtoolsLiveViewStatus400,
 	BrapiPostDevtoolsLiveViewStatus404,
+	BrapiPostDevtoolsLiveViewStatus413,
 	BrapiPostDevtoolsLiveViewStatus500,
 	BrapiPostJsonBody,
 	BrapiPostJsonPath,
 	BrapiPostJsonQuery,
 	BrapiPostJsonResponse,
 	BrapiPostJsonStatus400,
+	BrapiPostJsonStatus413,
 	BrapiPostJsonStatus422,
 	BrapiPostJsonStatus429,
 	BrapiPostJsonStatus500,
@@ -2419,6 +2454,7 @@ import type {
 	BrapiPostLinksQuery,
 	BrapiPostLinksResponse,
 	BrapiPostLinksStatus400,
+	BrapiPostLinksStatus413,
 	BrapiPostLinksStatus422,
 	BrapiPostLinksStatus429,
 	BrapiPostLinksStatus500,
@@ -2427,6 +2463,7 @@ import type {
 	BrapiPostMarkdownQuery,
 	BrapiPostMarkdownResponse,
 	BrapiPostMarkdownStatus400,
+	BrapiPostMarkdownStatus413,
 	BrapiPostMarkdownStatus422,
 	BrapiPostMarkdownStatus429,
 	BrapiPostMarkdownStatus500,
@@ -2435,6 +2472,7 @@ import type {
 	BrapiPostPdfQuery,
 	BrapiPostPdfResponse,
 	BrapiPostPdfStatus400,
+	BrapiPostPdfStatus413,
 	BrapiPostPdfStatus422,
 	BrapiPostPdfStatus429,
 	BrapiPostPdfStatus500,
@@ -2443,6 +2481,7 @@ import type {
 	BrapiPostScrapeQuery,
 	BrapiPostScrapeResponse,
 	BrapiPostScrapeStatus400,
+	BrapiPostScrapeStatus413,
 	BrapiPostScrapeStatus422,
 	BrapiPostScrapeStatus429,
 	BrapiPostScrapeStatus500,
@@ -2451,6 +2490,7 @@ import type {
 	BrapiPostScreenshotQuery,
 	BrapiPostScreenshotResponse,
 	BrapiPostScreenshotStatus400,
+	BrapiPostScreenshotStatus413,
 	BrapiPostScreenshotStatus422,
 	BrapiPostScreenshotStatus429,
 	BrapiPostScreenshotStatus500,
@@ -2482,6 +2522,7 @@ import type {
 	BrapiPostSnapshotQuery,
 	BrapiPostSnapshotResponse,
 	BrapiPostSnapshotStatus400,
+	BrapiPostSnapshotStatus413,
 	BrapiPostSnapshotStatus422,
 	BrapiPostSnapshotStatus429,
 	BrapiPostSnapshotStatus500,
@@ -4273,6 +4314,15 @@ import type {
 	DeleteSecurityTxtPath,
 	DeleteSecurityTxtResponse,
 	DeleteSecurityTxtStatus400,
+	DeleteSnapshotPath,
+	DeleteSnapshotQuery,
+	DeleteSnapshotResponse,
+	DeleteSnapshotStatus400,
+	DeleteSnapshotStatus401,
+	DeleteSnapshotStatus403,
+	DeleteSnapshotStatus404,
+	DeleteSnapshotStatus409,
+	DeleteSnapshotStatus500,
 	DeleteSsoConnectorPath,
 	DeleteSsoConnectorResponse,
 	DeleteSsoConnectorStatus400,
@@ -7562,6 +7612,14 @@ import type {
 	GetSlotStatus400,
 	GetSlotStatus404,
 	GetSlotStatus500,
+	GetSnapshotPath,
+	GetSnapshotQuery,
+	GetSnapshotResponse,
+	GetSnapshotStatus400,
+	GetSnapshotStatus401,
+	GetSnapshotStatus403,
+	GetSnapshotStatus404,
+	GetSnapshotStatus500,
 	GetSsoConnectorPath,
 	GetSsoConnectorResponse,
 	GetSsoConnectorStatus400,
@@ -8528,6 +8586,14 @@ import type {
 	ListSlotsResponse,
 	ListSlotsStatus400,
 	ListSlotsStatus500,
+	ListSnapshotsPath,
+	ListSnapshotsQuery,
+	ListSnapshotsResponse,
+	ListSnapshotsStatus400,
+	ListSnapshotsStatus401,
+	ListSnapshotsStatus403,
+	ListSnapshotsStatus500,
+	ListSnapshotsStatus503,
 	ListSubmittedAbuseReportEmailsPath,
 	ListSubmittedAbuseReportEmailsQuery,
 	ListSubmittedAbuseReportEmailsResponse,
@@ -12596,6 +12662,9 @@ import type {
 	RssArticleMarkReadPath,
 	RssArticleMarkReadResponse,
 	RssArticleMarkReadStatus400,
+	RssArticleProcessingGetPath,
+	RssArticleProcessingGetResponse,
+	RssArticleProcessingGetStatus400,
 	RssArticleRelevanceAggregatePath,
 	RssArticleRelevanceAggregateQuery,
 	RssArticleRelevanceAggregateResponse,
@@ -38685,6 +38754,282 @@ export async function aigConfigUpdateModelAlias(
 }
 
 /**
+ * @summary List policies
+ * @description Lists the policies on a gateway, oldest first.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies
+ */
+export async function aigConfigListPolicies(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AigConfigListPoliciesPath;
+		queryParams?: Partial<AigConfigListPoliciesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigListPoliciesResponse,
+		ErrorWrapper<AigConfigListPoliciesStatus400 | AigConfigListPoliciesStatus404>,
+		null,
+		Record<string, string>,
+		Partial<AigConfigListPoliciesQuery>,
+		AigConfigListPoliciesPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a policy
+ * @description Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies
+ */
+export async function aigConfigCreatePolicy(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigCreatePolicyPath;
+		body?: AigConfigCreatePolicyBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigCreatePolicyResponse,
+		ErrorWrapper<
+			| AigConfigCreatePolicyStatus400
+			| AigConfigCreatePolicyStatus403
+			| AigConfigCreatePolicyStatus404
+		>,
+		AigConfigCreatePolicyBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigCreatePolicyPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a policy
+ * @description Deletes a policy from a gateway.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}
+ */
+export async function aigConfigDeletePolicy(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AigConfigDeletePolicyPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigDeletePolicyResponse,
+		ErrorWrapper<AigConfigDeletePolicyStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigDeletePolicyPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/${encodeURIComponent(String(pathParams.id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a policy
+ * @description Retrieves a policy on a gateway.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}
+ */
+export async function aigConfigGetPolicy(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AigConfigGetPolicyPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigGetPolicyResponse,
+		ErrorWrapper<AigConfigGetPolicyStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigGetPolicyPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/${encodeURIComponent(String(pathParams.id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Edit a policy
+ * @description Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}
+ */
+export async function aigConfigEditPolicy(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigEditPolicyPath;
+		body?: AigConfigEditPolicyBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigEditPolicyResponse,
+		ErrorWrapper<AigConfigEditPolicyStatus400 | AigConfigEditPolicyStatus404>,
+		AigConfigEditPolicyBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigEditPolicyPath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/${encodeURIComponent(String(pathParams.id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get policy usage
+ * @description Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}/usage
+ */
+export async function aigConfigGetPolicyUsage(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AigConfigGetPolicyUsagePath;
+		queryParams?: Partial<AigConfigGetPolicyUsageQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigGetPolicyUsageResponse,
+		ErrorWrapper<
+			| AigConfigGetPolicyUsageStatus400
+			| AigConfigGetPolicyUsageStatus403
+			| AigConfigGetPolicyUsageStatus404
+		>,
+		null,
+		Record<string, string>,
+		Partial<AigConfigGetPolicyUsageQuery>,
+		AigConfigGetPolicyUsagePath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/${encodeURIComponent(String(pathParams.id))}/usage`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List provider keys
  * @description Lists the provider keys stored for an AI Gateway. Responses show a masked preview of each key, never the key itself.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs
@@ -49620,6 +49965,7 @@ export async function brapiPostAccessibilityTree(
 		BrapiPostAccessibilityTreeResponse,
 		ErrorWrapper<
 			| BrapiPostAccessibilityTreeStatus400
+			| BrapiPostAccessibilityTreeStatus413
 			| BrapiPostAccessibilityTreeStatus422
 			| BrapiPostAccessibilityTreeStatus429
 			| BrapiPostAccessibilityTreeStatus500
@@ -49667,6 +50013,7 @@ export async function brapiPostContent(
 		BrapiPostContentResponse,
 		ErrorWrapper<
 			| BrapiPostContentStatus400
+			| BrapiPostContentStatus413
 			| BrapiPostContentStatus422
 			| BrapiPostContentStatus429
 			| BrapiPostContentStatus500
@@ -49712,7 +50059,12 @@ export async function brapiPostCrawl(
 	}
 	const data = await request<
 		BrapiPostCrawlResponse,
-		ErrorWrapper<BrapiPostCrawlStatus400 | BrapiPostCrawlStatus429 | BrapiPostCrawlStatus500>,
+		ErrorWrapper<
+			| BrapiPostCrawlStatus400
+			| BrapiPostCrawlStatus413
+			| BrapiPostCrawlStatus429
+			| BrapiPostCrawlStatus500
+		>,
 		BrapiPostCrawlBody,
 		Record<string, string>,
 		Partial<BrapiPostCrawlQuery>,
@@ -49800,7 +50152,9 @@ export async function brapiGetCrawlResult(
 	}
 	const data = await request<
 		BrapiGetCrawlResultResponse,
-		ErrorWrapper<BrapiGetCrawlResultStatus400 | BrapiGetCrawlResultStatus500>,
+		ErrorWrapper<
+			BrapiGetCrawlResultStatus400 | BrapiGetCrawlResultStatus404 | BrapiGetCrawlResultStatus500
+		>,
 		null,
 		Record<string, string>,
 		Partial<BrapiGetCrawlResultQuery>,
@@ -49841,7 +50195,7 @@ export async function brapiPostDevtoolsAcquire(
 	}
 	const data = await request<
 		BrapiPostDevtoolsAcquireResponse,
-		ErrorWrapper<BrapiPostDevtoolsAcquireStatus429>,
+		ErrorWrapper<BrapiPostDevtoolsAcquireStatus413 | BrapiPostDevtoolsAcquireStatus429>,
 		BrapiPostDevtoolsAcquireBody,
 		Record<string, string>,
 		Partial<BrapiPostDevtoolsAcquireQuery>,
@@ -50281,6 +50635,7 @@ export async function brapiPostDevtoolsLiveView(
 		ErrorWrapper<
 			| BrapiPostDevtoolsLiveViewStatus400
 			| BrapiPostDevtoolsLiveViewStatus404
+			| BrapiPostDevtoolsLiveViewStatus413
 			| BrapiPostDevtoolsLiveViewStatus500
 		>,
 		BrapiPostDevtoolsLiveViewBody,
@@ -50404,6 +50759,7 @@ export async function brapiPostJson(
 		BrapiPostJsonResponse,
 		ErrorWrapper<
 			| BrapiPostJsonStatus400
+			| BrapiPostJsonStatus413
 			| BrapiPostJsonStatus422
 			| BrapiPostJsonStatus429
 			| BrapiPostJsonStatus500
@@ -50451,6 +50807,7 @@ export async function brapiPostLinks(
 		BrapiPostLinksResponse,
 		ErrorWrapper<
 			| BrapiPostLinksStatus400
+			| BrapiPostLinksStatus413
 			| BrapiPostLinksStatus422
 			| BrapiPostLinksStatus429
 			| BrapiPostLinksStatus500
@@ -50498,6 +50855,7 @@ export async function brapiPostMarkdown(
 		BrapiPostMarkdownResponse,
 		ErrorWrapper<
 			| BrapiPostMarkdownStatus400
+			| BrapiPostMarkdownStatus413
 			| BrapiPostMarkdownStatus422
 			| BrapiPostMarkdownStatus429
 			| BrapiPostMarkdownStatus500
@@ -50544,7 +50902,11 @@ export async function brapiPostPdf(
 	const data = await request<
 		BrapiPostPdfResponse,
 		ErrorWrapper<
-			BrapiPostPdfStatus400 | BrapiPostPdfStatus422 | BrapiPostPdfStatus429 | BrapiPostPdfStatus500
+			| BrapiPostPdfStatus400
+			| BrapiPostPdfStatus413
+			| BrapiPostPdfStatus422
+			| BrapiPostPdfStatus429
+			| BrapiPostPdfStatus500
 		>,
 		BrapiPostPdfBody,
 		Record<string, string>,
@@ -50674,6 +51036,7 @@ export async function brapiPostScrape(
 		BrapiPostScrapeResponse,
 		ErrorWrapper<
 			| BrapiPostScrapeStatus400
+			| BrapiPostScrapeStatus413
 			| BrapiPostScrapeStatus422
 			| BrapiPostScrapeStatus429
 			| BrapiPostScrapeStatus500
@@ -50721,6 +51084,7 @@ export async function brapiPostScreenshot(
 		BrapiPostScreenshotResponse,
 		ErrorWrapper<
 			| BrapiPostScreenshotStatus400
+			| BrapiPostScreenshotStatus413
 			| BrapiPostScreenshotStatus422
 			| BrapiPostScreenshotStatus429
 			| BrapiPostScreenshotStatus500
@@ -50846,7 +51210,7 @@ export async function brapiPostScriptSessionExecute(
 
 /**
  * @summary Capture multiple page formats.
- * @description Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+ * @description Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
  * @link /accounts/{accountId}/browser-rendering/snapshot
  */
 export async function brapiPostSnapshot(
@@ -50871,6 +51235,7 @@ export async function brapiPostSnapshot(
 		BrapiPostSnapshotResponse,
 		ErrorWrapper<
 			| BrapiPostSnapshotStatus400
+			| BrapiPostSnapshotStatus413
 			| BrapiPostSnapshotStatus422
 			| BrapiPostSnapshotStatus429
 			| BrapiPostSnapshotStatus500
@@ -54396,7 +54761,7 @@ export async function getLegacyCategoryRead(
 
 /**
  * @summary Update an event category (legacy)
- * @description Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+ * @description Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
  * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/events/categories/{categoryId}
  */
@@ -54440,7 +54805,7 @@ export async function patchLegacyCategoryUpdate(
 
 /**
  * @summary Update an event category (legacy)
- * @description Legacy. Use `threat-intel events categories update` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+ * @description Legacy. Use `threat-intel events categories edit` (`POST /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
  * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/events/categories/{categoryId}
  */
@@ -57672,7 +58037,7 @@ export async function getLegacyTagCategoryDetail(
 
 /**
  * @summary Update a tag category (legacy)
- * @description Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
+ * @description Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
  * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/events/tags/categories/{categoryUuid}
  */
@@ -58224,7 +58589,7 @@ export async function patchEventUpdateBulk(
 
 /**
  * @summary Delete events (legacy)
- * @description Legacy. Use `threat-intel events delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
+ * @description Legacy. Use `threat-intel events bulk-delete` (`DELETE /events/datasets/{dataset_id}/events`) instead. Available through 2026-11-28.
  * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/events/{datasetId}/delete
  */
@@ -62274,8 +62639,9 @@ export async function getTotalQueries(
 }
 
 /**
- * @summary Get URL scan information
- * @description Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
+ * @summary [Deprecated] Get URL scan information
+ * @description DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
+ * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/info
  */
 export async function getBrandProtectionUrlInfo(
@@ -62313,8 +62679,9 @@ export async function getBrandProtectionUrlInfo(
 }
 
 /**
- * @summary Submit a URL for scanning
- * @description Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+ * @summary [Deprecated] Submit a URL for scanning
+ * @description DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+ * @deprecated
  * @link /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/submit
  */
 export async function postBrandProtectionUrlSubmit(
@@ -65228,7 +65595,7 @@ export async function rssArticleSeverityAggregate(
 
 /**
  * @summary Get Threat Signals article
- * @description Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.
+ * @description Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.
  * @link /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}
  */
 export async function rssArticleGet(
@@ -65345,6 +65712,46 @@ export async function rssArticleContentGet(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/threat-signals/articles/${encodeURIComponent(String(pathParams.articleId))}/content`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Threat Signals article processing
+ * @description Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps.
+ * @link /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/processing
+ */
+export async function rssArticleProcessingGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RssArticleProcessingGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.articleId == null || String(pathParams.articleId) === "") {
+		throw new Error(`Missing required path parameter: articleId`);
+	}
+	const data = await request<
+		RssArticleProcessingGetResponse,
+		ErrorWrapper<RssArticleProcessingGetStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RssArticleProcessingGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/threat-signals/articles/${encodeURIComponent(String(pathParams.articleId))}/processing`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -67925,6 +68332,154 @@ export async function generateImageRegistryCredentials(
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/containers/registries/${encodeURIComponent(String(pathParams.domain))}/credentials`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List snapshots
+ * @description Lists the account's snapshots in a managed registry, by application and newest
+ * first within each. A new snapshot can take up to a minute to appear, and a
+ * deleted one to disappear.
+ * @link /accounts/{accountId}/containers/snapshots
+ */
+export async function listSnapshots(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListSnapshotsPath;
+		queryParams?: Partial<ListSnapshotsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ListSnapshotsResponse,
+		ErrorWrapper<
+			| ListSnapshotsStatus400
+			| ListSnapshotsStatus401
+			| ListSnapshotsStatus403
+			| ListSnapshotsStatus500
+			| ListSnapshotsStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListSnapshotsQuery>,
+		ListSnapshotsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/containers/snapshots`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a snapshot
+ * @description Deletes a snapshot and its data from the managed registry it was saved in.
+ * A snapshot can't be deleted while other snapshots are built on it, or while
+ * a container lazy loads it.
+ * @link /accounts/{accountId}/containers/snapshots/{snapshotId}
+ */
+export async function deleteSnapshot(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: DeleteSnapshotPath;
+		queryParams?: Partial<DeleteSnapshotQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.snapshotId == null || String(pathParams.snapshotId) === "") {
+		throw new Error(`Missing required path parameter: snapshotId`);
+	}
+	const data = await request<
+		DeleteSnapshotResponse,
+		ErrorWrapper<
+			| DeleteSnapshotStatus400
+			| DeleteSnapshotStatus401
+			| DeleteSnapshotStatus403
+			| DeleteSnapshotStatus404
+			| DeleteSnapshotStatus409
+			| DeleteSnapshotStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<DeleteSnapshotQuery>,
+		DeleteSnapshotPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/containers/snapshots/${encodeURIComponent(String(pathParams.snapshotId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a snapshot
+ * @description Returns a snapshot from the managed registry it was saved in.
+ * @link /accounts/{accountId}/containers/snapshots/{snapshotId}
+ */
+export async function getSnapshot(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetSnapshotPath;
+		queryParams?: Partial<GetSnapshotQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.snapshotId == null || String(pathParams.snapshotId) === "") {
+		throw new Error(`Missing required path parameter: snapshotId`);
+	}
+	const data = await request<
+		GetSnapshotResponse,
+		ErrorWrapper<
+			| GetSnapshotStatus400
+			| GetSnapshotStatus401
+			| GetSnapshotStatus403
+			| GetSnapshotStatus404
+			| GetSnapshotStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetSnapshotQuery>,
+		GetSnapshotPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/containers/snapshots/${encodeURIComponent(String(pathParams.snapshotId))}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -105488,7 +106043,7 @@ export async function listAccountVulnerabilityDiscoveryScans(
 
 /**
  * @summary Create scan
- * @description Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted.
+ * @description Submits repository intent for operator review. This endpoint does not immediately start execution. Worker-imported repositories must be ready; explicit repository host scopes must be authorized and explicit branch selections must exist before the request is persisted. A request without `telemetry_window` is fixed to the 24 hours before it is accepted; the response, idempotent replays, and later reads return that window, and review timing never moves it.
  * @link /accounts/{accountId}/managed-defense/vulnerability-discovery/scans
  */
 export async function createAccountVulnerabilityDiscoveryScan(
@@ -119272,11 +119827,7 @@ export async function registrarDomainRegistrationList(
  *   real-time availability and pricing.
  * ### Supported extensions
  * This API supports programmatic registration for all extensions supported by
- * the dashboard experience, with the following exceptions:
- * `giving`, `mom`, `inc`, `lol`, `sh`, `link`, `cc`, `new`
- * Cloudflare Registrar supports 400+ extensions in the dashboard. Extensions
- * listed above can be registered at
- * `https://dash.cloudflare.com/{account_id}/domains/registrations`.
+ * the dashboard experience.
  * ### Express mode
  * The only required field is `domain_name`. If `contacts` is omitted, the system
  * uses the account's default address book entry as the registrant. If no default
@@ -167751,6 +168302,10 @@ export async function zoneCacheSettingsGetAegisSetting(
 /**
  * @summary Change aegis setting
  * @description Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses.
+ * Send a `value` with every request:
+ * - `enabled: false` turns Aegis off and removes its `pool_id`, whatever else the request sets.
+ * - A `pool_id` sets the pool, which must belong to your account. Send `enabled: true` with it. Currently a `pool_id` without `enabled` also turns Aegis on while it's off, but don't rely on that: it may be rejected in the future.
+ * - A request without `pool_id` is rejected unless it sends `enabled: false` to turn Aegis off.
  * @link /zones/{zoneId}/settings/aegis
  */
 export async function zoneCacheSettingsChangeAegisSetting(
@@ -181681,6 +182236,14 @@ export const operationsByPath = {
 		aigConfigGetModelAlias,
 	"PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}":
 		aigConfigUpdateModelAlias,
+	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies": aigConfigListPolicies,
+	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies": aigConfigCreatePolicy,
+	"DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}":
+		aigConfigDeletePolicy,
+	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}": aigConfigGetPolicy,
+	"PATCH /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}": aigConfigEditPolicy,
+	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}/usage":
+		aigConfigGetPolicyUsage,
 	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs":
 		aigConfigListProviders,
 	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs":
@@ -182590,6 +183153,8 @@ export const operationsByPath = {
 		rssArticleMarkRead,
 	"GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/content":
 		rssArticleContentGet,
+	"GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/processing":
+		rssArticleProcessingGet,
 	"POST /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/reprocess":
 		rssArticleReprocess,
 	"GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/skills":
@@ -182669,6 +183234,9 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/containers/registries/{domain}": deleteImageRegistry,
 	"POST /accounts/{accountId}/containers/registries/{domain}/credentials":
 		generateImageRegistryCredentials,
+	"GET /accounts/{accountId}/containers/snapshots": listSnapshots,
+	"DELETE /accounts/{accountId}/containers/snapshots/{snapshotId}": deleteSnapshot,
+	"GET /accounts/{accountId}/containers/snapshots/{snapshotId}": getSnapshot,
 	"GET /accounts/{accountId}/containers/usage": getUsage,
 	"GET /accounts/{accountId}/custom_csrs": customCsrsForAnAccountListCustomCsrs,
 	"POST /accounts/{accountId}/custom_csrs": customCsrsForAnAccountCreateCustomCsr,
@@ -187481,6 +188049,14 @@ export const operationsByTag = {
 		aigConfigGetModelAlias,
 		aigConfigUpdateModelAlias,
 	},
+	aiGatewayPolicies: {
+		aigConfigListPolicies,
+		aigConfigCreatePolicy,
+		aigConfigDeletePolicy,
+		aigConfigGetPolicy,
+		aigConfigEditPolicy,
+		aigConfigGetPolicyUsage,
+	},
 	aiGatewayProviderConfigs: {
 		aigConfigListProviders,
 		aigConfigCreateProviders,
@@ -188253,6 +188829,7 @@ export const operationsByTag = {
 		rssArticleGet,
 		rssArticleMarkRead,
 		rssArticleContentGet,
+		rssArticleProcessingGet,
 		rssArticleReprocess,
 		rssArticleCustomSkillsList,
 		rssArticleSkillOutputGet,
@@ -188347,6 +188924,11 @@ export const operationsByTag = {
 		createImageRegistry,
 		deleteImageRegistry,
 		generateImageRegistryCredentials,
+	},
+	snapshots: {
+		listSnapshots,
+		deleteSnapshot,
+		getSnapshot,
 	},
 	customCsrsForAnAccount: {
 		customCsrsForAnAccountListCustomCsrs,
@@ -192787,6 +193369,12 @@ export const tagDictionary = {
 		DELETE: ["aigConfigDeleteModelAlias"],
 		PUT: ["aigConfigUpdateModelAlias"],
 	},
+	aiGatewayPolicies: {
+		GET: ["aigConfigListPolicies", "aigConfigGetPolicy", "aigConfigGetPolicyUsage"],
+		POST: ["aigConfigCreatePolicy"],
+		DELETE: ["aigConfigDeletePolicy"],
+		PATCH: ["aigConfigEditPolicy"],
+	},
 	aiGatewayProviderConfigs: {
 		GET: ["aigConfigListProviders", "aigConfigFetchProviders"],
 		POST: ["aigConfigCreateProviders", "aigConfigTestProviders"],
@@ -193569,6 +194157,7 @@ export const tagDictionary = {
 			"rssArticleSeverityAggregate",
 			"rssArticleGet",
 			"rssArticleContentGet",
+			"rssArticleProcessingGet",
 			"rssArticleCustomSkillsList",
 			"rssArticleSkillOutputGet",
 			"rssFeedCategoryList",
@@ -193658,6 +194247,10 @@ export const tagDictionary = {
 		GET: ["listImageRegistries"],
 		POST: ["createImageRegistry", "generateImageRegistryCredentials"],
 		DELETE: ["deleteImageRegistry"],
+	},
+	snapshots: {
+		GET: ["listSnapshots", "getSnapshot"],
+		DELETE: ["deleteSnapshot"],
 	},
 	customCsrsForAnAccount: {
 		GET: [

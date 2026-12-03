@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3962 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -136,8 +136,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operatio
 | `client.api.brandProtection.getTakedownLetterGet` | `GET /accounts/{accountId}/cloudforce-one/v2/brand-protection/takedown-notices/{noticeId}/letters/{letterId}` | Get takedown letter |
 | `client.api.brandProtection.getTakedownLetterPdfGet` | `GET /accounts/{accountId}/cloudforce-one/v2/brand-protection/takedown-notices/{noticeId}/letters/{letterId}/pdf` | Download takedown letter PDF |
 | `client.api.brandProtection.getTotalQueries` | `GET /accounts/{accountId}/cloudforce-one/v2/brand-protection/total-queries` | Get total query count |
-| `client.api.brandProtection.getBrandProtectionUrlInfo` | `GET /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/info` | Get URL scan information |
-| `client.api.brandProtection.postBrandProtectionUrlSubmit` | `POST /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/submit` | Submit a URL for scanning |
+| `client.api.brandProtection.getBrandProtectionUrlInfo` | `GET /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/info` | [Deprecated] Get URL scan information |
+| `client.api.brandProtection.postBrandProtectionUrlSubmit` | `POST /accounts/{accountId}/cloudforce-one/v2/brand-protection/url/submit` | [Deprecated] Submit a URL for scanning |
 
 ## cloudflareIps
 
@@ -1407,6 +1407,17 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operatio
 | `client.api.aiGatewayModelAliases.aigConfigGetModelAlias` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}` | Get a model alias |
 | `client.api.aiGatewayModelAliases.aigConfigUpdateModelAlias` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/model_aliases/{id}` | Update a model alias |
 
+## aiGatewayPolicies
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.aiGatewayPolicies.aigConfigListPolicies` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies` | List policies |
+| `client.api.aiGatewayPolicies.aigConfigCreatePolicy` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies` | Create a policy |
+| `client.api.aiGatewayPolicies.aigConfigDeletePolicy` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Delete a policy |
+| `client.api.aiGatewayPolicies.aigConfigGetPolicy` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Get a policy |
+| `client.api.aiGatewayPolicies.aigConfigEditPolicy` | `PATCH /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Edit a policy |
+| `client.api.aiGatewayPolicies.aigConfigGetPolicyUsage` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}/usage` | Get policy usage |
+
 ## aiGatewayProviderConfigs
 
 | Call | Request | Summary |
@@ -2449,6 +2460,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operatio
 | `client.api.threatSignals.rssArticleGet` | `GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}` | Get Threat Signals article |
 | `client.api.threatSignals.rssArticleMarkRead` | `PATCH /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}` | Update Threat Signals article read status |
 | `client.api.threatSignals.rssArticleContentGet` | `GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/content` | Get Threat Signals article content |
+| `client.api.threatSignals.rssArticleProcessingGet` | `GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/processing` | Get Threat Signals article processing |
 | `client.api.threatSignals.rssArticleReprocess` | `POST /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/reprocess` | Reprocess a Threat Signals article |
 | `client.api.threatSignals.rssArticleCustomSkillsList` | `GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/skills` | List Threat Signals article custom skills |
 | `client.api.threatSignals.rssArticleSkillOutputGet` | `GET /accounts/{accountId}/cloudforce-one/v2/threat-signals/articles/{articleId}/skills/{skillId}/output` | Get Threat Signals article skill output |
@@ -2573,6 +2585,14 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3952 operatio
 | `client.api.imageRegistries.createImageRegistry` | `POST /accounts/{accountId}/containers/registries` | Configure a private external image registry |
 | `client.api.imageRegistries.deleteImageRegistry` | `DELETE /accounts/{accountId}/containers/registries/{domain}` | Delete a registry from the account |
 | `client.api.imageRegistries.generateImageRegistryCredentials` | `POST /accounts/{accountId}/containers/registries/{domain}/credentials` | Generate a JWT to interact with the specified image registry. |
+
+## snapshots
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.snapshots.listSnapshots` | `GET /accounts/{accountId}/containers/snapshots` | List snapshots |
+| `client.api.snapshots.deleteSnapshot` | `DELETE /accounts/{accountId}/containers/snapshots/{snapshotId}` | Delete a snapshot |
+| `client.api.snapshots.getSnapshot` | `GET /accounts/{accountId}/containers/snapshots/{snapshotId}` | Get a snapshot |
 
 ## customCsrsForAnAccount
 

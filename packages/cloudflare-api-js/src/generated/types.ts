@@ -4958,6 +4958,18 @@ export type AccessEndUserDestinations = (AccessEndUserPublicDestination | Access
  */
 export type AccessOauthConfiguration = {
   /**
+   * @description Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+   *
+   */
+  device_authorization?: {
+    /**
+     * @description Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+     *
+     * @default false
+     */
+    enabled?: boolean | undefined;
+  } | undefined;
+  /**
    * @description Settings for OAuth dynamic client registration.
    */
   dynamic_client_registration?: {
@@ -25498,6 +25510,29 @@ export type CcCustomerImageRegistry = {
   public_key?: string | undefined;
 }
 
+/**
+ * @description The ID of a snapshot.
+ * @minLength 1
+ * @maxLength 128
+ * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+ */
+export type CcSnapshotID = string
+
+export type CcDeletedSnapshot = {
+  /**
+   * @description The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.
+   * @minimum 0
+   */
+  bytes_reclaimed: number;
+  /**
+   * @description The ID of a snapshot.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+   */
+  id: CcSnapshotID;
+}
+
 export const ccImageRegistryPermissions = {
   pull: 'pull',
   push: 'push',
@@ -25521,6 +25556,62 @@ export type CcImageRegistryCredentialsConfiguration = {
   permissions?: CcImageRegistryPermissionsKey[] | undefined;
 }
 
+export const ccSnapshotSnapshotTypeEnum = {
+  rootfs: 'rootfs',
+  directory: 'directory',
+} as const;
+
+export type CcSnapshotSnapshotTypeEnumKey = (typeof ccSnapshotSnapshotTypeEnum)[keyof typeof ccSnapshotSnapshotTypeEnum]
+
+export type CcSnapshot = {
+  /**
+   * @description An Application ID represents an identifier of an application.
+   */
+  application_id: CcApplicationID;
+  /**
+   * @description The size of the snapshot's own data, without its parents.
+   * @minimum 0
+   */
+  blob_size_bytes: number;
+  /**
+   * @description When the snapshot was created, to the second.
+   * @example 2021-04-01T12:32:41.488Z
+   */
+  created_at: CcISO8601Timestamp;
+  /**
+   * @description The directory a directory snapshot is of. Null for a rootfs snapshot.
+   */
+  dir_id: string | null;
+  /**
+   * @description The ID of a snapshot.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+   */
+  id: CcSnapshotID;
+  /**
+   * @description The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot.
+   */
+  image_digest: string | null;
+  /**
+   * @description The image a rootfs snapshot was taken from. Null for a directory snapshot.
+   */
+  image_ref: string | null;
+  /**
+   * @description The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain.
+   */
+  parent_snapshot_id: string | null;
+  /**
+   * @description A snapshot of a container's root filesystem, or of one of its directories.
+   */
+  snapshot_type: CcSnapshotSnapshotTypeEnumKey;
+}
+
+/**
+ * @description A page of snapshots.
+ */
+export type CcListSnapshots = CcSnapshot[]
+
 export type CcMessages = {
   /**
    * @minimum 1000
@@ -25542,6 +25633,14 @@ export type CcPrepareContainerImageRequestBody = {
    */
   image: CcImage;
 }
+
+export const ccSnapshotRegistryJurisdiction = {
+  eu: 'eu',
+  fedramp: 'fedramp',
+  us: 'us',
+} as const;
+
+export type CcSnapshotRegistryJurisdictionKey = (typeof ccSnapshotRegistryJurisdiction)[keyof typeof ccSnapshotRegistryJurisdiction]
 
 export type CcV4BaseErrorResponse = {
   /**
@@ -55712,6 +55811,17 @@ export type ListsApiResponseCommonFailure = {
  */
 export type ListsOperationId = string
 
+/**
+ * @description Identifies the asynchronous operation started by a list items request.
+ */
+export type ListsAsyncOperation = {
+  /**
+   * @description The unique operation ID of the asynchronous action.
+   * @example 4da8780eeb215e6cb7f48dd981c4ea02
+   */
+  readonly operation_id: ListsOperationId;
+}
+
 export const listsBulkOperationPendingOrRunningStatusEnum = {
   pending: 'pending',
   running: 'running',
@@ -56093,13 +56203,10 @@ export type ListsListResponseCollection = {
 } & ListsApiResponseCommon
 
 export type ListsListsAsyncResponse = {
-  result?: {
-    /**
-     * @description The unique operation ID of the asynchronous action.
-     * @example 4da8780eeb215e6cb7f48dd981c4ea02
-     */
-    readonly operation_id: ListsOperationId;
-  } | undefined;
+  /**
+   * @description Identifies the asynchronous operation started by a list items request.
+   */
+  result?: ListsAsyncOperation | undefined;
 } & ListsApiResponseCommon
 
 export type ListsListsResponseCollection = {
@@ -57355,33 +57462,43 @@ export const loadBalancingLoadSheddingDefaultPolicyEnum = {
 export type LoadBalancingLoadSheddingDefaultPolicyEnumKey = (typeof loadBalancingLoadSheddingDefaultPolicyEnum)[keyof typeof loadBalancingLoadSheddingDefaultPolicyEnum]
 
 /**
- * @description Configures load shedding policies and percentages for the pool.
+ * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
  */
 export type LoadBalancingLoadShedding = {
   /**
-   * @description The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.
+   * @description The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.
    * @minimum 0
    * @maximum 100
-   * @default 0
    */
   default_percent?: number | undefined;
   /**
-   * @description The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.
+   * @description The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.
    * @default 'random'
    */
   default_policy?: LoadBalancingLoadSheddingDefaultPolicyEnumKey | undefined;
   /**
-   * @description The percent of existing sessions to shed from the pool, according to the session policy.
+   * @description How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.
+   */
+  mode?: 'dynamic' | undefined;
+  /**
+   * @description Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.
+   */
+  scaling_factor?: number | undefined;
+  /**
+   * @description The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.
    * @minimum 0
    * @maximum 100
-   * @default 0
    */
   session_percent?: number | undefined;
   /**
-   * @description Only the hash policy is supported for existing sessions (to avoid exponential decay).
-   * @default 'hash'
+   * @description Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic.
    */
   session_policy?: 'hash' | undefined;
+  /**
+   * @description The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header.
+   * @minimum 0
+   */
+  target_load?: number | undefined;
 } | null
 
 /**
@@ -57899,7 +58016,7 @@ export type LoadBalancingPool = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -63862,6 +63979,12 @@ export type ManagedDefenseVulnerabilityDiscoveryReportObservedWafRule = {
    * @minLength 1
    */
   id: string;
+  /**
+   * @description Name of the rule from its definition fetched during the scan. For a custom rule this is the account's own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule's definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.
+   * @minLength 1
+   * @maxLength 200
+   */
+  name?: (string | null) | undefined;
   paths: ManagedDefenseVulnerabilityDiscoveryReportObservedPath[];
   /**
    * @minLength 1
@@ -64195,7 +64318,7 @@ export type ManagedDefenseVulnerabilityDiscoveryCreateScan = {
     name: string;
   }[];
   /**
-   * @description UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+   * @description Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance.
    */
   telemetry_window?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | undefined;
 }
@@ -64386,7 +64509,7 @@ export type ManagedDefenseVulnerabilityDiscoveryScan = {
    */
   readonly submitted_at: string;
   /**
-   * @description UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+   * @description Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
    */
   telemetry_window?: ManagedDefenseVulnerabilityDiscoveryTelemetryWindow | undefined;
 }
@@ -90331,6 +90454,7 @@ export const secretsStoreScopesEnum = {
   access: 'access',
   containers: 'containers',
   websearch: 'websearch',
+  agents: 'agents',
 } as const;
 
 export type SecretsStoreScopesEnumKey = (typeof secretsStoreScopesEnum)[keyof typeof secretsStoreScopesEnum]
@@ -90438,6 +90562,7 @@ export const secretsStoreInheritableScopesEnum = {
   access: 'access',
   containers: 'containers',
   websearch: 'websearch',
+  agents: 'agents',
 } as const;
 
 export type SecretsStoreInheritableScopesEnumKey = (typeof secretsStoreInheritableScopesEnum)[keyof typeof secretsStoreInheritableScopesEnum]
@@ -93247,12 +93372,12 @@ export type SpectrumConfigAppConfig = SpectrumConfigBaseAppConfig & {
   virtual_network_id?: SpectrumConfigVirtualNetworkId | undefined;
 }
 
-export const spectrumConfigPaygoAppConfigTrafficType = {
+export const spectrumConfigPaygoAppConfigTrafficTypeEnum = {
   direct: 'direct',
   worker: 'worker',
 } as const;
 
-export type SpectrumConfigPaygoAppConfigTrafficTypeKey = (typeof spectrumConfigPaygoAppConfigTrafficType)[keyof typeof spectrumConfigPaygoAppConfigTrafficType]
+export type SpectrumConfigPaygoAppConfigTrafficTypeEnumKey = (typeof spectrumConfigPaygoAppConfigTrafficTypeEnum)[keyof typeof spectrumConfigPaygoAppConfigTrafficTypeEnum]
 
 export type SpectrumConfigPaygoAppConfig = SpectrumConfigBaseAppConfig & {
   /**
@@ -93283,10 +93408,10 @@ export type SpectrumConfigPaygoAppConfig = SpectrumConfigBaseAppConfig & {
    */
   protocol: SpectrumConfigProtocol;
   /**
-   * @description Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
-   * @default direct
+   * @description Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
+   * @default 'direct'
    */
-  traffic_type?: (SpectrumConfigPaygoAppConfigTrafficTypeKey | string & {}) | undefined;
+  traffic_type?: SpectrumConfigPaygoAppConfigTrafficTypeEnumKey | undefined;
 }
 
 export type SpectrumConfigAppConfigCollection = SpectrumConfigApiResponseCollection & {
@@ -96068,6 +96193,22 @@ export type TeamsDevicesAllowUpdates = boolean
  */
 export type TeamsDevicesAllowedToLeave = boolean
 
+/**
+ * @description Deprecated and unused. This field is ignored by the server.
+ * @deprecated
+ */
+export type TeamsDevicesAlwaysExcludeRequest = {
+  [key: string]: unknown;
+}[] | null
+
+/**
+ * @description Deprecated and unused. This field is ignored by the server.
+ * @deprecated
+ */
+export type TeamsDevicesAlwaysIncludeRequest = {
+  [key: string]: unknown;
+}[] | null
+
 export type TeamsDevicesAntivirusInputRequest = {
   /**
    * @description Number of days that the antivirus should be updated within.
@@ -96777,6 +96918,12 @@ export type TeamsDevicesCustomS2SInputRequest = {
 export type TeamsDevicesDefault = boolean
 
 /**
+ * @description A description of the profile.
+ * @maxLength 500
+ */
+export type TeamsDevicesSchemasDescription = string
+
+/**
  * @description If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
  * @default false
  */
@@ -97116,6 +97263,12 @@ export type TeamsDevicesDefaultDeviceSettingsPolicy = {
    */
   default?: boolean | undefined;
   /**
+   * @description A description of the profile.
+   * @maxLength 500
+   * @example Policy for test teams.
+   */
+  description?: TeamsDevicesSchemasDescription | undefined;
+  /**
    * @description If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
    * @default false
    * @example true
@@ -97187,7 +97340,7 @@ export type TeamsDevicesDefaultDeviceSettingsPolicy = {
    */
   policy_id?: TeamsDevicesSchemasUuid | undefined;
   /**
-   * @description The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+   * @description The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
    * @default 'warp'
    * @example warp
    */
@@ -98123,12 +98276,6 @@ export type TeamsDevicesDeviceResponse = TeamsDevicesApiResponseSingle & {
 }
 
 /**
- * @description A description of the policy.
- * @maxLength 500
- */
-export type TeamsDevicesSchemasDescription = string
-
-/**
  * @description The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
  * @maxLength 10000
  */
@@ -98192,7 +98339,7 @@ export type TeamsDevicesDeviceSettingsPolicy = {
    */
   default?: TeamsDevicesDefault | undefined;
   /**
-   * @description A description of the policy.
+   * @description A description of the profile.
    * @maxLength 500
    * @example Policy for test teams.
    */
@@ -98286,7 +98433,7 @@ export type TeamsDevicesDeviceSettingsPolicy = {
    */
   precedence?: TeamsDevicesPrecedence | undefined;
   /**
-   * @description The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+   * @description The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
    * @default 'warp'
    * @example warp
    */
@@ -98536,21 +98683,15 @@ export type TeamsDevicesEmptyBody = object | null
  */
 export type TeamsDevicesSplitTunnelDescriptionRequest = string | null
 
-export type TeamsDevicesExcludeSplitTunnelWithAddressRequest = {
+/**
+ * @description A Split Tunnel exclude entry. Only one of `address` or `host` can be provided.
+ */
+export type TeamsDevicesSplitTunnelRequest = {
   /**
    * @description The address in CIDR format to exclude from the tunnel. If `address` is present, `host` must not be present.
    * @example 192.0.2.0/24
    */
-  address: TeamsDevicesSplitTunnelAddress;
-  /**
-   * @description A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-   * @maxLength 100
-   * @example Exclude testing domains from the tunnel
-   */
-  description?: (TeamsDevicesSplitTunnelDescriptionRequest | null) | undefined;
-}
-
-export type TeamsDevicesExcludeSplitTunnelWithHostRequest = {
+  address?: TeamsDevicesSplitTunnelAddress | undefined;
   /**
    * @description A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
    * @maxLength 100
@@ -98561,10 +98702,9 @@ export type TeamsDevicesExcludeSplitTunnelWithHostRequest = {
    * @description The domain name to exclude from the tunnel. If `host` is present, `address` must not be present.
    * @example *.example.com
    */
-  host: TeamsDevicesSplitTunnelHost;
+  host?: TeamsDevicesSplitTunnelHost | undefined;
+  [key: string]: unknown;
 }
-
-export type TeamsDevicesSplitTunnelRequest = TeamsDevicesExcludeSplitTunnelWithAddressRequest | TeamsDevicesExcludeSplitTunnelWithHostRequest
 
 /**
  * @description List of routes excluded in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
@@ -98574,6 +98714,27 @@ export type TeamsDevicesExcludeRequest = TeamsDevicesSplitTunnelRequest[]
 export type TeamsDevicesFallbackDomainResponseCollection = TeamsDevicesApiResponseCollection & {
   result?: TeamsDevicesFallbackDomain[] | undefined;
 }
+
+/**
+ * @default [{"suffix":"intranet"},{"suffix":"internal"},{"suffix":"private"},{"suffix":"localdomain"},{"suffix":"domain"},{"suffix":"lan"},{"suffix":"home"},{"suffix":"host"},{"suffix":"corp"},{"suffix":"local"},{"suffix":"localhost"},{"suffix":"home.arpa"},{"suffix":"invalid"},{"suffix":"test"}]
+ */
+export type TeamsDevicesFallbackDomainsRequest = {
+  /**
+   * @description A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+   * @maxLength 100
+   * @example Domain bypass for local development
+   */
+  description?: (string | null) | undefined;
+  /**
+   * @description A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+   */
+  dns_server?: (TeamsDevicesIp[] | null) | undefined;
+  /**
+   * @description The domain suffix to match when resolving locally.
+   * @example example.com
+   */
+  suffix: string;
+}[]
 
 /**
  * @description When the Global WARP override state was updated.
@@ -98637,21 +98798,15 @@ export type TeamsDevicesIdentifier = string
  */
 export type TeamsDevicesIncludeSplitTunnelDescriptionRequest = string | null
 
-export type TeamsDevicesIncludeSplitTunnelWithAddressRequest = {
+/**
+ * @description A Split Tunnel include entry. Only one of `address` or `host` can be provided.
+ */
+export type TeamsDevicesSplitTunnelIncludeRequest = {
   /**
    * @description The address in CIDR format to include in the tunnel. If `address` is present, `host` must not be present.
    * @example 192.0.2.0/24
    */
-  address: TeamsDevicesIncludeSplitTunnelAddress;
-  /**
-   * @description A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-   * @maxLength 100
-   * @example Include testing domains in the tunnel
-   */
-  description?: (TeamsDevicesIncludeSplitTunnelDescriptionRequest | null) | undefined;
-}
-
-export type TeamsDevicesIncludeSplitTunnelWithHostRequest = {
+  address?: TeamsDevicesIncludeSplitTunnelAddress | undefined;
   /**
    * @description A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
    * @maxLength 100
@@ -98662,10 +98817,9 @@ export type TeamsDevicesIncludeSplitTunnelWithHostRequest = {
    * @description The domain name to include in the tunnel. If `host` is present, `address` must not be present.
    * @example *.example.com
    */
-  host: TeamsDevicesIncludeSplitTunnelHost;
+  host?: TeamsDevicesIncludeSplitTunnelHost | undefined;
+  [key: string]: unknown;
 }
-
-export type TeamsDevicesSplitTunnelIncludeRequest = TeamsDevicesIncludeSplitTunnelWithAddressRequest | TeamsDevicesIncludeSplitTunnelWithHostRequest
 
 /**
  * @description List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request.
@@ -98884,6 +99038,9 @@ export type TeamsDevicesOverrideCodeCreateRequest = {
 }
 
 export type TeamsDevicesOverrideCodes = {
+  /**
+   * @description Admin override codes keyed by the number of hours they remain valid.
+   */
   disable_for_time?: {
     [key: string]: string;
   } | undefined;
@@ -99206,6 +99363,12 @@ export type TeamsDevicesTlsConfigRequest = {
  */
 export type TeamsDevicesSchemasConfigRequest = TeamsDevicesTlsConfigRequest
 
+/**
+ * @description A description of the profile. Set to null to unset.
+ * @maxLength 500
+ */
+export type TeamsDevicesSchemasDescriptionRequest = string | null
+
 export type TeamsDevicesSchemasIdResponse = TeamsDevicesApiResponseSingle & {
   result?: (object | null) | undefined;
 }
@@ -99221,6 +99384,14 @@ export type TeamsDevicesSchemasSingleResponse = TeamsDevicesApiResponseSingle & 
 export type TeamsDevicesSingleResponse = TeamsDevicesApiResponseSingle & {
   result?: TeamsDevicesDevicePostureRules | undefined;
 }
+
+/**
+ * @description Deprecated and unused. This field is ignored by the server.
+ * @deprecated
+ */
+export type TeamsDevicesSpeedTestSettingsRequest = {
+  [key: string]: unknown;
+} | null
 
 export type TeamsDevicesSplitTunnelIncludeResponseCollection = TeamsDevicesApiResponseCollection & {
   result?: TeamsDevicesSplitTunnelInclude[] | undefined;
@@ -99262,6 +99433,24 @@ export type TeamsDevicesV4ErrorResponse = {
   result: object | null;
   success: false;
 }
+
+/**
+ * @description Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
+ */
+export type TeamsDevicesVirtualNetworksUpdateRequest = {
+  /**
+   * @description List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
+   * @example ["f174e90a-fafe-4643-bbbc-4a0ed4fc8415"]
+   */
+  allowed?: string[] | undefined;
+  /**
+   * @description The default virtual network ID. Must be included in the `allowed` list.
+   *
+   * Format: `uuid`
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  default?: string | undefined;
+} | null
 
 export type TeamsDevicesZeroTrustAccountDeviceSettings = {
   /**
@@ -115098,6 +115287,138 @@ export const workersUsageModel = {
 
 export type WorkersUsageModelKey = (typeof workersUsageModel)[keyof typeof workersUsageModel]
 
+/**
+ * @description JSON-encoded metadata about the uploaded parts and Worker configuration.
+ */
+export type WorkersMultipartScriptMetadata = {
+  /**
+   * @description Configuration for assets within a Worker.
+   */
+  assets?: WorkersAssets2 | undefined;
+  /**
+   * @description List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+   * @example [{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}]
+   */
+  bindings?: WorkersBindings | undefined;
+  /**
+   * @description Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.
+   * @example worker.js
+   */
+  body_part?: string | undefined;
+  /**
+   * @description Global CacheW configuration for the Worker. When caching is on,
+   * the platform provisions a `cloudflare.app` zone for the Worker.
+   * A `type: worker` entry in the `exports` map can override this
+   * value for a single entrypoint.
+   *
+   */
+  cache_options?: WorkersCacheOptions | undefined;
+  /**
+   * @description Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
+   */
+  code_update_strategy?: (WorkersCodeUpdateStrategy | null) | undefined;
+  /**
+   * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
+   * @example 2021-01-01T00:00:00Z
+   */
+  compatibility_date?: WorkersCompatibilityDate | undefined;
+  /**
+   * @description Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
+   * @default []
+   * @example ["nodejs_compat"]
+   */
+  compatibility_flags?: WorkersCompatibilityFlags | undefined;
+  /**
+   * @description Declarative exports for the Worker. Worker entrypoint
+   * entries (`type: worker`) carry cache configuration for
+   * that entrypoint.
+   *
+   * @example {"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}}
+   */
+  exports?: WorkersExportsConfigMap | undefined;
+  /**
+   * @description Summary of the declarative exports reconciliation that ran
+   * on this upload. Populated only when the uploaded metadata
+   * included an `exports` block. Durable Object entries drive
+   * reconciliation; `type: worker` entries do not contribute to
+   * this summary.
+   *
+   */
+  readonly exports_reconciliation?: WorkersExportsReconciliationResult | undefined;
+  /**
+   * @description Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.
+   * @example false
+   */
+  keep_assets?: boolean | undefined;
+  /**
+   * @description List of binding types to keep from previous_upload.
+   */
+  keep_bindings?: string[] | undefined;
+  /**
+   * @description Limits to apply for this Worker.
+   */
+  limits?: WorkersLimits | undefined;
+  /**
+   * @description Whether Logpush is turned on for the Worker.
+   * @default false
+   * @example false
+   */
+  logpush?: WorkersLogpush | undefined;
+  /**
+   * @description Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.
+   * @example worker.js
+   */
+  main_module?: string | undefined;
+  /**
+   * @description Migrations to apply for Durable Objects associated with this Worker.
+   */
+  migrations?: (WorkersSingleStepMigrations | WorkersMultipleStepMigrations) | undefined;
+  /**
+   * @description Observability settings for the Worker.
+   */
+  observability?: WorkersObservability2 | undefined;
+  /**
+   * @description The list of npm packages that were installed and used when this Worker
+   * version was built.
+   *
+   */
+  package_dependencies?: {
+    /**
+     * @description The exact version that was resolved and installed by the package manager.
+     * @example 4.17.22
+     */
+    installedVersion: string;
+    /**
+     * @description The npm package name.
+     * @example lodash
+     */
+    name: string;
+    /**
+     * @description The version constraint as written in package.json.
+     * @example ^4.17.21
+     */
+    packageJsonVersion: string;
+  }[] | undefined;
+  /**
+   * @description Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+   */
+  placement?: WorkersPlacementInfo | undefined;
+  /**
+   * @description List of strings to use as tags for this Worker.
+   */
+  tags?: string[] | undefined;
+  /**
+   * @description List of Workers that will consume logs from the attached Worker.
+   */
+  tail_consumers?: (WorkersTailConsumers | null) | undefined;
+  /**
+   * @description Usage model for the Worker invocations.
+   * @default 'standard'
+   * @example standard
+   */
+  usage_model?: WorkersUsageModelKey | undefined;
+}
+
 export type WorkersMultipartScript = {
   /**
    * @description An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.
@@ -115107,134 +115428,7 @@ export type WorkersMultipartScript = {
   /**
    * @description JSON-encoded metadata about the uploaded parts and Worker configuration.
    */
-  metadata: {
-    /**
-     * @description Configuration for assets within a Worker.
-     */
-    assets?: WorkersAssets2 | undefined;
-    /**
-     * @description List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
-     * @example [{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}]
-     */
-    bindings?: WorkersBindings | undefined;
-    /**
-     * @description Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.
-     * @example worker.js
-     */
-    body_part?: string | undefined;
-    /**
-     * @description Global CacheW configuration for the Worker. When caching is on,
-     * the platform provisions a `cloudflare.app` zone for the Worker.
-     * A `type: worker` entry in the `exports` map can override this
-     * value for a single entrypoint.
-     *
-     */
-    cache_options?: WorkersCacheOptions | undefined;
-    /**
-     * @description Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
-     */
-    code_update_strategy?: (WorkersCodeUpdateStrategy | null) | undefined;
-    /**
-     * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-     * @example 2021-01-01T00:00:00Z
-     */
-    compatibility_date?: WorkersCompatibilityDate | undefined;
-    /**
-     * @description Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
-     * @default []
-     * @example ["nodejs_compat"]
-     */
-    compatibility_flags?: WorkersCompatibilityFlags | undefined;
-    /**
-     * @description Declarative exports for the Worker. Worker entrypoint
-     * entries (`type: worker`) carry cache configuration for
-     * that entrypoint.
-     *
-     * @example {"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}}
-     */
-    exports?: WorkersExportsConfigMap | undefined;
-    /**
-     * @description Summary of the declarative exports reconciliation that ran
-     * on this upload. Populated only when the uploaded metadata
-     * included an `exports` block. Durable Object entries drive
-     * reconciliation; `type: worker` entries do not contribute to
-     * this summary.
-     *
-     */
-    readonly exports_reconciliation?: WorkersExportsReconciliationResult | undefined;
-    /**
-     * @description Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.
-     * @example false
-     */
-    keep_assets?: boolean | undefined;
-    /**
-     * @description List of binding types to keep from previous_upload.
-     */
-    keep_bindings?: string[] | undefined;
-    /**
-     * @description Limits to apply for this Worker.
-     */
-    limits?: WorkersLimits | undefined;
-    /**
-     * @description Whether Logpush is turned on for the Worker.
-     * @default false
-     * @example false
-     */
-    logpush?: WorkersLogpush | undefined;
-    /**
-     * @description Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.
-     * @example worker.js
-     */
-    main_module?: string | undefined;
-    /**
-     * @description Migrations to apply for Durable Objects associated with this Worker.
-     */
-    migrations?: (WorkersSingleStepMigrations | WorkersMultipleStepMigrations) | undefined;
-    /**
-     * @description Observability settings for the Worker.
-     */
-    observability?: WorkersObservability2 | undefined;
-    /**
-     * @description The list of npm packages that were installed and used when this Worker
-     * version was built.
-     *
-     */
-    package_dependencies?: {
-      /**
-       * @description The exact version that was resolved and installed by the package manager.
-       * @example 4.17.22
-       */
-      installedVersion: string;
-      /**
-       * @description The npm package name.
-       * @example lodash
-       */
-      name: string;
-      /**
-       * @description The version constraint as written in package.json.
-       * @example ^4.17.21
-       */
-      packageJsonVersion: string;
-    }[] | undefined;
-    /**
-     * @description Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
-     */
-    placement?: WorkersPlacementInfo | undefined;
-    /**
-     * @description List of strings to use as tags for this Worker.
-     */
-    tags?: string[] | undefined;
-    /**
-     * @description List of Workers that will consume logs from the attached Worker.
-     */
-    tail_consumers?: (WorkersTailConsumers | null) | undefined;
-    /**
-     * @description Usage model for the Worker invocations.
-     * @default 'standard'
-     * @example standard
-     */
-    usage_model?: WorkersUsageModelKey | undefined;
-  };
+  metadata: WorkersMultipartScriptMetadata;
 }
 
 export type WorkersNamespace = {
@@ -202559,7 +202753,7 @@ export type LoadBalancerPoolsCreatePoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -224918,6 +225112,1210 @@ export type AigConfigUpdateModelAliasResponses = {
  */
 export type AigConfigUpdateModelAliasResponse = AigConfigUpdateModelAliasStatus200
 
+export type AigConfigListPoliciesPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export type AigConfigListPoliciesQuery = {
+  /**
+   * @description The page to return, from 1.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description How many policies to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
+
+export const aigConfigListPoliciesStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigListPoliciesStatus200ResultActionPeriodEnumKey = (typeof aigConfigListPoliciesStatus200ResultActionPeriodEnum)[keyof typeof aigConfigListPoliciesStatus200ResultActionPeriodEnum]
+
+export const aigConfigListPoliciesStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigListPoliciesStatus200ResultActionTechniqueEnumKey = (typeof aigConfigListPoliciesStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigListPoliciesStatus200ResultActionTechniqueEnum]
+
+export type AigConfigListPoliciesStatus200 = {
+  /**
+   * @description The policies.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigListPoliciesStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigListPoliciesStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  }[];
+  /**
+   * @description Pagination details.
+   */
+  result_info: {
+    /**
+     * @description How many policies this page has.
+     */
+    count: number;
+    /**
+     * @description The current page.
+     */
+    page: number;
+    /**
+     * @description The most policies a page can hold.
+     */
+    per_page: number;
+    /**
+     * @description How many policies the gateway has.
+     */
+    total_count: number;
+    /**
+     * @description How many pages there are.
+     */
+    total_pages: number;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigListPoliciesStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigListPoliciesStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigListPoliciesOptions = {
+  body?: never | undefined;
+  path: AigConfigListPoliciesPath;
+  query?: AigConfigListPoliciesQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigListPoliciesResponses = {
+  '200': AigConfigListPoliciesStatus200;
+  '400': AigConfigListPoliciesStatus400;
+  '404': AigConfigListPoliciesStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigListPoliciesResponse = AigConfigListPoliciesStatus200
+
+export type AigConfigCreatePolicyPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export const aigConfigCreatePolicyStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigCreatePolicyStatus200ResultActionPeriodEnumKey = (typeof aigConfigCreatePolicyStatus200ResultActionPeriodEnum)[keyof typeof aigConfigCreatePolicyStatus200ResultActionPeriodEnum]
+
+export const aigConfigCreatePolicyStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigCreatePolicyStatus200ResultActionTechniqueEnumKey = (typeof aigConfigCreatePolicyStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigCreatePolicyStatus200ResultActionTechniqueEnum]
+
+export type AigConfigCreatePolicyStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigCreatePolicyStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigCreatePolicyStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigCreatePolicyStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCreatePolicyStatus403 = {
+  errors: {
+    /**
+     * @example 7025
+     */
+    code: number;
+    /**
+     * @example Maximum of 100 policies per gateway reached
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCreatePolicyStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export const aigConfigCreatePolicyRequestActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigCreatePolicyRequestActionPeriodEnumKey = (typeof aigConfigCreatePolicyRequestActionPeriodEnum)[keyof typeof aigConfigCreatePolicyRequestActionPeriodEnum]
+
+export const aigConfigCreatePolicyRequestActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigCreatePolicyRequestActionTechniqueEnumKey = (typeof aigConfigCreatePolicyRequestActionTechniqueEnum)[keyof typeof aigConfigCreatePolicyRequestActionTechniqueEnum]
+
+export type AigConfigCreatePolicyBody = {
+  /**
+   * @description What the policy does to matching requests.
+   */
+  action: {
+    /**
+     * @description Allow matching requests with no limit.
+     */
+    type: 'no-limit';
+  } | {
+    /**
+     * @description When true, block requests that do not match `resource` instead.
+     */
+    except?: boolean | undefined;
+    /**
+     * @description Block matching requests.
+     */
+    type: 'block';
+  } | {
+    /**
+     * @description Up to 5 alerts. Only for `named-interval`.
+     */
+    alerts?: {
+      /**
+       * @description The share of the limit, in whole percent, at which to alert.
+       * @minimum 1
+       * @maximum 100
+       */
+      percentage: number;
+    }[] | undefined;
+    /**
+     * @description The spend limit in USD.
+     */
+    amount: number;
+    /**
+     * @description A UTC calendar period. Required for `named-interval`, and only for it.
+     */
+    period?: AigConfigCreatePolicyRequestActionPeriodEnumKey | undefined;
+    /**
+     * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+     */
+    technique: AigConfigCreatePolicyRequestActionTechniqueEnumKey;
+    /**
+     * @description Limit spend over a time window or a calendar period.
+     */
+    type: 'limit';
+    /**
+     * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+     */
+    window?: number | undefined;
+  };
+  /**
+   * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+   */
+  actor: string;
+  /**
+   * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+   */
+  condition: string;
+  /**
+   * @description Whether the policy applies to requests. Defaults to true.
+   * @default true
+   */
+  enabled?: boolean | undefined;
+  /**
+   * @description A label for the policy.
+   */
+  name: string;
+  /**
+   * @description The requests the policy applies to. Omit both fields to match every request.
+   */
+  resource: {
+    /**
+     * @description The models to match. Omit to match every model.
+     */
+    models?: string[] | undefined;
+    /**
+     * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+     */
+    providers?: string[] | undefined;
+  };
+} | undefined
+
+export type AigConfigCreatePolicyOptions = {
+  body?: AigConfigCreatePolicyBody | undefined;
+  path: AigConfigCreatePolicyPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigCreatePolicyResponses = {
+  '200': AigConfigCreatePolicyStatus200;
+  '400': AigConfigCreatePolicyStatus400;
+  '403': AigConfigCreatePolicyStatus403;
+  '404': AigConfigCreatePolicyStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigCreatePolicyResponse = AigConfigCreatePolicyStatus200
+
+export type AigConfigDeletePolicyPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export type AigConfigDeletePolicyStatus200 = {
+  /**
+   * @description The deleted policy.
+   */
+  result: {
+    /**
+     * @description The ID of the deleted policy.
+     */
+    id: string;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigDeletePolicyStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigDeletePolicyOptions = {
+  body?: never | undefined;
+  path: AigConfigDeletePolicyPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigDeletePolicyResponses = {
+  '200': AigConfigDeletePolicyStatus200;
+  '404': AigConfigDeletePolicyStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigDeletePolicyResponse = AigConfigDeletePolicyStatus200
+
+export type AigConfigGetPolicyPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export const aigConfigGetPolicyStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigGetPolicyStatus200ResultActionPeriodEnumKey = (typeof aigConfigGetPolicyStatus200ResultActionPeriodEnum)[keyof typeof aigConfigGetPolicyStatus200ResultActionPeriodEnum]
+
+export const aigConfigGetPolicyStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigGetPolicyStatus200ResultActionTechniqueEnumKey = (typeof aigConfigGetPolicyStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigGetPolicyStatus200ResultActionTechniqueEnum]
+
+export type AigConfigGetPolicyStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigGetPolicyStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigGetPolicyStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigGetPolicyStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigGetPolicyOptions = {
+  body?: never | undefined;
+  path: AigConfigGetPolicyPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigGetPolicyResponses = {
+  '200': AigConfigGetPolicyStatus200;
+  '404': AigConfigGetPolicyStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigGetPolicyResponse = AigConfigGetPolicyStatus200
+
+export type AigConfigEditPolicyPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export const aigConfigEditPolicyStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigEditPolicyStatus200ResultActionPeriodEnumKey = (typeof aigConfigEditPolicyStatus200ResultActionPeriodEnum)[keyof typeof aigConfigEditPolicyStatus200ResultActionPeriodEnum]
+
+export const aigConfigEditPolicyStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigEditPolicyStatus200ResultActionTechniqueEnumKey = (typeof aigConfigEditPolicyStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigEditPolicyStatus200ResultActionTechniqueEnum]
+
+export type AigConfigEditPolicyStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigEditPolicyStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigEditPolicyStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigEditPolicyStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigEditPolicyStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export const aigConfigEditPolicyRequestActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigEditPolicyRequestActionPeriodEnumKey = (typeof aigConfigEditPolicyRequestActionPeriodEnum)[keyof typeof aigConfigEditPolicyRequestActionPeriodEnum]
+
+export const aigConfigEditPolicyRequestActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigEditPolicyRequestActionTechniqueEnumKey = (typeof aigConfigEditPolicyRequestActionTechniqueEnum)[keyof typeof aigConfigEditPolicyRequestActionTechniqueEnum]
+
+export type AigConfigEditPolicyBody = {
+  /**
+   * @description What the policy does to matching requests.
+   */
+  action?: ({
+    /**
+     * @description Allow matching requests with no limit.
+     */
+    type: 'no-limit';
+  } | {
+    /**
+     * @description When true, block requests that do not match `resource` instead.
+     */
+    except?: boolean | undefined;
+    /**
+     * @description Block matching requests.
+     */
+    type: 'block';
+  } | {
+    /**
+     * @description Up to 5 alerts. Only for `named-interval`.
+     */
+    alerts?: {
+      /**
+       * @description The share of the limit, in whole percent, at which to alert.
+       * @minimum 1
+       * @maximum 100
+       */
+      percentage: number;
+    }[] | undefined;
+    /**
+     * @description The spend limit in USD.
+     */
+    amount: number;
+    /**
+     * @description A UTC calendar period. Required for `named-interval`, and only for it.
+     */
+    period?: AigConfigEditPolicyRequestActionPeriodEnumKey | undefined;
+    /**
+     * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+     */
+    technique: AigConfigEditPolicyRequestActionTechniqueEnumKey;
+    /**
+     * @description Limit spend over a time window or a calendar period.
+     */
+    type: 'limit';
+    /**
+     * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+     */
+    window?: number | undefined;
+  }) | undefined;
+  /**
+   * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+   */
+  actor?: string | undefined;
+  /**
+   * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+   */
+  condition?: string | undefined;
+  /**
+   * @description Whether the policy applies to requests.
+   */
+  enabled?: boolean | undefined;
+  /**
+   * @description A label for the policy.
+   */
+  name?: string | undefined;
+  /**
+   * @description The requests the policy applies to. Omit both fields to match every request.
+   */
+  resource?: {
+    /**
+     * @description The models to match. Omit to match every model.
+     */
+    models?: string[] | undefined;
+    /**
+     * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+     */
+    providers?: string[] | undefined;
+  } | undefined;
+} | undefined
+
+export type AigConfigEditPolicyOptions = {
+  body?: AigConfigEditPolicyBody | undefined;
+  path: AigConfigEditPolicyPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigEditPolicyResponses = {
+  '200': AigConfigEditPolicyStatus200;
+  '400': AigConfigEditPolicyStatus400;
+  '404': AigConfigEditPolicyStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigEditPolicyResponse = AigConfigEditPolicyStatus200
+
+export type AigConfigGetPolicyUsagePath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export type AigConfigGetPolicyUsageQuery = {
+  /**
+   * @description The start of the range. The operation describes the default.
+   *
+   * Format: `date-time`
+   */
+  start?: string | undefined;
+  /**
+   * @description The end of the range. Defaults to now.
+   *
+   * Format: `date-time`
+   */
+  end?: string | undefined;
+}
+
+export type AigConfigGetPolicyUsageStatus200 = {
+  /**
+   * @description The policy's usage.
+   */
+  result: {
+    /**
+     * @description The end of the range used.
+     *
+     * Format: `date-time`
+     */
+    end: string;
+    /**
+     * @description The start of the range used.
+     *
+     * Format: `date-time`
+     */
+    start: string;
+    /**
+     * @description The total spend in USD.
+     */
+    total_cost: number;
+    /**
+     * @description The total requests matched.
+     */
+    total_requests: number;
+    /**
+     * @description Usage per value, keyed by each dimension in the policy's actor.
+     */
+    usage_by_dimension: {
+      [key: string]: {
+        /**
+         * @description The spend in USD for this value.
+         */
+        cost: number;
+        /**
+         * @description The requests matched for this value.
+         */
+        requests: number;
+        /**
+         * @description A value of the actor's dimension.
+         */
+        value: string;
+      }[];
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigGetPolicyUsageStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigGetPolicyUsageStatus403 = {
+  errors: {
+    /**
+     * @example 7026
+     */
+    code: number;
+    /**
+     * @example Policy usage is not available in this environment.
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigGetPolicyUsageStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigGetPolicyUsageOptions = {
+  body?: never | undefined;
+  path: AigConfigGetPolicyUsagePath;
+  query?: AigConfigGetPolicyUsageQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigGetPolicyUsageResponses = {
+  '200': AigConfigGetPolicyUsageStatus200;
+  '400': AigConfigGetPolicyUsageStatus400;
+  '403': AigConfigGetPolicyUsageStatus403;
+  '404': AigConfigGetPolicyUsageStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigGetPolicyUsageResponse = AigConfigGetPolicyUsageStatus200
+
 export type AigConfigListProvidersPath = {
   /**
    * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
@@ -230156,7 +231554,7 @@ export type AiSearchCreateInstanceStatus201 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchCreateInstanceStatus201ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -230686,7 +232084,7 @@ export type AiSearchCreateInstanceBody = {
      */
     file_summary?: boolean | undefined;
     /**
-     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * @default 'porter'
      */
     keyword_tokenizer?: AiSearchCreateInstanceRequestIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -231184,7 +232582,7 @@ export type AiSearchDeleteInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchDeleteInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -231716,7 +233114,7 @@ export type AiSearchFetchInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchFetchInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -232239,7 +233637,7 @@ export type AiSearchUpdateInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchUpdateInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -232740,7 +234138,7 @@ export type AiSearchUpdateInstanceBody = {
      */
     file_summary?: boolean | undefined;
     /**
-     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * @default 'porter'
      */
     keyword_tokenizer?: AiSearchUpdateInstanceRequestIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -235319,7 +236717,7 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchNamespaceCreateInstanceStatus201ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -235849,7 +237247,7 @@ export type AiSearchNamespaceCreateInstanceBody = {
      */
     file_summary?: boolean | undefined;
     /**
-     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * @default 'porter'
      */
     keyword_tokenizer?: AiSearchNamespaceCreateInstanceRequestIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -236350,7 +237748,7 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchNamespaceDeleteInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -236885,7 +238283,7 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchNamespaceFetchInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -237496,7 +238894,7 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
        */
       file_summary?: boolean | undefined;
       /**
-       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+       * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
        * @default 'porter'
        */
       keyword_tokenizer?: AiSearchNamespaceUpdateInstanceStatus200ResultIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -237997,7 +239395,7 @@ export type AiSearchNamespaceUpdateInstanceBody = {
      */
     file_summary?: boolean | undefined;
     /**
-     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+     * @description Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
      * @default 'porter'
      */
     keyword_tokenizer?: AiSearchNamespaceUpdateInstanceRequestIndexingOptionsKeywordTokenizerEnumKey | undefined;
@@ -257821,6 +259219,23 @@ export type BrapiPostAccessibilityTreeStatus400 = {
   success: boolean;
 }
 
+export type BrapiPostAccessibilityTreeStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostAccessibilityTreeStatus422 = {
   errors?: {
     /**
@@ -257982,7 +259397,7 @@ export type BrapiPostAccessibilityTreeBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -258053,6 +259468,7 @@ export type BrapiPostAccessibilityTreeOptions = {
 export type BrapiPostAccessibilityTreeResponses = {
   '200': BrapiPostAccessibilityTreeStatus200;
   '400': BrapiPostAccessibilityTreeStatus400;
+  '413': BrapiPostAccessibilityTreeStatus413;
   '422': BrapiPostAccessibilityTreeStatus422;
   '429': BrapiPostAccessibilityTreeStatus429;
   '500': BrapiPostAccessibilityTreeStatus500;
@@ -258145,6 +259561,23 @@ export type BrapiPostContentStatus200 = {
 }
 
 export type BrapiPostContentStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -258322,7 +259755,7 @@ export type BrapiPostContentBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -258391,6 +259824,7 @@ export type BrapiPostContentOptions = {
 export type BrapiPostContentResponses = {
   '200': BrapiPostContentStatus200;
   '400': BrapiPostContentStatus400;
+  '413': BrapiPostContentStatus413;
   '422': BrapiPostContentStatus422;
   '429': BrapiPostContentStatus429;
   '500': BrapiPostContentStatus500;
@@ -258440,6 +259874,23 @@ export type BrapiPostCrawlStatus200 = {
 }
 
 export type BrapiPostCrawlStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -258866,6 +260317,7 @@ export type BrapiPostCrawlOptions = {
 export type BrapiPostCrawlResponses = {
   '200': BrapiPostCrawlStatus200;
   '400': BrapiPostCrawlStatus400;
+  '413': BrapiPostCrawlStatus413;
   '429': BrapiPostCrawlStatus429;
   '500': BrapiPostCrawlStatus500;
 }
@@ -259219,6 +260671,23 @@ export type BrapiGetCrawlResultStatus400 = {
   success: boolean;
 }
 
+export type BrapiGetCrawlResultStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiGetCrawlResultStatus500 = {
   errors?: {
     /**
@@ -259246,6 +260715,7 @@ export type BrapiGetCrawlResultOptions = {
 export type BrapiGetCrawlResultResponses = {
   '200': BrapiGetCrawlResultStatus200;
   '400': BrapiGetCrawlResultStatus400;
+  '404': BrapiGetCrawlResultStatus404;
   '500': BrapiGetCrawlResultStatus500;
 }
 
@@ -259303,6 +260773,23 @@ export type BrapiPostDevtoolsAcquireStatus200 = {
   webSocketDebuggerUrl?: string | undefined;
 }
 
+export type BrapiPostDevtoolsAcquireStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostDevtoolsAcquireStatus429 = {
   errors?: {
     /**
@@ -259350,6 +260837,7 @@ export type BrapiPostDevtoolsAcquireOptions = {
 
 export type BrapiPostDevtoolsAcquireResponses = {
   '200': BrapiPostDevtoolsAcquireStatus200;
+  '413': BrapiPostDevtoolsAcquireStatus413;
   '429': BrapiPostDevtoolsAcquireStatus429;
 }
 
@@ -260327,6 +261815,23 @@ export type BrapiPostDevtoolsLiveViewStatus404 = {
   success: boolean;
 }
 
+export type BrapiPostDevtoolsLiveViewStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostDevtoolsLiveViewStatus500 = {
   errors?: {
     /**
@@ -260389,6 +261894,7 @@ export type BrapiPostDevtoolsLiveViewResponses = {
   '200': BrapiPostDevtoolsLiveViewStatus200;
   '400': BrapiPostDevtoolsLiveViewStatus400;
   '404': BrapiPostDevtoolsLiveViewStatus404;
+  '413': BrapiPostDevtoolsLiveViewStatus413;
   '500': BrapiPostDevtoolsLiveViewStatus500;
 }
 
@@ -260667,6 +262173,23 @@ export type BrapiPostJsonStatus400 = {
   success: boolean;
 }
 
+export type BrapiPostJsonStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostJsonStatus422 = {
   errors?: {
     /**
@@ -260845,7 +262368,7 @@ export type BrapiPostJsonBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -260924,6 +262447,7 @@ export type BrapiPostJsonOptions = {
 export type BrapiPostJsonResponses = {
   '200': BrapiPostJsonStatus200;
   '400': BrapiPostJsonStatus400;
+  '413': BrapiPostJsonStatus413;
   '422': BrapiPostJsonStatus422;
   '429': BrapiPostJsonStatus429;
   '500': BrapiPostJsonStatus500;
@@ -261013,6 +262537,23 @@ export type BrapiPostLinksStatus200 = {
 }
 
 export type BrapiPostLinksStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -261194,7 +262735,7 @@ export type BrapiPostLinksBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -261267,6 +262808,7 @@ export type BrapiPostLinksOptions = {
 export type BrapiPostLinksResponses = {
   '200': BrapiPostLinksStatus200;
   '400': BrapiPostLinksStatus400;
+  '413': BrapiPostLinksStatus413;
   '422': BrapiPostLinksStatus422;
   '429': BrapiPostLinksStatus429;
   '500': BrapiPostLinksStatus500;
@@ -261359,6 +262901,23 @@ export type BrapiPostMarkdownStatus200 = {
 }
 
 export type BrapiPostMarkdownStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -261536,7 +263095,7 @@ export type BrapiPostMarkdownBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -261605,6 +263164,7 @@ export type BrapiPostMarkdownOptions = {
 export type BrapiPostMarkdownResponses = {
   '200': BrapiPostMarkdownStatus200;
   '400': BrapiPostMarkdownStatus400;
+  '413': BrapiPostMarkdownStatus413;
   '422': BrapiPostMarkdownStatus422;
   '429': BrapiPostMarkdownStatus429;
   '500': BrapiPostMarkdownStatus500;
@@ -261642,6 +263202,23 @@ export type BrapiPostPdfQuery = {
 export type BrapiPostPdfStatus200 = Blob
 
 export type BrapiPostPdfStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -261835,7 +263412,7 @@ export type BrapiPostPdfBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -261991,6 +263568,7 @@ export type BrapiPostPdfOptions = {
 export type BrapiPostPdfResponses = {
   '200': BrapiPostPdfStatus200;
   '400': BrapiPostPdfStatus400;
+  '413': BrapiPostPdfStatus413;
   '422': BrapiPostPdfStatus422;
   '429': BrapiPostPdfStatus429;
   '500': BrapiPostPdfStatus500;
@@ -262334,6 +263912,23 @@ export type BrapiPostScrapeStatus400 = {
   success: boolean;
 }
 
+export type BrapiPostScrapeStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostScrapeStatus422 = {
   errors?: {
     /**
@@ -262498,7 +264093,7 @@ export type BrapiPostScrapeBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -262567,6 +264162,7 @@ export type BrapiPostScrapeOptions = {
 export type BrapiPostScrapeResponses = {
   '200': BrapiPostScrapeStatus200;
   '400': BrapiPostScrapeStatus400;
+  '413': BrapiPostScrapeStatus413;
   '422': BrapiPostScrapeStatus422;
   '429': BrapiPostScrapeStatus429;
   '500': BrapiPostScrapeStatus500;
@@ -262616,6 +264212,23 @@ export type BrapiPostScreenshotStatus200 = {
 }
 
 export type BrapiPostScreenshotStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotStatus413 = {
   errors?: {
     /**
      * @description Error code.
@@ -262793,7 +264406,7 @@ export type BrapiPostScreenshotBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -262891,6 +264504,7 @@ export type BrapiPostScreenshotOptions = {
 export type BrapiPostScreenshotResponses = {
   '200': BrapiPostScreenshotStatus200;
   '400': BrapiPostScreenshotStatus400;
+  '413': BrapiPostScreenshotStatus413;
   '422': BrapiPostScreenshotStatus422;
   '429': BrapiPostScreenshotStatus429;
   '500': BrapiPostScreenshotStatus500;
@@ -263545,6 +265159,23 @@ export type BrapiPostSnapshotStatus400 = {
   success: boolean;
 }
 
+export type BrapiPostSnapshotStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
 export type BrapiPostSnapshotStatus422 = {
   errors?: {
     /**
@@ -263759,7 +265390,7 @@ export type BrapiPostSnapshotBody = ({
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
   /**
-   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set.
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
    * @minLength 1
    * @example <h1>Hello World!</h1>
    */
@@ -263955,6 +265586,7 @@ export type BrapiPostSnapshotOptions = {
 export type BrapiPostSnapshotResponses = {
   '200': BrapiPostSnapshotStatus200;
   '400': BrapiPostSnapshotStatus400;
+  '413': BrapiPostSnapshotStatus413;
   '422': BrapiPostSnapshotStatus422;
   '429': BrapiPostSnapshotStatus429;
   '500': BrapiPostSnapshotStatus500;
@@ -285628,6 +287260,9 @@ export type GetBrandProtectionUrlInfoStatus200 = {
 
 export type GetBrandProtectionUrlInfoStatus429 = unknown
 
+/**
+ * @deprecated
+ */
 export type GetBrandProtectionUrlInfoOptions = {
   body?: never | undefined;
   path: GetBrandProtectionUrlInfoPath;
@@ -285693,6 +287328,9 @@ export type PostBrandProtectionUrlSubmitStatus409 = unknown
 
 export type PostBrandProtectionUrlSubmitStatus429 = unknown
 
+/**
+ * @deprecated
+ */
 export type PostBrandProtectionUrlSubmitOptions = {
   body?: never | undefined;
   path: PostBrandProtectionUrlSubmitPath;
@@ -291408,13 +293046,15 @@ export type GetMessageListPath = {
 
 export type GetMessageListQuery = {
   /**
-   * @default '1'
+   * @minimum 1
+   * @default 1
    */
-  page?: string | undefined;
+  page?: number | undefined;
   /**
-   * @default '10'
+   * @minimum 1
+   * @default 10
    */
-  per_page?: string | undefined;
+  per_page?: number | undefined;
 }
 
 export const getMessageListStatus200MessagesAttachmentsOriginEnum = {
@@ -292164,6 +293804,36 @@ export type RssArticleListQuery = {
   sort?: string | undefined;
 }
 
+export const rssArticleListStatus200ResultArticlesProcessingContentEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleListStatus200ResultArticlesProcessingContentEnumKey = (typeof rssArticleListStatus200ResultArticlesProcessingContentEnum)[keyof typeof rssArticleListStatus200ResultArticlesProcessingContentEnum]
+
+export const rssArticleListStatus200ResultArticlesProcessingEnrichmentEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleListStatus200ResultArticlesProcessingEnrichmentEnumKey = (typeof rssArticleListStatus200ResultArticlesProcessingEnrichmentEnum)[keyof typeof rssArticleListStatus200ResultArticlesProcessingEnrichmentEnum]
+
+export const rssArticleListStatus200ResultArticlesProcessingIndicatorsEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleListStatus200ResultArticlesProcessingIndicatorsEnumKey = (typeof rssArticleListStatus200ResultArticlesProcessingIndicatorsEnum)[keyof typeof rssArticleListStatus200ResultArticlesProcessingIndicatorsEnum]
+
 export const rssArticleListStatus200ResultArticlesRelevanceBandEnum = {
   low: 'low',
   medium: 'medium',
@@ -292241,6 +293911,27 @@ export type RssArticleListStatus200 = {
        */
       id: string;
       link: string | null;
+      /**
+       * @description Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.
+       */
+      processing: {
+        /**
+         * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+         */
+        content: RssArticleListStatus200ResultArticlesProcessingContentEnumKey;
+        /**
+         * @description True when every stage succeeded, failed or was skipped. Clients can stop polling then.
+         */
+        done: boolean;
+        /**
+         * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+         */
+        enrichment: RssArticleListStatus200ResultArticlesProcessingEnrichmentEnumKey;
+        /**
+         * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+         */
+        indicators: RssArticleListStatus200ResultArticlesProcessingIndicatorsEnumKey;
+      } | null;
       published_at: string | null;
       read: boolean;
       read_at: string | null;
@@ -292639,6 +294330,36 @@ export const rssArticleGetStatus200ResultIndicatorExtractionStatusEnum = {
 
 export type RssArticleGetStatus200ResultIndicatorExtractionStatusEnumKey = (typeof rssArticleGetStatus200ResultIndicatorExtractionStatusEnum)[keyof typeof rssArticleGetStatus200ResultIndicatorExtractionStatusEnum]
 
+export const rssArticleGetStatus200ResultProcessingStagesContentStatusEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleGetStatus200ResultProcessingStagesContentStatusEnumKey = (typeof rssArticleGetStatus200ResultProcessingStagesContentStatusEnum)[keyof typeof rssArticleGetStatus200ResultProcessingStagesContentStatusEnum]
+
+export const rssArticleGetStatus200ResultProcessingStagesEnrichmentStatusEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleGetStatus200ResultProcessingStagesEnrichmentStatusEnumKey = (typeof rssArticleGetStatus200ResultProcessingStagesEnrichmentStatusEnum)[keyof typeof rssArticleGetStatus200ResultProcessingStagesEnrichmentStatusEnum]
+
+export const rssArticleGetStatus200ResultProcessingStagesIndicatorsStatusEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleGetStatus200ResultProcessingStagesIndicatorsStatusEnumKey = (typeof rssArticleGetStatus200ResultProcessingStagesIndicatorsStatusEnum)[keyof typeof rssArticleGetStatus200ResultProcessingStagesIndicatorsStatusEnum]
+
 export const rssArticleGetStatus200ResultRelevanceBandEnum = {
   low: 'low',
   medium: 'medium',
@@ -292719,6 +294440,111 @@ export type RssArticleGetStatus200 = {
     link: string | null;
     metadata: {
       [key: string]: unknown;
+    } | null;
+    /**
+     * @description Processing status of each stage, with times and step counts. Every step is at /articles/{article_id}/processing. Null when it could not be read.
+     */
+    processing: {
+      /**
+       * @description Step counts by status. Custom skills count once they start; the other steps always count.
+       */
+      counts: {
+        failed: number;
+        not_recorded: number;
+        pending: number;
+        running: number;
+        skipped: number;
+        succeeded: number;
+        total: number;
+      };
+      /**
+       * @description True when every stage succeeded, failed or was skipped. Clients can stop polling then.
+       */
+      done: boolean;
+      stages: {
+        content: {
+          /**
+           * @description Step counts by status. Custom skills count once they start; the other steps always count.
+           */
+          counts: {
+            failed: number;
+            not_recorded: number;
+            pending: number;
+            running: number;
+            skipped: number;
+            succeeded: number;
+            total: number;
+          };
+          /**
+           * @description When the stage's last step finished. Null until the stage is done.
+           */
+          finished_at: string | null;
+          /**
+           * @description When the stage's first step started.
+           */
+          started_at: string | null;
+          /**
+           * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+           */
+          status: RssArticleGetStatus200ResultProcessingStagesContentStatusEnumKey;
+        };
+        enrichment: {
+          /**
+           * @description Step counts by status. Custom skills count once they start; the other steps always count.
+           */
+          counts: {
+            failed: number;
+            not_recorded: number;
+            pending: number;
+            running: number;
+            skipped: number;
+            succeeded: number;
+            total: number;
+          };
+          /**
+           * @description When the stage's last step finished. Null until the stage is done.
+           */
+          finished_at: string | null;
+          /**
+           * @description When the stage's first step started.
+           */
+          started_at: string | null;
+          /**
+           * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+           */
+          status: RssArticleGetStatus200ResultProcessingStagesEnrichmentStatusEnumKey;
+        };
+        indicators: {
+          /**
+           * @description Step counts by status. Custom skills count once they start; the other steps always count.
+           */
+          counts: {
+            failed: number;
+            not_recorded: number;
+            pending: number;
+            running: number;
+            skipped: number;
+            succeeded: number;
+            total: number;
+          };
+          /**
+           * @description When the stage's last step finished. Null until the stage is done.
+           */
+          finished_at: string | null;
+          /**
+           * @description When the stage's first step started.
+           */
+          started_at: string | null;
+          /**
+           * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+           */
+          status: RssArticleGetStatus200ResultProcessingStagesIndicatorsStatusEnumKey;
+        };
+      };
+      /**
+       * @description When the article's processing last changed.
+       */
+      updated_at: string;
     } | null;
     published_at: string | null;
     read: boolean;
@@ -292982,6 +294808,142 @@ export type RssArticleContentGetResponses = {
  * @description Union of all possible responses
  */
 export type RssArticleContentGetResponse = RssArticleContentGetStatus200
+
+export type RssArticleProcessingGetPath = {
+  accountId: string;
+  /**
+   * @description Threat Signals article UUID
+   *
+   * Format: `uuid`
+   */
+  articleId: string;
+}
+
+export const rssArticleProcessingGetStatus200ResultStagesStageEnum = {
+  content: 'content',
+  indicators: 'indicators',
+  enrichment: 'enrichment',
+} as const;
+
+export type RssArticleProcessingGetStatus200ResultStagesStageEnumKey = (typeof rssArticleProcessingGetStatus200ResultStagesStageEnum)[keyof typeof rssArticleProcessingGetStatus200ResultStagesStageEnum]
+
+export const rssArticleProcessingGetStatus200ResultStagesStatusEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+} as const;
+
+export type RssArticleProcessingGetStatus200ResultStagesStatusEnumKey = (typeof rssArticleProcessingGetStatus200ResultStagesStatusEnum)[keyof typeof rssArticleProcessingGetStatus200ResultStagesStatusEnum]
+
+export const rssArticleProcessingGetStatus200ResultStagesStepsStatusEnum = {
+  pending: 'pending',
+  running: 'running',
+  succeeded: 'succeeded',
+  failed: 'failed',
+  skipped: 'skipped',
+  not_recorded: 'not_recorded',
+} as const;
+
+export type RssArticleProcessingGetStatus200ResultStagesStepsStatusEnumKey = (typeof rssArticleProcessingGetStatus200ResultStagesStepsStatusEnum)[keyof typeof rssArticleProcessingGetStatus200ResultStagesStepsStatusEnum]
+
+export type RssArticleProcessingGetStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  result: {
+    /**
+     * @description Step counts by status. Custom skills count once they start; the other steps always count.
+     */
+    counts: {
+      failed: number;
+      not_recorded: number;
+      pending: number;
+      running: number;
+      skipped: number;
+      succeeded: number;
+      total: number;
+    };
+    /**
+     * @description True when every stage succeeded, failed or was skipped. Clients can stop polling then.
+     */
+    done: boolean;
+    /**
+     * @description content, indicators and enrichment, in that order.
+     */
+    stages: {
+      /**
+       * @description Step counts by status. Custom skills count once they start; the other steps always count.
+       */
+      counts: {
+        failed: number;
+        not_recorded: number;
+        pending: number;
+        running: number;
+        skipped: number;
+        succeeded: number;
+        total: number;
+      };
+      /**
+       * @description When the stage's last step finished. Null until the stage is done.
+       */
+      finished_at: string | null;
+      stage: RssArticleProcessingGetStatus200ResultStagesStageEnumKey;
+      /**
+       * @description When the stage's first step started.
+       */
+      started_at: string | null;
+      /**
+       * @description pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+       */
+      status: RssArticleProcessingGetStatus200ResultStagesStatusEnumKey;
+      /**
+       * @description In the order they started.
+       */
+      steps: {
+        finished_at: string | null;
+        /**
+         * @description The custom skill ID for skill steps; empty otherwise.
+         */
+        key: string;
+        started_at: string | null;
+        /**
+         * @description pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded.
+         */
+        status: RssArticleProcessingGetStatus200ResultStagesStepsStatusEnumKey;
+        /**
+         * @description content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir.
+         */
+        step: string;
+      }[];
+    }[];
+    /**
+     * @description When the article's processing last changed.
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type RssArticleProcessingGetStatus400 = unknown
+
+export type RssArticleProcessingGetOptions = {
+  body?: never | undefined;
+  path: RssArticleProcessingGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RssArticleProcessingGetResponses = {
+  '200': RssArticleProcessingGetStatus200;
+  '400': RssArticleProcessingGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RssArticleProcessingGetResponse = RssArticleProcessingGetStatus200
 
 export type RssArticleReprocessPath = {
   accountId: string;
@@ -297273,6 +299235,195 @@ export type GenerateImageRegistryCredentialsResponses = {
  * @description Union of all possible responses
  */
 export type GenerateImageRegistryCredentialsResponse = GenerateImageRegistryCredentialsStatus201
+
+export type ListSnapshotsPath = {
+  /**
+   * @description Account identifier.
+   * @example account-123
+   */
+  accountId: string;
+}
+
+export type ListSnapshotsQuery = {
+  /**
+   * @description Only list the snapshots of this application.
+   * @pattern ^[A-Za-z0-9._-]{1,128}$
+   */
+  application_id?: string | undefined;
+  /**
+   * @description Maximum number of snapshots to return. Defaults to 100.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Opaque token from a previous response to retrieve the next page.
+   */
+  page_token?: string | undefined;
+  /**
+   * @description The jurisdiction of the managed registry to list. Without it, the default managed registry is listed.
+   */
+  jurisdiction?: CcSnapshotRegistryJurisdictionKey | undefined;
+}
+
+export type ListSnapshotsStatus200 = CcV4BaseResponse & {
+  /**
+   * @description A page of snapshots.
+   */
+  result: CcListSnapshots;
+  /**
+   * @description Cursor pagination details for a v4 API list response.
+   */
+  result_info: CcV4PaginatedResultInfo;
+}
+
+export type ListSnapshotsStatus400 = CcV4BaseErrorResponse
+
+export type ListSnapshotsStatus401 = CcV4BaseErrorResponse
+
+export type ListSnapshotsStatus403 = CcV4BaseErrorResponse
+
+export type ListSnapshotsStatus500 = CcV4BaseErrorResponse
+
+export type ListSnapshotsStatus503 = CcV4BaseErrorResponse
+
+export type ListSnapshotsOptions = {
+  body?: never | undefined;
+  path: ListSnapshotsPath;
+  query?: ListSnapshotsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ListSnapshotsResponses = {
+  '200': ListSnapshotsStatus200;
+  '400': ListSnapshotsStatus400;
+  '401': ListSnapshotsStatus401;
+  '403': ListSnapshotsStatus403;
+  '500': ListSnapshotsStatus500;
+  '503': ListSnapshotsStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListSnapshotsResponse = ListSnapshotsStatus200
+
+export type DeleteSnapshotPath = {
+  /**
+   * @description Account identifier.
+   * @example account-123
+   */
+  accountId: string;
+  /**
+   * @description The ID of a snapshot.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+   */
+  snapshotId: CcSnapshotID;
+}
+
+export type DeleteSnapshotQuery = {
+  /**
+   * @description The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry.
+   */
+  jurisdiction?: CcSnapshotRegistryJurisdictionKey | undefined;
+}
+
+export type DeleteSnapshotStatus200 = CcV4BaseResponse & {
+  result: CcDeletedSnapshot;
+}
+
+export type DeleteSnapshotStatus400 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotStatus401 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotStatus403 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotStatus404 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotStatus409 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotStatus500 = CcV4BaseErrorResponse
+
+export type DeleteSnapshotOptions = {
+  body?: never | undefined;
+  path: DeleteSnapshotPath;
+  query?: DeleteSnapshotQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type DeleteSnapshotResponses = {
+  '200': DeleteSnapshotStatus200;
+  '400': DeleteSnapshotStatus400;
+  '401': DeleteSnapshotStatus401;
+  '403': DeleteSnapshotStatus403;
+  '404': DeleteSnapshotStatus404;
+  '409': DeleteSnapshotStatus409;
+  '500': DeleteSnapshotStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteSnapshotResponse = DeleteSnapshotStatus200
+
+export type GetSnapshotPath = {
+  /**
+   * @description Account identifier.
+   * @example account-123
+   */
+  accountId: string;
+  /**
+   * @description The ID of a snapshot.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+   */
+  snapshotId: CcSnapshotID;
+}
+
+export type GetSnapshotQuery = {
+  /**
+   * @description The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read.
+   */
+  jurisdiction?: CcSnapshotRegistryJurisdictionKey | undefined;
+}
+
+export type GetSnapshotStatus200 = CcV4BaseResponse & {
+  result: CcSnapshot;
+}
+
+export type GetSnapshotStatus400 = CcV4BaseErrorResponse
+
+export type GetSnapshotStatus401 = CcV4BaseErrorResponse
+
+export type GetSnapshotStatus403 = CcV4BaseErrorResponse
+
+export type GetSnapshotStatus404 = CcV4BaseErrorResponse
+
+export type GetSnapshotStatus500 = CcV4BaseErrorResponse
+
+export type GetSnapshotOptions = {
+  body?: never | undefined;
+  path: GetSnapshotPath;
+  query?: GetSnapshotQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type GetSnapshotResponses = {
+  '200': GetSnapshotStatus200;
+  '400': GetSnapshotStatus400;
+  '401': GetSnapshotStatus401;
+  '403': GetSnapshotStatus403;
+  '404': GetSnapshotStatus404;
+  '500': GetSnapshotStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetSnapshotResponse = GetSnapshotStatus200
 
 export type GetUsagePath = {
   /**
@@ -306161,6 +308312,16 @@ export type DevicesUpdateDefaultDeviceSettingsPolicyBody = {
    */
   allowed_to_leave?: TeamsDevicesAllowedToLeave | undefined;
   /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_exclude?: (TeamsDevicesAlwaysExcludeRequest | null) | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_include?: (TeamsDevicesAlwaysIncludeRequest | null) | undefined;
+  /**
    * @description The amount of time in seconds to reconnect after having been disabled.
    * @default 0
    * @example 0
@@ -306172,6 +308333,12 @@ export type DevicesUpdateDefaultDeviceSettingsPolicyBody = {
    * @example 180
    */
   captive_portal?: TeamsDevicesCaptivePortal | undefined;
+  /**
+   * @description A description of the profile. Set to null to unset.
+   * @maxLength 500
+   * @example Policy for test teams.
+   */
+  description?: (TeamsDevicesSchemasDescriptionRequest | null) | undefined;
   /**
    * @description If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
    * @default false
@@ -306237,6 +308404,11 @@ export type DevicesUpdateDefaultDeviceSettingsPolicyBody = {
   sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport | undefined;
   service_mode_v2?: TeamsDevicesServiceModeV2 | undefined;
   /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  speed_test_settings?: (TeamsDevicesSpeedTestSettingsRequest | null) | undefined;
+  /**
    * @description The URL to launch when the Send Feedback button is clicked.
    * @default ''
    * @example https://1.1.1.1/help
@@ -306261,9 +308433,9 @@ export type DevicesUpdateDefaultDeviceSettingsPolicyBody = {
    */
   uninstall_protection?: TeamsDevicesUninstallProtection | undefined;
   /**
-   * @description Virtual network access settings for the device.
+   * @description Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
    */
-  virtual_networks?: (TeamsDevicesVirtualNetworks | null) | undefined;
+  virtual_networks?: (TeamsDevicesVirtualNetworksUpdateRequest | null) | undefined;
 }
 
 export type DevicesUpdateDefaultDeviceSettingsPolicyOptions = {
@@ -306313,6 +308485,16 @@ export type DevicesCreateDeviceSettingsPolicyBody = {
    * @example true
    */
   allowed_to_leave?: TeamsDevicesAllowedToLeave | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_exclude?: (TeamsDevicesAlwaysExcludeRequest | null) | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_include?: (TeamsDevicesAlwaysIncludeRequest | null) | undefined;
   /**
    * @description The amount of time in seconds to reconnect after having been disabled.
    * @default 0
@@ -306384,7 +308566,7 @@ export type DevicesCreateDeviceSettingsPolicyBody = {
   /**
    * @default [{"suffix":"intranet"},{"suffix":"internal"},{"suffix":"private"},{"suffix":"localdomain"},{"suffix":"domain"},{"suffix":"lan"},{"suffix":"home"},{"suffix":"host"},{"suffix":"corp"},{"suffix":"local"},{"suffix":"localhost"},{"suffix":"home.arpa"},{"suffix":"invalid"},{"suffix":"test"}]
    */
-  fallback_domains?: TeamsDevicesFallbackDomains | undefined;
+  fallback_domains?: TeamsDevicesFallbackDomainsRequest | undefined;
   /**
    * @description Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
    */
@@ -306421,7 +308603,7 @@ export type DevicesCreateDeviceSettingsPolicyBody = {
    */
   precedence?: TeamsDevicesPrecedence | undefined;
   /**
-   * @description The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+   * @description The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
    * @default 'warp'
    * @example warp
    */
@@ -306439,6 +308621,11 @@ export type DevicesCreateDeviceSettingsPolicyBody = {
    */
   sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport | undefined;
   service_mode_v2?: TeamsDevicesServiceModeV2 | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  speed_test_settings?: (TeamsDevicesSpeedTestSettingsRequest | null) | undefined;
   /**
    * @description The URL to launch when the Send Feedback button is clicked.
    * @default ''
@@ -306562,7 +308749,7 @@ export type DevicesSetSplitTunnelExcludeListStatus200 = TeamsDevicesSplitTunnelR
 
 export type DevicesSetSplitTunnelExcludeListStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetSplitTunnelExcludeListBody = TeamsDevicesSplitTunnelRequest[]
+export type DevicesSetSplitTunnelExcludeListBody = TeamsDevicesSplitTunnelRequest[] | null
 
 export type DevicesSetSplitTunnelExcludeListOptions = {
   body: DevicesSetSplitTunnelExcludeListBody;
@@ -306657,7 +308844,10 @@ export type DevicesSetLocalDomainFallbackListStatus200 = TeamsDevicesFallbackDom
 
 export type DevicesSetLocalDomainFallbackListStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetLocalDomainFallbackListBody = TeamsDevicesFallbackDomain[]
+/**
+ * @default [{"suffix":"intranet"},{"suffix":"internal"},{"suffix":"private"},{"suffix":"localdomain"},{"suffix":"domain"},{"suffix":"lan"},{"suffix":"home"},{"suffix":"host"},{"suffix":"corp"},{"suffix":"local"},{"suffix":"localhost"},{"suffix":"home.arpa"},{"suffix":"invalid"},{"suffix":"test"}]
+ */
+export type DevicesSetLocalDomainFallbackListBody = TeamsDevicesFallbackDomainsRequest
 
 export type DevicesSetLocalDomainFallbackListOptions = {
   body: DevicesSetLocalDomainFallbackListBody;
@@ -306715,7 +308905,7 @@ export type DevicesSetSplitTunnelIncludeListStatus200 = TeamsDevicesSplitTunnelI
 
 export type DevicesSetSplitTunnelIncludeListStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetSplitTunnelIncludeListBody = TeamsDevicesSplitTunnelIncludeRequest[]
+export type DevicesSetSplitTunnelIncludeListBody = TeamsDevicesSplitTunnelIncludeRequest[] | null
 
 export type DevicesSetSplitTunnelIncludeListOptions = {
   body: DevicesSetSplitTunnelIncludeListBody;
@@ -306836,6 +309026,16 @@ export type DevicesUpdateDeviceSettingsPolicyBody = {
    */
   allowed_to_leave?: TeamsDevicesAllowedToLeave | undefined;
   /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_exclude?: (TeamsDevicesAlwaysExcludeRequest | null) | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  always_include?: (TeamsDevicesAlwaysIncludeRequest | null) | undefined;
+  /**
    * @description The amount of time in seconds to reconnect after having been disabled.
    * @default 0
    * @example 0
@@ -306858,11 +309058,11 @@ export type DevicesUpdateDeviceSettingsPolicyBody = {
    */
   default?: TeamsDevicesDefault | undefined;
   /**
-   * @description A description of the policy.
+   * @description A description of the profile. Set to null to unset.
    * @maxLength 500
    * @example Policy for test teams.
    */
-  description?: TeamsDevicesSchemasDescription | undefined;
+  description?: (TeamsDevicesSchemasDescriptionRequest | null) | undefined;
   /**
    * @description If the `dns_server` field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to `true`.
    * @default false
@@ -306937,6 +309137,12 @@ export type DevicesUpdateDeviceSettingsPolicyBody = {
    */
   precedence?: TeamsDevicesPrecedence | undefined;
   /**
+   * @description The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
+   * @default 'warp'
+   * @example warp
+   */
+  profile_type?: TeamsDevicesProfileTypeKey | undefined;
+  /**
    * @description Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
    * @default true
    * @example true
@@ -306949,6 +309155,11 @@ export type DevicesUpdateDeviceSettingsPolicyBody = {
    */
   sccm_vpn_boundary_support?: TeamsDevicesSccmVpnBoundarySupport | undefined;
   service_mode_v2?: TeamsDevicesServiceModeV2 | undefined;
+  /**
+   * @description Deprecated and unused. This field is ignored by the server.
+   * @deprecated
+   */
+  speed_test_settings?: (TeamsDevicesSpeedTestSettingsRequest | null) | undefined;
   /**
    * @description The URL to launch when the Send Feedback button is clicked.
    * @default ''
@@ -306974,9 +309185,9 @@ export type DevicesUpdateDeviceSettingsPolicyBody = {
    */
   uninstall_protection?: TeamsDevicesUninstallProtection | undefined;
   /**
-   * @description Virtual network access settings for the device.
+   * @description Virtual network access settings for the device. Both `allowed` and `default` are required when configuring `virtual_networks` for the first time; either may be omitted when updating an existing configuration.
    */
-  virtual_networks?: (TeamsDevicesVirtualNetworks | null) | undefined;
+  virtual_networks?: (TeamsDevicesVirtualNetworksUpdateRequest | null) | undefined;
 }
 
 export type DevicesUpdateDeviceSettingsPolicyOptions = {
@@ -307087,7 +309298,7 @@ export type DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyStatus200 = 
 
 export type DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyBody = TeamsDevicesSplitTunnelRequest[]
+export type DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyBody = TeamsDevicesSplitTunnelRequest[] | null
 
 export type DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyOptions = {
   body: DevicesSetSplitTunnelExcludeListForADeviceSettingsPolicyBody;
@@ -307197,7 +309408,10 @@ export type DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyStatus200 =
 
 export type DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyBody = TeamsDevicesFallbackDomain[]
+/**
+ * @default [{"suffix":"intranet"},{"suffix":"internal"},{"suffix":"private"},{"suffix":"localdomain"},{"suffix":"domain"},{"suffix":"lan"},{"suffix":"home"},{"suffix":"host"},{"suffix":"corp"},{"suffix":"local"},{"suffix":"localhost"},{"suffix":"home.arpa"},{"suffix":"invalid"},{"suffix":"test"}]
+ */
+export type DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyBody = TeamsDevicesFallbackDomainsRequest
 
 export type DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyOptions = {
   body: DevicesSetLocalDomainFallbackListForADeviceSettingsPolicyBody;
@@ -307265,7 +309479,7 @@ export type DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyStatus200 = 
 
 export type DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
 
-export type DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyBody = TeamsDevicesSplitTunnelIncludeRequest[]
+export type DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyBody = TeamsDevicesSplitTunnelIncludeRequest[] | null
 
 export type DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyOptions = {
   body: DevicesSetSplitTunnelIncludeListForADeviceSettingsPolicyBody;
@@ -331906,7 +334120,7 @@ export type AccountLoadBalancerPoolsCreatePoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -332093,7 +334307,7 @@ export type AccountLoadBalancerPoolsPatchPoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -332212,7 +334426,7 @@ export type AccountLoadBalancerPoolsUpdatePoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -363427,6 +365641,7 @@ export const secretsStoreSecretsListScopesEnum = {
   access: 'access',
   containers: 'containers',
   websearch: 'websearch',
+  agents: 'agents',
 } as const;
 
 export type SecretsStoreSecretsListScopesEnumKey = (typeof secretsStoreSecretsListScopesEnum)[keyof typeof secretsStoreSecretsListScopesEnum]
@@ -387462,8 +389677,13 @@ export type WorkerScriptUploadWorkerModuleStatus200 = WorkersScriptResponseUploa
 
 export type WorkerScriptUploadWorkerModuleStatus400 = WorkersApiResponseCommonFailure | WorkersExportsReconciliationErrorResponse
 
-export type WorkerScriptUploadWorkerModuleBody = WorkersMultipartScript & {
-  metadata?: {
+export type WorkerScriptUploadWorkerModuleBody = {
+  /**
+   * @description An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.
+   * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
+   */
+  files?: Blob[] | undefined;
+  metadata: WorkersMultipartScriptMetadata & {
     /**
      * @description Annotations for the version created by this upload.
      */
@@ -387481,7 +389701,7 @@ export type WorkerScriptUploadWorkerModuleBody = WorkersMultipartScript & {
        */
       'workers/tag'?: string | undefined;
     } | undefined;
-  } | undefined;
+  };
 }
 
 export type WorkerScriptUploadWorkerModuleOptions = {
@@ -404673,7 +406893,7 @@ export type LoadBalancerPoolsPatchPoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
@@ -404786,7 +407006,7 @@ export type LoadBalancerPoolsUpdatePoolBody = {
    */
   latitude?: LoadBalancingLatitude | undefined;
   /**
-   * @description Configures load shedding policies and percentages for the pool.
+   * @description Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
    */
   load_shedding?: (LoadBalancingLoadShedding | null) | undefined;
   /**
