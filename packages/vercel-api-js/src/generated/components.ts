@@ -3993,6 +3993,7 @@ import type {
 	UpdateAiGatewayVirtualModelConfigBySlugStatus401,
 	UpdateAiGatewayVirtualModelConfigBySlugStatus403,
 	UpdateAiGatewayVirtualModelConfigBySlugStatus404,
+	UpdateAiGatewayVirtualModelConfigBySlugStatus409,
 	UpdateAiGatewayVirtualModelConfigBySlugStatus410,
 	UpdateAiGatewayVirtualModelConfigBySlugStatus429,
 	UpdateAiGatewayVirtualModelConfigBySlugStatus500,
@@ -4002,6 +4003,7 @@ import type {
 	UpdateAiGatewayVirtualModelConfigStatus401,
 	UpdateAiGatewayVirtualModelConfigStatus403,
 	UpdateAiGatewayVirtualModelConfigStatus404,
+	UpdateAiGatewayVirtualModelConfigStatus409,
 	UpdateAiGatewayVirtualModelConfigStatus410,
 	UpdateAiGatewayVirtualModelConfigStatus429,
 	UpdateAiGatewayVirtualModelConfigStatus500,
@@ -5418,6 +5420,7 @@ export async function updateAiGatewayVirtualModelConfig(
 			| UpdateAiGatewayVirtualModelConfigStatus401
 			| UpdateAiGatewayVirtualModelConfigStatus403
 			| UpdateAiGatewayVirtualModelConfigStatus404
+			| UpdateAiGatewayVirtualModelConfigStatus409
 			| UpdateAiGatewayVirtualModelConfigStatus410
 			| UpdateAiGatewayVirtualModelConfigStatus429
 			| UpdateAiGatewayVirtualModelConfigStatus500
@@ -5596,6 +5599,7 @@ export async function updateAiGatewayVirtualModelConfigBySlug(
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus401
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus403
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus404
+			| UpdateAiGatewayVirtualModelConfigBySlugStatus409
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus410
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus429
 			| UpdateAiGatewayVirtualModelConfigBySlugStatus500
@@ -17514,7 +17518,7 @@ export async function addOrganizationTeam(
 
 /**
  * @summary Delete Team from Organization
- * @description Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access.
+ * @description Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access.
  * @link /v1/organizations/{organizationId}/teams/{targetTeamId}
  */
 export async function removeOrganizationTeam(

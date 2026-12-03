@@ -7587,6 +7587,14 @@ export const userEventPayloadCadenceEnum = {
 export type UserEventPayloadCadenceEnumKey =
 	(typeof userEventPayloadCadenceEnum)[keyof typeof userEventPayloadCadenceEnum];
 
+export const userEventPayloadScopeEnum14 = {
+	all: "all",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadScopeEnum14Key =
+	(typeof userEventPayloadScopeEnum14)[keyof typeof userEventPayloadScopeEnum14];
+
 export const userEventPayloadTierEnum = {
 	plus: "plus",
 	pro: "pro",
@@ -7631,13 +7639,13 @@ export const userEventPayloadPreviousAccessEnum3 = {
 export type UserEventPayloadPreviousAccessEnum3Key =
 	(typeof userEventPayloadPreviousAccessEnum3)[keyof typeof userEventPayloadPreviousAccessEnum3];
 
-export const userEventPayloadScopeEnum14 = {
+export const userEventPayloadScopeEnum15 = {
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadScopeEnum14Key =
-	(typeof userEventPayloadScopeEnum14)[keyof typeof userEventPayloadScopeEnum14];
+export type UserEventPayloadScopeEnum15Key =
+	(typeof userEventPayloadScopeEnum15)[keyof typeof userEventPayloadScopeEnum15];
 
 export const userEventPayloadAppClientAuthenticationUsedMethodEnum = {
 	client_secret_basic: "client_secret_basic",
@@ -7717,14 +7725,14 @@ export const userEventPayloadProjectScopeEnum = {
 export type UserEventPayloadProjectScopeEnumKey =
 	(typeof userEventPayloadProjectScopeEnum)[keyof typeof userEventPayloadProjectScopeEnum];
 
-export const userEventPayloadScopeEnum15 = {
+export const userEventPayloadScopeEnum16 = {
 	project: "project",
 	team: "team",
 	user: "user",
 } as const;
 
-export type UserEventPayloadScopeEnum15Key =
-	(typeof userEventPayloadScopeEnum15)[keyof typeof userEventPayloadScopeEnum15];
+export type UserEventPayloadScopeEnum16Key =
+	(typeof userEventPayloadScopeEnum16)[keyof typeof userEventPayloadScopeEnum16];
 
 export const userEventPayloadLogoutSourceEnum = {
 	v0: "v0",
@@ -7758,14 +7766,14 @@ export const userEventPayloadOriginEnum2 = {
 export type UserEventPayloadOriginEnum2Key =
 	(typeof userEventPayloadOriginEnum2)[keyof typeof userEventPayloadOriginEnum2];
 
-export const userEventPayloadScopeEnum16 = {
+export const userEventPayloadScopeEnum17 = {
 	project: "project",
 	team: "team",
 	user: "user",
 } as const;
 
-export type UserEventPayloadScopeEnum16Key =
-	(typeof userEventPayloadScopeEnum16)[keyof typeof userEventPayloadScopeEnum16];
+export type UserEventPayloadScopeEnum17Key =
+	(typeof userEventPayloadScopeEnum17)[keyof typeof userEventPayloadScopeEnum17];
 
 export const userEventTypeEnum = {
 	"access-group-created": "access-group-created",
@@ -8162,12 +8170,16 @@ export const userEventTypeEnum = {
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
 	"messageboard-private-project-granted": "messageboard-private-project-granted",
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
+	"messageboard-private-sync-created": "messageboard-private-sync-created",
+	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
 	"messageboard-project-private-channel-created": "messageboard-project-private-channel-created",
 	"messageboard-project-revoked": "messageboard-project-revoked",
 	"messageboard-schema-registered": "messageboard-schema-registered",
+	"messageboard-sync-created": "messageboard-sync-created",
+	"messageboard-sync-removed": "messageboard-sync-removed",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -8824,6 +8836,18 @@ export type UserEvent = {
 						channelId: string;
 						fields: string[];
 						operationId: string;
+				  }
+				| {
+						boardId: string;
+						channelId: string;
+						environment?: string | undefined;
+						operationId: string;
+						/**
+						 * @description Set when a deployment asked, which a user event has no author for.
+						 */
+						projectId?: string | undefined;
+						source: string;
+						syncId: string;
 				  }
 				| {
 						boardId: string;
@@ -15448,6 +15472,7 @@ export type UserEvent = {
 				| {
 						cadence: UserEventPayloadCadenceEnumKey;
 						projectIds: string[];
+						scope?: UserEventPayloadScopeEnum14Key | undefined;
 						team: {
 							id: string;
 							name?: string | undefined;
@@ -15541,7 +15566,7 @@ export type UserEvent = {
 							enabled: false | true;
 							issuerUrls: string[];
 						};
-						scope: UserEventPayloadScopeEnum14Key;
+						scope: UserEventPayloadScopeEnum15Key;
 				  }
 				| {
 						/**
@@ -15848,7 +15873,7 @@ export type UserEvent = {
 						/**
 						 * @description Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
 						 */
-						scope: UserEventPayloadScopeEnum15Key;
+						scope: UserEventPayloadScopeEnum16Key;
 						source?: "v0" | undefined;
 						/**
 						 * @description Present when `scope` is `'team'` or `'project'`.
@@ -15915,7 +15940,7 @@ export type UserEvent = {
 						reqId?: string | undefined;
 						reqUrl?: string | undefined;
 						revoked?: (false | true) | undefined;
-						scope?: UserEventPayloadScopeEnum16Key | undefined;
+						scope?: UserEventPayloadScopeEnum17Key | undefined;
 						source?: "v0" | undefined;
 						teamId?: string | undefined;
 						tokenId: string;
@@ -16523,12 +16548,16 @@ export const listEventTypeNameEnum = {
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
 	"messageboard-private-project-granted": "messageboard-private-project-granted",
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
+	"messageboard-private-sync-created": "messageboard-private-sync-created",
+	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
 	"messageboard-project-private-channel-created": "messageboard-project-private-channel-created",
 	"messageboard-project-revoked": "messageboard-project-revoked",
 	"messageboard-schema-registered": "messageboard-schema-registered",
+	"messageboard-sync-created": "messageboard-sync-created",
+	"messageboard-sync-removed": "messageboard-sync-removed",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -17396,12 +17425,16 @@ export const listEventTypeReplacedByEnum = {
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
 	"messageboard-private-project-granted": "messageboard-private-project-granted",
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
+	"messageboard-private-sync-created": "messageboard-private-sync-created",
+	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
 	"messageboard-project-private-channel-created": "messageboard-project-private-channel-created",
 	"messageboard-project-revoked": "messageboard-project-revoked",
 	"messageboard-schema-registered": "messageboard-schema-registered",
+	"messageboard-sync-created": "messageboard-sync-created",
+	"messageboard-sync-removed": "messageboard-sync-removed",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -24027,6 +24060,8 @@ export type UpdateAiGatewayVirtualModelConfigStatus403 = unknown;
 
 export type UpdateAiGatewayVirtualModelConfigStatus404 = unknown;
 
+export type UpdateAiGatewayVirtualModelConfigStatus409 = unknown;
+
 export type UpdateAiGatewayVirtualModelConfigStatus410 = unknown;
 
 export type UpdateAiGatewayVirtualModelConfigStatus429 = unknown;
@@ -24295,6 +24330,7 @@ export type UpdateAiGatewayVirtualModelConfigResponses = {
 	"401": UpdateAiGatewayVirtualModelConfigStatus401;
 	"403": UpdateAiGatewayVirtualModelConfigStatus403;
 	"404": UpdateAiGatewayVirtualModelConfigStatus404;
+	"409": UpdateAiGatewayVirtualModelConfigStatus409;
 	"410": UpdateAiGatewayVirtualModelConfigStatus410;
 	"429": UpdateAiGatewayVirtualModelConfigStatus429;
 	"500": UpdateAiGatewayVirtualModelConfigStatus500;
@@ -24510,6 +24546,8 @@ export type UpdateAiGatewayVirtualModelConfigBySlugStatus401 = unknown;
 export type UpdateAiGatewayVirtualModelConfigBySlugStatus403 = unknown;
 
 export type UpdateAiGatewayVirtualModelConfigBySlugStatus404 = unknown;
+
+export type UpdateAiGatewayVirtualModelConfigBySlugStatus409 = unknown;
 
 export type UpdateAiGatewayVirtualModelConfigBySlugStatus410 = unknown;
 
@@ -24779,6 +24817,7 @@ export type UpdateAiGatewayVirtualModelConfigBySlugResponses = {
 	"401": UpdateAiGatewayVirtualModelConfigBySlugStatus401;
 	"403": UpdateAiGatewayVirtualModelConfigBySlugStatus403;
 	"404": UpdateAiGatewayVirtualModelConfigBySlugStatus404;
+	"409": UpdateAiGatewayVirtualModelConfigBySlugStatus409;
 	"410": UpdateAiGatewayVirtualModelConfigBySlugStatus410;
 	"429": UpdateAiGatewayVirtualModelConfigBySlugStatus429;
 	"500": UpdateAiGatewayVirtualModelConfigBySlugStatus500;
@@ -27784,6 +27823,25 @@ export type StageRedirectsStatus200 = {
 		alias?: string | undefined;
 		createdBy: string;
 		/**
+		 * @description Who created the version. Unset on versions created before it was recorded.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The ID of the creator.
+					 */
+					id: string;
+					/**
+					 * @description The display name of the creator, when available. Only set when listing versions.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the creator.
+					 */
+					type: string;
+			  }
+			| undefined;
+		/**
 		 * @description The unique identifier for the version.
 		 */
 		id: string;
@@ -27950,6 +28008,25 @@ export type GetRedirectsStatus200 =
 						alias?: string | undefined;
 						createdBy: string;
 						/**
+						 * @description Who created the version. Unset on versions created before it was recorded.
+						 */
+						creator?:
+							| {
+									/**
+									 * @description The ID of the creator.
+									 */
+									id: string;
+									/**
+									 * @description The display name of the creator, when available. Only set when listing versions.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the creator.
+									 */
+									type: string;
+							  }
+							| undefined;
+						/**
 						 * @description The unique identifier for the version.
 						 */
 						id: string;
@@ -27999,6 +28076,25 @@ export type GetRedirectsStatus200 =
 				 */
 				alias?: string | undefined;
 				createdBy: string;
+				/**
+				 * @description Who created the version. Unset on versions created before it was recorded.
+				 */
+				creator?:
+					| {
+							/**
+							 * @description The ID of the creator.
+							 */
+							id: string;
+							/**
+							 * @description The display name of the creator, when available. Only set when listing versions.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the creator.
+							 */
+							type: string;
+					  }
+					| undefined;
 				/**
 				 * @description The unique identifier for the version.
 				 */
@@ -28082,6 +28178,25 @@ export type DeleteRedirectsStatus200 =
 				alias?: string | undefined;
 				createdBy: string;
 				/**
+				 * @description Who created the version. Unset on versions created before it was recorded.
+				 */
+				creator?:
+					| {
+							/**
+							 * @description The ID of the creator.
+							 */
+							id: string;
+							/**
+							 * @description The display name of the creator, when available. Only set when listing versions.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the creator.
+							 */
+							type: string;
+					  }
+					| undefined;
+				/**
 				 * @description The unique identifier for the version.
 				 */
 				id: string;
@@ -28117,6 +28232,25 @@ export type DeleteRedirectsStatus200 =
 				alias?: string | undefined;
 				createdBy: string;
 				/**
+				 * @description Who created the version. Unset on versions created before it was recorded.
+				 */
+				creator?:
+					| {
+							/**
+							 * @description The ID of the creator.
+							 */
+							id: string;
+							/**
+							 * @description The display name of the creator, when available. Only set when listing versions.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the creator.
+							 */
+							type: string;
+					  }
+					| undefined;
+				/**
 				 * @description The unique identifier for the version.
 				 */
 				id: string;
@@ -28151,6 +28285,25 @@ export type DeleteRedirectsStatus200 =
 				 */
 				alias?: string | undefined;
 				createdBy: string;
+				/**
+				 * @description Who created the version. Unset on versions created before it was recorded.
+				 */
+				creator?:
+					| {
+							/**
+							 * @description The ID of the creator.
+							 */
+							id: string;
+							/**
+							 * @description The display name of the creator, when available. Only set when listing versions.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the creator.
+							 */
+							type: string;
+					  }
+					| undefined;
 				/**
 				 * @description The unique identifier for the version.
 				 */
@@ -28248,6 +28401,25 @@ export type EditRedirectStatus200 = {
 		 */
 		alias?: string | undefined;
 		createdBy: string;
+		/**
+		 * @description Who created the version. Unset on versions created before it was recorded.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The ID of the creator.
+					 */
+					id: string;
+					/**
+					 * @description The display name of the creator, when available. Only set when listing versions.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the creator.
+					 */
+					type: string;
+			  }
+			| undefined;
 		/**
 		 * @description The unique identifier for the version.
 		 */
@@ -28359,6 +28531,25 @@ export type RestoreRedirectsStatus200 = {
 		alias?: string | undefined;
 		createdBy: string;
 		/**
+		 * @description Who created the version. Unset on versions created before it was recorded.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The ID of the creator.
+					 */
+					id: string;
+					/**
+					 * @description The display name of the creator, when available. Only set when listing versions.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the creator.
+					 */
+					type: string;
+			  }
+			| undefined;
+		/**
 		 * @description The unique identifier for the version.
 		 */
 		id: string;
@@ -28455,6 +28646,25 @@ export type GetVersionsStatus200 = {
 		alias?: string | undefined;
 		createdBy: string;
 		/**
+		 * @description Who created the version. Unset on versions created before it was recorded.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The ID of the creator.
+					 */
+					id: string;
+					/**
+					 * @description The display name of the creator, when available. Only set when listing versions.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the creator.
+					 */
+					type: string;
+			  }
+			| undefined;
+		/**
 		 * @description The unique identifier for the version.
 		 */
 		id: string;
@@ -28537,6 +28747,25 @@ export type UpdateVersionStatus200 = {
 		 */
 		alias?: string | undefined;
 		createdBy: string;
+		/**
+		 * @description Who created the version. Unset on versions created before it was recorded.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The ID of the creator.
+					 */
+					id: string;
+					/**
+					 * @description The display name of the creator, when available. Only set when listing versions.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the creator.
+					 */
+					type: string;
+			  }
+			| undefined;
 		/**
 		 * @description The unique identifier for the version.
 		 */
@@ -36290,6 +36519,11 @@ export type GetDeploymentStatus200 =
 				 */
 				avatar?: string | undefined;
 				/**
+				 * @description The display name of an app or integration creator. Not set for users; use `username`.
+				 * @example Vercel CLI
+				 */
+				name?: string | undefined;
+				/**
 				 * @description Principal type of the deployment creator.
 				 */
 				type?: GetDeploymentStatus200CreatorTypeEnumKey | undefined;
@@ -38698,7 +38932,6 @@ export type GetDeploymentStatus200 =
 						slug: string;
 				  }
 				| undefined;
-			ttyBuildLogs?: (false | true) | undefined;
 			type: "LAMBDAS";
 			/**
 			 * @description A number containing the date when the deployment was undeleted at milliseconds
@@ -38785,6 +39018,11 @@ export type GetDeploymentStatus200 =
 				 * @description The avatar of the user that created the deployment
 				 */
 				avatar?: string | undefined;
+				/**
+				 * @description The display name of an app or integration creator. Not set for users; use `username`.
+				 * @example Vercel CLI
+				 */
+				name?: string | undefined;
 				/**
 				 * @description Principal type of the deployment creator.
 				 */
@@ -39257,7 +39495,6 @@ export type GetDeploymentStatus200 =
 						slug: string;
 				  }
 				| undefined;
-			ttyBuildLogs?: (false | true) | undefined;
 			type: "LAMBDAS";
 			/**
 			 * @description A number containing the date when the deployment was undeleted at milliseconds
@@ -40430,6 +40667,11 @@ export type CreateDeploymentStatus200 =
 				 * @description The avatar of the user that created the deployment
 				 */
 				avatar?: string | undefined;
+				/**
+				 * @description The display name of an app or integration creator. Not set for users; use `username`.
+				 * @example Vercel CLI
+				 */
+				name?: string | undefined;
 				/**
 				 * @description Principal type of the deployment creator.
 				 */
@@ -42841,7 +43083,6 @@ export type CreateDeploymentStatus200 =
 						slug: string;
 				  }
 				| undefined;
-			ttyBuildLogs?: (false | true) | undefined;
 			type: "LAMBDAS";
 			/**
 			 * @description A number containing the date when the deployment was undeleted at milliseconds
@@ -44413,6 +44654,11 @@ export type CancelDeploymentStatus200 = {
 		 * @description The avatar of the user that created the deployment
 		 */
 		avatar?: string | undefined;
+		/**
+		 * @description The display name of an app or integration creator. Not set for users; use `username`.
+		 * @example Vercel CLI
+		 */
+		name?: string | undefined;
 		/**
 		 * @description Principal type of the deployment creator.
 		 */
@@ -46822,7 +47068,6 @@ export type CancelDeploymentStatus200 = {
 				slug: string;
 		  }
 		| undefined;
-	ttyBuildLogs?: (false | true) | undefined;
 	type: "LAMBDAS";
 	/**
 	 * @description A number containing the date when the deployment was undeleted at milliseconds
@@ -64262,6 +64507,23 @@ export type GetIntegrationResourcePath = {
 	resourceId: string;
 };
 
+export const getIntegrationResourceStatus200CredentialTypesEnum = {
+	oidc: "oidc",
+	static: "static",
+} as const;
+
+export type GetIntegrationResourceStatus200CredentialTypesEnumKey =
+	(typeof getIntegrationResourceStatus200CredentialTypesEnum)[keyof typeof getIntegrationResourceStatus200CredentialTypesEnum];
+
+export const getIntegrationResourceStatus200CredentialTypesSourceEnum = {
+	global: "global",
+	integration: "integration",
+	resource: "resource",
+} as const;
+
+export type GetIntegrationResourceStatus200CredentialTypesSourceEnumKey =
+	(typeof getIntegrationResourceStatus200CredentialTypesSourceEnum)[keyof typeof getIntegrationResourceStatus200CredentialTypesSourceEnum];
+
 export const getIntegrationResourceStatus200NotificationLevelEnum = {
 	error: "error",
 	info: "info",
@@ -64298,6 +64560,14 @@ export type GetIntegrationResourceStatus200 = {
 	 * @description The ID of the billing plan the resource is subscribed to, if applicable
 	 */
 	billingPlanId?: string | undefined;
+	/**
+	 * @description The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
+	 */
+	credentialTypes: GetIntegrationResourceStatus200CredentialTypesEnumKey[];
+	/**
+	 * @description Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.
+	 */
+	credentialTypesSource: GetIntegrationResourceStatus200CredentialTypesSourceEnumKey;
 	/**
 	 * @description The roles and claim rules Vercel resolves into the resource tokens it mints for this resource
 	 */
@@ -76459,7 +76729,7 @@ export type RemoveOrganizationTeamPath = {
 	 */
 	organizationId: string;
 	/**
-	 * @description The ID of the team to remove.
+	 * @description The ID of the team to delete.
 	 */
 	targetTeamId: string;
 };
@@ -142644,7 +142914,7 @@ export type ListVercelCiInvocationsStatus200 = {
 		completed?:
 			| {
 					completedAt: number;
-					conclusion?: ("succeeded" | "failed" | "skipped") | undefined;
+					conclusion?: ("succeeded" | "failed" | "skipped" | "canceled") | undefined;
 			  }
 			| undefined;
 		/**
@@ -142656,11 +142926,11 @@ export type ListVercelCiInvocationsStatus200 = {
 			  }
 			| undefined;
 		/**
-		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
 		 */
 		runConclusion?:
 			| {
-					result: "succeeded" | "failed" | "skipped";
+					result: "succeeded" | "failed" | "skipped" | "canceled";
 			  }
 			| undefined;
 		status:
@@ -143288,7 +143558,7 @@ export type ListVercelCiInvocationAttemptsStatus200 = {
 		completed?:
 			| {
 					completedAt: number;
-					conclusion?: ("succeeded" | "failed" | "skipped") | undefined;
+					conclusion?: ("succeeded" | "failed" | "skipped" | "canceled") | undefined;
 			  }
 			| undefined;
 		/**
@@ -143300,11 +143570,11 @@ export type ListVercelCiInvocationAttemptsStatus200 = {
 			  }
 			| undefined;
 		/**
-		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
 		 */
 		runConclusion?:
 			| {
-					result: "succeeded" | "failed" | "skipped";
+					result: "succeeded" | "failed" | "skipped" | "canceled";
 			  }
 			| undefined;
 		status:
@@ -143482,7 +143752,7 @@ export type GetVercelCiInvocationTreeStatus200 = {
 		completed?:
 			| {
 					completedAt: number;
-					conclusion?: ("succeeded" | "failed" | "skipped") | undefined;
+					conclusion?: ("succeeded" | "failed" | "skipped" | "canceled") | undefined;
 			  }
 			| undefined;
 		/**
@@ -143494,11 +143764,11 @@ export type GetVercelCiInvocationTreeStatus200 = {
 			  }
 			| undefined;
 		/**
-		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
 		 */
 		runConclusion?:
 			| {
-					result: "succeeded" | "failed" | "skipped";
+					result: "succeeded" | "failed" | "skipped" | "canceled";
 			  }
 			| undefined;
 		status:
@@ -143769,7 +144039,7 @@ export type GetVercelCiInvocationStatus200 = {
 		completed?:
 			| {
 					completedAt: number;
-					conclusion?: ("succeeded" | "failed" | "skipped") | undefined;
+					conclusion?: ("succeeded" | "failed" | "skipped" | "canceled") | undefined;
 			  }
 			| undefined;
 		/**
@@ -143781,11 +144051,11 @@ export type GetVercelCiInvocationStatus200 = {
 			  }
 			| undefined;
 		/**
-		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
+		 * @description The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
 		 */
 		runConclusion?:
 			| {
-					result: "succeeded" | "failed" | "skipped";
+					result: "succeeded" | "failed" | "skipped" | "canceled";
 			  }
 			| undefined;
 		status:
@@ -148530,9 +148800,15 @@ export type GetDeploymentsQuery = {
 	to?: number | undefined;
 	/**
 	 * @description Filter out deployments based on users who have created the deployment.
+	 * @deprecated
 	 * @example kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY
 	 */
 	users?: string | undefined;
+	/**
+	 * @description Filter out deployments based on their creators.
+	 * @example kr1PsOIzqEL5Xg6M4VZcZosf,cl_x7Bk2mQ9sV4nP1rT
+	 */
+	creators?: string | undefined;
 	/**
 	 * @description Get Deployments created after this JavaScript timestamp.
 	 * @example 1540095775941
@@ -148948,6 +149224,11 @@ export type GetDeploymentsStatus200 = {
 			 */
 			gitlabLogin?: string | undefined;
 			/**
+			 * @description The display name of an app or integration creator. Not set for users; use `username`.
+			 * @example Vercel CLI
+			 */
+			name?: string | undefined;
+			/**
 			 * @description Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
 			 */
 			type?: GetDeploymentsStatus200DeploymentsCreatorTypeEnumKey | undefined;
@@ -148995,6 +149276,203 @@ export type GetDeploymentsStatus200 = {
 		 * @description The expiration configured by the project retention policy
 		 */
 		expiration?: number | undefined;
+		gitSource?:
+			| (
+					| {
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repoId: string | number;
+							sha?: string | undefined;
+							type: "github";
+					  }
+					| {
+							org: string;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo: string;
+							sha?: string | undefined;
+							type: "github";
+					  }
+					| {
+							host: string;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repoId: string | number;
+							sha?: string | undefined;
+							type: "github-custom-host";
+					  }
+					| {
+							host: string;
+							org: string;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo: string;
+							sha?: string | undefined;
+							type: "github-custom-host";
+					  }
+					| {
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repoId: string | number;
+							sha?: string | undefined;
+							type: "github-limited";
+					  }
+					| {
+							org: string;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo: string;
+							sha?: string | undefined;
+							type: "github-limited";
+					  }
+					| {
+							prId?: (number | null) | undefined;
+							projectId: string | number;
+							ref?: (string | null) | undefined;
+							sha?: string | undefined;
+							type: "gitlab";
+					  }
+					| {
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repoUuid: string;
+							sha?: string | undefined;
+							type: "bitbucket";
+							workspaceUuid?: string | undefined;
+					  }
+					| {
+							owner: string;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							sha?: string | undefined;
+							slug: string;
+							type: "bitbucket";
+					  }
+					| {
+							commitMetadata?:
+								| {
+										author: {
+											date: string;
+											email: string;
+											name: string;
+										};
+										committer: {
+											date: string;
+											email: string;
+											name: string;
+										};
+										message: string;
+								  }
+								| undefined;
+							org?: string | undefined;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo?: string | undefined;
+							repoId: string;
+							repoPushedAt?: number | undefined;
+							sha: string;
+							type: "vercel";
+					  }
+					| {
+							/**
+							 * @description Owner (namespace) slug.
+							 */
+							owner?: string | undefined;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo?: string | undefined;
+							/**
+							 * @description Origin repository id.
+							 */
+							repoId: string;
+							sha?: string | undefined;
+							type: "cursor-origin";
+					  }
+					| {
+							gitUrl: string;
+							ref: string;
+							sha: string;
+							type: "custom";
+					  }
+					| {
+							org?: string | undefined;
+							ref: string;
+							repo?: string | undefined;
+							repoId: number;
+							sha: string;
+							type: "github";
+					  }
+					| {
+							host: string;
+							org?: string | undefined;
+							ref: string;
+							repo?: string | undefined;
+							repoId: number;
+							sha: string;
+							type: "github-custom-host";
+					  }
+					| {
+							org?: string | undefined;
+							ref: string;
+							repo?: string | undefined;
+							repoId: number;
+							sha: string;
+							type: "github-limited";
+					  }
+					| {
+							projectId: number;
+							ref: string;
+							sha: string;
+							type: "gitlab";
+					  }
+					| {
+							owner?: string | undefined;
+							ref: string;
+							repoUuid: string;
+							sha: string;
+							slug?: string | undefined;
+							type: "bitbucket";
+							workspaceUuid: string;
+					  }
+					| {
+							commitMetadata?:
+								| {
+										author: {
+											date: string;
+											email: string;
+											name: string;
+										};
+										committer: {
+											date: string;
+											email: string;
+											name: string;
+										};
+										message: string;
+								  }
+								| undefined;
+							org: string;
+							ref: string;
+							repo: string;
+							repoId?: string | undefined;
+							repoPushedAt?: number | undefined;
+							sha: string;
+							type: "vercel";
+					  }
+					| {
+							owner: string;
+							ref: string;
+							repo: string;
+							repoId: string;
+							sha: string;
+							type: "cursor-origin";
+					  }
+			  )
+			| undefined;
+		/**
+		 * @description The unique identifier of the deployment. Same value as `uid`.
+		 * @example dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
+		 */
+		id: string;
 		/**
 		 * @description Vercel URL to inspect the deployment.
 		 * @example https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq
@@ -149034,6 +149512,11 @@ export type GetDeploymentsStatus200 = {
 		 * @example out-of-memory
 		 */
 		oomReport?: "out-of-memory" | undefined;
+		/**
+		 * @description The unique ID of the user or team the deployment belongs to.
+		 * @example team_LLHUOMOoDlqOp8wPE4kFo9pE
+		 */
+		ownerId: string;
 		/**
 		 * @description The ID of Secure Compute network used for this deployment's passive functions
 		 */
@@ -149226,6 +149709,15 @@ export type GetDeploymentsStatus200 = {
 		 * @example production
 		 */
 		target?: (GetDeploymentsStatus200DeploymentsTargetEnumKey | null) | undefined;
+		/**
+		 * @description The team the deployment belongs to.
+		 */
+		team: {
+			avatar?: string | undefined;
+			id: string;
+			name: string;
+			slug: string;
+		};
 		/**
 		 * @description The type of the deployment.
 		 * @example LAMBDAS
