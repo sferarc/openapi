@@ -3743,6 +3743,18 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					boardId: z.string(),
+					channelId: z.string(),
+					environment: z.string().optional(),
+					operationId: z.string(),
+					projectId: z
+						.string()
+						.optional()
+						.describe("Set when a deployment asked, which a user event has no author for."),
+					source: z.string(),
+					syncId: z.string(),
+				}),
+				z.strictObject({
+					boardId: z.string(),
 					operationId: z.string(),
 					visibility: z.enum(["private", "team"]),
 				}),
@@ -11548,6 +11560,7 @@ export const userEventSchema = z
 				z.strictObject({
 					cadence: z.enum(["monthly", "weekly"]),
 					projectIds: z.array(z.string()),
+					scope: z.enum(["all", "selected"]).optional(),
 					team: z.object({
 						id: z.string(),
 						name: z.string().optional(),
@@ -12556,12 +12569,16 @@ export const userEventSchema = z
 				"messageboard-private-grant-updated",
 				"messageboard-private-project-granted",
 				"messageboard-private-project-revoked",
+				"messageboard-private-sync-created",
+				"messageboard-private-sync-removed",
 				"messageboard-project-channel-created",
 				"messageboard-project-created",
 				"messageboard-project-granted",
 				"messageboard-project-private-channel-created",
 				"messageboard-project-revoked",
 				"messageboard-schema-registered",
+				"messageboard-sync-created",
+				"messageboard-sync-removed",
 				"messageboard-visibility-updated",
 				"microfrontend-group-added",
 				"microfrontend-group-deleted",
@@ -13517,12 +13534,16 @@ export const listEventTypeSchema = z
 				"messageboard-private-grant-updated",
 				"messageboard-private-project-granted",
 				"messageboard-private-project-revoked",
+				"messageboard-private-sync-created",
+				"messageboard-private-sync-removed",
 				"messageboard-project-channel-created",
 				"messageboard-project-created",
 				"messageboard-project-granted",
 				"messageboard-project-private-channel-created",
 				"messageboard-project-revoked",
 				"messageboard-schema-registered",
+				"messageboard-sync-created",
+				"messageboard-sync-removed",
 				"messageboard-visibility-updated",
 				"microfrontend-group-added",
 				"microfrontend-group-deleted",
@@ -14370,12 +14391,16 @@ export const listEventTypeSchema = z
 					"messageboard-private-grant-updated",
 					"messageboard-private-project-granted",
 					"messageboard-private-project-revoked",
+					"messageboard-private-sync-created",
+					"messageboard-private-sync-removed",
 					"messageboard-project-channel-created",
 					"messageboard-project-created",
 					"messageboard-project-granted",
 					"messageboard-project-private-channel-created",
 					"messageboard-project-revoked",
 					"messageboard-schema-registered",
+					"messageboard-sync-created",
+					"messageboard-sync-removed",
 					"messageboard-visibility-updated",
 					"microfrontend-group-added",
 					"microfrontend-group-deleted",
@@ -20305,6 +20330,8 @@ export const updateAiGatewayVirtualModelConfigStatus403Schema = z.unknown();
 
 export const updateAiGatewayVirtualModelConfigStatus404Schema = z.unknown();
 
+export const updateAiGatewayVirtualModelConfigStatus409Schema = z.unknown();
+
 export const updateAiGatewayVirtualModelConfigStatus410Schema = z.unknown();
 
 export const updateAiGatewayVirtualModelConfigStatus429Schema = z.unknown();
@@ -20319,6 +20346,7 @@ export const updateAiGatewayVirtualModelConfigErrorSchema = z.union([
 	updateAiGatewayVirtualModelConfigStatus401Schema,
 	updateAiGatewayVirtualModelConfigStatus403Schema,
 	updateAiGatewayVirtualModelConfigStatus404Schema,
+	updateAiGatewayVirtualModelConfigStatus409Schema,
 	updateAiGatewayVirtualModelConfigStatus410Schema,
 	updateAiGatewayVirtualModelConfigStatus429Schema,
 	updateAiGatewayVirtualModelConfigStatus500Schema,
@@ -20758,6 +20786,8 @@ export const updateAiGatewayVirtualModelConfigBySlugStatus403Schema = z.unknown(
 
 export const updateAiGatewayVirtualModelConfigBySlugStatus404Schema = z.unknown();
 
+export const updateAiGatewayVirtualModelConfigBySlugStatus409Schema = z.unknown();
+
 export const updateAiGatewayVirtualModelConfigBySlugStatus410Schema = z.unknown();
 
 export const updateAiGatewayVirtualModelConfigBySlugStatus429Schema = z.unknown();
@@ -20772,6 +20802,7 @@ export const updateAiGatewayVirtualModelConfigBySlugErrorSchema = z.union([
 	updateAiGatewayVirtualModelConfigBySlugStatus401Schema,
 	updateAiGatewayVirtualModelConfigBySlugStatus403Schema,
 	updateAiGatewayVirtualModelConfigBySlugStatus404Schema,
+	updateAiGatewayVirtualModelConfigBySlugStatus409Schema,
 	updateAiGatewayVirtualModelConfigBySlugStatus410Schema,
 	updateAiGatewayVirtualModelConfigBySlugStatus429Schema,
 	updateAiGatewayVirtualModelConfigBySlugStatus500Schema,
@@ -23567,6 +23598,19 @@ export const stageRedirectsStatus200Schema = z.object({
 			.optional()
 			.describe("The staging link for previewing redirects in this version."),
 		createdBy: z.string(),
+		creator: z
+			.object({
+				id: z.string().describe("The ID of the creator."),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of the creator, when available. Only set when listing versions.",
+					),
+				type: z.string().describe("The type of the creator."),
+			})
+			.optional()
+			.describe("Who created the version. Unset on versions created before it was recorded."),
 		id: z.string().describe("The unique identifier for the version."),
 		isLive: z
 			.union([z.literal(false), z.literal(true)])
@@ -23708,6 +23752,19 @@ export const getRedirectsStatus200Schema = z.union([
 					.optional()
 					.describe("The staging link for previewing redirects in this version."),
 				createdBy: z.string(),
+				creator: z
+					.object({
+						id: z.string().describe("The ID of the creator."),
+						name: z
+							.string()
+							.optional()
+							.describe(
+								"The display name of the creator, when available. Only set when listing versions.",
+							),
+						type: z.string().describe("The type of the creator."),
+					})
+					.optional()
+					.describe("Who created the version. Unset on versions created before it was recorded."),
 				id: z.string().describe("The unique identifier for the version."),
 				isLive: z
 					.union([z.literal(false), z.literal(true)])
@@ -23759,6 +23816,19 @@ export const getRedirectsStatus200Schema = z.union([
 				.optional()
 				.describe("The staging link for previewing redirects in this version."),
 			createdBy: z.string(),
+			creator: z
+				.object({
+					id: z.string().describe("The ID of the creator."),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of the creator, when available. Only set when listing versions.",
+						),
+					type: z.string().describe("The type of the creator."),
+				})
+				.optional()
+				.describe("Who created the version. Unset on versions created before it was recorded."),
 			id: z.string().describe("The unique identifier for the version."),
 			isLive: z
 				.union([z.literal(false), z.literal(true)])
@@ -23849,6 +23919,19 @@ export const deleteRedirectsStatus200Schema = z.union([
 				.optional()
 				.describe("The staging link for previewing redirects in this version."),
 			createdBy: z.string(),
+			creator: z
+				.object({
+					id: z.string().describe("The ID of the creator."),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of the creator, when available. Only set when listing versions.",
+						),
+					type: z.string().describe("The type of the creator."),
+				})
+				.optional()
+				.describe("Who created the version. Unset on versions created before it was recorded."),
 			id: z.string().describe("The unique identifier for the version."),
 			isLive: z
 				.union([z.literal(false), z.literal(true)])
@@ -23883,6 +23966,19 @@ export const deleteRedirectsStatus200Schema = z.union([
 				.optional()
 				.describe("The staging link for previewing redirects in this version."),
 			createdBy: z.string(),
+			creator: z
+				.object({
+					id: z.string().describe("The ID of the creator."),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of the creator, when available. Only set when listing versions.",
+						),
+					type: z.string().describe("The type of the creator."),
+				})
+				.optional()
+				.describe("Who created the version. Unset on versions created before it was recorded."),
 			id: z.string().describe("The unique identifier for the version."),
 			isLive: z
 				.union([z.literal(false), z.literal(true)])
@@ -23917,6 +24013,19 @@ export const deleteRedirectsStatus200Schema = z.union([
 				.optional()
 				.describe("The staging link for previewing redirects in this version."),
 			createdBy: z.string(),
+			creator: z
+				.object({
+					id: z.string().describe("The ID of the creator."),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of the creator, when available. Only set when listing versions.",
+						),
+					type: z.string().describe("The type of the creator."),
+				})
+				.optional()
+				.describe("Who created the version. Unset on versions created before it was recorded."),
 			id: z.string().describe("The unique identifier for the version."),
 			isLive: z
 				.union([z.literal(false), z.literal(true)])
@@ -24014,6 +24123,19 @@ export const editRedirectStatus200Schema = z.object({
 			.optional()
 			.describe("The staging link for previewing redirects in this version."),
 		createdBy: z.string(),
+		creator: z
+			.object({
+				id: z.string().describe("The ID of the creator."),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of the creator, when available. Only set when listing versions.",
+					),
+				type: z.string().describe("The type of the creator."),
+			})
+			.optional()
+			.describe("Who created the version. Unset on versions created before it was recorded."),
 		id: z.string().describe("The unique identifier for the version."),
 		isLive: z
 			.union([z.literal(false), z.literal(true)])
@@ -24122,6 +24244,19 @@ export const restoreRedirectsStatus200Schema = z.object({
 			.optional()
 			.describe("The staging link for previewing redirects in this version."),
 		createdBy: z.string(),
+		creator: z
+			.object({
+				id: z.string().describe("The ID of the creator."),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of the creator, when available. Only set when listing versions.",
+					),
+				type: z.string().describe("The type of the creator."),
+			})
+			.optional()
+			.describe("Who created the version. Unset on versions created before it was recorded."),
 		id: z.string().describe("The unique identifier for the version."),
 		isLive: z
 			.union([z.literal(false), z.literal(true)])
@@ -24219,6 +24354,19 @@ export const getVersionsStatus200Schema = z.object({
 				.optional()
 				.describe("The staging link for previewing redirects in this version."),
 			createdBy: z.string(),
+			creator: z
+				.object({
+					id: z.string().describe("The ID of the creator."),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of the creator, when available. Only set when listing versions.",
+						),
+					type: z.string().describe("The type of the creator."),
+				})
+				.optional()
+				.describe("Who created the version. Unset on versions created before it was recorded."),
 			id: z.string().describe("The unique identifier for the version."),
 			isLive: z
 				.union([z.literal(false), z.literal(true)])
@@ -24303,6 +24451,19 @@ export const updateVersionStatus200Schema = z.object({
 			.optional()
 			.describe("The staging link for previewing redirects in this version."),
 		createdBy: z.string(),
+		creator: z
+			.object({
+				id: z.string().describe("The ID of the creator."),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of the creator, when available. Only set when listing versions.",
+					),
+				type: z.string().describe("The type of the creator."),
+			})
+			.optional()
+			.describe("Who created the version. Unset on versions created before it was recorded."),
 		id: z.string().describe("The unique identifier for the version."),
 		isLive: z
 			.union([z.literal(false), z.literal(true)])
@@ -30363,6 +30524,13 @@ export const getDeploymentStatus200Schema = z.union([
 					.string()
 					.optional()
 					.describe("The avatar of the user that created the deployment"),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of an app or integration creator. Not set for users; use `username`.",
+					)
+					.meta({ examples: ["Vercel CLI"] }),
 				type: z
 					.enum(["app", "integration", "project", "system", "user"])
 					.optional()
@@ -32985,7 +33153,6 @@ export const getDeploymentStatus200Schema = z.union([
 			})
 			.optional()
 			.describe("The team that owns the deployment if any"),
-		ttyBuildLogs: z.union([z.literal(false), z.literal(true)]).optional(),
 		type: z.enum(["LAMBDAS"]),
 		undeletedAt: z
 			.number()
@@ -33072,6 +33239,13 @@ export const getDeploymentStatus200Schema = z.union([
 					.string()
 					.optional()
 					.describe("The avatar of the user that created the deployment"),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of an app or integration creator. Not set for users; use `username`.",
+					)
+					.meta({ examples: ["Vercel CLI"] }),
 				type: z
 					.enum(["app", "integration", "project", "system", "user"])
 					.optional()
@@ -33549,7 +33723,6 @@ export const getDeploymentStatus200Schema = z.union([
 			})
 			.optional()
 			.describe("The team that owns the deployment if any"),
-		ttyBuildLogs: z.union([z.literal(false), z.literal(true)]).optional(),
 		type: z.enum(["LAMBDAS"]),
 		undeletedAt: z
 			.number()
@@ -33930,6 +34103,13 @@ export const createDeploymentStatus200Schema = z.union([
 					.string()
 					.optional()
 					.describe("The avatar of the user that created the deployment"),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of an app or integration creator. Not set for users; use `username`.",
+					)
+					.meta({ examples: ["Vercel CLI"] }),
 				type: z
 					.enum(["app", "integration", "project", "system", "user"])
 					.optional()
@@ -36552,7 +36732,6 @@ export const createDeploymentStatus200Schema = z.union([
 			})
 			.optional()
 			.describe("The team that owns the deployment if any"),
-		ttyBuildLogs: z.union([z.literal(false), z.literal(true)]).optional(),
 		type: z.enum(["LAMBDAS"]),
 		undeletedAt: z
 			.number()
@@ -37310,6 +37489,13 @@ export const cancelDeploymentStatus200Schema = z
 					.string()
 					.optional()
 					.describe("The avatar of the user that created the deployment"),
+				name: z
+					.string()
+					.optional()
+					.describe(
+						"The display name of an app or integration creator. Not set for users; use `username`.",
+					)
+					.meta({ examples: ["Vercel CLI"] }),
 				type: z
 					.enum(["app", "integration", "project", "system", "user"])
 					.optional()
@@ -39932,7 +40118,6 @@ export const cancelDeploymentStatus200Schema = z
 			})
 			.optional()
 			.describe("The team that owns the deployment if any"),
-		ttyBuildLogs: z.union([z.literal(false), z.literal(true)]).optional(),
 		type: z.enum(["LAMBDAS"]),
 		undeletedAt: z
 			.number()
@@ -55353,6 +55538,16 @@ export const getIntegrationResourceStatus200Schema = z.object({
 		.string()
 		.optional()
 		.describe("The ID of the billing plan the resource is subscribed to, if applicable"),
+	credentialTypes: z
+		.array(z.enum(["oidc", "static"]))
+		.describe(
+			"The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens",
+		),
+	credentialTypesSource: z
+		.enum(["global", "integration", "resource"])
+		.describe(
+			"Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.",
+		),
 	customClaims: z
 		.object({
 			claimRules: z
@@ -66530,11 +66725,11 @@ export const removeOrganizationTeamPathOrganizationIdSchema = z
 	.describe("The ID of the organization.");
 
 /**
- * The ID of the team to remove.
+ * The ID of the team to delete.
  */
 export const removeOrganizationTeamPathTargetTeamIdSchema = z
 	.string()
-	.describe("The ID of the team to remove.");
+	.describe("The ID of the team to delete.");
 
 export const removeOrganizationTeamStatus200Schema = z.object({
 	organizationId: z.string(),
@@ -129324,7 +129519,12 @@ export const listVercelCiInvocationsStatus200Schema = z.object({
 				.object({
 					completedAt: z.number(),
 					conclusion: z
-						.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])])
+						.union([
+							z.enum(["succeeded"]),
+							z.enum(["failed"]),
+							z.enum(["skipped"]),
+							z.enum(["canceled"]),
+						])
 						.optional(),
 				})
 				.optional(),
@@ -129336,11 +129536,16 @@ export const listVercelCiInvocationsStatus200Schema = z.object({
 				.describe("The terminal setup result. Omitted while invocation setup is still running."),
 			runConclusion: z
 				.object({
-					result: z.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])]),
+					result: z.union([
+						z.enum(["succeeded"]),
+						z.enum(["failed"]),
+						z.enum(["skipped"]),
+						z.enum(["canceled"]),
+					]),
 				})
 				.optional()
 				.describe(
-					'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
+					'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
 				),
 			status: z.union([
 				z.enum(["new"]),
@@ -129989,7 +130194,12 @@ export const listVercelCiInvocationAttemptsStatus200Schema = z.object({
 				.object({
 					completedAt: z.number(),
 					conclusion: z
-						.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])])
+						.union([
+							z.enum(["succeeded"]),
+							z.enum(["failed"]),
+							z.enum(["skipped"]),
+							z.enum(["canceled"]),
+						])
 						.optional(),
 				})
 				.optional(),
@@ -130001,11 +130211,16 @@ export const listVercelCiInvocationAttemptsStatus200Schema = z.object({
 				.describe("The terminal setup result. Omitted while invocation setup is still running."),
 			runConclusion: z
 				.object({
-					result: z.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])]),
+					result: z.union([
+						z.enum(["succeeded"]),
+						z.enum(["failed"]),
+						z.enum(["skipped"]),
+						z.enum(["canceled"]),
+					]),
 				})
 				.optional()
 				.describe(
-					'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
+					'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
 				),
 			status: z.union([
 				z.enum(["new"]),
@@ -130195,7 +130410,12 @@ export const getVercelCiInvocationTreeStatus200Schema = z.object({
 			.object({
 				completedAt: z.number(),
 				conclusion: z
-					.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])])
+					.union([
+						z.enum(["succeeded"]),
+						z.enum(["failed"]),
+						z.enum(["skipped"]),
+						z.enum(["canceled"]),
+					])
 					.optional(),
 			})
 			.optional(),
@@ -130207,11 +130427,16 @@ export const getVercelCiInvocationTreeStatus200Schema = z.object({
 			.describe("The terminal setup result. Omitted while invocation setup is still running."),
 		runConclusion: z
 			.object({
-				result: z.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])]),
+				result: z.union([
+					z.enum(["succeeded"]),
+					z.enum(["failed"]),
+					z.enum(["skipped"]),
+					z.enum(["canceled"]),
+				]),
 			})
 			.optional()
 			.describe(
-				'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
+				'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
 			),
 		status: z.union([
 			z.enum(["new"]),
@@ -130502,7 +130727,12 @@ export const getVercelCiInvocationStatus200Schema = z.object({
 			.object({
 				completedAt: z.number(),
 				conclusion: z
-					.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])])
+					.union([
+						z.enum(["succeeded"]),
+						z.enum(["failed"]),
+						z.enum(["skipped"]),
+						z.enum(["canceled"]),
+					])
 					.optional(),
 			})
 			.optional(),
@@ -130514,11 +130744,16 @@ export const getVercelCiInvocationStatus200Schema = z.object({
 			.describe("The terminal setup result. Omitted while invocation setup is still running."),
 		runConclusion: z
 			.object({
-				result: z.union([z.enum(["succeeded"]), z.enum(["failed"]), z.enum(["skipped"])]),
+				result: z.union([
+					z.enum(["succeeded"]),
+					z.enum(["failed"]),
+					z.enum(["skipped"]),
+					z.enum(["canceled"]),
+				]),
 			})
 			.optional()
 			.describe(
-				'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
+				'The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.',
 			),
 		status: z.union([
 			z.enum(["new"]),
@@ -135416,12 +135651,22 @@ export const getDeploymentsQueryToSchema = z
 
 /**
  * Filter out deployments based on users who have created the deployment.
+ * @deprecated
  */
 export const getDeploymentsQueryUsersSchema = z
 	.string()
 	.optional()
 	.describe("Filter out deployments based on users who have created the deployment.")
 	.meta({ examples: ["kr1PsOIzqEL5Xg6M4VZcZosf,K4amb7K9dAt5R2vBJWF32bmY"] });
+
+/**
+ * Filter out deployments based on their creators.
+ */
+export const getDeploymentsQueryCreatorsSchema = z
+	.string()
+	.optional()
+	.describe("Filter out deployments based on their creators.")
+	.meta({ examples: ["kr1PsOIzqEL5Xg6M4VZcZosf,cl_x7Bk2mQ9sV4nP1rT"] });
 
 /**
  * Get Deployments created after this JavaScript timestamp.
@@ -135612,6 +135857,13 @@ export const getDeploymentsStatus200Schema = z.object({
 						.optional()
 						.describe("The GitLab login of the user.")
 						.meta({ examples: ["johndoe"] }),
+					name: z
+						.string()
+						.optional()
+						.describe(
+							"The display name of an app or integration creator. Not set for users; use `username`.",
+						)
+						.meta({ examples: ["Vercel CLI"] }),
 					type: z
 						.enum(["app", "integration", "project", "system", "user"])
 						.optional()
@@ -135666,6 +135918,196 @@ export const getDeploymentsStatus200Schema = z.object({
 				.number()
 				.optional()
 				.describe("The expiration configured by the project retention policy"),
+			gitSource: z
+				.union([
+					z.strictObject({
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repoId: z.union([z.string(), z.number()]),
+						sha: z.string().optional(),
+						type: z.enum(["github"]),
+					}),
+					z.strictObject({
+						org: z.string(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string(),
+						sha: z.string().optional(),
+						type: z.enum(["github"]),
+					}),
+					z.strictObject({
+						host: z.string(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repoId: z.union([z.string(), z.number()]),
+						sha: z.string().optional(),
+						type: z.enum(["github-custom-host"]),
+					}),
+					z.strictObject({
+						host: z.string(),
+						org: z.string(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string(),
+						sha: z.string().optional(),
+						type: z.enum(["github-custom-host"]),
+					}),
+					z.strictObject({
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repoId: z.union([z.string(), z.number()]),
+						sha: z.string().optional(),
+						type: z.enum(["github-limited"]),
+					}),
+					z.strictObject({
+						org: z.string(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string(),
+						sha: z.string().optional(),
+						type: z.enum(["github-limited"]),
+					}),
+					z.strictObject({
+						prId: z.number().nullish(),
+						projectId: z.union([z.string(), z.number()]),
+						ref: z.string().nullish(),
+						sha: z.string().optional(),
+						type: z.enum(["gitlab"]),
+					}),
+					z.strictObject({
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repoUuid: z.string(),
+						sha: z.string().optional(),
+						type: z.enum(["bitbucket"]),
+						workspaceUuid: z.string().optional(),
+					}),
+					z.strictObject({
+						owner: z.string(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						sha: z.string().optional(),
+						slug: z.string(),
+						type: z.enum(["bitbucket"]),
+					}),
+					z.strictObject({
+						commitMetadata: z
+							.object({
+								author: z.object({
+									date: z.string(),
+									email: z.string(),
+									name: z.string(),
+								}),
+								committer: z.object({
+									date: z.string(),
+									email: z.string(),
+									name: z.string(),
+								}),
+								message: z.string(),
+							})
+							.optional(),
+						org: z.string().optional(),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string().optional(),
+						repoId: z.string(),
+						repoPushedAt: z.number().optional(),
+						sha: z.string(),
+						type: z.enum(["vercel"]),
+					}),
+					z.strictObject({
+						owner: z.string().optional().describe("Owner (namespace) slug."),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string().optional(),
+						repoId: z.string().describe("Origin repository id."),
+						sha: z.string().optional(),
+						type: z.enum(["cursor-origin"]),
+					}),
+					z.strictObject({
+						gitUrl: z.string(),
+						ref: z.string(),
+						sha: z.string(),
+						type: z.enum(["custom"]),
+					}),
+					z.strictObject({
+						org: z.string().optional(),
+						ref: z.string(),
+						repo: z.string().optional(),
+						repoId: z.number(),
+						sha: z.string(),
+						type: z.enum(["github"]),
+					}),
+					z.strictObject({
+						host: z.string(),
+						org: z.string().optional(),
+						ref: z.string(),
+						repo: z.string().optional(),
+						repoId: z.number(),
+						sha: z.string(),
+						type: z.enum(["github-custom-host"]),
+					}),
+					z.strictObject({
+						org: z.string().optional(),
+						ref: z.string(),
+						repo: z.string().optional(),
+						repoId: z.number(),
+						sha: z.string(),
+						type: z.enum(["github-limited"]),
+					}),
+					z.strictObject({
+						projectId: z.number(),
+						ref: z.string(),
+						sha: z.string(),
+						type: z.enum(["gitlab"]),
+					}),
+					z.strictObject({
+						owner: z.string().optional(),
+						ref: z.string(),
+						repoUuid: z.string(),
+						sha: z.string(),
+						slug: z.string().optional(),
+						type: z.enum(["bitbucket"]),
+						workspaceUuid: z.string(),
+					}),
+					z.strictObject({
+						commitMetadata: z
+							.object({
+								author: z.object({
+									date: z.string(),
+									email: z.string(),
+									name: z.string(),
+								}),
+								committer: z.object({
+									date: z.string(),
+									email: z.string(),
+									name: z.string(),
+								}),
+								message: z.string(),
+							})
+							.optional(),
+						org: z.string(),
+						ref: z.string(),
+						repo: z.string(),
+						repoId: z.string().optional(),
+						repoPushedAt: z.number().optional(),
+						sha: z.string(),
+						type: z.enum(["vercel"]),
+					}),
+					z.strictObject({
+						owner: z.string(),
+						ref: z.string(),
+						repo: z.string(),
+						repoId: z.string(),
+						sha: z.string(),
+						type: z.enum(["cursor-origin"]),
+					}),
+				])
+				.optional(),
+			id: z
+				.string()
+				.describe("The unique identifier of the deployment. Same value as `uid`.")
+				.meta({ examples: ["dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa"] }),
 			inspectorUrl: z
 				.string()
 				.nullable()
@@ -135697,6 +136139,10 @@ export const getDeploymentsStatus200Schema = z.object({
 				.optional()
 				.describe("Indicates if the deployment encountered an out-of-memory error.")
 				.meta({ examples: ["out-of-memory"] }),
+			ownerId: z
+				.string()
+				.describe("The unique ID of the user or team the deployment belongs to.")
+				.meta({ examples: ["team_LLHUOMOoDlqOp8wPE4kFo9pE"] }),
 			passiveConnectConfigurationId: z
 				.string()
 				.optional()
@@ -135982,6 +136428,14 @@ export const getDeploymentsStatus200Schema = z.object({
 				.nullish()
 				.describe("On which environment has the deployment been deployed to.")
 				.meta({ examples: ["production"] }),
+			team: z
+				.object({
+					avatar: z.string().optional(),
+					id: z.string(),
+					name: z.string(),
+					slug: z.string(),
+				})
+				.describe("The team the deployment belongs to."),
 			type: z
 				.enum(["LAMBDAS"])
 				.describe("The type of the deployment.")
@@ -136040,6 +136494,7 @@ export const getDeploymentsQuerySchema = z.object({
 	target: getDeploymentsQueryTargetSchema,
 	to: getDeploymentsQueryToSchema,
 	users: getDeploymentsQueryUsersSchema,
+	creators: getDeploymentsQueryCreatorsSchema,
 	since: getDeploymentsQuerySinceSchema,
 	until: getDeploymentsQueryUntilSchema,
 	state: getDeploymentsQueryStateSchema,
