@@ -1614,15 +1614,62 @@ export type DeprecationEvidence = {
 	replacement_model?: (string | null) | undefined;
 };
 
-export const alertTypeEnum = {
+export type PromptCacheEvidence = {
+	/**
+	 * @description Cache-relevant deployment settings.
+	 * @minLength 1
+	 * @maxLength 64
+	 */
+	config_fingerprint: string;
+	/**
+	 * @description Keyed hash of the cached prefix.
+	 * @minLength 1
+	 * @maxLength 64
+	 */
+	prefix_fingerprint: string;
+	/**
+	 * @description Provider that served the requests.
+	 */
+	provider: "anthropic";
+	/**
+	 * @description Model the provider served.
+	 * @minLength 1
+	 * @maxLength 1024
+	 */
+	provider_model: string;
+	/**
+	 * @description Observed requests that reported no cache read or write, not necessarily consecutive.
+	 * @minimum 1
+	 * @maximum 9223372036854776000
+	 */
+	consecutive_misses: number;
+	/**
+	 * @description Tokens the proving cache write stored.
+	 * @minimum 1
+	 * @maximum 9223372036854776000
+	 */
+	proven_write_tokens: number;
+	/**
+	 * @description Cache lifetime of the prefix's breakpoint.
+	 */
+	ttl_seconds: 300;
+};
+
+export const alertType = {
 	spend: "spend",
 	traffic: "traffic",
 	latency: "latency",
 	reliability: "reliability",
-	model_deprecation: "model_deprecation",
 } as const;
 
-export type AlertTypeEnumKey = (typeof alertTypeEnum)[keyof typeof alertTypeEnum];
+export type AlertTypeKey = (typeof alertType)[keyof typeof alertType];
+
+export const alertType2 = {
+	model_deprecation: "model_deprecation",
+	prompt_cache: "prompt_cache",
+} as const;
+
+export type AlertType2Key = (typeof alertType2)[keyof typeof alertType2];
 
 export const alertResourceTypeEnum = {
 	gateway: "gateway",
@@ -1630,6 +1677,7 @@ export const alertResourceTypeEnum = {
 	team: "team",
 	user: "user",
 	model: "model",
+	deployment: "deployment",
 } as const;
 
 export type AlertResourceTypeEnumKey =
@@ -1647,7 +1695,7 @@ export type Alert = {
 	/**
 	 * @description Built-in alert category.
 	 */
-	type: AlertTypeEnumKey;
+	type: AlertTypeKey | AlertType2Key;
 	/**
 	 * @description Kind of affected resource.
 	 */
@@ -1673,7 +1721,7 @@ export type Alert = {
 	/**
 	 * @description Small saved snapshot explaining the alert.
 	 */
-	evidence: MetricEvidence | DeprecationEvidence;
+	evidence: MetricEvidence | DeprecationEvidence | PromptCacheEvidence;
 	/**
 	 * @description Opaque alert ID, also used as a pagination cursor.
 	 * @maxLength 19
@@ -1702,6 +1750,50 @@ export type Alert = {
 	updated_by?: (string | null) | undefined;
 };
 
+export type AlertBulkResult = {
+	/**
+	 * @description Number of open saved alerts changed.
+	 * @minimum 0
+	 */
+	updated: number;
+};
+
+export const alertBulkUpdateStatusEnum = {
+	resolved: "resolved",
+	dismissed: "dismissed",
+} as const;
+
+export type AlertBulkUpdateStatusEnumKey =
+	(typeof alertBulkUpdateStatusEnum)[keyof typeof alertBulkUpdateStatusEnum];
+
+export const alertBulkUpdateType = {
+	spend: "spend",
+	traffic: "traffic",
+	latency: "latency",
+	reliability: "reliability",
+} as const;
+
+export type AlertBulkUpdateTypeKey = (typeof alertBulkUpdateType)[keyof typeof alertBulkUpdateType];
+
+export const alertBulkUpdateType2 = {
+	model_deprecation: "model_deprecation",
+	prompt_cache: "prompt_cache",
+} as const;
+
+export type AlertBulkUpdateType2Key =
+	(typeof alertBulkUpdateType2)[keyof typeof alertBulkUpdateType2];
+
+export type AlertBulkUpdate = {
+	/**
+	 * @description Status to apply to every matching open saved alert.
+	 */
+	status: AlertBulkUpdateStatusEnumKey;
+	/**
+	 * @description Only update this category, or all saved alerts if omitted.
+	 */
+	type?: (AlertBulkUpdateTypeKey | AlertBulkUpdateType2Key | "performance" | null) | undefined;
+};
+
 export type AlertHistoryPoint = {
 	/**
 	 * @description UTC day represented by this value.
@@ -1713,6 +1805,41 @@ export type AlertHistoryPoint = {
 	 * @description Recorded daily value in the alert metric's unit.
 	 */
 	value: number;
+};
+
+export type AlertThreshold = {
+	/**
+	 * @description Minimum multiple of the baseline.
+	 */
+	multiplier: number;
+	/**
+	 * @description Minimum absolute increase above the baseline, in the metric's unit.
+	 * @minimum 0
+	 */
+	minimum_increase: number;
+};
+
+export type PerformanceAlertThresholds = {
+	/**
+	 * @description Spend increase in USD over the previous seven-day daily average.
+	 * @default {"multiplier":3,"minimum_increase":50}
+	 */
+	spend?: AlertThreshold | undefined;
+	/**
+	 * @description Request increase over the previous seven-day daily average.
+	 * @default {"multiplier":10,"minimum_increase":1000}
+	 */
+	traffic?: AlertThreshold | undefined;
+	/**
+	 * @description Average response-time increase in milliseconds over the previous seven-day weighted average.
+	 * @default {"multiplier":3,"minimum_increase":500}
+	 */
+	latency?: AlertThreshold | undefined;
+	/**
+	 * @description Error-rate increase as a fraction, e.g. 0.02 is two percentage points.
+	 * @default {"multiplier":3,"minimum_increase":0.02}
+	 */
+	reliability?: AlertThreshold | undefined;
 };
 
 export type AlertMonitoring = {
@@ -1739,6 +1866,11 @@ export type AlertMonitoring = {
 	 * @description Whether performance_alerts_enabled is false in proxy settings.
 	 */
 	disabled_by_config: boolean;
+	/**
+	 * @description Effective built-in thresholds. Only Enterprise admins can edit them.
+	 * @default {"spend":{"minimum_increase":50,"multiplier":3},"traffic":{"minimum_increase":1000,"multiplier":10},"latency":{"minimum_increase":500,"multiplier":3},"reliability":{"minimum_increase":0.02,"multiplier":3}}
+	 */
+	thresholds?: PerformanceAlertThresholds | undefined;
 };
 
 export type AlertMonitoringUpdate = {
@@ -1746,6 +1878,13 @@ export type AlertMonitoringUpdate = {
 	 * @description Enable or disable performance monitoring for this gateway.
 	 */
 	enabled: boolean;
+};
+
+export type AlertThresholdsUpdate = {
+	/**
+	 * @description Replace the built-in performance thresholds. Enterprise only.
+	 */
+	thresholds: PerformanceAlertThresholds;
 };
 
 export const alertUpdateStatusEnum = {
@@ -1764,15 +1903,21 @@ export type AlertUpdate = {
 	status: AlertUpdateStatusEnumKey;
 };
 
-export const alertViewTypeEnum = {
+export const alertViewType = {
 	spend: "spend",
 	traffic: "traffic",
 	latency: "latency",
 	reliability: "reliability",
-	model_deprecation: "model_deprecation",
 } as const;
 
-export type AlertViewTypeEnumKey = (typeof alertViewTypeEnum)[keyof typeof alertViewTypeEnum];
+export type AlertViewTypeKey = (typeof alertViewType)[keyof typeof alertViewType];
+
+export const alertViewType2 = {
+	model_deprecation: "model_deprecation",
+	prompt_cache: "prompt_cache",
+} as const;
+
+export type AlertViewType2Key = (typeof alertViewType2)[keyof typeof alertViewType2];
 
 export const alertViewResourceTypeEnum = {
 	gateway: "gateway",
@@ -1780,6 +1925,7 @@ export const alertViewResourceTypeEnum = {
 	team: "team",
 	user: "user",
 	model: "model",
+	deployment: "deployment",
 } as const;
 
 export type AlertViewResourceTypeEnumKey =
@@ -1797,7 +1943,7 @@ export type AlertView = {
 	/**
 	 * @description Built-in alert category.
 	 */
-	type: AlertViewTypeEnumKey;
+	type: AlertViewTypeKey | AlertViewType2Key;
 	/**
 	 * @description Kind of affected resource.
 	 */
@@ -1823,7 +1969,7 @@ export type AlertView = {
 	/**
 	 * @description Small saved snapshot explaining the alert.
 	 */
-	evidence: MetricEvidence | DeprecationEvidence;
+	evidence: MetricEvidence | DeprecationEvidence | PromptCacheEvidence;
 	/**
 	 * @description Opaque alert ID, also used as a pagination cursor.
 	 * @maxLength 19
@@ -1928,6 +2074,390 @@ export type AnnotationURLCitation = {
 	type: "url_citation";
 	url: string;
 	[key: string]: unknown;
+};
+
+export const appResourceType = {
+	team: "team",
+	project: "project",
+	virtual_key: "virtual_key",
+} as const;
+
+export type AppResourceTypeKey = (typeof appResourceType)[keyof typeof appResourceType];
+
+export const customerBudgetUsageSourceEnum = {
+	scalar: "scalar",
+	window: "window",
+} as const;
+
+export type CustomerBudgetUsageSourceEnumKey =
+	(typeof customerBudgetUsageSourceEnum)[keyof typeof customerBudgetUsageSourceEnum];
+
+export type CustomerBudgetUsage = {
+	source: CustomerBudgetUsageSourceEnumKey;
+	budget_duration: string | null;
+	max_budget: number;
+	spend: number | null;
+	window_start?: (string | null) | undefined;
+	reset_at?: (string | null) | undefined;
+};
+
+export type BudgetLimit = {
+	/**
+	 * @description Positive duration such as '1h', '7d', '1mo' or '12mo'.
+	 */
+	budget_duration: string;
+	max_budget: number;
+	reset_at?: (string | null) | undefined;
+	/**
+	 * @description Server-managed start of the current spend window.
+	 */
+	window_start?: (string | null) | undefined;
+};
+
+export const budgetCapPolicy = {
+	pause_until_reset: "pause_until_reset",
+	pause_allow_increase: "pause_allow_increase",
+} as const;
+
+export type BudgetCapPolicyKey = (typeof budgetCapPolicy)[keyof typeof budgetCapPolicy];
+
+export type Budget = {
+	max_budget?: (number | null) | undefined;
+	soft_budget?: (number | null) | undefined;
+	tpm_limit?: (number | null) | undefined;
+	rpm_limit?: (number | null) | undefined;
+	allowed_models?: (string[] | null) | undefined;
+	budget_duration?: (string | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
+	model_tpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	model_rpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	/**
+	 * @description What a paused member can do at the cap: wait for the reset (default) or request a temporary increase
+	 */
+	cap_policy?: (BudgetCapPolicyKey | null) | undefined;
+};
+
+export type App = {
+	app_id: string;
+	app_group_id?: (string | null) | undefined;
+	resource_type: AppResourceTypeKey;
+	resource_id: string;
+	alias: string;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	/**
+	 * @description Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.
+	 */
+	budget_usage?: (CustomerBudgetUsage[] | null) | undefined;
+	spend_reset_window?: (string | null) | undefined;
+	budget_id?: (string | null) | undefined;
+	default_tier_budget_id?: (string | null) | undefined;
+	default_customer_member_budget_id?: (string | null) | undefined;
+	/**
+	 * @default true
+	 */
+	auto_create_customers?: boolean | undefined;
+	customer_margin?: (number | null) | undefined;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	created_at: string;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	updated_at: string;
+	created_by: string;
+	updated_by: string;
+	budget?: (Budget | null) | undefined;
+	default_customer_member_budget?: (Budget | null) | undefined;
+};
+
+export type AppCreate = {
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.
+	 */
+	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Parent app group. Omit to preserve membership, or send null to ungroup the app.
+	 */
+	app_group_id?: (string | null) | undefined;
+	default_tier_budget_id?: (string | null) | undefined;
+	default_customer_member_budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked app × customer member budget group used as this app's per-member default. Omit to preserve it, or send null to remove it. Send default_customer_member_budget instead for custom limits.
+	 */
+	default_customer_member_budget_id?: (string | null) | undefined;
+	/**
+	 * @description Whether this app may register a customer organization or member the proxy has never seen. When false, a request from this app naming an unknown customer is refused with 403. Defaults to true.
+	 */
+	auto_create_customers?: (boolean | null) | undefined;
+	/**
+	 * @description Fraction added to the cost of every request this app makes for a customer, e.g. 0.02 adds 2%. It replaces the gateway-wide customer surcharge for this app, so 0 turns the surcharge off for it. Null uses the gateway-wide customer surcharge.
+	 */
+	customer_margin?: (number | null) | undefined;
+	/**
+	 * @minLength 1
+	 */
+	resource_id: string;
+	resource_type?: (AppResourceTypeKey | null) | undefined;
+};
+
+export type AppDefinition = {
+	resource_type?: (AppResourceTypeKey | null) | undefined;
+	/**
+	 * @description Whether a request that belongs to no app may register a customer organization or member the proxy has never seen. When false, such a request is refused with 403.
+	 * @default true
+	 */
+	auto_create_customers_without_app?: boolean | undefined;
+};
+
+export type AppDurationLimit = {
+	budget_duration: string;
+	/**
+	 * @minimum 0
+	 */
+	max_budget: number;
+	reset_at?: (string | null) | undefined;
+};
+
+export type JsonValue = unknown;
+
+export type AppGroup = {
+	app_group_id: string;
+	name: string;
+	description?: (string | null) | undefined;
+	metadata?:
+		| ({
+				[key: string]: JsonValue;
+		  } | null)
+		| undefined;
+	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	/**
+	 * @default []
+	 */
+	budget_usage?: CustomerBudgetUsage[] | undefined;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	created_at: string;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	updated_at: string;
+	created_by: string;
+	updated_by: string;
+};
+
+export type AppGroupApp = {
+	resource_type: AppResourceTypeKey;
+	/**
+	 * @minLength 1
+	 */
+	resource_id: string;
+};
+
+export type AppGroupBudgetPut = {
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.
+	 */
+	budget_id?: (string | null) | undefined;
+};
+
+export type AppGroupCreate = {
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.
+	 */
+	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Apps selected by their gateway resource type and ID. When supplied, replaces membership. Omit to keep membership unchanged. An empty list removes all apps. Existing app budgets are preserved.
+	 * @default []
+	 */
+	apps?: AppGroupApp[] | undefined;
+	description?: (string | null) | undefined;
+	metadata?:
+		| ({
+				[key: string]: JsonValue;
+		  } | null)
+		| undefined;
+	/**
+	 * @minLength 1
+	 * @maxLength 255
+	 */
+	name: string;
+};
+
+export type AppGroupOrganization = {
+	app_group_id: string;
+	customer_org_id: string;
+	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	/**
+	 * @default []
+	 */
+	budget_usage?: CustomerBudgetUsage[] | undefined;
+};
+
+export type AppGroupPatch = {
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.
+	 */
+	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Apps selected by their gateway resource type and ID. When supplied, replaces membership. Omit to keep membership unchanged. An empty list removes all apps. Existing app budgets are preserved.
+	 * @default []
+	 */
+	apps?: AppGroupApp[] | undefined;
+	description?: (string | null) | undefined;
+	metadata?:
+		| ({
+				[key: string]: JsonValue;
+		  } | null)
+		| undefined;
+	name?: (string | null) | undefined;
+};
+
+export const appMemberBudgetSource = {
+	member_budget: "member_budget",
+	member_override: "member_override",
+	customer_default: "customer_default",
+	app_default: "app_default",
+	none: "none",
+} as const;
+
+export type AppMemberBudgetSourceKey =
+	(typeof appMemberBudgetSource)[keyof typeof appMemberBudgetSource];
+
+export type AppMember = {
+	app_id: string;
+	customer_member_id: string;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	/**
+	 * @description Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.
+	 */
+	budget_usage?: (CustomerBudgetUsage[] | null) | undefined;
+	spend_reset_window?: (string | null) | undefined;
+	budget_override_id?: (string | null) | undefined;
+	budget_id?: (string | null) | undefined;
+	budget_override_expires_at?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
+	budget_override?: (Budget | null) | undefined;
+	effective_budget?: (Budget | null) | undefined;
+	/**
+	 * @default 'none'
+	 */
+	budget_source?: AppMemberBudgetSourceKey | undefined;
+};
+
+export type AppMemberPut = {
+	/**
+	 * @description Linked app × customer member budget group. Omit to preserve it, or send null to inherit defaults. Send budget instead to fork the preset into private custom limits. Temporary increases remain independent.
+	 */
+	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Permanent budget for this app and customer member. Copies inherited policy on first edit. Explicit null fields clear limits. Null budget returns to inheritance. Independent of temporary increases.
+	 */
+	budget?: (Budget | null) | undefined;
+	budget_override?: (Budget | null) | undefined;
+	budget_override_expires_at?: (string | null) | undefined;
+};
+
+export type AppOrganization = {
+	app_id: string;
+	customer_org_id: string;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	/**
+	 * @description Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.
+	 */
+	budget_usage?: (CustomerBudgetUsage[] | null) | undefined;
+	spend_reset_window?: (string | null) | undefined;
+	tier_budget_id?: (string | null) | undefined;
+	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
+	budget_override?: (Budget | null) | undefined;
+	budget_override_expires_at?: (string | null) | undefined;
+	budget_override_id?: (string | null) | undefined;
+	customer_member_budget_id?: (string | null) | undefined;
+	effective_budget?: (Budget | null) | undefined;
+	effective_customer_member_budget?: (Budget | null) | undefined;
+};
+
+export type AppOrganizationPut = {
+	tier_budget_id?: (string | null) | undefined;
+	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
+	budget_override?: (Budget | null) | undefined;
+	budget_override_expires_at?: (string | null) | undefined;
+	customer_member_budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked app × customer member budget group for members of this customer in this app. Omit to preserve it, or send null to inherit the app default. Send customer_member_budget for custom limits.
+	 */
+	customer_member_budget_id?: (string | null) | undefined;
+};
+
+export type AppPatch = {
+	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.
+	 */
+	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Parent app group. Omit to preserve membership, or send null to ungroup the app.
+	 */
+	app_group_id?: (string | null) | undefined;
+	default_tier_budget_id?: (string | null) | undefined;
+	default_customer_member_budget?: (Budget | null) | undefined;
+	/**
+	 * @description Linked app × customer member budget group used as this app's per-member default. Omit to preserve it, or send null to remove it. Send default_customer_member_budget instead for custom limits.
+	 */
+	default_customer_member_budget_id?: (string | null) | undefined;
+	/**
+	 * @description Whether this app may register a customer organization or member the proxy has never seen. When false, a request from this app naming an unknown customer is refused with 403. Defaults to true.
+	 */
+	auto_create_customers?: (boolean | null) | undefined;
+	/**
+	 * @description Fraction added to the cost of every request this app makes for a customer, e.g. 0.02 adds 2%. It replaces the gateway-wide customer surcharge for this app, so 0 turns the surcharge off for it. Null uses the gateway-wide customer surcharge.
+	 */
+	customer_margin?: (number | null) | undefined;
+};
+
+export type AppResource = {
+	resource_type: AppResourceTypeKey;
+	resource_id: string;
+	alias: string;
+	app_id?: (string | null) | undefined;
 };
 
 /**
@@ -2634,6 +3164,10 @@ export type ClassifierLLMConfig = {
 	 */
 	timeout_ms?: number | undefined;
 	/**
+	 * @description Optional output token limit for LLM classifier calls. Leave unset to keep the classifier deployment or provider default. When set, overrides the deployment limit. Leave room for reasoning tokens when reasoning_effort is set.
+	 */
+	max_output_tokens?: (number | null) | undefined;
+	/**
 	 * @description Whether one classifier timeout temporarily sends requests through classifier_fallback. Enabled by default so an unhealthy classifier cannot repeat its timeout across sessions.
 	 * @default true
 	 */
@@ -3005,6 +3539,10 @@ export type RequestComplexityRouterConfig = {
 	 */
 	heuristic_first_max_tier?: (string | null) | undefined;
 	/**
+	 * @description Optional conversation-size limit for heuristic_first. Above this estimate, call the LLM classifier even for a short current ask. Counts text and tool-result bodies at roughly four characters per token. Unset preserves the local shortcut. Existing session and user-turn pins still take precedence.
+	 */
+	heuristic_first_max_context_tokens?: (number | null) | undefined;
+	/**
 	 * @description How close to a tier boundary a heuristic score has to land before the LLM classifier breaks the tie; required when classifier_type is 'hybrid' and rejected otherwise. Everything further than this from every active boundary routes on the scorer's own tier with no classifier call, at any tier, which is what separates 'hybrid' from 'heuristic_first' and its cheap-tier ceiling. A prompt where no dimension fired still goes to the classifier, since the scorer has no opinion to be near a boundary with. With local_heuristic 'heuristic_v2', a tier must meet its success threshold and its probability and all lower-tier probabilities must be further than this margin from that threshold. 0 escalates only scores or probabilities exactly on a boundary.
 	 */
 	hybrid_boundary_margin?: (number | null) | undefined;
@@ -3186,6 +3724,10 @@ export type RequestComplexityRouterConfig = {
 	 * @default 3600
 	 */
 	session_affinity_ttl_seconds?: number | undefined;
+	/**
+	 * @description Request header whose value names the application conversation for session_affinity, deployment_affinity and user_turn pin reuse, instead of the request's session_id. The name matches case-insensitively and the value is used as-is, so short and case-sensitive ids work. A request without a usable value (header missing, empty, or a redacted credential header, and any SDK call without proxy request headers) gets no conversation-based reuse from this router and never falls back to its session_id. A separately enabled Router-level session_affinity pre-call check keeps its own session_id behavior. Spend logs and traces keep the request's own session_id. Unset keeps the session_id behavior
+	 */
+	conversation_header?: (string | null) | undefined;
 	/**
 	 * @description Not settable over HTTP; routing plugins are runtime objects
 	 */
@@ -3580,6 +4122,7 @@ export type LiteLLMBudgetTable = {
 	budget_id?: (string | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	max_parallel_requests?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
@@ -3650,6 +4193,7 @@ export type LiteLLMObjectPermissionTable = {
 	search_tools?: (string[] | null) | undefined;
 	mcp_tool_search_enabled?: (boolean | null) | undefined;
 	skills?: (string[] | null) | undefined;
+	apps?: (string[] | null) | undefined;
 };
 
 export const liteLLMEndUserTableAllowedModelRegion = {
@@ -3913,6 +4457,16 @@ export type SpendMetrics = {
 	 */
 	cache_creation_input_tokens?: number | undefined;
 	/**
+	 * @description Recorded cache read and write cost in USD for customer usage
+	 * @default 0
+	 */
+	cache_cost?: number | undefined;
+	/**
+	 * @description Cache tokens with a recorded cost for customer usage
+	 * @default 0
+	 */
+	priced_cache_tokens?: number | undefined;
+	/**
 	 * @default 0
 	 */
 	compression_saved_tokens?: number | undefined;
@@ -3937,6 +4491,11 @@ export type SpendMetrics = {
 	 * @default 0
 	 */
 	guardrail_spend?: number | undefined;
+	/**
+	 * @description Surcharge in USD added to requests made for a customer, already included in spend, so cost before the surcharge is spend - customer_margin_spend
+	 * @default 0
+	 */
+	customer_margin_spend?: number | undefined;
 	/**
 	 * @default 0
 	 */
@@ -4106,54 +4665,6 @@ export type BreakdownMetrics = {
 		| undefined;
 };
 
-export const budgetLimitBudgetDurationEnum = {
-	"1mo": "1mo",
-	"12mo": "12mo",
-} as const;
-
-export type BudgetLimitBudgetDurationEnumKey =
-	(typeof budgetLimitBudgetDurationEnum)[keyof typeof budgetLimitBudgetDurationEnum];
-
-export type BudgetLimit = {
-	budget_duration: BudgetLimitBudgetDurationEnumKey;
-	/**
-	 * @minimum 0
-	 */
-	max_budget: number;
-	reset_at?: (string | null) | undefined;
-};
-
-export const budgetCapPolicy = {
-	pause_until_reset: "pause_until_reset",
-	pause_allow_increase: "pause_allow_increase",
-} as const;
-
-export type BudgetCapPolicyKey = (typeof budgetCapPolicy)[keyof typeof budgetCapPolicy];
-
-export type Budget = {
-	max_budget?: (number | null) | undefined;
-	soft_budget?: (number | null) | undefined;
-	tpm_limit?: (number | null) | undefined;
-	rpm_limit?: (number | null) | undefined;
-	allowed_models?: (string[] | null) | undefined;
-	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimit[] | null) | undefined;
-	model_tpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	model_rpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	/**
-	 * @description What a paused member can do at the cap: wait for the reset (default) or request a temporary increase
-	 */
-	cap_policy?: (BudgetCapPolicyKey | null) | undefined;
-};
-
 export type BudgetConfig = {
 	max_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
@@ -4203,6 +4714,52 @@ export type BudgetGroupChange = {
 	 * @description Existing template ID. Omit to create a template.
 	 */
 	budget_id?: (string | null) | undefined;
+};
+
+export const organizationBudgetCapPolicy = {
+	pause_until_reset: "pause_until_reset",
+	pause_allow_increase: "pause_allow_increase",
+} as const;
+
+export type OrganizationBudgetCapPolicyKey =
+	(typeof organizationBudgetCapPolicy)[keyof typeof organizationBudgetCapPolicy];
+
+export type OrganizationBudget = {
+	max_budget?: (number | null) | undefined;
+	soft_budget?: (number | null) | undefined;
+	tpm_limit?: (number | null) | undefined;
+	rpm_limit?: (number | null) | undefined;
+	allowed_models?: (string[] | null) | undefined;
+	budget_duration?: (string | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
+	model_tpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	model_rpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	/**
+	 * @description What a paused member can do at the cap: wait for the reset (default) or request a temporary increase
+	 */
+	cap_policy?: (OrganizationBudgetCapPolicyKey | null) | undefined;
+	/**
+	 * @minLength 1
+	 */
+	name: string;
+	budget_id: string;
+};
+
+export type BudgetGroups = {
+	default_budget_template_id?: (string | null) | undefined;
+	/**
+	 * @default []
+	 */
+	default_budgets?: OrganizationBudget[] | undefined;
+	readonly budget_groups_revision: string;
 };
 
 export type BudgetGroupsUpdate = {
@@ -4268,15 +4825,6 @@ export type BudgetIncreaseRequestCreate = {
 	 */
 	expires_at: string;
 	reason?: (string | null) | undefined;
-};
-
-/**
- * @description A single budget window with its own limit and independent reset schedule.
- */
-export type BudgetLimitEntry = {
-	budget_duration: string;
-	max_budget: number;
-	reset_at?: (string | null) | undefined;
 };
 
 /**
@@ -4459,6 +5007,7 @@ export type LiteLLMObjectPermissionBase = {
 	search_tools?: (string[] | null) | undefined;
 	mcp_tool_search_enabled?: (boolean | null) | undefined;
 	skills?: (string[] | null) | undefined;
+	apps?: (string[] | null) | undefined;
 };
 
 export const newUserRequestTeamUserRoleEnum = {
@@ -4519,7 +5068,7 @@ export type BulkNewUserItem = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -4586,6 +5135,7 @@ export type BulkNewUserItem = {
 		  } | null)
 		| undefined;
 	object_permission?: (LiteLLMObjectPermissionBase | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	user_email?: (string | null) | undefined;
 	user_alias?: (string | null) | undefined;
 	user_role?: (BulkNewUserItemUserRoleKey | null) | undefined;
@@ -4796,6 +5346,8 @@ export type BulkUpdateKeyRequestItem = {
 	key: string;
 	budget_id?: (string | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	budget_duration?: (string | null) | undefined;
+	user_id?: (string | null) | undefined;
 	team_id?: (string | null) | undefined;
 	tags?: (string[] | null) | undefined;
 	object_permission?: (LiteLLMObjectPermissionBase | null) | undefined;
@@ -4991,7 +5543,7 @@ export type UpdateUserRequest = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -5061,6 +5613,7 @@ export type UpdateUserRequest = {
 	password?: (string | null) | undefined;
 	user_alias?: (string | null) | undefined;
 	user_role?: (UpdateUserRequestUserRoleKey | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	user_email?: (string | null) | undefined;
 };
 
@@ -5095,7 +5648,7 @@ export type UpdateUserRequestNoUserIDorEmail = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -5165,6 +5718,7 @@ export type UpdateUserRequestNoUserIDorEmail = {
 	password?: (string | null) | undefined;
 	user_alias?: (string | null) | undefined;
 	user_role?: (UpdateUserRequestNoUserIDorEmailUserRoleKey | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 };
 
 /**
@@ -5335,8 +5889,6 @@ export type CachePredictionArm = {
 	evidence?: (CacheEvidence | null) | undefined;
 	token_count_source?: ("anthropic_count_tokens" | null) | undefined;
 };
-
-export type JsonValue = unknown;
 
 export type CachePredictionRequest = {
 	/**
@@ -6303,89 +6855,8 @@ export type CustomToolCallOutputItem = {
 	[key: string]: unknown;
 };
 
-export const customerBudgetUsageSourceEnum = {
-	scalar: "scalar",
-	window: "window",
-} as const;
-
-export type CustomerBudgetUsageSourceEnumKey =
-	(typeof customerBudgetUsageSourceEnum)[keyof typeof customerBudgetUsageSourceEnum];
-
-export type CustomerBudgetUsage = {
-	source: CustomerBudgetUsageSourceEnumKey;
-	budget_duration: string | null;
-	max_budget: number;
-	spend: number | null;
-	window_start?: (string | null) | undefined;
-	reset_at?: (string | null) | undefined;
-};
-
-export const customerScopeAuthKeyEnum = {
-	customer_org: "customer_org",
-	customer_team: "customer_team",
-	customer_member: "customer_member",
-} as const;
-
-export type CustomerScopeAuthKeyEnumKey =
-	(typeof customerScopeAuthKeyEnum)[keyof typeof customerScopeAuthKeyEnum];
-
-export const customerScopeAuthCapPolicy = {
-	pause_until_reset: "pause_until_reset",
-	pause_allow_increase: "pause_allow_increase",
-} as const;
-
-export type CustomerScopeAuthCapPolicyKey =
-	(typeof customerScopeAuthCapPolicy)[keyof typeof customerScopeAuthCapPolicy];
-
-/**
- * @description One level of the customer hierarchy a request runs under, with the limits its budget row grants.
- */
-export type CustomerScopeAuth = {
-	key: CustomerScopeAuthKeyEnumKey;
-	entity_id: string;
-	alias?: (string | null) | undefined;
-	/**
-	 * @default 0
-	 */
-	spend?: number | undefined;
-	budget_reset_at?: (string | null) | undefined;
-	max_budget?: (number | null) | undefined;
-	/**
-	 * @default []
-	 */
-	budget_limits?: BudgetLimit[] | undefined;
-	tpm_limit?: (number | null) | undefined;
-	rpm_limit?: (number | null) | undefined;
-	allowed_models?: (string[] | null) | undefined;
-	model_tpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	model_rpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	cap_policy?: (CustomerScopeAuthCapPolicyKey | null) | undefined;
-};
-
-/**
- * @description The levels a request is charged to. A request that named only an organization alias has no team or member.
- */
 export type CustomerHierarchyAuth = {
-	customer_org_id: string;
-	customer_org_alias?: (string | null) | undefined;
-	customer_team_id?: (string | null) | undefined;
-	customer_team_alias?: (string | null) | undefined;
-	customer_member_id?: (string | null) | undefined;
-	customer_member_alias?: (string | null) | undefined;
-	scopes: CustomerScopeAuth[];
-	/**
-	 * @description Every team the member belongs to, in parent_team_ids order; scopes holds the selected one
-	 * @default []
-	 */
-	team_scopes?: CustomerScopeAuth[] | undefined;
+	[key: string]: unknown;
 };
 
 export type CustomerMember = {
@@ -6415,6 +6886,7 @@ export type CustomerMember = {
 	parent_org_id: string;
 	parent_team_ids: string[];
 	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
 	budget_override_id?: (string | null) | undefined;
 	budget_override?: (Budget | null) | undefined;
 	budget_override_expires_at?: (string | null) | undefined;
@@ -6446,6 +6918,7 @@ export type LiteLLMBudgetTableFull = {
 	budget_id?: (string | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	max_parallel_requests?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
@@ -6506,6 +6979,62 @@ export type CustomerResponse = {
 	litellm_budget_table?: (LiteLLMBudgetTableFull | null) | undefined;
 	object_permission_id?: (string | null) | undefined;
 	object_permission?: (LiteLLMObjectPermissionTable | null) | undefined;
+};
+
+export const customerScopeAuthKeyEnum = {
+	customer_org: "customer_org",
+	customer_team: "customer_team",
+	customer_member: "customer_member",
+	app: "app",
+	app_customer_org: "app_customer_org",
+	app_customer_member: "app_customer_member",
+	app_group: "app_group",
+	app_group_customer_org: "app_group_customer_org",
+} as const;
+
+export type CustomerScopeAuthKeyEnumKey =
+	(typeof customerScopeAuthKeyEnum)[keyof typeof customerScopeAuthKeyEnum];
+
+export const customerScopeAuthCapPolicy = {
+	pause_until_reset: "pause_until_reset",
+	pause_allow_increase: "pause_allow_increase",
+} as const;
+
+export type CustomerScopeAuthCapPolicyKey =
+	(typeof customerScopeAuthCapPolicy)[keyof typeof customerScopeAuthCapPolicy];
+
+/**
+ * @description One level of the customer hierarchy a request runs under, with the limits its budget row grants.
+ */
+export type CustomerScopeAuth = {
+	key: CustomerScopeAuthKeyEnumKey;
+	entity_id: string;
+	alias?: (string | null) | undefined;
+	/**
+	 * @default 0
+	 */
+	spend?: number | undefined;
+	budget_reset_at?: (string | null) | undefined;
+	max_budget?: (number | null) | undefined;
+	/**
+	 * @default []
+	 */
+	budget_limits?: (BudgetLimit | AppDurationLimit)[] | undefined;
+	soft_budget_duration?: (string | null) | undefined;
+	tpm_limit?: (number | null) | undefined;
+	rpm_limit?: (number | null) | undefined;
+	allowed_models?: (string[] | null) | undefined;
+	model_tpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	model_rpm_limit?:
+		| ({
+				[key: string]: number;
+		  } | null)
+		| undefined;
+	cap_policy?: (CustomerScopeAuthCapPolicyKey | null) | undefined;
 };
 
 export type DailyActivityKeyPageResponse = {
@@ -6630,6 +7159,14 @@ export type DailySpendMetadata = {
 	/**
 	 * @default 0
 	 */
+	total_cache_cost?: number | undefined;
+	/**
+	 * @default 0
+	 */
+	total_priced_cache_tokens?: number | undefined;
+	/**
+	 * @default 0
+	 */
 	total_compression_saved_tokens?: number | undefined;
 	/**
 	 * @default 0
@@ -6647,6 +7184,11 @@ export type DailySpendMetadata = {
 	 * @default 0
 	 */
 	total_autorouter_savings_spend?: number | undefined;
+	/**
+	 * @description Surcharge in USD added to requests made for a customer, already included in total_spend
+	 * @default 0
+	 */
+	total_customer_margin_spend?: number | undefined;
 	/**
 	 * @default 0
 	 */
@@ -6971,6 +7513,7 @@ export type LiteLLMParams = {
 	cache_read_input_audio_token_cost_flex?: (number | null) | undefined;
 	cache_read_input_audio_token_cost_priority?: (number | null) | undefined;
 	cache_read_input_image_token_cost?: (number | null) | undefined;
+	cache_read_input_image_token_cost_priority?: (number | null) | undefined;
 	input_cost_per_character_above_128k_tokens?: (number | null) | undefined;
 	input_cost_per_audio_token?: (number | null) | undefined;
 	input_cost_per_audio_token_flex?: (number | null) | undefined;
@@ -7044,6 +7587,7 @@ export type LiteLLMParams = {
 	cache_read_input_token_cost_above_272k_tokens?: (number | null) | undefined;
 	cache_read_input_token_cost_above_512k_tokens?: (number | null) | undefined;
 	input_cost_per_image_token?: (number | null) | undefined;
+	input_cost_per_image_token_priority?: (number | null) | undefined;
 	input_cost_per_video_token?: (number | null) | undefined;
 	input_cost_per_token_above_272k_tokens?: (number | null) | undefined;
 	input_cost_per_token_above_512k_tokens?: (number | null) | undefined;
@@ -7986,7 +8530,7 @@ export type GenerateKeyRequest = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -8144,7 +8688,7 @@ export type GenerateKeyResponse = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -8559,6 +9103,7 @@ export type UserAPIKeyAuthAllowedModelRegionKey =
  * @description Return the row in the db
  */
 export type UserAPIKeyAuth = {
+	key_id?: (string | null) | undefined;
 	token?: (string | null) | undefined;
 	key_name?: (string | null) | undefined;
 	key_alias?: (string | null) | undefined;
@@ -8813,6 +9358,7 @@ export type UserAPIKeyAuth = {
  * @description Audit record for deleted keys; mirrors the token plus deletion metadata.
  */
 export type LiteLLMDeletedVerificationToken = {
+	key_id?: (string | null) | undefined;
 	token?: (string | null) | undefined;
 	key_name?: (string | null) | undefined;
 	key_alias?: (string | null) | undefined;
@@ -9166,44 +9712,12 @@ export type ListResponseModelGroupInfoProxy = {
 	links: ListLinks;
 };
 
-export const organizationBudgetCapPolicy = {
-	pause_until_reset: "pause_until_reset",
-	pause_allow_increase: "pause_allow_increase",
-} as const;
-
-export type OrganizationBudgetCapPolicyKey =
-	(typeof organizationBudgetCapPolicy)[keyof typeof organizationBudgetCapPolicy];
-
-export type OrganizationBudget = {
-	max_budget?: (number | null) | undefined;
-	soft_budget?: (number | null) | undefined;
-	tpm_limit?: (number | null) | undefined;
-	rpm_limit?: (number | null) | undefined;
-	allowed_models?: (string[] | null) | undefined;
-	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimit[] | null) | undefined;
-	model_tpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	model_rpm_limit?:
-		| ({
-				[key: string]: number;
-		  } | null)
-		| undefined;
-	/**
-	 * @description What a paused member can do at the cap: wait for the reset (default) or request a temporary increase
-	 */
-	cap_policy?: (OrganizationBudgetCapPolicyKey | null) | undefined;
-	/**
-	 * @minLength 1
-	 */
-	name: string;
-	budget_id: string;
-};
-
 export type Organization = {
+	default_budget_template_id?: (string | null) | undefined;
+	/**
+	 * @default []
+	 */
+	default_budgets?: OrganizationBudget[] | undefined;
 	alias?: (string | null) | undefined;
 	/**
 	 * @default 0
@@ -9233,18 +9747,59 @@ export type Organization = {
 	 */
 	member_count?: number | undefined;
 	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Whether budget_id references a reusable organization group
+	 */
+	budget_is_shared?: (boolean | null) | undefined;
 	budget?: (Budget | null) | undefined;
 	customer_org_id: string;
-	default_budget_template_id?: (string | null) | undefined;
-	/**
-	 * @default []
-	 */
-	default_budgets?: OrganizationBudget[] | undefined;
 	readonly budget_groups_revision: string;
 };
 
 export type ListResponseOrganization = {
 	data: Organization[];
+	/**
+	 * @description Page-mode counterpart to `PageMeta`: an entity list pays for the COUNT(*) so the table can show a page count.
+	 */
+	meta: ListMeta;
+	/**
+	 * @description Page-mode counterpart to `PageLinks`. `first`/`last` are knowable here because the total count is.
+	 */
+	links: ListLinks;
+};
+
+export const teamMemberListItemBudgetSourceEnum = {
+	team_default: "team_default",
+	custom: "custom",
+	none: "none",
+} as const;
+
+export type TeamMemberListItemBudgetSourceEnumKey =
+	(typeof teamMemberListItemBudgetSourceEnum)[keyof typeof teamMemberListItemBudgetSourceEnum];
+
+export type TeamMemberListItem = {
+	user_id?: (string | null) | undefined;
+	user_email?: (string | null) | undefined;
+	user_alias?: (string | null) | undefined;
+	role: string;
+	team_id: string;
+	/**
+	 * @default 0
+	 */
+	spend?: (number | null) | undefined;
+	/**
+	 * @default 0
+	 */
+	total_spend?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
+	effective_max_budget?: (number | null) | undefined;
+	budget_id?: (string | null) | undefined;
+	litellm_budget_table?: (LiteLLMBudgetTableFull | LiteLLMBudgetTable | null) | undefined;
+	budget_source: TeamMemberListItemBudgetSourceEnumKey;
+};
+
+export type ListResponseTeamMemberListItem = {
+	data: TeamMemberListItem[];
 	/**
 	 * @description Page-mode counterpart to `PageMeta`: an entity list pays for the COUNT(*) so the table can show a page count.
 	 */
@@ -9349,7 +9904,7 @@ export type LiteLLMTeamTable = {
 	max_budget?: (number | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -9444,7 +9999,7 @@ export type LiteLLMDeletedTeamTable = {
 	max_budget?: (number | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -9552,7 +10107,9 @@ export type LiteLLMUserTable = {
 	teams?: string[] | undefined;
 	user_role?: (string | null) | undefined;
 	max_budget?: (number | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default 0
 	 */
@@ -9824,6 +10381,7 @@ export type LiteLLMTeamMembership = {
 	 * @default 0
 	 */
 	total_spend?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
 	litellm_budget_table?: (LiteLLMBudgetTableFull | LiteLLMBudgetTable | null) | undefined;
 };
 
@@ -9842,7 +10400,9 @@ export type LiteLLMUserTableWithKeyCount = {
 	teams?: string[] | undefined;
 	user_role?: (string | null) | undefined;
 	max_budget?: (number | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default 0
 	 */
@@ -9897,6 +10457,7 @@ export type LiteLLMUserTableWithKeyCount = {
 };
 
 export type LiteLLMVerificationToken = {
+	key_id?: (string | null) | undefined;
 	token?: (string | null) | undefined;
 	key_name?: (string | null) | undefined;
 	key_alias?: (string | null) | undefined;
@@ -10333,6 +10894,10 @@ export type McpListTools = {
 export type MemberCreate = {
 	alias?: (string | null) | undefined;
 	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.
+	 */
+	budget?: (Budget | null) | undefined;
 	budget_override?: (Budget | null) | undefined;
 	budget_override_expires_at?: (string | null) | undefined;
 	customer_member_id?: (string | null) | undefined;
@@ -10349,6 +10914,10 @@ export type MemberCreate = {
 export type MemberPatch = {
 	alias?: (string | null) | undefined;
 	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.
+	 */
+	budget?: (Budget | null) | undefined;
 	budget_override?: (Budget | null) | undefined;
 	budget_override_expires_at?: (string | null) | undefined;
 	/**
@@ -10360,6 +10929,10 @@ export type MemberPatch = {
 export type MemberUpsert = {
 	alias?: (string | null) | undefined;
 	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.
+	 */
+	budget?: (Budget | null) | undefined;
 	budget_override?: (Budget | null) | undefined;
 	budget_override_expires_at?: (string | null) | undefined;
 	/**
@@ -10398,6 +10971,7 @@ export type MemberUpsertResponse = {
 	parent_org_id: string;
 	parent_team_ids: string[];
 	budget_id?: (string | null) | undefined;
+	budget?: (Budget | null) | undefined;
 	budget_override_id?: (string | null) | undefined;
 	budget_override?: (Budget | null) | undefined;
 	budget_override_expires_at?: (string | null) | undefined;
@@ -10679,6 +11253,7 @@ export type NewOrganizationRequest = {
 	budget_id?: (string | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	max_parallel_requests?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
@@ -10766,6 +11341,7 @@ export type NewProjectRequest = {
 	budget_id?: (string | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	max_parallel_requests?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
@@ -10924,7 +11500,7 @@ export type NewTeamRequest = {
 	max_budget?: (number | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -10975,6 +11551,11 @@ export type NewTeamRequest = {
 				[key: string]: number;
 		  } | null)
 		| undefined;
+	model_tpm_limit_counts_cached_tokens?:
+		| ({
+				[key: string]: boolean;
+		  } | null)
+		| undefined;
 	default_estimated_output_tokens?: (number | null) | undefined;
 	default_estimated_output_tokens_per_model?:
 		| ({
@@ -10991,6 +11572,7 @@ export type NewTeamRequest = {
 	team_member_tpm_limit?: (number | null) | undefined;
 	team_member_key_duration?: (string | null) | undefined;
 	team_member_budget_duration?: (string | null) | undefined;
+	team_member_rollover_max_budget?: (number | null) | undefined;
 	team_member_model_max_budget?:
 		| ({
 				[key: string]: BudgetConfig;
@@ -11046,7 +11628,7 @@ export type NewUserRequest = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -11113,6 +11695,7 @@ export type NewUserRequest = {
 		  } | null)
 		| undefined;
 	object_permission?: (LiteLLMObjectPermissionBase | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	user_email?: (string | null) | undefined;
 	user_alias?: (string | null) | undefined;
 	user_role?: (NewUserRequestUserRoleKey | null) | undefined;
@@ -11182,7 +11765,7 @@ export type NewUserResponse = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -11284,10 +11867,37 @@ export type NewUserResponse = {
 	updated_by?: (string | null) | undefined;
 	created_at?: (string | null) | undefined;
 	updated_at?: (string | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	user_email?: (string | null) | undefined;
 	user_role?: (NewUserResponseUserRoleKey | null) | undefined;
 	teams?: (unknown[] | null) | undefined;
 	user_alias?: (string | null) | undefined;
+};
+
+export type NimModelDiscoveryConnection = {
+	api_key?: (string | null) | undefined;
+	api_base?: (string | null) | undefined;
+};
+
+export type NimModelDiscoveryRequest = {
+	credential_name?: (string | null) | undefined;
+	credential_values?: (NimModelDiscoveryConnection | null) | undefined;
+};
+
+export const nimModelDiscoveryResponseStatusEnum = {
+	success: "success",
+	unavailable: "unavailable",
+} as const;
+
+export type NimModelDiscoveryResponseStatusEnumKey =
+	(typeof nimModelDiscoveryResponseStatusEnum)[keyof typeof nimModelDiscoveryResponseStatusEnum];
+
+export type NimModelDiscoveryResponse = {
+	status: NimModelDiscoveryResponseStatusEnumKey;
+	/**
+	 * @default []
+	 */
+	models?: string[] | undefined;
 };
 
 /**
@@ -11348,6 +11958,10 @@ export type OrganizationAddMemberResponse = {
 export type OrganizationCreate = {
 	alias?: (string | null) | undefined;
 	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Organization budget group ID. Null clears it; omit to keep it.
+	 */
+	budget_id?: (string | null) | undefined;
 	customer_org_id?: (string | null) | undefined;
 	/**
 	 * @default []
@@ -11379,6 +11993,10 @@ export type OrganizationMemberUpdateRequest = {
 export type OrganizationPatch = {
 	alias?: (string | null) | undefined;
 	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Organization budget group ID. Null clears it; omit to keep it.
+	 */
+	budget_id?: (string | null) | undefined;
 	default_budget_template_id?: (string | null) | undefined;
 };
 
@@ -11417,6 +12035,10 @@ export type OrganizationUpdateRequestV2 = {
 export type OrganizationUpsert = {
 	alias?: (string | null) | undefined;
 	budget?: (Budget | null) | undefined;
+	/**
+	 * @description Organization budget group ID. Null clears it; omit to keep it.
+	 */
+	budget_id?: (string | null) | undefined;
 	customer_org_id?: (string | null) | undefined;
 	/**
 	 * @default []
@@ -11426,6 +12048,11 @@ export type OrganizationUpsert = {
 };
 
 export type OrganizationUpsertResponse = {
+	default_budget_template_id?: (string | null) | undefined;
+	/**
+	 * @default []
+	 */
+	default_budgets?: OrganizationBudget[] | undefined;
 	alias?: (string | null) | undefined;
 	/**
 	 * @default 0
@@ -11455,13 +12082,12 @@ export type OrganizationUpsertResponse = {
 	 */
 	member_count?: number | undefined;
 	budget_id?: (string | null) | undefined;
+	/**
+	 * @description Whether budget_id references a reusable organization group
+	 */
+	budget_is_shared?: (boolean | null) | undefined;
 	budget?: (Budget | null) | undefined;
 	customer_org_id: string;
-	default_budget_template_id?: (string | null) | undefined;
-	/**
-	 * @default []
-	 */
-	default_budgets?: OrganizationBudget[] | undefined;
 	created: boolean;
 	readonly budget_groups_revision: string;
 };
@@ -11881,6 +12507,7 @@ export type UpdateLiteLLMParams = {
 	cache_read_input_audio_token_cost_flex?: (number | null) | undefined;
 	cache_read_input_audio_token_cost_priority?: (number | null) | undefined;
 	cache_read_input_image_token_cost?: (number | null) | undefined;
+	cache_read_input_image_token_cost_priority?: (number | null) | undefined;
 	input_cost_per_character_above_128k_tokens?: (number | null) | undefined;
 	input_cost_per_audio_token?: (number | null) | undefined;
 	input_cost_per_audio_token_flex?: (number | null) | undefined;
@@ -11954,6 +12581,7 @@ export type UpdateLiteLLMParams = {
 	cache_read_input_token_cost_above_272k_tokens?: (number | null) | undefined;
 	cache_read_input_token_cost_above_512k_tokens?: (number | null) | undefined;
 	input_cost_per_image_token?: (number | null) | undefined;
+	input_cost_per_image_token_priority?: (number | null) | undefined;
 	input_cost_per_video_token?: (number | null) | undefined;
 	input_cost_per_token_above_272k_tokens?: (number | null) | undefined;
 	input_cost_per_token_above_512k_tokens?: (number | null) | undefined;
@@ -12214,6 +12842,7 @@ export type PatchTeamRequest = {
 	require_trace_id?: (boolean | null) | undefined;
 	team_member_budget?: (number | null) | undefined;
 	team_member_budget_duration?: (string | null) | undefined;
+	team_member_rollover_max_budget?: (number | null) | undefined;
 	team_member_model_max_budget?:
 		| ({
 				[key: string]: BudgetConfig;
@@ -12240,6 +12869,11 @@ export type PatchTeamRequest = {
 				[key: string]: number;
 		  } | null)
 		| undefined;
+	model_tpm_limit_counts_cached_tokens?:
+		| ({
+				[key: string]: boolean;
+		  } | null)
+		| undefined;
 	default_estimated_output_tokens?: (number | null) | undefined;
 	default_estimated_output_tokens_per_model?:
 		| ({
@@ -12264,7 +12898,7 @@ export type PatchTeamRequest = {
 		| undefined;
 	router_settings?: (UpdateRouterConfig | null) | undefined;
 	access_group_ids?: (string[] | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	default_team_member_models?: (string[] | null) | undefined;
 	/**
 	 * @description Max budget per model for every key on the team, overridable per key (e.g. {'gpt-4o': {'max_budget': 10, 'budget_duration': '1d'}})
@@ -12518,6 +13152,18 @@ export type Reasoning = {
 	[key: string]: unknown;
 };
 
+export type ReferenceExchangeRates = {
+	source: "ecb";
+	/**
+	 * @description
+	 * Format: `date`
+	 */
+	rate_date: string;
+	usd_per_unit: {
+		[key: string]: number;
+	};
+};
+
 export const regenerateKeyRequestRpmLimitType = {
 	guaranteed_throughput: "guaranteed_throughput",
 	best_effort_throughput: "best_effort_throughput",
@@ -12557,7 +13203,7 @@ export type RegenerateKeyRequest = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -14103,10 +14749,29 @@ export type ServiceConnection = {
 	 * @default ''
 	 */
 	release?: string | undefined;
+	/**
+	 * @default ''
+	 */
+	browser_url?: string | undefined;
 };
 
 export type SessionLogoutResponse = {
 	message: string;
+};
+
+/**
+ * @description How many judged turns gave the real and shadow responses this pair of grades.
+ */
+export type ShadowEvalGradePair = {
+	/**
+	 * @description Grade of the response the caller actually received, 1 to 5
+	 */
+	real_grade: number;
+	/**
+	 * @description Grade of the duplicated response nobody was served, 1 to 5
+	 */
+	shadow_grade: number;
+	turn_count: number;
 };
 
 /**
@@ -14286,6 +14951,11 @@ export type ShadowEvalJobResponse = {
 	 */
 	direction?: ShadowEvalJobResponseDirectionEnumKey | undefined;
 	baseline_model?: (string | null) | undefined;
+	/**
+	 * @description Whether this reverse job skips samples that baseline_model's own model group served
+	 * @default false
+	 */
+	skip_same_model?: boolean | undefined;
 	judge_model: string;
 	shadow_percentage: number;
 	/**
@@ -14323,6 +14993,10 @@ export type ShadowEvalJobResponse = {
 	 */
 	results?: (ShadowEvalResult | null) | undefined;
 	/**
+	 * @description Sampled requests skipped because baseline_model's own model group served them, summed over targets; detail endpoint only and reported even before any turn is judged. None when coverage counts are unknown for any target
+	 */
+	same_model_skipped_count?: (number | null) | undefined;
+	/**
 	 * @description The first router, kept for callers that predate router_names; derived so the
 	 * two fields can never disagree.
 	 */
@@ -14335,6 +15009,150 @@ export type ShadowEvalJobResponse = {
 	 * covers only stops written by pre-column pods during a rolling deploy.
 	 */
 	readonly status: ShadowEvalJobResponseStatusEnumKey;
+};
+
+export const shadowEvalRubricJobResponseDirectionEnum = {
+	forward: "forward",
+	reverse: "reverse",
+} as const;
+
+export type ShadowEvalRubricJobResponseDirectionEnumKey =
+	(typeof shadowEvalRubricJobResponseDirectionEnum)[keyof typeof shadowEvalRubricJobResponseDirectionEnum];
+
+export const shadowEvalRubricJobResponseStatusEnum = {
+	running: "running",
+	completed: "completed",
+	stopped: "stopped",
+} as const;
+
+export type ShadowEvalRubricJobResponseStatusEnumKey =
+	(typeof shadowEvalRubricJobResponseStatusEnum)[keyof typeof shadowEvalRubricJobResponseStatusEnum];
+
+/**
+ * @description A rubric shadow eval job: the regular job view plus the rubric it grades against.
+ */
+export type ShadowEvalRubricJobResponse = {
+	job_id: string;
+	/**
+	 * @description The targets whose traffic this job evaluates, and only theirs, each with its own budget
+	 */
+	targets: ShadowEvalJobTargetResponse[];
+	/**
+	 * @description Every auto-router this job runs as a shadow arm. Multi-router jobs sample one slice of traffic and judge every arm against the same real responses
+	 */
+	router_names: string[];
+	/**
+	 * @description Model groups the sampled traffic is narrowed to; empty means every model the targets use
+	 * @default []
+	 */
+	models?: string[] | undefined;
+	/**
+	 * @default 'forward'
+	 */
+	direction?: ShadowEvalRubricJobResponseDirectionEnumKey | undefined;
+	baseline_model?: (string | null) | undefined;
+	/**
+	 * @description Whether this reverse job skips samples that baseline_model's own model group served
+	 * @default false
+	 */
+	skip_same_model?: boolean | undefined;
+	judge_model: string;
+	shadow_percentage: number;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	created_at: string;
+	/**
+	 * @description
+	 * Format: `date-time`
+	 */
+	ends_at: string;
+	/**
+	 * @description The operator who stopped the job early, recorded by the stop endpoint; 'unknown' backfilled by migration for jobs that displayed stopped when the column arrived; None when the job ended on its own. Its presence is what makes a job read stopped rather than completed
+	 */
+	stopped_by?: (string | null) | undefined;
+	/**
+	 * @description Verdicts recorded; detail endpoint only
+	 */
+	judged_count?: (number | null) | undefined;
+	/**
+	 * @description Sampled attempts that errored; detail endpoint only
+	 */
+	error_count?: (number | null) | undefined;
+	/**
+	 * @description Judge cost so far; detail endpoint only
+	 */
+	judge_spend?: (number | null) | undefined;
+	/**
+	 * @description Most recent attempt error; detail endpoint only
+	 */
+	last_error?: (string | null) | undefined;
+	/**
+	 * @description Stratified verdicts; detail endpoint only
+	 */
+	results?: (ShadowEvalResult | null) | undefined;
+	/**
+	 * @description Sampled requests skipped because baseline_model's own model group served them, summed over targets; detail endpoint only and reported even before any turn is judged. None when coverage counts are unknown for any target
+	 */
+	same_model_skipped_count?: (number | null) | undefined;
+	/**
+	 * @description The criteria both responses are graded against, as stored at start
+	 */
+	rubric: string;
+	/**
+	 * @description The grading contract (prompt, anchors, 1-5 scale) the job runs under
+	 */
+	rubric_version: number;
+	/**
+	 * @description The first router, kept for callers that predate router_names; derived so the
+	 * two fields can never disagree.
+	 */
+	readonly router_name: string;
+	/**
+	 * @description Three recorded facts, no history-guessing: a stop is stopped_by (the migration
+	 * backfills it for every job that displayed stopped when the column arrived, so the
+	 * pre-column population is closed), completion is the window passing or every target
+	 * spending its budget, and anything else is running. The all-targets-stamped fallback
+	 * covers only stops written by pre-column pods during a rolling deploy.
+	 */
+	readonly status: ShadowEvalRubricJobResponseStatusEnumKey;
+};
+
+/**
+ * @description Rubric grades for one router arm, or for every arm together.
+ */
+export type ShadowEvalRubricSlice = {
+	group: string;
+	/**
+	 * @description Judged turns that carry both grades
+	 */
+	graded_count: number;
+	/**
+	 * @description Judged turns with a preference but no grades, such as turns a worker without rubric support judged. They are excluded from grade_distribution, never counted as low grades
+	 */
+	ungraded_count: number;
+	/**
+	 * @description Joint counts of (real_grade, shadow_grade) over graded turns, ordered by real then shadow grade, so turns where both responses were good or both were bad stay distinguishable
+	 */
+	grade_distribution: ShadowEvalGradePair[];
+};
+
+/**
+ * @description A rubric job's grades so far. Error attempts are excluded, like the job's preference results.
+ */
+export type ShadowEvalRubricResultResponse = {
+	job_id: string;
+	rubric: string;
+	rubric_version: number;
+	/**
+	 * @description Every arm together. A judged turn is one (request, router arm) pair, so a multi-router job counts each real response once per arm; compare routers with by_router
+	 */
+	overall: ShadowEvalRubricSlice;
+	/**
+	 * @description One slice per router arm, ordered by router name, each graded against the same real responses
+	 */
+	by_router: ShadowEvalRubricSlice[];
 };
 
 export const spanSpendMatch = {
@@ -14535,6 +15353,11 @@ export type StartShadowEvalRequest = {
 	 */
 	baseline_model?: (string | null) | undefined;
 	/**
+	 * @description Reverse jobs only. When true, a sampled request whose response came from baseline_model's own model group (aliases resolved) is skipped instead of judged, so no shadow or judge call is made or billed for it and it never counts toward win, tie, or error rates. Skips are reported as same_model_skipped_count. Different model group names stay distinct even when they share a provider model
+	 * @default false
+	 */
+	skip_same_model?: boolean | undefined;
+	/**
 	 * @description Percentage of each target's requests to duplicate through the router
 	 * @minimum 0.1
 	 * @maximum 100
@@ -14559,6 +15382,94 @@ export type StartShadowEvalRequest = {
 	 * @default 10
 	 */
 	max_budget?: number | undefined;
+};
+
+export const startShadowEvalRubricRequestDirectionEnum = {
+	forward: "forward",
+	reverse: "reverse",
+} as const;
+
+export type StartShadowEvalRubricRequestDirectionEnumKey =
+	(typeof startShadowEvalRubricRequestDirectionEnum)[keyof typeof startShadowEvalRubricRequestDirectionEnum];
+
+/**
+ * @description A shadow eval whose judge also grades each response from 1 to 5 against an operator rubric.
+ */
+export type StartShadowEvalRubricRequest = {
+	/**
+	 * @description Hashed virtual keys whose traffic will be shadowed. Combined with team_ids and user_ids the job needs at least one target and at most 100, which also bounds every read the job's endpoints make. Each target carries its own max_budget spend budget, so one exhausting its budget leaves the others sampling.
+	 * @default []
+	 */
+	api_key_ids?: string[] | undefined;
+	/**
+	 * @description Teams whose traffic will be shadowed, matched on the team every authenticated request resolves to, so a team's JWT-auth and virtual-key traffic are both sampled
+	 * @default []
+	 */
+	team_ids?: string[] | undefined;
+	/**
+	 * @description Users whose traffic will be shadowed, matched on the user every authenticated request resolves to across all their teams: JWT requests carrying their subject claim and virtual keys they own
+	 * @default []
+	 */
+	user_ids?: string[] | undefined;
+	/**
+	 * @description Model groups to narrow the sampled traffic to, matched on the group the caller requested and resolved through model_group_alias, so an alias and its target are one name. Empty samples every model the targets use. This ANDs with the targets: a job over a user and one model samples that user's requests on that model across every key they own, and none of their other traffic. Forward jobs only: a reverse job samples exactly the traffic its own router served, which no other model group can name
+	 * @default []
+	 */
+	models?: string[] | undefined;
+	/**
+	 * @description The auto-router under evaluation, in either direction: the single-router spelling of router_names. Provide exactly one of the two fields
+	 */
+	router_name?: (string | null) | undefined;
+	/**
+	 * @description The auto-routers under evaluation, at most 4. Every sampled request runs through every router listed and each arm is judged independently against the same real response, so routers compare head-to-head on identical traffic. More than one router requires direction 'forward'. After validation this field always carries the full deduplicated set, whichever spelling the caller used
+	 * @default []
+	 */
+	router_names?: string[] | undefined;
+	/**
+	 * @description forward answers 'should this key adopt router_name': it samples the requests the key did NOT route through the router and duplicates them through it. reverse answers 'is the router still worth it for a key already on it': it samples the requests the router did serve and duplicates them against baseline_model. The response the caller received is always the real arm
+	 * @default 'forward'
+	 */
+	direction?: StartShadowEvalRubricRequestDirectionEnumKey | undefined;
+	/**
+	 * @description Required when direction is reverse and rejected otherwise: the fixed model the router's own responses are judged against. Must be a plain model rather than another auto-router
+	 */
+	baseline_model?: (string | null) | undefined;
+	/**
+	 * @description Reverse jobs only. When true, a sampled request whose response came from baseline_model's own model group (aliases resolved) is skipped instead of judged, so no shadow or judge call is made or billed for it and it never counts toward win, tie, or error rates. Skips are reported as same_model_skipped_count. Different model group names stay distinct even when they share a provider model
+	 * @default false
+	 */
+	skip_same_model?: boolean | undefined;
+	/**
+	 * @description Percentage of each target's requests to duplicate through the router
+	 * @minimum 0.1
+	 * @maximum 100
+	 */
+	shadow_percentage: number;
+	/**
+	 * @description Model used to blindly judge real vs. shadow responses. The judge only compares two answers, so a mid-tier model (Claude Sonnet or GPT-4o class) is the sweet spot: small/nano-class models produce unreliable or malformed verdicts, while frontier reasoning models add cost without changing outcomes.
+	 * @default 'anthropic/claude-sonnet-5'
+	 */
+	judge_model?: string | undefined;
+	/**
+	 * @description How many days the job samples traffic before completing on its own
+	 * @minimum 1
+	 * @maximum 30
+	 * @default 7
+	 */
+	duration_days?: number | undefined;
+	/**
+	 * @description Per-target USD budget for the eval's own overhead, the shadow-arm and judge calls, priced with the same figures the spend pipeline bills. EACH scoped target samples until its recorded eval spend reaches this, so a job over N targets spends at most about N times max_budget; in-flight samples can overshoot the cap by one sampling cache window. Every router arm draws from the same per-target budget, so a multi-router job reaches it proportionally sooner
+	 * @minimum 0.01
+	 * @maximum 10000
+	 * @default 10
+	 */
+	max_budget?: number | undefined;
+	/**
+	 * @description The criteria the judge grades both responses against, in plain language, at most 4000 characters. Each response gets an integer grade on a fixed scale where 1 fails the criteria and 5 fully meets them. Stored unchanged with the job and never edited
+	 * @minLength 1
+	 * @maxLength 4000
+	 */
+	rubric: string;
 };
 
 export type StoredReport = {
@@ -14728,7 +15639,7 @@ export type TeamAddMemberResponse = {
 	max_budget?: (number | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -14842,7 +15753,7 @@ export type TeamListItem = {
 	max_budget?: (number | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -14972,10 +15883,12 @@ export type TeamMemberInfoResponse = {
 	 * @default 0
 	 */
 	total_spend?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
 	litellm_budget_table?: (LiteLLMBudgetTableFull | LiteLLMBudgetTable | null) | undefined;
 	role?: (string | null) | undefined;
 	user_email?: (string | null) | undefined;
 	team_alias?: (string | null) | undefined;
+	effective_max_budget?: (number | null) | undefined;
 };
 
 export const teamMemberResetBudgetResponseBudgetSourceEnum = {
@@ -15827,7 +16740,7 @@ export type UpdateKeyRequest = {
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	budget_duration?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	/**
 	 * @default []
 	 */
@@ -15944,6 +16857,7 @@ export type UpdateProjectRequest = {
 	budget_id?: (string | null) | undefined;
 	soft_budget?: (number | null) | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
 	max_parallel_requests?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
@@ -16065,6 +16979,7 @@ export type UpdateTeamRequest = {
 	require_trace_id?: (boolean | null) | undefined;
 	team_member_budget?: (number | null) | undefined;
 	team_member_budget_duration?: (string | null) | undefined;
+	team_member_rollover_max_budget?: (number | null) | undefined;
 	team_member_model_max_budget?:
 		| ({
 				[key: string]: BudgetConfig;
@@ -16091,6 +17006,11 @@ export type UpdateTeamRequest = {
 				[key: string]: number;
 		  } | null)
 		| undefined;
+	model_tpm_limit_counts_cached_tokens?:
+		| ({
+				[key: string]: boolean;
+		  } | null)
+		| undefined;
 	default_estimated_output_tokens?: (number | null) | undefined;
 	default_estimated_output_tokens_per_model?:
 		| ({
@@ -16115,7 +17035,7 @@ export type UpdateTeamRequest = {
 		| undefined;
 	router_settings?: (UpdateRouterConfig | null) | undefined;
 	access_group_ids?: (string[] | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	default_team_member_models?: (string[] | null) | undefined;
 	/**
 	 * @description Max budget per model for every key on the team, overridable per key (e.g. {'gpt-4o': {'max_budget': 10, 'budget_duration': '1d'}})
@@ -16265,6 +17185,9 @@ export type UserInfoV2Response = {
 	 */
 	spend?: number | undefined;
 	max_budget?: (number | null) | undefined;
+	rollover_max_budget?: (number | null) | undefined;
+	rollover_credit?: (number | null) | undefined;
+	effective_max_budget?: (number | null) | undefined;
 	tpm_limit?: (number | null) | undefined;
 	rpm_limit?: (number | null) | undefined;
 	/**
@@ -16273,7 +17196,7 @@ export type UserInfoV2Response = {
 	models?: string[] | undefined;
 	budget_duration?: (string | null) | undefined;
 	budget_reset_at?: (string | null) | undefined;
-	budget_limits?: (BudgetLimitEntry[] | null) | undefined;
+	budget_limits?: (BudgetLimit[] | null) | undefined;
 	metadata?:
 		| ({
 				[key: string]: unknown;
@@ -16293,6 +17216,13 @@ export type UserInfoV2Response = {
 		  } | null)
 		| undefined;
 	model_max_budget_usage?:
+		| ({
+				[key: string]: {
+					[key: string]: unknown;
+				};
+		  } | null)
+		| undefined;
+	budget_limits_usage?:
 		| ({
 				[key: string]: {
 					[key: string]: unknown;
@@ -18888,6 +19818,10 @@ export type ApplyGuardrailRequest = {
 	entities?: (PiiEntityTypeKey[] | null) | undefined;
 	guardrail_name: string;
 	/**
+	 * @description One image to scan, as a base64 data URI. Only Bedrock guardrails scan images.
+	 */
+	images?: (string[] | null) | undefined;
+	/**
 	 * @default 'request'
 	 */
 	input_type?: string | undefined;
@@ -18909,7 +19843,10 @@ export type ApplyGuardrailRequest = {
 	 * @default 'standard'
 	 */
 	response_format?: GuardrailResponseFormatKey | undefined;
-	text: string;
+	/**
+	 * @default ''
+	 */
+	text?: string | undefined;
 };
 
 export type ApplyGuardrailResponse = {
@@ -19264,6 +20201,14 @@ export type BaseLitellmParams = {
 	 * @description When True, this pre_call guardrail always evaluates the request as it was before any guardrail in this hook ran, regardless of its position in the guardrails list -- so the YAML order of guardrails can never change whether this one blocks. Use only for block-only guardrails: any data this guardrail returns is discarded, same contract as run_in_parallel, since an earlier guardrail's masking must not be undone by this one.
 	 */
 	scan_raw_request?: (boolean | null) | undefined;
+	/**
+	 * @description For the bedrock guardrail, whose ApplyGuardrail API has no tool-call content type. When True, the name and arguments of every tool call are also scanned as text: tool calls in the request history as input, tool calls generated by the model as output. A blocked tool call blocks the request or response. A tool call the policy masks is blocked too: masked text is never written into the arguments, so they stay valid JSON. Costs one extra guardrail call when tool calls are present.
+	 */
+	scan_tool_calls_as_text?: (boolean | null) | undefined;
+	/**
+	 * @description For text-only guardrails (panw_prisma_airs, presidio, bedrock). Guardrails whose APIs accept the request's tools[] already scan it natively. When True, a pre_call guardrail also scans every description string in tools[] (tool and parameter descriptions) as text, blocking or masking them like message text. Costs one extra guardrail call per tool that has a description.
+	 */
+	scan_tool_descriptions_as_text?: (boolean | null) | undefined;
 	/**
 	 * @description Model to route requests to when sensitive data is detected and on_sensitive_data='route'. This is typically an on-premise model for data privacy. The routing decision persists for the entire session.
 	 */
@@ -20381,6 +21326,14 @@ export type LitellmParams = {
 	 * @description When True, this pre_call guardrail always evaluates the request as it was before any guardrail in this hook ran, regardless of its position in the guardrails list -- so the YAML order of guardrails can never change whether this one blocks. Use only for block-only guardrails: any data this guardrail returns is discarded, same contract as run_in_parallel, since an earlier guardrail's masking must not be undone by this one.
 	 */
 	scan_raw_request?: (boolean | null) | undefined;
+	/**
+	 * @description For the bedrock guardrail, whose ApplyGuardrail API has no tool-call content type. When True, the name and arguments of every tool call are also scanned as text: tool calls in the request history as input, tool calls generated by the model as output. A blocked tool call blocks the request or response. A tool call the policy masks is blocked too: masked text is never written into the arguments, so they stay valid JSON. Costs one extra guardrail call when tool calls are present.
+	 */
+	scan_tool_calls_as_text?: (boolean | null) | undefined;
+	/**
+	 * @description For text-only guardrails (panw_prisma_airs, presidio, bedrock). Guardrails whose APIs accept the request's tools[] already scan it natively. When True, a pre_call guardrail also scans every description string in tools[] (tool and parameter descriptions) as text, blocking or masking them like message text. Costs one extra guardrail call per tool that has a description.
+	 */
+	scan_tool_descriptions_as_text?: (boolean | null) | undefined;
 	/**
 	 * @description Whether to send user_API_key_alias in headers
 	 * @default false
@@ -23743,11 +24696,24 @@ export type OpenAIChoiceAnswer = {
 	type?: "choice" | undefined;
 };
 
+export type OpenAIDecisionCacheWriteTokensDetails = {
+	/**
+	 * @default 0
+	 */
+	ttl_12h_tokens?: number | undefined;
+	/**
+	 * @default 0
+	 */
+	ttl_30m_tokens?: number | undefined;
+	[key: string]: unknown;
+};
+
 export type OpenAIDecisionInputTokensDetails = {
 	/**
 	 * @default 0
 	 */
 	cache_write_tokens?: number | undefined;
+	cache_write_tokens_details?: (OpenAIDecisionCacheWriteTokensDetails | null) | undefined;
 	/**
 	 * @default 0
 	 */
@@ -23838,20 +24804,57 @@ export type BodyEditSubmissionArchiveSkillHubSubmissionsSubmissionIdUploadPut = 
 	 */
 	expected_revision: number;
 	/**
-	 * @description Replacement Agent Skills ZIP with the same declared skill name
+	 * @description Replacement ZIP retaining the registered and declared skill names
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
+	/**
+	 * @description Explicit SemVer, or omit/send empty for automatic versioning on approval
+	 */
 	version?: (string | null) | undefined;
 };
 
 export type BodyReplaceSkillArchiveSkillHubSkillsNameUploadPut = {
 	expected_updated_at?: (string | null) | undefined;
 	/**
-	 * @description Replacement Agent Skills ZIP with the same declared skill name
+	 * @description Replacement ZIP retaining the registered and declared skill names
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
+	version?: (string | null) | undefined;
+};
+
+/**
+ * @description Plugin author information.
+ */
+export type PluginAuthor = {
+	/**
+	 * @description Author email
+	 */
+	email?: (string | null) | undefined;
+	/**
+	 * @description Author name
+	 */
+	name: string;
+};
+
+export type SkillHubUpload = {
+	author?: (PluginAuthor | null) | undefined;
+	category?: (string | null) | undefined;
+	description?: (string | null) | undefined;
+	domain?: (string | null) | undefined;
+	homepage?: (string | null) | undefined;
+	keywords?: (string[] | null) | undefined;
+	/**
+	 * @description Registry skill name
+	 * @pattern ^[a-z0-9-]+$
+	 */
+	name: string;
+	namespace?: (string | null) | undefined;
+	/**
+	 * @description Semantic version, defaults to 1.0.0 on creation
+	 * @default 1.0.0
+	 */
 	version?: (string | null) | undefined;
 };
 
@@ -23861,10 +24864,18 @@ export type BodyUploadSkillSkillHubSkillsUploadPost = {
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
+	/**
+	 * @description Optional JSON registry metadata
+	 */
+	metadata?: (string | null) | undefined;
 	version?: (string | null) | undefined;
 };
 
 export type ImportSkillRequest = {
+	/**
+	 * @description Optional registry name and metadata overrides
+	 */
+	metadata?: (SkillHubUpload | null) | undefined;
 	/**
 	 * @description Repository-relative skill directory
 	 */
@@ -23929,6 +24940,8 @@ export type SkillHubSkillVisibilityEnumKey =
 
 export type SkillHubSkill = {
 	approved_by?: (string | null) | undefined;
+	author?: (PluginAuthor | null) | undefined;
+	category?: (string | null) | undefined;
 	content_url?: (string | null) | undefined;
 	created_at?: (string | null) | undefined;
 	created_by?: (string | null) | undefined;
@@ -23939,6 +24952,7 @@ export type SkillHubSkill = {
 	 */
 	download_count?: (number | null) | undefined;
 	download_url?: (string | null) | undefined;
+	homepage?: (string | null) | undefined;
 	id: string;
 	keywords?: (string[] | null) | undefined;
 	name: string;
@@ -23966,25 +24980,13 @@ export type SkillHubList = {
 	tags?: string[] | undefined;
 };
 
-export type SkillHubMetadata = {
-	description?: (string | null) | undefined;
-	domain?: (string | null) | undefined;
-	/**
-	 * @description Published updated_at read by the editor. A stale value returns 409
-	 */
-	expected_updated_at?: (string | null) | undefined;
-	keywords?: (string[] | null) | undefined;
-	namespace?: (string | null) | undefined;
-	/**
-	 * @description Explicit higher SemVer, or omit/null for an automatic patch bump
-	 */
-	version?: (string | null) | undefined;
-};
-
 export type SkillHubProposal = {
 	agent_skill?: (SkillHubAgentSkill | null) | undefined;
+	author?: (PluginAuthor | null) | undefined;
+	category?: (string | null) | undefined;
 	description: string | null;
 	domain?: (string | null) | undefined;
+	homepage?: (string | null) | undefined;
 	keywords?: (string[] | null) | undefined;
 	name: string;
 	namespace?: (string | null) | undefined;
@@ -24008,6 +25010,32 @@ export type SkillHubPendingSkill = {
 };
 
 export type SkillHubPublication = object;
+
+export type SkillHubRegistration = {
+	author?: (PluginAuthor | null) | undefined;
+	category?: (string | null) | undefined;
+	description?: (string | null) | undefined;
+	domain?: (string | null) | undefined;
+	homepage?: (string | null) | undefined;
+	keywords?: (string[] | null) | undefined;
+	/**
+	 * @description Registry skill name
+	 * @pattern ^[a-z0-9-]+$
+	 */
+	name: string;
+	namespace?: (string | null) | undefined;
+	/**
+	 * @description Repository or HTTPS archive source reference
+	 */
+	source: {
+		[key: string]: string;
+	};
+	/**
+	 * @description Semantic version, defaults to 1.0.0 on creation
+	 * @default 1.0.0
+	 */
+	version?: (string | null) | undefined;
+};
 
 export type SkillHubRejection = {
 	expected_revision?: (number | null) | undefined;
@@ -24102,7 +25130,21 @@ export type SkillHubSubmissionDetail = {
 };
 
 export type SkillHubSubmissionEdit = {
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	author?: (PluginAuthor | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	category?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear the registry description
+	 */
 	description?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
 	domain?: (string | null) | undefined;
 	/**
 	 * @description Revision read from the submission detail
@@ -24113,10 +25155,20 @@ export type SkillHubSubmissionEdit = {
 	 * @description Published updated_at read by the editor. A stale value returns 409
 	 */
 	expected_updated_at?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	homepage?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null or an empty list to clear
+	 */
 	keywords?: (string[] | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
 	namespace?: (string | null) | undefined;
 	/**
-	 * @description Explicit higher SemVer, or omit/null for an automatic patch bump
+	 * @description Explicit SemVer, or omit/null for automatic versioning on approval
 	 */
 	version?: (string | null) | undefined;
 };
@@ -24133,6 +25185,53 @@ export type SkillHubSubmissionRevision = {
 	 * @minimum 0
 	 */
 	expected_revision: number;
+};
+
+export type SkillHubUpdate = {
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	author?: (PluginAuthor | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	category?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear the registry description
+	 */
+	description?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	domain?: (string | null) | undefined;
+	/**
+	 * @description Published updated_at read by the editor. A stale value returns 409
+	 */
+	expected_updated_at?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	homepage?: (string | null) | undefined;
+	/**
+	 * @description Omit to preserve, null or an empty list to clear
+	 */
+	keywords?: (string[] | null) | undefined;
+	/**
+	 * @description Omit to preserve, null to clear
+	 */
+	namespace?: (string | null) | undefined;
+	/**
+	 * @description Explicit replacement source reference. Omit/null to preserve the stored source and archive
+	 */
+	source?:
+		| ({
+				[key: string]: string;
+		  } | null)
+		| undefined;
+	/**
+	 * @description Explicit higher SemVer, or omit/null for an automatic patch bump
+	 */
+	version?: (string | null) | undefined;
 };
 
 export const skillHubVersionContentKindEnum = {
@@ -24251,20 +25350,6 @@ export type SkillScanRequest = object;
 export type SkillScanResponse = {
 	configured: boolean;
 	scan: SkillScan | null;
-};
-
-/**
- * @description Plugin author information.
- */
-export type PluginAuthor = {
-	/**
-	 * @description Author email
-	 */
-	email?: (string | null) | undefined;
-	/**
-	 * @description Author name
-	 */
-	name: string;
 };
 
 export const uploadPluginRequestInstallationPreference = {
@@ -28491,6 +29576,40 @@ export type GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPath = 
 	response_id: string;
 };
 
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOrderEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOrderEnumKey =
+	(typeof getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOrderEnum)[keyof typeof getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOrderEnum];
+
+export type GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuery = {
+	/**
+	 * @description An item ID to list items after, used in pagination
+	 */
+	after?: string | undefined;
+	/**
+	 * @description An item ID to list items before, used in pagination
+	 */
+	before?: string | undefined;
+	/**
+	 * @description Additional fields to include in the response, forwarded to the provider
+	 */
+	include?: string[] | undefined;
+	/**
+	 * @description How many items to return, with the range enforced by the provider
+	 * @minimum 0
+	 * @default 20
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description The order to return the input items in
+	 * @default 'desc'
+	 */
+	order?: GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOrderEnumKey | undefined;
+};
+
 /**
  * @description A list of Response items.
  */
@@ -28503,7 +29622,7 @@ export type GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetStatus4
 export type GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetOptions = {
 	body?: never | undefined;
 	path: GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPath;
-	query?: never | undefined;
+	query?: GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -28522,6 +29641,40 @@ export type GetResponseInputItemsResponsesResponseIdInputItemsGetPath = {
 	response_id: string;
 };
 
+export const getResponseInputItemsResponsesResponseIdInputItemsGetOrderEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type GetResponseInputItemsResponsesResponseIdInputItemsGetOrderEnumKey =
+	(typeof getResponseInputItemsResponsesResponseIdInputItemsGetOrderEnum)[keyof typeof getResponseInputItemsResponsesResponseIdInputItemsGetOrderEnum];
+
+export type GetResponseInputItemsResponsesResponseIdInputItemsGetQuery = {
+	/**
+	 * @description An item ID to list items after, used in pagination
+	 */
+	after?: string | undefined;
+	/**
+	 * @description An item ID to list items before, used in pagination
+	 */
+	before?: string | undefined;
+	/**
+	 * @description Additional fields to include in the response, forwarded to the provider
+	 */
+	include?: string[] | undefined;
+	/**
+	 * @description How many items to return, with the range enforced by the provider
+	 * @minimum 0
+	 * @default 20
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description The order to return the input items in
+	 * @default 'desc'
+	 */
+	order?: GetResponseInputItemsResponsesResponseIdInputItemsGetOrderEnumKey | undefined;
+};
+
 /**
  * @description A list of Response items.
  */
@@ -28532,7 +29685,7 @@ export type GetResponseInputItemsResponsesResponseIdInputItemsGetStatus422 = HTT
 export type GetResponseInputItemsResponsesResponseIdInputItemsGetOptions = {
 	body?: never | undefined;
 	path: GetResponseInputItemsResponsesResponseIdInputItemsGetPath;
-	query?: never | undefined;
+	query?: GetResponseInputItemsResponsesResponseIdInputItemsGetQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -28551,6 +29704,40 @@ export type GetResponseInputItemsV1ResponsesResponseIdInputItemsGetPath = {
 	response_id: string;
 };
 
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetOrderEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type GetResponseInputItemsV1ResponsesResponseIdInputItemsGetOrderEnumKey =
+	(typeof getResponseInputItemsV1ResponsesResponseIdInputItemsGetOrderEnum)[keyof typeof getResponseInputItemsV1ResponsesResponseIdInputItemsGetOrderEnum];
+
+export type GetResponseInputItemsV1ResponsesResponseIdInputItemsGetQuery = {
+	/**
+	 * @description An item ID to list items after, used in pagination
+	 */
+	after?: string | undefined;
+	/**
+	 * @description An item ID to list items before, used in pagination
+	 */
+	before?: string | undefined;
+	/**
+	 * @description Additional fields to include in the response, forwarded to the provider
+	 */
+	include?: string[] | undefined;
+	/**
+	 * @description How many items to return, with the range enforced by the provider
+	 * @minimum 0
+	 * @default 20
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description The order to return the input items in
+	 * @default 'desc'
+	 */
+	order?: GetResponseInputItemsV1ResponsesResponseIdInputItemsGetOrderEnumKey | undefined;
+};
+
 /**
  * @description A list of Response items.
  */
@@ -28561,7 +29748,7 @@ export type GetResponseInputItemsV1ResponsesResponseIdInputItemsGetStatus422 = H
 export type GetResponseInputItemsV1ResponsesResponseIdInputItemsGetOptions = {
 	body?: never | undefined;
 	path: GetResponseInputItemsV1ResponsesResponseIdInputItemsGetPath;
-	query?: never | undefined;
+	query?: GetResponseInputItemsV1ResponsesResponseIdInputItemsGetQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -31060,6 +32247,30 @@ export type CancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPostResponse
 export type CancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPostResponse =
 	CancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPostStatus200;
 
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus200 = NimModelDiscoveryResponse;
+
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus422 = HTTPValidationError;
+
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostBody = NimModelDiscoveryRequest;
+
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostOptions = {
+	body: DiscoverNimModelsCredentialsNvidiaNimModelsPostBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostResponses = {
+	"200": DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus200;
+	"422": DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DiscoverNimModelsCredentialsNvidiaNimModelsPostResponse =
+	DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus200;
+
 export type GetCredentialsCredentialsGetStatus200 = {
 	[key: string]: unknown;
 };
@@ -33535,7 +34746,7 @@ export type UserInfoUserInfoGetQuery = {
 	 */
 	user_id?: (string | null) | undefined;
 	/**
-	 * @description Include the caller's current admin MCP route permissions
+	 * @description Include the caller's current admin MCP route permissions. An admin caller with no user_id gets empty keys and teams
 	 * @default false
 	 */
 	admin_mcp?: boolean | undefined;
@@ -34128,6 +35339,11 @@ export type GetUserDailyActivityExportUserDailyActivityExportGetQuery = {
 	 */
 	format?: GetUserDailyActivityExportUserDailyActivityExportGetFormatEnumKey | undefined;
 	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
+	/**
 	 * @description Start date in YYYY-MM-DD format
 	 */
 	start_date?: (string | null) | undefined;
@@ -34513,6 +35729,11 @@ export type GetTeamDailyActivityExportTeamDailyActivityExportGetQuery = {
 	 * @default 'csv'
 	 */
 	format?: GetTeamDailyActivityExportTeamDailyActivityExportGetFormatEnumKey | undefined;
+	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
 	team_ids?: (string | null) | undefined;
 	start_date?: (string | null) | undefined;
 	end_date?: (string | null) | undefined;
@@ -34739,6 +35960,11 @@ export type GetTagDailyActivityExportTagDailyActivityExportGetQuery = {
 	 * @default 'csv'
 	 */
 	format?: GetTagDailyActivityExportTagDailyActivityExportGetFormatEnumKey | undefined;
+	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
 	start_date?: (string | null) | undefined;
 	end_date?: (string | null) | undefined;
 	model?: (string | null) | undefined;
@@ -34984,6 +36210,11 @@ export type GetOrganizationDailyActivityExportOrganizationDailyActivityExportGet
 	format?:
 		| GetOrganizationDailyActivityExportOrganizationDailyActivityExportGetFormatEnumKey
 		| undefined;
+	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
 	organization_ids?: (string | null) | undefined;
 	start_date?: (string | null) | undefined;
 	end_date?: (string | null) | undefined;
@@ -35229,6 +36460,11 @@ export type GetCustomerDailyActivityExportCustomerDailyActivityExportGetQuery = 
 	 * @default 'csv'
 	 */
 	format?: GetCustomerDailyActivityExportCustomerDailyActivityExportGetFormatEnumKey | undefined;
+	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
 	end_user_ids?: (string | null) | undefined;
 	start_date?: (string | null) | undefined;
 	end_date?: (string | null) | undefined;
@@ -35462,6 +36698,11 @@ export type GetAgentDailyActivityExportAgentDailyActivityExportGetQuery = {
 	 * @default 'csv'
 	 */
 	format?: GetAgentDailyActivityExportAgentDailyActivityExportGetFormatEnumKey | undefined;
+	/**
+	 * @description Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+	 * @default false
+	 */
+	include_metadata?: boolean | undefined;
 	agent_ids?: (string | null) | undefined;
 	start_date?: (string | null) | undefined;
 	end_date?: (string | null) | undefined;
@@ -35870,6 +37111,11 @@ export type TeamInfoTeamInfoGetQuery = {
 	 * @description Limit the number of keys returned
 	 */
 	key_limit?: (number | null) | undefined;
+	/**
+	 * @description Set to false to skip loading the roster: `team_info.members_with_roles` and `team_memberships` come back empty. Page through members with `GET /management/v1/teams/{team_id}/members`
+	 * @default true
+	 */
+	include_members?: boolean | undefined;
 };
 
 export type TeamInfoTeamInfoGetStatus200 = {
@@ -36948,6 +38194,546 @@ export type GetCustomerDailyActivityCustomerDailyActivityGetResponses = {
 export type GetCustomerDailyActivityCustomerDailyActivityGetResponse =
 	GetCustomerDailyActivityCustomerDailyActivityGetStatus200;
 
+export type GetAppDefinitionManagementV1AppsDefinitionGetStatus200 = AppDefinition;
+
+export type GetAppDefinitionManagementV1AppsDefinitionGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppDefinitionManagementV1AppsDefinitionGetResponses = {
+	"200": GetAppDefinitionManagementV1AppsDefinitionGetStatus200;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppDefinitionManagementV1AppsDefinitionGetResponse =
+	GetAppDefinitionManagementV1AppsDefinitionGetStatus200;
+
+export type PutAppDefinitionManagementV1AppsDefinitionPutStatus200 = AppDefinition;
+
+export type PutAppDefinitionManagementV1AppsDefinitionPutStatus422 = HTTPValidationError;
+
+export type PutAppDefinitionManagementV1AppsDefinitionPutBody = AppDefinition;
+
+export type PutAppDefinitionManagementV1AppsDefinitionPutOptions = {
+	body: PutAppDefinitionManagementV1AppsDefinitionPutBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type PutAppDefinitionManagementV1AppsDefinitionPutResponses = {
+	"200": PutAppDefinitionManagementV1AppsDefinitionPutStatus200;
+	"422": PutAppDefinitionManagementV1AppsDefinitionPutStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutAppDefinitionManagementV1AppsDefinitionPutResponse =
+	PutAppDefinitionManagementV1AppsDefinitionPutStatus200;
+
+export type ListAppResourcesManagementV1AppsResourcesGetQuery = {
+	/**
+	 * @minimum 0
+	 * @default 0
+	 */
+	offset?: number | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 100
+	 * @default 50
+	 */
+	limit?: number | undefined;
+	resource_type?: (AppResourceTypeKey | null) | undefined;
+};
+
+export type ListAppResourcesManagementV1AppsResourcesGetStatus200 = AppResource[];
+
+export type ListAppResourcesManagementV1AppsResourcesGetStatus422 = HTTPValidationError;
+
+export type ListAppResourcesManagementV1AppsResourcesGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: ListAppResourcesManagementV1AppsResourcesGetQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListAppResourcesManagementV1AppsResourcesGetResponses = {
+	"200": ListAppResourcesManagementV1AppsResourcesGetStatus200;
+	"422": ListAppResourcesManagementV1AppsResourcesGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAppResourcesManagementV1AppsResourcesGetResponse =
+	ListAppResourcesManagementV1AppsResourcesGetStatus200;
+
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPath = {
+	resource_type: AppResourceTypeKey;
+	resource_id: string;
+};
+
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus200 =
+	string[];
+
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422 =
+	HTTPValidationError;
+
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetOptions = {
+	body?: never | undefined;
+	path: ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetResponses =
+	{
+		"200": ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus200;
+		"422": ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetResponse =
+	ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus200;
+
+export type ListAppsManagementV1AppsGetQuery = {
+	/**
+	 * @minimum 0
+	 * @default 0
+	 */
+	offset?: number | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 100
+	 * @default 50
+	 */
+	limit?: number | undefined;
+};
+
+export type ListAppsManagementV1AppsGetStatus200 = App[];
+
+export type ListAppsManagementV1AppsGetStatus422 = HTTPValidationError;
+
+export type ListAppsManagementV1AppsGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: ListAppsManagementV1AppsGetQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListAppsManagementV1AppsGetResponses = {
+	"200": ListAppsManagementV1AppsGetStatus200;
+	"422": ListAppsManagementV1AppsGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAppsManagementV1AppsGetResponse = ListAppsManagementV1AppsGetStatus200;
+
+export type CreateAppManagementV1AppsPostStatus201 = App;
+
+export type CreateAppManagementV1AppsPostStatus422 = HTTPValidationError;
+
+export type CreateAppManagementV1AppsPostBody = AppCreate;
+
+export type CreateAppManagementV1AppsPostOptions = {
+	body: CreateAppManagementV1AppsPostBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type CreateAppManagementV1AppsPostResponses = {
+	"201": CreateAppManagementV1AppsPostStatus201;
+	"422": CreateAppManagementV1AppsPostStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateAppManagementV1AppsPostResponse = CreateAppManagementV1AppsPostStatus201;
+
+export type GetAppManagementV1AppsAppIdGetPath = {
+	app_id: string;
+};
+
+export type GetAppManagementV1AppsAppIdGetStatus200 = App;
+
+export type GetAppManagementV1AppsAppIdGetStatus422 = HTTPValidationError;
+
+export type GetAppManagementV1AppsAppIdGetOptions = {
+	body?: never | undefined;
+	path: GetAppManagementV1AppsAppIdGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppManagementV1AppsAppIdGetResponses = {
+	"200": GetAppManagementV1AppsAppIdGetStatus200;
+	"422": GetAppManagementV1AppsAppIdGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppManagementV1AppsAppIdGetResponse = GetAppManagementV1AppsAppIdGetStatus200;
+
+export type PatchAppManagementV1AppsAppIdPatchPath = {
+	app_id: string;
+};
+
+export type PatchAppManagementV1AppsAppIdPatchStatus200 = App;
+
+export type PatchAppManagementV1AppsAppIdPatchStatus422 = HTTPValidationError;
+
+export type PatchAppManagementV1AppsAppIdPatchBody = AppPatch;
+
+export type PatchAppManagementV1AppsAppIdPatchOptions = {
+	body: PatchAppManagementV1AppsAppIdPatchBody;
+	path: PatchAppManagementV1AppsAppIdPatchPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type PatchAppManagementV1AppsAppIdPatchResponses = {
+	"200": PatchAppManagementV1AppsAppIdPatchStatus200;
+	"422": PatchAppManagementV1AppsAppIdPatchStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PatchAppManagementV1AppsAppIdPatchResponse =
+	PatchAppManagementV1AppsAppIdPatchStatus200;
+
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPath = {
+	app_id: string;
+	customer_org_id: string;
+};
+
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus200 =
+	AppOrganization;
+
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422 =
+	HTTPValidationError;
+
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetOptions = {
+	body?: never | undefined;
+	path: GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetResponses =
+	{
+		"200": GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus200;
+		"422": GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetResponse =
+	GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus200;
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPath = {
+	app_id: string;
+	customer_org_id: string;
+};
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus200 =
+	AppOrganization;
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422 =
+	HTTPValidationError;
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBody =
+	AppOrganizationPut;
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutOptions = {
+	body: PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBody;
+	path: PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutResponses =
+	{
+		"200": PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus200;
+		"422": PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutResponse =
+	PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus200;
+
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPath = {
+	app_id: string;
+	customer_member_id: string;
+};
+
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus200 =
+	AppMember;
+
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422 =
+	HTTPValidationError;
+
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetOptions = {
+	body?: never | undefined;
+	path: GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetResponses = {
+	"200": GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus200;
+	"422": GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetResponse =
+	GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus200;
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPath = {
+	app_id: string;
+	customer_member_id: string;
+};
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus200 =
+	AppMember;
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422 =
+	HTTPValidationError;
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBody = AppMemberPut;
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutOptions = {
+	body: PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBody;
+	path: PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutResponses = {
+	"200": PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus200;
+	"422": PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutResponse =
+	PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus200;
+
+export type ListAppGroupsManagementV1AppGroupsGetQuery = {
+	/**
+	 * @minimum 0
+	 * @default 0
+	 */
+	offset?: number | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 100
+	 * @default 50
+	 */
+	limit?: number | undefined;
+};
+
+export type ListAppGroupsManagementV1AppGroupsGetStatus200 = AppGroup[];
+
+export type ListAppGroupsManagementV1AppGroupsGetStatus422 = HTTPValidationError;
+
+export type ListAppGroupsManagementV1AppGroupsGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: ListAppGroupsManagementV1AppGroupsGetQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListAppGroupsManagementV1AppGroupsGetResponses = {
+	"200": ListAppGroupsManagementV1AppGroupsGetStatus200;
+	"422": ListAppGroupsManagementV1AppGroupsGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAppGroupsManagementV1AppGroupsGetResponse =
+	ListAppGroupsManagementV1AppGroupsGetStatus200;
+
+export type CreateAppGroupManagementV1AppGroupsPostStatus201 = AppGroup;
+
+export type CreateAppGroupManagementV1AppGroupsPostStatus422 = HTTPValidationError;
+
+export type CreateAppGroupManagementV1AppGroupsPostBody = AppGroupCreate;
+
+export type CreateAppGroupManagementV1AppGroupsPostOptions = {
+	body: CreateAppGroupManagementV1AppGroupsPostBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type CreateAppGroupManagementV1AppGroupsPostResponses = {
+	"201": CreateAppGroupManagementV1AppGroupsPostStatus201;
+	"422": CreateAppGroupManagementV1AppGroupsPostStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateAppGroupManagementV1AppGroupsPostResponse =
+	CreateAppGroupManagementV1AppGroupsPostStatus201;
+
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetPath = {
+	app_group_id: string;
+};
+
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus200 = AppGroup;
+
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus422 = HTTPValidationError;
+
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetOptions = {
+	body?: never | undefined;
+	path: GetAppGroupManagementV1AppGroupsAppGroupIdGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetResponses = {
+	"200": GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus200;
+	"422": GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppGroupManagementV1AppGroupsAppGroupIdGetResponse =
+	GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus200;
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchPath = {
+	app_group_id: string;
+};
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus200 = AppGroup;
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422 = HTTPValidationError;
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchBody = AppGroupPatch;
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchOptions = {
+	body: PatchAppGroupManagementV1AppGroupsAppGroupIdPatchBody;
+	path: PatchAppGroupManagementV1AppGroupsAppGroupIdPatchPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchResponses = {
+	"200": PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus200;
+	"422": PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PatchAppGroupManagementV1AppGroupsAppGroupIdPatchResponse =
+	PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus200;
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPath = {
+	app_group_id: string;
+};
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuery =
+	{
+		/**
+		 * @minimum 0
+		 * @default 0
+		 */
+		offset?: number | undefined;
+		/**
+		 * @minimum 1
+		 * @maximum 100
+		 * @default 50
+		 */
+		limit?: number | undefined;
+	};
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus200 =
+	AppGroupOrganization[];
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422 =
+	HTTPValidationError;
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetOptions =
+	{
+		body?: never | undefined;
+		path: ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPath;
+		query?:
+			| ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuery
+			| undefined;
+		headers?: never | undefined;
+	};
+
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetResponses =
+	{
+		"200": ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus200;
+		"422": ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetResponse =
+	ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus200;
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPath =
+	{
+		app_group_id: string;
+		customer_org_id: string;
+	};
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus200 =
+	AppGroupOrganization;
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422 =
+	HTTPValidationError;
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBody =
+	AppGroupBudgetPut;
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutOptions =
+	{
+		body: PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBody;
+		path: PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPath;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutResponses =
+	{
+		"200": PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus200;
+		"422": PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutResponse =
+	PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus200;
+
 export type ListBudgetsManagementV1BudgetsGetStatus200 = ListResponseBudgetListItem;
 
 export type ListBudgetsManagementV1BudgetsGetOptions = {
@@ -36965,6 +38751,247 @@ export type ListBudgetsManagementV1BudgetsGetResponses = {
  * @description Union of all possible responses
  */
 export type ListBudgetsManagementV1BudgetsGetResponse = ListBudgetsManagementV1BudgetsGetStatus200;
+
+export type GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetStatus200 =
+	BudgetGroups;
+
+export type GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetOptions =
+	{
+		body?: never | undefined;
+		path?: never | undefined;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetResponses =
+	{
+		"200": GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetStatus200;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetResponse =
+	GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetStatus200;
+
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus200 =
+	BudgetGroups;
+
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422 =
+	HTTPValidationError;
+
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBody =
+	BudgetGroupsUpdate;
+
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchOptions =
+	{
+		body: ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBody;
+		path?: never | undefined;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchResponses =
+	{
+		"200": ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus200;
+		"422": ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchResponse =
+	ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus200;
+
+export type GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetStatus200 =
+	BudgetGroups;
+
+export type GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetOptions =
+	{
+		body?: never | undefined;
+		path?: never | undefined;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetResponses =
+	{
+		"200": GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetStatus200;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetResponse =
+	GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetStatus200;
+
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus200 =
+	BudgetGroups;
+
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422 =
+	HTTPValidationError;
+
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBody =
+	BudgetGroupsUpdate;
+
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchOptions =
+	{
+		body: ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBody;
+		path?: never | undefined;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchResponses =
+	{
+		"200": ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus200;
+		"422": ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchResponse =
+	ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus200;
+
+export type GetAppBudgetGroupsManagementV1AppBudgetGroupsGetStatus200 = BudgetGroups;
+
+export type GetAppBudgetGroupsManagementV1AppBudgetGroupsGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppBudgetGroupsManagementV1AppBudgetGroupsGetResponses = {
+	"200": GetAppBudgetGroupsManagementV1AppBudgetGroupsGetStatus200;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppBudgetGroupsManagementV1AppBudgetGroupsGetResponse =
+	GetAppBudgetGroupsManagementV1AppBudgetGroupsGetStatus200;
+
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus200 = BudgetGroups;
+
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422 = HTTPValidationError;
+
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBody = BudgetGroupsUpdate;
+
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchOptions = {
+	body: ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchResponses = {
+	"200": ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus200;
+	"422": ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchResponse =
+	ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus200;
+
+export type GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetStatus200 = BudgetGroups;
+
+export type GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetResponses = {
+	"200": GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetStatus200;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetResponse =
+	GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetStatus200;
+
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus200 =
+	BudgetGroups;
+
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422 =
+	HTTPValidationError;
+
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBody =
+	BudgetGroupsUpdate;
+
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchOptions = {
+	body: ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchResponses = {
+	"200": ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus200;
+	"422": ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchResponse =
+	ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus200;
+
+export type GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetStatus200 =
+	BudgetGroups;
+
+export type GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetResponses =
+	{
+		"200": GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetStatus200;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetResponse =
+	GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetStatus200;
+
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus200 =
+	BudgetGroups;
+
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422 =
+	HTTPValidationError;
+
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBody =
+	BudgetGroupsUpdate;
+
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchOptions =
+	{
+		body: ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBody;
+		path?: never | undefined;
+		query?: never | undefined;
+		headers?: never | undefined;
+	};
+
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchResponses =
+	{
+		"200": ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus200;
+		"422": ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422;
+	};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchResponse =
+	ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus200;
 
 export type GetCustomerPortalLimitsManagementV1CustomerPortalLimitsGetStatus200 =
 	CustomerPortalLimits;
@@ -37864,6 +39891,14 @@ export type CustomerOrganizationDailyActivityAggregatedManagementV1CustomerOrgan
 		customer_org_id?: (string | null) | undefined;
 		model?: (string | null) | undefined;
 		api_key?: (string | null) | undefined;
+		/**
+		 * @description One app ID within the selected customer scope
+		 */
+		app_id?: (string | null) | undefined;
+		/**
+		 * @description Group attributed when the request ran, including apps since moved
+		 */
+		app_group_id?: (string | null) | undefined;
 	};
 
 export type CustomerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetStatus200 =
@@ -37908,6 +39943,14 @@ export type CustomerOrganizationDailyActivityManagementV1CustomerOrganizationsDa
 		 */
 		page_size?: number | undefined;
 		exclude_customer_org_ids?: (string | null) | undefined;
+		/**
+		 * @description One app ID within the selected customer scope
+		 */
+		app_id?: (string | null) | undefined;
+		/**
+		 * @description Group attributed when the request ran, including apps since moved
+		 */
+		app_group_id?: (string | null) | undefined;
 	};
 
 export type CustomerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetStatus200 =
@@ -37953,6 +39996,14 @@ export type CustomerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQu
 	 */
 	page_size?: number | undefined;
 	exclude_customer_team_ids?: (string | null) | undefined;
+	/**
+	 * @description One app ID within the selected customer scope
+	 */
+	app_id?: (string | null) | undefined;
+	/**
+	 * @description Group attributed when the request ran, including apps since moved
+	 */
+	app_group_id?: (string | null) | undefined;
 };
 
 export type CustomerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetStatus200 =
@@ -37994,6 +40045,14 @@ export type CustomerMemberDailyActivityManagementV1CustomerMembersDailyActivityG
 	 */
 	page_size?: number | undefined;
 	exclude_customer_member_ids?: (string | null) | undefined;
+	/**
+	 * @description One app ID within the selected customer scope
+	 */
+	app_id?: (string | null) | undefined;
+	/**
+	 * @description Group attributed when the request ran, including apps since moved
+	 */
+	app_group_id?: (string | null) | undefined;
 };
 
 export type CustomerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetStatus200 =
@@ -38133,6 +40192,33 @@ export type ListSpendLogUsersManagementV1SpendLogsUsersGetResponses = {
  */
 export type ListSpendLogUsersManagementV1SpendLogsUsersGetResponse =
 	ListSpendLogUsersManagementV1SpendLogsUsersGetStatus200;
+
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetPath = {
+	team_id: string;
+};
+
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus200 =
+	ListResponseTeamMemberListItem;
+
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus422 = HTTPValidationError;
+
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetOptions = {
+	body?: never | undefined;
+	path: ListTeamMembersManagementV1TeamsTeamIdMembersGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetResponses = {
+	"200": ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus200;
+	"422": ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListTeamMembersManagementV1TeamsTeamIdMembersGetResponse =
+	ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus200;
 
 export type BulkDeleteTeamMembersActionManagementV1TeamsTeamIdMembersBulkDeletePostPath = {
 	team_id: string;
@@ -38730,7 +40816,7 @@ export type UiViewSpendLogsSpendLogsV2GetQuery = {
 	 */
 	model_group?: (string | null) | undefined;
 	/**
-	 * @description Filter logs by key alias
+	 * @description Filter logs by exact key alias match
 	 */
 	key_alias?: (string | null) | undefined;
 	/**
@@ -39714,6 +41800,28 @@ export type LatestReleaseInfoGetLatestReleaseInfoGetResponses = {
 export type LatestReleaseInfoGetLatestReleaseInfoGetResponse =
 	| LatestReleaseInfoGetLatestReleaseInfoGetStatus200
 	| LatestReleaseInfoGetLatestReleaseInfoGetStatus202;
+
+export type ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus200 = ReferenceExchangeRates;
+
+export type ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus503 = unknown;
+
+export type ReferenceExchangeRatesGetReferenceExchangeRatesGetOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ReferenceExchangeRatesGetReferenceExchangeRatesGetResponses = {
+	"200": ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus200;
+	"503": ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ReferenceExchangeRatesGetReferenceExchangeRatesGetResponse =
+	ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus200;
 
 export type GetTeamCallbacksTeamTeamIdCallbackGetPath = {
 	team_id: string;
@@ -40724,6 +42832,69 @@ export type StartShadowEvalAutoRouterShadowEvalStartPostResponses = {
 export type StartShadowEvalAutoRouterShadowEvalStartPostResponse =
 	StartShadowEvalAutoRouterShadowEvalStartPostStatus201;
 
+/**
+ * @description A rubric shadow eval job: the regular job view plus the rubric it grades against.
+ */
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus201 =
+	ShadowEvalRubricJobResponse;
+
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422 = HTTPValidationError;
+
+/**
+ * @description A shadow eval whose judge also grades each response from 1 to 5 against an operator rubric.
+ */
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostBody =
+	StartShadowEvalRubricRequest;
+
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostOptions = {
+	body: StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostResponses = {
+	"201": StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus201;
+	"422": StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostResponse =
+	StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus201;
+
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPath = {
+	job_id: string;
+};
+
+/**
+ * @description A rubric job's grades so far. Error attempts are excluded, like the job's preference results.
+ */
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus200 =
+	ShadowEvalRubricResultResponse;
+
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422 =
+	HTTPValidationError;
+
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetOptions = {
+	body?: never | undefined;
+	path: GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetResponses = {
+	"200": GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus200;
+	"422": GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetResponse =
+	GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus200;
+
 export const listShadowEvalJobsAutoRouterShadowEvalGetTargetType = {
 	key: "key",
 	team: "team",
@@ -41410,23 +43581,23 @@ export type DeleteMemoryV1MemoryKeyDeleteResponses = {
  */
 export type DeleteMemoryV1MemoryKeyDeleteResponse = DeleteMemoryV1MemoryKeyDeleteStatus200;
 
-export type ServiceConnectionLensServiceGetStatus200 = ServiceConnection;
+export type LensServiceLensServiceGetStatus200 = ServiceConnection;
 
-export type ServiceConnectionLensServiceGetOptions = {
+export type LensServiceLensServiceGetOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
 	query?: never | undefined;
 	headers?: never | undefined;
 };
 
-export type ServiceConnectionLensServiceGetResponses = {
-	"200": ServiceConnectionLensServiceGetStatus200;
+export type LensServiceLensServiceGetResponses = {
+	"200": LensServiceLensServiceGetStatus200;
 };
 
 /**
  * @description Union of all possible responses
  */
-export type ServiceConnectionLensServiceGetResponse = ServiceConnectionLensServiceGetStatus200;
+export type LensServiceLensServiceGetResponse = LensServiceLensServiceGetStatus200;
 
 export type LensRequestLensPathGetPath = {
 	path: string;
@@ -42489,11 +44660,18 @@ export const listAlertsAlertsGetType = {
 	traffic: "traffic",
 	latency: "latency",
 	reliability: "reliability",
-	model_deprecation: "model_deprecation",
 } as const;
 
 export type ListAlertsAlertsGetTypeKey =
 	(typeof listAlertsAlertsGetType)[keyof typeof listAlertsAlertsGetType];
+
+export const listAlertsAlertsGetType2 = {
+	model_deprecation: "model_deprecation",
+	prompt_cache: "prompt_cache",
+} as const;
+
+export type ListAlertsAlertsGetType2Key =
+	(typeof listAlertsAlertsGetType2)[keyof typeof listAlertsAlertsGetType2];
 
 export type ListAlertsAlertsGetQuery = {
 	/**
@@ -42515,7 +44693,9 @@ export type ListAlertsAlertsGetQuery = {
 	/**
 	 * @description Alert category, or all performance alerts.
 	 */
-	type?: (ListAlertsAlertsGetTypeKey | "performance" | null) | undefined;
+	type?:
+		| (ListAlertsAlertsGetTypeKey | ListAlertsAlertsGetType2Key | "performance" | null)
+		| undefined;
 };
 
 export type ListAlertsAlertsGetStatus200 = AlertViewPage;
@@ -42538,6 +44718,29 @@ export type ListAlertsAlertsGetResponses = {
  * @description Union of all possible responses
  */
 export type ListAlertsAlertsGetResponse = ListAlertsAlertsGetStatus200;
+
+export type UpdateOpenAlertsAlertsPatchStatus200 = AlertBulkResult;
+
+export type UpdateOpenAlertsAlertsPatchStatus422 = HTTPValidationError;
+
+export type UpdateOpenAlertsAlertsPatchBody = AlertBulkUpdate;
+
+export type UpdateOpenAlertsAlertsPatchOptions = {
+	body: UpdateOpenAlertsAlertsPatchBody;
+	path?: never | undefined;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type UpdateOpenAlertsAlertsPatchResponses = {
+	"200": UpdateOpenAlertsAlertsPatchStatus200;
+	"422": UpdateOpenAlertsAlertsPatchStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateOpenAlertsAlertsPatchResponse = UpdateOpenAlertsAlertsPatchStatus200;
 
 export type GetMonitoringAlertsMonitoringGetStatus200 = AlertMonitoring;
 
@@ -42563,7 +44766,8 @@ export type UpdateMonitoringAlertsMonitoringPatchStatus422 = HTTPValidationError
 
 export type UpdateMonitoringAlertsMonitoringPatchBody =
 	| AlertMonitoringUpdate
-	| ModelDeprecationMonitoringUpdate;
+	| ModelDeprecationMonitoringUpdate
+	| AlertThresholdsUpdate;
 
 export type UpdateMonitoringAlertsMonitoringPatchOptions = {
 	body: UpdateMonitoringAlertsMonitoringPatchBody;
@@ -51958,6 +54162,15 @@ export type DeleteRunV1EvalsEvalIdRunsRunIdDeleteResponse =
 
 export type DecisionsDecisionsPostStatus200 = OpenAIDecisionResponse;
 
+export const decisionsDecisionsPostRequestInputRoleEnum = {
+	user: "user",
+	developer: "developer",
+	system: "system",
+} as const;
+
+export type DecisionsDecisionsPostRequestInputRoleEnumKey =
+	(typeof decisionsDecisionsPostRequestInputRoleEnum)[keyof typeof decisionsDecisionsPostRequestInputRoleEnum];
+
 export type DecisionsDecisionsPostBody = {
 	/**
 	 * @description Clef-omni only. Up to 4 embedded audio clips, each a base64 data URL or {content_type, base64}
@@ -51981,7 +54194,7 @@ export type DecisionsDecisionsPostBody = {
 		  )[]
 		| undefined;
 	/**
-	 * @description The text being judged, or user messages whose content mixes input_text and input_image parts
+	 * @description The text being judged, or user, developer, and system messages. Developer and system messages are input text. User messages can mix input text, images, and JSON.
 	 */
 	input:
 		| string
@@ -51990,19 +54203,43 @@ export type DecisionsDecisionsPostBody = {
 					| string
 					| (
 							| {
+									prompt_cache_breakpoint?:
+										| ({
+												mode: "explicit";
+												ttl?: (string | null) | undefined;
+												[key: string]: unknown;
+										  } | null)
+										| undefined;
 									text: string;
 									type: "input_text";
 							  }
 							| {
 									detail?: (string | null) | undefined;
 									image_url: string;
+									prompt_cache_breakpoint?:
+										| ({
+												mode: "explicit";
+												ttl?: (string | null) | undefined;
+												[key: string]: unknown;
+										  } | null)
+										| undefined;
 									type: "input_image";
+							  }
+							| {
+									data:
+										| {
+												[key: string]: unknown;
+										  }
+										| {
+												[key: string]: unknown;
+										  }[];
+									type: "input_json";
 							  }
 					  )[];
 				/**
 				 * @default 'user'
 				 */
-				role?: "user" | undefined;
+				role?: DecisionsDecisionsPostRequestInputRoleEnumKey | undefined;
 				/**
 				 * @default 'message'
 				 */
@@ -52012,6 +54249,17 @@ export type DecisionsDecisionsPostBody = {
 	 * @description A decision model from the proxy model_list
 	 */
 	model: string;
+	/**
+	 * @description Partitions prompt-cache reuse. Sent to OpenAI and dropped for other providers
+	 */
+	prompt_cache_key?: (string | null) | undefined;
+	prompt_cache_options?:
+		| ({
+				mode?: (string | null) | undefined;
+				ttl?: (string | null) | undefined;
+				[key: string]: unknown;
+		  } | null)
+		| undefined;
 	/**
 	 * @description Predicate, choice and score questions. Answers come back in the same order
 	 */
@@ -52496,6 +54744,15 @@ export type SystemoneSystemonePostResponse = SystemoneSystemonePostStatus200;
 
 export type DecisionsV1DecisionsPostStatus200 = OpenAIDecisionResponse;
 
+export const decisionsV1DecisionsPostRequestInputRoleEnum = {
+	user: "user",
+	developer: "developer",
+	system: "system",
+} as const;
+
+export type DecisionsV1DecisionsPostRequestInputRoleEnumKey =
+	(typeof decisionsV1DecisionsPostRequestInputRoleEnum)[keyof typeof decisionsV1DecisionsPostRequestInputRoleEnum];
+
 export type DecisionsV1DecisionsPostBody = {
 	/**
 	 * @description Clef-omni only. Up to 4 embedded audio clips, each a base64 data URL or {content_type, base64}
@@ -52519,7 +54776,7 @@ export type DecisionsV1DecisionsPostBody = {
 		  )[]
 		| undefined;
 	/**
-	 * @description The text being judged, or user messages whose content mixes input_text and input_image parts
+	 * @description The text being judged, or user, developer, and system messages. Developer and system messages are input text. User messages can mix input text, images, and JSON.
 	 */
 	input:
 		| string
@@ -52528,19 +54785,43 @@ export type DecisionsV1DecisionsPostBody = {
 					| string
 					| (
 							| {
+									prompt_cache_breakpoint?:
+										| ({
+												mode: "explicit";
+												ttl?: (string | null) | undefined;
+												[key: string]: unknown;
+										  } | null)
+										| undefined;
 									text: string;
 									type: "input_text";
 							  }
 							| {
 									detail?: (string | null) | undefined;
 									image_url: string;
+									prompt_cache_breakpoint?:
+										| ({
+												mode: "explicit";
+												ttl?: (string | null) | undefined;
+												[key: string]: unknown;
+										  } | null)
+										| undefined;
 									type: "input_image";
+							  }
+							| {
+									data:
+										| {
+												[key: string]: unknown;
+										  }
+										| {
+												[key: string]: unknown;
+										  }[];
+									type: "input_json";
 							  }
 					  )[];
 				/**
 				 * @default 'user'
 				 */
-				role?: "user" | undefined;
+				role?: DecisionsV1DecisionsPostRequestInputRoleEnumKey | undefined;
 				/**
 				 * @default 'message'
 				 */
@@ -52550,6 +54831,17 @@ export type DecisionsV1DecisionsPostBody = {
 	 * @description A decision model from the proxy model_list
 	 */
 	model: string;
+	/**
+	 * @description Partitions prompt-cache reuse. Sent to OpenAI and dropped for other providers
+	 */
+	prompt_cache_key?: (string | null) | undefined;
+	prompt_cache_options?:
+		| ({
+				mode?: (string | null) | undefined;
+				ttl?: (string | null) | undefined;
+				[key: string]: unknown;
+		  } | null)
+		| undefined;
 	/**
 	 * @description Predicate, choice and score questions. Answers come back in the same order
 	 */
@@ -53083,6 +55375,10 @@ export type ListSkillsSkillHubSkillsGetQuery = {
 	 * @default 'asc'
 	 */
 	sort_order?: ListSkillsSkillHubSkillsGetSortOrderEnumKey | undefined;
+	/**
+	 * @default false
+	 */
+	enabled_only?: boolean | undefined;
 };
 
 export type ListSkillsSkillHubSkillsGetStatus200 = SkillHubList;
@@ -53110,7 +55406,7 @@ export type ImportSkillSkillHubSkillsImportPostStatus200 = SkillHubSkill | Skill
 
 export type ImportSkillSkillHubSkillsImportPostStatus422 = HTTPValidationError;
 
-export type ImportSkillSkillHubSkillsImportPostBody = ImportSkillRequest;
+export type ImportSkillSkillHubSkillsImportPostBody = SkillHubRegistration | ImportSkillRequest;
 
 export type ImportSkillSkillHubSkillsImportPostOptions = {
 	body: ImportSkillSkillHubSkillsImportPostBody;
@@ -53189,7 +55485,7 @@ export type ReplaceSkillMetadataSkillHubSkillsNamePutStatus200 =
 
 export type ReplaceSkillMetadataSkillHubSkillsNamePutStatus422 = HTTPValidationError;
 
-export type ReplaceSkillMetadataSkillHubSkillsNamePutBody = SkillHubMetadata;
+export type ReplaceSkillMetadataSkillHubSkillsNamePutBody = SkillHubUpdate;
 
 export type ReplaceSkillMetadataSkillHubSkillsNamePutOptions = {
 	body: ReplaceSkillMetadataSkillHubSkillsNamePutBody;
@@ -53290,6 +55586,32 @@ export type SkillContentSkillHubSkillsNameContentGetResponses = {
  */
 export type SkillContentSkillHubSkillsNameContentGetResponse =
 	SkillContentSkillHubSkillsNameContentGetStatus200;
+
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPath = {
+	name: string;
+};
+
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus200 = string;
+
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422 = HTTPValidationError;
+
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetOptions = {
+	body?: never | undefined;
+	path: ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetResponses = {
+	"200": ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus200;
+	"422": ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetResponse =
+	ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus200;
 
 export type PublishSkillSkillHubSkillsNamePublishPostPath = {
 	name: string;

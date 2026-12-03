@@ -274,10 +274,25 @@ import type {
 	ComprehendMedicalProxyRouteComprehendmedicalOperationPostResponse,
 	ComprehendMedicalProxyRouteComprehendmedicalOperationPostStatus422,
 	ComprehendMedicalSdkProxyRouteComprehendmedicalPostResponse,
+	ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBody,
+	ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchResponse,
+	ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422,
+	ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBody,
+	ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchResponse,
+	ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422,
+	ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBody,
+	ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchResponse,
+	ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422,
+	ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBody,
+	ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchResponse,
+	ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422,
 	ConfigureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatchBody,
 	ConfigureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatchPath,
 	ConfigureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatchResponse,
 	ConfigureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatchStatus422,
+	ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBody,
+	ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchResponse,
+	ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422,
 	ConvertPromptFileToJsonUtilsDotpromptJsonConverterPostBody,
 	ConvertPromptFileToJsonUtilsDotpromptJsonConverterPostResponse,
 	ConvertPromptFileToJsonUtilsDotpromptJsonConverterPostStatus422,
@@ -291,6 +306,12 @@ import type {
 	CreateAgentV1AgentsPostBody,
 	CreateAgentV1AgentsPostResponse,
 	CreateAgentV1AgentsPostStatus422,
+	CreateAppGroupManagementV1AppGroupsPostBody,
+	CreateAppGroupManagementV1AppGroupsPostResponse,
+	CreateAppGroupManagementV1AppGroupsPostStatus422,
+	CreateAppManagementV1AppsPostBody,
+	CreateAppManagementV1AppsPostResponse,
+	CreateAppManagementV1AppsPostStatus422,
 	CreateAssistantAssistantsPostResponse,
 	CreateAssistantV1AssistantsPostResponse,
 	CreateBatchBatchesPostQuery,
@@ -636,6 +657,9 @@ import type {
 	DiscoverMcpServersV1McpDiscoverGetQuery,
 	DiscoverMcpServersV1McpDiscoverGetResponse,
 	DiscoverMcpServersV1McpDiscoverGetStatus422,
+	DiscoverNimModelsCredentialsNvidiaNimModelsPostBody,
+	DiscoverNimModelsCredentialsNvidiaNimModelsPostResponse,
+	DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus422,
 	DownloadPluginArchiveClaudeCodePluginsPluginNameArchiveDigestZipGetPath,
 	DownloadPluginArchiveClaudeCodePluginsPluginNameArchiveDigestZipGetResponse,
 	DownloadPluginArchiveClaudeCodePluginsPluginNameArchiveDigestZipGetStatus422,
@@ -721,6 +745,9 @@ import type {
 	EuJevProxyRouteEuJevV1SystemonePostBody,
 	EuJevProxyRouteEuJevV1SystemonePostResponse,
 	EventLoggingBatchApiEventLoggingBatchPostResponse,
+	ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPath,
+	ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetResponse,
+	ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422,
 	ExportTelemetryReportsTelemetryReportsGetQuery,
 	ExportTelemetryReportsTelemetryReportsGetResponse,
 	ExportTelemetryReportsTelemetryReportsGetStatus422,
@@ -812,6 +839,23 @@ import type {
 	GetAlertAlertsAlertIdGetPath,
 	GetAlertAlertsAlertIdGetResponse,
 	GetAlertAlertsAlertIdGetStatus422,
+	GetAppBudgetGroupsManagementV1AppBudgetGroupsGetResponse,
+	GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetResponse,
+	GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetResponse,
+	GetAppDefinitionManagementV1AppsDefinitionGetResponse,
+	GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetResponse,
+	GetAppGroupManagementV1AppGroupsAppGroupIdGetPath,
+	GetAppGroupManagementV1AppGroupsAppGroupIdGetResponse,
+	GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus422,
+	GetAppManagementV1AppsAppIdGetPath,
+	GetAppManagementV1AppsAppIdGetResponse,
+	GetAppManagementV1AppsAppIdGetStatus422,
+	GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPath,
+	GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetResponse,
+	GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422,
+	GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPath,
+	GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetResponse,
+	GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422,
 	GetAssistantsAssistantsGetResponse,
 	GetAssistantsV1AssistantsGetResponse,
 	GetAuditLogByIdAuditIdGetPath,
@@ -882,6 +926,7 @@ import type {
 	GetCustomerMemberManagementV1CustomerMembersCustomerMemberIdGetPath,
 	GetCustomerMemberManagementV1CustomerMembersCustomerMemberIdGetResponse,
 	GetCustomerMemberManagementV1CustomerMembersCustomerMemberIdGetStatus422,
+	GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetResponse,
 	GetCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdGetPath,
 	GetCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdGetResponse,
 	GetCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdGetStatus422,
@@ -1100,12 +1145,15 @@ import type {
 	GetResourceTypesScimV2ResourceTypesGetResponse,
 	GetResourceTypesScimV2ResourceTypesGetStatus422,
 	GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPath,
+	GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuery,
 	GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetResponse,
 	GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetStatus422,
 	GetResponseInputItemsResponsesResponseIdInputItemsGetPath,
+	GetResponseInputItemsResponsesResponseIdInputItemsGetQuery,
 	GetResponseInputItemsResponsesResponseIdInputItemsGetResponse,
 	GetResponseInputItemsResponsesResponseIdInputItemsGetStatus422,
 	GetResponseInputItemsV1ResponsesResponseIdInputItemsGetPath,
+	GetResponseInputItemsV1ResponsesResponseIdInputItemsGetQuery,
 	GetResponseInputItemsV1ResponsesResponseIdInputItemsGetResponse,
 	GetResponseInputItemsV1ResponsesResponseIdInputItemsGetStatus422,
 	GetResponseOpenaiV1ResponsesResponseIdGetPath,
@@ -1147,6 +1195,9 @@ import type {
 	GetShadowEvalJobAutoRouterShadowEvalJobIdGetPath,
 	GetShadowEvalJobAutoRouterShadowEvalJobIdGetResponse,
 	GetShadowEvalJobAutoRouterShadowEvalJobIdGetStatus422,
+	GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPath,
+	GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetResponse,
+	GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422,
 	GetSkillScanSkillHubSubmissionsSubmissionIdScanGetPath,
 	GetSkillScanSkillHubSubmissionsSubmissionIdScanGetResponse,
 	GetSkillScanSkillHubSubmissionsSubmissionIdScanGetStatus422,
@@ -1495,6 +1546,7 @@ import type {
 	LensRequestLensPutQuery,
 	LensRequestLensPutResponse,
 	LensRequestLensPutStatus422,
+	LensServiceLensServiceGetResponse,
 	ListAccessGroupsAccessGroupListGetResponse,
 	ListAccessGroupsV1AccessGroupGetResponse,
 	ListAccessGroupsV1UnifiedAccessGroupGetResponse,
@@ -1504,6 +1556,22 @@ import type {
 	ListAlertsAlertsGetQuery,
 	ListAlertsAlertsGetResponse,
 	ListAlertsAlertsGetStatus422,
+	ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPath,
+	ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuery,
+	ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetResponse,
+	ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422,
+	ListAppGroupsManagementV1AppGroupsGetQuery,
+	ListAppGroupsManagementV1AppGroupsGetResponse,
+	ListAppGroupsManagementV1AppGroupsGetStatus422,
+	ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPath,
+	ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetResponse,
+	ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422,
+	ListAppResourcesManagementV1AppsResourcesGetQuery,
+	ListAppResourcesManagementV1AppsResourcesGetResponse,
+	ListAppResourcesManagementV1AppsResourcesGetStatus422,
+	ListAppsManagementV1AppsGetQuery,
+	ListAppsManagementV1AppsGetResponse,
+	ListAppsManagementV1AppsGetStatus422,
 	ListAvailableTeamsTeamAvailableGetQuery,
 	ListAvailableTeamsTeamAvailableGetResponse,
 	ListAvailableTeamsTeamAvailableGetStatus422,
@@ -1637,6 +1705,9 @@ import type {
 	ListTagsTagListGetQuery,
 	ListTagsTagListGetResponse,
 	ListTagsTagListGetStatus422,
+	ListTeamMembersManagementV1TeamsTeamIdMembersGetPath,
+	ListTeamMembersManagementV1TeamsTeamIdMembersGetResponse,
+	ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus422,
 	ListTeamTeamListGetQuery,
 	ListTeamTeamListGetResponse,
 	ListTeamTeamListGetStatus422,
@@ -1795,6 +1866,14 @@ import type {
 	PatchAgentV1AgentsAgentIdPatchPath,
 	PatchAgentV1AgentsAgentIdPatchResponse,
 	PatchAgentV1AgentsAgentIdPatchStatus422,
+	PatchAppGroupManagementV1AppGroupsAppGroupIdPatchBody,
+	PatchAppGroupManagementV1AppGroupsAppGroupIdPatchPath,
+	PatchAppGroupManagementV1AppGroupsAppGroupIdPatchResponse,
+	PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422,
+	PatchAppManagementV1AppsAppIdPatchBody,
+	PatchAppManagementV1AppsAppIdPatchPath,
+	PatchAppManagementV1AppsAppIdPatchResponse,
+	PatchAppManagementV1AppsAppIdPatchStatus422,
 	PatchGroupScimV2GroupsGroupIdPatchBody,
 	PatchGroupScimV2GroupsGroupIdPatchPath,
 	PatchGroupScimV2GroupsGroupIdPatchQuery,
@@ -1872,6 +1951,21 @@ import type {
 	PublishSkillSkillHubSkillsNamePublishPostPath,
 	PublishSkillSkillHubSkillsNamePublishPostResponse,
 	PublishSkillSkillHubSkillsNamePublishPostStatus422,
+	PutAppDefinitionManagementV1AppsDefinitionPutBody,
+	PutAppDefinitionManagementV1AppsDefinitionPutResponse,
+	PutAppDefinitionManagementV1AppsDefinitionPutStatus422,
+	PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBody,
+	PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPath,
+	PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutResponse,
+	PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422,
+	PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBody,
+	PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPath,
+	PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutResponse,
+	PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422,
+	PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBody,
+	PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPath,
+	PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutResponse,
+	PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422,
 	QueryAgentTracesV1TracesQueryPostBody,
 	QueryAgentTracesV1TracesQueryPostResponse,
 	QueryAgentTracesV1TracesQueryPostStatus422,
@@ -1882,6 +1976,8 @@ import type {
 	RecordUiEventTelemetryUiEventsPostBody,
 	RecordUiEventTelemetryUiEventsPostResponse,
 	RecordUiEventTelemetryUiEventsPostStatus422,
+	ReferenceExchangeRatesGetReferenceExchangeRatesGetResponse,
+	ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus503,
 	RegenerateKeyFnKeyKeyRegeneratePostBody,
 	RegenerateKeyFnKeyKeyRegeneratePostHeaders,
 	RegenerateKeyFnKeyKeyRegeneratePostPath,
@@ -2023,7 +2119,6 @@ import type {
 	SearchV1SearchSearchToolNamePostPath,
 	SearchV1SearchSearchToolNamePostResponse,
 	SearchV1SearchSearchToolNamePostStatus422,
-	ServiceConnectionLensServiceGetResponse,
 	SessionLogoutSessionLogoutPostResponse,
 	SetAccessGroupBudgetAccessGroupAccessGroupBudgetPutBody,
 	SetAccessGroupBudgetAccessGroupAccessGroupBudgetPutPath,
@@ -2037,6 +2132,9 @@ import type {
 	StartShadowEvalAutoRouterShadowEvalStartPostBody,
 	StartShadowEvalAutoRouterShadowEvalStartPostResponse,
 	StartShadowEvalAutoRouterShadowEvalStartPostStatus422,
+	StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostBody,
+	StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostResponse,
+	StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422,
 	StartSkillScanSkillHubSubmissionsSubmissionIdScanPostBody,
 	StartSkillScanSkillHubSubmissionsSubmissionIdScanPostPath,
 	StartSkillScanSkillHubSubmissionsSubmissionIdScanPostResponse,
@@ -2323,6 +2421,9 @@ import type {
 	UpdateMonitoringAlertsMonitoringPatchBody,
 	UpdateMonitoringAlertsMonitoringPatchResponse,
 	UpdateMonitoringAlertsMonitoringPatchStatus422,
+	UpdateOpenAlertsAlertsPatchBody,
+	UpdateOpenAlertsAlertsPatchResponse,
+	UpdateOpenAlertsAlertsPatchStatus422,
 	UpdateOrganizationOrganizationUpdatePatchResponse,
 	UpdateOrganizationV2V2OrganizationOrganizationIdPatchBody,
 	UpdateOrganizationV2V2OrganizationOrganizationIdPatchPath,
@@ -5431,9 +5532,11 @@ export async function deleteResponseV1ResponsesResponseIdDelete(
 export async function getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGet(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPath;
+		queryParams?: Partial<GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -5447,11 +5550,12 @@ export async function getResponseInputItemsOpenaiV1ResponsesResponseIdInputItems
 		ErrorWrapper<GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetStatus422>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuery>,
 		GetResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPath
 	>({
 		method: "GET",
 		url: `/openai/v1/responses/${encodeURIComponent(String(pathParams.response_id))}/input_items`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -5467,9 +5571,11 @@ export async function getResponseInputItemsOpenaiV1ResponsesResponseIdInputItems
 export async function getResponseInputItemsResponsesResponseIdInputItemsGet(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GetResponseInputItemsResponsesResponseIdInputItemsGetPath;
+		queryParams?: Partial<GetResponseInputItemsResponsesResponseIdInputItemsGetQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -5483,11 +5589,12 @@ export async function getResponseInputItemsResponsesResponseIdInputItemsGet(
 		ErrorWrapper<GetResponseInputItemsResponsesResponseIdInputItemsGetStatus422>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetResponseInputItemsResponsesResponseIdInputItemsGetQuery>,
 		GetResponseInputItemsResponsesResponseIdInputItemsGetPath
 	>({
 		method: "GET",
 		url: `/responses/${encodeURIComponent(String(pathParams.response_id))}/input_items`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -5503,9 +5610,11 @@ export async function getResponseInputItemsResponsesResponseIdInputItemsGet(
 export async function getResponseInputItemsV1ResponsesResponseIdInputItemsGet(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GetResponseInputItemsV1ResponsesResponseIdInputItemsGetPath;
+		queryParams?: Partial<GetResponseInputItemsV1ResponsesResponseIdInputItemsGetQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -5519,11 +5628,12 @@ export async function getResponseInputItemsV1ResponsesResponseIdInputItemsGet(
 		ErrorWrapper<GetResponseInputItemsV1ResponsesResponseIdInputItemsGetStatus422>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetResponseInputItemsV1ResponsesResponseIdInputItemsGetQuery>,
 		GetResponseInputItemsV1ResponsesResponseIdInputItemsGetPath
 	>({
 		method: "GET",
 		url: `/v1/responses/${encodeURIComponent(String(pathParams.response_id))}/input_items`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -9575,6 +9685,42 @@ export async function cancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPo
 }
 
 /**
+ * @summary Discover Nim Models
+ * @description List upstream NIM models using a saved credential or submitted connection settings.
+ * Requires a proxy administrator. Returns model IDs only, without asserting inference access,
+ * pricing or capabilities. Upstream failures return unavailable so the UI can use its catalog.
+ * @link /credentials/nvidia_nim/models
+ */
+export async function discoverNimModelsCredentialsNvidiaNimModelsPost(
+	{
+		body,
+		config,
+	}: {
+		body: DiscoverNimModelsCredentialsNvidiaNimModelsPostBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		DiscoverNimModelsCredentialsNvidiaNimModelsPostResponse,
+		ErrorWrapper<DiscoverNimModelsCredentialsNvidiaNimModelsPostStatus422>,
+		DiscoverNimModelsCredentialsNvidiaNimModelsPostBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/credentials/nvidia_nim/models`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get Credentials
  * @description [BETA] endpoint. This might change unexpectedly.
  * @link /credentials
@@ -12474,6 +12620,8 @@ export async function updateKeyFnKeyUpdatePost(
  *     - key: str - The key identifier (token) to update
  *     - budget_id: Optional[str] - Budget ID associated with the key
  *     - max_budget: Optional[float] - Max budget for key
+ *     - budget_duration: Optional[str] - Budget reset period, or null to stop resetting
+ *     - user_id: Optional[str] - Owner user ID, or null to remove the owner
  *     - team_id: Optional[str] - Team ID associated with key
  *     - tags: Optional[List[str]] - Tags for organizing keys
  *     - object_permission: Optional[LiteLLM_ObjectPermissionBase] - key-specific object permission, as on /key/update
@@ -13262,6 +13410,7 @@ export async function keyHealthKeyHealthPost(
  * - send_invite_email: Optional[bool] - Specify if an invite email should be sent.
  * - user_role: Optional[str] - Specify a user role - "proxy_admin", "proxy_admin_viewer", "internal_user", "internal_user_viewer", "team", "customer". Info about each role here: `https://github.com/BerriAI/litellm/litellm/proxy/_types.py#L20`
  * - max_budget: Optional[float] - Specify max budget for a given user.
+ * - rollover_max_budget: Optional[float] - Cap in USD for the base budget plus unused allowance carried forward. Requires a reset period and must exceed the base budget.
  * - budget_duration: Optional[str] - Budget is reset at the end of specified duration. If not set, budget is never reset. You can set duration as seconds ("30s"), minutes ("30m"), hours ("30h"), days ("30d"), months ("1mo").
  * - models: Optional[list] - Model_name's a user is allowed to call. (if empty, key is allowed to call all models). Set to ['no-default-models'] to block all model access. Restricting user to only team-based model access.
  * - tpm_limit: Optional[int] - Specify tpm limit for a given user (Tokens per minute)
@@ -13447,6 +13596,7 @@ export async function userInfoV2V2UserInfoGet(
  *     - send_invite_email: Optional[bool] - Specify if an invite email should be sent.
  *     - user_role: Optional[str] - Specify a user role - "proxy_admin", "proxy_admin_viewer", "internal_user", "internal_user_viewer", "team", "customer". Info about each role here: `https://github.com/BerriAI/litellm/litellm/proxy/_types.py#L20`
  *     - max_budget: Optional[float] - Specify max budget for a given user.
+ *     - rollover_max_budget: Optional[float] - Cap in USD for the base budget plus carried allowance. Requires a reset period and must exceed the base budget. Set to null to disable rollover.
  *     - budget_duration: Optional[str] - Budget is reset at the end of specified duration. If not set, budget is never reset. You can set duration as seconds ("30s"), minutes ("30m"), hours ("30h"), days ("30d"), months ("1mo").
  *     - models: Optional[list] - Model_name's a user is allowed to call. (if empty, key is allowed to call all models)
  *     - tpm_limit: Optional[int] - Specify tpm limit for a given user (Tokens per minute)
@@ -14908,6 +15058,7 @@ export async function sessionLogoutSessionLogoutPost(
  * - metadata: Optional[dict] - Metadata for team, store information for team. Example metadata = {"extra_info": "some info"}
  * - model_rpm_limit: Optional[Dict[str, int]] - The RPM (Requests Per Minute) limit for this team - applied across all keys for this team.
  * - model_tpm_limit: Optional[Dict[str, int]] - The TPM (Tokens Per Minute) limit for this team - applied across all keys for this team.
+ * - model_tpm_limit_counts_cached_tokens: Optional[Dict[str, bool]] - Models whose cached input tokens count against this team's `model_tpm_limit`. Cached input tokens are left out by default. Set a model to true when the provider counts them against its own quota, as OpenAI does. Example: {"gpt-4": true}
  * - default_estimated_output_tokens: Optional[int] - Expected output tokens reserved for TPM limiting when a request omits max_tokens, for keys on this team that do not set their own. Positive integer.
  * - default_estimated_output_tokens_per_model: Optional[Dict[str, int]] - Per-model override of the above. Example: {"gpt-4": 4096, "gpt-3.5-turbo": 1024}
  * - mcp_rpm_limit: Optional[Dict[str, int]] - Per-MCP-server RPM limit for this team, keyed by MCP server name (alias if set, else the configured name). Example: {"github": 100, "slack": 200}. Applied across all keys for this team.
@@ -14934,6 +15085,7 @@ export async function sessionLogoutSessionLogoutPost(
  * - object_permission: Optional[LiteLLM_ObjectPermissionBase] - team-specific object permission. Example - {"vector_stores": ["vector_store_1", "vector_store_2"], "agents": ["agent_1", "agent_2"], "agent_access_groups": ["dev_group"]}. IF null or {} then no object permission.
  * - team_member_budget: Optional[float] - The maximum budget allocated to an individual team member.
  * - team_member_budget_duration: Optional[str] - The duration of the budget for the team member. Doc [here](https://docs.litellm.ai/docs/proxy/team_budgets)
+ * - team_member_rollover_max_budget: Optional[float] - Cap in USD for each member's base budget plus carried allowance. Requires a member reset period and must exceed the base member budget.
  * - team_member_model_max_budget: Optional[dict] - Per-model budgets shared by team members without an override.
  * - team_member_rpm_limit: Optional[int] - The RPM (Requests Per Minute) limit for individual team members.
  * - team_member_tpm_limit: Optional[int] - The TPM (Tokens Per Minute) limit for individual team members.
@@ -15035,6 +15187,7 @@ export async function newTeamTeamNewPost(
  * - object_permission: Optional[LiteLLM_ObjectPermissionBase] - team-specific object permission. Example - {"vector_stores": ["vector_store_1", "vector_store_2"], "agents": ["agent_1", "agent_2"], "agent_access_groups": ["dev_group"]}. IF null or {} then no object permission.
  * - team_member_budget: Optional[float] - The maximum budget allocated to an individual team member.
  * - team_member_budget_duration: Optional[str] - The duration of the budget for the team member. Doc [here](https://docs.litellm.ai/docs/proxy/team_budgets)
+ * - team_member_rollover_max_budget: Optional[float] - Cap in USD for each member's base budget plus carried allowance. Requires a member reset period and must exceed the base member budget. Set to null to disable rollover on the team default.
  * - team_member_model_max_budget: Optional[dict] - Per-model budgets shared by team members without an override.
  * - team_member_rpm_limit: Optional[int] - The RPM (Requests Per Minute) limit for individual team members.
  * - team_member_tpm_limit: Optional[int] - The TPM (Tokens Per Minute) limit for individual team members.
@@ -15043,6 +15196,7 @@ export async function newTeamTeamNewPost(
  * - denied_passthrough_routes: Optional[List[str]] - List of pass through routes the team's keys may not call, even if allowed. Applies together with each key's `denied_passthrough_routes`.
  * - model_rpm_limit: Optional[Dict[str, int]] - The RPM (Requests Per Minute) limit per model for this team. Example: {"gpt-4": 100, "gpt-3.5-turbo": 200}
  * - model_tpm_limit: Optional[Dict[str, int]] - The TPM (Tokens Per Minute) limit per model for this team. Example: {"gpt-4": 10000, "gpt-3.5-turbo": 20000}
+ * - model_tpm_limit_counts_cached_tokens: Optional[Dict[str, bool]] - Models whose cached input tokens count against this team's `model_tpm_limit`. Cached input tokens are left out by default. Set a model to true when the provider counts them against its own quota, as OpenAI does. Example: {"gpt-4": true}
  * - default_estimated_output_tokens: Optional[int] - Expected output tokens reserved for TPM limiting when a request omits max_tokens, for keys on this team that do not set their own. Positive integer.
  * - default_estimated_output_tokens_per_model: Optional[Dict[str, int]] - Per-model override of the above. Example: {"gpt-4": 4096, "gpt-3.5-turbo": 1024}
  * - mcp_rpm_limit: Optional[Dict[str, int]] - Per-MCP-server RPM limit for this team, keyed by MCP server name (alias if set, else the configured name). Example: {"github": 100, "slack": 200}. Applied across all keys for this team.
@@ -15489,6 +15643,7 @@ export async function deleteTeamTeamDeletePost(
  * @description get info on team + related keys
  * Parameters:
  * - team_id: str - Required. The unique identifier of the team to get info on.
+ * - include_members: bool - Optional, default true. Pass false to get the team's settings without its roster.
  * ```
  * curl --location 'http://localhost:4000/team/info?team_id=your_team_id_here'     --header 'Authorization: Bearer your_api_key_here'
  * ```
@@ -16124,6 +16279,7 @@ export async function ssoReadinessSsoReadinessGet(
  * - budget_id: *Optional[str]* - The id for a budget (tpm/rpm/max budget) for the organization.
  * ### IF NO BUDGET ID - CREATE ONE WITH THESE PARAMS ###
  * - max_budget: *Optional[float]* - Max budget for org
+ * - rollover_max_budget: *Optional[float]* - Does not enable rollover for organization spend. Leave unset for organization budgets.
  * - tpm_limit: *Optional[int]* - Max tpm limit for org
  * - rpm_limit: *Optional[int]* - Max rpm limit for org
  * - tpd_limit: *Optional[int]* - Max tokens per day stored on the org budget. Batch submissions enforce tpd_limit at the key, team and end user scopes only.
@@ -16754,7 +16910,7 @@ export async function newEndUserCustomerNewPost(
 
 /**
  * @summary End User Info
- * @description Get information about an end-user. An `end_user` is a customer (external user) of the proxy.
+ * @description [Admin-only] Get information about an end-user. An `end_user` is a customer (external user) of the proxy.
  * Parameters:
  * - end_user_id (str, required): The unique identifier for the end-user
  * Example curl:
@@ -16982,6 +17138,662 @@ export async function getCustomerDailyActivityCustomerDailyActivityGet(
 }
 
 /**
+ * @summary Get App Definition
+ * @link /management/v1/apps/definition
+ */
+export async function getAppDefinitionManagementV1AppsDefinitionGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetAppDefinitionManagementV1AppsDefinitionGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/apps/definition`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Put App Definition
+ * @link /management/v1/apps/definition
+ */
+export async function putAppDefinitionManagementV1AppsDefinitionPut(
+	{
+		body,
+		config,
+	}: {
+		body: PutAppDefinitionManagementV1AppsDefinitionPutBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		PutAppDefinitionManagementV1AppsDefinitionPutResponse,
+		ErrorWrapper<PutAppDefinitionManagementV1AppsDefinitionPutStatus422>,
+		PutAppDefinitionManagementV1AppsDefinitionPutBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PUT",
+		url: `/management/v1/apps/definition`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List App Resources
+ * @link /management/v1/apps/resources
+ */
+export async function listAppResourcesManagementV1AppsResourcesGet(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<ListAppResourcesManagementV1AppsResourcesGetQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListAppResourcesManagementV1AppsResourcesGetResponse,
+		ErrorWrapper<ListAppResourcesManagementV1AppsResourcesGetStatus422>,
+		null,
+		Record<string, string>,
+		Partial<ListAppResourcesManagementV1AppsResourcesGetQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/apps/resources`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List App Resource Models
+ * @description List models accessible to an app's underlying team, project, or virtual key. Proxy admins only.
+ * @link /management/v1/apps/resources/{resource_type}/{resource_id}/models
+ */
+export async function listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.resource_type == null || String(pathParams.resource_type) === "") {
+		throw new Error(`Missing required path parameter: resource_type`);
+	}
+
+	if (pathParams?.resource_id == null || String(pathParams.resource_id) === "") {
+		throw new Error(`Missing required path parameter: resource_id`);
+	}
+	const data = await request<
+		ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetResponse,
+		ErrorWrapper<ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ListAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/apps/resources/${encodeURIComponent(String(pathParams.resource_type))}/${encodeURIComponent(String(pathParams.resource_id))}/models`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Apps
+ * @link /management/v1/apps
+ */
+export async function listAppsManagementV1AppsGet(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<ListAppsManagementV1AppsGetQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListAppsManagementV1AppsGetResponse,
+		ErrorWrapper<ListAppsManagementV1AppsGetStatus422>,
+		null,
+		Record<string, string>,
+		Partial<ListAppsManagementV1AppsGetQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/apps`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create App
+ * @description Configure budget policy for an existing resource of the gateway app type. Newly configured apps inherit the overall app catalog default when budget and budget_id are omitted. Explicit null disables the cap. Existing app bindings keep their settings. Proxy admins only.
+ * @link /management/v1/apps
+ */
+export async function createAppManagementV1AppsPost(
+	{
+		body,
+		config,
+	}: {
+		body: CreateAppManagementV1AppsPostBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		CreateAppManagementV1AppsPostResponse,
+		ErrorWrapper<CreateAppManagementV1AppsPostStatus422>,
+		CreateAppManagementV1AppsPostBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/management/v1/apps`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App
+ * @link /management/v1/apps/{app_id}
+ */
+export async function getAppManagementV1AppsAppIdGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetAppManagementV1AppsAppIdGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+	const data = await request<
+		GetAppManagementV1AppsAppIdGetResponse,
+		ErrorWrapper<GetAppManagementV1AppsAppIdGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetAppManagementV1AppsAppIdGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Patch App
+ * @link /management/v1/apps/{app_id}
+ */
+export async function patchAppManagementV1AppsAppIdPatch(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PatchAppManagementV1AppsAppIdPatchPath;
+		body: PatchAppManagementV1AppsAppIdPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+	const data = await request<
+		PatchAppManagementV1AppsAppIdPatchResponse,
+		ErrorWrapper<PatchAppManagementV1AppsAppIdPatchStatus422>,
+		PatchAppManagementV1AppsAppIdPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		PatchAppManagementV1AppsAppIdPatchPath
+	>({
+		method: "PATCH",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Organization
+ * @link /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}
+ */
+export async function getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+
+	if (pathParams?.customer_org_id == null || String(pathParams.customer_org_id) === "") {
+		throw new Error(`Missing required path parameter: customer_org_id`);
+	}
+	const data = await request<
+		GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetResponse,
+		ErrorWrapper<GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}/customer_organizations/${encodeURIComponent(String(pathParams.customer_org_id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Put App Organization
+ * @link /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}
+ */
+export async function putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPut(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPath;
+		body: PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+
+	if (pathParams?.customer_org_id == null || String(pathParams.customer_org_id) === "") {
+		throw new Error(`Missing required path parameter: customer_org_id`);
+	}
+	const data = await request<
+		PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutResponse,
+		ErrorWrapper<PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422>,
+		PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBody,
+		Record<string, string>,
+		Record<string, string>,
+		PutAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPath
+	>({
+		method: "PUT",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}/customer_organizations/${encodeURIComponent(String(pathParams.customer_org_id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Member
+ * @link /management/v1/apps/{app_id}/customer_members/{customer_member_id}
+ */
+export async function getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+
+	if (pathParams?.customer_member_id == null || String(pathParams.customer_member_id) === "") {
+		throw new Error(`Missing required path parameter: customer_member_id`);
+	}
+	const data = await request<
+		GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetResponse,
+		ErrorWrapper<GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}/customer_members/${encodeURIComponent(String(pathParams.customer_member_id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Put App Member
+ * @link /management/v1/apps/{app_id}/customer_members/{customer_member_id}
+ */
+export async function putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPut(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPath;
+		body: PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_id == null || String(pathParams.app_id) === "") {
+		throw new Error(`Missing required path parameter: app_id`);
+	}
+
+	if (pathParams?.customer_member_id == null || String(pathParams.customer_member_id) === "") {
+		throw new Error(`Missing required path parameter: customer_member_id`);
+	}
+	const data = await request<
+		PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutResponse,
+		ErrorWrapper<PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422>,
+		PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBody,
+		Record<string, string>,
+		Record<string, string>,
+		PutAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPath
+	>({
+		method: "PUT",
+		url: `/management/v1/apps/${encodeURIComponent(String(pathParams.app_id))}/customer_members/${encodeURIComponent(String(pathParams.customer_member_id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List App Groups
+ * @link /management/v1/app_groups
+ */
+export async function listAppGroupsManagementV1AppGroupsGet(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<ListAppGroupsManagementV1AppGroupsGetQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListAppGroupsManagementV1AppGroupsGetResponse,
+		ErrorWrapper<ListAppGroupsManagementV1AppGroupsGetStatus422>,
+		null,
+		Record<string, string>,
+		Partial<ListAppGroupsManagementV1AppGroupsGetQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/app_groups`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create App Group
+ * @description Create an app group from selected apps and an optional custom budget or app group budget preset.
+ * Omit budget and budget_id to use the app group catalog default. Explicit null disables the shared cap.
+ * Proxy admins only.
+ * @link /management/v1/app_groups
+ */
+export async function createAppGroupManagementV1AppGroupsPost(
+	{
+		body,
+		config,
+	}: {
+		body: CreateAppGroupManagementV1AppGroupsPostBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		CreateAppGroupManagementV1AppGroupsPostResponse,
+		ErrorWrapper<CreateAppGroupManagementV1AppGroupsPostStatus422>,
+		CreateAppGroupManagementV1AppGroupsPostBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/management/v1/app_groups`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Group
+ * @link /management/v1/app_groups/{app_group_id}
+ */
+export async function getAppGroupManagementV1AppGroupsAppGroupIdGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetAppGroupManagementV1AppGroupsAppGroupIdGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_group_id == null || String(pathParams.app_group_id) === "") {
+		throw new Error(`Missing required path parameter: app_group_id`);
+	}
+	const data = await request<
+		GetAppGroupManagementV1AppGroupsAppGroupIdGetResponse,
+		ErrorWrapper<GetAppGroupManagementV1AppGroupsAppGroupIdGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetAppGroupManagementV1AppGroupsAppGroupIdGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/app_groups/${encodeURIComponent(String(pathParams.app_group_id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Patch App Group
+ * @link /management/v1/app_groups/{app_group_id}
+ */
+export async function patchAppGroupManagementV1AppGroupsAppGroupIdPatch(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PatchAppGroupManagementV1AppGroupsAppGroupIdPatchPath;
+		body: PatchAppGroupManagementV1AppGroupsAppGroupIdPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_group_id == null || String(pathParams.app_group_id) === "") {
+		throw new Error(`Missing required path parameter: app_group_id`);
+	}
+	const data = await request<
+		PatchAppGroupManagementV1AppGroupsAppGroupIdPatchResponse,
+		ErrorWrapper<PatchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422>,
+		PatchAppGroupManagementV1AppGroupsAppGroupIdPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		PatchAppGroupManagementV1AppGroupsAppGroupIdPatchPath
+	>({
+		method: "PATCH",
+		url: `/management/v1/app_groups/${encodeURIComponent(String(pathParams.app_group_id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List App Group Organizations
+ * @link /management/v1/app_groups/{app_group_id}/customer_organizations
+ */
+export async function listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGet(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPath;
+		queryParams?: Partial<ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_group_id == null || String(pathParams.app_group_id) === "") {
+		throw new Error(`Missing required path parameter: app_group_id`);
+	}
+	const data = await request<
+		ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetResponse,
+		ErrorWrapper<ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422>,
+		null,
+		Record<string, string>,
+		Partial<ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuery>,
+		ListAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/app_groups/${encodeURIComponent(String(pathParams.app_group_id))}/customer_organizations`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Put App Group Organization
+ * @link /management/v1/app_groups/{app_group_id}/customer_organizations/{customer_org_id}
+ */
+export async function putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPut(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPath;
+		body: PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.app_group_id == null || String(pathParams.app_group_id) === "") {
+		throw new Error(`Missing required path parameter: app_group_id`);
+	}
+
+	if (pathParams?.customer_org_id == null || String(pathParams.customer_org_id) === "") {
+		throw new Error(`Missing required path parameter: customer_org_id`);
+	}
+	const data = await request<
+		PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutResponse,
+		ErrorWrapper<PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422>,
+		PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBody,
+		Record<string, string>,
+		Record<string, string>,
+		PutAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPath
+	>({
+		method: "PUT",
+		url: `/management/v1/app_groups/${encodeURIComponent(String(pathParams.app_group_id))}/customer_organizations/${encodeURIComponent(String(pathParams.customer_org_id))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List Budgets
  * @description The budgets defined on this proxy, paged, sortable and filterable, for the
  * Budgets page.
@@ -17017,6 +17829,311 @@ export async function listBudgetsManagementV1BudgetsGet(
 	>({
 		method: "GET",
 		url: `/management/v1/budgets`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Customer Organization Budget Groups
+ * @description List reusable organization budget groups and their revision. Proxy admins only.
+ * @link /management/v1/customer_organization_budget_groups
+ */
+export async function getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/customer_organization_budget_groups`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Configure Customer Organization Budget Groups
+ * @description Save the complete organization budget group list with its expected_revision. default_budget_template names the group assigned to new organizations that omit budget and budget_id, or null for no organization-level limit. Existing organizations are unchanged by default selection. Stale revisions or referenced deletions return 409. Proxy admins only.
+ * @link /management/v1/customer_organization_budget_groups
+ */
+export async function configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchResponse,
+		ErrorWrapper<ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422>,
+		ConfigureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/management/v1/customer_organization_budget_groups`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Customer Organization Budget Groups
+ * @description List reusable app × customer organization budget groups, independently of organization groups. Proxy admins only.
+ * @link /management/v1/app_customer_organization_budget_groups
+ */
+export async function getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/app_customer_organization_budget_groups`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Configure App Customer Organization Budget Groups
+ * @description Save the complete app × customer organization budget group list with its expected_revision. default_budget_template must be null. Stale revisions or referenced deletions return 409. Proxy admins only.
+ * @link /management/v1/app_customer_organization_budget_groups
+ */
+export async function configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchResponse,
+		ErrorWrapper<ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422>,
+		ConfigureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/management/v1/app_customer_organization_budget_groups`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Budget Groups
+ * @description List reusable overall app budget groups, their new-app default and revision, independently of app × customer organization groups. Proxy admins only.
+ * @link /management/v1/app_budget_groups
+ */
+export async function getAppBudgetGroupsManagementV1AppBudgetGroupsGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetAppBudgetGroupsManagementV1AppBudgetGroupsGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/app_budget_groups`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Configure App Budget Groups
+ * @description Save the complete overall app budget group list with its expected_revision. default_budget_template names the group assigned to new apps that omit budget and budget_id, or null for no default. Existing groups retain omitted settings and window reset dates. Stale revisions or referenced deletions return 409. Proxy admins only.
+ * @link /management/v1/app_budget_groups
+ */
+export async function configureAppBudgetGroupsManagementV1AppBudgetGroupsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchResponse,
+		ErrorWrapper<ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422>,
+		ConfigureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/management/v1/app_budget_groups`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Group Budget Groups
+ * @description List reusable app group budget groups, their new-group default and revision, independently of app × customer organization groups. Proxy admins only.
+ * @link /management/v1/app_group_budget_groups
+ */
+export async function getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/app_group_budget_groups`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Configure App Group Budget Groups
+ * @description Save the complete app group budget group list with its expected_revision. default_budget_template names the group assigned to new app groups that omit budget and budget_id, or null for no default. Existing groups retain omitted settings and window reset dates. Stale revisions or referenced deletions return 409. Proxy admins only.
+ * @link /management/v1/app_group_budget_groups
+ */
+export async function configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchResponse,
+		ErrorWrapper<ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422>,
+		ConfigureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/management/v1/app_group_budget_groups`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get App Customer Member Budget Groups
+ * @description List reusable app × customer member budget groups and their revision. Independent of overall app, organization, and app × organization groups. Proxy admins only.
+ * @link /management/v1/app_customer_member_budget_groups
+ */
+export async function getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/management/v1/app_customer_member_budget_groups`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Configure App Customer Member Budget Groups
+ * @description Save the complete app × customer member budget group list with its expected_revision. default_budget_template must be null. Assign per-app defaults through default_customer_member_budget_id. Existing groups retain omitted settings and reset dates. Stale revisions or referenced deletions return 409. Proxy admins only.
+ * @link /management/v1/app_customer_member_budget_groups
+ */
+export async function configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchResponse,
+		ErrorWrapper<ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422>,
+		ConfigureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/management/v1/app_customer_member_budget_groups`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -17087,7 +18204,7 @@ export async function listCustomerOrganizationsManagementV1CustomerOrganizations
 
 /**
  * @summary Create Customer Organization
- * @description Create a customer organization with resolved budgets. Proxy admins only.
+ * @description Create a customer organization with resolved budgets. Omit budget and budget_id to use the configured organization budget group default. Explicit null opts out of the default. Proxy admins only.
  * @link /management/v1/customer_organizations
  */
 export async function createCustomerOrganizationManagementV1CustomerOrganizationsPost(
@@ -17519,7 +18636,7 @@ export async function createCustomerMemberManagementV1CustomerMembersPost(
 
 /**
  * @summary Upsert Customer Member
- * @description Create or update a customer member by customer_member_id within a customer org identified by customer_org_id or customer_org_alias. If both are supplied they must match. A new customer member with no parent_team_id joins the customer org's default customer team, created if necessary. An existing customer member keeps its customer teams, and a supplied parent_team_id becomes its first customer team. Alias, budget_id, budget_override and budget_override_expires_at follow the existing customer member models. Omitted update fields retain their values. Moving between customer teams in the same customer org is allowed. Moving between customer orgs or selecting another customer org's customer team returns 409. Returns 200 with created=true for creation and created=false for updates. Repeated identical calls are no-ops. Proxy admins only.
+ * @description Create or update a customer member by customer_member_id within a customer org identified by customer_org_id or customer_org_alias. If both are supplied they must match. A new customer member with no parent_team_id joins the customer org's default customer team, created if necessary. An existing customer member keeps its customer teams, and a supplied parent_team_id becomes its first customer team. Alias, budget_id, budget, budget_override and budget_override_expires_at follow the customer member models. Omitted update fields retain their values. Moving between customer teams in the same customer org is allowed. Moving between customer orgs or selecting another customer org's customer team returns 409. Returns 200 with created=true for creation and created=false for updates. Repeated identical calls are no-ops. Proxy admins only.
  * @link /management/v1/customer_members/upsert
  */
 export async function upsertCustomerMemberManagementV1CustomerMembersUpsertPost(
@@ -18006,7 +19123,7 @@ export async function rejectBudgetIncreaseRequestManagementV1CustomerBudgetIncre
 
 /**
  * @summary Customer Organization Daily Activity Aggregated
- * @description Get complete daily usage totals for up to 100 customer organizations in one response. Uses shared SQL daily-spend aggregation with per-organization breakdowns. Dates are inclusive UTC days, limited to 400 days. Model/API-key filters apply before aggregation. Provide either customer_org_ids or customer_org_id for one exact ID, including commas or whitespace. Key breakdowns show the top key; totals include every key. No raw-row pagination is required. Budget counters are returned separately by organization reads. Proxy admins only.
+ * @description Get complete daily usage totals for up to 100 customer organizations in one response. Uses shared SQL daily-spend aggregation with per-organization breakdowns. Dates are inclusive UTC days, limited to 400 days. Model/API-key/app filters apply before aggregation. Provide either customer_org_ids or customer_org_id for one exact ID, including commas or whitespace. Key breakdowns show the top key; totals include every key. No raw-row pagination is required. Budget counters are returned separately by organization reads. Proxy admins only.
  * @link /management/v1/customer_organizations/daily/activity/aggregated
  */
 export async function customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGet(
@@ -18040,7 +19157,7 @@ export async function customerOrganizationDailyActivityAggregatedManagementV1Cus
 
 /**
  * @summary Customer Organization Daily Activity
- * @description Get paginated daily customer organization activity with model, provider, key and organization breakdowns. Filters accept comma-separated organization IDs. Proxy admins only.
+ * @description Get paginated daily customer organization activity with model, provider, key and organization breakdowns. Filters accept comma-separated organization IDs. app_id narrows usage without changing global budgets. Proxy admins only.
  * @link /management/v1/customer_organizations/daily/activity
  */
 export async function customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGet(
@@ -18074,7 +19191,7 @@ export async function customerOrganizationDailyActivityManagementV1CustomerOrgan
 
 /**
  * @summary Customer Team Daily Activity
- * @description Get paginated daily customer team activity with model, provider, key and team breakdowns. Filters accept comma-separated team IDs. Proxy admins only.
+ * @description Get paginated daily customer team activity with model, provider, key and team breakdowns. Filters accept comma-separated team IDs. app_id narrows usage without changing global budgets. Proxy admins only.
  * @link /management/v1/customer_teams/daily/activity
  */
 export async function customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGet(
@@ -18108,7 +19225,7 @@ export async function customerTeamDailyActivityManagementV1CustomerTeamsDailyAct
 
 /**
  * @summary Customer Member Daily Activity
- * @description Get paginated daily customer member activity with model, provider, key and member breakdowns. Filters accept comma-separated member IDs. Proxy admins only.
+ * @description Get paginated daily customer member activity with model, provider, key and member breakdowns. Filters accept comma-separated member IDs. app_id narrows usage without changing global budgets. Proxy admins only.
  * @link /management/v1/customer_members/daily/activity
  */
 export async function customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGet(
@@ -18212,6 +19329,59 @@ export async function listSpendLogUsersManagementV1SpendLogsUsersGet(
 		method: "GET",
 		url: `/management/v1/spend_logs/users`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Team Members
+ * @description One team's members, paged, sortable and filterable. Readable by whoever can read the team
+ * through `/team/info`: proxy admins and admin viewers, a key of the team, its members, and
+ * admins of its organization. An unknown team is a 404.
+ * Each row is a roster entry (`user_id`, `user_email`, `user_alias`, `role`) with the fields
+ * `/team/info` reports for that member in `team_memberships` (`spend`, `total_spend`,
+ * `budget_id`, `litellm_budget_table`, `budget_source`). `/team/info` returns the whole roster
+ * on every call; this route reads one page of it.
+ * `sort` takes a comma-separated list of `user_id`, `user_email`, `user_alias`, `role`, `spend`,
+ * `total_spend`, `max_budget` (the member's own limit, else the team default), `budget_reset_at`
+ * or `position` (roster order, the default and the tiebreaker), each optionally prefixed with `-`
+ * for descending. `q` is a case-insensitive substring match on `user_id`, `user_email` and
+ * `user_alias`. `page_size` defaults to 50 and is capped at 100. Filters are
+ * `filter[role][eq|in]` and `filter[user_id][eq|in]`. `in` splits its value on commas, so name a `user_id`
+ * that contains a comma with `eq`.
+ * Example curl:
+ * ```
+ * curl --location --globoff 'http://0.0.0.0:4000/management/v1/teams/team-1/members?q=jane&sort=-spend&filter[role][eq]=user'         --header "Authorization: Bearer $LITELLM_MASTER_KEY"
+ * ```
+ * @link /management/v1/teams/{team_id}/members
+ */
+export async function listTeamMembersManagementV1TeamsTeamIdMembersGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ListTeamMembersManagementV1TeamsTeamIdMembersGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.team_id == null || String(pathParams.team_id) === "") {
+		throw new Error(`Missing required path parameter: team_id`);
+	}
+	const data = await request<
+		ListTeamMembersManagementV1TeamsTeamIdMembersGetResponse,
+		ErrorWrapper<ListTeamMembersManagementV1TeamsTeamIdMembersGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ListTeamMembersManagementV1TeamsTeamIdMembersGetPath
+	>({
+		method: "GET",
+		url: `/management/v1/teams/${encodeURIComponent(String(pathParams.team_id))}/members`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -20134,6 +21304,34 @@ export async function latestReleaseInfoGetLatestReleaseInfoGet(
 }
 
 /**
+ * @summary Reference Exchange Rates
+ * @description ECB euro foreign exchange reference rates as USD per unit of each currency, with USD at 1. They estimate a USD
+ * total in another currency for display and are not settlement quotes. Refreshes from the ECB feed when due.
+ * @link /get/reference_exchange_rates
+ */
+export async function referenceExchangeRatesGetReferenceExchangeRatesGet(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ReferenceExchangeRatesGetReferenceExchangeRatesGetResponse,
+		ErrorWrapper<ReferenceExchangeRatesGetReferenceExchangeRatesGetStatus503>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/get/reference_exchange_rates`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get Team Callbacks
  * @description Get the success/failure callbacks and variables for a team
  * Parameters:
@@ -21701,6 +22899,94 @@ export async function startShadowEvalAutoRouterShadowEvalStartPost(
 }
 
 /**
+ * @summary Start Shadow Eval Rubric
+ * @description Start a shadow eval whose judge, besides picking the better response, grades each
+ * response from 1 (fails the rubric's criteria) to 5 (fully meets them). Everything
+ * else matches /auto_router/shadow_eval/start, and the job's preference results stay
+ * on the regular job endpoints. Read grades from
+ * /auto_router/shadow_eval/{job_id}/rubric_results.
+ * Disabled unless LITELLM_SHADOW_EVAL_RUBRIC_ENABLED=true. Each worker process reads
+ * its own environment, so a change applies only once every worker is redeployed or
+ * restarted with it. A worker without rubric support ignores the setting and samples a
+ * rubric job as a preference-only job, so enable it only after every API and sampling
+ * worker sharing the database runs a version with this route. Workers with the setting
+ * off neither start nor sample rubric jobs.
+ * Rolling back to a version without rubric support is not zero-downtime for rubric
+ * jobs. Before any older worker starts: apply the setting off to every upgraded worker,
+ * stop every running rubric job with /auto_router/shadow_eval/{job_id}/stop, and wait
+ * until every upgraded worker's in-flight evaluations have finished, for example by
+ * draining or stopping those workers. The roughly 10 second job cache expiry alone does
+ * not guarantee that drain.
+ * @link /auto_router/shadow_eval/rubric/start
+ */
+export async function startShadowEvalRubricAutoRouterShadowEvalRubricStartPost(
+	{
+		body,
+		config,
+	}: {
+		body: StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostResponse,
+		ErrorWrapper<StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422>,
+		StartShadowEvalRubricAutoRouterShadowEvalRubricStartPostBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/auto_router/shadow_eval/rubric/start`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Shadow Eval Rubric Results
+ * @description A rubric job's grades: graded and ungraded turn counts and the joint distribution
+ * of (real_grade, shadow_grade), overall and per router arm. A job started without a
+ * rubric is a 404 here.
+ * @link /auto_router/shadow_eval/{job_id}/rubric_results
+ */
+export async function getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.job_id == null || String(pathParams.job_id) === "") {
+		throw new Error(`Missing required path parameter: job_id`);
+	}
+	const data = await request<
+		GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetResponse,
+		ErrorWrapper<GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPath
+	>({
+		method: "GET",
+		url: `/auto_router/shadow_eval/${encodeURIComponent(String(pathParams.job_id))}/rubric_results`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List Shadow Eval Jobs
  * @description List shadow eval jobs, newest first, each target with its attempt count so status
  * is accurate. Judged counts, spend, and results ride the detail endpoint only.
@@ -22545,16 +23831,16 @@ export async function deleteMemoryV1MemoryKeyDelete(
 }
 
 /**
- * @summary Service Connection
+ * @summary Lens Service
  * @link /lens/service
  */
-export async function serviceConnectionLensServiceGet(
+export async function lensServiceLensServiceGet(
 	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
 ) {
 	const { client: request = defaultClient, ...requestConfig } = config ?? {};
 
 	const data = await request<
-		ServiceConnectionLensServiceGetResponse,
+		LensServiceLensServiceGetResponse,
 		ErrorWrapper<Error>,
 		null,
 		Record<string, string>,
@@ -23912,6 +25198,40 @@ export async function listAlertsAlertsGet(
 		method: "GET",
 		url: `/alerts`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Resolve or dismiss matching open alerts
+ * @description Update all matching open saved alerts, including unloaded pages. Only gateway admins can write.
+ * @link /alerts
+ */
+export async function updateOpenAlertsAlertsPatch(
+	{
+		body,
+		config,
+	}: {
+		body: UpdateOpenAlertsAlertsPatchBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		UpdateOpenAlertsAlertsPatchResponse,
+		ErrorWrapper<UpdateOpenAlertsAlertsPatchStatus422>,
+		UpdateOpenAlertsAlertsPatchBody,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/alerts`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -37045,7 +38365,7 @@ export async function listSkillsSkillHubSkillsGet(
 
 /**
  * @summary Import Skill
- * @description Import a public skills.sh or GitHub skill as a portable snapshot.
+ * @description Register a source reference, or import a public skills.sh/GitHub URL as a portable snapshot.
  * @link /skill-hub/skills/import
  */
 export async function importSkillSkillHubSkillsImportPost(
@@ -37167,7 +38487,7 @@ export async function getSkillSkillHubSkillsNameGet(
 
 /**
  * @summary Replace Skill Metadata
- * @description Replace registry metadata, preserving files. Members submit an immutable proposal for admin review.
+ * @description Update supplied registry fields. Omitted metadata is retained, null clears it, and version defaults to a bump.
  * @link /skill-hub/skills/{name}
  */
 export async function replaceSkillMetadataSkillHubSkillsNamePut(
@@ -37316,6 +38636,42 @@ export async function skillContentSkillHubSkillsNameContentGet(
 }
 
 /**
+ * @summary Export Skill Downloads
+ * @description Export all recorded authenticated downloads. Anonymous downloads remain totals-only.
+ * @link /skill-hub/skills/{name}/downloads/export
+ */
+export async function exportSkillDownloadsSkillHubSkillsNameDownloadsExportGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetResponse,
+		ErrorWrapper<ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ExportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPath
+	>({
+		method: "GET",
+		url: `/skill-hub/skills/${encodeURIComponent(String(pathParams.name))}/downloads/export`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Publish Skill
  * @description Make a skill public using the existing Hub publication policy.
  * @link /skill-hub/skills/{name}/publish
@@ -37395,7 +38751,7 @@ export async function unpublishSkillSkillHubSkillsNameUnpublishPost(
 
 /**
  * @summary Replace Skill Archive
- * @description Replace skill files, retaining registry fields. Members propose an update against the original editor timestamp.
+ * @description Replace files and refresh their inherited description, retaining registry overrides and other metadata.
  * @link /skill-hub/skills/{name}/upload
  */
 export async function replaceSkillArchiveSkillHubSkillsNameUploadPut(
@@ -37531,7 +38887,7 @@ export async function getSkillVersionSkillHubSkillsNameVersionsVersionIdGet(
 
 /**
  * @summary Download Skill Version
- * @description Download a retained publication as a portable ZIP with SKILL.md at its root.
+ * @description Download a retained skill ZIP, preserving legacy packages without portable frontmatter.
  * @link /skill-hub/skills/{name}/versions/{version_id}/archive
  */
 export async function downloadSkillVersionSkillHubSkillsNameVersionsVersionIdArchiveGet(
@@ -37725,7 +39081,7 @@ export async function getSubmissionSkillHubSubmissionsSubmissionIdGet(
 
 /**
  * @summary Edit Submission
- * @description Replace a pending proposal's metadata, preserving files. Only its original submitting user may edit.
+ * @description Update supplied proposal metadata. Omit/null version uses automatic versioning on approval.
  * @link /skill-hub/submissions/{submission_id}
  */
 export async function editSubmissionSkillHubSubmissionsSubmissionIdPut(
@@ -37803,7 +39159,7 @@ export async function approveSubmissionSkillHubSubmissionsSubmissionIdApprovePut
 
 /**
  * @summary Download Submission
- * @description Download an owned proposal as a private portable ZIP. Legacy nonportable archives return 404.
+ * @description Download an owned proposal as a private ZIP, preserving legacy packages without portable frontmatter.
  * @link /skill-hub/submissions/{submission_id}/archive
  */
 export async function downloadSubmissionSkillHubSubmissionsSubmissionIdArchiveGet(
@@ -41099,6 +42455,7 @@ export const operationsByPath = {
 		cancelFineTuningJobFineTuningJobsFineTuningJobIdCancelPost,
 	"POST /v1/fine_tuning/jobs/{fine_tuning_job_id}/cancel":
 		cancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPost,
+	"POST /credentials/nvidia_nim/models": discoverNimModelsCredentialsNvidiaNimModelsPost,
 	"GET /credentials": getCredentialsCredentialsGet,
 	"POST /credentials": createCredentialCredentialsPost,
 	"GET /credentials/by_name/{credential_name}":
@@ -41306,7 +42663,52 @@ export const operationsByPath = {
 	"POST /customer/delete": deleteEndUserCustomerDeletePost,
 	"GET /customer/list": listEndUserCustomerListGet,
 	"GET /customer/daily/activity": getCustomerDailyActivityCustomerDailyActivityGet,
+	"GET /management/v1/apps/definition": getAppDefinitionManagementV1AppsDefinitionGet,
+	"PUT /management/v1/apps/definition": putAppDefinitionManagementV1AppsDefinitionPut,
+	"GET /management/v1/apps/resources": listAppResourcesManagementV1AppsResourcesGet,
+	"GET /management/v1/apps/resources/{resource_type}/{resource_id}/models":
+		listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGet,
+	"GET /management/v1/apps": listAppsManagementV1AppsGet,
+	"POST /management/v1/apps": createAppManagementV1AppsPost,
+	"GET /management/v1/apps/{app_id}": getAppManagementV1AppsAppIdGet,
+	"PATCH /management/v1/apps/{app_id}": patchAppManagementV1AppsAppIdPatch,
+	"GET /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}":
+		getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGet,
+	"PUT /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}":
+		putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPut,
+	"GET /management/v1/apps/{app_id}/customer_members/{customer_member_id}":
+		getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGet,
+	"PUT /management/v1/apps/{app_id}/customer_members/{customer_member_id}":
+		putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPut,
+	"GET /management/v1/app_groups": listAppGroupsManagementV1AppGroupsGet,
+	"POST /management/v1/app_groups": createAppGroupManagementV1AppGroupsPost,
+	"GET /management/v1/app_groups/{app_group_id}": getAppGroupManagementV1AppGroupsAppGroupIdGet,
+	"PATCH /management/v1/app_groups/{app_group_id}":
+		patchAppGroupManagementV1AppGroupsAppGroupIdPatch,
+	"GET /management/v1/app_groups/{app_group_id}/customer_organizations":
+		listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGet,
+	"PUT /management/v1/app_groups/{app_group_id}/customer_organizations/{customer_org_id}":
+		putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPut,
 	"GET /management/v1/budgets": listBudgetsManagementV1BudgetsGet,
+	"GET /management/v1/customer_organization_budget_groups":
+		getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGet,
+	"PATCH /management/v1/customer_organization_budget_groups":
+		configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatch,
+	"GET /management/v1/app_customer_organization_budget_groups":
+		getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGet,
+	"PATCH /management/v1/app_customer_organization_budget_groups":
+		configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatch,
+	"GET /management/v1/app_budget_groups": getAppBudgetGroupsManagementV1AppBudgetGroupsGet,
+	"PATCH /management/v1/app_budget_groups":
+		configureAppBudgetGroupsManagementV1AppBudgetGroupsPatch,
+	"GET /management/v1/app_group_budget_groups":
+		getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGet,
+	"PATCH /management/v1/app_group_budget_groups":
+		configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatch,
+	"GET /management/v1/app_customer_member_budget_groups":
+		getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGet,
+	"PATCH /management/v1/app_customer_member_budget_groups":
+		configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatch,
 	"GET /management/v1/customer_portal/limits":
 		getCustomerPortalLimitsManagementV1CustomerPortalLimitsGet,
 	"GET /management/v1/customer_organizations":
@@ -41367,6 +42769,7 @@ export const operationsByPath = {
 		customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGet,
 	"GET /management/v1/spend_logs/end_users": listSpendLogEndUsersManagementV1SpendLogsEndUsersGet,
 	"GET /management/v1/spend_logs/users": listSpendLogUsersManagementV1SpendLogsUsersGet,
+	"GET /management/v1/teams/{team_id}/members": listTeamMembersManagementV1TeamsTeamIdMembersGet,
 	"POST /management/v1/teams/{team_id}/members/bulk_delete":
 		bulkDeleteTeamMembersActionManagementV1TeamsTeamIdMembersBulkDeletePost,
 	"POST /management/v1/teams/{team_id}/members/bulk_update":
@@ -41426,6 +42829,7 @@ export const operationsByPath = {
 	"GET /get/user_banner": getUserBannerGetUserBannerGet,
 	"PATCH /update/user_banner": updateUserBannerUpdateUserBannerPatch,
 	"GET /get/latest_release_info": latestReleaseInfoGetLatestReleaseInfoGet,
+	"GET /get/reference_exchange_rates": referenceExchangeRatesGetReferenceExchangeRatesGet,
 	"GET /team/{team_id}/callback": getTeamCallbacksTeamTeamIdCallbackGet,
 	"POST /team/{team_id}/callback": addTeamCallbacksTeamTeamIdCallbackPost,
 	"DELETE /team/{team_id}/callback/{callback_name}":
@@ -41466,6 +42870,10 @@ export const operationsByPath = {
 	"GET /auto_router/benchmarks": getAutoRouterBenchmarksAutoRouterBenchmarksGet,
 	"GET /auto_router/session": getAutoRouterSessionAutoRouterSessionGet,
 	"POST /auto_router/shadow_eval/start": startShadowEvalAutoRouterShadowEvalStartPost,
+	"POST /auto_router/shadow_eval/rubric/start":
+		startShadowEvalRubricAutoRouterShadowEvalRubricStartPost,
+	"GET /auto_router/shadow_eval/{job_id}/rubric_results":
+		getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGet,
 	"GET /auto_router/shadow_eval": listShadowEvalJobsAutoRouterShadowEvalGet,
 	"GET /auto_router/shadow_eval/{job_id}": getShadowEvalJobAutoRouterShadowEvalJobIdGet,
 	"POST /auto_router/shadow_eval/{job_id}/stop": stopShadowEvalJobAutoRouterShadowEvalJobIdStopPost,
@@ -41489,7 +42897,7 @@ export const operationsByPath = {
 	"GET /v1/memory/{key}": getMemoryV1MemoryKeyGet,
 	"PUT /v1/memory/{key}": upsertMemoryV1MemoryKeyPut,
 	"DELETE /v1/memory/{key}": deleteMemoryV1MemoryKeyDelete,
-	"GET /lens/service": serviceConnectionLensServiceGet,
+	"GET /lens/service": lensServiceLensServiceGet,
 	"GET /lens/{path}": lensRequestLensPathGet,
 	"PUT /lens/{path}": lensRequestLensPathPut,
 	"POST /lens/{path}": lensRequestLensPathPost,
@@ -41532,6 +42940,7 @@ export const operationsByPath = {
 		updateDeprecationAlertStateAlertingModelDeprecationsStatePut,
 	"GET /alerting/model-deprecations/tags": getDeprecationUsageTagsAlertingModelDeprecationsTagsGet,
 	"GET /alerts": listAlertsAlertsGet,
+	"PATCH /alerts": updateOpenAlertsAlertsPatch,
 	"GET /alerts/monitoring": getMonitoringAlertsMonitoringGet,
 	"PATCH /alerts/monitoring": updateMonitoringAlertsMonitoringPatch,
 	"GET /alerts/{alert_id}": getAlertAlertsAlertIdGet,
@@ -41941,6 +43350,8 @@ export const operationsByPath = {
 	"DELETE /skill-hub/skills/{name}": removeSkillSkillHubSkillsNameDelete,
 	"GET /skill-hub/skills/{name}/archive": downloadSkillSkillHubSkillsNameArchiveGet,
 	"GET /skill-hub/skills/{name}/content": skillContentSkillHubSkillsNameContentGet,
+	"GET /skill-hub/skills/{name}/downloads/export":
+		exportSkillDownloadsSkillHubSkillsNameDownloadsExportGet,
 	"POST /skill-hub/skills/{name}/publish": publishSkillSkillHubSkillsNamePublishPost,
 	"POST /skill-hub/skills/{name}/unpublish": unpublishSkillSkillHubSkillsNameUnpublishPost,
 	"PUT /skill-hub/skills/{name}/upload": replaceSkillArchiveSkillHubSkillsNameUploadPut,
@@ -42265,6 +43676,8 @@ export const operationsByTag = {
 		getAutoRouterBenchmarksAutoRouterBenchmarksGet,
 		getAutoRouterSessionAutoRouterSessionGet,
 		startShadowEvalAutoRouterShadowEvalStartPost,
+		startShadowEvalRubricAutoRouterShadowEvalRubricStartPost,
+		getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGet,
 		listShadowEvalJobsAutoRouterShadowEvalGet,
 		getShadowEvalJobAutoRouterShadowEvalJobIdGet,
 		stopShadowEvalJobAutoRouterShadowEvalJobIdStopPost,
@@ -42360,6 +43773,7 @@ export const operationsByTag = {
 		cancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPost,
 	},
 	credentialManagement: {
+		discoverNimModelsCredentialsNvidiaNimModelsPost,
 		getCredentialsCredentialsGet,
 		createCredentialCredentialsPost,
 		getCredentialByNameCredentialsByNameCredentialNameGet,
@@ -42491,6 +43905,7 @@ export const operationsByTag = {
 		globalSpendResetGlobalSpendResetPost,
 		addAllowedIpAddAllowedIpPost,
 		deleteAllowedIpDeleteAllowedIpPost,
+		referenceExchangeRatesGetReferenceExchangeRatesGet,
 		getGatewayDailyActivityGatewayDailyActivityGet,
 		getRequestErrorActivityGatewayErrorsActivityGet,
 	},
@@ -42524,6 +43939,7 @@ export const operationsByTag = {
 		bulkUpdateTeamMemberPermissionsTeamPermissionsBulkUpdatePost,
 		getTeamDailyActivityTeamDailyActivityGet,
 		getTeamSpendByUserTeamSpendByUserGet,
+		listTeamMembersManagementV1TeamsTeamIdMembersGet,
 		bulkDeleteTeamMembersActionManagementV1TeamsTeamIdMembersBulkDeletePost,
 		bulkUpdateTeamMemberBudgetsActionManagementV1TeamsTeamIdMembersBulkUpdatePost,
 		getTeamCallbacksTeamTeamIdCallbackGet,
@@ -42601,6 +44017,28 @@ export const operationsByTag = {
 	experimental: {
 		ssoReadinessSsoReadinessGet,
 	},
+	apps: {
+		getAppDefinitionManagementV1AppsDefinitionGet,
+		putAppDefinitionManagementV1AppsDefinitionPut,
+		listAppResourcesManagementV1AppsResourcesGet,
+		listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGet,
+		listAppsManagementV1AppsGet,
+		createAppManagementV1AppsPost,
+		getAppManagementV1AppsAppIdGet,
+		patchAppManagementV1AppsAppIdPatch,
+		getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGet,
+		putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPut,
+		getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGet,
+		putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPut,
+	},
+	appGroups: {
+		listAppGroupsManagementV1AppGroupsGet,
+		createAppGroupManagementV1AppGroupsPost,
+		getAppGroupManagementV1AppGroupsAppGroupIdGet,
+		patchAppGroupManagementV1AppGroupsAppGroupIdPatch,
+		listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGet,
+		putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPut,
+	},
 	budgetManagement: {
 		listBudgetsManagementV1BudgetsGet,
 		newBudgetBudgetNewPost,
@@ -42611,6 +44049,16 @@ export const operationsByTag = {
 		deleteBudgetBudgetDeletePost,
 	},
 	customerHierarchy: {
+		getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGet,
+		configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatch,
+		getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGet,
+		configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatch,
+		getAppBudgetGroupsManagementV1AppBudgetGroupsGet,
+		configureAppBudgetGroupsManagementV1AppBudgetGroupsPatch,
+		getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGet,
+		configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatch,
+		getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGet,
+		configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatch,
 		getCustomerPortalLimitsManagementV1CustomerPortalLimitsGet,
 		listCustomerOrganizationsManagementV1CustomerOrganizationsGet,
 		createCustomerOrganizationManagementV1CustomerOrganizationsPost,
@@ -42705,7 +44153,7 @@ export const operationsByTag = {
 		deleteMemoryV1MemoryKeyDelete,
 	},
 	lens: {
-		serviceConnectionLensServiceGet,
+		lensServiceLensServiceGet,
 		lensRequestLensPathGet,
 		lensRequestLensPathPut,
 		lensRequestLensPathPost,
@@ -42761,6 +44209,7 @@ export const operationsByTag = {
 	},
 	alerts: {
 		listAlertsAlertsGet,
+		updateOpenAlertsAlertsPatch,
 		getMonitoringAlertsMonitoringGet,
 		updateMonitoringAlertsMonitoringPatch,
 		getAlertAlertsAlertIdGet,
@@ -43142,6 +44591,7 @@ export const operationsByTag = {
 		removeSkillSkillHubSkillsNameDelete,
 		downloadSkillSkillHubSkillsNameArchiveGet,
 		skillContentSkillHubSkillsNameContentGet,
+		exportSkillDownloadsSkillHubSkillsNameDownloadsExportGet,
 		publishSkillSkillHubSkillsNamePublishPost,
 		unpublishSkillSkillHubSkillsNameUnpublishPost,
 		replaceSkillArchiveSkillHubSkillsNameUploadPut,
@@ -43494,11 +44944,13 @@ export const tagDictionary = {
 			"getPublicAutorouterPresetsPublicAutorouterPresetsGet",
 			"getAutoRouterBenchmarksAutoRouterBenchmarksGet",
 			"getAutoRouterSessionAutoRouterSessionGet",
+			"getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGet",
 			"listShadowEvalJobsAutoRouterShadowEvalGet",
 			"getShadowEvalJobAutoRouterShadowEvalJobIdGet",
 		],
 		POST: [
 			"startShadowEvalAutoRouterShadowEvalStartPost",
+			"startShadowEvalRubricAutoRouterShadowEvalRubricStartPost",
 			"stopShadowEvalJobAutoRouterShadowEvalJobIdStopPost",
 		],
 	},
@@ -43611,6 +45063,13 @@ export const tagDictionary = {
 		],
 	},
 	credentialManagement: {
+		POST: [
+			"discoverNimModelsCredentialsNvidiaNimModelsPost",
+			"createCredentialCredentialsPost",
+			"startUserConnectionCredentialsCredentialNameUserConnectionStartPost",
+			"pollUserConnectionCredentialsCredentialNameUserConnectionPollPost",
+			"migrateEncryptionEndpointCredentialsMigrateEncryptionPost",
+		],
 		GET: [
 			"getCredentialsCredentialsGet",
 			"getCredentialByNameCredentialsByNameCredentialNameGet",
@@ -43618,12 +45077,6 @@ export const tagDictionary = {
 			"getCredentialByModelCredentialsByModelModelIdGet",
 			"listUserConnectionsCredentialsUserConnectionsGet",
 			"checkEncryptionEndpointCredentialsMigrateEncryptionCheckGet",
-		],
-		POST: [
-			"createCredentialCredentialsPost",
-			"startUserConnectionCredentialsCredentialNameUserConnectionStartPost",
-			"pollUserConnectionCredentialsCredentialNameUserConnectionPollPost",
-			"migrateEncryptionEndpointCredentialsMigrateEncryptionPost",
 		],
 		DELETE: [
 			"deleteUserConnectionCredentialsCredentialNameUserConnectionDelete",
@@ -43759,6 +45212,7 @@ export const tagDictionary = {
 			"globalViewSpendTagsGlobalSpendTagsGet",
 			"uiViewSpendLogsSpendLogsV2Get",
 			"viewSpendLogsSpendLogsGet",
+			"referenceExchangeRatesGetReferenceExchangeRatesGet",
 			"getGatewayDailyActivityGatewayDailyActivityGet",
 			"getRequestErrorActivityGatewayErrorsActivityGet",
 		],
@@ -43784,6 +45238,7 @@ export const tagDictionary = {
 			"teamMemberPermissionsTeamPermissionsListGet",
 			"getTeamDailyActivityTeamDailyActivityGet",
 			"getTeamSpendByUserTeamSpendByUserGet",
+			"listTeamMembersManagementV1TeamsTeamIdMembersGet",
 			"getTeamCallbacksTeamTeamIdCallbackGet",
 		],
 		POST: [
@@ -43900,6 +45355,36 @@ export const tagDictionary = {
 	experimental: {
 		GET: ["ssoReadinessSsoReadinessGet"],
 	},
+	apps: {
+		GET: [
+			"getAppDefinitionManagementV1AppsDefinitionGet",
+			"listAppResourcesManagementV1AppsResourcesGet",
+			"listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGet",
+			"listAppsManagementV1AppsGet",
+			"getAppManagementV1AppsAppIdGet",
+			"getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGet",
+			"getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGet",
+		],
+		PUT: [
+			"putAppDefinitionManagementV1AppsDefinitionPut",
+			"putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPut",
+			"putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPut",
+		],
+		POST: ["createAppManagementV1AppsPost"],
+		PATCH: ["patchAppManagementV1AppsAppIdPatch"],
+	},
+	appGroups: {
+		GET: [
+			"listAppGroupsManagementV1AppGroupsGet",
+			"getAppGroupManagementV1AppGroupsAppGroupIdGet",
+			"listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGet",
+		],
+		POST: ["createAppGroupManagementV1AppGroupsPost"],
+		PATCH: ["patchAppGroupManagementV1AppGroupsAppGroupIdPatch"],
+		PUT: [
+			"putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPut",
+		],
+	},
 	budgetManagement: {
 		GET: [
 			"listBudgetsManagementV1BudgetsGet",
@@ -43915,6 +45400,11 @@ export const tagDictionary = {
 	},
 	customerHierarchy: {
 		GET: [
+			"getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGet",
+			"getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGet",
+			"getAppBudgetGroupsManagementV1AppBudgetGroupsGet",
+			"getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGet",
+			"getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGet",
 			"getCustomerPortalLimitsManagementV1CustomerPortalLimitsGet",
 			"listCustomerOrganizationsManagementV1CustomerOrganizationsGet",
 			"getCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdGet",
@@ -43923,6 +45413,18 @@ export const tagDictionary = {
 			"listCustomerMembersManagementV1CustomerMembersGet",
 			"getCustomerMemberManagementV1CustomerMembersCustomerMemberIdGet",
 		],
+		PATCH: [
+			"configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatch",
+			"configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatch",
+			"configureAppBudgetGroupsManagementV1AppBudgetGroupsPatch",
+			"configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatch",
+			"configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatch",
+			"updateCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdPatch",
+			"updateCustomerTeamManagementV1CustomerTeamsCustomerTeamIdPatch",
+			"updateCustomerMemberManagementV1CustomerMembersCustomerMemberIdPatch",
+			"configureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatch",
+			"updateCustomerBudgetTemplateManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsBudgetIdPatch",
+		],
 		POST: [
 			"createCustomerOrganizationManagementV1CustomerOrganizationsPost",
 			"upsertCustomerOrganizationManagementV1CustomerOrganizationsUpsertPost",
@@ -43930,13 +45432,6 @@ export const tagDictionary = {
 			"createCustomerMemberManagementV1CustomerMembersPost",
 			"upsertCustomerMemberManagementV1CustomerMembersUpsertPost",
 			"addCustomerBudgetTemplateManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPost",
-		],
-		PATCH: [
-			"updateCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdPatch",
-			"updateCustomerTeamManagementV1CustomerTeamsCustomerTeamIdPatch",
-			"updateCustomerMemberManagementV1CustomerMembersCustomerMemberIdPatch",
-			"configureCustomerBudgetGroupsManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsPatch",
-			"updateCustomerBudgetTemplateManagementV1CustomerOrganizationsCustomerOrgIdDefaultBudgetsBudgetIdPatch",
 		],
 		DELETE: [
 			"deleteCustomerOrganizationManagementV1CustomerOrganizationsCustomerOrgIdDelete",
@@ -44029,7 +45524,7 @@ export const tagDictionary = {
 		DELETE: ["deleteMemoryV1MemoryKeyDelete"],
 	},
 	lens: {
-		GET: ["serviceConnectionLensServiceGet", "lensRequestLensPathGet", "lensRequestLensGet"],
+		GET: ["lensServiceLensServiceGet", "lensRequestLensPathGet", "lensRequestLensGet"],
 		PUT: ["lensRequestLensPathPut", "lensRequestLensPut"],
 		POST: ["lensRequestLensPathPost", "lensRequestLensPost"],
 		PATCH: ["lensRequestLensPathPatch", "lensRequestLensPatch"],
@@ -44083,7 +45578,11 @@ export const tagDictionary = {
 	},
 	alerts: {
 		GET: ["listAlertsAlertsGet", "getMonitoringAlertsMonitoringGet", "getAlertAlertsAlertIdGet"],
-		PATCH: ["updateMonitoringAlertsMonitoringPatch", "updateAlertAlertsAlertIdPatch"],
+		PATCH: [
+			"updateOpenAlertsAlertsPatch",
+			"updateMonitoringAlertsMonitoringPatch",
+			"updateAlertAlertsAlertIdPatch",
+		],
 	},
 	coordinationRedisSettings: {
 		GET: ["getCoordinationRedisSettingsCoordinationRedisSettingsGet"],
@@ -44542,6 +46041,7 @@ export const tagDictionary = {
 			"getSkillSkillHubSkillsNameGet",
 			"downloadSkillSkillHubSkillsNameArchiveGet",
 			"skillContentSkillHubSkillsNameContentGet",
+			"exportSkillDownloadsSkillHubSkillsNameDownloadsExportGet",
 			"listSkillVersionsSkillHubSkillsNameVersionsGet",
 			"getSkillVersionSkillHubSkillsNameVersionsVersionIdGet",
 			"downloadSkillVersionSkillHubSkillsNameVersionsVersionIdArchiveGet",
