@@ -8190,6 +8190,10 @@ export type ListSiteBuildsPath = {
 
 export type ListSiteBuildsQuery = {
 	/**
+	 * @description Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)
+	 */
+	sha?: string | undefined;
+	/**
 	 * @description
 	 * Format: `int32`
 	 */
