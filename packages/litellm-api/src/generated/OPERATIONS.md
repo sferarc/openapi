@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the LiteLLM API 1.112.0 OpenAPI spec; do not edit. 975 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## modelManagement
 
@@ -267,6 +267,8 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | `client.api.autoRouter.getAutoRouterBenchmarksAutoRouterBenchmarksGet` | `GET /auto_router/benchmarks` | Get Auto Router Benchmarks |
 | `client.api.autoRouter.getAutoRouterSessionAutoRouterSessionGet` | `GET /auto_router/session` | Get Auto Router Session |
 | `client.api.autoRouter.startShadowEvalAutoRouterShadowEvalStartPost` | `POST /auto_router/shadow_eval/start` | Start Shadow Eval |
+| `client.api.autoRouter.startShadowEvalRubricAutoRouterShadowEvalRubricStartPost` | `POST /auto_router/shadow_eval/rubric/start` | Start Shadow Eval Rubric |
+| `client.api.autoRouter.getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGet` | `GET /auto_router/shadow_eval/{job_id}/rubric_results` | Get Shadow Eval Rubric Results |
 | `client.api.autoRouter.listShadowEvalJobsAutoRouterShadowEvalGet` | `GET /auto_router/shadow_eval` | List Shadow Eval Jobs |
 | `client.api.autoRouter.getShadowEvalJobAutoRouterShadowEvalJobIdGet` | `GET /auto_router/shadow_eval/{job_id}` | Get Shadow Eval Job |
 | `client.api.autoRouter.stopShadowEvalJobAutoRouterShadowEvalJobIdStopPost` | `POST /auto_router/shadow_eval/{job_id}/stop` | Stop Shadow Eval Job |
@@ -392,6 +394,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 
 | Call | Request | Summary |
 | --- | --- | --- |
+| `client.api.credentialManagement.discoverNimModelsCredentialsNvidiaNimModelsPost` | `POST /credentials/nvidia_nim/models` | Discover Nim Models |
 | `client.api.credentialManagement.getCredentialsCredentialsGet` | `GET /credentials` | Get Credentials |
 | `client.api.credentialManagement.createCredentialCredentialsPost` | `POST /credentials` | Create Credential |
 | `client.api.credentialManagement.getCredentialByNameCredentialsByNameCredentialNameGet` | `GET /credentials/by_name/{credential_name}` | Get Credential By Name |
@@ -541,6 +544,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | `client.api.budgetSpendTracking.globalSpendResetGlobalSpendResetPost` | `POST /global/spend/reset` | Global Spend Reset |
 | `client.api.budgetSpendTracking.addAllowedIpAddAllowedIpPost` | `POST /add/allowed_ip` | Add Allowed Ip |
 | `client.api.budgetSpendTracking.deleteAllowedIpDeleteAllowedIpPost` | `POST /delete/allowed_ip` | Delete Allowed Ip |
+| `client.api.budgetSpendTracking.referenceExchangeRatesGetReferenceExchangeRatesGet` | `GET /get/reference_exchange_rates` | Reference Exchange Rates |
 | `client.api.budgetSpendTracking.getGatewayDailyActivityGatewayDailyActivityGet` | `GET /gateway/daily/activity` | Get Gateway Daily Activity |
 | `client.api.budgetSpendTracking.getRequestErrorActivityGatewayErrorsActivityGet` | `GET /gateway/errors/activity` | Get Request Error Activity |
 
@@ -577,6 +581,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | `client.api.teamManagement.bulkUpdateTeamMemberPermissionsTeamPermissionsBulkUpdatePost` | `POST /team/permissions_bulk_update` | Bulk Update Team Member Permissions |
 | `client.api.teamManagement.getTeamDailyActivityTeamDailyActivityGet` | `GET /team/daily/activity` | Get Team Daily Activity |
 | `client.api.teamManagement.getTeamSpendByUserTeamSpendByUserGet` | `GET /team/spend/by_user` | Get Team Spend By User |
+| `client.api.teamManagement.listTeamMembersManagementV1TeamsTeamIdMembersGet` | `GET /management/v1/teams/{team_id}/members` | List Team Members |
 | `client.api.teamManagement.bulkDeleteTeamMembersActionManagementV1TeamsTeamIdMembersBulkDeletePost` | `POST /management/v1/teams/{team_id}/members/bulk_delete` | Bulk Delete Team Members Action |
 | `client.api.teamManagement.bulkUpdateTeamMemberBudgetsActionManagementV1TeamsTeamIdMembersBulkUpdatePost` | `POST /management/v1/teams/{team_id}/members/bulk_update` | Bulk Update Team Member Budgets Action |
 | `client.api.teamManagement.getTeamCallbacksTeamTeamIdCallbackGet` | `GET /team/{team_id}/callback` | Get Team Callbacks |
@@ -672,6 +677,34 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | --- | --- | --- |
 | `client.api.experimental.ssoReadinessSsoReadinessGet` | `GET /sso/readiness` | Sso Readiness |
 
+## apps
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.apps.getAppDefinitionManagementV1AppsDefinitionGet` | `GET /management/v1/apps/definition` | Get App Definition |
+| `client.api.apps.putAppDefinitionManagementV1AppsDefinitionPut` | `PUT /management/v1/apps/definition` | Put App Definition |
+| `client.api.apps.listAppResourcesManagementV1AppsResourcesGet` | `GET /management/v1/apps/resources` | List App Resources |
+| `client.api.apps.listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGet` | `GET /management/v1/apps/resources/{resource_type}/{resource_id}/models` | List App Resource Models |
+| `client.api.apps.listAppsManagementV1AppsGet` | `GET /management/v1/apps` | List Apps |
+| `client.api.apps.createAppManagementV1AppsPost` | `POST /management/v1/apps` | Create App |
+| `client.api.apps.getAppManagementV1AppsAppIdGet` | `GET /management/v1/apps/{app_id}` | Get App |
+| `client.api.apps.patchAppManagementV1AppsAppIdPatch` | `PATCH /management/v1/apps/{app_id}` | Patch App |
+| `client.api.apps.getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGet` | `GET /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}` | Get App Organization |
+| `client.api.apps.putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPut` | `PUT /management/v1/apps/{app_id}/customer_organizations/{customer_org_id}` | Put App Organization |
+| `client.api.apps.getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGet` | `GET /management/v1/apps/{app_id}/customer_members/{customer_member_id}` | Get App Member |
+| `client.api.apps.putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPut` | `PUT /management/v1/apps/{app_id}/customer_members/{customer_member_id}` | Put App Member |
+
+## appGroups
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.appGroups.listAppGroupsManagementV1AppGroupsGet` | `GET /management/v1/app_groups` | List App Groups |
+| `client.api.appGroups.createAppGroupManagementV1AppGroupsPost` | `POST /management/v1/app_groups` | Create App Group |
+| `client.api.appGroups.getAppGroupManagementV1AppGroupsAppGroupIdGet` | `GET /management/v1/app_groups/{app_group_id}` | Get App Group |
+| `client.api.appGroups.patchAppGroupManagementV1AppGroupsAppGroupIdPatch` | `PATCH /management/v1/app_groups/{app_group_id}` | Patch App Group |
+| `client.api.appGroups.listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGet` | `GET /management/v1/app_groups/{app_group_id}/customer_organizations` | List App Group Organizations |
+| `client.api.appGroups.putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPut` | `PUT /management/v1/app_groups/{app_group_id}/customer_organizations/{customer_org_id}` | Put App Group Organization |
+
 ## budgetManagement
 
 | Call | Request | Summary |
@@ -688,6 +721,16 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 
 | Call | Request | Summary |
 | --- | --- | --- |
+| `client.api.customerHierarchy.getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGet` | `GET /management/v1/customer_organization_budget_groups` | Get Customer Organization Budget Groups |
+| `client.api.customerHierarchy.configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatch` | `PATCH /management/v1/customer_organization_budget_groups` | Configure Customer Organization Budget Groups |
+| `client.api.customerHierarchy.getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGet` | `GET /management/v1/app_customer_organization_budget_groups` | Get App Customer Organization Budget Groups |
+| `client.api.customerHierarchy.configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatch` | `PATCH /management/v1/app_customer_organization_budget_groups` | Configure App Customer Organization Budget Groups |
+| `client.api.customerHierarchy.getAppBudgetGroupsManagementV1AppBudgetGroupsGet` | `GET /management/v1/app_budget_groups` | Get App Budget Groups |
+| `client.api.customerHierarchy.configureAppBudgetGroupsManagementV1AppBudgetGroupsPatch` | `PATCH /management/v1/app_budget_groups` | Configure App Budget Groups |
+| `client.api.customerHierarchy.getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGet` | `GET /management/v1/app_group_budget_groups` | Get App Group Budget Groups |
+| `client.api.customerHierarchy.configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatch` | `PATCH /management/v1/app_group_budget_groups` | Configure App Group Budget Groups |
+| `client.api.customerHierarchy.getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGet` | `GET /management/v1/app_customer_member_budget_groups` | Get App Customer Member Budget Groups |
+| `client.api.customerHierarchy.configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatch` | `PATCH /management/v1/app_customer_member_budget_groups` | Configure App Customer Member Budget Groups |
 | `client.api.customerHierarchy.getCustomerPortalLimitsManagementV1CustomerPortalLimitsGet` | `GET /management/v1/customer_portal/limits` | Get Customer Management Limits |
 | `client.api.customerHierarchy.listCustomerOrganizationsManagementV1CustomerOrganizationsGet` | `GET /management/v1/customer_organizations` | List Customer Organizations |
 | `client.api.customerHierarchy.createCustomerOrganizationManagementV1CustomerOrganizationsPost` | `POST /management/v1/customer_organizations` | Create Customer Organization |
@@ -818,7 +861,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.lens.serviceConnectionLensServiceGet` | `GET /lens/service` | Service Connection |
+| `client.api.lens.lensServiceLensServiceGet` | `GET /lens/service` | Lens Service |
 | `client.api.lens.lensRequestLensPathGet` | `GET /lens/{path}` | Lens Request |
 | `client.api.lens.lensRequestLensPathPut` | `PUT /lens/{path}` | Lens Request |
 | `client.api.lens.lensRequestLensPathPost` | `POST /lens/{path}` | Lens Request |
@@ -901,6 +944,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.alerts.listAlertsAlertsGet` | `GET /alerts` | List saved alerts |
+| `client.api.alerts.updateOpenAlertsAlertsPatch` | `PATCH /alerts` | Resolve or dismiss matching open alerts |
 | `client.api.alerts.getMonitoringAlertsMonitoringGet` | `GET /alerts/monitoring` | Read alert monitoring settings |
 | `client.api.alerts.updateMonitoringAlertsMonitoringPatch` | `PATCH /alerts/monitoring` | Enable or disable alert monitoring |
 | `client.api.alerts.getAlertAlertsAlertIdGet` | `GET /alerts/{alert_id}` | Read an alert |
@@ -1381,6 +1425,7 @@ Generated from the LiteLLM API 1.111.1 OpenAPI spec; do not edit. 940 operations
 | `client.api.skillHub.removeSkillSkillHubSkillsNameDelete` | `DELETE /skill-hub/skills/{name}` | Remove Skill |
 | `client.api.skillHub.downloadSkillSkillHubSkillsNameArchiveGet` | `GET /skill-hub/skills/{name}/archive` | Download Skill |
 | `client.api.skillHub.skillContentSkillHubSkillsNameContentGet` | `GET /skill-hub/skills/{name}/content` | Skill Content |
+| `client.api.skillHub.exportSkillDownloadsSkillHubSkillsNameDownloadsExportGet` | `GET /skill-hub/skills/{name}/downloads/export` | Export Skill Downloads |
 | `client.api.skillHub.publishSkillSkillHubSkillsNamePublishPost` | `POST /skill-hub/skills/{name}/publish` | Publish Skill |
 | `client.api.skillHub.unpublishSkillSkillHubSkillsNameUnpublishPost` | `POST /skill-hub/skills/{name}/unpublish` | Unpublish Skill |
 | `client.api.skillHub.replaceSkillArchiveSkillHubSkillsNameUploadPut` | `PUT /skill-hub/skills/{name}/upload` | Replace Skill Archive |

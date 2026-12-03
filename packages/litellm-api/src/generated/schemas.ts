@@ -1310,12 +1310,35 @@ export const deprecationEvidenceSchema = z.strictObject({
 		.describe("Suggested replacement."),
 });
 
+export const promptCacheEvidenceSchema = z.strictObject({
+	config_fingerprint: z.string().min(1).max(64).describe("Cache-relevant deployment settings."),
+	prefix_fingerprint: z.string().min(1).max(64).describe("Keyed hash of the cached prefix."),
+	provider: z.enum(["anthropic"]).describe("Provider that served the requests."),
+	provider_model: z.string().min(1).max(1024).describe("Model the provider served."),
+	consecutive_misses: z
+		.int()
+		.min(1)
+		.max(9223372036854776000)
+		.describe(
+			"Observed requests that reported no cache read or write, not necessarily consecutive.",
+		),
+	proven_write_tokens: z
+		.int()
+		.min(1)
+		.max(9223372036854776000)
+		.describe("Tokens the proving cache write stored."),
+	ttl_seconds: z.literal(300).describe("Cache lifetime of the prefix's breakpoint."),
+});
+
 export const alertSchema = z.strictObject({
 	type: z
-		.enum(["spend", "traffic", "latency", "reliability", "model_deprecation"])
+		.union([
+			z.enum(["spend", "traffic", "latency", "reliability"]),
+			z.enum(["model_deprecation", "prompt_cache"]),
+		])
 		.describe("Built-in alert category."),
 	resource_type: z
-		.enum(["gateway", "key", "team", "user", "model"])
+		.enum(["gateway", "key", "team", "user", "model", "deployment"])
 		.describe("Kind of affected resource."),
 	resource_id: z
 		.string()
@@ -1331,7 +1354,7 @@ export const alertSchema = z.strictObject({
 		.datetime({ offset: true })
 		.describe("Exclusive end of the observed window, normalized to UTC milliseconds."),
 	evidence: z
-		.union([metricEvidenceSchema, deprecationEvidenceSchema])
+		.union([metricEvidenceSchema, deprecationEvidenceSchema, promptCacheEvidenceSchema])
 		.describe("Small saved snapshot explaining the alert."),
 	id: z
 		.string()
@@ -1347,9 +1370,57 @@ export const alertSchema = z.strictObject({
 		.describe("User who last changed the status."),
 });
 
+export const alertBulkResultSchema = z.object({
+	updated: z.int().min(0).describe("Number of open saved alerts changed."),
+});
+
+export const alertBulkUpdateSchema = z.strictObject({
+	status: z
+		.enum(["resolved", "dismissed"])
+		.describe("Status to apply to every matching open saved alert."),
+	type: z
+		.union([
+			z.enum(["spend", "traffic", "latency", "reliability"]),
+			z.enum(["model_deprecation", "prompt_cache"]),
+			z.enum(["performance"]),
+			z.null().nullable(),
+		])
+		.optional()
+		.describe("Only update this category, or all saved alerts if omitted."),
+});
+
 export const alertHistoryPointSchema = z.object({
 	date: z.iso.date().describe("UTC day represented by this value."),
 	value: z.number().describe("Recorded daily value in the alert metric's unit."),
+});
+
+export const alertThresholdSchema = z.strictObject({
+	multiplier: z.number().gt(1).describe("Minimum multiple of the baseline."),
+	minimum_increase: z
+		.number()
+		.min(0)
+		.describe("Minimum absolute increase above the baseline, in the metric's unit."),
+});
+
+export const performanceAlertThresholdsSchema = z.strictObject({
+	spend: alertThresholdSchema
+		.optional()
+		.default({ multiplier: 3, minimum_increase: 50 })
+		.describe("Spend increase in USD over the previous seven-day daily average."),
+	traffic: alertThresholdSchema
+		.optional()
+		.default({ multiplier: 10, minimum_increase: 1000 })
+		.describe("Request increase over the previous seven-day daily average."),
+	latency: alertThresholdSchema
+		.optional()
+		.default({ multiplier: 3, minimum_increase: 500 })
+		.describe(
+			"Average response-time increase in milliseconds over the previous seven-day weighted average.",
+		),
+	reliability: alertThresholdSchema
+		.optional()
+		.default({ multiplier: 3, minimum_increase: 0.02 })
+		.describe("Error-rate increase as a fraction, e.g. 0.02 is two percentage points."),
 });
 
 export const alertMonitoringSchema = z.object({
@@ -1366,10 +1437,25 @@ export const alertMonitoringSchema = z.object({
 	disabled_by_config: z
 		.boolean()
 		.describe("Whether performance_alerts_enabled is false in proxy settings."),
+	thresholds: performanceAlertThresholdsSchema
+		.optional()
+		.default({
+			spend: { minimum_increase: 50, multiplier: 3 },
+			traffic: { minimum_increase: 1000, multiplier: 10 },
+			latency: { minimum_increase: 500, multiplier: 3 },
+			reliability: { minimum_increase: 0.02, multiplier: 3 },
+		})
+		.describe("Effective built-in thresholds. Only Enterprise admins can edit them."),
 });
 
 export const alertMonitoringUpdateSchema = z.strictObject({
 	enabled: z.boolean().describe("Enable or disable performance monitoring for this gateway."),
+});
+
+export const alertThresholdsUpdateSchema = z.strictObject({
+	thresholds: performanceAlertThresholdsSchema.describe(
+		"Replace the built-in performance thresholds. Enterprise only.",
+	),
 });
 
 export const alertUpdateSchema = z.strictObject({
@@ -1380,10 +1466,13 @@ export const alertUpdateSchema = z.strictObject({
 
 export const alertViewSchema = z.strictObject({
 	type: z
-		.enum(["spend", "traffic", "latency", "reliability", "model_deprecation"])
+		.union([
+			z.enum(["spend", "traffic", "latency", "reliability"]),
+			z.enum(["model_deprecation", "prompt_cache"]),
+		])
 		.describe("Built-in alert category."),
 	resource_type: z
-		.enum(["gateway", "key", "team", "user", "model"])
+		.enum(["gateway", "key", "team", "user", "model", "deployment"])
 		.describe("Kind of affected resource."),
 	resource_id: z
 		.string()
@@ -1399,7 +1488,7 @@ export const alertViewSchema = z.strictObject({
 		.datetime({ offset: true })
 		.describe("Exclusive end of the observed window, normalized to UTC milliseconds."),
 	evidence: z
-		.union([metricEvidenceSchema, deprecationEvidenceSchema])
+		.union([metricEvidenceSchema, deprecationEvidenceSchema, promptCacheEvidenceSchema])
 		.describe("Small saved snapshot explaining the alert."),
 	id: z
 		.string()
@@ -1495,6 +1584,337 @@ export const annotationURLCitationSchema = z
 		url: z.string(),
 	})
 	.describe("A citation for a web resource used to generate a model response.");
+
+export const appResourceTypeSchema = z.enum(["team", "project", "virtual_key"]);
+
+export const customerBudgetUsageSchema = z.object({
+	source: z.enum(["scalar", "window"]),
+	budget_duration: z.union([z.string(), z.null().nullable()]),
+	max_budget: z.number(),
+	spend: z.union([z.number(), z.null().nullable()]),
+	window_start: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+	reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+});
+
+export const budgetLimitSchema = z.object({
+	budget_duration: z.string().describe("Positive duration such as '1h', '7d', '1mo' or '12mo'."),
+	max_budget: z.number(),
+	reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+	window_start: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional()
+		.describe("Server-managed start of the current spend window."),
+});
+
+export const budgetSchema = z.strictObject({
+	max_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
+	soft_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
+	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
+	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
+	allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
+	model_tpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
+	model_rpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
+	cap_policy: z
+		.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
+		.optional()
+		.describe(
+			"What a paused member can do at the cap: wait for the reset (default) or request a temporary increase",
+		),
+});
+
+export const appSchema = z.object({
+	app_id: z.string(),
+	app_group_id: z.union([z.string(), z.null().nullable()]).optional(),
+	resource_type: appResourceTypeSchema,
+	resource_id: z.string(),
+	alias: z.string(),
+	spend: z.number().optional().default(0),
+	budget_usage: z
+		.union([z.array(customerBudgetUsageSchema), z.null().nullable()])
+		.optional()
+		.describe(
+			"Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.",
+		),
+	spend_reset_window: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_tier_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_customer_member_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	auto_create_customers: z.boolean().optional().default(true),
+	customer_margin: z.union([z.number(), z.null().nullable()]).optional(),
+	created_at: z.iso.datetime({ offset: true }),
+	updated_at: z.iso.datetime({ offset: true }),
+	created_by: z.string(),
+	updated_by: z.string(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	default_customer_member_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+});
+
+export const appCreateSchema = z.strictObject({
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.",
+		),
+	app_group_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Parent app group. Omit to preserve membership, or send null to ungroup the app."),
+	default_tier_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_customer_member_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	default_customer_member_budget_id: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked app × customer member budget group used as this app's per-member default. Omit to preserve it, or send null to remove it. Send default_customer_member_budget instead for custom limits.",
+		),
+	auto_create_customers: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Whether this app may register a customer organization or member the proxy has never seen. When false, a request from this app naming an unknown customer is refused with 403. Defaults to true.",
+		),
+	customer_margin: z
+		.union([z.number().min(0).max(10), z.null().nullable()])
+		.optional()
+		.describe(
+			"Fraction added to the cost of every request this app makes for a customer, e.g. 0.02 adds 2%. It replaces the gateway-wide customer surcharge for this app, so 0 turns the surcharge off for it. Null uses the gateway-wide customer surcharge.",
+		),
+	resource_id: z.string().min(1),
+	resource_type: z.union([appResourceTypeSchema, z.null().nullable()]).optional(),
+});
+
+export const appDefinitionSchema = z.strictObject({
+	resource_type: z.union([appResourceTypeSchema, z.null().nullable()]).optional(),
+	auto_create_customers_without_app: z
+		.boolean()
+		.optional()
+		.default(true)
+		.describe(
+			"Whether a request that belongs to no app may register a customer organization or member the proxy has never seen. When false, such a request is refused with 403.",
+		),
+});
+
+export const appDurationLimitSchema = z.object({
+	budget_duration: z.string(),
+	max_budget: z.number().min(0),
+	reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+});
+
+export const jsonValueSchema = z.unknown();
+
+export const appGroupSchema = z.object({
+	app_group_id: z.string(),
+	name: z.string(),
+	description: z.union([z.string(), z.null().nullable()]).optional(),
+	metadata: z.union([z.record(z.string(), jsonValueSchema), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	spend: z.number().optional().default(0),
+	budget_usage: z.array(customerBudgetUsageSchema).optional().default([]),
+	created_at: z.iso.datetime({ offset: true }),
+	updated_at: z.iso.datetime({ offset: true }),
+	created_by: z.string(),
+	updated_by: z.string(),
+});
+
+export const appGroupAppSchema = z.strictObject({
+	resource_type: appResourceTypeSchema,
+	resource_id: z.string().min(1),
+});
+
+export const appGroupBudgetPutSchema = z.strictObject({
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.",
+		),
+});
+
+export const appGroupCreateSchema = z.strictObject({
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.",
+		),
+	apps: z
+		.array(appGroupAppSchema)
+		.optional()
+		.default([])
+		.describe(
+			"Apps selected by their gateway resource type and ID. When supplied, replaces membership. Omit to keep membership unchanged. An empty list removes all apps. Existing app budgets are preserved.",
+		),
+	description: z.union([z.string(), z.null().nullable()]).optional(),
+	metadata: z.union([z.record(z.string(), jsonValueSchema), z.null().nullable()]).optional(),
+	name: z.string().min(1).max(255),
+});
+
+export const appGroupOrganizationSchema = z.object({
+	app_group_id: z.string(),
+	customer_org_id: z.string(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	spend: z.number().optional().default(0),
+	budget_usage: z.array(customerBudgetUsageSchema).optional().default([]),
+});
+
+export const appGroupPatchSchema = z.strictObject({
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.",
+		),
+	apps: z
+		.array(appGroupAppSchema)
+		.optional()
+		.default([])
+		.describe(
+			"Apps selected by their gateway resource type and ID. When supplied, replaces membership. Omit to keep membership unchanged. An empty list removes all apps. Existing app budgets are preserved.",
+		),
+	description: z.union([z.string(), z.null().nullable()]).optional(),
+	metadata: z.union([z.record(z.string(), jsonValueSchema), z.null().nullable()]).optional(),
+	name: z.union([z.string().min(1).max(255), z.null().nullable()]).optional(),
+});
+
+export const appMemberBudgetSourceSchema = z.enum([
+	"member_budget",
+	"member_override",
+	"customer_default",
+	"app_default",
+	"none",
+]);
+
+export const appMemberSchema = z.object({
+	app_id: z.string(),
+	customer_member_id: z.string(),
+	spend: z.number().optional().default(0),
+	budget_usage: z
+		.union([z.array(customerBudgetUsageSchema), z.null().nullable()])
+		.optional()
+		.describe(
+			"Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.",
+		),
+	spend_reset_window: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_override_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_override_expires_at: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
+	effective_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_source: appMemberBudgetSourceSchema.optional().default("none"),
+});
+
+export const appMemberPutSchema = z.strictObject({
+	budget_id: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked app × customer member budget group. Omit to preserve it, or send null to inherit defaults. Send budget instead to fork the preset into private custom limits. Temporary increases remain independent.",
+		),
+	budget: z
+		.union([budgetSchema, z.null().nullable()])
+		.optional()
+		.describe(
+			"Permanent budget for this app and customer member. Copies inherited policy on first edit. Explicit null fields clear limits. Null budget returns to inheritance. Independent of temporary increases.",
+		),
+	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override_expires_at: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional(),
+});
+
+export const appOrganizationSchema = z.object({
+	app_id: z.string(),
+	customer_org_id: z.string(),
+	spend: z.number().optional().default(0),
+	budget_usage: z
+		.union([z.array(customerBudgetUsageSchema), z.null().nullable()])
+		.optional()
+		.describe(
+			"Recorded usage in each effective budget period. Lifetime spend is reported separately in spend.",
+		),
+	spend_reset_window: z.union([z.string(), z.null().nullable()]).optional(),
+	tier_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override_expires_at: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional(),
+	budget_override_id: z.union([z.string(), z.null().nullable()]).optional(),
+	customer_member_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	effective_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	effective_customer_member_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+});
+
+export const appOrganizationPutSchema = z.strictObject({
+	tier_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_override_expires_at: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional(),
+	customer_member_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	customer_member_budget_id: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked app × customer member budget group for members of this customer in this app. Omit to preserve it, or send null to inherit the app default. Send customer_member_budget for custom limits.",
+		),
+});
+
+export const appPatchSchema = z.strictObject({
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked budget preset. Omit to keep the current assignment, or send null to remove it. Send budget instead to create a private custom budget, preserving the preset's untouched limits.",
+		),
+	app_group_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Parent app group. Omit to preserve membership, or send null to ungroup the app."),
+	default_tier_budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_customer_member_budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	default_customer_member_budget_id: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Linked app × customer member budget group used as this app's per-member default. Omit to preserve it, or send null to remove it. Send default_customer_member_budget instead for custom limits.",
+		),
+	auto_create_customers: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"Whether this app may register a customer organization or member the proxy has never seen. When false, a request from this app naming an unknown customer is refused with 403. Defaults to true.",
+		),
+	customer_margin: z
+		.union([z.number().min(0).max(10), z.null().nullable()])
+		.optional()
+		.describe(
+			"Fraction added to the cost of every request this app makes for a customer, e.g. 0.02 adds 2%. It replaces the gateway-wide customer surcharge for this app, so 0 turns the surcharge off for it. Null uses the gateway-wide customer surcharge.",
+		),
+});
+
+export const appResourceSchema = z.object({
+	resource_type: appResourceTypeSchema,
+	resource_id: z.string(),
+	alias: z.string(),
+	app_id: z.union([z.string(), z.null().nullable()]).optional(),
+});
 
 /**
  * Response model for a single audit log entry
@@ -2042,6 +2462,12 @@ export const classifierLLMConfigSchema = z
 			.optional()
 			.default(3000)
 			.describe("Timeout budget for the classification call, in milliseconds"),
+		max_output_tokens: z
+			.union([z.int().min(1), z.null().nullable()])
+			.optional()
+			.describe(
+				"Optional output token limit for LLM classifier calls. Leave unset to keep the classifier deployment or provider default. When set, overrides the deployment limit. Leave room for reasoning tokens when reasoning_effort is set.",
+			),
 		circuit_breaker_enabled: z
 			.boolean()
 			.optional()
@@ -2367,6 +2793,12 @@ export const requestComplexityRouterConfigSchema = z
 			.describe(
 				"The highest tier the local scorer may decide on its own; required when classifier_type is 'heuristic_first' and rejected otherwise. A request whose heuristic tier is at or below this one skips the LLM classifier and routes straight to that heuristic tier, so the classifier call is only paid for on traffic the scorer could not place cheaply. The scorer must also have produced at least one signal: a prompt where no dimension fired scores 0.0 and would otherwise land SIMPLE by default rather than by evidence. With local_heuristic 'heuristic_v2', the predicted tier must meet its success threshold. Names a built-in tier, and may not name the highest one, since that would make the LLM classifier unreachable.",
 			),
+		heuristic_first_max_context_tokens: z
+			.union([z.int().gt(0), z.null().nullable()])
+			.optional()
+			.describe(
+				"Optional conversation-size limit for heuristic_first. Above this estimate, call the LLM classifier even for a short current ask. Counts text and tool-result bodies at roughly four characters per token. Unset preserves the local shortcut. Existing session and user-turn pins still take precedence.",
+			),
 		hybrid_boundary_margin: z
 			.union([z.number().min(0).max(1), z.null().nullable()])
 			.optional()
@@ -2612,6 +3044,12 @@ export const requestComplexityRouterConfigSchema = z
 			.default(3600)
 			.describe(
 				"TTL for the session affinity pin; refreshed on every cache hit. Bounds both the session_affinity model pin and the deployment_affinity per-tier model and deployment pins, so it measures idle time for the session's routing decisions rather than total session length",
+			),
+		conversation_header: z
+			.union([z.string(), z.null().nullable()])
+			.optional()
+			.describe(
+				"Request header whose value names the application conversation for session_affinity, deployment_affinity and user_turn pin reuse, instead of the request's session_id. The name matches case-insensitively and the value is used as-is, so short and case-sensitive ids work. A request without a usable value (header missing, empty, or a redacted credential header, and any SDK call without proxy request headers) gets no conversation-based reuse from this router and never falls back to its session_id. A separately enabled Router-level session_affinity pre-call check keeps its own session_id behavior. Spend logs and traces keep the request's own session_id. Unset keeps the session_id behavior",
 			),
 		plugins: z
 			.null()
@@ -2957,6 +3395,7 @@ export const liteLLMBudgetTableSchema = z
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_parallel_requests: z.union([z.int(), z.null().nullable()]).optional(),
 		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
@@ -3017,6 +3456,7 @@ export const liteLLMObjectPermissionTableSchema = z
 			.default([]),
 		mcp_tool_search_enabled: z.union([z.boolean(), z.null().nullable()]).optional(),
 		skills: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+		apps: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 	})
 	.describe("Represents a LiteLLM_ObjectPermissionTable record");
 
@@ -3174,6 +3614,16 @@ export const spendMetricsSchema = z.object({
 	completion_tokens: z.int().optional().default(0),
 	cache_read_input_tokens: z.int().optional().default(0),
 	cache_creation_input_tokens: z.int().optional().default(0),
+	cache_cost: z
+		.number()
+		.optional()
+		.default(0)
+		.describe("Recorded cache read and write cost in USD for customer usage"),
+	priced_cache_tokens: z
+		.int()
+		.optional()
+		.default(0)
+		.describe("Cache tokens with a recorded cost for customer usage"),
 	compression_saved_tokens: z.int().optional().default(0),
 	compression_savings_spend: z.number().optional().default(0),
 	prompt_caching_savings_spend: z.number().optional().default(0),
@@ -3185,6 +3635,13 @@ export const spendMetricsSchema = z.object({
 		.default(0)
 		.describe(
 			"Guardrail spend in USD, already included in spend, so model spend is spend - guardrail_spend. Rows recorded before this field existed report 0 even when their spend includes guardrail cost",
+		),
+	customer_margin_spend: z
+		.number()
+		.optional()
+		.default(0)
+		.describe(
+			"Surcharge in USD added to requests made for a customer, already included in spend, so cost before the surcharge is spend - customer_margin_spend",
 		),
 	total_tokens: z.int().optional().default(0),
 	successful_requests: z.int().optional().default(0),
@@ -3287,30 +3744,6 @@ export const breakdownMetricsSchema = z
 	})
 	.describe("Breakdown of spend by different dimensions");
 
-export const budgetLimitSchema = z.object({
-	budget_duration: z.enum(["1mo", "12mo"]),
-	max_budget: z.number().min(0),
-	reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-});
-
-export const budgetSchema = z.strictObject({
-	max_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
-	soft_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
-	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
-	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
-	allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
-	model_tpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
-	model_rpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
-	cap_policy: z
-		.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
-		.optional()
-		.describe(
-			"What a paused member can do at the cap: wait for the reset (default) or request a temporary increase",
-		),
-});
-
 export const budgetConfigSchema = z.object({
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
@@ -3343,6 +3776,32 @@ export const budgetGroupChangeSchema = z.strictObject({
 		.union([z.string(), z.null().nullable()])
 		.optional()
 		.describe("Existing template ID. Omit to create a template."),
+});
+
+export const organizationBudgetSchema = z.strictObject({
+	max_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
+	soft_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
+	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
+	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
+	allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
+	model_tpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
+	model_rpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
+	cap_policy: z
+		.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
+		.optional()
+		.describe(
+			"What a paused member can do at the cap: wait for the reset (default) or request a temporary increase",
+		),
+	name: z.string().min(1),
+	budget_id: z.string(),
+});
+
+export const budgetGroupsSchema = z.object({
+	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_budgets: z.array(organizationBudgetSchema).optional().default([]),
+	budget_groups_revision: z.string(),
 });
 
 export const budgetGroupsUpdateSchema = z.strictObject({
@@ -3383,17 +3842,6 @@ export const budgetIncreaseRequestCreateSchema = z.strictObject({
 		.describe("When the granted cap ends; a temporary increase always has one"),
 	reason: z.union([z.string().max(1000), z.null().nullable()]).optional(),
 });
-
-/**
- * A single budget window with its own limit and independent reset schedule.
- */
-export const budgetLimitEntrySchema = z
-	.object({
-		budget_duration: z.string(),
-		max_budget: z.number(),
-		reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-	})
-	.describe("A single budget window with its own limit and independent reset schedule.");
 
 /**
  * One budget as the Budgets page reads it, and as it comes back off the table.
@@ -3553,6 +4001,7 @@ export const liteLLMObjectPermissionBaseSchema = z.object({
 	search_tools: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 	mcp_tool_search_enabled: z.union([z.boolean(), z.null().nullable()]).optional(),
 	skills: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+	apps: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 });
 
 export const newUserRequestTeamSchema = z.object({
@@ -3586,7 +4035,7 @@ export const bulkNewUserItemSchema = z
 		tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 		budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		allowed_cache_controls: z
 			.union([z.array(z.unknown()), z.null().nullable()])
 			.optional()
@@ -3619,6 +4068,7 @@ export const bulkNewUserItemSchema = z
 			.optional()
 			.default({}),
 		object_permission: z.union([liteLLMObjectPermissionBaseSchema, z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 		user_email: z.union([z.string(), z.null().nullable()]).optional(),
 		user_alias: z.union([z.string(), z.null().nullable()]).optional(),
 		user_role: z
@@ -3848,6 +4298,8 @@ export const bulkUpdateKeyRequestItemSchema = z
 		key: z.string(),
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+		user_id: z.union([z.string(), z.null().nullable()]).optional(),
 		team_id: z.union([z.string(), z.null().nullable()]).optional(),
 		tags: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 		object_permission: z.union([liteLLMObjectPermissionBaseSchema, z.null().nullable()]).optional(),
@@ -4016,7 +4468,7 @@ export const updateUserRequestSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -4057,6 +4509,7 @@ export const updateUserRequestSchema = z.object({
 			z.null().nullable(),
 		])
 		.optional(),
+	rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 	user_email: z.union([z.string(), z.null().nullable()]).optional(),
 });
 
@@ -4077,7 +4530,7 @@ export const updateUserRequestNoUserIDorEmailSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -4118,6 +4571,7 @@ export const updateUserRequestNoUserIDorEmailSchema = z.object({
 			z.null().nullable(),
 		])
 		.optional(),
+	rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 });
 
 /**
@@ -4220,8 +4674,6 @@ export const cachePredictionArmSchema = z.object({
 	evidence: z.union([cacheEvidenceSchema, z.null().nullable()]).optional(),
 	token_count_source: z.union([z.enum(["anthropic_count_tokens"]), z.null().nullable()]).optional(),
 });
-
-export const jsonValueSchema = z.unknown();
 
 export const cachePredictionRequestSchema = z.strictObject({
 	current_deployment_id: z.string().min(1).max(256),
@@ -5009,63 +5461,7 @@ export const customToolCallOutputItemSchema = z
 		"A custom/freeform tool call output item (e.g. apply_patch).\n\nMirrors the ``custom_tool_call`` variant of OpenAI's Responses API output.\nUnlike ``OutputFunctionToolCall`` which uses ``arguments`` (JSON string),\nthis uses ``input`` (raw string) for the tool payload.",
 	);
 
-export const customerBudgetUsageSchema = z.object({
-	source: z.enum(["scalar", "window"]),
-	budget_duration: z.union([z.string(), z.null().nullable()]),
-	max_budget: z.number(),
-	spend: z.union([z.number(), z.null().nullable()]),
-	window_start: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-	reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-});
-
-/**
- * One level of the customer hierarchy a request runs under, with the limits its budget row grants.
- */
-export const customerScopeAuthSchema = z
-	.object({
-		key: z.enum(["customer_org", "customer_team", "customer_member"]),
-		entity_id: z.string(),
-		alias: z.union([z.string(), z.null().nullable()]).optional(),
-		spend: z.number().optional().default(0),
-		budget_reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
-		budget_limits: z.array(budgetLimitSchema).optional().default([]),
-		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
-		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
-		allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-		model_tpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
-		model_rpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
-		cap_policy: z
-			.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
-			.optional(),
-	})
-	.describe(
-		"One level of the customer hierarchy a request runs under, with the limits its budget row grants.",
-	);
-
-/**
- * The levels a request is charged to. A request that named only an organization alias has no team or member.
- */
-export const customerHierarchyAuthSchema = z
-	.object({
-		customer_org_id: z.string(),
-		customer_org_alias: z.union([z.string(), z.null().nullable()]).optional(),
-		customer_team_id: z.union([z.string(), z.null().nullable()]).optional(),
-		customer_team_alias: z.union([z.string(), z.null().nullable()]).optional(),
-		customer_member_id: z.union([z.string(), z.null().nullable()]).optional(),
-		customer_member_alias: z.union([z.string(), z.null().nullable()]).optional(),
-		scopes: z.array(customerScopeAuthSchema),
-		team_scopes: z
-			.array(customerScopeAuthSchema)
-			.optional()
-			.default([])
-			.describe(
-				"Every team the member belongs to, in parent_team_ids order; scopes holds the selected one",
-			),
-	})
-	.describe(
-		"The levels a request is charged to. A request that named only an organization alias has no team or member.",
-	);
+export const customerHierarchyAuthSchema = z.looseObject({});
 
 export const customerMemberSchema = z.object({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
@@ -5085,6 +5481,7 @@ export const customerMemberSchema = z.object({
 	parent_org_id: z.string(),
 	parent_team_ids: z.array(z.string()),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_id: z.union([z.string(), z.null().nullable()]).optional(),
 	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_expires_at: z
@@ -5110,6 +5507,7 @@ export const liteLLMBudgetTableFullSchema = z
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_parallel_requests: z.union([z.int(), z.null().nullable()]).optional(),
 		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
@@ -5150,6 +5548,44 @@ export const customerResponseSchema = z
 	})
 	.describe(
 		"Customer object returned by the /customer read+write endpoints.\n\nNests the full budget response model so server-managed budget fields\n(budget_reset_at, created_at) survive response_model filtering, rather than\nthe narrow write-allowlist shape LiteLLM_EndUserTable carries for internal use.",
+	);
+
+/**
+ * One level of the customer hierarchy a request runs under, with the limits its budget row grants.
+ */
+export const customerScopeAuthSchema = z
+	.object({
+		key: z.enum([
+			"customer_org",
+			"customer_team",
+			"customer_member",
+			"app",
+			"app_customer_org",
+			"app_customer_member",
+			"app_group",
+			"app_group_customer_org",
+		]),
+		entity_id: z.string(),
+		alias: z.union([z.string(), z.null().nullable()]).optional(),
+		spend: z.number().optional().default(0),
+		budget_reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		budget_limits: z
+			.array(z.union([budgetLimitSchema, appDurationLimitSchema]))
+			.optional()
+			.default([]),
+		soft_budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
+		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
+		allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+		model_tpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
+		model_rpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
+		cap_policy: z
+			.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
+			.optional(),
+	})
+	.describe(
+		"One level of the customer hierarchy a request runs under, with the limits its budget row grants.",
 	);
 
 export const dailyActivityKeyPageResponseSchema = z.object({
@@ -5209,11 +5645,20 @@ export const dailySpendMetadataSchema = z.object({
 	total_failed_requests: z.int().optional().default(0),
 	total_cache_read_input_tokens: z.int().optional().default(0),
 	total_cache_creation_input_tokens: z.int().optional().default(0),
+	total_cache_cost: z.number().optional().default(0),
+	total_priced_cache_tokens: z.int().optional().default(0),
 	total_compression_saved_tokens: z.int().optional().default(0),
 	total_compression_savings_spend: z.number().optional().default(0),
 	total_prompt_caching_savings_spend: z.number().optional().default(0),
 	total_gateway_injected_caching_savings_spend: z.number().optional().default(0),
 	total_autorouter_savings_spend: z.number().optional().default(0),
+	total_customer_margin_spend: z
+		.number()
+		.optional()
+		.default(0)
+		.describe(
+			"Surcharge in USD added to requests made for a customer, already included in total_spend",
+		),
 	total_response_time_ms: z.int().optional().default(0),
 	total_timed_requests: z.int().optional().default(0),
 	page: z.int().optional().default(1),
@@ -5590,6 +6035,9 @@ export const liteLLMParamsSchema = z
 			.union([z.number(), z.null().nullable()])
 			.optional(),
 		cache_read_input_image_token_cost: z.union([z.number(), z.null().nullable()]).optional(),
+		cache_read_input_image_token_cost_priority: z
+			.union([z.number(), z.null().nullable()])
+			.optional(),
 		input_cost_per_character_above_128k_tokens: z
 			.union([z.number(), z.null().nullable()])
 			.optional(),
@@ -5717,6 +6165,7 @@ export const liteLLMParamsSchema = z
 			.union([z.number(), z.null().nullable()])
 			.optional(),
 		input_cost_per_image_token: z.union([z.number(), z.null().nullable()]).optional(),
+		input_cost_per_image_token_priority: z.union([z.number(), z.null().nullable()]).optional(),
 		input_cost_per_video_token: z.union([z.number(), z.null().nullable()]).optional(),
 		input_cost_per_token_above_272k_tokens: z.union([z.number(), z.null().nullable()]).optional(),
 		input_cost_per_token_above_512k_tokens: z.union([z.number(), z.null().nullable()]).optional(),
@@ -6499,7 +6948,7 @@ export const generateKeyRequestSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -6608,7 +7057,7 @@ export const generateKeyResponseSchema = z.object({
 	tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -6925,6 +7374,7 @@ export const litellmUserRolesSchema = z
  */
 export const userAPIKeyAuthSchema = z
 	.object({
+		key_id: z.union([z.string(), z.null().nullable()]).optional(),
 		token: z.union([z.string(), z.null().nullable()]).optional(),
 		key_name: z.union([z.string(), z.null().nullable()]).optional(),
 		key_alias: z.union([z.string(), z.null().nullable()]).optional(),
@@ -7056,6 +7506,7 @@ export const userAPIKeyAuthSchema = z
  */
 export const liteLLMDeletedVerificationTokenSchema = z
 	.object({
+		key_id: z.union([z.string(), z.null().nullable()]).optional(),
 		token: z.union([z.string(), z.null().nullable()]).optional(),
 		key_name: z.union([z.string(), z.null().nullable()]).optional(),
 		key_alias: z.union([z.string(), z.null().nullable()]).optional(),
@@ -7310,27 +7761,9 @@ export const listResponseModelGroupInfoProxySchema = z.object({
 	),
 });
 
-export const organizationBudgetSchema = z.strictObject({
-	max_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
-	soft_budget: z.union([z.number().min(0), z.null().nullable()]).optional(),
-	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
-	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
-	allowed_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
-	model_tpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
-	model_rpm_limit: z.union([z.record(z.string(), z.int().min(0)), z.null().nullable()]).optional(),
-	cap_policy: z
-		.union([z.enum(["pause_until_reset", "pause_allow_increase"]), z.null().nullable()])
-		.optional()
-		.describe(
-			"What a paused member can do at the cap: wait for the reset (default) or request a temporary increase",
-		),
-	name: z.string().min(1),
-	budget_id: z.string(),
-});
-
 export const organizationSchema = z.object({
+	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_budgets: z.array(organizationBudgetSchema).optional().default([]),
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	spend: z.number().optional().default(0),
 	budget_reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
@@ -7351,15 +7784,44 @@ export const organizationSchema = z.object({
 		.default(0)
 		.describe("Current registered members across all customer teams"),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_is_shared: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe("Whether budget_id references a reusable organization group"),
 	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
 	customer_org_id: z.string(),
-	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
-	default_budgets: z.array(organizationBudgetSchema).optional().default([]),
 	budget_groups_revision: z.string(),
 });
 
 export const listResponseOrganizationSchema = z.object({
 	data: z.array(organizationSchema),
+	meta: listMetaSchema.describe(
+		"Page-mode counterpart to `PageMeta`: an entity list pays for the COUNT(*) so the table can show a page count.",
+	),
+	links: listLinksSchema.describe(
+		"Page-mode counterpart to `PageLinks`. `first`/`last` are knowable here because the total count is.",
+	),
+});
+
+export const teamMemberListItemSchema = z.object({
+	user_id: z.union([z.string(), z.null().nullable()]).optional(),
+	user_email: z.union([z.string(), z.null().nullable()]).optional(),
+	user_alias: z.union([z.string(), z.null().nullable()]).optional(),
+	role: z.string(),
+	team_id: z.string(),
+	spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
+	total_spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
+	rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
+	effective_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	litellm_budget_table: z
+		.union([liteLLMBudgetTableFullSchema, liteLLMBudgetTableSchema, z.null().nullable()])
+		.optional(),
+	budget_source: z.enum(["team_default", "custom", "none"]),
+});
+
+export const listResponseTeamMemberListItemSchema = z.object({
+	data: z.array(teamMemberListItemSchema),
 	meta: listMetaSchema.describe(
 		"Page-mode counterpart to `PageMeta`: an entity list pays for the COUNT(*) so the table can show a page count.",
 	),
@@ -7432,7 +7894,7 @@ export const liteLLMTeamTableSchema = z.object({
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	models: z.array(z.string()).optional().default([]),
 	blocked: z.boolean().optional().default(false),
 	router_settings: z.union([z.looseObject({}), z.null().nullable()]).optional(),
@@ -7493,7 +7955,7 @@ export const liteLLMDeletedTeamTableSchema = z
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		models: z.array(z.string()).optional().default([]),
 		blocked: z.boolean().optional().default(false),
 		router_settings: z.union([z.looseObject({}), z.null().nullable()]).optional(),
@@ -7576,7 +8038,9 @@ export const liteLLMUserTableSchema = z.object({
 	teams: z.array(z.string()).optional().default([]),
 	user_role: z.union([z.string(), z.null().nullable()]).optional(),
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+	rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	spend: z.number().optional().default(0),
 	user_email: z.union([z.string(), z.null().nullable()]).optional(),
 	models: z.array(z.unknown()).optional().default([]),
@@ -7721,6 +8185,7 @@ export const liteLLMTeamMembershipSchema = z.object({
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 	spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
 	total_spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
+	rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
 	litellm_budget_table: z
 		.union([liteLLMBudgetTableFullSchema, liteLLMBudgetTableSchema, z.null().nullable()])
 		.optional(),
@@ -7738,7 +8203,9 @@ export const liteLLMUserTableWithKeyCountSchema = z.object({
 	teams: z.array(z.string()).optional().default([]),
 	user_role: z.union([z.string(), z.null().nullable()]).optional(),
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+	rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	spend: z.number().optional().default(0),
 	user_email: z.union([z.string(), z.null().nullable()]).optional(),
 	models: z.array(z.unknown()).optional().default([]),
@@ -7768,6 +8235,7 @@ export const liteLLMUserTableWithKeyCountSchema = z.object({
 });
 
 export const liteLLMVerificationTokenSchema = z.object({
+	key_id: z.union([z.string(), z.null().nullable()]).optional(),
 	token: z.union([z.string(), z.null().nullable()]).optional(),
 	key_name: z.union([z.string(), z.null().nullable()]).optional(),
 	key_alias: z.union([z.string(), z.null().nullable()]).optional(),
@@ -8114,6 +8582,12 @@ export const mcpListToolsSchema = z
 export const memberCreateSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z
+		.union([budgetSchema, z.null().nullable()])
+		.optional()
+		.describe(
+			"Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.",
+		),
 	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_expires_at: z
 		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
@@ -8132,6 +8606,12 @@ export const memberCreateSchema = z.strictObject({
 export const memberPatchSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z
+		.union([budgetSchema, z.null().nullable()])
+		.optional()
+		.describe(
+			"Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.",
+		),
 	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_expires_at: z
 		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
@@ -8148,6 +8628,12 @@ export const memberPatchSchema = z.strictObject({
 export const memberUpsertSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z
+		.union([budgetSchema, z.null().nullable()])
+		.optional()
+		.describe(
+			"Permanent member-specific budget. When leaving a preset, copies its settings into a private budget and applies supplied fields. Later edits patch that private budget. Explicit null fields clear limits. Independent of temporary budget_override.",
+		),
 	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_expires_at: z
 		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
@@ -8176,6 +8662,7 @@ export const memberUpsertResponseSchema = z.object({
 	parent_org_id: z.string(),
 	parent_team_ids: z.array(z.string()),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_id: z.union([z.string(), z.null().nullable()]).optional(),
 	budget_override: z.union([budgetSchema, z.null().nullable()]).optional(),
 	budget_override_expires_at: z
@@ -8415,6 +8902,7 @@ export const newOrganizationRequestSchema = z.object({
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 	soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+	rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	max_parallel_requests: z.union([z.int(), z.null().nullable()]).optional(),
 	tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
@@ -8462,6 +8950,7 @@ export const newProjectRequestSchema = z
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_parallel_requests: z.union([z.int(), z.null().nullable()]).optional(),
 		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
@@ -8533,7 +9022,7 @@ export const newTeamRequestSchema = z.object({
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	models: z.array(z.string()).optional().default([]),
 	blocked: z.boolean().optional().default(false),
 	router_settings: z.union([updateRouterConfigSchema, z.null().nullable()]).optional(),
@@ -8564,6 +9053,9 @@ export const newTeamRequestSchema = z.object({
 		.union([z.enum(["guaranteed_throughput", "best_effort_throughput"]), z.null().nullable()])
 		.optional(),
 	model_tpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
+	model_tpm_limit_counts_cached_tokens: z
+		.union([z.record(z.string(), z.boolean()), z.null().nullable()])
+		.optional(),
 	default_estimated_output_tokens: z.union([z.int().gt(0), z.null().nullable()]).optional(),
 	default_estimated_output_tokens_per_model: z
 		.union([z.record(z.string(), z.int().gt(0)), z.null().nullable()])
@@ -8574,6 +9066,7 @@ export const newTeamRequestSchema = z.object({
 	team_member_tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	team_member_key_duration: z.union([z.string(), z.null().nullable()]).optional(),
 	team_member_budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+	team_member_rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 	team_member_model_max_budget: z
 		.union([z.record(z.string(), budgetConfigSchema), z.null().nullable()])
 		.optional(),
@@ -8604,7 +9097,7 @@ export const newUserRequestSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -8637,6 +9130,7 @@ export const newUserRequestSchema = z.object({
 		.optional()
 		.default({}),
 	object_permission: z.union([liteLLMObjectPermissionBaseSchema, z.null().nullable()]).optional(),
+	rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 	user_email: z.union([z.string(), z.null().nullable()]).optional(),
 	user_alias: z.union([z.string(), z.null().nullable()]).optional(),
 	user_role: z
@@ -8675,7 +9169,7 @@ export const newUserResponseSchema = z.object({
 	tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -8753,6 +9247,7 @@ export const newUserResponseSchema = z.object({
 	updated_by: z.union([z.string(), z.null().nullable()]).optional(),
 	created_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
 	updated_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
+	rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	user_email: z.union([z.string(), z.null().nullable()]).optional(),
 	user_role: z
 		.union([
@@ -8762,6 +9257,21 @@ export const newUserResponseSchema = z.object({
 		.optional(),
 	teams: z.union([z.array(z.unknown()), z.null().nullable()]).optional(),
 	user_alias: z.union([z.string(), z.null().nullable()]).optional(),
+});
+
+export const nimModelDiscoveryConnectionSchema = z.strictObject({
+	api_key: z.union([z.string(), z.null().nullable()]).optional(),
+	api_base: z.union([z.string(), z.null().nullable()]).optional(),
+});
+
+export const nimModelDiscoveryRequestSchema = z.strictObject({
+	credential_name: z.union([z.string(), z.null().nullable()]).optional(),
+	credential_values: z.union([nimModelDiscoveryConnectionSchema, z.null().nullable()]).optional(),
+});
+
+export const nimModelDiscoveryResponseSchema = z.object({
+	status: z.enum(["success", "unavailable"]),
+	models: z.array(z.string()).optional().default([]),
 });
 
 /**
@@ -8819,6 +9329,10 @@ export const organizationAddMemberResponseSchema = z.object({
 export const organizationCreateSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Organization budget group ID. Null clears it; omit to keep it."),
 	customer_org_id: z.union([z.string(), z.null().nullable()]).optional(),
 	default_budgets: z.array(budgetTemplateSchema).optional().default([]),
 	default_budget_template: z.union([z.string().min(1), z.null().nullable()]).optional(),
@@ -8847,6 +9361,10 @@ export const organizationMemberUpdateRequestSchema = z.object({
 export const organizationPatchSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Organization budget group ID. Null clears it; omit to keep it."),
 	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
 });
 
@@ -8881,12 +9399,18 @@ export const organizationUpdateRequestV2Schema = z
 export const organizationUpsertSchema = z.strictObject({
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
+	budget_id: z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Organization budget group ID. Null clears it; omit to keep it."),
 	customer_org_id: z.union([z.string().min(1), z.null().nullable()]).optional(),
 	default_budgets: z.array(budgetTemplateSchema).optional().default([]),
 	default_budget_template: z.union([z.string().min(1), z.null().nullable()]).optional(),
 });
 
 export const organizationUpsertResponseSchema = z.object({
+	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
+	default_budgets: z.array(organizationBudgetSchema).optional().default([]),
 	alias: z.union([z.string(), z.null().nullable()]).optional(),
 	spend: z.number().optional().default(0),
 	budget_reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
@@ -8907,10 +9431,12 @@ export const organizationUpsertResponseSchema = z.object({
 		.default(0)
 		.describe("Current registered members across all customer teams"),
 	budget_id: z.union([z.string(), z.null().nullable()]).optional(),
+	budget_is_shared: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe("Whether budget_id references a reusable organization group"),
 	budget: z.union([budgetSchema, z.null().nullable()]).optional(),
 	customer_org_id: z.string(),
-	default_budget_template_id: z.union([z.string(), z.null().nullable()]).optional(),
-	default_budgets: z.array(organizationBudgetSchema).optional().default([]),
 	created: z.boolean(),
 	budget_groups_revision: z.string(),
 });
@@ -9304,6 +9830,7 @@ export const updateLiteLLMParamsSchema = z.looseObject({
 	cache_read_input_audio_token_cost_flex: z.union([z.number(), z.null().nullable()]).optional(),
 	cache_read_input_audio_token_cost_priority: z.union([z.number(), z.null().nullable()]).optional(),
 	cache_read_input_image_token_cost: z.union([z.number(), z.null().nullable()]).optional(),
+	cache_read_input_image_token_cost_priority: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_character_above_128k_tokens: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_audio_token: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_audio_token_flex: z.union([z.number(), z.null().nullable()]).optional(),
@@ -9429,6 +9956,7 @@ export const updateLiteLLMParamsSchema = z.looseObject({
 		.union([z.number(), z.null().nullable()])
 		.optional(),
 	input_cost_per_image_token: z.union([z.number(), z.null().nullable()]).optional(),
+	input_cost_per_image_token_priority: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_video_token: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_token_above_272k_tokens: z.union([z.number(), z.null().nullable()]).optional(),
 	input_cost_per_token_above_512k_tokens: z.union([z.number(), z.null().nullable()]).optional(),
@@ -9656,6 +10184,7 @@ export const patchTeamRequestSchema = z
 		require_trace_id: z.union([z.boolean(), z.null().nullable()]).optional(),
 		team_member_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		team_member_budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+		team_member_rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 		team_member_model_max_budget: z
 			.union([z.record(z.string(), budgetConfigSchema), z.null().nullable()])
 			.optional(),
@@ -9668,6 +10197,9 @@ export const patchTeamRequestSchema = z
 		prompts: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 		model_rpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
 		model_tpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
+		model_tpm_limit_counts_cached_tokens: z
+			.union([z.record(z.string(), z.boolean()), z.null().nullable()])
+			.optional(),
 		default_estimated_output_tokens: z.union([z.int().gt(0), z.null().nullable()]).optional(),
 		default_estimated_output_tokens_per_model: z
 			.union([z.record(z.string(), z.int().gt(0)), z.null().nullable()])
@@ -9682,7 +10214,7 @@ export const patchTeamRequestSchema = z
 		enforced_file_expires_after: z.union([z.looseObject({}), z.null().nullable()]).optional(),
 		router_settings: z.union([updateRouterConfigSchema, z.null().nullable()]).optional(),
 		access_group_ids: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		default_team_member_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 		model_max_budget: z
 			.union([z.record(z.string(), budgetConfigSchema), z.null().nullable()])
@@ -9869,6 +10401,12 @@ export const reasoningSchema = z
 	})
 	.describe("The reasoning configuration applied by this update.");
 
+export const referenceExchangeRatesSchema = z.object({
+	source: z.enum(["ecb"]),
+	rate_date: z.iso.date(),
+	usd_per_unit: z.record(z.string(), z.number()),
+});
+
 export const regenerateKeyRequestSchema = z.object({
 	key_alias: z.union([z.string(), z.null().nullable()]).optional(),
 	duration: z.union([z.string(), z.null().nullable()]).optional(),
@@ -9886,7 +10424,7 @@ export const regenerateKeyRequestSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -11180,11 +11718,23 @@ export const serviceConnectionSchema = z.strictObject({
 	status: serviceStatusSchema,
 	configured: z.boolean().optional().default(false),
 	release: z.string().optional().default(""),
+	browser_url: z.string().optional().default(""),
 });
 
 export const sessionLogoutResponseSchema = z.object({
 	message: z.string(),
 });
+
+/**
+ * How many judged turns gave the real and shadow responses this pair of grades.
+ */
+export const shadowEvalGradePairSchema = z
+	.object({
+		real_grade: z.int().describe("Grade of the response the caller actually received, 1 to 5"),
+		shadow_grade: z.int().describe("Grade of the duplicated response nobody was served, 1 to 5"),
+		turn_count: z.int(),
+	})
+	.describe("How many judged turns gave the real and shadow responses this pair of grades.");
 
 /**
  * Judge outcomes for one slice of a job's verdicts: a router tier, one of the
@@ -11379,6 +11929,13 @@ export const shadowEvalJobResponseSchema = z
 			),
 		direction: z.enum(["forward", "reverse"]).optional().default("forward"),
 		baseline_model: z.union([z.string(), z.null().nullable()]).optional(),
+		skip_same_model: z
+			.boolean()
+			.optional()
+			.default(false)
+			.describe(
+				"Whether this reverse job skips samples that baseline_model's own model group served",
+			),
 		judge_model: z.string(),
 		shadow_percentage: z.number(),
 		created_at: z.iso.datetime({ offset: true }),
@@ -11409,6 +11966,12 @@ export const shadowEvalJobResponseSchema = z
 			.union([shadowEvalResultSchema, z.null().nullable()])
 			.optional()
 			.describe("Stratified verdicts; detail endpoint only"),
+		same_model_skipped_count: z
+			.union([z.int(), z.null().nullable()])
+			.optional()
+			.describe(
+				"Sampled requests skipped because baseline_model's own model group served them, summed over targets; detail endpoint only and reported even before any turn is judged. None when coverage counts are unknown for any target",
+			),
 		router_name: z
 			.string()
 			.describe(
@@ -11422,6 +11985,136 @@ export const shadowEvalJobResponseSchema = z
 	})
 	.describe(
 		"A shadow-eval job over one or more targets, each with its own budget and stop state;\nstatus is derived from stopped_by, the targets' stop and budget state, and ends_at,\nnever stored, so no writer anywhere can produce an inconsistent one. Aggregate\nfields are populated by the detail endpoint only and stay None on list responses.",
+	);
+
+/**
+ * A rubric shadow eval job: the regular job view plus the rubric it grades against.
+ */
+export const shadowEvalRubricJobResponseSchema = z
+	.object({
+		job_id: z.string(),
+		targets: z
+			.array(shadowEvalJobTargetResponseSchema)
+			.min(1)
+			.describe(
+				"The targets whose traffic this job evaluates, and only theirs, each with its own budget",
+			),
+		router_names: z
+			.array(z.string())
+			.min(1)
+			.describe(
+				"Every auto-router this job runs as a shadow arm. Multi-router jobs sample one slice of traffic and judge every arm against the same real responses",
+			),
+		models: z
+			.array(z.string())
+			.optional()
+			.default([])
+			.describe(
+				"Model groups the sampled traffic is narrowed to; empty means every model the targets use",
+			),
+		direction: z.enum(["forward", "reverse"]).optional().default("forward"),
+		baseline_model: z.union([z.string(), z.null().nullable()]).optional(),
+		skip_same_model: z
+			.boolean()
+			.optional()
+			.default(false)
+			.describe(
+				"Whether this reverse job skips samples that baseline_model's own model group served",
+			),
+		judge_model: z.string(),
+		shadow_percentage: z.number(),
+		created_at: z.iso.datetime({ offset: true }),
+		ends_at: z.iso.datetime({ offset: true }),
+		stopped_by: z
+			.union([z.string(), z.null().nullable()])
+			.optional()
+			.describe(
+				"The operator who stopped the job early, recorded by the stop endpoint; 'unknown' backfilled by migration for jobs that displayed stopped when the column arrived; None when the job ended on its own. Its presence is what makes a job read stopped rather than completed",
+			),
+		judged_count: z
+			.union([z.int(), z.null().nullable()])
+			.optional()
+			.describe("Verdicts recorded; detail endpoint only"),
+		error_count: z
+			.union([z.int(), z.null().nullable()])
+			.optional()
+			.describe("Sampled attempts that errored; detail endpoint only"),
+		judge_spend: z
+			.union([z.number(), z.null().nullable()])
+			.optional()
+			.describe("Judge cost so far; detail endpoint only"),
+		last_error: z
+			.union([z.string(), z.null().nullable()])
+			.optional()
+			.describe("Most recent attempt error; detail endpoint only"),
+		results: z
+			.union([shadowEvalResultSchema, z.null().nullable()])
+			.optional()
+			.describe("Stratified verdicts; detail endpoint only"),
+		same_model_skipped_count: z
+			.union([z.int(), z.null().nullable()])
+			.optional()
+			.describe(
+				"Sampled requests skipped because baseline_model's own model group served them, summed over targets; detail endpoint only and reported even before any turn is judged. None when coverage counts are unknown for any target",
+			),
+		rubric: z
+			.string()
+			.describe("The criteria both responses are graded against, as stored at start"),
+		rubric_version: z
+			.int()
+			.describe("The grading contract (prompt, anchors, 1-5 scale) the job runs under"),
+		router_name: z
+			.string()
+			.describe(
+				"The first router, kept for callers that predate router_names; derived so the\ntwo fields can never disagree.",
+			),
+		status: z
+			.enum(["running", "completed", "stopped"])
+			.describe(
+				"Three recorded facts, no history-guessing: a stop is stopped_by (the migration\nbackfills it for every job that displayed stopped when the column arrived, so the\npre-column population is closed), completion is the window passing or every target\nspending its budget, and anything else is running. The all-targets-stamped fallback\ncovers only stops written by pre-column pods during a rolling deploy.",
+			),
+	})
+	.describe("A rubric shadow eval job: the regular job view plus the rubric it grades against.");
+
+/**
+ * Rubric grades for one router arm, or for every arm together.
+ */
+export const shadowEvalRubricSliceSchema = z
+	.object({
+		group: z.string(),
+		graded_count: z.int().describe("Judged turns that carry both grades"),
+		ungraded_count: z
+			.int()
+			.describe(
+				"Judged turns with a preference but no grades, such as turns a worker without rubric support judged. They are excluded from grade_distribution, never counted as low grades",
+			),
+		grade_distribution: z
+			.array(shadowEvalGradePairSchema)
+			.describe(
+				"Joint counts of (real_grade, shadow_grade) over graded turns, ordered by real then shadow grade, so turns where both responses were good or both were bad stay distinguishable",
+			),
+	})
+	.describe("Rubric grades for one router arm, or for every arm together.");
+
+/**
+ * A rubric job's grades so far. Error attempts are excluded, like the job's preference results.
+ */
+export const shadowEvalRubricResultResponseSchema = z
+	.object({
+		job_id: z.string(),
+		rubric: z.string(),
+		rubric_version: z.int(),
+		overall: shadowEvalRubricSliceSchema.describe(
+			"Every arm together. A judged turn is one (request, router arm) pair, so a multi-router job counts each real response once per arm; compare routers with by_router",
+		),
+		by_router: z
+			.array(shadowEvalRubricSliceSchema)
+			.describe(
+				"One slice per router arm, ordered by router name, each graded against the same real responses",
+			),
+	})
+	.describe(
+		"A rubric job's grades so far. Error attempts are excluded, like the job's preference results.",
 	);
 
 export const spanSchema = z.object({
@@ -11589,6 +12282,13 @@ export const startShadowEvalRequestSchema = z
 			.describe(
 				"Required when direction is reverse and rejected otherwise: the fixed model the router's own responses are judged against. Must be a plain model rather than another auto-router",
 			),
+		skip_same_model: z
+			.boolean()
+			.optional()
+			.default(false)
+			.describe(
+				"Reverse jobs only. When true, a sampled request whose response came from baseline_model's own model group (aliases resolved) is skipped instead of judged, so no shadow or judge call is made or billed for it and it never counts toward win, tie, or error rates. Skips are reported as same_model_skipped_count. Different model group names stay distinct even when they share a provider model",
+			),
 		shadow_percentage: z
 			.number()
 			.min(0.1)
@@ -11620,6 +12320,117 @@ export const startShadowEvalRequestSchema = z
 	})
 	.describe(
 		"Start duplicating one or more targets' traffic for blind comparison against an auto-router.\n\nA target is a virtual key, a team, or a user; each becomes its own leg with its own\nbudget and stop state. Team and user targets match on the identity every request\ncarries after auth (user_api_key_team_id / user_api_key_user_id), so they cover\nJWT-authenticated traffic, which presents no virtual key at all.",
+	);
+
+/**
+ * A shadow eval whose judge also grades each response from 1 to 5 against an operator rubric.
+ */
+export const startShadowEvalRubricRequestSchema = z
+	.object({
+		api_key_ids: z
+			.array(z.string())
+			.max(100)
+			.optional()
+			.default([])
+			.describe(
+				"Hashed virtual keys whose traffic will be shadowed. Combined with team_ids and user_ids the job needs at least one target and at most 100, which also bounds every read the job's endpoints make. Each target carries its own max_budget spend budget, so one exhausting its budget leaves the others sampling.",
+			),
+		team_ids: z
+			.array(z.string())
+			.max(100)
+			.optional()
+			.default([])
+			.describe(
+				"Teams whose traffic will be shadowed, matched on the team every authenticated request resolves to, so a team's JWT-auth and virtual-key traffic are both sampled",
+			),
+		user_ids: z
+			.array(z.string())
+			.max(100)
+			.optional()
+			.default([])
+			.describe(
+				"Users whose traffic will be shadowed, matched on the user every authenticated request resolves to across all their teams: JWT requests carrying their subject claim and virtual keys they own",
+			),
+		models: z
+			.array(z.string())
+			.max(100)
+			.optional()
+			.default([])
+			.describe(
+				"Model groups to narrow the sampled traffic to, matched on the group the caller requested and resolved through model_group_alias, so an alias and its target are one name. Empty samples every model the targets use. This ANDs with the targets: a job over a user and one model samples that user's requests on that model across every key they own, and none of their other traffic. Forward jobs only: a reverse job samples exactly the traffic its own router served, which no other model group can name",
+			),
+		router_name: z
+			.union([z.string(), z.null().nullable()])
+			.optional()
+			.describe(
+				"The auto-router under evaluation, in either direction: the single-router spelling of router_names. Provide exactly one of the two fields",
+			),
+		router_names: z
+			.array(z.string())
+			.max(4)
+			.optional()
+			.default([])
+			.describe(
+				"The auto-routers under evaluation, at most 4. Every sampled request runs through every router listed and each arm is judged independently against the same real response, so routers compare head-to-head on identical traffic. More than one router requires direction 'forward'. After validation this field always carries the full deduplicated set, whichever spelling the caller used",
+			),
+		direction: z
+			.enum(["forward", "reverse"])
+			.optional()
+			.default("forward")
+			.describe(
+				"forward answers 'should this key adopt router_name': it samples the requests the key did NOT route through the router and duplicates them through it. reverse answers 'is the router still worth it for a key already on it': it samples the requests the router did serve and duplicates them against baseline_model. The response the caller received is always the real arm",
+			),
+		baseline_model: z
+			.union([z.string(), z.null().nullable()])
+			.optional()
+			.describe(
+				"Required when direction is reverse and rejected otherwise: the fixed model the router's own responses are judged against. Must be a plain model rather than another auto-router",
+			),
+		skip_same_model: z
+			.boolean()
+			.optional()
+			.default(false)
+			.describe(
+				"Reverse jobs only. When true, a sampled request whose response came from baseline_model's own model group (aliases resolved) is skipped instead of judged, so no shadow or judge call is made or billed for it and it never counts toward win, tie, or error rates. Skips are reported as same_model_skipped_count. Different model group names stay distinct even when they share a provider model",
+			),
+		shadow_percentage: z
+			.number()
+			.min(0.1)
+			.max(100)
+			.describe("Percentage of each target's requests to duplicate through the router"),
+		judge_model: z
+			.string()
+			.optional()
+			.default("anthropic/claude-sonnet-5")
+			.describe(
+				"Model used to blindly judge real vs. shadow responses. The judge only compares two answers, so a mid-tier model (Claude Sonnet or GPT-4o class) is the sweet spot: small/nano-class models produce unreliable or malformed verdicts, while frontier reasoning models add cost without changing outcomes.",
+			),
+		duration_days: z
+			.int()
+			.min(1)
+			.max(30)
+			.optional()
+			.default(7)
+			.describe("How many days the job samples traffic before completing on its own"),
+		max_budget: z
+			.number()
+			.min(0.01)
+			.max(10000)
+			.optional()
+			.default(10)
+			.describe(
+				"Per-target USD budget for the eval's own overhead, the shadow-arm and judge calls, priced with the same figures the spend pipeline bills. EACH scoped target samples until its recorded eval spend reaches this, so a job over N targets spends at most about N times max_budget; in-flight samples can overshoot the cap by one sampling cache window. Every router arm draws from the same per-target budget, so a multi-router job reaches it proportionally sooner",
+			),
+		rubric: z
+			.string()
+			.min(1)
+			.max(4000)
+			.describe(
+				"The criteria the judge grades both responses against, in plain language, at most 4000 characters. Each response gets an integer grade on a fixed scale where 1 fails the criteria and 5 fully meets them. Stored unchanged with the job and never edited",
+			),
+	})
+	.describe(
+		"A shadow eval whose judge also grades each response from 1 to 5 against an operator rubric.",
 	);
 
 export const storedReportSchema = z.object({
@@ -11743,7 +12554,7 @@ export const teamAddMemberResponseSchema = z.object({
 	max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	models: z.array(z.string()).optional().default([]),
 	blocked: z.boolean().optional().default(false),
 	router_settings: z.union([z.looseObject({}), z.null().nullable()]).optional(),
@@ -11830,7 +12641,7 @@ export const teamListItemSchema = z
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		models: z.array(z.string()).optional().default([]),
 		blocked: z.boolean().optional().default(false),
 		router_settings: z.union([z.looseObject({}), z.null().nullable()]).optional(),
@@ -11950,12 +12761,14 @@ export const teamMemberInfoResponseSchema = z
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
 		total_spend: z.union([z.number(), z.null().nullable()]).optional().default(0),
+		rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
 		litellm_budget_table: z
 			.union([liteLLMBudgetTableFullSchema, liteLLMBudgetTableSchema, z.null().nullable()])
 			.optional(),
 		role: z.union([z.string(), z.null().nullable()]).optional(),
 		user_email: z.union([z.string(), z.null().nullable()]).optional(),
 		team_alias: z.union([z.string(), z.null().nullable()]).optional(),
+		effective_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 	})
 	.describe("Response for GET /team/{team_id}/members/me — caller's own membership row.");
 
@@ -12552,7 +13365,7 @@ export const updateKeyRequestSchema = z.object({
 	tpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	rpm_limit: z.union([z.int().min(0), z.null().nullable()]).optional(),
 	budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
-	budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+	budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 	allowed_cache_controls: z
 		.union([z.array(z.unknown()), z.null().nullable()])
 		.optional()
@@ -12648,6 +13461,7 @@ export const updateProjectRequestSchema = z
 		budget_id: z.union([z.string(), z.null().nullable()]).optional(),
 		soft_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		max_parallel_requests: z.union([z.int(), z.null().nullable()]).optional(),
 		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
@@ -12740,6 +13554,7 @@ export const updateTeamRequestSchema = z
 		require_trace_id: z.union([z.boolean(), z.null().nullable()]).optional(),
 		team_member_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		team_member_budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
+		team_member_rollover_max_budget: z.union([z.number().gt(0), z.null().nullable()]).optional(),
 		team_member_model_max_budget: z
 			.union([z.record(z.string(), budgetConfigSchema), z.null().nullable()])
 			.optional(),
@@ -12752,6 +13567,9 @@ export const updateTeamRequestSchema = z
 		prompts: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 		model_rpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
 		model_tpm_limit: z.union([z.record(z.string(), z.int()), z.null().nullable()]).optional(),
+		model_tpm_limit_counts_cached_tokens: z
+			.union([z.record(z.string(), z.boolean()), z.null().nullable()])
+			.optional(),
 		default_estimated_output_tokens: z.union([z.int().gt(0), z.null().nullable()]).optional(),
 		default_estimated_output_tokens_per_model: z
 			.union([z.record(z.string(), z.int().gt(0)), z.null().nullable()])
@@ -12766,7 +13584,7 @@ export const updateTeamRequestSchema = z
 		enforced_file_expires_after: z.union([z.looseObject({}), z.null().nullable()]).optional(),
 		router_settings: z.union([updateRouterConfigSchema, z.null().nullable()]).optional(),
 		access_group_ids: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		default_team_member_models: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 		model_max_budget: z
 			.union([z.record(z.string(), budgetConfigSchema), z.null().nullable()])
@@ -12876,12 +13694,15 @@ export const userInfoV2ResponseSchema = z
 		user_role: z.union([z.string(), z.null().nullable()]).optional(),
 		spend: z.number().optional().default(0),
 		max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
+		rollover_credit: z.union([z.number(), z.null().nullable()]).optional(),
+		effective_max_budget: z.union([z.number(), z.null().nullable()]).optional(),
 		tpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		rpm_limit: z.union([z.int(), z.null().nullable()]).optional(),
 		models: z.array(z.string()).optional().default([]),
 		budget_duration: z.union([z.string(), z.null().nullable()]).optional(),
 		budget_reset_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
-		budget_limits: z.union([z.array(budgetLimitEntrySchema), z.null().nullable()]).optional(),
+		budget_limits: z.union([z.array(budgetLimitSchema), z.null().nullable()]).optional(),
 		metadata: z.union([z.looseObject({}), z.null().nullable()]).optional(),
 		created_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
 		updated_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
@@ -12892,6 +13713,9 @@ export const userInfoV2ResponseSchema = z
 			.optional(),
 		model_max_budget: z.union([z.looseObject({}), z.null().nullable()]).optional(),
 		model_max_budget_usage: z
+			.union([z.record(z.string(), z.looseObject({})), z.null().nullable()])
+			.optional(),
+		budget_limits_usage: z
 			.union([z.record(z.string(), z.looseObject({})), z.null().nullable()])
 			.optional(),
 	})
@@ -15006,12 +15830,16 @@ export const guardrailResponseFormatSchema = z.enum(["standard", "native"]);
 export const applyGuardrailRequestSchema = z.object({
 	entities: z.union([z.array(piiEntityTypeSchema), z.null().nullable()]).optional(),
 	guardrail_name: z.string(),
+	images: z
+		.union([z.array(z.string()).max(1), z.null().nullable()])
+		.optional()
+		.describe("One image to scan, as a base64 data URI. Only Bedrock guardrails scan images."),
 	input_type: z.string().optional().default("request"),
 	language: z.union([z.string(), z.null().nullable()]).optional(),
 	messages: z.union([z.array(z.looseObject({})), z.null().nullable()]).optional(),
 	metadata: z.union([z.looseObject({}), z.null().nullable()]).optional(),
 	response_format: guardrailResponseFormatSchema.optional().default("standard"),
-	text: z.string(),
+	text: z.string().optional().default(""),
 });
 
 export const applyGuardrailResponseSchema = z.object({
@@ -15315,6 +16143,18 @@ export const baseLitellmParamsSchema = z.looseObject({
 		.optional()
 		.describe(
 			"When True, this pre_call guardrail always evaluates the request as it was before any guardrail in this hook ran, regardless of its position in the guardrails list -- so the YAML order of guardrails can never change whether this one blocks. Use only for block-only guardrails: any data this guardrail returns is discarded, same contract as run_in_parallel, since an earlier guardrail's masking must not be undone by this one.",
+		),
+	scan_tool_calls_as_text: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"For the bedrock guardrail, whose ApplyGuardrail API has no tool-call content type. When True, the name and arguments of every tool call are also scanned as text: tool calls in the request history as input, tool calls generated by the model as output. A blocked tool call blocks the request or response. A tool call the policy masks is blocked too: masked text is never written into the arguments, so they stay valid JSON. Costs one extra guardrail call when tool calls are present.",
+		),
+	scan_tool_descriptions_as_text: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"For text-only guardrails (panw_prisma_airs, presidio, bedrock). Guardrails whose APIs accept the request's tools[] already scan it natively. When True, a pre_call guardrail also scans every description string in tools[] (tool and parameter descriptions) as text, blocking or masking them like message text. Costs one extra guardrail call per tool that has a description.",
 		),
 	sensitive_data_route_to_model: z
 		.union([z.string(), z.null().nullable()])
@@ -16340,6 +17180,18 @@ export const litellmParamsSchema = z.looseObject({
 		.optional()
 		.describe(
 			"When True, this pre_call guardrail always evaluates the request as it was before any guardrail in this hook ran, regardless of its position in the guardrails list -- so the YAML order of guardrails can never change whether this one blocks. Use only for block-only guardrails: any data this guardrail returns is discarded, same contract as run_in_parallel, since an earlier guardrail's masking must not be undone by this one.",
+		),
+	scan_tool_calls_as_text: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"For the bedrock guardrail, whose ApplyGuardrail API has no tool-call content type. When True, the name and arguments of every tool call are also scanned as text: tool calls in the request history as input, tool calls generated by the model as output. A blocked tool call blocks the request or response. A tool call the policy masks is blocked too: masked text is never written into the arguments, so they stay valid JSON. Costs one extra guardrail call when tool calls are present.",
+		),
+	scan_tool_descriptions_as_text: z
+		.union([z.boolean(), z.null().nullable()])
+		.optional()
+		.describe(
+			"For text-only guardrails (panw_prisma_airs, presidio, bedrock). Guardrails whose APIs accept the request's tools[] already scan it natively. When True, a pre_call guardrail also scans every description string in tools[] (tool and parameter descriptions) as text, blocking or masking them like message text. Costs one extra guardrail call per tool that has a description.",
 		),
 	send_user_api_key_alias: z
 		.union([z.boolean(), z.null().nullable()])
@@ -19040,8 +19892,16 @@ export const openAIChoiceAnswerSchema = z.object({
 	type: z.enum(["choice"]).optional().default("choice"),
 });
 
+export const openAIDecisionCacheWriteTokensDetailsSchema = z.looseObject({
+	ttl_12h_tokens: z.int().optional().default(0),
+	ttl_30m_tokens: z.int().optional().default(0),
+});
+
 export const openAIDecisionInputTokensDetailsSchema = z.object({
 	cache_write_tokens: z.int().optional().default(0),
+	cache_write_tokens_details: z
+		.union([openAIDecisionCacheWriteTokensDetailsSchema, z.null().nullable()])
+		.optional(),
 	cached_tokens: z.int().optional().default(0),
 });
 
@@ -19114,24 +19974,76 @@ export const bodyEditSubmissionArchiveSkillHubSubmissionsSubmissionIdUploadPutSc
 	expected_revision: z.int().min(0),
 	file: z
 		.instanceof(Blob)
-		.describe("Replacement Agent Skills ZIP with the same declared skill name"),
-	version: z.union([z.string(), z.null().nullable()]).optional(),
+		.describe("Replacement ZIP retaining the registered and declared skill names"),
+	version: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Explicit SemVer, or omit/send empty for automatic versioning on approval"),
 });
 
 export const bodyReplaceSkillArchiveSkillHubSkillsNameUploadPutSchema = z.object({
 	expected_updated_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
 	file: z
 		.instanceof(Blob)
-		.describe("Replacement Agent Skills ZIP with the same declared skill name"),
+		.describe("Replacement ZIP retaining the registered and declared skill names"),
 	version: z.union([z.string(), z.null().nullable()]).optional(),
+});
+
+/**
+ * Plugin author information.
+ */
+export const pluginAuthorSchema = z
+	.object({
+		email: z.union([z.string(), z.null().nullable()]).optional().describe("Author email"),
+		name: z.string().describe("Author name"),
+	})
+	.describe("Plugin author information.");
+
+export const skillHubUploadSchema = z.strictObject({
+	author: z.union([pluginAuthorSchema, z.null().nullable()]).optional(),
+	category: z.union([z.string(), z.null().nullable()]).optional(),
+	description: z.union([z.string(), z.null().nullable()]).optional(),
+	domain: z.union([z.string(), z.null().nullable()]).optional(),
+	homepage: z.union([z.string(), z.null().nullable()]).optional(),
+	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+	name: z
+		.string()
+		.regex(/^[a-z0-9-]+$/)
+		.describe("Registry skill name"),
+	namespace: z.union([z.string(), z.null().nullable()]).optional(),
+	version: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.default("1.0.0")
+		.describe("Semantic version, defaults to 1.0.0 on creation"),
 });
 
 export const bodyUploadSkillSkillHubSkillsUploadPostSchema = z.object({
 	file: z.instanceof(Blob).describe("Agent Skills ZIP with SKILL.md and optional supporting files"),
+	metadata: z
+		.union([
+			z.string().refine(
+				(value) => {
+					try {
+						return skillHubUploadSchema.safeParse(JSON.parse(value)).success;
+					} catch {
+						return false;
+					}
+				},
+				{ message: "String must hold JSON that matches its content schema" },
+			),
+			z.null().nullable(),
+		])
+		.optional()
+		.describe("Optional JSON registry metadata"),
 	version: z.union([z.string(), z.null().nullable()]).optional(),
 });
 
-export const importSkillRequestSchema = z.object({
+export const importSkillRequestSchema = z.strictObject({
+	metadata: z
+		.union([skillHubUploadSchema, z.null().nullable()])
+		.optional()
+		.describe("Optional registry name and metadata overrides"),
 	path: z
 		.union([z.string(), z.null().nullable()])
 		.optional()
@@ -19177,6 +20089,8 @@ export const skillHubAgentSkillSchema = z.object({
 
 export const skillHubSkillSchema = z.object({
 	approved_by: z.union([z.string(), z.null().nullable()]).optional(),
+	author: z.union([pluginAuthorSchema, z.null().nullable()]).optional(),
+	category: z.union([z.string(), z.null().nullable()]).optional(),
 	content_url: z.union([z.string(), z.null().nullable()]).optional(),
 	created_at: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]).optional(),
 	created_by: z.union([z.string(), z.null().nullable()]).optional(),
@@ -19187,6 +20101,7 @@ export const skillHubSkillSchema = z.object({
 		.optional()
 		.describe("Gateway ZIP downloads, including repeat downloads"),
 	download_url: z.union([z.string(), z.null().nullable()]).optional(),
+	homepage: z.union([z.string(), z.null().nullable()]).optional(),
 	id: z.string(),
 	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 	name: z.string(),
@@ -19206,25 +20121,13 @@ export const skillHubListSchema = z.object({
 	tags: z.array(z.string()).optional().default([]),
 });
 
-export const skillHubMetadataSchema = z.strictObject({
-	description: z.union([z.string().max(1024), z.null().nullable()]).optional(),
-	domain: z.union([z.string(), z.null().nullable()]).optional(),
-	expected_updated_at: z
-		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
-		.optional()
-		.describe("Published updated_at read by the editor. A stale value returns 409"),
-	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-	namespace: z.union([z.string(), z.null().nullable()]).optional(),
-	version: z
-		.union([z.string(), z.null().nullable()])
-		.optional()
-		.describe("Explicit higher SemVer, or omit/null for an automatic patch bump"),
-});
-
 export const skillHubProposalSchema = z.object({
 	agent_skill: z.union([skillHubAgentSkillSchema, z.null().nullable()]).optional(),
+	author: z.union([pluginAuthorSchema, z.null().nullable()]).optional(),
+	category: z.union([z.string(), z.null().nullable()]).optional(),
 	description: z.union([z.string(), z.null().nullable()]),
 	domain: z.union([z.string(), z.null().nullable()]).optional(),
+	homepage: z.union([z.string(), z.null().nullable()]).optional(),
 	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
 	name: z.string(),
 	namespace: z.union([z.string(), z.null().nullable()]).optional(),
@@ -19240,6 +20143,26 @@ export const skillHubPendingSkillSchema = z.object({
 });
 
 export const skillHubPublicationSchema = z.strictObject({});
+
+export const skillHubRegistrationSchema = z.strictObject({
+	author: z.union([pluginAuthorSchema, z.null().nullable()]).optional(),
+	category: z.union([z.string(), z.null().nullable()]).optional(),
+	description: z.union([z.string(), z.null().nullable()]).optional(),
+	domain: z.union([z.string(), z.null().nullable()]).optional(),
+	homepage: z.union([z.string(), z.null().nullable()]).optional(),
+	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
+	name: z
+		.string()
+		.regex(/^[a-z0-9-]+$/)
+		.describe("Registry skill name"),
+	namespace: z.union([z.string(), z.null().nullable()]).optional(),
+	source: z.record(z.string(), z.string()).describe("Repository or HTTPS archive source reference"),
+	version: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.default("1.0.0")
+		.describe("Semantic version, defaults to 1.0.0 on creation"),
+});
 
 export const skillHubRejectionSchema = z.strictObject({
 	expected_revision: z.union([z.int().min(0), z.null().nullable()]).optional(),
@@ -19297,19 +20220,43 @@ export const skillHubSubmissionDetailSchema = z.object({
 });
 
 export const skillHubSubmissionEditSchema = z.strictObject({
-	description: z.union([z.string().max(1024), z.null().nullable()]).optional(),
-	domain: z.union([z.string(), z.null().nullable()]).optional(),
+	author: z
+		.union([pluginAuthorSchema, z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	category: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	description: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear the registry description"),
+	domain: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
 	expected_revision: z.int().min(0).describe("Revision read from the submission detail"),
 	expected_updated_at: z
 		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
 		.optional()
 		.describe("Published updated_at read by the editor. A stale value returns 409"),
-	keywords: z.union([z.array(z.string()), z.null().nullable()]).optional(),
-	namespace: z.union([z.string(), z.null().nullable()]).optional(),
+	homepage: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	keywords: z
+		.union([z.array(z.string()), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null or an empty list to clear"),
+	namespace: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
 	version: z
 		.union([z.string(), z.null().nullable()])
 		.optional()
-		.describe("Explicit higher SemVer, or omit/null for an automatic patch bump"),
+		.describe("Explicit SemVer, or omit/null for automatic versioning on approval"),
 });
 
 export const skillHubSubmissionListSchema = z.object({
@@ -19320,6 +20267,51 @@ export const skillHubSubmissionListSchema = z.object({
 
 export const skillHubSubmissionRevisionSchema = z.strictObject({
 	expected_revision: z.int().min(0).describe("Revision read from the submission detail"),
+});
+
+export const skillHubUpdateSchema = z.strictObject({
+	author: z
+		.union([pluginAuthorSchema, z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	category: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	description: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear the registry description"),
+	domain: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	expected_updated_at: z
+		.union([z.iso.datetime({ offset: true }), z.null().nullable()])
+		.optional()
+		.describe("Published updated_at read by the editor. A stale value returns 409"),
+	homepage: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	keywords: z
+		.union([z.array(z.string()), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null or an empty list to clear"),
+	namespace: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Omit to preserve, null to clear"),
+	source: z
+		.union([z.record(z.string(), z.string()), z.null().nullable()])
+		.optional()
+		.describe(
+			"Explicit replacement source reference. Omit/null to preserve the stored source and archive",
+		),
+	version: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Explicit higher SemVer, or omit/null for an automatic patch bump"),
 });
 
 export const skillHubVersionSchema = z.object({
@@ -19375,16 +20367,6 @@ export const skillScanResponseSchema = z.object({
 	configured: z.boolean(),
 	scan: z.union([skillScanSchema, z.null().nullable()]),
 });
-
-/**
- * Plugin author information.
- */
-export const pluginAuthorSchema = z
-	.object({
-		email: z.union([z.string(), z.null().nullable()]).optional().describe("Author email"),
-		name: z.string().describe("Author name"),
-	})
-	.describe("Plugin author information.");
 
 export const uploadPluginRequestSchema = z.object({
 	author: z.union([pluginAuthorSchema, z.null().nullable()]).optional().describe("Plugin author"),
@@ -22145,6 +23127,49 @@ export const deleteResponseV1ResponsesResponseIdDeletePathSchema = z.object({
 export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPathResponseIdSchema =
 	z.string();
 
+/**
+ * An item ID to list items after, used in pagination
+ */
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryAfterSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items after, used in pagination");
+
+/**
+ * An item ID to list items before, used in pagination
+ */
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryBeforeSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items before, used in pagination");
+
+/**
+ * Additional fields to include in the response, forwarded to the provider
+ */
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryIncludeSchema = z
+	.array(z.string())
+	.optional()
+	.describe("Additional fields to include in the response, forwarded to the provider");
+
+/**
+ * How many items to return, with the range enforced by the provider
+ */
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryLimitSchema = z
+	.int()
+	.min(0)
+	.optional()
+	.default(20)
+	.describe("How many items to return, with the range enforced by the provider");
+
+/**
+ * The order to return the input items in
+ */
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryOrderSchema = z
+	.enum(["asc", "desc"])
+	.optional()
+	.default("desc")
+	.describe("The order to return the input items in");
+
 export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetStatus200Schema =
 	responseItemListSchema.describe("A list of Response items.");
 
@@ -22161,7 +23186,58 @@ export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPathSc
 	response_id: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetPathResponseIdSchema,
 });
 
+export const getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQuerySchema = z.object({
+	after: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryAfterSchema,
+	before: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryBeforeSchema,
+	include: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryIncludeSchema,
+	limit: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryLimitSchema,
+	order: getResponseInputItemsOpenaiV1ResponsesResponseIdInputItemsGetQueryOrderSchema,
+});
+
 export const getResponseInputItemsResponsesResponseIdInputItemsGetPathResponseIdSchema = z.string();
+
+/**
+ * An item ID to list items after, used in pagination
+ */
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQueryAfterSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items after, used in pagination");
+
+/**
+ * An item ID to list items before, used in pagination
+ */
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQueryBeforeSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items before, used in pagination");
+
+/**
+ * Additional fields to include in the response, forwarded to the provider
+ */
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQueryIncludeSchema = z
+	.array(z.string())
+	.optional()
+	.describe("Additional fields to include in the response, forwarded to the provider");
+
+/**
+ * How many items to return, with the range enforced by the provider
+ */
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQueryLimitSchema = z
+	.int()
+	.min(0)
+	.optional()
+	.default(20)
+	.describe("How many items to return, with the range enforced by the provider");
+
+/**
+ * The order to return the input items in
+ */
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQueryOrderSchema = z
+	.enum(["asc", "desc"])
+	.optional()
+	.default("desc")
+	.describe("The order to return the input items in");
 
 export const getResponseInputItemsResponsesResponseIdInputItemsGetStatus200Schema =
 	responseItemListSchema.describe("A list of Response items.");
@@ -22179,8 +23255,59 @@ export const getResponseInputItemsResponsesResponseIdInputItemsGetPathSchema = z
 	response_id: getResponseInputItemsResponsesResponseIdInputItemsGetPathResponseIdSchema,
 });
 
+export const getResponseInputItemsResponsesResponseIdInputItemsGetQuerySchema = z.object({
+	after: getResponseInputItemsResponsesResponseIdInputItemsGetQueryAfterSchema,
+	before: getResponseInputItemsResponsesResponseIdInputItemsGetQueryBeforeSchema,
+	include: getResponseInputItemsResponsesResponseIdInputItemsGetQueryIncludeSchema,
+	limit: getResponseInputItemsResponsesResponseIdInputItemsGetQueryLimitSchema,
+	order: getResponseInputItemsResponsesResponseIdInputItemsGetQueryOrderSchema,
+});
+
 export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetPathResponseIdSchema =
 	z.string();
+
+/**
+ * An item ID to list items after, used in pagination
+ */
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryAfterSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items after, used in pagination");
+
+/**
+ * An item ID to list items before, used in pagination
+ */
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryBeforeSchema = z
+	.string()
+	.optional()
+	.describe("An item ID to list items before, used in pagination");
+
+/**
+ * Additional fields to include in the response, forwarded to the provider
+ */
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryIncludeSchema = z
+	.array(z.string())
+	.optional()
+	.describe("Additional fields to include in the response, forwarded to the provider");
+
+/**
+ * How many items to return, with the range enforced by the provider
+ */
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryLimitSchema = z
+	.int()
+	.min(0)
+	.optional()
+	.default(20)
+	.describe("How many items to return, with the range enforced by the provider");
+
+/**
+ * The order to return the input items in
+ */
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryOrderSchema = z
+	.enum(["asc", "desc"])
+	.optional()
+	.default("desc")
+	.describe("The order to return the input items in");
 
 export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetStatus200Schema =
 	responseItemListSchema.describe("A list of Response items.");
@@ -22196,6 +23323,14 @@ export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetErrorSchema 
 
 export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetPathSchema = z.object({
 	response_id: getResponseInputItemsV1ResponsesResponseIdInputItemsGetPathResponseIdSchema,
+});
+
+export const getResponseInputItemsV1ResponsesResponseIdInputItemsGetQuerySchema = z.object({
+	after: getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryAfterSchema,
+	before: getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryBeforeSchema,
+	include: getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryIncludeSchema,
+	limit: getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryLimitSchema,
+	order: getResponseInputItemsV1ResponsesResponseIdInputItemsGetQueryOrderSchema,
 });
 
 export const compactResponseOpenaiV1ResponsesCompactPostStatus200Schema = z.looseObject({});
@@ -23546,6 +24681,21 @@ export const cancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPostPathSch
 	fine_tuning_job_id:
 		cancelFineTuningJobV1FineTuningJobsFineTuningJobIdCancelPostPathFineTuningJobIdSchema,
 });
+
+export const discoverNimModelsCredentialsNvidiaNimModelsPostStatus200Schema =
+	nimModelDiscoveryResponseSchema;
+
+export const discoverNimModelsCredentialsNvidiaNimModelsPostStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const discoverNimModelsCredentialsNvidiaNimModelsPostResponseSchema =
+	discoverNimModelsCredentialsNvidiaNimModelsPostStatus200Schema;
+
+export const discoverNimModelsCredentialsNvidiaNimModelsPostErrorSchema =
+	discoverNimModelsCredentialsNvidiaNimModelsPostStatus422Schema;
+
+export const discoverNimModelsCredentialsNvidiaNimModelsPostBodySchema =
+	nimModelDiscoveryRequestSchema;
 
 export const getCredentialsCredentialsGetStatus200Schema = z.looseObject({});
 
@@ -25491,13 +26641,15 @@ export const userInfoUserInfoGetQueryUserIdSchema = z
 	.describe("User ID in the request parameters");
 
 /**
- * Include the caller's current admin MCP route permissions
+ * Include the caller's current admin MCP route permissions. An admin caller with no user_id gets empty keys and teams
  */
 export const userInfoUserInfoGetQueryAdminMcpSchema = z
 	.boolean()
 	.optional()
 	.default(false)
-	.describe("Include the caller's current admin MCP route permissions");
+	.describe(
+		"Include the caller's current admin MCP route permissions. An admin caller with no user_id gets empty keys and teams",
+	);
 
 /**
  * Admin MCP tool to authorize for this caller
@@ -26267,6 +27419,15 @@ export const getUserDailyActivityExportUserDailyActivityExportGetQueryFormatSche
 	.default("csv");
 
 /**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getUserDailyActivityExportUserDailyActivityExportGetQueryIncludeMetadataSchema = z
+	.boolean()
+	.optional()
+	.default(false)
+	.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
+/**
  * Start date in YYYY-MM-DD format
  */
 export const getUserDailyActivityExportUserDailyActivityExportGetQueryStartDateSchema = z
@@ -26347,6 +27508,7 @@ export const getUserDailyActivityExportUserDailyActivityExportGetErrorSchema =
 export const getUserDailyActivityExportUserDailyActivityExportGetQuerySchema = z.object({
 	export_type: getUserDailyActivityExportUserDailyActivityExportGetQueryExportTypeSchema,
 	format: getUserDailyActivityExportUserDailyActivityExportGetQueryFormatSchema,
+	include_metadata: getUserDailyActivityExportUserDailyActivityExportGetQueryIncludeMetadataSchema,
 	start_date: getUserDailyActivityExportUserDailyActivityExportGetQueryStartDateSchema,
 	end_date: getUserDailyActivityExportUserDailyActivityExportGetQueryEndDateSchema,
 	model: getUserDailyActivityExportUserDailyActivityExportGetQueryModelSchema,
@@ -26811,6 +27973,15 @@ export const getTeamDailyActivityExportTeamDailyActivityExportGetQueryFormatSche
 	.optional()
 	.default("csv");
 
+/**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getTeamDailyActivityExportTeamDailyActivityExportGetQueryIncludeMetadataSchema = z
+	.boolean()
+	.optional()
+	.default(false)
+	.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
 export const getTeamDailyActivityExportTeamDailyActivityExportGetQueryTeamIdsSchema = z
 	.union([z.string(), z.null().nullable()])
 	.optional();
@@ -26855,6 +28026,7 @@ export const getTeamDailyActivityExportTeamDailyActivityExportGetErrorSchema =
 export const getTeamDailyActivityExportTeamDailyActivityExportGetQuerySchema = z.object({
 	export_type: getTeamDailyActivityExportTeamDailyActivityExportGetQueryExportTypeSchema,
 	format: getTeamDailyActivityExportTeamDailyActivityExportGetQueryFormatSchema,
+	include_metadata: getTeamDailyActivityExportTeamDailyActivityExportGetQueryIncludeMetadataSchema,
 	team_ids: getTeamDailyActivityExportTeamDailyActivityExportGetQueryTeamIdsSchema,
 	start_date: getTeamDailyActivityExportTeamDailyActivityExportGetQueryStartDateSchema,
 	end_date: getTeamDailyActivityExportTeamDailyActivityExportGetQueryEndDateSchema,
@@ -27102,6 +28274,15 @@ export const getTagDailyActivityExportTagDailyActivityExportGetQueryFormatSchema
 	.optional()
 	.default("csv");
 
+/**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getTagDailyActivityExportTagDailyActivityExportGetQueryIncludeMetadataSchema = z
+	.boolean()
+	.optional()
+	.default(false)
+	.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
 export const getTagDailyActivityExportTagDailyActivityExportGetQueryStartDateSchema = z
 	.union([z.string(), z.null().nullable()])
 	.optional();
@@ -27142,6 +28323,7 @@ export const getTagDailyActivityExportTagDailyActivityExportGetErrorSchema =
 export const getTagDailyActivityExportTagDailyActivityExportGetQuerySchema = z.object({
 	export_type: getTagDailyActivityExportTagDailyActivityExportGetQueryExportTypeSchema,
 	format: getTagDailyActivityExportTagDailyActivityExportGetQueryFormatSchema,
+	include_metadata: getTagDailyActivityExportTagDailyActivityExportGetQueryIncludeMetadataSchema,
 	start_date: getTagDailyActivityExportTagDailyActivityExportGetQueryStartDateSchema,
 	end_date: getTagDailyActivityExportTagDailyActivityExportGetQueryEndDateSchema,
 	model: getTagDailyActivityExportTagDailyActivityExportGetQueryModelSchema,
@@ -27408,6 +28590,16 @@ export const getOrganizationDailyActivityExportOrganizationDailyActivityExportGe
 export const getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryFormatSchema =
 	z.enum(["csv", "json"]).optional().default("csv");
 
+/**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryIncludeMetadataSchema =
+	z
+		.boolean()
+		.optional()
+		.default(false)
+		.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
 export const getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryOrganizationIdsSchema =
 	z.union([z.string(), z.null().nullable()]).optional();
 
@@ -27446,6 +28638,8 @@ export const getOrganizationDailyActivityExportOrganizationDailyActivityExportGe
 		export_type:
 			getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryExportTypeSchema,
 		format: getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryFormatSchema,
+		include_metadata:
+			getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryIncludeMetadataSchema,
 		organization_ids:
 			getOrganizationDailyActivityExportOrganizationDailyActivityExportGetQueryOrganizationIdsSchema,
 		start_date:
@@ -27738,6 +28932,16 @@ export const getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryFo
 	.optional()
 	.default("csv");
 
+/**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryIncludeMetadataSchema =
+	z
+		.boolean()
+		.optional()
+		.default(false)
+		.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
 export const getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryEndUserIdsSchema = z
 	.union([z.string(), z.null().nullable()])
 	.optional();
@@ -27785,6 +28989,8 @@ export const getCustomerDailyActivityExportCustomerDailyActivityExportGetErrorSc
 export const getCustomerDailyActivityExportCustomerDailyActivityExportGetQuerySchema = z.object({
 	export_type: getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryExportTypeSchema,
 	format: getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryFormatSchema,
+	include_metadata:
+		getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryIncludeMetadataSchema,
 	end_user_ids: getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryEndUserIdsSchema,
 	start_date: getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryStartDateSchema,
 	end_date: getCustomerDailyActivityExportCustomerDailyActivityExportGetQueryEndDateSchema,
@@ -28052,6 +29258,15 @@ export const getAgentDailyActivityExportAgentDailyActivityExportGetQueryFormatSc
 	.optional()
 	.default("csv");
 
+/**
+ * Add key_metadata and user_metadata for admin callers. Ignored for everyone else.
+ */
+export const getAgentDailyActivityExportAgentDailyActivityExportGetQueryIncludeMetadataSchema = z
+	.boolean()
+	.optional()
+	.default(false)
+	.describe("Add key_metadata and user_metadata for admin callers. Ignored for everyone else.");
+
 export const getAgentDailyActivityExportAgentDailyActivityExportGetQueryAgentIdsSchema = z
 	.union([z.string(), z.null().nullable()])
 	.optional();
@@ -28096,6 +29311,8 @@ export const getAgentDailyActivityExportAgentDailyActivityExportGetErrorSchema =
 export const getAgentDailyActivityExportAgentDailyActivityExportGetQuerySchema = z.object({
 	export_type: getAgentDailyActivityExportAgentDailyActivityExportGetQueryExportTypeSchema,
 	format: getAgentDailyActivityExportAgentDailyActivityExportGetQueryFormatSchema,
+	include_metadata:
+		getAgentDailyActivityExportAgentDailyActivityExportGetQueryIncludeMetadataSchema,
 	agent_ids: getAgentDailyActivityExportAgentDailyActivityExportGetQueryAgentIdsSchema,
 	start_date: getAgentDailyActivityExportAgentDailyActivityExportGetQueryStartDateSchema,
 	end_date: getAgentDailyActivityExportAgentDailyActivityExportGetQueryEndDateSchema,
@@ -28346,6 +29563,17 @@ export const teamInfoTeamInfoGetQueryKeyLimitSchema = z
 	.optional()
 	.describe("Limit the number of keys returned");
 
+/**
+ * Set to false to skip loading the roster: `team_info.members_with_roles` and `team_memberships` come back empty. Page through members with `GET /management/v1/teams/{team_id}/members`
+ */
+export const teamInfoTeamInfoGetQueryIncludeMembersSchema = z
+	.boolean()
+	.optional()
+	.default(true)
+	.describe(
+		"Set to false to skip loading the roster: `team_info.members_with_roles` and `team_memberships` come back empty. Page through members with `GET /management/v1/teams/{team_id}/members`",
+	);
+
 export const teamInfoTeamInfoGetStatus200Schema = z.looseObject({});
 
 export const teamInfoTeamInfoGetStatus422Schema = HTTPValidationErrorSchema;
@@ -28357,6 +29585,7 @@ export const teamInfoTeamInfoGetErrorSchema = teamInfoTeamInfoGetStatus422Schema
 export const teamInfoTeamInfoGetQuerySchema = z.object({
 	team_id: teamInfoTeamInfoGetQueryTeamIdSchema,
 	key_limit: teamInfoTeamInfoGetQueryKeyLimitSchema,
+	include_members: teamInfoTeamInfoGetQueryIncludeMembersSchema,
 });
 
 export const teamMemberMeTeamTeamIdMembersMeGetPathTeamIdSchema = z.string();
@@ -29173,10 +30402,509 @@ export const getCustomerDailyActivityCustomerDailyActivityGetQuerySchema = z.obj
 	team_ids: getCustomerDailyActivityCustomerDailyActivityGetQueryTeamIdsSchema,
 });
 
+export const getAppDefinitionManagementV1AppsDefinitionGetStatus200Schema = appDefinitionSchema;
+
+export const getAppDefinitionManagementV1AppsDefinitionGetResponseSchema =
+	getAppDefinitionManagementV1AppsDefinitionGetStatus200Schema;
+
+export const putAppDefinitionManagementV1AppsDefinitionPutStatus200Schema = appDefinitionSchema;
+
+export const putAppDefinitionManagementV1AppsDefinitionPutStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const putAppDefinitionManagementV1AppsDefinitionPutResponseSchema =
+	putAppDefinitionManagementV1AppsDefinitionPutStatus200Schema;
+
+export const putAppDefinitionManagementV1AppsDefinitionPutErrorSchema =
+	putAppDefinitionManagementV1AppsDefinitionPutStatus422Schema;
+
+export const putAppDefinitionManagementV1AppsDefinitionPutBodySchema = appDefinitionSchema;
+
+export const listAppResourcesManagementV1AppsResourcesGetQueryOffsetSchema = z
+	.int()
+	.min(0)
+	.optional()
+	.default(0);
+
+export const listAppResourcesManagementV1AppsResourcesGetQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(100)
+	.optional()
+	.default(50);
+
+export const listAppResourcesManagementV1AppsResourcesGetQueryResourceTypeSchema = z
+	.union([appResourceTypeSchema, z.null().nullable()])
+	.optional();
+
+export const listAppResourcesManagementV1AppsResourcesGetStatus200Schema =
+	z.array(appResourceSchema);
+
+export const listAppResourcesManagementV1AppsResourcesGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const listAppResourcesManagementV1AppsResourcesGetResponseSchema =
+	listAppResourcesManagementV1AppsResourcesGetStatus200Schema;
+
+export const listAppResourcesManagementV1AppsResourcesGetErrorSchema =
+	listAppResourcesManagementV1AppsResourcesGetStatus422Schema;
+
+export const listAppResourcesManagementV1AppsResourcesGetQuerySchema = z.object({
+	offset: listAppResourcesManagementV1AppsResourcesGetQueryOffsetSchema,
+	limit: listAppResourcesManagementV1AppsResourcesGetQueryLimitSchema,
+	resource_type: listAppResourcesManagementV1AppsResourcesGetQueryResourceTypeSchema,
+});
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPathResourceTypeSchema =
+	appResourceTypeSchema;
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPathResourceIdSchema =
+	z.string();
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus200Schema =
+	z.array(z.string());
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetResponseSchema =
+	listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus200Schema;
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetErrorSchema =
+	listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetStatus422Schema;
+
+export const listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPathSchema =
+	z.object({
+		resource_type:
+			listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPathResourceTypeSchema,
+		resource_id:
+			listAppResourceModelsManagementV1AppsResourcesResourceTypeResourceIdModelsGetPathResourceIdSchema,
+	});
+
+export const listAppsManagementV1AppsGetQueryOffsetSchema = z.int().min(0).optional().default(0);
+
+export const listAppsManagementV1AppsGetQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(100)
+	.optional()
+	.default(50);
+
+export const listAppsManagementV1AppsGetStatus200Schema = z.array(appSchema);
+
+export const listAppsManagementV1AppsGetStatus422Schema = HTTPValidationErrorSchema;
+
+export const listAppsManagementV1AppsGetResponseSchema = listAppsManagementV1AppsGetStatus200Schema;
+
+export const listAppsManagementV1AppsGetErrorSchema = listAppsManagementV1AppsGetStatus422Schema;
+
+export const listAppsManagementV1AppsGetQuerySchema = z.object({
+	offset: listAppsManagementV1AppsGetQueryOffsetSchema,
+	limit: listAppsManagementV1AppsGetQueryLimitSchema,
+});
+
+export const createAppManagementV1AppsPostStatus201Schema = appSchema;
+
+export const createAppManagementV1AppsPostStatus422Schema = HTTPValidationErrorSchema;
+
+export const createAppManagementV1AppsPostResponseSchema =
+	createAppManagementV1AppsPostStatus201Schema;
+
+export const createAppManagementV1AppsPostErrorSchema =
+	createAppManagementV1AppsPostStatus422Schema;
+
+export const createAppManagementV1AppsPostBodySchema = appCreateSchema;
+
+export const getAppManagementV1AppsAppIdGetPathAppIdSchema = z.string();
+
+export const getAppManagementV1AppsAppIdGetStatus200Schema = appSchema;
+
+export const getAppManagementV1AppsAppIdGetStatus422Schema = HTTPValidationErrorSchema;
+
+export const getAppManagementV1AppsAppIdGetResponseSchema =
+	getAppManagementV1AppsAppIdGetStatus200Schema;
+
+export const getAppManagementV1AppsAppIdGetErrorSchema =
+	getAppManagementV1AppsAppIdGetStatus422Schema;
+
+export const getAppManagementV1AppsAppIdGetPathSchema = z.object({
+	app_id: getAppManagementV1AppsAppIdGetPathAppIdSchema,
+});
+
+export const patchAppManagementV1AppsAppIdPatchPathAppIdSchema = z.string();
+
+export const patchAppManagementV1AppsAppIdPatchStatus200Schema = appSchema;
+
+export const patchAppManagementV1AppsAppIdPatchStatus422Schema = HTTPValidationErrorSchema;
+
+export const patchAppManagementV1AppsAppIdPatchResponseSchema =
+	patchAppManagementV1AppsAppIdPatchStatus200Schema;
+
+export const patchAppManagementV1AppsAppIdPatchErrorSchema =
+	patchAppManagementV1AppsAppIdPatchStatus422Schema;
+
+export const patchAppManagementV1AppsAppIdPatchBodySchema = appPatchSchema;
+
+export const patchAppManagementV1AppsAppIdPatchPathSchema = z.object({
+	app_id: patchAppManagementV1AppsAppIdPatchPathAppIdSchema,
+});
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPathAppIdSchema =
+	z.string();
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPathCustomerOrgIdSchema =
+	z.string();
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus200Schema =
+	appOrganizationSchema;
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetResponseSchema =
+	getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus200Schema;
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetErrorSchema =
+	getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetStatus422Schema;
+
+export const getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPathSchema =
+	z.object({
+		app_id:
+			getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPathAppIdSchema,
+		customer_org_id:
+			getAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdGetPathCustomerOrgIdSchema,
+	});
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPathAppIdSchema =
+	z.string();
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPathCustomerOrgIdSchema =
+	z.string();
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus200Schema =
+	appOrganizationSchema;
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutResponseSchema =
+	putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus200Schema;
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutErrorSchema =
+	putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutStatus422Schema;
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutBodySchema =
+	appOrganizationPutSchema;
+
+export const putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPathSchema =
+	z.object({
+		app_id:
+			putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPathAppIdSchema,
+		customer_org_id:
+			putAppOrganizationManagementV1AppsAppIdCustomerOrganizationsCustomerOrgIdPutPathCustomerOrgIdSchema,
+	});
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPathAppIdSchema =
+	z.string();
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPathCustomerMemberIdSchema =
+	z.string();
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus200Schema =
+	appMemberSchema;
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetResponseSchema =
+	getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus200Schema;
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetErrorSchema =
+	getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetStatus422Schema;
+
+export const getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPathSchema =
+	z.object({
+		app_id: getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPathAppIdSchema,
+		customer_member_id:
+			getAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdGetPathCustomerMemberIdSchema,
+	});
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPathAppIdSchema =
+	z.string();
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPathCustomerMemberIdSchema =
+	z.string();
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus200Schema =
+	appMemberSchema;
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutResponseSchema =
+	putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus200Schema;
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutErrorSchema =
+	putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutStatus422Schema;
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutBodySchema =
+	appMemberPutSchema;
+
+export const putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPathSchema =
+	z.object({
+		app_id: putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPathAppIdSchema,
+		customer_member_id:
+			putAppMemberManagementV1AppsAppIdCustomerMembersCustomerMemberIdPutPathCustomerMemberIdSchema,
+	});
+
+export const listAppGroupsManagementV1AppGroupsGetQueryOffsetSchema = z
+	.int()
+	.min(0)
+	.optional()
+	.default(0);
+
+export const listAppGroupsManagementV1AppGroupsGetQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(100)
+	.optional()
+	.default(50);
+
+export const listAppGroupsManagementV1AppGroupsGetStatus200Schema = z.array(appGroupSchema);
+
+export const listAppGroupsManagementV1AppGroupsGetStatus422Schema = HTTPValidationErrorSchema;
+
+export const listAppGroupsManagementV1AppGroupsGetResponseSchema =
+	listAppGroupsManagementV1AppGroupsGetStatus200Schema;
+
+export const listAppGroupsManagementV1AppGroupsGetErrorSchema =
+	listAppGroupsManagementV1AppGroupsGetStatus422Schema;
+
+export const listAppGroupsManagementV1AppGroupsGetQuerySchema = z.object({
+	offset: listAppGroupsManagementV1AppGroupsGetQueryOffsetSchema,
+	limit: listAppGroupsManagementV1AppGroupsGetQueryLimitSchema,
+});
+
+export const createAppGroupManagementV1AppGroupsPostStatus201Schema = appGroupSchema;
+
+export const createAppGroupManagementV1AppGroupsPostStatus422Schema = HTTPValidationErrorSchema;
+
+export const createAppGroupManagementV1AppGroupsPostResponseSchema =
+	createAppGroupManagementV1AppGroupsPostStatus201Schema;
+
+export const createAppGroupManagementV1AppGroupsPostErrorSchema =
+	createAppGroupManagementV1AppGroupsPostStatus422Schema;
+
+export const createAppGroupManagementV1AppGroupsPostBodySchema = appGroupCreateSchema;
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetPathAppGroupIdSchema = z.string();
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetStatus200Schema = appGroupSchema;
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetResponseSchema =
+	getAppGroupManagementV1AppGroupsAppGroupIdGetStatus200Schema;
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetErrorSchema =
+	getAppGroupManagementV1AppGroupsAppGroupIdGetStatus422Schema;
+
+export const getAppGroupManagementV1AppGroupsAppGroupIdGetPathSchema = z.object({
+	app_group_id: getAppGroupManagementV1AppGroupsAppGroupIdGetPathAppGroupIdSchema,
+});
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchPathAppGroupIdSchema = z.string();
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus200Schema = appGroupSchema;
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchResponseSchema =
+	patchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus200Schema;
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchErrorSchema =
+	patchAppGroupManagementV1AppGroupsAppGroupIdPatchStatus422Schema;
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchBodySchema = appGroupPatchSchema;
+
+export const patchAppGroupManagementV1AppGroupsAppGroupIdPatchPathSchema = z.object({
+	app_group_id: patchAppGroupManagementV1AppGroupsAppGroupIdPatchPathAppGroupIdSchema,
+});
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPathAppGroupIdSchema =
+	z.string();
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQueryOffsetSchema =
+	z.int().min(0).optional().default(0);
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQueryLimitSchema =
+	z.int().min(1).max(100).optional().default(50);
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus200Schema =
+	z.array(appGroupOrganizationSchema);
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetResponseSchema =
+	listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus200Schema;
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetErrorSchema =
+	listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetStatus422Schema;
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPathSchema =
+	z.object({
+		app_group_id:
+			listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetPathAppGroupIdSchema,
+	});
+
+export const listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQuerySchema =
+	z.object({
+		offset:
+			listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQueryOffsetSchema,
+		limit:
+			listAppGroupOrganizationsManagementV1AppGroupsAppGroupIdCustomerOrganizationsGetQueryLimitSchema,
+	});
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPathAppGroupIdSchema =
+	z.string();
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPathCustomerOrgIdSchema =
+	z.string();
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus200Schema =
+	appGroupOrganizationSchema;
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutResponseSchema =
+	putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus200Schema;
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutErrorSchema =
+	putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutStatus422Schema;
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutBodySchema =
+	appGroupBudgetPutSchema;
+
+export const putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPathSchema =
+	z.object({
+		app_group_id:
+			putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPathAppGroupIdSchema,
+		customer_org_id:
+			putAppGroupOrganizationManagementV1AppGroupsAppGroupIdCustomerOrganizationsCustomerOrgIdPutPathCustomerOrgIdSchema,
+	});
+
 export const listBudgetsManagementV1BudgetsGetStatus200Schema = listResponseBudgetListItemSchema;
 
 export const listBudgetsManagementV1BudgetsGetResponseSchema =
 	listBudgetsManagementV1BudgetsGetStatus200Schema;
+
+export const getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetStatus200Schema =
+	budgetGroupsSchema;
+
+export const getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetResponseSchema =
+	getCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsGetStatus200Schema;
+
+export const configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus200Schema =
+	budgetGroupsSchema;
+
+export const configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchResponseSchema =
+	configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus200Schema;
+
+export const configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchErrorSchema =
+	configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchStatus422Schema;
+
+export const configureCustomerOrganizationBudgetGroupsManagementV1CustomerOrganizationBudgetGroupsPatchBodySchema =
+	budgetGroupsUpdateSchema;
+
+export const getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetStatus200Schema =
+	budgetGroupsSchema;
+
+export const getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetResponseSchema =
+	getAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsGetStatus200Schema;
+
+export const configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus200Schema =
+	budgetGroupsSchema;
+
+export const configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchResponseSchema =
+	configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus200Schema;
+
+export const configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchErrorSchema =
+	configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchStatus422Schema;
+
+export const configureAppCustomerOrganizationBudgetGroupsManagementV1AppCustomerOrganizationBudgetGroupsPatchBodySchema =
+	budgetGroupsUpdateSchema;
+
+export const getAppBudgetGroupsManagementV1AppBudgetGroupsGetStatus200Schema = budgetGroupsSchema;
+
+export const getAppBudgetGroupsManagementV1AppBudgetGroupsGetResponseSchema =
+	getAppBudgetGroupsManagementV1AppBudgetGroupsGetStatus200Schema;
+
+export const configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus200Schema =
+	budgetGroupsSchema;
+
+export const configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchResponseSchema =
+	configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus200Schema;
+
+export const configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchErrorSchema =
+	configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchStatus422Schema;
+
+export const configureAppBudgetGroupsManagementV1AppBudgetGroupsPatchBodySchema =
+	budgetGroupsUpdateSchema;
+
+export const getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetStatus200Schema =
+	budgetGroupsSchema;
+
+export const getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetResponseSchema =
+	getAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsGetStatus200Schema;
+
+export const configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus200Schema =
+	budgetGroupsSchema;
+
+export const configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchResponseSchema =
+	configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus200Schema;
+
+export const configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchErrorSchema =
+	configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchStatus422Schema;
+
+export const configureAppGroupBudgetGroupsManagementV1AppGroupBudgetGroupsPatchBodySchema =
+	budgetGroupsUpdateSchema;
+
+export const getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetStatus200Schema =
+	budgetGroupsSchema;
+
+export const getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetResponseSchema =
+	getAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsGetStatus200Schema;
+
+export const configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus200Schema =
+	budgetGroupsSchema;
+
+export const configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchResponseSchema =
+	configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus200Schema;
+
+export const configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchErrorSchema =
+	configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchStatus422Schema;
+
+export const configureAppCustomerMemberBudgetGroupsManagementV1AppCustomerMemberBudgetGroupsPatchBodySchema =
+	budgetGroupsUpdateSchema;
 
 export const getCustomerPortalLimitsManagementV1CustomerPortalLimitsGetStatus200Schema =
 	customerPortalLimitsSchema;
@@ -29872,6 +31600,24 @@ export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrga
 export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryApiKeySchema =
 	z.union([z.string(), z.null().nullable()]).optional();
 
+/**
+ * One app ID within the selected customer scope
+ */
+export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryAppIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("One app ID within the selected customer scope");
+
+/**
+ * Group attributed when the request ran, including apps since moved
+ */
+export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryAppGroupIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Group attributed when the request ran, including apps since moved");
+
 export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetStatus200Schema =
 	spendAnalyticsPaginatedResponseSchema;
 
@@ -29898,6 +31644,10 @@ export const customerOrganizationDailyActivityAggregatedManagementV1CustomerOrga
 			customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryModelSchema,
 		api_key:
 			customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryApiKeySchema,
+		app_id:
+			customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryAppIdSchema,
+		app_group_id:
+			customerOrganizationDailyActivityAggregatedManagementV1CustomerOrganizationsDailyActivityAggregatedGetQueryAppGroupIdSchema,
 	});
 
 export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryCustomerOrgIdsSchema =
@@ -29923,6 +31673,24 @@ export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsD
 
 export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryExcludeCustomerOrgIdsSchema =
 	z.union([z.string(), z.null().nullable()]).optional();
+
+/**
+ * One app ID within the selected customer scope
+ */
+export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryAppIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("One app ID within the selected customer scope");
+
+/**
+ * Group attributed when the request ran, including apps since moved
+ */
+export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryAppGroupIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Group attributed when the request ran, including apps since moved");
 
 export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetStatus200Schema =
 	spendAnalyticsPaginatedResponseSchema;
@@ -29953,6 +31721,10 @@ export const customerOrganizationDailyActivityManagementV1CustomerOrganizationsD
 			customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryPageSizeSchema,
 		exclude_customer_org_ids:
 			customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryExcludeCustomerOrgIdsSchema,
+		app_id:
+			customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryAppIdSchema,
+		app_group_id:
+			customerOrganizationDailyActivityManagementV1CustomerOrganizationsDailyActivityGetQueryAppGroupIdSchema,
 	});
 
 export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryCustomerTeamIdsSchema =
@@ -29983,6 +31755,23 @@ export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQ
 export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryExcludeCustomerTeamIdsSchema =
 	z.union([z.string(), z.null().nullable()]).optional();
 
+/**
+ * One app ID within the selected customer scope
+ */
+export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryAppIdSchema = z
+	.union([z.string().min(1), z.null().nullable()])
+	.optional()
+	.describe("One app ID within the selected customer scope");
+
+/**
+ * Group attributed when the request ran, including apps since moved
+ */
+export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryAppGroupIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Group attributed when the request ran, including apps since moved");
+
 export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetStatus200Schema =
 	spendAnalyticsPaginatedResponseSchema;
 
@@ -30009,6 +31798,9 @@ export const customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQ
 			customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryPageSizeSchema,
 		exclude_customer_team_ids:
 			customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryExcludeCustomerTeamIdsSchema,
+		app_id: customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryAppIdSchema,
+		app_group_id:
+			customerTeamDailyActivityManagementV1CustomerTeamsDailyActivityGetQueryAppGroupIdSchema,
 	});
 
 export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryCustomerMemberIdsSchema =
@@ -30034,6 +31826,24 @@ export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivity
 
 export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryExcludeCustomerMemberIdsSchema =
 	z.union([z.string(), z.null().nullable()]).optional();
+
+/**
+ * One app ID within the selected customer scope
+ */
+export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryAppIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("One app ID within the selected customer scope");
+
+/**
+ * Group attributed when the request ran, including apps since moved
+ */
+export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryAppGroupIdSchema =
+	z
+		.union([z.string().min(1), z.null().nullable()])
+		.optional()
+		.describe("Group attributed when the request ran, including apps since moved");
 
 export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetStatus200Schema =
 	spendAnalyticsPaginatedResponseSchema;
@@ -30063,6 +31873,9 @@ export const customerMemberDailyActivityManagementV1CustomerMembersDailyActivity
 			customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryPageSizeSchema,
 		exclude_customer_member_ids:
 			customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryExcludeCustomerMemberIdsSchema,
+		app_id: customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryAppIdSchema,
+		app_group_id:
+			customerMemberDailyActivityManagementV1CustomerMembersDailyActivityGetQueryAppGroupIdSchema,
 	});
 
 /**
@@ -30195,6 +32008,24 @@ export const listSpendLogUsersManagementV1SpendLogsUsersGetQuerySchema = z.objec
 	q: listSpendLogUsersManagementV1SpendLogsUsersGetQueryQSchema,
 	page: listSpendLogUsersManagementV1SpendLogsUsersGetQueryPageSchema,
 	page_size: listSpendLogUsersManagementV1SpendLogsUsersGetQueryPageSizeSchema,
+});
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetPathTeamIdSchema = z.string();
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetStatus200Schema =
+	listResponseTeamMemberListItemSchema;
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetResponseSchema =
+	listTeamMembersManagementV1TeamsTeamIdMembersGetStatus200Schema;
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetErrorSchema =
+	listTeamMembersManagementV1TeamsTeamIdMembersGetStatus422Schema;
+
+export const listTeamMembersManagementV1TeamsTeamIdMembersGetPathSchema = z.object({
+	team_id: listTeamMembersManagementV1TeamsTeamIdMembersGetPathTeamIdSchema,
 });
 
 export const bulkDeleteTeamMembersActionManagementV1TeamsTeamIdMembersBulkDeletePostPathTeamIdSchema =
@@ -30870,12 +32701,12 @@ export const uiViewSpendLogsSpendLogsV2GetQueryModelGroupSchema = z
 	.describe("Filter logs by model group");
 
 /**
- * Filter logs by key alias
+ * Filter logs by exact key alias match
  */
 export const uiViewSpendLogsSpendLogsV2GetQueryKeyAliasSchema = z
 	.union([z.string(), z.null().nullable()])
 	.optional()
-	.describe("Filter logs by key alias");
+	.describe("Filter logs by exact key alias match");
 
 /**
  * Filter logs by end user
@@ -31431,6 +33262,17 @@ export const latestReleaseInfoGetLatestReleaseInfoGetResponseSchema = z.union([
 
 export const latestReleaseInfoGetLatestReleaseInfoGetErrorSchema =
 	latestReleaseInfoGetLatestReleaseInfoGetStatus502Schema;
+
+export const referenceExchangeRatesGetReferenceExchangeRatesGetStatus200Schema =
+	referenceExchangeRatesSchema;
+
+export const referenceExchangeRatesGetReferenceExchangeRatesGetStatus503Schema = z.unknown();
+
+export const referenceExchangeRatesGetReferenceExchangeRatesGetResponseSchema =
+	referenceExchangeRatesGetReferenceExchangeRatesGetStatus200Schema;
+
+export const referenceExchangeRatesGetReferenceExchangeRatesGetErrorSchema =
+	referenceExchangeRatesGetReferenceExchangeRatesGetStatus503Schema;
 
 export const getTeamCallbacksTeamTeamIdCallbackGetPathTeamIdSchema = z.string();
 
@@ -32087,6 +33929,47 @@ export const startShadowEvalAutoRouterShadowEvalStartPostBodySchema =
 		"Start duplicating one or more targets' traffic for blind comparison against an auto-router.\n\nA target is a virtual key, a team, or a user; each becomes its own leg with its own\nbudget and stop state. Team and user targets match on the identity every request\ncarries after auth (user_api_key_team_id / user_api_key_user_id), so they cover\nJWT-authenticated traffic, which presents no virtual key at all.",
 	);
 
+export const startShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus201Schema =
+	shadowEvalRubricJobResponseSchema.describe(
+		"A rubric shadow eval job: the regular job view plus the rubric it grades against.",
+	);
+
+export const startShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const startShadowEvalRubricAutoRouterShadowEvalRubricStartPostResponseSchema =
+	startShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus201Schema;
+
+export const startShadowEvalRubricAutoRouterShadowEvalRubricStartPostErrorSchema =
+	startShadowEvalRubricAutoRouterShadowEvalRubricStartPostStatus422Schema;
+
+export const startShadowEvalRubricAutoRouterShadowEvalRubricStartPostBodySchema =
+	startShadowEvalRubricRequestSchema.describe(
+		"A shadow eval whose judge also grades each response from 1 to 5 against an operator rubric.",
+	);
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPathJobIdSchema =
+	z.string();
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus200Schema =
+	shadowEvalRubricResultResponseSchema.describe(
+		"A rubric job's grades so far. Error attempts are excluded, like the job's preference results.",
+	);
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetResponseSchema =
+	getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus200Schema;
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetErrorSchema =
+	getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetStatus422Schema;
+
+export const getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPathSchema =
+	z.object({
+		job_id: getShadowEvalRubricResultsAutoRouterShadowEvalJobIdRubricResultsGetPathJobIdSchema,
+	});
+
 /**
  * Kind of target to filter on; requires target_id
  */
@@ -32575,10 +34458,9 @@ export const deleteMemoryV1MemoryKeyDeletePathSchema = z.object({
 	key: deleteMemoryV1MemoryKeyDeletePathKeySchema,
 });
 
-export const serviceConnectionLensServiceGetStatus200Schema = serviceConnectionSchema;
+export const lensServiceLensServiceGetStatus200Schema = serviceConnectionSchema;
 
-export const serviceConnectionLensServiceGetResponseSchema =
-	serviceConnectionLensServiceGetStatus200Schema;
+export const lensServiceLensServiceGetResponseSchema = lensServiceLensServiceGetStatus200Schema;
 
 export const lensRequestLensPathGetPathPathSchema = z.string();
 
@@ -33194,7 +35076,8 @@ export const listAlertsAlertsGetQueryCursorSchema = z
  */
 export const listAlertsAlertsGetQueryTypeSchema = z
 	.union([
-		z.enum(["spend", "traffic", "latency", "reliability", "model_deprecation"]),
+		z.enum(["spend", "traffic", "latency", "reliability"]),
+		z.enum(["model_deprecation", "prompt_cache"]),
 		z.enum(["performance"]),
 		z.null().nullable(),
 	])
@@ -33216,6 +35099,16 @@ export const listAlertsAlertsGetQuerySchema = z.object({
 	type: listAlertsAlertsGetQueryTypeSchema,
 });
 
+export const updateOpenAlertsAlertsPatchStatus200Schema = alertBulkResultSchema;
+
+export const updateOpenAlertsAlertsPatchStatus422Schema = HTTPValidationErrorSchema;
+
+export const updateOpenAlertsAlertsPatchResponseSchema = updateOpenAlertsAlertsPatchStatus200Schema;
+
+export const updateOpenAlertsAlertsPatchErrorSchema = updateOpenAlertsAlertsPatchStatus422Schema;
+
+export const updateOpenAlertsAlertsPatchBodySchema = alertBulkUpdateSchema;
+
 export const getMonitoringAlertsMonitoringGetStatus200Schema = alertMonitoringSchema;
 
 export const getMonitoringAlertsMonitoringGetResponseSchema =
@@ -33234,6 +35127,7 @@ export const updateMonitoringAlertsMonitoringPatchErrorSchema =
 export const updateMonitoringAlertsMonitoringPatchBodySchema = z.union([
 	alertMonitoringUpdateSchema,
 	modelDeprecationMonitoringUpdateSchema,
+	alertThresholdsUpdateSchema,
 ]);
 
 /**
@@ -39328,26 +41222,61 @@ export const decisionsDecisionsPostBodySchema = z.looseObject({
 						z.array(
 							z.discriminatedUnion("type", [
 								z.strictObject({
+									prompt_cache_breakpoint: z
+										.union([
+											z.looseObject({
+												mode: z.enum(["explicit"]),
+												ttl: z.union([z.string(), z.null().nullable()]).optional(),
+											}),
+											z.null().nullable(),
+										])
+										.optional(),
 									text: z.string(),
 									type: z.enum(["input_text"]),
 								}),
 								z.strictObject({
 									detail: z.union([z.string(), z.null().nullable()]).optional(),
 									image_url: z.string(),
+									prompt_cache_breakpoint: z
+										.union([
+											z.looseObject({
+												mode: z.enum(["explicit"]),
+												ttl: z.union([z.string(), z.null().nullable()]).optional(),
+											}),
+											z.null().nullable(),
+										])
+										.optional(),
 									type: z.enum(["input_image"]),
+								}),
+								z.strictObject({
+									data: z.union([z.looseObject({}), z.array(z.looseObject({}))]),
+									type: z.enum(["input_json"]),
 								}),
 							]),
 						),
 					]),
-					role: z.enum(["user"]).optional().default("user"),
+					role: z.enum(["user", "developer", "system"]).optional().default("user"),
 					type: z.enum(["message"]).optional().default("message"),
 				}),
 			),
 		])
 		.describe(
-			"The text being judged, or user messages whose content mixes input_text and input_image parts",
+			"The text being judged, or user, developer, and system messages. Developer and system messages are input text. User messages can mix input text, images, and JSON.",
 		),
 	model: z.string().describe("A decision model from the proxy model_list"),
+	prompt_cache_key: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Partitions prompt-cache reuse. Sent to OpenAI and dropped for other providers"),
+	prompt_cache_options: z
+		.union([
+			z.looseObject({
+				mode: z.union([z.string(), z.null().nullable()]).optional(),
+				ttl: z.union([z.string(), z.null().nullable()]).optional(),
+			}),
+			z.null().nullable(),
+		])
+		.optional(),
 	questions: z
 		.array(
 			z.discriminatedUnion("type", [
@@ -39790,26 +41719,61 @@ export const decisionsV1DecisionsPostBodySchema = z.looseObject({
 						z.array(
 							z.discriminatedUnion("type", [
 								z.strictObject({
+									prompt_cache_breakpoint: z
+										.union([
+											z.looseObject({
+												mode: z.enum(["explicit"]),
+												ttl: z.union([z.string(), z.null().nullable()]).optional(),
+											}),
+											z.null().nullable(),
+										])
+										.optional(),
 									text: z.string(),
 									type: z.enum(["input_text"]),
 								}),
 								z.strictObject({
 									detail: z.union([z.string(), z.null().nullable()]).optional(),
 									image_url: z.string(),
+									prompt_cache_breakpoint: z
+										.union([
+											z.looseObject({
+												mode: z.enum(["explicit"]),
+												ttl: z.union([z.string(), z.null().nullable()]).optional(),
+											}),
+											z.null().nullable(),
+										])
+										.optional(),
 									type: z.enum(["input_image"]),
+								}),
+								z.strictObject({
+									data: z.union([z.looseObject({}), z.array(z.looseObject({}))]),
+									type: z.enum(["input_json"]),
 								}),
 							]),
 						),
 					]),
-					role: z.enum(["user"]).optional().default("user"),
+					role: z.enum(["user", "developer", "system"]).optional().default("user"),
 					type: z.enum(["message"]).optional().default("message"),
 				}),
 			),
 		])
 		.describe(
-			"The text being judged, or user messages whose content mixes input_text and input_image parts",
+			"The text being judged, or user, developer, and system messages. Developer and system messages are input text. User messages can mix input text, images, and JSON.",
 		),
 	model: z.string().describe("A decision model from the proxy model_list"),
+	prompt_cache_key: z
+		.union([z.string(), z.null().nullable()])
+		.optional()
+		.describe("Partitions prompt-cache reuse. Sent to OpenAI and dropped for other providers"),
+	prompt_cache_options: z
+		.union([
+			z.looseObject({
+				mode: z.union([z.string(), z.null().nullable()]).optional(),
+				ttl: z.union([z.string(), z.null().nullable()]).optional(),
+			}),
+			z.null().nullable(),
+		])
+		.optional(),
 	questions: z
 		.array(
 			z.discriminatedUnion("type", [
@@ -40254,6 +42218,11 @@ export const listSkillsSkillHubSkillsGetQuerySortOrderSchema = z
 	.optional()
 	.default("asc");
 
+export const listSkillsSkillHubSkillsGetQueryEnabledOnlySchema = z
+	.boolean()
+	.optional()
+	.default(false);
+
 export const listSkillsSkillHubSkillsGetStatus200Schema = skillHubListSchema;
 
 export const listSkillsSkillHubSkillsGetStatus422Schema = HTTPValidationErrorSchema;
@@ -40270,6 +42239,7 @@ export const listSkillsSkillHubSkillsGetQuerySchema = z.object({
 	security_scan_passed: listSkillsSkillHubSkillsGetQuerySecurityScanPassedSchema,
 	sort_by: listSkillsSkillHubSkillsGetQuerySortBySchema,
 	sort_order: listSkillsSkillHubSkillsGetQuerySortOrderSchema,
+	enabled_only: listSkillsSkillHubSkillsGetQueryEnabledOnlySchema,
 });
 
 export const importSkillSkillHubSkillsImportPostStatus200Schema = z.union([
@@ -40285,7 +42255,10 @@ export const importSkillSkillHubSkillsImportPostResponseSchema =
 export const importSkillSkillHubSkillsImportPostErrorSchema =
 	importSkillSkillHubSkillsImportPostStatus422Schema;
 
-export const importSkillSkillHubSkillsImportPostBodySchema = importSkillRequestSchema;
+export const importSkillSkillHubSkillsImportPostBodySchema = z.union([
+	skillHubRegistrationSchema,
+	importSkillRequestSchema,
+]);
 
 export const uploadSkillSkillHubSkillsUploadPostStatus200Schema = z.union([
 	skillHubSkillSchema,
@@ -40334,7 +42307,7 @@ export const replaceSkillMetadataSkillHubSkillsNamePutResponseSchema =
 export const replaceSkillMetadataSkillHubSkillsNamePutErrorSchema =
 	replaceSkillMetadataSkillHubSkillsNamePutStatus422Schema;
 
-export const replaceSkillMetadataSkillHubSkillsNamePutBodySchema = skillHubMetadataSchema;
+export const replaceSkillMetadataSkillHubSkillsNamePutBodySchema = skillHubUpdateSchema;
 
 export const replaceSkillMetadataSkillHubSkillsNamePutPathSchema = z.object({
 	name: replaceSkillMetadataSkillHubSkillsNamePutPathNameSchema,
@@ -40394,6 +42367,23 @@ export const skillContentSkillHubSkillsNameContentGetErrorSchema =
 
 export const skillContentSkillHubSkillsNameContentGetPathSchema = z.object({
 	name: skillContentSkillHubSkillsNameContentGetPathNameSchema,
+});
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPathNameSchema = z.string();
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus200Schema = z.string();
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422Schema =
+	HTTPValidationErrorSchema;
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetResponseSchema =
+	exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus200Schema;
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetErrorSchema =
+	exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetStatus422Schema;
+
+export const exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPathSchema = z.object({
+	name: exportSkillDownloadsSkillHubSkillsNameDownloadsExportGetPathNameSchema,
 });
 
 export const publishSkillSkillHubSkillsNamePublishPostPathNameSchema = z.string();
