@@ -6014,6 +6014,14 @@ export const restoreSiteDeployPathSchema = z.object({
 
 export const listSiteBuildsPathSiteIdSchema = z.string();
 
+/**
+ * Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)
+ */
+export const listSiteBuildsQueryShaSchema = z
+	.string()
+	.optional()
+	.describe("Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)");
+
 export const listSiteBuildsQueryPageSchema = z.int32().optional();
 
 export const listSiteBuildsQueryPerPageSchema = z.int32().optional();
@@ -6043,6 +6051,7 @@ export const listSiteBuildsPathSchema = z.object({
 });
 
 export const listSiteBuildsQuerySchema = z.object({
+	sha: listSiteBuildsQueryShaSchema,
 	page: listSiteBuildsQueryPageSchema,
 	per_page: listSiteBuildsQueryPerPageSchema,
 });
