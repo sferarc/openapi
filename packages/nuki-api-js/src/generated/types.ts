@@ -1388,8 +1388,8 @@ export type Restlet = {
 	owner?: string | undefined;
 	started?: boolean | undefined;
 	logger?: Logger | undefined;
-	stopped?: boolean | undefined;
 	application?: Application | undefined;
+	stopped?: boolean | undefined;
 };
 
 export type Parameter = {
@@ -1450,6 +1450,57 @@ export type ConverterService = {
 	stopped?: boolean | undefined;
 };
 
+export type Protocol = {
+	confidential?: boolean | undefined;
+	/**
+	 * @description
+	 * Format: `int32`
+	 */
+	defaultPort?: number | undefined;
+	description?: string | undefined;
+	name?: string | undefined;
+	schemeName?: string | undefined;
+	technicalName?: string | undefined;
+	version?: string | undefined;
+};
+
+export type Reference = {
+	baseRef?: Reference | undefined;
+	absolute?: boolean | undefined;
+	scheme?: string | undefined;
+	opaque?: boolean | undefined;
+	authority?: string | undefined;
+	relative?: boolean | undefined;
+	query?: string | undefined;
+	path?: string | undefined;
+	userInfo?: string | undefined;
+	schemeSpecificPart?: string | undefined;
+	fragment?: string | undefined;
+	extensions?: string | undefined;
+	matrix?: string | undefined;
+	matrixAsForm?: Parameter[] | undefined;
+	queryAsForm?: Parameter[] | undefined;
+	extensionsAsArray?: string[] | undefined;
+	hierarchicalPart?: string | undefined;
+	hostDomain?: string | undefined;
+	hostIdentifier?: string | undefined;
+	/**
+	 * @description
+	 * Format: `int32`
+	 */
+	hostPort?: number | undefined;
+	lastSegment?: string | undefined;
+	parentRef?: Reference | undefined;
+	relativePart?: string | undefined;
+	relativeRef?: Reference | undefined;
+	remainingPart?: string | undefined;
+	schemeProtocol?: Protocol | undefined;
+	segments?: string[] | undefined;
+	targetRef?: Reference | undefined;
+	hierarchical?: boolean | undefined;
+	identifier?: string | undefined;
+};
+
 export type Metadata = {
 	description?: string | undefined;
 	name?: string | undefined;
@@ -1494,70 +1545,12 @@ export type MetadataService = {
 	defaultEncoding?: Encoding | undefined;
 	defaultLanguage?: Language | undefined;
 	defaultMediaType?: MediaType | undefined;
-	allEncodingExtensionNames?: string[] | undefined;
 	allCharacterSetExtensionNames?: string[] | undefined;
+	allEncodingExtensionNames?: string[] | undefined;
 	allExtensionNames?: string[] | undefined;
 	allLanguageExtensionNames?: string[] | undefined;
 	allMediaTypeExtensionNames?: string[] | undefined;
 	stopped?: boolean | undefined;
-};
-
-export type RangeService = {
-	context?: Context | undefined;
-	enabled?: boolean | undefined;
-	started?: boolean | undefined;
-	stopped?: boolean | undefined;
-};
-
-export type Protocol = {
-	confidential?: boolean | undefined;
-	/**
-	 * @description
-	 * Format: `int32`
-	 */
-	defaultPort?: number | undefined;
-	description?: string | undefined;
-	name?: string | undefined;
-	schemeName?: string | undefined;
-	technicalName?: string | undefined;
-	version?: string | undefined;
-};
-
-export type Reference = {
-	baseRef?: Reference | undefined;
-	absolute?: boolean | undefined;
-	scheme?: string | undefined;
-	opaque?: boolean | undefined;
-	authority?: string | undefined;
-	relative?: boolean | undefined;
-	query?: string | undefined;
-	path?: string | undefined;
-	userInfo?: string | undefined;
-	schemeSpecificPart?: string | undefined;
-	fragment?: string | undefined;
-	extensions?: string | undefined;
-	identifier?: string | undefined;
-	extensionsAsArray?: string[] | undefined;
-	hierarchicalPart?: string | undefined;
-	hostDomain?: string | undefined;
-	hostIdentifier?: string | undefined;
-	/**
-	 * @description
-	 * Format: `int32`
-	 */
-	hostPort?: number | undefined;
-	lastSegment?: string | undefined;
-	parentRef?: Reference | undefined;
-	relativePart?: string | undefined;
-	relativeRef?: Reference | undefined;
-	remainingPart?: string | undefined;
-	schemeProtocol?: Protocol | undefined;
-	segments?: string[] | undefined;
-	targetRef?: Reference | undefined;
-	hierarchical?: boolean | undefined;
-	matrix?: string | undefined;
-	matrixAsForm?: Parameter[] | undefined;
-	queryAsForm?: Parameter[] | undefined;
 };
 
 export type StatusService = {
@@ -1570,6 +1563,13 @@ export type StatusService = {
 	homeRef?: Reference | undefined;
 	metadataService?: MetadataService | undefined;
 	overwriting?: boolean | undefined;
+	stopped?: boolean | undefined;
+};
+
+export type RangeService = {
+	context?: Context | undefined;
+	enabled?: boolean | undefined;
+	started?: boolean | undefined;
 	stopped?: boolean | undefined;
 };
 
@@ -1650,19 +1650,19 @@ export type Application = {
 	outboundRoot?: Restlet | undefined;
 	roles?: Role[] | undefined;
 	services?: Service[] | undefined;
-	connegService?: ConnegService | undefined;
-	converterService?: ConverterService | undefined;
-	metadataService?: MetadataService | undefined;
-	rangeService?: RangeService | undefined;
 	statusService?: StatusService | undefined;
+	connegService?: ConnegService | undefined;
+	metadataService?: MetadataService | undefined;
+	converterService?: ConverterService | undefined;
+	rangeService?: RangeService | undefined;
 	taskService?: TaskService | undefined;
 	tunnelService?: TunnelService | undefined;
 	connectorService?: ConnectorService | undefined;
 	decoderService?: DecoderService | undefined;
 	encoderService?: EncoderService | undefined;
 	logger?: Logger | undefined;
-	stopped?: boolean | undefined;
 	application?: Application | undefined;
+	stopped?: boolean | undefined;
 };
 
 export type AuthenticationInfo = {
@@ -1859,10 +1859,10 @@ export type ClientInfo = {
 	principals?: Principal[] | undefined;
 	roles?: Role[] | undefined;
 	user?: User | undefined;
+	upstreamAddress?: string | undefined;
 	agentName?: string | undefined;
 	agentVersion?: string | undefined;
 	mainAgentProduct?: Product | undefined;
-	upstreamAddress?: string | undefined;
 };
 
 export type Company = {
@@ -2481,13 +2481,13 @@ export type Status = {
 	uri?: string | undefined;
 	error?: boolean | undefined;
 	success?: boolean | undefined;
+	serverError?: boolean | undefined;
+	connectorError?: boolean | undefined;
+	clientError?: boolean | undefined;
 	globalError?: boolean | undefined;
 	informational?: boolean | undefined;
 	redirection?: boolean | undefined;
 	recoverableError?: boolean | undefined;
-	serverError?: boolean | undefined;
-	connectorError?: boolean | undefined;
-	clientError?: boolean | undefined;
 };
 
 export type Warning = {
@@ -2540,13 +2540,13 @@ export type Request = {
 	referrerRef?: Reference | undefined;
 	resourceRef?: Reference | undefined;
 	rootRef?: Reference | undefined;
+	confidential?: boolean | undefined;
 	asynchronous?: boolean | undefined;
 	entityAvailable?: boolean | undefined;
 	expectingResponse?: boolean | undefined;
 	synchronous?: boolean | undefined;
-	confidential?: boolean | undefined;
-	headers?: Header[] | undefined;
 	entityAsText?: string | undefined;
+	headers?: Header[] | undefined;
 };
 
 export type ReservationAccessTimesUpdate = {
@@ -2641,11 +2641,11 @@ export type Response = {
 	serverInfo?: ServerInfo | undefined;
 	status?: Status | undefined;
 	final?: boolean | undefined;
-	provisional?: boolean | undefined;
 	confidential?: boolean | undefined;
-	headers?: Header[] | undefined;
+	provisional?: boolean | undefined;
 	entityAvailable?: boolean | undefined;
 	entityAsText?: string | undefined;
+	headers?: Header[] | undefined;
 };
 
 export const shsSubscriptionTypeEnum = {
