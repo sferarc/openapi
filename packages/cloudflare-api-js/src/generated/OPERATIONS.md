@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3967 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3976 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -4598,12 +4598,38 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3967 operatio
 | `client.api.ppcConfig.payPerCrawlPatchConfig` | `PATCH /zones/{zoneId}/pay-per-crawl/configuration` | Changes pay-per-crawl config for a zone |
 | `client.api.ppcConfig.payPerCrawlCreateConfig` | `POST /zones/{zoneId}/pay-per-crawl/configuration` | Creates pay-per-crawl config for a zone |
 
-## ppuAgreements
+## ppuConfiguration
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.ppuAgreements.payPerCrawlListPPUAgreements` | `GET /accounts/{accountId}/pay-per-use/agreements` | List pay-per-use agreements |
-| `client.api.ppuAgreements.payPerCrawlPostPPUAgreement` | `POST /accounts/{accountId}/pay-per-use/agreements` | Propose a pay-per-use agreement |
+| `client.api.ppuConfiguration.payPerCrawlGetPPUBuyerConfiguration` | `GET /accounts/{accountId}/pay-per-use/buyer/configuration` | Get pay-per-use operator configuration |
+| `client.api.ppuConfiguration.payPerCrawlPatchPPUBuyerConfiguration` | `PATCH /accounts/{accountId}/pay-per-use/buyer/configuration` | Update pay-per-use operator configuration |
+| `client.api.ppuConfiguration.payPerCrawlPutPPUBuyerConfiguration` | `PUT /accounts/{accountId}/pay-per-use/buyer/configuration` | Set pay-per-use operator configuration |
+| `client.api.ppuConfiguration.payPerCrawlGetPPUPublisherConfiguration` | `GET /accounts/{accountId}/pay-per-use/publisher/configuration` | Get pay-per-use publisher configuration |
+| `client.api.ppuConfiguration.payPerCrawlSetPPUZonesCanBeEnabled` | `PATCH /accounts/{accountId}/pay-per-use/zones_can_be_enabled` | Set pay-per-use zone eligibility |
+| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneCanBeEnabled` | `GET /zones/{zoneId}/pay-per-use/can_be_enabled` | Get pay-per-use zone eligibility |
+| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneConfiguration` | `GET /zones/{zoneId}/pay-per-use/configuration` | Get pay-per-use zone configuration |
+| `client.api.ppuConfiguration.payPerCrawlPatchPPUZoneConfiguration` | `PATCH /zones/{zoneId}/pay-per-use/configuration` | Update pay-per-use zone configuration |
+
+## ppuUsageStats
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuUsageStats.payPerCrawlGetPPUBuyerUsageStats` | `GET /accounts/{accountId}/pay-per-use/buyer/usage-stats` | Get pay-per-use usage statistics for a buyer |
+| `client.api.ppuUsageStats.payPerCrawlGetPPUPublisherUsageStats` | `GET /accounts/{accountId}/pay-per-use/publisher/usage-stats` | Get pay-per-use usage statistics for a publisher |
+| `client.api.ppuUsageStats.payPerCrawlGetPPUUsageStats` | `GET /accounts/{accountId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
+| `client.api.ppuUsageStats.payPerCrawlGetPPUZoneUsageStats` | `GET /zones/{zoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics for a zone |
+| `client.api.ppuUsageStats.generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats` | `GET /{accountOrZone}/{accountOrZoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
+
+## ppuDeals
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuDeals.payPerCrawlListPPUDeals` | `GET /accounts/{accountId}/pay-per-use/deals` | List pay-per-use deals |
+| `client.api.ppuDeals.payPerCrawlPostPPUDeal` | `POST /accounts/{accountId}/pay-per-use/deals` | Propose a pay-per-use deal |
+| `client.api.ppuDeals.payPerCrawlGetPPUDeal` | `GET /accounts/{accountId}/pay-per-use/deals/{dealId}` | Get a pay-per-use deal |
+| `client.api.ppuDeals.payPerCrawlPostPPUDealAction` | `POST /accounts/{accountId}/pay-per-use/deals/{dealId}` | Act on a pay-per-use deal |
+| `client.api.ppuDeals.payPerCrawlListPPUPublisherCatalog` | `GET /accounts/{accountId}/pay-per-use/publishers` | List the pay-per-use publisher catalog |
 
 ## ppuEnabledDomains
 
@@ -4617,41 +4643,29 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3967 operatio
 | --- | --- | --- |
 | `client.api.ppuEnabledPublishers.payPerUseListEnabledPublishers` | `GET /accounts/{accountId}/pay-per-use/enabled-publishers` | List enabled Pay Per Use publishers |
 
-## ppuConfiguration
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.ppuConfiguration.payPerCrawlGetPPUOperatorConfiguration` | `GET /accounts/{accountId}/pay-per-use/operator/configuration` | Get pay-per-use operator configuration |
-| `client.api.ppuConfiguration.payPerCrawlPatchPPUOperatorConfiguration` | `PATCH /accounts/{accountId}/pay-per-use/operator/configuration` | Update pay-per-use operator configuration |
-| `client.api.ppuConfiguration.payPerCrawlPutPPUOperatorConfiguration` | `PUT /accounts/{accountId}/pay-per-use/operator/configuration` | Set pay-per-use operator configuration |
-| `client.api.ppuConfiguration.payPerCrawlSetPPUZonesCanBeEnabled` | `PATCH /accounts/{accountId}/pay-per-use/zones_can_be_enabled` | Set pay-per-use zone eligibility |
-| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneCanBeEnabled` | `GET /zones/{zoneId}/pay-per-use/can_be_enabled` | Get pay-per-use zone eligibility |
-| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneConfiguration` | `GET /zones/{zoneId}/pay-per-use/configuration` | Get pay-per-use zone configuration |
-| `client.api.ppuConfiguration.payPerCrawlPatchPPUZoneConfiguration` | `PATCH /zones/{zoneId}/pay-per-use/configuration` | Update pay-per-use zone configuration |
-
 ## ppuPricing
 
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.ppuPricing.payPerCrawlListPPUProposals` | `GET /accounts/{accountId}/pay-per-use/proposals` | List pay-per-use price proposals |
 | `client.api.ppuPricing.payPerCrawlPostPPUProposalDecision` | `POST /accounts/{accountId}/pay-per-use/proposals` | Decide a pay-per-use price proposal |
+| `client.api.ppuPricing.payPerCrawlGetPPUPublisherSuggestedPricing` | `GET /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Get pay-per-use publisher suggested pricing |
+| `client.api.ppuPricing.payPerCrawlPutPPUPublisherSuggestedPricing` | `PUT /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Replace pay-per-use publisher suggested pricing |
 | `client.api.ppuPricing.payPerCrawlListPPUOperators` | `GET /zones/{zoneId}/pay-per-use/operators` | List pay-per-use operators |
 | `client.api.ppuPricing.payPerCrawlDeletePPUPublisherPrice` | `DELETE /zones/{zoneId}/pay-per-use/operators/{operatorId}/price` | Opt out of a pay-per-use operator price |
 | `client.api.ppuPricing.payPerCrawlPostPPUPublisherPriceAction` | `POST /zones/{zoneId}/pay-per-use/operators/{operatorId}/price` | Set a pay-per-use operator price |
+
+## ppuBilling
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuBilling.payPerCrawlGetPPUPublisherBalance` | `GET /accounts/{accountId}/pay-per-use/publisher/balance` | Get a pay-per-use publisher balance |
 
 ## ppuUsageReports
 
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.ppuUsageReports.payPerUseSubmitUsageReport` | `POST /accounts/{accountId}/pay-per-use/usage-reports` | Submit a participant usage report |
-
-## ppuUsageStats
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.ppuUsageStats.payPerCrawlGetPPUUsageStats` | `GET /accounts/{accountId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
-| `client.api.ppuUsageStats.payPerCrawlGetPPUZoneUsageStats` | `GET /zones/{zoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics for a zone |
-| `client.api.ppuUsageStats.generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats` | `GET /{accountOrZone}/{accountOrZoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
 
 ## accountPaymentMethods
 

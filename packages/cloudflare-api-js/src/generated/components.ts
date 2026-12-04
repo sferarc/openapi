@@ -5805,6 +5805,7 @@ import type {
 	EmailSendingAccountSendBuilderStatus409,
 	EmailSendingAccountSendBuilderStatus429,
 	EmailSendingAccountSendBuilderStatus500,
+	EmailSendingAccountSendBuilderStatus503,
 	EmailSendingAccountSendRawMessageBody,
 	EmailSendingAccountSendRawMessagePath,
 	EmailSendingAccountSendRawMessageResponse,
@@ -5813,6 +5814,7 @@ import type {
 	EmailSendingAccountSendRawMessageStatus409,
 	EmailSendingAccountSendRawMessageStatus429,
 	EmailSendingAccountSendRawMessageStatus500,
+	EmailSendingAccountSendRawMessageStatus503,
 	EmailSendingGetEmailMessagePath,
 	EmailSendingGetEmailMessageResponse,
 	EmailSendingGetEmailMessageStatus404,
@@ -10397,10 +10399,43 @@ import type {
 	PayPerCrawlGetConfigPath,
 	PayPerCrawlGetConfigResponse2,
 	PayPerCrawlGetConfigStatus400,
-	PayPerCrawlGetPPUOperatorConfigurationPath,
-	PayPerCrawlGetPPUOperatorConfigurationResponse,
-	PayPerCrawlGetPPUOperatorConfigurationStatus403,
-	PayPerCrawlGetPPUOperatorConfigurationStatus404,
+	PayPerCrawlGetPPUBuyerConfigurationPath,
+	PayPerCrawlGetPPUBuyerConfigurationResponse,
+	PayPerCrawlGetPPUBuyerConfigurationStatus403,
+	PayPerCrawlGetPPUBuyerConfigurationStatus404,
+	PayPerCrawlGetPPUBuyerUsageStatsPath,
+	PayPerCrawlGetPPUBuyerUsageStatsQuery,
+	PayPerCrawlGetPPUBuyerUsageStatsResponse,
+	PayPerCrawlGetPPUBuyerUsageStatsStatus400,
+	PayPerCrawlGetPPUBuyerUsageStatsStatus403,
+	PayPerCrawlGetPPUBuyerUsageStatsStatus500,
+	PayPerCrawlGetPPUDealPath,
+	PayPerCrawlGetPPUDealResponse,
+	PayPerCrawlGetPPUDealStatus400,
+	PayPerCrawlGetPPUDealStatus403,
+	PayPerCrawlGetPPUDealStatus404,
+	PayPerCrawlGetPPUPublisherBalancePath,
+	PayPerCrawlGetPPUPublisherBalanceQuery,
+	PayPerCrawlGetPPUPublisherBalanceResponse,
+	PayPerCrawlGetPPUPublisherBalanceStatus400,
+	PayPerCrawlGetPPUPublisherBalanceStatus403,
+	PayPerCrawlGetPPUPublisherBalanceStatus500,
+	PayPerCrawlGetPPUPublisherConfigurationPath,
+	PayPerCrawlGetPPUPublisherConfigurationResponse,
+	PayPerCrawlGetPPUPublisherConfigurationStatus403,
+	PayPerCrawlGetPPUPublisherConfigurationStatus404,
+	PayPerCrawlGetPPUPublisherConfigurationStatus500,
+	PayPerCrawlGetPPUPublisherSuggestedPricingPath,
+	PayPerCrawlGetPPUPublisherSuggestedPricingResponse,
+	PayPerCrawlGetPPUPublisherSuggestedPricingStatus403,
+	PayPerCrawlGetPPUPublisherSuggestedPricingStatus404,
+	PayPerCrawlGetPPUPublisherSuggestedPricingStatus500,
+	PayPerCrawlGetPPUPublisherUsageStatsPath,
+	PayPerCrawlGetPPUPublisherUsageStatsQuery,
+	PayPerCrawlGetPPUPublisherUsageStatsResponse,
+	PayPerCrawlGetPPUPublisherUsageStatsStatus400,
+	PayPerCrawlGetPPUPublisherUsageStatsStatus403,
+	PayPerCrawlGetPPUPublisherUsageStatsStatus500,
 	PayPerCrawlGetPPUUsageStatsPath,
 	PayPerCrawlGetPPUUsageStatsQuery,
 	PayPerCrawlGetPPUUsageStatsResponse,
@@ -10436,11 +10471,11 @@ import type {
 	PayPerCrawlListCrawlersPath,
 	PayPerCrawlListCrawlersResponse2,
 	PayPerCrawlListCrawlersStatus400,
-	PayPerCrawlListPPUAgreementsPath,
-	PayPerCrawlListPPUAgreementsQuery,
-	PayPerCrawlListPPUAgreementsResponse,
-	PayPerCrawlListPPUAgreementsStatus400,
-	PayPerCrawlListPPUAgreementsStatus403,
+	PayPerCrawlListPPUDealsPath,
+	PayPerCrawlListPPUDealsQuery,
+	PayPerCrawlListPPUDealsResponse,
+	PayPerCrawlListPPUDealsStatus400,
+	PayPerCrawlListPPUDealsStatus403,
 	PayPerCrawlListPPUOperatorsPath,
 	PayPerCrawlListPPUOperatorsQuery,
 	PayPerCrawlListPPUOperatorsResponse,
@@ -10453,17 +10488,24 @@ import type {
 	PayPerCrawlListPPUProposalsStatus400,
 	PayPerCrawlListPPUProposalsStatus403,
 	PayPerCrawlListPPUProposalsStatus404,
+	PayPerCrawlListPPUPublisherCatalogPath,
+	PayPerCrawlListPPUPublisherCatalogQuery,
+	PayPerCrawlListPPUPublisherCatalogResponse,
+	PayPerCrawlListPPUPublisherCatalogStatus400,
+	PayPerCrawlListPPUPublisherCatalogStatus401,
+	PayPerCrawlListPPUPublisherCatalogStatus403,
+	PayPerCrawlListPPUPublisherCatalogStatus500,
 	PayPerCrawlPatchConfigBody,
 	PayPerCrawlPatchConfigPath,
 	PayPerCrawlPatchConfigResponse,
 	PayPerCrawlPatchConfigStatus400,
-	PayPerCrawlPatchPPUOperatorConfigurationBody,
-	PayPerCrawlPatchPPUOperatorConfigurationPath,
-	PayPerCrawlPatchPPUOperatorConfigurationResponse,
-	PayPerCrawlPatchPPUOperatorConfigurationStatus400,
-	PayPerCrawlPatchPPUOperatorConfigurationStatus403,
-	PayPerCrawlPatchPPUOperatorConfigurationStatus404,
-	PayPerCrawlPatchPPUOperatorConfigurationStatus409,
+	PayPerCrawlPatchPPUBuyerConfigurationBody,
+	PayPerCrawlPatchPPUBuyerConfigurationPath,
+	PayPerCrawlPatchPPUBuyerConfigurationResponse,
+	PayPerCrawlPatchPPUBuyerConfigurationStatus400,
+	PayPerCrawlPatchPPUBuyerConfigurationStatus403,
+	PayPerCrawlPatchPPUBuyerConfigurationStatus404,
+	PayPerCrawlPatchPPUBuyerConfigurationStatus409,
 	PayPerCrawlPatchPPUZoneConfigurationBody,
 	PayPerCrawlPatchPPUZoneConfigurationPath,
 	PayPerCrawlPatchPPUZoneConfigurationResponse,
@@ -10471,13 +10513,20 @@ import type {
 	PayPerCrawlPatchPPUZoneConfigurationStatus403,
 	PayPerCrawlPatchPPUZoneConfigurationStatus404,
 	PayPerCrawlPatchPPUZoneConfigurationStatus409,
-	PayPerCrawlPostPPUAgreementBody,
-	PayPerCrawlPostPPUAgreementPath,
-	PayPerCrawlPostPPUAgreementResponse,
-	PayPerCrawlPostPPUAgreementStatus400,
-	PayPerCrawlPostPPUAgreementStatus403,
-	PayPerCrawlPostPPUAgreementStatus404,
-	PayPerCrawlPostPPUAgreementStatus409,
+	PayPerCrawlPostPPUDealActionBody,
+	PayPerCrawlPostPPUDealActionPath,
+	PayPerCrawlPostPPUDealActionResponse,
+	PayPerCrawlPostPPUDealActionStatus400,
+	PayPerCrawlPostPPUDealActionStatus403,
+	PayPerCrawlPostPPUDealActionStatus404,
+	PayPerCrawlPostPPUDealActionStatus409,
+	PayPerCrawlPostPPUDealBody,
+	PayPerCrawlPostPPUDealPath,
+	PayPerCrawlPostPPUDealResponse,
+	PayPerCrawlPostPPUDealStatus400,
+	PayPerCrawlPostPPUDealStatus403,
+	PayPerCrawlPostPPUDealStatus404,
+	PayPerCrawlPostPPUDealStatus409,
 	PayPerCrawlPostPPUProposalDecisionBody,
 	PayPerCrawlPostPPUProposalDecisionPath,
 	PayPerCrawlPostPPUProposalDecisionResponse,
@@ -10501,12 +10550,19 @@ import type {
 	PayPerCrawlPublisherGetStripeConfigPath,
 	PayPerCrawlPublisherGetStripeConfigResponse,
 	PayPerCrawlPublisherGetStripeConfigStatus400,
-	PayPerCrawlPutPPUOperatorConfigurationBody,
-	PayPerCrawlPutPPUOperatorConfigurationPath,
-	PayPerCrawlPutPPUOperatorConfigurationResponse,
-	PayPerCrawlPutPPUOperatorConfigurationStatus400,
-	PayPerCrawlPutPPUOperatorConfigurationStatus403,
-	PayPerCrawlPutPPUOperatorConfigurationStatus409,
+	PayPerCrawlPutPPUBuyerConfigurationBody,
+	PayPerCrawlPutPPUBuyerConfigurationPath,
+	PayPerCrawlPutPPUBuyerConfigurationResponse,
+	PayPerCrawlPutPPUBuyerConfigurationStatus400,
+	PayPerCrawlPutPPUBuyerConfigurationStatus403,
+	PayPerCrawlPutPPUBuyerConfigurationStatus409,
+	PayPerCrawlPutPPUPublisherSuggestedPricingBody,
+	PayPerCrawlPutPPUPublisherSuggestedPricingPath,
+	PayPerCrawlPutPPUPublisherSuggestedPricingResponse,
+	PayPerCrawlPutPPUPublisherSuggestedPricingStatus400,
+	PayPerCrawlPutPPUPublisherSuggestedPricingStatus403,
+	PayPerCrawlPutPPUPublisherSuggestedPricingStatus404,
+	PayPerCrawlPutPPUPublisherSuggestedPricingStatus500,
 	PayPerCrawlQueryZonesCanBeEnabledBody,
 	PayPerCrawlQueryZonesCanBeEnabledPath,
 	PayPerCrawlQueryZonesCanBeEnabledResponse2,
@@ -87763,6 +87819,7 @@ export async function emailSendingAccountSendBuilder(
 			| EmailSendingAccountSendBuilderStatus409
 			| EmailSendingAccountSendBuilderStatus429
 			| EmailSendingAccountSendBuilderStatus500
+			| EmailSendingAccountSendBuilderStatus503
 		>,
 		EmailSendingAccountSendBuilderBody,
 		Record<string, string>,
@@ -87808,6 +87865,7 @@ export async function emailSendingAccountSendRawMessage(
 			| EmailSendingAccountSendRawMessageStatus409
 			| EmailSendingAccountSendRawMessageStatus429
 			| EmailSendingAccountSendRawMessageStatus500
+			| EmailSendingAccountSendRawMessageStatus503
 		>,
 		EmailSendingAccountSendRawMessageBody,
 		Record<string, string>,
@@ -110225,18 +110283,16 @@ export async function payPerCrawlQueryZonesCanBeEnabled(
 }
 
 /**
- * @summary List pay-per-use agreements
- * @description Lists the requesting buyer's open pay-per-use offers to publishers, newest first.
- * @link /accounts/{accountId}/pay-per-use/agreements
+ * @summary Get pay-per-use operator configuration
+ * @description Gets the pay-per-use operator configuration for an account, including the buyer's stable ID, the one deals and the publisher's usage stats name, whether Cloudflare has verified it, and its read-only billing method: manual until the account's Stripe onboarding is OK, then stripe.
+ * @link /accounts/{accountId}/pay-per-use/buyer/configuration
  */
-export async function payPerCrawlListPPUAgreements(
+export async function payPerCrawlGetPPUBuyerConfiguration(
 	{
 		pathParams,
-		queryParams,
 		config,
 	}: {
-		pathParams: PayPerCrawlListPPUAgreementsPath;
-		queryParams?: Partial<PayPerCrawlListPPUAgreementsQuery>;
+		pathParams: PayPerCrawlGetPPUBuyerConfigurationPath;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -110246,15 +110302,146 @@ export async function payPerCrawlListPPUAgreements(
 		throw new Error(`Missing required path parameter: accountId`);
 	}
 	const data = await request<
-		PayPerCrawlListPPUAgreementsResponse,
-		ErrorWrapper<PayPerCrawlListPPUAgreementsStatus400 | PayPerCrawlListPPUAgreementsStatus403>,
+		PayPerCrawlGetPPUBuyerConfigurationResponse,
+		ErrorWrapper<
+			PayPerCrawlGetPPUBuyerConfigurationStatus403 | PayPerCrawlGetPPUBuyerConfigurationStatus404
+		>,
 		null,
 		Record<string, string>,
-		Partial<PayPerCrawlListPPUAgreementsQuery>,
-		PayPerCrawlListPPUAgreementsPath
+		Record<string, string>,
+		PayPerCrawlGetPPUBuyerConfigurationPath
 	>({
 		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/agreements`,
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/buyer/configuration`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update pay-per-use operator configuration
+ * @description Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
+ * @link /accounts/{accountId}/pay-per-use/buyer/configuration
+ */
+export async function payPerCrawlPatchPPUBuyerConfiguration(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PayPerCrawlPatchPPUBuyerConfigurationPath;
+		body: PayPerCrawlPatchPPUBuyerConfigurationBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlPatchPPUBuyerConfigurationResponse,
+		ErrorWrapper<
+			| PayPerCrawlPatchPPUBuyerConfigurationStatus400
+			| PayPerCrawlPatchPPUBuyerConfigurationStatus403
+			| PayPerCrawlPatchPPUBuyerConfigurationStatus404
+			| PayPerCrawlPatchPPUBuyerConfigurationStatus409
+		>,
+		PayPerCrawlPatchPPUBuyerConfigurationBody,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlPatchPPUBuyerConfigurationPath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/buyer/configuration`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Set pay-per-use operator configuration
+ * @description Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
+ * @link /accounts/{accountId}/pay-per-use/buyer/configuration
+ */
+export async function payPerCrawlPutPPUBuyerConfiguration(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PayPerCrawlPutPPUBuyerConfigurationPath;
+		body: PayPerCrawlPutPPUBuyerConfigurationBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlPutPPUBuyerConfigurationResponse,
+		ErrorWrapper<
+			| PayPerCrawlPutPPUBuyerConfigurationStatus400
+			| PayPerCrawlPutPPUBuyerConfigurationStatus403
+			| PayPerCrawlPutPPUBuyerConfigurationStatus409
+		>,
+		PayPerCrawlPutPPUBuyerConfigurationBody,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlPutPPUBuyerConfigurationPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/buyer/configuration`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get pay-per-use usage statistics for a buyer
+ * @description Returns the usage the requesting buyer reported against its deals with publishers, and its full gross value, over an explicit UTC range of at most 90 days, grouped by publisher and price agreement. Usage of domains returned by the enabled domains endpoint is not included. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. usage_count counts reported events and unit_count the units they report, which is what they are charged for. Publishers and their data points are paginated, while totals cover every publisher in the range. The account needs the pay-per-use operator entitlement; a buyer without usage gets empty lists.
+ * @link /accounts/{accountId}/pay-per-use/buyer/usage-stats
+ */
+export async function payPerCrawlGetPPUBuyerUsageStats(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUBuyerUsageStatsPath;
+		queryParams: PayPerCrawlGetPPUBuyerUsageStatsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUBuyerUsageStatsResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUBuyerUsageStatsStatus400
+			| PayPerCrawlGetPPUBuyerUsageStatsStatus403
+			| PayPerCrawlGetPPUBuyerUsageStatsStatus500
+		>,
+		null,
+		Record<string, string>,
+		PayPerCrawlGetPPUBuyerUsageStatsQuery,
+		PayPerCrawlGetPPUBuyerUsageStatsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/buyer/usage-stats`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -110264,18 +110451,18 @@ export async function payPerCrawlListPPUAgreements(
 }
 
 /**
- * @summary Propose a pay-per-use agreement
- * @description Submits the requesting buyer's offer to a publisher. A buyer has one open offer per publisher; a second returns 409. A missing or null price means no price is agreed yet. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified.
- * @link /accounts/{accountId}/pay-per-use/agreements
+ * @summary List pay-per-use deals
+ * @description Lists the pay-per-use deals the requesting account is the buyer or the publisher of, in every status, newest first. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher, and proposer says which of them proposed it. Each deal lists its price agreements; usage reports name a price agreement by its agreement_id. A price agreement has a status of its own, and usage is charged against it only while it and its deal are both accepted: its effective_at and expires_at report that window, and are null while it charges nothing. The account needs the pay-per-use operator or publisher entitlement.
+ * @link /accounts/{accountId}/pay-per-use/deals
  */
-export async function payPerCrawlPostPPUAgreement(
+export async function payPerCrawlListPPUDeals(
 	{
 		pathParams,
-		body,
+		queryParams,
 		config,
 	}: {
-		pathParams: PayPerCrawlPostPPUAgreementPath;
-		body: PayPerCrawlPostPPUAgreementBody;
+		pathParams: PayPerCrawlListPPUDealsPath;
+		queryParams?: Partial<PayPerCrawlListPPUDealsQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -110285,20 +110472,151 @@ export async function payPerCrawlPostPPUAgreement(
 		throw new Error(`Missing required path parameter: accountId`);
 	}
 	const data = await request<
-		PayPerCrawlPostPPUAgreementResponse,
+		PayPerCrawlListPPUDealsResponse,
+		ErrorWrapper<PayPerCrawlListPPUDealsStatus400 | PayPerCrawlListPPUDealsStatus403>,
+		null,
+		Record<string, string>,
+		Partial<PayPerCrawlListPPUDealsQuery>,
+		PayPerCrawlListPPUDealsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/deals`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Propose a pay-per-use deal
+ * @description Proposes the requesting buyer's deal with a publisher: up to 20 price agreements and the labels that describe it. Each price agreement says what it prices with labels, such as its content type and its unit, with a suggested_unit of the buyer's own and the description that says what it is, or with both. A buyer that doesn't know what to offer may propose no price agreements, or leave a price empty, and Cloudflare works the prices out with it: the deal stays awaiting_cf until it has price agreements that each have a price and a label, because Cloudflare cannot approve it before then. Labels must be known to Cloudflare, and the terms labels are refused, because they record an acceptance that only Cloudflare sets. A buyer has one open deal per publisher, even one with no prices; a second returns 409. The account needs a pay-per-use operator configuration, but neither side needs to be enabled or Cloudflare verified.
+ * @link /accounts/{accountId}/pay-per-use/deals
+ */
+export async function payPerCrawlPostPPUDeal(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PayPerCrawlPostPPUDealPath;
+		body: PayPerCrawlPostPPUDealBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlPostPPUDealResponse,
 		ErrorWrapper<
-			| PayPerCrawlPostPPUAgreementStatus400
-			| PayPerCrawlPostPPUAgreementStatus403
-			| PayPerCrawlPostPPUAgreementStatus404
-			| PayPerCrawlPostPPUAgreementStatus409
+			| PayPerCrawlPostPPUDealStatus400
+			| PayPerCrawlPostPPUDealStatus403
+			| PayPerCrawlPostPPUDealStatus404
+			| PayPerCrawlPostPPUDealStatus409
 		>,
-		PayPerCrawlPostPPUAgreementBody,
+		PayPerCrawlPostPPUDealBody,
 		Record<string, string>,
 		Record<string, string>,
-		PayPerCrawlPostPPUAgreementPath
+		PayPerCrawlPostPPUDealPath
 	>({
 		method: "POST",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/agreements`,
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/deals`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a pay-per-use deal
+ * @description Returns a pay-per-use deal the requesting account is the buyer or the publisher of, with its price agreements. Any other deal is not found. cf_percentage_cut is shown only to the publisher.
+ * @link /accounts/{accountId}/pay-per-use/deals/{dealId}
+ */
+export async function payPerCrawlGetPPUDeal(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUDealPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.dealId == null || String(pathParams.dealId) === "") {
+		throw new Error(`Missing required path parameter: dealId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUDealResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUDealStatus400
+			| PayPerCrawlGetPPUDealStatus403
+			| PayPerCrawlGetPPUDealStatus404
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlGetPPUDealPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/deals/${encodeURIComponent(String(pathParams.dealId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Act on a pay-per-use deal
+ * @description Accepts a deal that awaits the requesting publisher. The account must hold the publisher entitlement and be the account attached to the deal's publisher. Acceptance atomically accepts the deal and every price agreement at the same effective date.
+ * @link /accounts/{accountId}/pay-per-use/deals/{dealId}
+ */
+export async function payPerCrawlPostPPUDealAction(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PayPerCrawlPostPPUDealActionPath;
+		body: PayPerCrawlPostPPUDealActionBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.dealId == null || String(pathParams.dealId) === "") {
+		throw new Error(`Missing required path parameter: dealId`);
+	}
+	const data = await request<
+		PayPerCrawlPostPPUDealActionResponse,
+		ErrorWrapper<
+			| PayPerCrawlPostPPUDealActionStatus400
+			| PayPerCrawlPostPPUDealActionStatus403
+			| PayPerCrawlPostPPUDealActionStatus404
+			| PayPerCrawlPostPPUDealActionStatus409
+		>,
+		PayPerCrawlPostPPUDealActionBody,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlPostPPUDealActionPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/deals/${encodeURIComponent(String(pathParams.dealId))}`,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -110309,7 +110627,7 @@ export async function payPerCrawlPostPPUAgreement(
 
 /**
  * @summary List enabled Pay Per Use domains
- * @description Returns publisher domains associated with the requesting Pay Per Use operator through an accepted price agreement. License expiration is the earlier non-null boundary from the price agreement and publisher zone lifecycles. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted; an active agreement for the same domain takes precedence. Report usage for these domains with url. Publisher offers are listed by the enabled publishers endpoint instead. The requesting account must be an active Pay Per Use operator.
+ * @description Returns publisher domains associated with the requesting Pay Per Use operator through an accepted price agreement. License expiration is the earlier non-null boundary from the price agreement and publisher zone lifecycles. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted; an active agreement for the same domain takes precedence. Report usage for these domains with uri. Publisher offers are listed by the enabled publishers endpoint instead. The requesting account must be an active Pay Per Use operator.
  * @link /accounts/{accountId}/pay-per-use/enabled-domains
  */
 export async function payPerUseListEnabledDomains(
@@ -110353,7 +110671,7 @@ export async function payPerUseListEnabledDomains(
 
 /**
  * @summary List enabled Pay Per Use publishers
- * @description Returns the publishers whose offers the requesting Pay Per Use operator has accepted, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Report usage with the item's publisher_id. Each item shows one accepted offer; an active offer takes precedence over an expired one. License expiration is the earlier non-null boundary from the offer and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.
+ * @description Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.
  * @link /accounts/{accountId}/pay-per-use/enabled-publishers
  */
 export async function payPerUseListEnabledPublishers(
@@ -110388,132 +110706,6 @@ export async function payPerUseListEnabledPublishers(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/enabled-publishers`,
 		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Get pay-per-use operator configuration
- * @description Gets the pay-per-use operator configuration for an account, including its read-only non-billable classification timestamp.
- * @link /accounts/{accountId}/pay-per-use/operator/configuration
- */
-export async function payPerCrawlGetPPUOperatorConfiguration(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: PayPerCrawlGetPPUOperatorConfigurationPath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-	const data = await request<
-		PayPerCrawlGetPPUOperatorConfigurationResponse,
-		ErrorWrapper<
-			| PayPerCrawlGetPPUOperatorConfigurationStatus403
-			| PayPerCrawlGetPPUOperatorConfigurationStatus404
-		>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		PayPerCrawlGetPPUOperatorConfigurationPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/operator/configuration`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Update pay-per-use operator configuration
- * @description Updates one or more fields of an existing pay-per-use operator configuration. Re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.
- * @link /accounts/{accountId}/pay-per-use/operator/configuration
- */
-export async function payPerCrawlPatchPPUOperatorConfiguration(
-	{
-		pathParams,
-		body,
-		config,
-	}: {
-		pathParams: PayPerCrawlPatchPPUOperatorConfigurationPath;
-		body: PayPerCrawlPatchPPUOperatorConfigurationBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-	const data = await request<
-		PayPerCrawlPatchPPUOperatorConfigurationResponse,
-		ErrorWrapper<
-			| PayPerCrawlPatchPPUOperatorConfigurationStatus400
-			| PayPerCrawlPatchPPUOperatorConfigurationStatus403
-			| PayPerCrawlPatchPPUOperatorConfigurationStatus404
-			| PayPerCrawlPatchPPUOperatorConfigurationStatus409
-		>,
-		PayPerCrawlPatchPPUOperatorConfigurationBody,
-		Record<string, string>,
-		Record<string, string>,
-		PayPerCrawlPatchPPUOperatorConfigurationPath
-	>({
-		method: "PATCH",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/operator/configuration`,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Set pay-per-use operator configuration
- * @description Creates or updates the pay-per-use operator configuration for an account. Creating an enabled configuration or re-enabling a disabled billable operator requires completed Stripe onboarding, while non-billable operators do not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name and default price cannot be changed.
- * @link /accounts/{accountId}/pay-per-use/operator/configuration
- */
-export async function payPerCrawlPutPPUOperatorConfiguration(
-	{
-		pathParams,
-		body,
-		config,
-	}: {
-		pathParams: PayPerCrawlPutPPUOperatorConfigurationPath;
-		body: PayPerCrawlPutPPUOperatorConfigurationBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-	const data = await request<
-		PayPerCrawlPutPPUOperatorConfigurationResponse,
-		ErrorWrapper<
-			| PayPerCrawlPutPPUOperatorConfigurationStatus400
-			| PayPerCrawlPutPPUOperatorConfigurationStatus403
-			| PayPerCrawlPutPPUOperatorConfigurationStatus409
-		>,
-		PayPerCrawlPutPPUOperatorConfigurationBody,
-		Record<string, string>,
-		Record<string, string>,
-		PayPerCrawlPutPPUOperatorConfigurationPath
-	>({
-		method: "PUT",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/operator/configuration`,
-		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -110566,7 +110758,7 @@ export async function payPerCrawlListPPUProposals(
 
 /**
  * @summary Decide a pay-per-use price proposal
- * @description Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications; rejection remains available for cleanup.
+ * @description Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup.
  * @link /accounts/{accountId}/pay-per-use/proposals
  */
 export async function payPerCrawlPostPPUProposalDecision(
@@ -110601,6 +110793,260 @@ export async function payPerCrawlPostPPUProposalDecision(
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/proposals`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a pay-per-use publisher balance
+ * @description Returns accumulated earnings from closed UTC months, incoming earnings from the current month, newest-first complete UTC-month statements, and the payouts linked to the current statement page. billable defaults to true; false selects the non-billable test flow. Incoming earnings trail usage statistics because daily billing processes aggregates only after a 24-hour safety window. At the start of a month the previous month's earnings are already accumulated, including before the next payout run. Statements appear only after the billing checkpoint passes the end of their month.
+ * @link /accounts/{accountId}/pay-per-use/publisher/balance
+ */
+export async function payPerCrawlGetPPUPublisherBalance(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUPublisherBalancePath;
+		queryParams?: Partial<PayPerCrawlGetPPUPublisherBalanceQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUPublisherBalanceResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUPublisherBalanceStatus400
+			| PayPerCrawlGetPPUPublisherBalanceStatus403
+			| PayPerCrawlGetPPUPublisherBalanceStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<PayPerCrawlGetPPUPublisherBalanceQuery>,
+		PayPerCrawlGetPPUPublisherBalancePath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publisher/balance`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get pay-per-use publisher configuration
+ * @description Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.
+ * @link /accounts/{accountId}/pay-per-use/publisher/configuration
+ */
+export async function payPerCrawlGetPPUPublisherConfiguration(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUPublisherConfigurationPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUPublisherConfigurationResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUPublisherConfigurationStatus403
+			| PayPerCrawlGetPPUPublisherConfigurationStatus404
+			| PayPerCrawlGetPPUPublisherConfigurationStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlGetPPUPublisherConfigurationPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publisher/configuration`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get pay-per-use publisher suggested pricing
+ * @description Returns ordered non-binding prices keyed by content type and unit. Each dimension may be a known label slug or free text.
+ * @link /accounts/{accountId}/pay-per-use/publisher/suggested-pricing
+ */
+export async function payPerCrawlGetPPUPublisherSuggestedPricing(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUPublisherSuggestedPricingPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUPublisherSuggestedPricingResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUPublisherSuggestedPricingStatus403
+			| PayPerCrawlGetPPUPublisherSuggestedPricingStatus404
+			| PayPerCrawlGetPPUPublisherSuggestedPricingStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlGetPPUPublisherSuggestedPricingPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publisher/suggested-pricing`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Replace pay-per-use publisher suggested pricing
+ * @description Replaces the publisher's complete ordered suggested-price list. Each row names a content type and unit, either of which may be a known label slug or free text, and may explain custom values with a description. An empty prices list clears all suggestions.
+ * @link /accounts/{accountId}/pay-per-use/publisher/suggested-pricing
+ */
+export async function payPerCrawlPutPPUPublisherSuggestedPricing(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PayPerCrawlPutPPUPublisherSuggestedPricingPath;
+		body: PayPerCrawlPutPPUPublisherSuggestedPricingBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlPutPPUPublisherSuggestedPricingResponse,
+		ErrorWrapper<
+			| PayPerCrawlPutPPUPublisherSuggestedPricingStatus400
+			| PayPerCrawlPutPPUPublisherSuggestedPricingStatus403
+			| PayPerCrawlPutPPUPublisherSuggestedPricingStatus404
+			| PayPerCrawlPutPPUPublisherSuggestedPricingStatus500
+		>,
+		PayPerCrawlPutPPUPublisherSuggestedPricingBody,
+		Record<string, string>,
+		Record<string, string>,
+		PayPerCrawlPutPPUPublisherSuggestedPricingPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publisher/suggested-pricing`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get pay-per-use usage statistics for a publisher
+ * @description Returns publisher usage reported by buyers under deals over an explicit UTC range of at most 90 days, grouped by buyer and price agreement, plus the publisher's account-wide billable accumulated and incoming earnings. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Buyers and their data points are paginated, while totals cover every buyer in the range. The balance buckets are not affected by the range or buyer filter.
+ * @link /accounts/{accountId}/pay-per-use/publisher/usage-stats
+ */
+export async function payPerCrawlGetPPUPublisherUsageStats(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlGetPPUPublisherUsageStatsPath;
+		queryParams: PayPerCrawlGetPPUPublisherUsageStatsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlGetPPUPublisherUsageStatsResponse,
+		ErrorWrapper<
+			| PayPerCrawlGetPPUPublisherUsageStatsStatus400
+			| PayPerCrawlGetPPUPublisherUsageStatsStatus403
+			| PayPerCrawlGetPPUPublisherUsageStatsStatus500
+		>,
+		null,
+		Record<string, string>,
+		PayPerCrawlGetPPUPublisherUsageStatsQuery,
+		PayPerCrawlGetPPUPublisherUsageStatsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publisher/usage-stats`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List the pay-per-use publisher catalog
+ * @description Returns every pay-per-use publisher a buyer can propose a deal to, with the description, covered domains, suggested prices and labels the publisher shows every buyer. Suggested prices are guidance only and do not constrain deal prices. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must have the pay-per-use operator entitlement.
+ * @link /accounts/{accountId}/pay-per-use/publishers
+ */
+export async function payPerCrawlListPPUPublisherCatalog(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: PayPerCrawlListPPUPublisherCatalogPath;
+		queryParams?: Partial<PayPerCrawlListPPUPublisherCatalogQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		PayPerCrawlListPPUPublisherCatalogResponse,
+		ErrorWrapper<
+			| PayPerCrawlListPPUPublisherCatalogStatus400
+			| PayPerCrawlListPPUPublisherCatalogStatus401
+			| PayPerCrawlListPPUPublisherCatalogStatus403
+			| PayPerCrawlListPPUPublisherCatalogStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<PayPerCrawlListPPUPublisherCatalogQuery>,
+		PayPerCrawlListPPUPublisherCatalogPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/pay-per-use/publishers`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -110658,7 +111104,7 @@ export async function payPerUseSubmitUsageReport(
 
 /**
  * @summary Get pay-per-use usage statistics
- * @description Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
+ * @description Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.
  * @link /accounts/{accountId}/pay-per-use/usage-stats
  */
 export async function payPerCrawlGetPPUUsageStats(
@@ -165445,7 +165891,7 @@ export async function payPerCrawlPatchPPUZoneConfiguration(
 
 /**
  * @summary List pay-per-use operators
- * @description Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+ * @description Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
  * @link /zones/{zoneId}/pay-per-use/operators
  */
 export async function payPerCrawlListPPUOperators(
@@ -165532,7 +165978,7 @@ export async function payPerCrawlDeletePPUPublisherPrice(
 
 /**
  * @summary Set a pay-per-use operator price
- * @description Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.
+ * @description Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
  * @link /zones/{zoneId}/pay-per-use/operators/{operatorId}/price
  */
 export async function payPerCrawlPostPPUPublisherPriceAction(
@@ -165580,7 +166026,7 @@ export async function payPerCrawlPostPPUPublisherPriceAction(
 
 /**
  * @summary Get pay-per-use usage statistics for a zone
- * @description Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 31 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
+ * @description Returns reported usage and the full gross value for one Pay Per Use zone over an explicit UTC range of at most 90 days. Usage from every snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
  * @link /zones/{zoneId}/pay-per-use/usage-stats
  */
 export async function payPerCrawlGetPPUZoneUsageStats(
@@ -180100,7 +180546,7 @@ export async function generatedPostAccountOrZoneAccountOrZoneIdMonetization(
 
 /**
  * @summary Get pay-per-use usage statistics
- * @description Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account or zone over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
+ * @description Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account or zone over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.
  * @link /{accountOrZone}/{accountOrZoneId}/pay-per-use/usage-stats
  */
 export async function generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats(
@@ -184924,18 +185370,29 @@ export const operationsByPath = {
 	"PATCH /accounts/{accountId}/pay-per-crawl/zones_can_be_enabled": payPerCrawlSetZonesCanBeEnabled,
 	"POST /accounts/{accountId}/pay-per-crawl/zones_can_be_enabled/query":
 		payPerCrawlQueryZonesCanBeEnabled,
-	"GET /accounts/{accountId}/pay-per-use/agreements": payPerCrawlListPPUAgreements,
-	"POST /accounts/{accountId}/pay-per-use/agreements": payPerCrawlPostPPUAgreement,
+	"GET /accounts/{accountId}/pay-per-use/buyer/configuration": payPerCrawlGetPPUBuyerConfiguration,
+	"PATCH /accounts/{accountId}/pay-per-use/buyer/configuration":
+		payPerCrawlPatchPPUBuyerConfiguration,
+	"PUT /accounts/{accountId}/pay-per-use/buyer/configuration": payPerCrawlPutPPUBuyerConfiguration,
+	"GET /accounts/{accountId}/pay-per-use/buyer/usage-stats": payPerCrawlGetPPUBuyerUsageStats,
+	"GET /accounts/{accountId}/pay-per-use/deals": payPerCrawlListPPUDeals,
+	"POST /accounts/{accountId}/pay-per-use/deals": payPerCrawlPostPPUDeal,
+	"GET /accounts/{accountId}/pay-per-use/deals/{dealId}": payPerCrawlGetPPUDeal,
+	"POST /accounts/{accountId}/pay-per-use/deals/{dealId}": payPerCrawlPostPPUDealAction,
 	"GET /accounts/{accountId}/pay-per-use/enabled-domains": payPerUseListEnabledDomains,
 	"GET /accounts/{accountId}/pay-per-use/enabled-publishers": payPerUseListEnabledPublishers,
-	"GET /accounts/{accountId}/pay-per-use/operator/configuration":
-		payPerCrawlGetPPUOperatorConfiguration,
-	"PATCH /accounts/{accountId}/pay-per-use/operator/configuration":
-		payPerCrawlPatchPPUOperatorConfiguration,
-	"PUT /accounts/{accountId}/pay-per-use/operator/configuration":
-		payPerCrawlPutPPUOperatorConfiguration,
 	"GET /accounts/{accountId}/pay-per-use/proposals": payPerCrawlListPPUProposals,
 	"POST /accounts/{accountId}/pay-per-use/proposals": payPerCrawlPostPPUProposalDecision,
+	"GET /accounts/{accountId}/pay-per-use/publisher/balance": payPerCrawlGetPPUPublisherBalance,
+	"GET /accounts/{accountId}/pay-per-use/publisher/configuration":
+		payPerCrawlGetPPUPublisherConfiguration,
+	"GET /accounts/{accountId}/pay-per-use/publisher/suggested-pricing":
+		payPerCrawlGetPPUPublisherSuggestedPricing,
+	"PUT /accounts/{accountId}/pay-per-use/publisher/suggested-pricing":
+		payPerCrawlPutPPUPublisherSuggestedPricing,
+	"GET /accounts/{accountId}/pay-per-use/publisher/usage-stats":
+		payPerCrawlGetPPUPublisherUsageStats,
+	"GET /accounts/{accountId}/pay-per-use/publishers": payPerCrawlListPPUPublisherCatalog,
 	"POST /accounts/{accountId}/pay-per-use/usage-reports": payPerUseSubmitUsageReport,
 	"GET /accounts/{accountId}/pay-per-use/usage-stats": payPerCrawlGetPPUUsageStats,
 	"PATCH /accounts/{accountId}/pay-per-use/zones_can_be_enabled":
@@ -190697,9 +191154,29 @@ export const operationsByTag = {
 		payPerCrawlPatchConfig,
 		payPerCrawlCreateConfig,
 	},
-	ppuAgreements: {
-		payPerCrawlListPPUAgreements,
-		payPerCrawlPostPPUAgreement,
+	ppuConfiguration: {
+		payPerCrawlGetPPUBuyerConfiguration,
+		payPerCrawlPatchPPUBuyerConfiguration,
+		payPerCrawlPutPPUBuyerConfiguration,
+		payPerCrawlGetPPUPublisherConfiguration,
+		payPerCrawlSetPPUZonesCanBeEnabled,
+		payPerCrawlGetPPUZoneCanBeEnabled,
+		payPerCrawlGetPPUZoneConfiguration,
+		payPerCrawlPatchPPUZoneConfiguration,
+	},
+	ppuUsageStats: {
+		payPerCrawlGetPPUBuyerUsageStats,
+		payPerCrawlGetPPUPublisherUsageStats,
+		payPerCrawlGetPPUUsageStats,
+		payPerCrawlGetPPUZoneUsageStats,
+		generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats,
+	},
+	ppuDeals: {
+		payPerCrawlListPPUDeals,
+		payPerCrawlPostPPUDeal,
+		payPerCrawlGetPPUDeal,
+		payPerCrawlPostPPUDealAction,
+		payPerCrawlListPPUPublisherCatalog,
 	},
 	ppuEnabledDomains: {
 		payPerUseListEnabledDomains,
@@ -190707,29 +191184,20 @@ export const operationsByTag = {
 	ppuEnabledPublishers: {
 		payPerUseListEnabledPublishers,
 	},
-	ppuConfiguration: {
-		payPerCrawlGetPPUOperatorConfiguration,
-		payPerCrawlPatchPPUOperatorConfiguration,
-		payPerCrawlPutPPUOperatorConfiguration,
-		payPerCrawlSetPPUZonesCanBeEnabled,
-		payPerCrawlGetPPUZoneCanBeEnabled,
-		payPerCrawlGetPPUZoneConfiguration,
-		payPerCrawlPatchPPUZoneConfiguration,
-	},
 	ppuPricing: {
 		payPerCrawlListPPUProposals,
 		payPerCrawlPostPPUProposalDecision,
+		payPerCrawlGetPPUPublisherSuggestedPricing,
+		payPerCrawlPutPPUPublisherSuggestedPricing,
 		payPerCrawlListPPUOperators,
 		payPerCrawlDeletePPUPublisherPrice,
 		payPerCrawlPostPPUPublisherPriceAction,
 	},
+	ppuBilling: {
+		payPerCrawlGetPPUPublisherBalance,
+	},
 	ppuUsageReports: {
 		payPerUseSubmitUsageReport,
-	},
-	ppuUsageStats: {
-		payPerCrawlGetPPUUsageStats,
-		payPerCrawlGetPPUZoneUsageStats,
-		generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats,
 	},
 	accountPaymentMethods: {
 		accountBillingListPaymentMethods,
@@ -196150,9 +196618,32 @@ export const tagDictionary = {
 		POST: ["payPerCrawlQueryZonesCanBeEnabled", "payPerCrawlCreateConfig"],
 		GET: ["payPerCrawlGetZoneCanBeEnabled", "payPerCrawlGetConfig"],
 	},
-	ppuAgreements: {
-		GET: ["payPerCrawlListPPUAgreements"],
-		POST: ["payPerCrawlPostPPUAgreement"],
+	ppuConfiguration: {
+		GET: [
+			"payPerCrawlGetPPUBuyerConfiguration",
+			"payPerCrawlGetPPUPublisherConfiguration",
+			"payPerCrawlGetPPUZoneCanBeEnabled",
+			"payPerCrawlGetPPUZoneConfiguration",
+		],
+		PATCH: [
+			"payPerCrawlPatchPPUBuyerConfiguration",
+			"payPerCrawlSetPPUZonesCanBeEnabled",
+			"payPerCrawlPatchPPUZoneConfiguration",
+		],
+		PUT: ["payPerCrawlPutPPUBuyerConfiguration"],
+	},
+	ppuUsageStats: {
+		GET: [
+			"payPerCrawlGetPPUBuyerUsageStats",
+			"payPerCrawlGetPPUPublisherUsageStats",
+			"payPerCrawlGetPPUUsageStats",
+			"payPerCrawlGetPPUZoneUsageStats",
+			"generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats",
+		],
+	},
+	ppuDeals: {
+		GET: ["payPerCrawlListPPUDeals", "payPerCrawlGetPPUDeal", "payPerCrawlListPPUPublisherCatalog"],
+		POST: ["payPerCrawlPostPPUDeal", "payPerCrawlPostPPUDealAction"],
 	},
 	ppuEnabledDomains: {
 		GET: ["payPerUseListEnabledDomains"],
@@ -196160,33 +196651,21 @@ export const tagDictionary = {
 	ppuEnabledPublishers: {
 		GET: ["payPerUseListEnabledPublishers"],
 	},
-	ppuConfiguration: {
-		GET: [
-			"payPerCrawlGetPPUOperatorConfiguration",
-			"payPerCrawlGetPPUZoneCanBeEnabled",
-			"payPerCrawlGetPPUZoneConfiguration",
-		],
-		PATCH: [
-			"payPerCrawlPatchPPUOperatorConfiguration",
-			"payPerCrawlSetPPUZonesCanBeEnabled",
-			"payPerCrawlPatchPPUZoneConfiguration",
-		],
-		PUT: ["payPerCrawlPutPPUOperatorConfiguration"],
-	},
 	ppuPricing: {
-		GET: ["payPerCrawlListPPUProposals", "payPerCrawlListPPUOperators"],
+		GET: [
+			"payPerCrawlListPPUProposals",
+			"payPerCrawlGetPPUPublisherSuggestedPricing",
+			"payPerCrawlListPPUOperators",
+		],
 		POST: ["payPerCrawlPostPPUProposalDecision", "payPerCrawlPostPPUPublisherPriceAction"],
+		PUT: ["payPerCrawlPutPPUPublisherSuggestedPricing"],
 		DELETE: ["payPerCrawlDeletePPUPublisherPrice"],
+	},
+	ppuBilling: {
+		GET: ["payPerCrawlGetPPUPublisherBalance"],
 	},
 	ppuUsageReports: {
 		POST: ["payPerUseSubmitUsageReport"],
-	},
-	ppuUsageStats: {
-		GET: [
-			"payPerCrawlGetPPUUsageStats",
-			"payPerCrawlGetPPUZoneUsageStats",
-			"generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats",
-		],
 	},
 	accountPaymentMethods: {
 		GET: ["accountBillingListPaymentMethods", "accountBillingGetPaymentMethod"],

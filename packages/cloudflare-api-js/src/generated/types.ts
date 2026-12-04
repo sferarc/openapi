@@ -72014,7 +72014,7 @@ export type PayPerCrawlEnabledDomain = {
    */
   license_status: PayPerCrawlEnabledDomainLicenseStatusEnumKey;
   /**
-   * @description Price of the selected accepted agreement in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.
+   * @description Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.
    *
    * Format: `int64`
    */
@@ -72050,6 +72050,60 @@ export type PayPerCrawlEnabledDomainsResponse = {
   success: boolean;
 }
 
+/**
+ * @description Identifier of a label known to Cloudflare.
+ * @maxLength 64
+ * @pattern ^[a-z][a-z0-9_.-]{0,63}$
+ */
+export type PayPerCrawlPPUDealLabel = string
+
+export const payPerCrawlPPUEnabledAgreementStatusEnum = {
+  proposed: 'proposed',
+  accepted: 'accepted',
+  rejected: 'rejected',
+} as const;
+
+export type PayPerCrawlPPUEnabledAgreementStatusEnumKey = (typeof payPerCrawlPPUEnabledAgreementStatusEnum)[keyof typeof payPerCrawlPPUEnabledAgreementStatusEnum]
+
+/**
+ * @description An accepted price agreement of the selected deal. Its labels say what it prices; a unit the buyer suggested is shown on the deal only.
+ */
+export type PayPerCrawlPPUEnabledAgreement = {
+  /**
+   * @description Stable identifier of the price agreement, which usage reports name.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.
+   *
+   * Format: `date-time`
+   */
+  effective_at: string | null;
+  /**
+   * @description Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.
+   *
+   * Format: `date-time`
+   */
+  expires_at: string | null;
+  /**
+   * @description Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.
+   *
+   * Format: `int64`
+   * @minimum 100000
+   * @maximum 999999900000
+   */
+  price_usd_microcents: number | null;
+  /**
+   * @description A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.
+   */
+  status: PayPerCrawlPPUEnabledAgreementStatusEnumKey;
+}
+
 export const payPerCrawlEnabledPublisherLicenseStatusEnum = {
   active: 'active',
   expired: 'expired',
@@ -72059,27 +72113,30 @@ export type PayPerCrawlEnabledPublisherLicenseStatusEnumKey = (typeof payPerCraw
 
 export type PayPerCrawlEnabledPublisher = {
   /**
+   * @description Identifier of the selected accepted deal.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  deal_id: string;
+  /**
    * @description Domains the publisher covers, sorted. Empty when the publisher covers no domains.
    */
   domains: string[];
   /**
-   * @description Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires
+   * @description Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires
    *
    * Format: `date-time`
    */
   license_expires_at: string | null;
   /**
-   * @description Whether the selected accepted offer is currently active or retained after expiration
+   * @description Whether the selected accepted deal is currently active or retained after expiration
    */
   license_status: PayPerCrawlEnabledPublisherLicenseStatusEnumKey;
   /**
-   * @description Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.
-   *
-   * Format: `int64`
+   * @description The deal's accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed.
    */
-  price_usd_microcents: number;
+  prices: PayPerCrawlPPUEnabledAgreement[];
   /**
-   * @description Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id.
+   * @description Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id.
    * @pattern ^[0-9a-f]{32}$
    */
   publisher_id: string;
@@ -72142,14 +72199,54 @@ export type PayPerCrawlMsg = {
   source?: PayPerCrawlSource | undefined;
 }
 
+/**
+ * @description A unit of use the buyer suggests for a price agreement, when no label names it.
+ * @maxLength 64
+ * @pattern ^[a-z][a-z0-9_]{0,63}$
+ */
+export type PayPerCrawlPPUAgreementSuggestedUnit = string
+
+export const payPerCrawlPPUAgreementStatusEnum = {
+  proposed: 'proposed',
+  accepted: 'accepted',
+  rejected: 'rejected',
+} as const;
+
+export type PayPerCrawlPPUAgreementStatusEnumKey = (typeof payPerCrawlPPUAgreementStatusEnum)[keyof typeof payPerCrawlPPUAgreementStatusEnum]
+
+/**
+ * @description A price agreement of a deal. It says what it prices with labels or, when it has none, with the unit the buyer suggested and described.
+ */
 export type PayPerCrawlPPUAgreement = {
   /**
-   * @description
+   * @description Stable identifier of the price agreement, which usage reports name.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description What the suggested unit is. Null for a price agreement without a suggested unit.
+   * @minLength 1
+   * @maxLength 255
+   */
+  description: string | null;
+  /**
+   * @description Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid.
+   *
    * Format: `date-time`
    */
-  created_at: string;
+  effective_at: string | null;
   /**
-   * @description Offered price per use in USD microcents, or null when no price is agreed yet.
+   * @description Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing.
+   *
+   * Format: `date-time`
+   */
+  expires_at: string | null;
+  /**
+   * @description Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a suggested unit says it.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet.
    *
    * Format: `int64`
    * @minimum 100000
@@ -72157,7 +72254,187 @@ export type PayPerCrawlPPUAgreement = {
    */
   price_usd_microcents: number | null;
   /**
-   * @description Identifier of the publisher the offer is made to.
+   * @description A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted.
+   */
+  status: PayPerCrawlPPUAgreementStatusEnumKey;
+  /**
+   * @description The unit the buyer suggested for the price agreement, when no label names it. Null when it suggested none.
+   */
+  suggested_unit: PayPerCrawlPPUAgreementSuggestedUnit | null;
+}
+
+/**
+ * @description A price agreement to propose. Labels say what it prices, such as its content type and its unit. A buyer that needs a unit no label names suggests one with suggested_unit and its description. It needs labels, a suggested_unit, or both.
+ */
+export type PayPerCrawlPPUAgreementRequest = {
+  /**
+   * @description What the suggested unit is. Required with suggested_unit and not allowed without it. Surrounding whitespace is removed.
+   * @minLength 1
+   * @maxLength 255
+   */
+  description?: string | undefined;
+  /**
+   * @description Labels that say what the price agreement prices, such as its content type and its unit. Each must be known to Cloudflare and listed once, and the terms labels are refused. They may be omitted when suggested_unit says what is priced.
+   */
+  labels?: PayPerCrawlPPUDealLabel[] | undefined;
+  /**
+   * @description Proposed price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Omit it or send null to leave the price open; the price agreement cannot be accepted until it has one.
+   *
+   * Format: `int64`
+   * @minimum 100000
+   * @maximum 999999900000
+   */
+  price_usd_microcents?: (number | null) | undefined;
+  /**
+   * @description A unit of use the buyer suggests for a price agreement, when no label names it.
+   * @maxLength 64
+   * @pattern ^[a-z][a-z0-9_]{0,63}$
+   */
+  suggested_unit?: PayPerCrawlPPUAgreementSuggestedUnit | undefined;
+}
+
+/**
+ * @description A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text.
+ */
+export type PayPerCrawlPPUPublisherSuggestedPrice = {
+  /**
+   * @description Lowercase content-type label slug or publisher-defined content type.
+   * @minLength 1
+   * @maxLength 64
+   */
+  content_type: string;
+  /**
+   * @description Optional explanation of publisher-defined dimensions.
+   * @minLength 1
+   * @maxLength 255
+   */
+  description?: string | undefined;
+  /**
+   * @description Suggested USD price for one unit. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 100000
+   * @maximum 999999900000
+   */
+  price_usd_microcents: number;
+  /**
+   * @description Lowercase pricing-unit label slug or publisher-defined unit.
+   * @minLength 1
+   * @maxLength 64
+   */
+  unit: string;
+}
+
+/**
+ * @description A publisher as the buyers' catalog shows it.
+ */
+export type PayPerCrawlPPUCatalogPublisher = {
+  /**
+   * @description The publisher's plain-text description of itself, at most 500 words. Null when it has none.
+   * @maxLength 5000
+   */
+  description: string | null;
+  /**
+   * @description The domains the publisher covers, sorted. Informational; they do not restrict usage.
+   */
+  domains: string[];
+  /**
+   * @description Labels Cloudflare classifies the publisher with, such as its category (category.news), sorted.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description Stable pay-per-use publisher identifier, which deals and usage reports name.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  publisher_id: string;
+  /**
+   * @description The publisher's display name.
+   */
+  publisher_name: string;
+  /**
+   * @description The publisher's ordered, non-binding suggested prices.
+   */
+  suggested_prices: PayPerCrawlPPUPublisherSuggestedPrice[];
+}
+
+export const payPerCrawlPPUDealProposerEnum = {
+  buyer: 'buyer',
+  publisher: 'publisher',
+} as const;
+
+export type PayPerCrawlPPUDealProposerEnumKey = (typeof payPerCrawlPPUDealProposerEnum)[keyof typeof payPerCrawlPPUDealProposerEnum]
+
+export const payPerCrawlPPUDealStatusEnum = {
+  awaiting_cf: 'awaiting_cf',
+  awaiting_pub: 'awaiting_pub',
+  accepted: 'accepted',
+  rejected_cf: 'rejected_cf',
+  rejected_pub: 'rejected_pub',
+} as const;
+
+export type PayPerCrawlPPUDealStatusEnumKey = (typeof payPerCrawlPPUDealStatusEnum)[keyof typeof payPerCrawlPPUDealStatusEnum]
+
+/**
+ * @description What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.
+ */
+export type PayPerCrawlPPUDeal = {
+  /**
+   * @description Identifier of the buyer.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  buyer_id: string;
+  /**
+   * @description Display name of the buyer. Empty while the buyer has not chosen one.
+   */
+  buyer_name: string;
+  /**
+   * @description Percentage Cloudflare keeps from each price agreement's gross amount. It is 0 by default, so the publisher receives the full gross until Cloudflare sets a rate. Set by Cloudflare only, while the deal is open. Omitted for buyers, because it does not change what they pay.
+   * @minimum 0
+   * @maximum 100
+   */
+  readonly cf_percentage_cut?: number | undefined;
+  /**
+   * @description
+   * Format: `date-time`
+   */
+  created_at: string;
+  /**
+   * @description Start of the window the accepted deal licenses the buyer in, at the start of a UTC day. Null when the deal licenses nothing, such as before it is accepted or while the publisher cannot be paid.
+   *
+   * Format: `date-time`
+   */
+  effective_at: string | null;
+  /**
+   * @description Exclusive end of the window the accepted deal licenses the buyer in, at the start of a UTC day. It is set when the deal is cancelled, and the deal stays active until then. Once the publisher is disabled it is no later than the end of the publisher's grace period. Null when the window has no end or the deal licenses nothing.
+   *
+   * Format: `date-time`
+   */
+  expires_at: string | null;
+  /**
+   * @description Stable pay-per-use deal identifier.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  id: string;
+  /**
+   * @description Labels that describe the deal, in the order they were proposed. Once Cloudflare edits them, they are listed sorted by slug.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description When Cloudflare marked the deal non-billable, such as a test deal. Null for a billable deal. Set by Cloudflare only, while the deal awaits Cloudflare.
+   *
+   * Format: `date-time`
+   */
+  readonly non_billable_since: string | null;
+  /**
+   * @description The deal's price agreements, in the order they were proposed.
+   */
+  prices: PayPerCrawlPPUAgreement[];
+  /**
+   * @description The party that proposed the deal. Only buyers propose deals today.
+   */
+  proposer: PayPerCrawlPPUDealProposerEnumKey;
+  /**
+   * @description Identifier of the publisher.
    * @pattern ^[0-9a-f]{32}$
    */
   publisher_id: string;
@@ -72166,54 +72443,85 @@ export type PayPerCrawlPPUAgreement = {
    */
   publisher_name: string;
   /**
-   * @description Open offers are proposed.
+   * @description A deal is awaiting_cf until Cloudflare approves it, and then awaiting_pub until the publisher accepts it, which makes it accepted. Cloudflare's rejection makes it rejected_cf. The publisher's refusal makes it rejected_pub, which Cloudflare also records for it once the deal awaits the publisher. A decision is final. A deal is accepted only once all of its price agreements are.
    */
-  status: 'proposed';
+  status: PayPerCrawlPPUDealStatusEnumKey;
 }
 
-export type PayPerCrawlPPUAgreementRequest = {
+export type PayPerCrawlPPUDealActionRequest = {
   /**
-   * @description Offered price per use in USD microcents. Omit it or send null when no price is agreed yet.
-   *
-   * Format: `int64`
-   * @minimum 100000
-   * @maximum 999999900000
+   * @description Publisher decision to accept the deal and all of its price agreements.
    */
-  price_usd_microcents?: (number | null) | undefined;
+  action: 'accept';
+}
+
+export type PayPerCrawlPPUDealRequest = {
   /**
-   * @description Identifier of the publisher the offer is made to.
+   * @description Labels that describe the deal. Each must be known to Cloudflare and listed once. The terms labels are refused, because they record an acceptance that only Cloudflare sets.
+   */
+  labels?: PayPerCrawlPPUDealLabel[] | undefined;
+  /**
+   * @description 0 to 20 price agreements. A deal with none, or with a price left empty, stays awaiting_cf until Cloudflare sets its prices, because Cloudflare cannot approve a deal before its price agreements each have a price and a label.
+   */
+  prices?: PayPerCrawlPPUAgreementRequest[] | undefined;
+  /**
+   * @description Identifier of the publisher the deal is proposed to.
    * @pattern ^[0-9a-f]{32}$
    */
   publisher_id: string;
 }
 
-export type PayPerCrawlPPUAgreementResponse = {
+export type PayPerCrawlPPUDealResponse = {
   errors?: PayPerCrawlMsg[] | undefined;
   messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUAgreement | undefined;
+  /**
+   * @description What a buyer and a publisher agree on. It groups price agreements, which each have a status and a window of their own. Both parties see the same deal, except that cf_percentage_cut is shown only to the publisher.
+   */
+  result?: PayPerCrawlPPUDeal | undefined;
   result_info?: PayPerCrawlResultInfo | undefined;
   success?: boolean | undefined;
 }
 
-export type PayPerCrawlPPUAgreements = {
-  agreements: PayPerCrawlPPUAgreement[];
+export type PayPerCrawlPPUDeals = {
+  deals: PayPerCrawlPPUDeal[];
 }
 
-export type PayPerCrawlPPUAgreementsResponse = {
+export type PayPerCrawlPPUDealsResponse = {
   errors?: PayPerCrawlMsg[] | undefined;
   messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUAgreements | undefined;
+  result?: PayPerCrawlPPUDeals | undefined;
   result_info?: PayPerCrawlResultInfo | undefined;
   success?: boolean | undefined;
 }
 
 export type PayPerCrawlPPUOperatorConfiguration = {
   /**
-   * @description Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.
+   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.
    * @minimum 100000
    * @maximum 999999900000
    */
-  default_price_usd_microcents: number;
+  default_price_usd_microcents?: (number | null) | undefined;
+  /**
+   * @description Optional: when omitted or null the operator is disabled.
+   */
+  enabled?: (boolean | null) | undefined;
+  name: string;
+}
+
+/**
+ * @description The operator configuration as write responses return it. Requests cannot set cf_verified.
+ */
+export type PayPerCrawlPPUOperatorConfigurationStatus = {
+  /**
+   * @description Whether Cloudflare has verified the operator. Set by Cloudflare only.
+   */
+  readonly cf_verified: boolean;
+  /**
+   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
+   * @minimum 100000
+   * @maximum 999999900000
+   */
+  default_price_usd_microcents: number | null;
   enabled: boolean;
   name: string;
 }
@@ -72221,26 +72529,43 @@ export type PayPerCrawlPPUOperatorConfiguration = {
 export type PayPerCrawlPPUOperatorConfigurationResponse = {
   errors?: PayPerCrawlMsg[] | undefined;
   messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUOperatorConfiguration | undefined;
+  /**
+   * @description The operator configuration as write responses return it. Requests cannot set cf_verified.
+   */
+  result?: PayPerCrawlPPUOperatorConfigurationStatus | undefined;
   result_info?: PayPerCrawlResultInfo | undefined;
   success?: boolean | undefined;
 }
 
+export const payPerCrawlPPUOperatorConfigurationResultBillingMethodEnum = {
+  manual: 'manual',
+  stripe: 'stripe',
+} as const;
+
+export type PayPerCrawlPPUOperatorConfigurationResultBillingMethodEnumKey = (typeof payPerCrawlPPUOperatorConfigurationResultBillingMethodEnum)[keyof typeof payPerCrawlPPUOperatorConfigurationResultBillingMethodEnum]
+
 export type PayPerCrawlPPUOperatorConfigurationResult = {
   /**
-   * @description Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.
+   * @description How the operator pays for billable usage. manual until the account's Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only.
+   */
+  readonly billing_method: PayPerCrawlPPUOperatorConfigurationResultBillingMethodEnumKey;
+  /**
+   * @description Whether Cloudflare has verified the operator. Set by Cloudflare only.
+   */
+  readonly cf_verified: boolean;
+  /**
+   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
    * @minimum 100000
    * @maximum 999999900000
    */
-  default_price_usd_microcents: number;
+  default_price_usd_microcents: number | null;
   enabled: boolean;
-  name: string;
   /**
-   * @description When this operator was classified for local-only, non-billable settlement. Null for billable operators. Immutable.
-   *
-   * Format: `date-time`
+   * @description Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.
+   * @pattern ^[0-9a-f]{32}$
    */
-  readonly non_billable_since: string | null;
+  id: string;
+  name: string;
 }
 
 export type PayPerCrawlPPUOperatorConfigurationResultResponse = {
@@ -72253,7 +72578,7 @@ export type PayPerCrawlPPUOperatorConfigurationResultResponse = {
 
 export type PayPerCrawlPPUOperatorConfigurationUpdate = {
   /**
-   * @description Default price in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.
+   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.
    * @minimum 100000
    * @maximum 999999900000
    */
@@ -72289,7 +72614,7 @@ export type PayPerCrawlPPUPrice = {
    */
   expires_at?: (string | null) | undefined;
   /**
-   * @description Price in microcents. 1 USD = 100,000,000 microcents.
+   * @description Price of one use in microcents. 1 USD = 100,000,000 microcents.
    */
   price_usd_microcents: number;
   status: PayPerCrawlPPUPriceStatusEnumKey;
@@ -72300,6 +72625,9 @@ export type PayPerCrawlPPUOperatorPrice = {
    * @description Accepted price active at the current time.
    */
   current_price?: PayPerCrawlPPUPrice | undefined;
+  /**
+   * @description The operator's default price of one use in microcents.
+   */
   default_price_usd_microcents: number;
   name: string;
   /**
@@ -72349,6 +72677,208 @@ export type PayPerCrawlPPUOperatorProposalActionRequest = {
   price_id: number;
 }
 
+export type PayPerCrawlPPUOperatorUsageStatsDataPoint = {
+  /**
+   * @description Identifier of the price agreement the usage was charged against.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description Inclusive start of the UTC hour or day represented by this data point.
+   *
+   * Format: `date-time`
+   */
+  period_start: string;
+  /**
+   * @description Identifier of the publisher.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  publisher_id: string;
+  /**
+   * @description Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  total_price_usd_microcents: number;
+  /**
+   * @description Number of units those events report in this period for this price agreement, which is what they are charged for.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events in this period for this price agreement. An event counts once, however many units it reports.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  usage_count: number;
+}
+
+/**
+ * @description The buyer's usage of one price agreement over the resolved range.
+ */
+export type PayPerCrawlPPUOperatorUsageStatsPublisherPrice = {
+  /**
+   * @description Identifier of the price agreement, as usage reports name it.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description Identifier of the deal the price agreement belongs to. A replaced deal still reports the usage charged against it.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  deal_id: string;
+  /**
+   * @description Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  total_price_usd_microcents: number;
+  /**
+   * @description Number of units those events report for this price agreement, which is what they are charged for.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events for this price agreement. An event counts once, however many units it reports.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  usage_count: number;
+}
+
+/**
+ * @description The buyer's usage of one publisher over the resolved range.
+ */
+export type PayPerCrawlPPUOperatorUsageStatsPublisher = {
+  /**
+   * @description The price agreements the usage was charged against, by deal and then in the order they were proposed.
+   */
+  prices: PayPerCrawlPPUOperatorUsageStatsPublisherPrice[];
+  /**
+   * @description Identifier of the publisher.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  publisher_id: string;
+  /**
+   * @description Display name of the publisher.
+   */
+  publisher_name: string;
+  /**
+   * @description Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  total_price_usd_microcents: number;
+  /**
+   * @description Number of units those events report for this publisher, which is what they are charged for.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events for this publisher. An event counts once, however many units it reports.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  usage_count: number;
+}
+
+export type PayPerCrawlPPUOperatorUsageStatsTotals = {
+  /**
+   * @description Full gross value of that usage in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  total_price_usd_microcents: number;
+  /**
+   * @description Number of units those events report in the resolved range, across every publisher, which is what they are charged for.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events in the resolved range, across every publisher. An event counts once, however many units it reports.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  usage_count: number;
+}
+
+export const payPerCrawlPPUOperatorUsageStatsIntervalEnum = {
+  hour: 'hour',
+  day: 'day',
+} as const;
+
+export type PayPerCrawlPPUOperatorUsageStatsIntervalEnumKey = (typeof payPerCrawlPPUOperatorUsageStatsIntervalEnum)[keyof typeof payPerCrawlPPUOperatorUsageStatsIntervalEnum]
+
+export type PayPerCrawlPPUOperatorUsageStats = {
+  /**
+   * @description Sparse time-series data for the publishers on the current page, ordered by period.
+   */
+  data: PayPerCrawlPPUOperatorUsageStatsDataPoint[];
+  /**
+   * @description UTC aggregation interval selected from the requested range duration.
+   */
+  interval: PayPerCrawlPPUOperatorUsageStatsIntervalEnumKey;
+  /**
+   * @description Time the latest included usage-report rollup run finished, or null before the first run completes.
+   *
+   * Format: `date-time`
+   */
+  last_updated_at: string | null;
+  /**
+   * @description Range-wide usage for the current publisher page, ordered by publisher name and then publisher ID.
+   */
+  publishers: PayPerCrawlPPUOperatorUsageStatsPublisher[];
+  /**
+   * @description Inclusive beginning of the resolved range after UTC interval alignment.
+   *
+   * Format: `date-time`
+   */
+  since: string;
+  totals: PayPerCrawlPPUOperatorUsageStatsTotals;
+  /**
+   * @description Exclusive end of the resolved range after UTC interval alignment.
+   *
+   * Format: `date-time`
+   */
+  until: string;
+}
+
+export type PayPerCrawlPPUOperatorUsageStatsResponse = {
+  result: PayPerCrawlPPUOperatorUsageStats;
+  result_info?: PayPerCrawlResultInfo | undefined;
+  success: boolean;
+}
+
 export type PayPerCrawlPPUPriceResponse = {
   errors?: PayPerCrawlMsg[] | undefined;
   messages?: PayPerCrawlMsg[] | undefined;
@@ -72369,6 +72899,9 @@ export type PayPerCrawlPPUProposal = {
    * Format: `int64`
    */
   price_id: number;
+  /**
+   * @description Proposed price of one use in microcents.
+   */
   price_usd_microcents: number;
   zone_name?: (string | null) | undefined;
 }
@@ -72385,6 +72918,207 @@ export type PayPerCrawlPPUProposalsResponse = {
   success?: boolean | undefined;
 }
 
+export type PayPerCrawlPPUPublisherBalanceAccumulated = {
+  /**
+   * @description Closed-month publisher earnings not yet assigned to a payout, in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  amount_usd_microcents: number;
+  /**
+   * @description Start of the period containing accumulated earnings, or null when there are none.
+   *
+   * Format: `date-time`
+   */
+  since: string | null;
+}
+
+export type PayPerCrawlPPUPublisherBalanceAmount = {
+  /**
+   * @description Publisher earnings in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  amount_usd_microcents: number;
+}
+
+export const payPerCrawlPPUPublisherBalancePayoutBillingMethodEnum = {
+  manual: 'manual',
+  stripe: 'stripe',
+} as const;
+
+export type PayPerCrawlPPUPublisherBalancePayoutBillingMethodEnumKey = (typeof payPerCrawlPPUPublisherBalancePayoutBillingMethodEnum)[keyof typeof payPerCrawlPPUPublisherBalancePayoutBillingMethodEnum]
+
+export const payPerCrawlPPUPublisherBalancePayoutStateEnum = {
+  processing: 'processing',
+  paid: 'paid',
+  reversed: 'reversed',
+  void: 'void',
+  non_billable: 'non_billable',
+} as const;
+
+export type PayPerCrawlPPUPublisherBalancePayoutStateEnumKey = (typeof payPerCrawlPPUPublisherBalancePayoutStateEnum)[keyof typeof payPerCrawlPPUPublisherBalancePayoutStateEnum]
+
+export type PayPerCrawlPPUPublisherBalancePayout = {
+  /**
+   * @description Rounded payout amount in USD cents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  amount_usd_cents: number;
+  /**
+   * @description Settlement method, or null for a non-billable payout.
+   */
+  billing_method: PayPerCrawlPPUPublisherBalancePayoutBillingMethodEnumKey | null;
+  /**
+   * @description Identifier of the payout.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  id: string;
+  /**
+   * @description Time a paid or reversed payout was paid. Null for every other state and for historical successful payouts created before paid-at tracking.
+   *
+   * Format: `date-time`
+   */
+  paid_at: string | null;
+  /**
+   * @description Current payout state exposed to the publisher.
+   */
+  state: PayPerCrawlPPUPublisherBalancePayoutStateEnumKey;
+}
+
+export type PayPerCrawlPPUPublisherBalanceStatement = {
+  /**
+   * @description Full gross value of usage in the month, in USD microcents. 1 USD = 100,000,000 microcents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  gross_usd_microcents: number;
+  /**
+   * @description Complete UTC month in YYYY-MM form.
+   * @pattern ^[0-9]{4}-(0[1-9]|1[0-2])$
+   */
+  month: string;
+  /**
+   * @description Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  net_usd_microcents: number;
+  /**
+   * @description Identifier of the active payout containing this statement, or null when it has not entered a payout.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  payout_id: string | null;
+}
+
+export type PayPerCrawlPPUPublisherBalance = {
+  /**
+   * @description Closed-month earnings not yet assigned to a payout. These carry into the next payout run.
+   */
+  accumulated: PayPerCrawlPPUPublisherBalanceAccumulated;
+  /**
+   * @description Current-month earnings processed by billing and not yet assigned to a payout.
+   */
+  incoming: PayPerCrawlPPUPublisherBalanceAmount;
+  /**
+   * @description Minimum accumulated publisher share required to create a payout, in USD microcents.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  minimum_payout_usd_microcents: number;
+  /**
+   * @description Next UTC cutoff at which completed earnings can be considered for payout.
+   *
+   * Format: `date-time`
+   */
+  next_payout_at: string;
+  /**
+   * @description Payouts linked to statements on this page only.
+   */
+  payouts: PayPerCrawlPPUPublisherBalancePayout[];
+  /**
+   * @description Complete UTC-month statements in this page, newest first.
+   */
+  statements: PayPerCrawlPPUPublisherBalanceStatement[];
+}
+
+export type PayPerCrawlPPUPublisherBalanceResponse = {
+  /**
+   * @description Publisher balance, statements, and payouts.
+   */
+  result: PayPerCrawlPPUPublisherBalance;
+  /**
+   * @description Pagination information for the statement list.
+   */
+  result_info?: {
+    /**
+     * @description Opaque cursor for the next statement page, or null when this is the last page.
+     */
+    cursor: string | null;
+    /**
+     * @description Maximum number of statements returned in this page.
+     *
+     * Format: `int64`
+     */
+    per_page: number;
+  } | undefined;
+  /**
+   * @description Whether the request succeeded. Always true for this response.
+   */
+  success: boolean;
+}
+
+export type PayPerCrawlPPUPublisherCatalogResponse = {
+  result: {
+    /**
+     * @description Cursor of the next page, or null on the last page.
+     */
+    cursor: string | null;
+    /**
+     * @description One page of publishers, ordered by name and then publisher_id.
+     */
+    publishers: PayPerCrawlPPUCatalogPublisher[];
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: boolean;
+}
+
+export type PayPerCrawlPPUPublisherConfiguration = {
+  /**
+   * @description The publisher's display name.
+   */
+  display_name: string;
+  /**
+   * @description Whether Pay Per Use is enabled for the publisher.
+   */
+  enabled: boolean;
+  /**
+   * @description Stable pay-per-use publisher identifier, which deals and usage reports name.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  id: string;
+}
+
+export type PayPerCrawlPPUPublisherConfigurationResponse = {
+  /**
+   * @description The publisher's own configuration.
+   */
+  result: PayPerCrawlPPUPublisherConfiguration;
+  /**
+   * @description Whether the request succeeded. Always true for this response.
+   */
+  success: boolean;
+}
+
 export type PayPerCrawlPPUPublisherPriceAcceptDefaultRequest = {
   action: 'accept_default';
 }
@@ -72392,7 +73126,7 @@ export type PayPerCrawlPPUPublisherPriceAcceptDefaultRequest = {
 export type PayPerCrawlPPUPublisherPriceProposeRequest = {
   action: 'propose';
   /**
-   * @description Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999.
+   * @description Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.
    *
    * Format: `int64`
    * @minimum 100000
@@ -72419,6 +73153,140 @@ export type PayPerCrawlPPUPublisherPriceActionRequest = PayPerCrawlPPUPublisherP
   action: 'resume';
 }
 
+export type PayPerCrawlPPUPublisherSuggestedPricing = {
+  /**
+   * @description Complete ordered suggested-price list. An empty list clears all suggestions. Content type and unit pairs must be unique.
+   */
+  prices: PayPerCrawlPPUPublisherSuggestedPrice[];
+}
+
+export type PayPerCrawlPPUPublisherSuggestedPricingResponse = {
+  result: PayPerCrawlPPUPublisherSuggestedPricing;
+  /**
+   * @description Whether the request succeeded. Always true for this response.
+   */
+  success: boolean;
+}
+
+export type PayPerCrawlPPUPublisherUsageStatsPrice = PayPerCrawlPPUOperatorUsageStatsTotals & {
+  /**
+   * @description Identifier of the price agreement this usage was charged against.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description Identifier of the deal containing the price agreement.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  deal_id: string;
+  /**
+   * @description Labels that describe what the price agreement charges for.
+   */
+  labels: string[];
+}
+
+export type PayPerCrawlPPUPublisherUsageStatsBuyer = PayPerCrawlPPUOperatorUsageStatsTotals & {
+  /**
+   * @description Identifier of the buyer that reported the usage.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  buyer_id: string;
+  /**
+   * @description Display name of the buyer.
+   */
+  buyer_name: string;
+  /**
+   * @description Range-wide usage grouped by the buyer's price agreements.
+   */
+  prices: PayPerCrawlPPUPublisherUsageStatsPrice[];
+}
+
+export type PayPerCrawlPPUPublisherUsageStatsDataPoint = PayPerCrawlPPUOperatorUsageStatsTotals & {
+  /**
+   * @description Identifier of the price agreement the usage was charged against.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  agreement_id: string;
+  /**
+   * @description Identifier of the buyer whose usage is represented.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  buyer_id: string;
+  /**
+   * @description Inclusive start of the UTC hour or day represented by this data point.
+   *
+   * Format: `date-time`
+   */
+  period_start: string;
+}
+
+export const payPerCrawlPPUPublisherUsageStatsIntervalEnum = {
+  hour: 'hour',
+  day: 'day',
+} as const;
+
+export type PayPerCrawlPPUPublisherUsageStatsIntervalEnumKey = (typeof payPerCrawlPPUPublisherUsageStatsIntervalEnum)[keyof typeof payPerCrawlPPUPublisherUsageStatsIntervalEnum]
+
+export type PayPerCrawlPPUPublisherUsageStats = {
+  /**
+   * @description Account-wide billable closed-month earnings not yet assigned to a payout. This is independent of the requested usage range and buyer filter.
+   */
+  accumulated: PayPerCrawlPPUPublisherBalanceAccumulated;
+  /**
+   * @description Range-wide usage for the current buyer page, ordered by buyer name and then buyer ID.
+   */
+  buyers: PayPerCrawlPPUPublisherUsageStatsBuyer[];
+  /**
+   * @description Sparse time-series data for the buyers on the current page, ordered by period.
+   */
+  data: PayPerCrawlPPUPublisherUsageStatsDataPoint[];
+  /**
+   * @description Account-wide billable current-month earnings processed by billing and not yet assigned to a payout. This is independent of the requested usage range and buyer filter.
+   */
+  incoming: PayPerCrawlPPUPublisherBalanceAmount;
+  /**
+   * @description UTC aggregation interval selected from the requested range duration.
+   */
+  interval: PayPerCrawlPPUPublisherUsageStatsIntervalEnumKey;
+  /**
+   * @description Time the latest included usage-report rollup run finished, or null before the first run completes.
+   *
+   * Format: `date-time`
+   */
+  last_updated_at: string | null;
+  /**
+   * @description Inclusive beginning of the resolved range after UTC interval alignment.
+   *
+   * Format: `date-time`
+   */
+  since: string;
+  /**
+   * @description Range-wide totals across every buyer, including buyers outside the current page.
+   */
+  totals: PayPerCrawlPPUOperatorUsageStatsTotals;
+  /**
+   * @description Exclusive end of the resolved range after UTC interval alignment.
+   *
+   * Format: `date-time`
+   */
+  until: string;
+}
+
+export type PayPerCrawlPPUPublisherUsageStatsResponse = {
+  /**
+   * @description Publisher usage statistics for the resolved range.
+   */
+  result: PayPerCrawlPPUPublisherUsageStats;
+  /**
+   * @description Pagination information for the buyer list.
+   */
+  result_info?: PayPerCrawlResultInfo | undefined;
+  /**
+   * @description Whether the request succeeded. Always true for this response.
+   */
+  success: boolean;
+}
+
 export type PayPerCrawlPPUUsageStatsBuyer = {
   /**
    * @description Stable identifier for the buyer.
@@ -72436,7 +73304,14 @@ export type PayPerCrawlPPUUsageStatsBuyer = {
    */
   total_price_usd_microcents: number;
   /**
-   * @description Number of reported usage events attributed to this buyer over the resolved range.
+   * @description Number of units attributed to this buyer over the resolved range.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.
    *
    * Format: `int64`
    * @minimum 1
@@ -72467,6 +73342,13 @@ export type PayPerCrawlPPUUsageStatsDataPoint = {
    */
   total_price_usd_microcents: number;
   /**
+   * @description Number of units represented by this data point.
+   *
+   * Format: `int64`
+   * @minimum 1
+   */
+  unit_count: number;
+  /**
    * @description
    * Format: `int64`
    * @minimum 1
@@ -72483,7 +73365,14 @@ export type PayPerCrawlPPUUsageStatsTotals = {
    */
   total_price_usd_microcents: number;
   /**
-   * @description Number of reported usage events in the selected window.
+   * @description Number of units reported by those usage events. A zone usage event contributes one unit.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  unit_count: number;
+  /**
+   * @description Number of reported usage events in the selected window. An event counts once, however many units it reports.
    *
    * Format: `int64`
    * @minimum 0
@@ -77690,12 +78579,12 @@ export type R2EnableSippyAws = {
      */
     accessKeyId?: string | undefined;
     /**
-     * @description Name of the AWS S3 bucket.
+     * @description Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.
      */
     bucket?: string | undefined;
     provider?: 'aws' | undefined;
     /**
-     * @description AWS region containing the source S3 bucket.
+     * @description AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`).
      */
     region?: string | undefined;
     /**
@@ -77741,11 +78630,11 @@ export type R2EnableSippyAzure = {
      */
     accountKey?: string | undefined;
     /**
-     * @description Name of the Azure Storage account.
+     * @description Name of the Azure Storage account. 3-24 lowercase letters and digits.
      */
     accountName?: string | undefined;
     /**
-     * @description Name of the Azure Blob Storage container.
+     * @description Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`.
      */
     container?: string | undefined;
     provider?: 'azure' | undefined;
@@ -77788,7 +78677,7 @@ export type R2EnableSippyGcs = {
    */
   source?: {
     /**
-     * @description Name of the GCS bucket.
+     * @description Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters.
      */
     bucket?: string | undefined;
     /**
@@ -77840,6 +78729,17 @@ export type R2EnableSippyS3 = {
     accessKeyId?: string | undefined;
     /**
      * @description URL to the S3-compatible API of the bucket.
+     * Must be an `https://` URL. It must not contain credentials, a
+     * query string or a fragment, and its hostname must not be an R2
+     * or Cloudflare-internal host, `localhost`, a
+     * `.local`/`.localdomain`/`.internal`/`.arpa` name, a
+     * single-label name, or a
+     * private, loopback, link-local or reserved IP address literal.
+     * A URL containing `cloudflarestorage.com` anywhere is also
+     * rejected. Hostnames are not resolved during validation.
+     * Redirects from the source are only followed to URLs that meet
+     * the same rules.
+     *
      */
     bucketUrl?: string | undefined;
     provider?: 's3' | undefined;
@@ -322593,6 +323493,16 @@ export type EmailSendingAccountSendBuilderStatus500 = {
   success: false;
 }
 
+export type EmailSendingAccountSendBuilderStatus503 = {
+  errors: {
+    code: number | null;
+    message: 'email.sending.error.authentication.upstream';
+  }[];
+  messages: string[];
+  result: null;
+  success: false;
+}
+
 export type EmailSendingAccountSendBuilderBody = EmailSendingEmailBuilder
 
 export type EmailSendingAccountSendBuilderOptions = {
@@ -322609,6 +323519,7 @@ export type EmailSendingAccountSendBuilderResponses = {
   '409': EmailSendingAccountSendBuilderStatus409;
   '429': EmailSendingAccountSendBuilderStatus429;
   '500': EmailSendingAccountSendBuilderStatus500;
+  '503': EmailSendingAccountSendBuilderStatus503;
 }
 
 /**
@@ -322715,6 +323626,16 @@ export type EmailSendingAccountSendRawMessageStatus500 = {
   success: false;
 }
 
+export type EmailSendingAccountSendRawMessageStatus503 = {
+  errors: {
+    code: number | null;
+    message: 'email.sending.error.authentication.upstream';
+  }[];
+  messages: string[];
+  result: null;
+  success: false;
+}
+
 export type EmailSendingAccountSendRawMessageBody = EmailSendingSendRawRequest
 
 export type EmailSendingAccountSendRawMessageOptions = {
@@ -322731,6 +323652,7 @@ export type EmailSendingAccountSendRawMessageResponses = {
   '409': EmailSendingAccountSendRawMessageStatus409;
   '429': EmailSendingAccountSendRawMessageStatus429;
   '500': EmailSendingAccountSendRawMessageStatus500;
+  '503': EmailSendingAccountSendRawMessageStatus503;
 }
 
 /**
@@ -347921,14 +348843,145 @@ export type PayPerCrawlQueryZonesCanBeEnabledResponses = {
  */
 export type PayPerCrawlQueryZonesCanBeEnabledResponse2 = PayPerCrawlQueryZonesCanBeEnabledStatus200
 
-export type PayPerCrawlListPPUAgreementsPath = {
+export type PayPerCrawlGetPPUBuyerConfigurationPath = {
   /**
    * @description account id
    */
   accountId: string;
 }
 
-export type PayPerCrawlListPPUAgreementsQuery = {
+export type PayPerCrawlGetPPUBuyerConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResultResponse
+
+export type PayPerCrawlGetPPUBuyerConfigurationStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUBuyerConfigurationStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUBuyerConfigurationOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUBuyerConfigurationPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUBuyerConfigurationResponses = {
+  '200': PayPerCrawlGetPPUBuyerConfigurationStatus200;
+  '403': PayPerCrawlGetPPUBuyerConfigurationStatus403;
+  '404': PayPerCrawlGetPPUBuyerConfigurationStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUBuyerConfigurationResponse = PayPerCrawlGetPPUBuyerConfigurationStatus200
+
+export type PayPerCrawlPatchPPUBuyerConfigurationPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlPatchPPUBuyerConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResponse
+
+export type PayPerCrawlPatchPPUBuyerConfigurationStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPatchPPUBuyerConfigurationStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPatchPPUBuyerConfigurationStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPatchPPUBuyerConfigurationStatus409 = PayPerCrawlApiErrorResponse
+
+/**
+ * @description Pay-per-use operator configuration update
+ */
+export type PayPerCrawlPatchPPUBuyerConfigurationBody = PayPerCrawlPPUOperatorConfigurationUpdate
+
+export type PayPerCrawlPatchPPUBuyerConfigurationOptions = {
+  body: PayPerCrawlPatchPPUBuyerConfigurationBody;
+  path: PayPerCrawlPatchPPUBuyerConfigurationPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlPatchPPUBuyerConfigurationResponses = {
+  '200': PayPerCrawlPatchPPUBuyerConfigurationStatus200;
+  '400': PayPerCrawlPatchPPUBuyerConfigurationStatus400;
+  '403': PayPerCrawlPatchPPUBuyerConfigurationStatus403;
+  '404': PayPerCrawlPatchPPUBuyerConfigurationStatus404;
+  '409': PayPerCrawlPatchPPUBuyerConfigurationStatus409;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlPatchPPUBuyerConfigurationResponse = PayPerCrawlPatchPPUBuyerConfigurationStatus200
+
+export type PayPerCrawlPutPPUBuyerConfigurationPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlPutPPUBuyerConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResponse
+
+export type PayPerCrawlPutPPUBuyerConfigurationStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUBuyerConfigurationStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUBuyerConfigurationStatus409 = PayPerCrawlApiErrorResponse
+
+/**
+ * @description Pay-per-use operator configuration
+ */
+export type PayPerCrawlPutPPUBuyerConfigurationBody = PayPerCrawlPPUOperatorConfiguration
+
+export type PayPerCrawlPutPPUBuyerConfigurationOptions = {
+  body: PayPerCrawlPutPPUBuyerConfigurationBody;
+  path: PayPerCrawlPutPPUBuyerConfigurationPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlPutPPUBuyerConfigurationResponses = {
+  '200': PayPerCrawlPutPPUBuyerConfigurationStatus200;
+  '400': PayPerCrawlPutPPUBuyerConfigurationStatus400;
+  '403': PayPerCrawlPutPPUBuyerConfigurationStatus403;
+  '409': PayPerCrawlPutPPUBuyerConfigurationStatus409;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlPutPPUBuyerConfigurationResponse = PayPerCrawlPutPPUBuyerConfigurationStatus200
+
+export type PayPerCrawlGetPPUBuyerUsageStatsPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlGetPPUBuyerUsageStatsQuery = {
+  /**
+   * @description Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.
+   *
+   * Format: `date-time`
+   */
+  since: string;
+  /**
+   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
+   *
+   * Format: `date-time`
+   */
+  until: string;
+  /**
+   * @description Reports only this publisher, totals included. A publisher the buyer has no usage of gives an empty result.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  publisher_id?: string | undefined;
   /**
    * @description Page number.
    * @minimum 1
@@ -347944,71 +348997,211 @@ export type PayPerCrawlListPPUAgreementsQuery = {
   per_page?: number | undefined;
 }
 
-export type PayPerCrawlListPPUAgreementsStatus200 = PayPerCrawlPPUAgreementsResponse
+export type PayPerCrawlGetPPUBuyerUsageStatsStatus200 = PayPerCrawlPPUOperatorUsageStatsResponse
 
-export type PayPerCrawlListPPUAgreementsStatus400 = PayPerCrawlApiErrorResponse
+export type PayPerCrawlGetPPUBuyerUsageStatsStatus400 = PayPerCrawlApiErrorResponse
 
-export type PayPerCrawlListPPUAgreementsStatus403 = PayPerCrawlApiErrorResponse
+export type PayPerCrawlGetPPUBuyerUsageStatsStatus403 = PayPerCrawlApiErrorResponse
 
-export type PayPerCrawlListPPUAgreementsOptions = {
+export type PayPerCrawlGetPPUBuyerUsageStatsStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUBuyerUsageStatsOptions = {
   body?: never | undefined;
-  path: PayPerCrawlListPPUAgreementsPath;
-  query?: PayPerCrawlListPPUAgreementsQuery | undefined;
+  path: PayPerCrawlGetPPUBuyerUsageStatsPath;
+  query: PayPerCrawlGetPPUBuyerUsageStatsQuery;
   headers?: never | undefined;
 }
 
-export type PayPerCrawlListPPUAgreementsResponses = {
-  '200': PayPerCrawlListPPUAgreementsStatus200;
-  '400': PayPerCrawlListPPUAgreementsStatus400;
-  '403': PayPerCrawlListPPUAgreementsStatus403;
+export type PayPerCrawlGetPPUBuyerUsageStatsResponses = {
+  '200': PayPerCrawlGetPPUBuyerUsageStatsStatus200;
+  '400': PayPerCrawlGetPPUBuyerUsageStatsStatus400;
+  '403': PayPerCrawlGetPPUBuyerUsageStatsStatus403;
+  '500': PayPerCrawlGetPPUBuyerUsageStatsStatus500;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type PayPerCrawlListPPUAgreementsResponse = PayPerCrawlListPPUAgreementsStatus200
+export type PayPerCrawlGetPPUBuyerUsageStatsResponse = PayPerCrawlGetPPUBuyerUsageStatsStatus200
 
-export type PayPerCrawlPostPPUAgreementPath = {
+export type PayPerCrawlListPPUDealsPath = {
   /**
    * @description account id
    */
   accountId: string;
 }
 
-export type PayPerCrawlPostPPUAgreementStatus201 = PayPerCrawlPPUAgreementResponse
+export type PayPerCrawlListPPUDealsQuery = {
+  /**
+   * @description Page number.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Results per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
 
-export type PayPerCrawlPostPPUAgreementStatus400 = PayPerCrawlApiErrorResponse
+export type PayPerCrawlListPPUDealsStatus200 = PayPerCrawlPPUDealsResponse
 
-export type PayPerCrawlPostPPUAgreementStatus403 = PayPerCrawlApiErrorResponse
+export type PayPerCrawlListPPUDealsStatus400 = PayPerCrawlApiErrorResponse
 
-export type PayPerCrawlPostPPUAgreementStatus404 = PayPerCrawlApiErrorResponse
+export type PayPerCrawlListPPUDealsStatus403 = PayPerCrawlApiErrorResponse
 
-export type PayPerCrawlPostPPUAgreementStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use agreement
- */
-export type PayPerCrawlPostPPUAgreementBody = PayPerCrawlPPUAgreementRequest
-
-export type PayPerCrawlPostPPUAgreementOptions = {
-  body: PayPerCrawlPostPPUAgreementBody;
-  path: PayPerCrawlPostPPUAgreementPath;
-  query?: never | undefined;
+export type PayPerCrawlListPPUDealsOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlListPPUDealsPath;
+  query?: PayPerCrawlListPPUDealsQuery | undefined;
   headers?: never | undefined;
 }
 
-export type PayPerCrawlPostPPUAgreementResponses = {
-  '201': PayPerCrawlPostPPUAgreementStatus201;
-  '400': PayPerCrawlPostPPUAgreementStatus400;
-  '403': PayPerCrawlPostPPUAgreementStatus403;
-  '404': PayPerCrawlPostPPUAgreementStatus404;
-  '409': PayPerCrawlPostPPUAgreementStatus409;
+export type PayPerCrawlListPPUDealsResponses = {
+  '200': PayPerCrawlListPPUDealsStatus200;
+  '400': PayPerCrawlListPPUDealsStatus400;
+  '403': PayPerCrawlListPPUDealsStatus403;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type PayPerCrawlPostPPUAgreementResponse = PayPerCrawlPostPPUAgreementStatus201
+export type PayPerCrawlListPPUDealsResponse = PayPerCrawlListPPUDealsStatus200
+
+export type PayPerCrawlPostPPUDealPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlPostPPUDealStatus201 = PayPerCrawlPPUDealResponse
+
+export type PayPerCrawlPostPPUDealStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealStatus409 = PayPerCrawlApiErrorResponse
+
+/**
+ * @description Pay-per-use deal
+ */
+export type PayPerCrawlPostPPUDealBody = PayPerCrawlPPUDealRequest
+
+export type PayPerCrawlPostPPUDealOptions = {
+  body: PayPerCrawlPostPPUDealBody;
+  path: PayPerCrawlPostPPUDealPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlPostPPUDealResponses = {
+  '201': PayPerCrawlPostPPUDealStatus201;
+  '400': PayPerCrawlPostPPUDealStatus400;
+  '403': PayPerCrawlPostPPUDealStatus403;
+  '404': PayPerCrawlPostPPUDealStatus404;
+  '409': PayPerCrawlPostPPUDealStatus409;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlPostPPUDealResponse = PayPerCrawlPostPPUDealStatus201
+
+export type PayPerCrawlGetPPUDealPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+  /**
+   * @description Stable pay-per-use deal identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  dealId: string;
+}
+
+export type PayPerCrawlGetPPUDealStatus200 = PayPerCrawlPPUDealResponse
+
+export type PayPerCrawlGetPPUDealStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUDealStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUDealStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUDealOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUDealPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUDealResponses = {
+  '200': PayPerCrawlGetPPUDealStatus200;
+  '400': PayPerCrawlGetPPUDealStatus400;
+  '403': PayPerCrawlGetPPUDealStatus403;
+  '404': PayPerCrawlGetPPUDealStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUDealResponse = PayPerCrawlGetPPUDealStatus200
+
+export type PayPerCrawlPostPPUDealActionPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+  /**
+   * @description Stable pay-per-use deal identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  dealId: string;
+}
+
+export type PayPerCrawlPostPPUDealActionStatus200 = PayPerCrawlPPUDealResponse
+
+export type PayPerCrawlPostPPUDealActionStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealActionStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealActionStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPostPPUDealActionStatus409 = PayPerCrawlApiErrorResponse
+
+/**
+ * @description Pay-per-use deal action
+ */
+export type PayPerCrawlPostPPUDealActionBody = PayPerCrawlPPUDealActionRequest
+
+export type PayPerCrawlPostPPUDealActionOptions = {
+  body: PayPerCrawlPostPPUDealActionBody;
+  path: PayPerCrawlPostPPUDealActionPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlPostPPUDealActionResponses = {
+  '200': PayPerCrawlPostPPUDealActionStatus200;
+  '400': PayPerCrawlPostPPUDealActionStatus400;
+  '403': PayPerCrawlPostPPUDealActionStatus403;
+  '404': PayPerCrawlPostPPUDealActionStatus404;
+  '409': PayPerCrawlPostPPUDealActionStatus409;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlPostPPUDealActionResponse = PayPerCrawlPostPPUDealActionStatus200
 
 export type PayPerUseListEnabledDomainsPath = {
   /**
@@ -348112,118 +349305,6 @@ export type PayPerUseListEnabledPublishersResponses = {
  */
 export type PayPerUseListEnabledPublishersResponse = PayPerUseListEnabledPublishersStatus200
 
-export type PayPerCrawlGetPPUOperatorConfigurationPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlGetPPUOperatorConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResultResponse
-
-export type PayPerCrawlGetPPUOperatorConfigurationStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUOperatorConfigurationStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUOperatorConfigurationOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlGetPPUOperatorConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlGetPPUOperatorConfigurationResponses = {
-  '200': PayPerCrawlGetPPUOperatorConfigurationStatus200;
-  '403': PayPerCrawlGetPPUOperatorConfigurationStatus403;
-  '404': PayPerCrawlGetPPUOperatorConfigurationStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlGetPPUOperatorConfigurationResponse = PayPerCrawlGetPPUOperatorConfigurationStatus200
-
-export type PayPerCrawlPatchPPUOperatorConfigurationPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlPatchPPUOperatorConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResponse
-
-export type PayPerCrawlPatchPPUOperatorConfigurationStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUOperatorConfigurationStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUOperatorConfigurationStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUOperatorConfigurationStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use operator configuration update
- */
-export type PayPerCrawlPatchPPUOperatorConfigurationBody = PayPerCrawlPPUOperatorConfigurationUpdate
-
-export type PayPerCrawlPatchPPUOperatorConfigurationOptions = {
-  body: PayPerCrawlPatchPPUOperatorConfigurationBody;
-  path: PayPerCrawlPatchPPUOperatorConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlPatchPPUOperatorConfigurationResponses = {
-  '200': PayPerCrawlPatchPPUOperatorConfigurationStatus200;
-  '400': PayPerCrawlPatchPPUOperatorConfigurationStatus400;
-  '403': PayPerCrawlPatchPPUOperatorConfigurationStatus403;
-  '404': PayPerCrawlPatchPPUOperatorConfigurationStatus404;
-  '409': PayPerCrawlPatchPPUOperatorConfigurationStatus409;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlPatchPPUOperatorConfigurationResponse = PayPerCrawlPatchPPUOperatorConfigurationStatus200
-
-export type PayPerCrawlPutPPUOperatorConfigurationPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlPutPPUOperatorConfigurationStatus200 = PayPerCrawlPPUOperatorConfigurationResponse
-
-export type PayPerCrawlPutPPUOperatorConfigurationStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPutPPUOperatorConfigurationStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPutPPUOperatorConfigurationStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use operator configuration
- */
-export type PayPerCrawlPutPPUOperatorConfigurationBody = PayPerCrawlPPUOperatorConfiguration
-
-export type PayPerCrawlPutPPUOperatorConfigurationOptions = {
-  body: PayPerCrawlPutPPUOperatorConfigurationBody;
-  path: PayPerCrawlPutPPUOperatorConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlPutPPUOperatorConfigurationResponses = {
-  '200': PayPerCrawlPutPPUOperatorConfigurationStatus200;
-  '400': PayPerCrawlPutPPUOperatorConfigurationStatus400;
-  '403': PayPerCrawlPutPPUOperatorConfigurationStatus403;
-  '409': PayPerCrawlPutPPUOperatorConfigurationStatus409;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlPutPPUOperatorConfigurationResponse = PayPerCrawlPutPPUOperatorConfigurationStatus200
-
 export type PayPerCrawlListPPUProposalsPath = {
   /**
    * @description account id
@@ -348316,6 +349397,286 @@ export type PayPerCrawlPostPPUProposalDecisionResponses = {
  */
 export type PayPerCrawlPostPPUProposalDecisionResponse = PayPerCrawlPostPPUProposalDecisionStatus200
 
+export type PayPerCrawlGetPPUPublisherBalancePath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlGetPPUPublisherBalanceQuery = {
+  /**
+   * @description Select billable earnings or the non-billable test flow.
+   * @default true
+   */
+  billable?: boolean | undefined;
+  /**
+   * @description Number of monthly statements to return.
+   * @minimum 1
+   * @maximum 100
+   * @default 12
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Opaque cursor returned by the previous page.
+   */
+  cursor?: string | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherBalanceStatus200 = PayPerCrawlPPUPublisherBalanceResponse
+
+export type PayPerCrawlGetPPUPublisherBalanceStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherBalanceStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherBalanceStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherBalanceOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUPublisherBalancePath;
+  query?: PayPerCrawlGetPPUPublisherBalanceQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherBalanceResponses = {
+  '200': PayPerCrawlGetPPUPublisherBalanceStatus200;
+  '400': PayPerCrawlGetPPUPublisherBalanceStatus400;
+  '403': PayPerCrawlGetPPUPublisherBalanceStatus403;
+  '500': PayPerCrawlGetPPUPublisherBalanceStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUPublisherBalanceResponse = PayPerCrawlGetPPUPublisherBalanceStatus200
+
+export type PayPerCrawlGetPPUPublisherConfigurationPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlGetPPUPublisherConfigurationStatus200 = PayPerCrawlPPUPublisherConfigurationResponse
+
+export type PayPerCrawlGetPPUPublisherConfigurationStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherConfigurationStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherConfigurationStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherConfigurationOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUPublisherConfigurationPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherConfigurationResponses = {
+  '200': PayPerCrawlGetPPUPublisherConfigurationStatus200;
+  '403': PayPerCrawlGetPPUPublisherConfigurationStatus403;
+  '404': PayPerCrawlGetPPUPublisherConfigurationStatus404;
+  '500': PayPerCrawlGetPPUPublisherConfigurationStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUPublisherConfigurationResponse = PayPerCrawlGetPPUPublisherConfigurationStatus200
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingStatus200 = PayPerCrawlPPUPublisherSuggestedPricingResponse
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUPublisherSuggestedPricingPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherSuggestedPricingResponses = {
+  '200': PayPerCrawlGetPPUPublisherSuggestedPricingStatus200;
+  '403': PayPerCrawlGetPPUPublisherSuggestedPricingStatus403;
+  '404': PayPerCrawlGetPPUPublisherSuggestedPricingStatus404;
+  '500': PayPerCrawlGetPPUPublisherSuggestedPricingStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUPublisherSuggestedPricingResponse = PayPerCrawlGetPPUPublisherSuggestedPricingStatus200
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingStatus200 = PayPerCrawlPPUPublisherSuggestedPricingResponse
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingStatus404 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingBody = PayPerCrawlPPUPublisherSuggestedPricing
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingOptions = {
+  body: PayPerCrawlPutPPUPublisherSuggestedPricingBody;
+  path: PayPerCrawlPutPPUPublisherSuggestedPricingPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlPutPPUPublisherSuggestedPricingResponses = {
+  '200': PayPerCrawlPutPPUPublisherSuggestedPricingStatus200;
+  '400': PayPerCrawlPutPPUPublisherSuggestedPricingStatus400;
+  '403': PayPerCrawlPutPPUPublisherSuggestedPricingStatus403;
+  '404': PayPerCrawlPutPPUPublisherSuggestedPricingStatus404;
+  '500': PayPerCrawlPutPPUPublisherSuggestedPricingStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlPutPPUPublisherSuggestedPricingResponse = PayPerCrawlPutPPUPublisherSuggestedPricingStatus200
+
+export type PayPerCrawlGetPPUPublisherUsageStatsPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlGetPPUPublisherUsageStatsQuery = {
+  /**
+   * @description Requested inclusive beginning of the statistics range as an RFC3339 timestamp.
+   *
+   * Format: `date-time`
+   */
+  since: string;
+  /**
+   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp.
+   *
+   * Format: `date-time`
+   */
+  until: string;
+  /**
+   * @description Reports only this buyer, totals included.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  buyer_id?: string | undefined;
+  /**
+   * @description Page number.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Results per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherUsageStatsStatus200 = PayPerCrawlPPUPublisherUsageStatsResponse
+
+export type PayPerCrawlGetPPUPublisherUsageStatsStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherUsageStatsStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherUsageStatsStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlGetPPUPublisherUsageStatsOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlGetPPUPublisherUsageStatsPath;
+  query: PayPerCrawlGetPPUPublisherUsageStatsQuery;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlGetPPUPublisherUsageStatsResponses = {
+  '200': PayPerCrawlGetPPUPublisherUsageStatsStatus200;
+  '400': PayPerCrawlGetPPUPublisherUsageStatsStatus400;
+  '403': PayPerCrawlGetPPUPublisherUsageStatsStatus403;
+  '500': PayPerCrawlGetPPUPublisherUsageStatsStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlGetPPUPublisherUsageStatsResponse = PayPerCrawlGetPPUPublisherUsageStatsStatus200
+
+export type PayPerCrawlListPPUPublisherCatalogPath = {
+  /**
+   * @description account id
+   */
+  accountId: string;
+}
+
+export type PayPerCrawlListPPUPublisherCatalogQuery = {
+  /**
+   * @description Opaque, account-bound cursor returned by the previous page. Cursors expire after one hour; restart pagination without a cursor after receiving a 400 response for an expired cursor.
+   */
+  cursor?: string | undefined;
+  /**
+   * @description Maximum number of publishers to return
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
+
+export type PayPerCrawlListPPUPublisherCatalogStatus200 = PayPerCrawlPPUPublisherCatalogResponse
+
+export type PayPerCrawlListPPUPublisherCatalogStatus400 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlListPPUPublisherCatalogStatus401 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlListPPUPublisherCatalogStatus403 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlListPPUPublisherCatalogStatus500 = PayPerCrawlApiErrorResponse
+
+export type PayPerCrawlListPPUPublisherCatalogOptions = {
+  body?: never | undefined;
+  path: PayPerCrawlListPPUPublisherCatalogPath;
+  query?: PayPerCrawlListPPUPublisherCatalogQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type PayPerCrawlListPPUPublisherCatalogResponses = {
+  '200': PayPerCrawlListPPUPublisherCatalogStatus200;
+  '400': PayPerCrawlListPPUPublisherCatalogStatus400;
+  '401': PayPerCrawlListPPUPublisherCatalogStatus401;
+  '403': PayPerCrawlListPPUPublisherCatalogStatus403;
+  '500': PayPerCrawlListPPUPublisherCatalogStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PayPerCrawlListPPUPublisherCatalogResponse = PayPerCrawlListPPUPublisherCatalogStatus200
+
 export type PayPerUseSubmitUsageReportPath = {
   /**
    * @description Account identifier for the participant
@@ -348344,7 +349705,7 @@ export type PayPerUseSubmitUsageReportStatus429 = PayPerCrawlApiErrorResponse
 export type PayPerUseSubmitUsageReportStatus500 = PayPerCrawlApiErrorResponse
 
 /**
- * @description UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, and exactly one of publisher_id and url. publisher_id is the 32-character lowercase hexadecimal publisher identifier returned by the enabled publishers endpoint and is charged against that publisher's offer. url is an absolute HTTP or HTTPS source URL with a hostname, for the domains returned by the enabled domains endpoint. A null value counts as absent; a line with both is rejected with code url_and_publisher_id. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.
+ * @description UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, and the content used. Usage of a publisher requires publisher_id, agreement_id and uri: publisher_id and agreement_id are the 32-character lowercase hexadecimal identifiers of the publisher and of one of its price agreements, the agreement_id of a price returned by the enabled publishers and deals endpoints, and the line is charged at that price agreement's price for each unit it reports. units is optional, an integer from 1 to 1000000, and a line without it reports one unit: a deal priced per use sends none, and a deal priced per word or per second sends the count. Cloudflare does not interpret what a unit is; the charge is units times the price. Its uri is one absolute URI with a scheme or a nonempty list of them; it describes the use and does not change the charge. Usage of a domain returned by the enabled domains endpoint requires only uri, a single absolute HTTP or HTTPS URI with a hostname, does not accept units, and is charged at that domain's price. A null value counts as absent. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.
  */
 export type PayPerUseSubmitUsageReportBody = string
 
@@ -348388,7 +349749,7 @@ export type PayPerCrawlGetPPUUsageStatsQuery = {
    */
   since: string;
   /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.
+   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
    *
    * Format: `date-time`
    */
@@ -428877,7 +430238,7 @@ export type PayPerCrawlGetPPUZoneUsageStatsQuery = {
    */
   since: string;
   /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.
+   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
    *
    * Format: `date-time`
    */
@@ -445544,7 +446905,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsQuery = {
    */
   since: string;
   /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.
+   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
    *
    * Format: `date-time`
    */
