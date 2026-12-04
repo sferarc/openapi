@@ -1108,7 +1108,6 @@ import type {
 	AigBillingGetTopupEligibilityStatus400,
 	AigBillingGetTopupEligibilityStatus403,
 	AigBillingGetTopupEligibilityStatus404,
-	AigBillingGetTopupEligibilityStatus409,
 	AigBillingGetTopupEligibilityStatus500,
 	AigBillingGetTopupLimitsPath,
 	AigBillingGetTopupLimitsResponse2,
@@ -36994,7 +36993,7 @@ export async function aigBillingSetTopupConfig(
 
 /**
  * @summary Get top-up eligibility
- * @description Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn't available for the account yet.
+ * @description Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.
  * @link /accounts/{accountId}/ai-gateway/billing/topup/eligibility
  */
 export async function aigBillingGetTopupEligibility(
@@ -37017,7 +37016,6 @@ export async function aigBillingGetTopupEligibility(
 			| AigBillingGetTopupEligibilityStatus400
 			| AigBillingGetTopupEligibilityStatus403
 			| AigBillingGetTopupEligibilityStatus404
-			| AigBillingGetTopupEligibilityStatus409
 			| AigBillingGetTopupEligibilityStatus500
 		>,
 		null,
@@ -37036,7 +37034,7 @@ export async function aigBillingGetTopupEligibility(
 
 /**
  * @summary Check top-up eligibility (deprecated)
- * @description Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
+ * @description Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
  * @deprecated
  * @link /accounts/{accountId}/ai-gateway/billing/topup/eligibility
  */
