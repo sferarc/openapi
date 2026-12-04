@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3962 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3967 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -5343,16 +5343,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3962 operatio
 | `client.api.workflows.worDescribeWorkflowVersionsDag` | `GET /accounts/{accountId}/workflows/{workflowName}/versions/{versionId}/dag` | Get Workflow version dag |
 | `client.api.workflows.worDescribeWorkflowVersionsGraph` | `GET /accounts/{accountId}/workflows/{workflowName}/versions/{versionId}/graph` | Get Workflow version graph |
 
-## cloudflareTunnelHostname
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameList` | `GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames` | List tunnel hostnames |
-| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameCreate` | `POST /accounts/{accountId}/tunnels/{tunnelId}/hostnames` | Create a tunnel hostname |
-| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameDelete` | `DELETE /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Delete a tunnel hostname |
-| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameGet` | `GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Get a tunnel hostname |
-| `client.api.cloudflareTunnelHostname.cloudflareTunnelHostnameUpdate` | `PATCH /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}` | Update a tunnel hostname |
-
 ## urlScannerDeprecated
 
 | Call | Request | Summary |
@@ -5473,6 +5463,21 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3962 operatio
 | `client.api.waitingRoom.waitingRoomPatchWaitingRoomRule` | `PATCH /zones/{zoneId}/waiting_rooms/{waitingRoomId}/rules/{ruleId}` | Patch Waiting Room Rule |
 | `client.api.waitingRoom.waitingRoomGetWaitingRoomStatus` | `GET /zones/{zoneId}/waiting_rooms/{waitingRoomId}/status` | Get waiting room status |
 | `client.api.waitingRoom.generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms` | `GET /{accountOrZone}/{accountOrZoneId}/waiting_rooms` | List waiting rooms for account or zone |
+
+## cloudflareTunnelHostname
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpDeviceHostnameList` | `GET /accounts/{accountId}/warp/{tunnelId}/hostnames` | List device hostnames |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpDeviceHostnameCreate` | `POST /accounts/{accountId}/warp/{tunnelId}/hostnames` | Create a device hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpDeviceHostnameDelete` | `DELETE /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}` | Delete a device hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpDeviceHostnameGet` | `GET /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}` | Get a device hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpDeviceHostnameUpdate` | `PATCH /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}` | Update a device hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpConnectorHostnameList` | `GET /accounts/{accountId}/warp_connector/{tunnelId}/hostnames` | List Mesh node hostnames |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpConnectorHostnameCreate` | `POST /accounts/{accountId}/warp_connector/{tunnelId}/hostnames` | Create a Mesh node hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpConnectorHostnameDelete` | `DELETE /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}` | Delete a Mesh node hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpConnectorHostnameGet` | `GET /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}` | Get a Mesh node hostname |
+| `client.api.cloudflareTunnelHostname.cloudflareTunnelWarpConnectorHostnameUpdate` | `PATCH /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}` | Update a Mesh node hostname |
 
 ## workersAccountSettings
 
