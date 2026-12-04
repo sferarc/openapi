@@ -730,6 +730,7 @@ import type {
 	AccountSubscriptionsGetSubscriptionStatus400,
 	AccountSubscriptionsGetSubscriptionStatus404,
 	AccountSubscriptionsListSubscriptionsPath,
+	AccountSubscriptionsListSubscriptionsQuery,
 	AccountSubscriptionsListSubscriptionsResponse,
 	AccountSubscriptionsListSubscriptionsStatus400,
 	AccountSubscriptionsUpdateSubscriptionBody,
@@ -2820,24 +2821,6 @@ import type {
 	CloudflareTunnelGetWarpConnectorTunnelConnectorPath,
 	CloudflareTunnelGetWarpConnectorTunnelConnectorResponse,
 	CloudflareTunnelGetWarpConnectorTunnelConnectorStatus400,
-	CloudflareTunnelHostnameCreateBody,
-	CloudflareTunnelHostnameCreatePath,
-	CloudflareTunnelHostnameCreateResponse,
-	CloudflareTunnelHostnameCreateStatus400,
-	CloudflareTunnelHostnameDeletePath,
-	CloudflareTunnelHostnameDeleteResponse,
-	CloudflareTunnelHostnameDeleteStatus400,
-	CloudflareTunnelHostnameGetPath,
-	CloudflareTunnelHostnameGetResponse,
-	CloudflareTunnelHostnameGetStatus400,
-	CloudflareTunnelHostnameListPath,
-	CloudflareTunnelHostnameListQuery,
-	CloudflareTunnelHostnameListResponse,
-	CloudflareTunnelHostnameListStatus400,
-	CloudflareTunnelHostnameUpdateBody,
-	CloudflareTunnelHostnameUpdatePath,
-	CloudflareTunnelHostnameUpdateResponse,
-	CloudflareTunnelHostnameUpdateStatus400,
 	CloudflareTunnelListAllTunnelsPath,
 	CloudflareTunnelListAllTunnelsQuery,
 	CloudflareTunnelListAllTunnelsResponse,
@@ -2868,6 +2851,42 @@ import type {
 	CloudflareTunnelUpdateAWarpConnectorTunnelPath,
 	CloudflareTunnelUpdateAWarpConnectorTunnelResponse,
 	CloudflareTunnelUpdateAWarpConnectorTunnelStatus400,
+	CloudflareTunnelWarpConnectorHostnameCreateBody,
+	CloudflareTunnelWarpConnectorHostnameCreatePath,
+	CloudflareTunnelWarpConnectorHostnameCreateResponse,
+	CloudflareTunnelWarpConnectorHostnameCreateStatus400,
+	CloudflareTunnelWarpConnectorHostnameDeletePath,
+	CloudflareTunnelWarpConnectorHostnameDeleteResponse,
+	CloudflareTunnelWarpConnectorHostnameDeleteStatus400,
+	CloudflareTunnelWarpConnectorHostnameGetPath,
+	CloudflareTunnelWarpConnectorHostnameGetResponse,
+	CloudflareTunnelWarpConnectorHostnameGetStatus400,
+	CloudflareTunnelWarpConnectorHostnameListPath,
+	CloudflareTunnelWarpConnectorHostnameListQuery,
+	CloudflareTunnelWarpConnectorHostnameListResponse,
+	CloudflareTunnelWarpConnectorHostnameListStatus400,
+	CloudflareTunnelWarpConnectorHostnameUpdateBody,
+	CloudflareTunnelWarpConnectorHostnameUpdatePath,
+	CloudflareTunnelWarpConnectorHostnameUpdateResponse,
+	CloudflareTunnelWarpConnectorHostnameUpdateStatus400,
+	CloudflareTunnelWarpDeviceHostnameCreateBody,
+	CloudflareTunnelWarpDeviceHostnameCreatePath,
+	CloudflareTunnelWarpDeviceHostnameCreateResponse,
+	CloudflareTunnelWarpDeviceHostnameCreateStatus400,
+	CloudflareTunnelWarpDeviceHostnameDeletePath,
+	CloudflareTunnelWarpDeviceHostnameDeleteResponse,
+	CloudflareTunnelWarpDeviceHostnameDeleteStatus400,
+	CloudflareTunnelWarpDeviceHostnameGetPath,
+	CloudflareTunnelWarpDeviceHostnameGetResponse,
+	CloudflareTunnelWarpDeviceHostnameGetStatus400,
+	CloudflareTunnelWarpDeviceHostnameListPath,
+	CloudflareTunnelWarpDeviceHostnameListQuery,
+	CloudflareTunnelWarpDeviceHostnameListResponse,
+	CloudflareTunnelWarpDeviceHostnameListStatus400,
+	CloudflareTunnelWarpDeviceHostnameUpdateBody,
+	CloudflareTunnelWarpDeviceHostnameUpdatePath,
+	CloudflareTunnelWarpDeviceHostnameUpdateResponse,
+	CloudflareTunnelWarpDeviceHostnameUpdateStatus400,
 	CloudforceOneAddAccountExemptionsBody,
 	CloudforceOneAddAccountExemptionsPath,
 	CloudforceOneAddAccountExemptionsResponse,
@@ -6414,6 +6433,7 @@ import type {
 	GeneratedGetAccountOrZoneAccountOrZoneIdStreamUsageStatus401,
 	GeneratedGetAccountOrZoneAccountOrZoneIdStreamUsageStatus403,
 	GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsPath,
+	GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsQuery,
 	GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsResponse,
 	GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsStatus400,
 	GeneratedGetAccountOrZoneAccountOrZoneIdTagsPath,
@@ -14477,6 +14497,7 @@ import type {
 	UserSubscriptionGetUserSubscriptionResponse,
 	UserSubscriptionGetUserSubscriptionStatus400,
 	UserSubscriptionGetUserSubscriptionStatus404,
+	UserSubscriptionGetUserSubscriptionsQuery,
 	UserSubscriptionGetUserSubscriptionsResponse,
 	UserSubscriptionGetUserSubscriptionsStatus400,
 	UserSubscriptionUpdateUserSubscriptionBody,
@@ -27263,7 +27284,13 @@ export async function spectrumAnalyticsGetZonesReport(
  * @link /user/subscriptions
  */
 export async function userSubscriptionGetUserSubscriptions(
-	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<UserSubscriptionGetUserSubscriptionsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
 ) {
 	const { client: request = defaultClient, ...requestConfig } = config ?? {};
 
@@ -27272,11 +27299,12 @@ export async function userSubscriptionGetUserSubscriptions(
 		ErrorWrapper<UserSubscriptionGetUserSubscriptionsStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<UserSubscriptionGetUserSubscriptionsQuery>,
 		Record<string, string>
 	>({
 		method: "GET",
 		url: `/user/subscriptions`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -68389,8 +68417,12 @@ export async function listSnapshots(
 /**
  * @summary Delete a snapshot
  * @description Deletes a snapshot and its data from the managed registry it was saved in.
- * A snapshot can't be deleted while other snapshots are built on it, or while
- * a container lazy loads it.
+ * Some snapshots can't be deleted while other snapshots are built on them,
+ * and no snapshot can be deleted while a container lazy loads it.
+ * A large snapshot may take longer than one request to delete. The request
+ * then answers 202 and the deletion continues on its own; repeating the
+ * request reports its progress and can speed it up. A 404 after a 202
+ * means the deletion finished.
  * @link /accounts/{accountId}/containers/snapshots/{snapshotId}
  */
 export async function deleteSnapshot(
@@ -129794,9 +129826,11 @@ export async function streamVideosCreateSignedUrlTokensForVideos(
 export async function accountSubscriptionsListSubscriptions(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: AccountSubscriptionsListSubscriptionsPath;
+		queryParams?: Partial<AccountSubscriptionsListSubscriptionsQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -129810,11 +129844,12 @@ export async function accountSubscriptionsListSubscriptions(
 		ErrorWrapper<AccountSubscriptionsListSubscriptionsStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<AccountSubscriptionsListSubscriptionsQuery>,
 		AccountSubscriptionsListSubscriptionsPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/subscriptions`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -131554,227 +131589,6 @@ export async function cloudflareTunnelListAllTunnels(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels`,
 		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary List tunnel hostnames
- * @description Lists and filters the hostnames assigned to a tunnel.
- * @link /accounts/{accountId}/tunnels/{tunnelId}/hostnames
- */
-export async function cloudflareTunnelHostnameList(
-	{
-		pathParams,
-		queryParams,
-		config,
-	}: {
-		pathParams: CloudflareTunnelHostnameListPath;
-		queryParams?: Partial<CloudflareTunnelHostnameListQuery>;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
-		throw new Error(`Missing required path parameter: tunnelId`);
-	}
-	const data = await request<
-		CloudflareTunnelHostnameListResponse,
-		ErrorWrapper<CloudflareTunnelHostnameListStatus400>,
-		null,
-		Record<string, string>,
-		Partial<CloudflareTunnelHostnameListQuery>,
-		CloudflareTunnelHostnameListPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
-		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Create a tunnel hostname
- * @description Assigns a hostname to a tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
- * @link /accounts/{accountId}/tunnels/{tunnelId}/hostnames
- */
-export async function cloudflareTunnelHostnameCreate(
-	{
-		pathParams,
-		body,
-		config,
-	}: {
-		pathParams: CloudflareTunnelHostnameCreatePath;
-		body: CloudflareTunnelHostnameCreateBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
-		throw new Error(`Missing required path parameter: tunnelId`);
-	}
-	const data = await request<
-		CloudflareTunnelHostnameCreateResponse,
-		ErrorWrapper<CloudflareTunnelHostnameCreateStatus400>,
-		CloudflareTunnelHostnameCreateBody,
-		Record<string, string>,
-		Record<string, string>,
-		CloudflareTunnelHostnameCreatePath
-	>({
-		method: "POST",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Delete a tunnel hostname
- * @description Deletes a hostname assigned to a tunnel.
- * @link /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}
- */
-export async function cloudflareTunnelHostnameDelete(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: CloudflareTunnelHostnameDeletePath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
-		throw new Error(`Missing required path parameter: tunnelId`);
-	}
-
-	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
-		throw new Error(`Missing required path parameter: hostnameId`);
-	}
-	const data = await request<
-		CloudflareTunnelHostnameDeleteResponse,
-		ErrorWrapper<CloudflareTunnelHostnameDeleteStatus400>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		CloudflareTunnelHostnameDeletePath
-	>({
-		method: "DELETE",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Get a tunnel hostname
- * @description Fetches a hostname assigned to a tunnel.
- * @link /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}
- */
-export async function cloudflareTunnelHostnameGet(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: CloudflareTunnelHostnameGetPath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
-		throw new Error(`Missing required path parameter: tunnelId`);
-	}
-
-	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
-		throw new Error(`Missing required path parameter: hostnameId`);
-	}
-	const data = await request<
-		CloudflareTunnelHostnameGetResponse,
-		ErrorWrapper<CloudflareTunnelHostnameGetStatus400>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		CloudflareTunnelHostnameGetPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Update a tunnel hostname
- * @description Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
- * @link /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}
- */
-export async function cloudflareTunnelHostnameUpdate(
-	{
-		pathParams,
-		body,
-		config,
-	}: {
-		pathParams: CloudflareTunnelHostnameUpdatePath;
-		body: CloudflareTunnelHostnameUpdateBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
-		throw new Error(`Missing required path parameter: tunnelId`);
-	}
-
-	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
-		throw new Error(`Missing required path parameter: hostnameId`);
-	}
-	const data = await request<
-		CloudflareTunnelHostnameUpdateResponse,
-		ErrorWrapper<CloudflareTunnelHostnameUpdateStatus400>,
-		CloudflareTunnelHostnameUpdateBody,
-		Record<string, string>,
-		Record<string, string>,
-		CloudflareTunnelHostnameUpdatePath
-	>({
-		method: "PATCH",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tunnels/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
-		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -134320,6 +134134,227 @@ export async function waitingRoomListWaitingRoomsAccount(
 }
 
 /**
+ * @summary List device hostnames
+ * @description Lists and filters the hostnames assigned to a device tunnel.
+ * @link /accounts/{accountId}/warp/{tunnelId}/hostnames
+ */
+export async function cloudflareTunnelWarpDeviceHostnameList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpDeviceHostnameListPath;
+		queryParams?: Partial<CloudflareTunnelWarpDeviceHostnameListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpDeviceHostnameListResponse,
+		ErrorWrapper<CloudflareTunnelWarpDeviceHostnameListStatus400>,
+		null,
+		Record<string, string>,
+		Partial<CloudflareTunnelWarpDeviceHostnameListQuery>,
+		CloudflareTunnelWarpDeviceHostnameListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a device hostname
+ * @description Assigns a hostname to a device tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
+ * @link /accounts/{accountId}/warp/{tunnelId}/hostnames
+ */
+export async function cloudflareTunnelWarpDeviceHostnameCreate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpDeviceHostnameCreatePath;
+		body: CloudflareTunnelWarpDeviceHostnameCreateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpDeviceHostnameCreateResponse,
+		ErrorWrapper<CloudflareTunnelWarpDeviceHostnameCreateStatus400>,
+		CloudflareTunnelWarpDeviceHostnameCreateBody,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpDeviceHostnameCreatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a device hostname
+ * @description Deletes a hostname assigned to a device tunnel.
+ * @link /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpDeviceHostnameDelete(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpDeviceHostnameDeletePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpDeviceHostnameDeleteResponse,
+		ErrorWrapper<CloudflareTunnelWarpDeviceHostnameDeleteStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpDeviceHostnameDeletePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a device hostname
+ * @description Fetches a hostname assigned to a device tunnel.
+ * @link /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpDeviceHostnameGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpDeviceHostnameGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpDeviceHostnameGetResponse,
+		ErrorWrapper<CloudflareTunnelWarpDeviceHostnameGetStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpDeviceHostnameGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a device hostname
+ * @description Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
+ * @link /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpDeviceHostnameUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpDeviceHostnameUpdatePath;
+		body: CloudflareTunnelWarpDeviceHostnameUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpDeviceHostnameUpdateResponse,
+		ErrorWrapper<CloudflareTunnelWarpDeviceHostnameUpdateStatus400>,
+		CloudflareTunnelWarpDeviceHostnameUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpDeviceHostnameUpdatePath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List Mesh nodes
  * @description Lists and filters Mesh nodes in an account.
  * @link /accounts/{accountId}/warp_connector
@@ -134722,6 +134757,227 @@ export async function cloudflareTunnelManualFailoverWarpConnectorTunnel(
 	>({
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/failover`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Mesh node hostnames
+ * @description Lists and filters the hostnames assigned to a Mesh node tunnel.
+ * @link /accounts/{accountId}/warp_connector/{tunnelId}/hostnames
+ */
+export async function cloudflareTunnelWarpConnectorHostnameList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpConnectorHostnameListPath;
+		queryParams?: Partial<CloudflareTunnelWarpConnectorHostnameListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpConnectorHostnameListResponse,
+		ErrorWrapper<CloudflareTunnelWarpConnectorHostnameListStatus400>,
+		null,
+		Record<string, string>,
+		Partial<CloudflareTunnelWarpConnectorHostnameListQuery>,
+		CloudflareTunnelWarpConnectorHostnameListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a Mesh node hostname
+ * @description Assigns a hostname to a Mesh node tunnel. If the tunnel has no active hostnames, the new hostname is always canonical.
+ * @link /accounts/{accountId}/warp_connector/{tunnelId}/hostnames
+ */
+export async function cloudflareTunnelWarpConnectorHostnameCreate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpConnectorHostnameCreatePath;
+		body: CloudflareTunnelWarpConnectorHostnameCreateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpConnectorHostnameCreateResponse,
+		ErrorWrapper<CloudflareTunnelWarpConnectorHostnameCreateStatus400>,
+		CloudflareTunnelWarpConnectorHostnameCreateBody,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpConnectorHostnameCreatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a Mesh node hostname
+ * @description Deletes a hostname assigned to a Mesh node tunnel.
+ * @link /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpConnectorHostnameDelete(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpConnectorHostnameDeletePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpConnectorHostnameDeleteResponse,
+		ErrorWrapper<CloudflareTunnelWarpConnectorHostnameDeleteStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpConnectorHostnameDeletePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a Mesh node hostname
+ * @description Fetches a hostname assigned to a Mesh node tunnel.
+ * @link /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpConnectorHostnameGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpConnectorHostnameGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpConnectorHostnameGetResponse,
+		ErrorWrapper<CloudflareTunnelWarpConnectorHostnameGetStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpConnectorHostnameGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a Mesh node hostname
+ * @description Updates the hostname value or makes it canonical. To unset a canonical hostname, make a different hostname canonical instead.
+ * @link /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}
+ */
+export async function cloudflareTunnelWarpConnectorHostnameUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CloudflareTunnelWarpConnectorHostnameUpdatePath;
+		body: CloudflareTunnelWarpConnectorHostnameUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.tunnelId == null || String(pathParams.tunnelId) === "") {
+		throw new Error(`Missing required path parameter: tunnelId`);
+	}
+
+	if (pathParams?.hostnameId == null || String(pathParams.hostnameId) === "") {
+		throw new Error(`Missing required path parameter: hostnameId`);
+	}
+	const data = await request<
+		CloudflareTunnelWarpConnectorHostnameUpdateResponse,
+		ErrorWrapper<CloudflareTunnelWarpConnectorHostnameUpdateStatus400>,
+		CloudflareTunnelWarpConnectorHostnameUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		CloudflareTunnelWarpConnectorHostnameUpdatePath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/warp_connector/${encodeURIComponent(String(pathParams.tunnelId))}/hostnames/${encodeURIComponent(String(pathParams.hostnameId))}`,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -143785,7 +144041,7 @@ export async function dlpZtRiskScoreIntegrationUpdate(
 
 /**
  * @summary Get risk score info for all users in the account
- * @description Gets the users in an account that have risk events, with the highest risk level, the event
+ * @description Gets the users in an account that have risk events, with the highest recorded risk level, the event
  * count, and the time of the last event for each user. The server reads risk events from at most
  * 180 days before the current time, and after the last reset of each user.
  * Returns 404 when the request reaches a server outside of the configured region of the account.
@@ -143827,8 +144083,8 @@ export async function dlpRiskScoreSummaryGet(
 
 /**
  * @summary Get risk event/score information for a specific user
- * @description Gets the risk level, the last reset time, and the risk events of one user. The server reads
- * risk events from at most 180 days before the current time, and after the last reset of the user.
+ * @description Gets the highest recorded risk level after the user's last reset, the reset time, and the
+ * user's event history. History can include events before the reset, up to 180 days ago.
  * Returns 404 when the request reaches a server outside of the configured region of the account.
  * @link /accounts/{accountId}/zt_risk_scoring/{userId}
  */
@@ -181195,9 +181451,11 @@ export async function generatedGetAccountOrZoneAccountOrZoneIdStreamUsage(
 export async function generatedGetAccountOrZoneAccountOrZoneIdSubscriptions(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsPath;
+		queryParams?: Partial<GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -181215,11 +181473,12 @@ export async function generatedGetAccountOrZoneAccountOrZoneIdSubscriptions(
 		ErrorWrapper<GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsQuery>,
 		GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsPath
 	>({
 		method: "GET",
 		url: `/${encodeURIComponent(String(pathParams.accountOrZone))}/${encodeURIComponent(String(pathParams.accountOrZoneId))}/subscriptions`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -185309,14 +185568,6 @@ export const operationsByPath = {
 	"PATCH /accounts/{accountId}/triggers/{scriptName}": worAddScriptTriggers,
 	"PUT /accounts/{accountId}/triggers/{scriptName}": worReplaceScriptTriggers,
 	"GET /accounts/{accountId}/tunnels": cloudflareTunnelListAllTunnels,
-	"GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames": cloudflareTunnelHostnameList,
-	"POST /accounts/{accountId}/tunnels/{tunnelId}/hostnames": cloudflareTunnelHostnameCreate,
-	"DELETE /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}":
-		cloudflareTunnelHostnameDelete,
-	"GET /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}":
-		cloudflareTunnelHostnameGet,
-	"PATCH /accounts/{accountId}/tunnels/{tunnelId}/hostnames/{hostnameId}":
-		cloudflareTunnelHostnameUpdate,
 	"GET /accounts/{accountId}/urlscanner/response/{responseId}": urlscannerGetResponseText,
 	"GET /accounts/{accountId}/urlscanner/scan": urlscannerSearchScans,
 	"POST /accounts/{accountId}/urlscanner/scan": urlscannerCreateScan,
@@ -185399,6 +185650,14 @@ export const operationsByPath = {
 	"PUT /accounts/{accountId}/vuln_scanner/target_environments/{targetEnvironmentId}":
 		updateTargetEnvironment,
 	"GET /accounts/{accountId}/waiting_rooms": waitingRoomListWaitingRoomsAccount,
+	"GET /accounts/{accountId}/warp/{tunnelId}/hostnames": cloudflareTunnelWarpDeviceHostnameList,
+	"POST /accounts/{accountId}/warp/{tunnelId}/hostnames": cloudflareTunnelWarpDeviceHostnameCreate,
+	"DELETE /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpDeviceHostnameDelete,
+	"GET /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpDeviceHostnameGet,
+	"PATCH /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpDeviceHostnameUpdate,
 	"GET /accounts/{accountId}/warp_connector": cloudflareTunnelListWarpConnectorTunnels,
 	"POST /accounts/{accountId}/warp_connector": cloudflareTunnelCreateAWarpConnectorTunnel,
 	"DELETE /accounts/{accountId}/warp_connector/{tunnelId}":
@@ -185416,6 +185675,16 @@ export const operationsByPath = {
 		cloudflareTunnelGetWarpConnectorTunnelConnector,
 	"PUT /accounts/{accountId}/warp_connector/{tunnelId}/failover":
 		cloudflareTunnelManualFailoverWarpConnectorTunnel,
+	"GET /accounts/{accountId}/warp_connector/{tunnelId}/hostnames":
+		cloudflareTunnelWarpConnectorHostnameList,
+	"POST /accounts/{accountId}/warp_connector/{tunnelId}/hostnames":
+		cloudflareTunnelWarpConnectorHostnameCreate,
+	"DELETE /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpConnectorHostnameDelete,
+	"GET /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpConnectorHostnameGet,
+	"PATCH /accounts/{accountId}/warp_connector/{tunnelId}/hostnames/{hostnameId}":
+		cloudflareTunnelWarpConnectorHostnameUpdate,
 	"GET /accounts/{accountId}/warp_connector/{tunnelId}/token":
 		cloudflareTunnelGetAWarpConnectorTunnelToken,
 	"GET /accounts/{accountId}/workers/account-settings":
@@ -190995,13 +191264,6 @@ export const operationsByTag = {
 		worDescribeWorkflowVersionsDag,
 		worDescribeWorkflowVersionsGraph,
 	},
-	cloudflareTunnelHostname: {
-		cloudflareTunnelHostnameList,
-		cloudflareTunnelHostnameCreate,
-		cloudflareTunnelHostnameDelete,
-		cloudflareTunnelHostnameGet,
-		cloudflareTunnelHostnameUpdate,
-	},
 	urlScannerDeprecated: {
 		urlscannerGetResponseText,
 		urlscannerSearchScans,
@@ -191098,6 +191360,18 @@ export const operationsByTag = {
 		waitingRoomPatchWaitingRoomRule,
 		waitingRoomGetWaitingRoomStatus,
 		generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms,
+	},
+	cloudflareTunnelHostname: {
+		cloudflareTunnelWarpDeviceHostnameList,
+		cloudflareTunnelWarpDeviceHostnameCreate,
+		cloudflareTunnelWarpDeviceHostnameDelete,
+		cloudflareTunnelWarpDeviceHostnameGet,
+		cloudflareTunnelWarpDeviceHostnameUpdate,
+		cloudflareTunnelWarpConnectorHostnameList,
+		cloudflareTunnelWarpConnectorHostnameCreate,
+		cloudflareTunnelWarpConnectorHostnameDelete,
+		cloudflareTunnelWarpConnectorHostnameGet,
+		cloudflareTunnelWarpConnectorHostnameUpdate,
 	},
 	workersAccountSettings: {
 		workerAccountSettingsFetchWorkerAccountSettings,
@@ -196485,12 +196759,6 @@ export const tagDictionary = {
 			"worSendEventWorkflowInstance",
 		],
 	},
-	cloudflareTunnelHostname: {
-		GET: ["cloudflareTunnelHostnameList", "cloudflareTunnelHostnameGet"],
-		POST: ["cloudflareTunnelHostnameCreate"],
-		DELETE: ["cloudflareTunnelHostnameDelete"],
-		PATCH: ["cloudflareTunnelHostnameUpdate"],
-	},
 	urlScannerDeprecated: {
 		GET: [
 			"urlscannerGetResponseText",
@@ -196601,6 +196869,26 @@ export const tagDictionary = {
 			"waitingRoomDeleteWaitingRoom",
 			"waitingRoomDeleteEvent",
 			"waitingRoomDeleteWaitingRoomRule",
+		],
+	},
+	cloudflareTunnelHostname: {
+		GET: [
+			"cloudflareTunnelWarpDeviceHostnameList",
+			"cloudflareTunnelWarpDeviceHostnameGet",
+			"cloudflareTunnelWarpConnectorHostnameList",
+			"cloudflareTunnelWarpConnectorHostnameGet",
+		],
+		POST: [
+			"cloudflareTunnelWarpDeviceHostnameCreate",
+			"cloudflareTunnelWarpConnectorHostnameCreate",
+		],
+		DELETE: [
+			"cloudflareTunnelWarpDeviceHostnameDelete",
+			"cloudflareTunnelWarpConnectorHostnameDelete",
+		],
+		PATCH: [
+			"cloudflareTunnelWarpDeviceHostnameUpdate",
+			"cloudflareTunnelWarpConnectorHostnameUpdate",
 		],
 	},
 	workersAccountSettings: {

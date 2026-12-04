@@ -2384,6 +2384,7 @@ export const abuseReportsMitigatedEntityType = {
   account: 'account',
   zone: 'zone',
   domain: 'domain',
+  workers_script: 'workers_script',
   custom_expression: 'custom_expression',
 } as const;
 
@@ -14422,6 +14423,9 @@ export type AnalyticsSqlAttribute = {
   name: string;
 }
 
+/**
+ * @description Execution statistics. All counters are zero for queries authorized through Worker script grants.
+ */
 export type AnalyticsSqlSqlQueryStatistics = {
   /**
    * @description Number of source bytes read while executing the query.
@@ -14467,6 +14471,9 @@ export type AnalyticsSqlClickHouseJsonQueryResponse = {
    * @minimum 0
    */
   rows_before_limit_at_least: number;
+  /**
+   * @description Execution statistics. All counters are zero for queries authorized through Worker script grants.
+   */
   statistics: AnalyticsSqlSqlQueryStatistics;
 }
 
@@ -14733,6 +14740,9 @@ export type AnalyticsSqlSqlQueryResponse = {
    * @minimum 0
    */
   rows: number;
+  /**
+   * @description Execution statistics. All counters are zero for queries authorized through Worker script grants.
+   */
   statistics: AnalyticsSqlSqlQueryStatistics;
 }
 
@@ -19698,11 +19708,6 @@ export type BotManagementIsRobotsTxtManaged = boolean
 export type BotManagementJsdApiResultsEnabled = boolean
 
 /**
- * @description Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
- */
-export type BotManagementSiteInsightsSharingEnabled = boolean
-
-/**
  * @description A read-only field that indicates whether the zone currently is running the latest ML model.
  */
 export type BotManagementUsingLatestModel = boolean
@@ -19775,11 +19780,6 @@ export type BotManagementBaseConfig = {
    * @example true
    */
   jsd_api_results_enabled?: BotManagementJsdApiResultsEnabled | undefined;
-  /**
-   * @description Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-   * @example true
-   */
-  site_insights_sharing_enabled?: BotManagementSiteInsightsSharingEnabled | undefined;
   /**
    * @description A read-only field that indicates whether the zone currently is running the latest ML model.
    *
@@ -25520,7 +25520,7 @@ export type CcSnapshotID = string
 
 export type CcDeletedSnapshot = {
   /**
-   * @description The bytes of snapshot data the delete removed from the registry, excluding data that another snapshot or image still uses.
+   * @description The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted.
    * @minimum 0
    */
   bytes_reclaimed: number;
@@ -25632,6 +25632,24 @@ export type CcPrepareContainerImageRequestBody = {
    * @description Image url.
    */
   image: CcImage;
+}
+
+/**
+ * @description The deletion is still running and continues on its own.
+ */
+export type CcSnapshotDeletionInProgress = {
+  /**
+   * @description The bytes of snapshot data this deletion has removed from the registry so far.
+   * @minimum 0
+   */
+  bytes_reclaimed: number;
+  /**
+   * @description The ID of a snapshot.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$
+   */
+  id: CcSnapshotID;
 }
 
 export const ccSnapshotRegistryJurisdiction = {
@@ -49084,7 +49102,12 @@ export type GoogleTagGatewayGoogleTagGatewayConfig = {
    */
   endpoint: string;
   /**
-   * @description Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+   * @description Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.
+   * @example true
+   */
+  forwardClientIpHeaders?: boolean | undefined;
+  /**
+   * @description Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
    * @deprecated
    * @example true
    */
@@ -49103,7 +49126,7 @@ export type GoogleTagGatewayGoogleTagGatewayConfig = {
 
 export type GoogleTagGatewayGoogleTagGatewayConfigResponse = GoogleTagGatewayGoogleTagGatewayConfig & {
   /**
-   * @description Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+   * @description Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
    * @deprecated
    * @example true
    */
@@ -61211,22 +61234,25 @@ export type MagicBgpFilterProfile = {
  */
 export type MagicBgpRedistributeSources = {
   /**
-   * @description Redistribute static WAN routes into BGP
+   * @description Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.
+   * @default true
    */
   'static:wan': boolean;
 }
 
 export type MagicBgpSettings = {
   /**
-   * @description Route advertisements from Cloudflare to ramps in this account will use this ASN.
+   * @description The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.
    *
    * Format: `uint32`
    * @minimum 1
+   * @default 13335
    * @example 13335
    */
   cloudflare_asn: number;
   /**
-   * @description
+   * @description When the BGP settings were last modified. Absent if the account's BGP settings have never been updated.
+   *
    * Format: `date-time`
    */
   modified_on?: string | undefined;
@@ -63326,18 +63352,21 @@ export type MagicUpdateBgpFilterProfileRequest = {
 }
 
 /**
- * @description Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.
+ * @description Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.
  */
 export type MagicUpdateBgpSettingsRedistributeSources = {
   /**
-   * @description Redistribute static WAN routes into BGP
+   * @description Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set.
    */
   'static:wan'?: boolean | undefined;
 }
 
+/**
+ * @description Fields that are omitted or null keep their current values.
+ */
 export type MagicUpdateBgpSettingsRequest = {
   /**
-   * @description Route advertisements from Cloudflare to ramps in this account will use this ASN.
+   * @description The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.
    *
    * Format: `uint32`
    * @minimum 1
@@ -63345,7 +63374,7 @@ export type MagicUpdateBgpSettingsRequest = {
    */
   cloudflare_asn?: number | undefined;
   /**
-   * @description Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source.
+   * @description Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values.
    */
   redistribute?: MagicUpdateBgpSettingsRedistributeSources | undefined;
 }
@@ -69204,6 +69233,12 @@ export type OneSelectedGitLabResource = {
    * @description Full GitLab resource path.
    */
   path: string;
+  /**
+   * @description URI of the GitLab resource page.
+   *
+   * Format: `uri`
+   */
+  uri: string;
 }
 
 /**
@@ -70310,6 +70345,7 @@ export type OrganizationsOrganizationFlags = {
   account_deletion: string;
   account_migration: string;
   account_mobility: string;
+  enterprise_account_creation: string;
   enterprise_capability: string;
   member_management: string;
   sub_org_creation: string;
@@ -86068,7 +86104,7 @@ export type RiskScoringRiskEventCluster = {
    */
   first_event_time: string;
   /**
-   * @description Highest risk level. The value is unset when no event maps to a configured behavior.
+   * @description Highest recorded risk level. The value is unset when no event has a recognized level.
    */
   highest_risk_level: RiskScoringMaxRiskLevelKey;
   /**
@@ -86091,7 +86127,7 @@ export type RiskScoringRiskEventCluster = {
 }
 
 /**
- * @description Risk level, last reset time, and daily risk event clusters of one user.
+ * @description Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.
  */
 export type RiskScoringRiskEventClusters = {
   /**
@@ -86127,7 +86163,7 @@ export type RiskScoringRiskEventClusters = {
 
 export type RiskScoringRiskEventClustersResponse = RiskScoringApiResponseSingle & {
   /**
-   * @description Risk level, last reset time, and daily risk event clusters of one user.
+   * @description Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level.
    */
   result?: RiskScoringRiskEventClusters | undefined;
   /**
@@ -86137,7 +86173,7 @@ export type RiskScoringRiskEventClustersResponse = RiskScoringApiResponseSingle 
 }
 
 /**
- * @description Risk level, last reset time, and risk events of one user.
+ * @description Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.
  */
 export type RiskScoringRiskEvents = {
   /**
@@ -86168,7 +86204,7 @@ export type RiskScoringRiskEvents = {
 
 export type RiskScoringRiskEventsResponse = RiskScoringApiResponseSingle & {
   /**
-   * @description Risk level, last reset time, and risk events of one user.
+   * @description Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.
    */
   result?: RiskScoringRiskEvents | undefined;
   /**
@@ -86197,7 +86233,7 @@ export type RiskScoringUserRiskInfo = {
    */
   last_event: string;
   /**
-   * @description Highest risk level. The value is unset when no event maps to a configured behavior.
+   * @description Highest recorded risk level. The value is unset when no event has a recognized level.
    */
   max_risk_level: RiskScoringMaxRiskLevelKey;
   /**
@@ -88186,6 +88222,10 @@ export type RulesetsSetConfigRule = RulesetsRuleSchema & {
      */
     disable_apps?: true | undefined;
     /**
+     * @description Whether to disable Google tag gateway for advertisers.
+     */
+    disable_google_tag_gateway?: true | undefined;
+    /**
      * @description Whether to disable Pay Per Crawl.
      */
     disable_pay_per_crawl?: true | undefined;
@@ -89122,6 +89162,10 @@ export type RulesetsSetConfigRuleWritable = RulesetsRuleWritable & {
      * @deprecated
      */
     disable_apps?: true | undefined;
+    /**
+     * @description Whether to disable Google tag gateway for advertisers.
+     */
+    disable_google_tag_gateway?: true | undefined;
     /**
      * @description Whether to disable Pay Per Crawl.
      */
@@ -103953,7 +103997,7 @@ export type TunnelTimestamp = string
  * Format: `uuid`
  * @maxLength 36
  */
-export type TunnelTunnelId3 = string
+export type TunnelTunnelId2 = string
 
 /**
  * @description Cloudflare Tunnel configuration
@@ -103987,7 +104031,7 @@ export type TunnelConfiguration = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnel_id?: TunnelTunnelId3 | undefined;
+  readonly tunnel_id?: TunnelTunnelId2 | undefined;
   /**
    * @description The version of the Tunnel Configuration.
    */
@@ -104069,7 +104113,7 @@ export type TunnelHostnameRecordId = string
  * Format: `uuid`
  * @maxLength 36
  */
-export type TunnelTunnelId2 = string
+export type TunnelTunnelId3 = string
 
 export type TunnelHostnameRecord = {
   /**
@@ -104106,7 +104150,7 @@ export type TunnelHostnameRecord = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  tunnel_id: TunnelTunnelId2;
+  tunnel_id: TunnelTunnelId3;
 }
 
 export type TunnelHostnameRecordResponseCollection = TunnelApiResponseCommon & {
@@ -104186,7 +104230,7 @@ export type TunnelHostnameRoute = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  tunnel_id?: TunnelTunnelId2 | undefined;
+  tunnel_id?: TunnelTunnelId3 | undefined;
   /**
    * @description A user-friendly name for a tunnel.
    * @example api-tunnel
@@ -104316,7 +104360,7 @@ export type TunnelMeshConfigurationResponse = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnel_id: TunnelTunnelId3;
+  readonly tunnel_id: TunnelTunnelId2;
   /**
    * @description Timestamp of the last update. Null if never updated.
    *
@@ -203045,6 +203089,22 @@ export type SpectrumAnalyticsGetZonesReportResponses = {
  */
 export type SpectrumAnalyticsGetZonesReportResponse = SpectrumAnalyticsGetZonesReportStatus200
 
+export type UserSubscriptionGetUserSubscriptionsQuery = {
+  /**
+   * @description Page number of paginated results.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of items per page.
+   * @minimum 1
+   * @maximum 50
+   * @default 25
+   */
+  per_page?: number | undefined;
+}
+
 export type UserSubscriptionGetUserSubscriptionsStatus200 = BillSubsUserSubscriptionResponseCollection
 
 export type UserSubscriptionGetUserSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
@@ -203052,7 +203112,7 @@ export type UserSubscriptionGetUserSubscriptionsStatus400 = BillSubsApiResponseC
 export type UserSubscriptionGetUserSubscriptionsOptions = {
   body?: never | undefined;
   path?: never | undefined;
-  query?: never | undefined;
+  query?: UserSubscriptionGetUserSubscriptionsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -244342,10 +244402,12 @@ export type WorkersAiSearchModelPath = {
 
 export type WorkersAiSearchModelQuery = {
   /**
+   * @minimum 1
    * @default 100
    */
   per_page?: number | undefined;
   /**
+   * @minimum 1
    * @default 1
    */
   page?: number | undefined;
@@ -255867,9 +255929,9 @@ export type AccountBillingHistoryGetBillingHistoryQuery = {
    */
   page?: number | undefined;
   /**
-   * @description Number of items per page.
+   * @description Number of items per page. Values above 50 are capped at 50.
    * @minimum 1
-   * @default 20
+   * @default 50
    */
   per_page?: number | undefined;
   /**
@@ -258937,6 +258999,8 @@ export type AccountsBrowserExtensionInventoriesListPath = {
 export type AccountsBrowserExtensionInventoriesListQuery = {
   /**
    * @description Opaque cursor from a previous response to fetch the next page.
+   * @minLength 1
+   * @maxLength 256
    */
   cursor?: string | undefined;
   /**
@@ -258987,6 +259051,7 @@ export type AccountsBrowserExtensionInventoriesGetPath = {
   /**
    * @description Browser extension registration ID.
    * @minLength 1
+   * @maxLength 256
    */
   registrationId: string;
 }
@@ -268043,7 +268108,7 @@ export type CloudflareTunnelConfigurationDeleteConfigurationPath = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnelId: TunnelTunnelId3;
+  readonly tunnelId: TunnelTunnelId2;
 }
 
 export type CloudflareTunnelConfigurationDeleteConfigurationStatus200 = TunnelApiResponseSingle2 & {
@@ -268083,7 +268148,7 @@ export type CloudflareTunnelConfigurationGetConfigurationPath = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnelId: TunnelTunnelId3;
+  readonly tunnelId: TunnelTunnelId2;
 }
 
 export type CloudflareTunnelConfigurationGetConfigurationStatus200 = TunnelConfigurationResponse
@@ -268121,7 +268186,7 @@ export type CloudflareTunnelConfigurationPutConfigurationPath = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnelId: TunnelTunnelId3;
+  readonly tunnelId: TunnelTunnelId2;
 }
 
 export type CloudflareTunnelConfigurationPutConfigurationStatus200 = TunnelConfigurationResponse
@@ -293765,7 +293830,7 @@ export type RssArticleListQuery = {
    */
   fetched_before?: string | undefined;
   /**
-   * @description Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.
+   * @description Exact match, after trimming, on a feed's `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.
    */
   feed_category?: string | undefined;
   /**
@@ -295871,13 +295936,13 @@ export type RssFeedListQuery = {
    */
   limit?: number | undefined;
   /**
-   * @description Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.
+   * @description Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.
    * @pattern ^-?(created_at|title|category|url)$
    * @default '-created_at'
    */
   sort?: string | undefined;
   /**
-   * @description Exact feed-category filter, up to 100 characters. Omit to include all categories.
+   * @description Exact feed-category filter, up to 100 characters: a feed's `category_id` from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.
    * @maxLength 100
    */
   category?: string | undefined;
@@ -295922,6 +295987,22 @@ export type RssFeedListStatus200 = {
     custom_feed_limit: number;
     feeds: {
       /**
+       * @description Beta. Article stats of the feed, counted when the feed is read.
+       */
+      articles: {
+        /**
+         * @description When the feed's newest stored article was fetched. Null when it has none.
+         *
+         * Format: `date-time`
+         */
+        readonly last_fetched_at: string | null;
+        /**
+         * @description Number of the feed's stored articles.
+         * @minimum 0
+         */
+        total: number;
+      };
+      /**
        * @description Feed category identifier. Null when unset.
        */
       category_id: string | null;
@@ -295941,7 +296022,37 @@ export type RssFeedListStatus200 = {
        * Format: `uuid`
        */
       id: string;
+      /**
+       * @description Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+       */
+      issues: {
+        /**
+         * @description Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+         * @example feed_forbidden
+         */
+        code: string;
+        /**
+         * @description A general, human-readable description of the issue.
+         */
+        message: string;
+      }[];
       last_polled_at: string | null;
+      /**
+       * @description Beta. Polling health of the feed.
+       */
+      poll: {
+        /**
+         * @description Failed polls since the last success. 0 after a successful poll.
+         * @minimum 0
+         */
+        consecutive_failures: number;
+        /**
+         * @description When a poll of the feed last succeeded. Null when none has.
+         *
+         * Format: `date-time`
+         */
+        readonly last_success_at: string | null;
+      };
       poll_interval_s: number;
       /**
        * @description `custom` for a feed added by URL, `curated` for a curated catalog feed.
@@ -296022,6 +296133,22 @@ export type RssFeedCreateStatus201 = {
   }[];
   result: {
     /**
+     * @description Beta. Article stats of the feed, counted when the feed is read.
+     */
+    articles: {
+      /**
+       * @description When the feed's newest stored article was fetched. Null when it has none.
+       *
+       * Format: `date-time`
+       */
+      readonly last_fetched_at: string | null;
+      /**
+       * @description Number of the feed's stored articles.
+       * @minimum 0
+       */
+      total: number;
+    };
+    /**
      * @description Feed category identifier. Null when unset.
      */
     category_id: string | null;
@@ -296041,7 +296168,37 @@ export type RssFeedCreateStatus201 = {
      * Format: `uuid`
      */
     id: string;
+    /**
+     * @description Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+     */
+    issues: {
+      /**
+       * @description Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+       * @example feed_forbidden
+       */
+      code: string;
+      /**
+       * @description A general, human-readable description of the issue.
+       */
+      message: string;
+    }[];
     last_polled_at: string | null;
+    /**
+     * @description Beta. Polling health of the feed.
+     */
+    poll: {
+      /**
+       * @description Failed polls since the last success. 0 after a successful poll.
+       * @minimum 0
+       */
+      consecutive_failures: number;
+      /**
+       * @description When a poll of the feed last succeeded. Null when none has.
+       *
+       * Format: `date-time`
+       */
+      readonly last_success_at: string | null;
+    };
     poll_interval_s: number;
     /**
      * @description `custom` for a feed added by URL, `curated` for a curated catalog feed.
@@ -296370,6 +296527,22 @@ export type RssFeedUpdateStatus200 = {
   }[];
   result: {
     /**
+     * @description Beta. Article stats of the feed, counted when the feed is read.
+     */
+    articles: {
+      /**
+       * @description When the feed's newest stored article was fetched. Null when it has none.
+       *
+       * Format: `date-time`
+       */
+      readonly last_fetched_at: string | null;
+      /**
+       * @description Number of the feed's stored articles.
+       * @minimum 0
+       */
+      total: number;
+    };
+    /**
      * @description Feed category identifier. Null when unset.
      */
     category_id: string | null;
@@ -296389,7 +296562,37 @@ export type RssFeedUpdateStatus200 = {
      * Format: `uuid`
      */
     id: string;
+    /**
+     * @description Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+     */
+    issues: {
+      /**
+       * @description Issue code. Known values: `feed_forbidden`: the feed's site denied access to the feed. `feed_not_found`: the feed URL returns not found or gone. `feed_unreadable`: the response is not a readable RSS or Atom feed, or is too large. `feed_unreachable`: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. `content_blocked`: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+       * @example feed_forbidden
+       */
+      code: string;
+      /**
+       * @description A general, human-readable description of the issue.
+       */
+      message: string;
+    }[];
     last_polled_at: string | null;
+    /**
+     * @description Beta. Polling health of the feed.
+     */
+    poll: {
+      /**
+       * @description Failed polls since the last success. 0 after a successful poll.
+       * @minimum 0
+       */
+      consecutive_failures: number;
+      /**
+       * @description When a poll of the feed last succeeded. Null when none has.
+       *
+       * Format: `date-time`
+       */
+      readonly last_success_at: string | null;
+    };
     poll_interval_s: number;
     /**
      * @description `custom` for a feed added by URL, `curated` for a curated catalog feed.
@@ -299334,6 +299537,13 @@ export type DeleteSnapshotStatus200 = CcV4BaseResponse & {
   result: CcDeletedSnapshot;
 }
 
+export type DeleteSnapshotStatus202 = CcV4BaseResponse & {
+  /**
+   * @description The deletion is still running and continues on its own.
+   */
+  result: CcSnapshotDeletionInProgress;
+}
+
 export type DeleteSnapshotStatus400 = CcV4BaseErrorResponse
 
 export type DeleteSnapshotStatus401 = CcV4BaseErrorResponse
@@ -299355,6 +299565,7 @@ export type DeleteSnapshotOptions = {
 
 export type DeleteSnapshotResponses = {
   '200': DeleteSnapshotStatus200;
+  '202': DeleteSnapshotStatus202;
   '400': DeleteSnapshotStatus400;
   '401': DeleteSnapshotStatus401;
   '403': DeleteSnapshotStatus403;
@@ -299366,7 +299577,7 @@ export type DeleteSnapshotResponses = {
 /**
  * @description Union of all possible responses
  */
-export type DeleteSnapshotResponse = DeleteSnapshotStatus200
+export type DeleteSnapshotResponse = DeleteSnapshotStatus200 | DeleteSnapshotStatus202
 
 export type GetSnapshotPath = {
   /**
@@ -339140,6 +339351,9 @@ export type MagicBgpUpdateSettingsStatus200 = MagicMagicBgpSettingsResponse
 
 export type MagicBgpUpdateSettingsStatus400 = MagicApiResponseCommonFailure
 
+/**
+ * @description Fields that are omitted or null keep their current values.
+ */
 export type MagicBgpUpdateSettingsBody = MagicUpdateBgpSettingsRequest
 
 export type MagicBgpUpdateSettingsOptions = {
@@ -365417,6 +365631,10 @@ export type SecretsStoreListQuery = {
    * @default 'created'
    */
   order?: SecretsStoreListOrderEnumKey | undefined;
+  /**
+   * @description Search stores using a filter string, filtering across name.
+   */
+  search?: string | undefined;
 }
 
 export type SecretsStoreListStatus200 = SecretsStoreStoresResponseCollection
@@ -371575,6 +371793,22 @@ export type AccountSubscriptionsListSubscriptionsPath = {
   readonly accountId: BillSubsIdentifier;
 }
 
+export type AccountSubscriptionsListSubscriptionsQuery = {
+  /**
+   * @description Page number of paginated results.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of items per page.
+   * @minimum 1
+   * @maximum 50
+   * @default 25
+   */
+  per_page?: number | undefined;
+}
+
 export type AccountSubscriptionsListSubscriptionsStatus200 = BillSubsAccountSubscriptionResponseCollection
 
 export type AccountSubscriptionsListSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
@@ -371582,7 +371816,7 @@ export type AccountSubscriptionsListSubscriptionsStatus400 = BillSubsApiResponse
 export type AccountSubscriptionsListSubscriptionsOptions = {
   body?: never | undefined;
   path: AccountSubscriptionsListSubscriptionsPath;
-  query?: never | undefined;
+  query?: AccountSubscriptionsListSubscriptionsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -373828,249 +374062,6 @@ export type CloudflareTunnelListAllTunnelsResponses = {
  * @description Union of all possible responses
  */
 export type CloudflareTunnelListAllTunnelsResponse = CloudflareTunnelListAllTunnelsStatus200
-
-export type CloudflareTunnelHostnameListPath = {
-  /**
-   * @description Cloudflare account ID
-   * @maxLength 32
-   * @example 699d98642c564d2e855e9661899b7252
-   */
-  readonly accountId: TunnelAccountId;
-  /**
-   * @description UUID of the tunnel.
-   *
-   * Format: `uuid`
-   * @maxLength 36
-   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
-   */
-  tunnelId: TunnelTunnelId2;
-}
-
-export type CloudflareTunnelHostnameListQuery = {
-  /**
-   * @description If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.
-   */
-  hostname?: string | undefined;
-  /**
-   * @description If set, only list tunnel hostnames with the specified canonical status.
-   */
-  canonical?: boolean | undefined;
-  /**
-   * @description If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.
-   * @default false
-   */
-  is_deleted?: boolean | undefined;
-  /**
-   * @description Number of results to display, up to 1000. The server caps larger values at 1000.
-   * @minimum 1
-   * @maximum 1000
-   */
-  per_page?: TunnelPerPage | undefined;
-  /**
-   * @description Page number to return.
-   * @minimum 1
-   * @default 1
-   */
-  page?: TunnelPageNumber | undefined;
-}
-
-export type CloudflareTunnelHostnameListStatus200 = TunnelHostnameRecordResponseCollection
-
-export type CloudflareTunnelHostnameListStatus400 = TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
-
-export type CloudflareTunnelHostnameListOptions = {
-  body?: never | undefined;
-  path: CloudflareTunnelHostnameListPath;
-  query?: CloudflareTunnelHostnameListQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type CloudflareTunnelHostnameListResponses = {
-  '200': CloudflareTunnelHostnameListStatus200;
-  '400': CloudflareTunnelHostnameListStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type CloudflareTunnelHostnameListResponse = CloudflareTunnelHostnameListStatus200
-
-export type CloudflareTunnelHostnameCreatePath = {
-  /**
-   * @description Cloudflare account ID
-   * @maxLength 32
-   * @example 699d98642c564d2e855e9661899b7252
-   */
-  readonly accountId: TunnelAccountId;
-  /**
-   * @description UUID of the tunnel.
-   *
-   * Format: `uuid`
-   * @maxLength 36
-   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
-   */
-  tunnelId: TunnelTunnelId2;
-}
-
-export type CloudflareTunnelHostnameCreateStatus200 = TunnelHostnameRecordResponseSingle
-
-export type CloudflareTunnelHostnameCreateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-
-export type CloudflareTunnelHostnameCreateBody = TunnelPostHostnameRecordBody
-
-export type CloudflareTunnelHostnameCreateOptions = {
-  body: CloudflareTunnelHostnameCreateBody;
-  path: CloudflareTunnelHostnameCreatePath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type CloudflareTunnelHostnameCreateResponses = {
-  '200': CloudflareTunnelHostnameCreateStatus200;
-  '400': CloudflareTunnelHostnameCreateStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type CloudflareTunnelHostnameCreateResponse = CloudflareTunnelHostnameCreateStatus200
-
-export type CloudflareTunnelHostnameDeletePath = {
-  /**
-   * @description Cloudflare account ID
-   * @maxLength 32
-   * @example 699d98642c564d2e855e9661899b7252
-   */
-  readonly accountId: TunnelAccountId;
-  /**
-   * @description UUID of the tunnel.
-   *
-   * Format: `uuid`
-   * @maxLength 36
-   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
-   */
-  tunnelId: TunnelTunnelId2;
-  /**
-   * @description UUID of the tunnel hostname.
-   *
-   * Format: `uuid`
-   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
-   */
-  hostnameId: TunnelHostnameRecordId;
-}
-
-export type CloudflareTunnelHostnameDeleteStatus200 = TunnelHostnameRecordResponseSingle
-
-export type CloudflareTunnelHostnameDeleteStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-
-export type CloudflareTunnelHostnameDeleteOptions = {
-  body?: never | undefined;
-  path: CloudflareTunnelHostnameDeletePath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type CloudflareTunnelHostnameDeleteResponses = {
-  '200': CloudflareTunnelHostnameDeleteStatus200;
-  '400': CloudflareTunnelHostnameDeleteStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type CloudflareTunnelHostnameDeleteResponse = CloudflareTunnelHostnameDeleteStatus200
-
-export type CloudflareTunnelHostnameGetPath = {
-  /**
-   * @description Cloudflare account ID
-   * @maxLength 32
-   * @example 699d98642c564d2e855e9661899b7252
-   */
-  readonly accountId: TunnelAccountId;
-  /**
-   * @description UUID of the tunnel.
-   *
-   * Format: `uuid`
-   * @maxLength 36
-   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
-   */
-  tunnelId: TunnelTunnelId2;
-  /**
-   * @description UUID of the tunnel hostname.
-   *
-   * Format: `uuid`
-   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
-   */
-  hostnameId: TunnelHostnameRecordId;
-}
-
-export type CloudflareTunnelHostnameGetStatus200 = TunnelHostnameRecordResponseSingle
-
-export type CloudflareTunnelHostnameGetStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-
-export type CloudflareTunnelHostnameGetOptions = {
-  body?: never | undefined;
-  path: CloudflareTunnelHostnameGetPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type CloudflareTunnelHostnameGetResponses = {
-  '200': CloudflareTunnelHostnameGetStatus200;
-  '400': CloudflareTunnelHostnameGetStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type CloudflareTunnelHostnameGetResponse = CloudflareTunnelHostnameGetStatus200
-
-export type CloudflareTunnelHostnameUpdatePath = {
-  /**
-   * @description Cloudflare account ID
-   * @maxLength 32
-   * @example 699d98642c564d2e855e9661899b7252
-   */
-  readonly accountId: TunnelAccountId;
-  /**
-   * @description UUID of the tunnel.
-   *
-   * Format: `uuid`
-   * @maxLength 36
-   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
-   */
-  tunnelId: TunnelTunnelId2;
-  /**
-   * @description UUID of the tunnel hostname.
-   *
-   * Format: `uuid`
-   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
-   */
-  hostnameId: TunnelHostnameRecordId;
-}
-
-export type CloudflareTunnelHostnameUpdateStatus200 = TunnelHostnameRecordResponseSingle
-
-export type CloudflareTunnelHostnameUpdateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
-
-export type CloudflareTunnelHostnameUpdateBody = TunnelPatchHostnameRecordBody
-
-export type CloudflareTunnelHostnameUpdateOptions = {
-  body: CloudflareTunnelHostnameUpdateBody;
-  path: CloudflareTunnelHostnameUpdatePath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type CloudflareTunnelHostnameUpdateResponses = {
-  '200': CloudflareTunnelHostnameUpdateStatus200;
-  '400': CloudflareTunnelHostnameUpdateStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type CloudflareTunnelHostnameUpdateResponse = CloudflareTunnelHostnameUpdateStatus200
 
 export type UrlscannerGetResponseTextPath = {
   /**
@@ -381192,6 +381183,249 @@ export type WaitingRoomListWaitingRoomsAccountResponses = {
  */
 export type WaitingRoomListWaitingRoomsAccountResponse = WaitingRoomListWaitingRoomsAccountStatus200
 
+export type CloudflareTunnelWarpDeviceHostnameListPath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameListQuery = {
+  /**
+   * @description If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.
+   */
+  hostname?: string | undefined;
+  /**
+   * @description If set, only list tunnel hostnames with the specified canonical status.
+   */
+  canonical?: boolean | undefined;
+  /**
+   * @description If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.
+   * @default false
+   */
+  is_deleted?: boolean | undefined;
+  /**
+   * @description Number of results to display, up to 1000. The server caps larger values at 1000.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: TunnelPerPage | undefined;
+  /**
+   * @description Page number to return.
+   * @minimum 1
+   * @default 1
+   */
+  page?: TunnelPageNumber | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameListStatus200 = TunnelHostnameRecordResponseCollection
+
+export type CloudflareTunnelWarpDeviceHostnameListStatus400 = TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpDeviceHostnameListOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpDeviceHostnameListPath;
+  query?: CloudflareTunnelWarpDeviceHostnameListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameListResponses = {
+  '200': CloudflareTunnelWarpDeviceHostnameListStatus200;
+  '400': CloudflareTunnelWarpDeviceHostnameListStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpDeviceHostnameListResponse = CloudflareTunnelWarpDeviceHostnameListStatus200
+
+export type CloudflareTunnelWarpDeviceHostnameCreatePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameCreateStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpDeviceHostnameCreateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpDeviceHostnameCreateBody = TunnelPostHostnameRecordBody
+
+export type CloudflareTunnelWarpDeviceHostnameCreateOptions = {
+  body: CloudflareTunnelWarpDeviceHostnameCreateBody;
+  path: CloudflareTunnelWarpDeviceHostnameCreatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameCreateResponses = {
+  '200': CloudflareTunnelWarpDeviceHostnameCreateStatus200;
+  '400': CloudflareTunnelWarpDeviceHostnameCreateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpDeviceHostnameCreateResponse = CloudflareTunnelWarpDeviceHostnameCreateStatus200
+
+export type CloudflareTunnelWarpDeviceHostnameDeletePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameDeleteStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpDeviceHostnameDeleteStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpDeviceHostnameDeleteOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpDeviceHostnameDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameDeleteResponses = {
+  '200': CloudflareTunnelWarpDeviceHostnameDeleteStatus200;
+  '400': CloudflareTunnelWarpDeviceHostnameDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpDeviceHostnameDeleteResponse = CloudflareTunnelWarpDeviceHostnameDeleteStatus200
+
+export type CloudflareTunnelWarpDeviceHostnameGetPath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameGetStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpDeviceHostnameGetStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpDeviceHostnameGetOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpDeviceHostnameGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameGetResponses = {
+  '200': CloudflareTunnelWarpDeviceHostnameGetStatus200;
+  '400': CloudflareTunnelWarpDeviceHostnameGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpDeviceHostnameGetResponse = CloudflareTunnelWarpDeviceHostnameGetStatus200
+
+export type CloudflareTunnelWarpDeviceHostnameUpdatePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameUpdateStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpDeviceHostnameUpdateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpDeviceHostnameUpdateBody = TunnelPatchHostnameRecordBody
+
+export type CloudflareTunnelWarpDeviceHostnameUpdateOptions = {
+  body: CloudflareTunnelWarpDeviceHostnameUpdateBody;
+  path: CloudflareTunnelWarpDeviceHostnameUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpDeviceHostnameUpdateResponses = {
+  '200': CloudflareTunnelWarpDeviceHostnameUpdateStatus200;
+  '400': CloudflareTunnelWarpDeviceHostnameUpdateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpDeviceHostnameUpdateResponse = CloudflareTunnelWarpDeviceHostnameUpdateStatus200
+
 export type CloudflareTunnelListWarpConnectorTunnelsPath = {
   /**
    * @description Cloudflare account ID
@@ -381470,7 +381704,7 @@ export type CloudflareTunnelConfigurationGetWarpConnectorConfigurationPath = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnelId: TunnelTunnelId3;
+  readonly tunnelId: TunnelTunnelId2;
 }
 
 export type CloudflareTunnelConfigurationGetWarpConnectorConfigurationStatus200 = TunnelMeshConfigurationResponseSingle
@@ -381508,7 +381742,7 @@ export type CloudflareTunnelConfigurationUpdateWarpConnectorConfigurationPath = 
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  readonly tunnelId: TunnelTunnelId3;
+  readonly tunnelId: TunnelTunnelId2;
 }
 
 export type CloudflareTunnelConfigurationUpdateWarpConnectorConfigurationStatus200 = TunnelMeshConfigurationResponseSingle
@@ -381666,6 +381900,249 @@ export type CloudflareTunnelManualFailoverWarpConnectorTunnelResponses = {
  * @description Union of all possible responses
  */
 export type CloudflareTunnelManualFailoverWarpConnectorTunnelResponse = CloudflareTunnelManualFailoverWarpConnectorTunnelStatus200
+
+export type CloudflareTunnelWarpConnectorHostnameListPath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameListQuery = {
+  /**
+   * @description If set, only list tunnel hostnames that contain this value. The filter is case-insensitive.
+   */
+  hostname?: string | undefined;
+  /**
+   * @description If set, only list tunnel hostnames with the specified canonical status.
+   */
+  canonical?: boolean | undefined;
+  /**
+   * @description If `true`, only return deleted tunnel hostnames. If `false` or omitted, exclude deleted tunnel hostnames.
+   * @default false
+   */
+  is_deleted?: boolean | undefined;
+  /**
+   * @description Number of results to display, up to 1000. The server caps larger values at 1000.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: TunnelPerPage | undefined;
+  /**
+   * @description Page number to return.
+   * @minimum 1
+   * @default 1
+   */
+  page?: TunnelPageNumber | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameListStatus200 = TunnelHostnameRecordResponseCollection
+
+export type CloudflareTunnelWarpConnectorHostnameListStatus400 = TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpConnectorHostnameListOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpConnectorHostnameListPath;
+  query?: CloudflareTunnelWarpConnectorHostnameListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameListResponses = {
+  '200': CloudflareTunnelWarpConnectorHostnameListStatus200;
+  '400': CloudflareTunnelWarpConnectorHostnameListStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpConnectorHostnameListResponse = CloudflareTunnelWarpConnectorHostnameListStatus200
+
+export type CloudflareTunnelWarpConnectorHostnameCreatePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameCreateStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpConnectorHostnameCreateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpConnectorHostnameCreateBody = TunnelPostHostnameRecordBody
+
+export type CloudflareTunnelWarpConnectorHostnameCreateOptions = {
+  body: CloudflareTunnelWarpConnectorHostnameCreateBody;
+  path: CloudflareTunnelWarpConnectorHostnameCreatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameCreateResponses = {
+  '200': CloudflareTunnelWarpConnectorHostnameCreateStatus200;
+  '400': CloudflareTunnelWarpConnectorHostnameCreateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpConnectorHostnameCreateResponse = CloudflareTunnelWarpConnectorHostnameCreateStatus200
+
+export type CloudflareTunnelWarpConnectorHostnameDeletePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameDeleteStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpConnectorHostnameDeleteStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpConnectorHostnameDeleteOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpConnectorHostnameDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameDeleteResponses = {
+  '200': CloudflareTunnelWarpConnectorHostnameDeleteStatus200;
+  '400': CloudflareTunnelWarpConnectorHostnameDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpConnectorHostnameDeleteResponse = CloudflareTunnelWarpConnectorHostnameDeleteStatus200
+
+export type CloudflareTunnelWarpConnectorHostnameGetPath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameGetStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpConnectorHostnameGetStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpConnectorHostnameGetOptions = {
+  body?: never | undefined;
+  path: CloudflareTunnelWarpConnectorHostnameGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameGetResponses = {
+  '200': CloudflareTunnelWarpConnectorHostnameGetStatus200;
+  '400': CloudflareTunnelWarpConnectorHostnameGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpConnectorHostnameGetResponse = CloudflareTunnelWarpConnectorHostnameGetStatus200
+
+export type CloudflareTunnelWarpConnectorHostnameUpdatePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description UUID of the tunnel.
+   *
+   * Format: `uuid`
+   * @maxLength 36
+   * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+   */
+  tunnelId: TunnelTunnelId3;
+  /**
+   * @description UUID of the tunnel hostname.
+   *
+   * Format: `uuid`
+   * @example 6b9e2c54-7b1a-4d2d-91ac-53ec83f8b6c8
+   */
+  hostnameId: TunnelHostnameRecordId;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameUpdateStatus200 = TunnelHostnameRecordResponseSingle
+
+export type CloudflareTunnelWarpConnectorHostnameUpdateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+
+export type CloudflareTunnelWarpConnectorHostnameUpdateBody = TunnelPatchHostnameRecordBody
+
+export type CloudflareTunnelWarpConnectorHostnameUpdateOptions = {
+  body: CloudflareTunnelWarpConnectorHostnameUpdateBody;
+  path: CloudflareTunnelWarpConnectorHostnameUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CloudflareTunnelWarpConnectorHostnameUpdateResponses = {
+  '200': CloudflareTunnelWarpConnectorHostnameUpdateStatus200;
+  '400': CloudflareTunnelWarpConnectorHostnameUpdateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CloudflareTunnelWarpConnectorHostnameUpdateResponse = CloudflareTunnelWarpConnectorHostnameUpdateStatus200
 
 export type CloudflareTunnelGetAWarpConnectorTunnelTokenPath = {
   /**
@@ -393177,13 +393654,17 @@ export type WorListConcurrencyKeysStatus200 = {
      */
     created_on: string;
     /**
+     * @description Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
+     */
+    grouped: boolean;
+    /**
      * @description Stable identifier of the concurrency key.
      *
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description Maximum number of steps that may concurrently hold this key.
+     * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
      * @maximum 9007199254740991
      */
     limit: number;
@@ -393263,13 +393744,17 @@ export type WorCreateConcurrencyKeyStatus200 = {
      */
     created_on: string;
     /**
+     * @description Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
+     */
+    grouped: boolean;
+    /**
      * @description Stable identifier of the concurrency key.
      *
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description Maximum number of steps that may concurrently hold this key.
+     * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
      * @maximum 9007199254740991
      */
     limit: number;
@@ -393323,7 +393808,11 @@ export type WorCreateConcurrencyKeyStatus409 = {
 
 export type WorCreateConcurrencyKeyBody = {
   /**
-   * @description Maximum number of steps that may concurrently hold this key.
+   * @description Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
+   */
+  grouped?: boolean | undefined;
+  /**
+   * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
    * @maximum 9007199254740991
    */
   limit: number;
@@ -393474,13 +393963,17 @@ export type WorGetConcurrencyKeyStatus200 = {
      */
     created_on: string;
     /**
+     * @description Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
+     */
+    grouped: boolean;
+    /**
      * @description Stable identifier of the concurrency key.
      *
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description Maximum number of steps that may concurrently hold this key.
+     * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
      * @maximum 9007199254740991
      */
     limit: number;
@@ -393588,13 +394081,17 @@ export type WorUpdateConcurrencyKeyStatus200 = {
      */
     created_on: string;
     /**
+     * @description Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
+     */
+    grouped: boolean;
+    /**
      * @description Stable identifier of the concurrency key.
      *
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description Maximum number of steps that may concurrently hold this key.
+     * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
      * @maximum 9007199254740991
      */
     limit: number;
@@ -393648,7 +394145,7 @@ export type WorUpdateConcurrencyKeyStatus404 = {
 
 export type WorUpdateConcurrencyKeyBody = {
   /**
-   * @description Maximum number of steps that may concurrently hold this key.
+   * @description Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
    * @maximum 9007199254740991
    */
   limit: number;
@@ -396757,7 +397254,7 @@ export type ZeroTrustNetworksRouteHostnameListQuery = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  tunnel_id?: TunnelTunnelId2 | undefined;
+  tunnel_id?: TunnelTunnelId3 | undefined;
   /**
    * @description If set, only list hostname routes with the given comment.
    * @example example%20comment
@@ -396843,7 +397340,7 @@ export type ZeroTrustNetworksRouteHostnameCreateBody = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  tunnel_id?: TunnelTunnelId2 | undefined;
+  tunnel_id?: TunnelTunnelId3 | undefined;
 }
 
 export type ZeroTrustNetworksRouteHostnameCreateOptions = {
@@ -396976,7 +397473,7 @@ export type ZeroTrustNetworksRouteHostnameUpdateBody = {
    * @maxLength 36
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
-  tunnel_id?: TunnelTunnelId2 | undefined;
+  tunnel_id?: TunnelTunnelId3 | undefined;
 }
 
 export type ZeroTrustNetworksRouteHostnameUpdateOptions = {
@@ -447280,6 +447777,22 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsPath = {
   readonly accountOrZoneId: BillSubsIdentifier;
 }
 
+export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsQuery = {
+  /**
+   * @description Page number of paginated results.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of items per page.
+   * @minimum 1
+   * @maximum 50
+   * @default 25
+   */
+  per_page?: number | undefined;
+}
+
 export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsStatus200 = BillSubsAccountSubscriptionResponseCollection
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
@@ -447287,7 +447800,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsStatus400 = Bil
 export type GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsOptions = {
   body?: never | undefined;
   path: GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsPath;
-  query?: never | undefined;
+  query?: GeneratedGetAccountOrZoneAccountOrZoneIdSubscriptionsQuery | undefined;
   headers?: never | undefined;
 }
 
