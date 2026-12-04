@@ -291,7 +291,7 @@ export const chatDetailSchema = z
 					.describe("Enables thinking to generate a response in multiple steps."),
 				thinkingEffort: z
 					.union([
-						z.enum(["none", "minimal", "low", "medium", "high", "max", "xhigh"]),
+						z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
 						z.null().nullable(),
 					])
 					.optional(),
@@ -1797,7 +1797,7 @@ export const chatsCreateBodySchema = z.strictObject({
 				.describe("Enables thinking to generate a response in multiple steps."),
 			thinkingEffort: z
 				.union([
-					z.enum(["none", "minimal", "low", "medium", "high", "max", "xhigh"]),
+					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
 					z.null().nullable(),
 				])
 				.optional(),
@@ -2693,7 +2693,7 @@ export const chatsSendMessageBodySchema = z.strictObject({
 				.describe("Enables thinking to generate a response in multiple steps."),
 			thinkingEffort: z
 				.union([
-					z.enum(["none", "minimal", "low", "medium", "high", "max", "xhigh"]),
+					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
 					z.null().nullable(),
 				])
 				.optional(),
@@ -3502,7 +3502,7 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 				.describe("Enables thinking to generate a response in multiple steps."),
 			thinkingEffort: z
 				.union([
-					z.enum(["none", "minimal", "low", "medium", "high", "max", "xhigh"]),
+					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
 					z.null().nullable(),
 				])
 				.optional(),

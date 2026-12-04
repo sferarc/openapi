@@ -99,8 +99,8 @@ export const chatDetailModelConfigurationThinkingEffort = {
 	low: "low",
 	medium: "medium",
 	high: "high",
-	max: "max",
 	xhigh: "xhigh",
+	max: "max",
 } as const;
 
 export type ChatDetailModelConfigurationThinkingEffortKey =
@@ -2786,8 +2786,8 @@ export const chatsCreateRequestModelConfigurationThinkingEffort = {
 	low: "low",
 	medium: "medium",
 	high: "high",
-	max: "max",
 	xhigh: "xhigh",
+	max: "max",
 } as const;
 
 export type ChatsCreateRequestModelConfigurationThinkingEffortKey =
@@ -3848,8 +3848,8 @@ export const chatsSendMessageRequestModelConfigurationThinkingEffort = {
 	low: "low",
 	medium: "medium",
 	high: "high",
-	max: "max",
 	xhigh: "xhigh",
+	max: "max",
 } as const;
 
 export type ChatsSendMessageRequestModelConfigurationThinkingEffortKey =
@@ -4630,8 +4630,8 @@ export const chatsResolveTaskRequestModelConfigurationThinkingEffort = {
 	low: "low",
 	medium: "medium",
 	high: "high",
-	max: "max",
 	xhigh: "xhigh",
+	max: "max",
 } as const;
 
 export type ChatsResolveTaskRequestModelConfigurationThinkingEffortKey =
