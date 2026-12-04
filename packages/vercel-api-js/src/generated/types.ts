@@ -4342,6 +4342,54 @@ export type Drive = {
 	workloadType?: DriveWorkloadTypeEnumKey | undefined;
 };
 
+/**
+ * @description This object contains information related to a Vercel Sandbox Drive Snapshot.
+ */
+export type DriveSnapshot = {
+	/**
+	 * @description The time when the drive snapshot was created, in milliseconds since the epoch.
+	 * @example 1750344501629
+	 */
+	createdAt: number;
+	/**
+	 * @description The ID of the drive that this snapshot was created from.
+	 */
+	driveId: string;
+	/**
+	 * @description The name of the drive that this snapshot was created from.
+	 */
+	driveName: string;
+	/**
+	 * @description The unique drive snapshot ID.
+	 * @example drive_snap_abc123
+	 */
+	id: string;
+	/**
+	 * @description The drive snapshot size in bytes.
+	 * @example 1099511627776
+	 */
+	maxSizeBytes: number;
+	/**
+	 * @description The unique drive snapshot name within the drive.
+	 * @example backup
+	 */
+	name: string;
+	/**
+	 * @description The project that owns the drive.
+	 * @example prj_abc123
+	 */
+	projectId: string;
+	/**
+	 * @description The region where the drive snapshot is stored.
+	 * @example iad1
+	 */
+	region: string;
+	/**
+	 * @description The measured snapshot size in bytes.
+	 */
+	sizeBytes: number;
+};
+
 export const globalConfigItemValue = {
 	false: false,
 	true: true,
@@ -8261,6 +8309,7 @@ export const userEventTypeEnum = {
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
 	"messageboard-private-sync-created": "messageboard-private-sync-created",
 	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
+	"messageboard-private-updated": "messageboard-private-updated",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
@@ -8269,6 +8318,7 @@ export const userEventTypeEnum = {
 	"messageboard-schema-registered": "messageboard-schema-registered",
 	"messageboard-sync-created": "messageboard-sync-created",
 	"messageboard-sync-removed": "messageboard-sync-removed",
+	"messageboard-updated": "messageboard-updated",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -8895,6 +8945,13 @@ export type UserEvent = {
 				| {
 						boardId: string;
 						operationId: string;
+				  }
+				| {
+						boardId: string;
+						fields: string[];
+						name: string;
+						operationId: string;
+						previousName: string;
 				  }
 				| {
 						boardId: string;
@@ -15541,6 +15598,18 @@ export type UserEvent = {
 						severity?: string | undefined;
 						destinations: {
 							email?: true | undefined;
+							emailRecipients?:
+								| (
+										| {
+												maskedEmail?: string | undefined;
+												userId: string;
+										  }
+										| {
+												maskedEmail: string;
+												userId?: string | undefined;
+										  }
+								  )[]
+								| undefined;
 							inApp?: true | undefined;
 							push?: true | undefined;
 							slack?:
@@ -15566,6 +15635,18 @@ export type UserEvent = {
 						severity?: string | undefined;
 						destinations: {
 							email?: true | undefined;
+							emailRecipients?:
+								| (
+										| {
+												maskedEmail?: string | undefined;
+												userId: string;
+										  }
+										| {
+												maskedEmail: string;
+												userId?: string | undefined;
+										  }
+								  )[]
+								| undefined;
 							inApp?: true | undefined;
 							push?: true | undefined;
 							slack?:
@@ -16759,6 +16840,7 @@ export const listEventTypeNameEnum = {
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
 	"messageboard-private-sync-created": "messageboard-private-sync-created",
 	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
+	"messageboard-private-updated": "messageboard-private-updated",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
@@ -16767,6 +16849,7 @@ export const listEventTypeNameEnum = {
 	"messageboard-schema-registered": "messageboard-schema-registered",
 	"messageboard-sync-created": "messageboard-sync-created",
 	"messageboard-sync-removed": "messageboard-sync-removed",
+	"messageboard-updated": "messageboard-updated",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -17646,6 +17729,7 @@ export const listEventTypeReplacedByEnum = {
 	"messageboard-private-project-revoked": "messageboard-private-project-revoked",
 	"messageboard-private-sync-created": "messageboard-private-sync-created",
 	"messageboard-private-sync-removed": "messageboard-private-sync-removed",
+	"messageboard-private-updated": "messageboard-private-updated",
 	"messageboard-project-channel-created": "messageboard-project-channel-created",
 	"messageboard-project-created": "messageboard-project-created",
 	"messageboard-project-granted": "messageboard-project-granted",
@@ -17654,6 +17738,7 @@ export const listEventTypeReplacedByEnum = {
 	"messageboard-schema-registered": "messageboard-schema-registered",
 	"messageboard-sync-created": "messageboard-sync-created",
 	"messageboard-sync-removed": "messageboard-sync-removed",
+	"messageboard-updated": "messageboard-updated",
 	"messageboard-visibility-updated": "messageboard-visibility-updated",
 	"microfrontend-group-added": "microfrontend-group-added",
 	"microfrontend-group-deleted": "microfrontend-group-deleted",
@@ -52324,6 +52409,7 @@ export type GetAllLogDrainsStatus200 =
 							ai_gateway?: object | undefined;
 							analytics?: object | undefined;
 							audit_log?: object | undefined;
+							cdn_request?: object | undefined;
 							connect?: object | undefined;
 							log?: object | undefined;
 							speed_insights?: object | undefined;
@@ -52497,6 +52583,7 @@ export type GetAllLogDrainsStatus200 =
 							ai_gateway?: object | undefined;
 							analytics?: object | undefined;
 							audit_log?: object | undefined;
+							cdn_request?: object | undefined;
 							connect?: object | undefined;
 							log?: object | undefined;
 							speed_insights?: object | undefined;
@@ -53118,6 +53205,7 @@ export type CreateDrainStatus200 =
 				ai_gateway?: object | undefined;
 				analytics?: object | undefined;
 				audit_log?: object | undefined;
+				cdn_request?: object | undefined;
 				connect?: object | undefined;
 				log?: object | undefined;
 				speed_insights?: object | undefined;
@@ -53287,6 +53375,7 @@ export type CreateDrainStatus200 =
 				ai_gateway?: object | undefined;
 				analytics?: object | undefined;
 				audit_log?: object | undefined;
+				cdn_request?: object | undefined;
 				connect?: object | undefined;
 				log?: object | undefined;
 				speed_insights?: object | undefined;
@@ -54048,6 +54137,7 @@ export type GetDrainsStatus200 = {
 					ai_gateway?: object | undefined;
 					analytics?: object | undefined;
 					audit_log?: object | undefined;
+					cdn_request?: object | undefined;
 					connect?: object | undefined;
 					log?: object | undefined;
 					speed_insights?: object | undefined;
@@ -54219,6 +54309,7 @@ export type GetDrainsStatus200 = {
 					ai_gateway?: object | undefined;
 					analytics?: object | undefined;
 					audit_log?: object | undefined;
+					cdn_request?: object | undefined;
 					connect?: object | undefined;
 					log?: object | undefined;
 					speed_insights?: object | undefined;
@@ -54645,6 +54736,7 @@ export type GetDrainStatus200 = {
 		ai_gateway?: object | undefined;
 		analytics?: object | undefined;
 		audit_log?: object | undefined;
+		cdn_request?: object | undefined;
 		connect?: object | undefined;
 		log?: object | undefined;
 		speed_insights?: object | undefined;
@@ -55141,6 +55233,7 @@ export type UpdateDrainStatus200 =
 				ai_gateway?: object | undefined;
 				analytics?: object | undefined;
 				audit_log?: object | undefined;
+				cdn_request?: object | undefined;
 				connect?: object | undefined;
 				log?: object | undefined;
 				speed_insights?: object | undefined;
@@ -55310,6 +55403,7 @@ export type UpdateDrainStatus200 =
 				ai_gateway?: object | undefined;
 				analytics?: object | undefined;
 				audit_log?: object | undefined;
+				cdn_request?: object | undefined;
 				connect?: object | undefined;
 				log?: object | undefined;
 				speed_insights?: object | undefined;
@@ -56333,6 +56427,458 @@ export type ForkDriveV1Responses = {
  * @description Union of all possible responses
  */
 export type ForkDriveV1Response = ForkDriveV1Status201;
+
+export type CreateDriveSnapshotPath = {
+	/**
+	 * @description Name of the source drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	driveName: string;
+};
+
+export type CreateDriveSnapshotQuery = {
+	/**
+	 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type CreateDriveSnapshotStatus201 = {
+	/**
+	 * @description This object contains information related to a Vercel Sandbox Drive Snapshot.
+	 */
+	snapshot: DriveSnapshot;
+};
+
+export type CreateDriveSnapshotStatus400 = unknown;
+
+export type CreateDriveSnapshotStatus401 = unknown;
+
+export type CreateDriveSnapshotStatus402 = unknown;
+
+export type CreateDriveSnapshotStatus403 = unknown;
+
+export type CreateDriveSnapshotStatus404 = unknown;
+
+export type CreateDriveSnapshotStatus409 = unknown;
+
+export type CreateDriveSnapshotStatus410 = unknown;
+
+export type CreateDriveSnapshotStatus429 = unknown;
+
+export type CreateDriveSnapshotStatus500 = unknown;
+
+export type CreateDriveSnapshotBody =
+	| {
+			/**
+			 * @description Snapshot name, unique within the drive.
+			 * @maxLength 64
+			 * @pattern ^[a-zA-Z0-9_-]+$
+			 * @example backup
+			 */
+			name: string;
+			/**
+			 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+			 * @example prj_abc123
+			 */
+			projectId?: string | undefined;
+	  }
+	| undefined;
+
+export type CreateDriveSnapshotOptions = {
+	body?: CreateDriveSnapshotBody | undefined;
+	path: CreateDriveSnapshotPath;
+	query?: CreateDriveSnapshotQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type CreateDriveSnapshotResponses = {
+	"201": CreateDriveSnapshotStatus201;
+	"400": CreateDriveSnapshotStatus400;
+	"401": CreateDriveSnapshotStatus401;
+	"402": CreateDriveSnapshotStatus402;
+	"403": CreateDriveSnapshotStatus403;
+	"404": CreateDriveSnapshotStatus404;
+	"409": CreateDriveSnapshotStatus409;
+	"410": CreateDriveSnapshotStatus410;
+	"429": CreateDriveSnapshotStatus429;
+	"500": CreateDriveSnapshotStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateDriveSnapshotResponse = CreateDriveSnapshotStatus201;
+
+export type ListDriveSnapshotsPath = {
+	/**
+	 * @description Name of the source drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	driveName: string;
+};
+
+export const listDriveSnapshotsSortByEnum = {
+	name: "name",
+	createdAt: "createdAt",
+} as const;
+
+export type ListDriveSnapshotsSortByEnumKey =
+	(typeof listDriveSnapshotsSortByEnum)[keyof typeof listDriveSnapshotsSortByEnum];
+
+export const listDriveSnapshotsSortOrderEnum = {
+	asc: "asc",
+	desc: "desc",
+} as const;
+
+export type ListDriveSnapshotsSortOrderEnumKey =
+	(typeof listDriveSnapshotsSortOrderEnum)[keyof typeof listDriveSnapshotsSortOrderEnum];
+
+export type ListDriveSnapshotsQuery = {
+	/**
+	 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description Maximum number of snapshots to return in the response. Used for pagination.
+	 * @minimum 1
+	 * @maximum 50
+	 * @default 20
+	 * @example 20
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Opaque pagination cursor from a previous response.
+	 */
+	cursor?: string | undefined;
+	/**
+	 * @description Field to sort snapshots by.
+	 * @default 'name'
+	 */
+	sortBy?: ListDriveSnapshotsSortByEnumKey | undefined;
+	/**
+	 * @description Sort direction for results.
+	 * @default 'desc'
+	 */
+	sortOrder?: ListDriveSnapshotsSortOrderEnumKey | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListDriveSnapshotsStatus200 = {
+	pagination: {
+		count: number;
+		next: string | null;
+	};
+	snapshots: DriveSnapshot[];
+};
+
+export type ListDriveSnapshotsStatus400 = unknown;
+
+export type ListDriveSnapshotsStatus401 = unknown;
+
+export type ListDriveSnapshotsStatus403 = unknown;
+
+export type ListDriveSnapshotsStatus404 = unknown;
+
+export type ListDriveSnapshotsStatus410 = unknown;
+
+export type ListDriveSnapshotsStatus429 = unknown;
+
+export type ListDriveSnapshotsOptions = {
+	body?: never | undefined;
+	path: ListDriveSnapshotsPath;
+	query?: ListDriveSnapshotsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListDriveSnapshotsResponses = {
+	"200": ListDriveSnapshotsStatus200;
+	"400": ListDriveSnapshotsStatus400;
+	"401": ListDriveSnapshotsStatus401;
+	"403": ListDriveSnapshotsStatus403;
+	"404": ListDriveSnapshotsStatus404;
+	"410": ListDriveSnapshotsStatus410;
+	"429": ListDriveSnapshotsStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListDriveSnapshotsResponse = ListDriveSnapshotsStatus200;
+
+export type GetDriveSnapshotPath = {
+	/**
+	 * @description Name of the source drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	driveName: string;
+	/**
+	 * @description Snapshot name, unique within the drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example backup
+	 */
+	snapshotName: string;
+};
+
+export type GetDriveSnapshotQuery = {
+	/**
+	 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetDriveSnapshotStatus200 = {
+	/**
+	 * @description This object contains information related to a Vercel Sandbox Drive Snapshot.
+	 */
+	snapshot: DriveSnapshot;
+};
+
+export type GetDriveSnapshotStatus400 = unknown;
+
+export type GetDriveSnapshotStatus401 = unknown;
+
+export type GetDriveSnapshotStatus403 = unknown;
+
+export type GetDriveSnapshotStatus404 = unknown;
+
+export type GetDriveSnapshotStatus410 = unknown;
+
+export type GetDriveSnapshotStatus429 = unknown;
+
+export type GetDriveSnapshotOptions = {
+	body?: never | undefined;
+	path: GetDriveSnapshotPath;
+	query?: GetDriveSnapshotQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetDriveSnapshotResponses = {
+	"200": GetDriveSnapshotStatus200;
+	"400": GetDriveSnapshotStatus400;
+	"401": GetDriveSnapshotStatus401;
+	"403": GetDriveSnapshotStatus403;
+	"404": GetDriveSnapshotStatus404;
+	"410": GetDriveSnapshotStatus410;
+	"429": GetDriveSnapshotStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetDriveSnapshotResponse = GetDriveSnapshotStatus200;
+
+export type ForkDriveSnapshotV1Path = {
+	/**
+	 * @description Name of the source drive to fork.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+	/**
+	 * @description Snapshot name, unique within the drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example backup
+	 */
+	snapshotName: string;
+};
+
+export type ForkDriveSnapshotV1Query = {
+	/**
+	 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ForkDriveSnapshotV1Status201 = {
+	/**
+	 * @description This object contains information related to a Vercel Sandbox Drive.
+	 */
+	drive: Drive;
+};
+
+export type ForkDriveSnapshotV1Status400 = unknown;
+
+export type ForkDriveSnapshotV1Status401 = unknown;
+
+export type ForkDriveSnapshotV1Status402 = unknown;
+
+export type ForkDriveSnapshotV1Status403 = unknown;
+
+export type ForkDriveSnapshotV1Status404 = unknown;
+
+export type ForkDriveSnapshotV1Status409 = unknown;
+
+export type ForkDriveSnapshotV1Status410 = unknown;
+
+export type ForkDriveSnapshotV1Status429 = unknown;
+
+export type ForkDriveSnapshotV1Status503 = unknown;
+
+export type ForkDriveSnapshotV1Body =
+	| {
+			/**
+			 * @description Name for the forked drive. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).
+			 * @maxLength 64
+			 * @pattern ^[a-zA-Z0-9_-]+$
+			 * @example workspace-fork
+			 */
+			name: string;
+	  }
+	| undefined;
+
+export type ForkDriveSnapshotV1Options = {
+	body?: ForkDriveSnapshotV1Body | undefined;
+	path: ForkDriveSnapshotV1Path;
+	query?: ForkDriveSnapshotV1Query | undefined;
+	headers?: never | undefined;
+};
+
+export type ForkDriveSnapshotV1Responses = {
+	"201": ForkDriveSnapshotV1Status201;
+	"400": ForkDriveSnapshotV1Status400;
+	"401": ForkDriveSnapshotV1Status401;
+	"402": ForkDriveSnapshotV1Status402;
+	"403": ForkDriveSnapshotV1Status403;
+	"404": ForkDriveSnapshotV1Status404;
+	"409": ForkDriveSnapshotV1Status409;
+	"410": ForkDriveSnapshotV1Status410;
+	"429": ForkDriveSnapshotV1Status429;
+	"503": ForkDriveSnapshotV1Status503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ForkDriveSnapshotV1Response = ForkDriveSnapshotV1Status201;
+
+export type DeleteDriveSnapshotPath = {
+	/**
+	 * @description The source drive name or ID.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	driveNameOrId: string;
+	/**
+	 * @description The snapshot name or ID within the drive.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example backup
+	 */
+	snapshotNameOrId: string;
+};
+
+export type DeleteDriveSnapshotQuery = {
+	/**
+	 * @description The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type DeleteDriveSnapshotStatus200 = {
+	/**
+	 * @description This object contains information related to a Vercel Sandbox Drive Snapshot.
+	 */
+	snapshot: DriveSnapshot;
+};
+
+export type DeleteDriveSnapshotStatus400 = unknown;
+
+export type DeleteDriveSnapshotStatus401 = unknown;
+
+export type DeleteDriveSnapshotStatus403 = unknown;
+
+export type DeleteDriveSnapshotStatus404 = unknown;
+
+export type DeleteDriveSnapshotStatus410 = unknown;
+
+export type DeleteDriveSnapshotStatus429 = unknown;
+
+export type DeleteDriveSnapshotOptions = {
+	body?: never | undefined;
+	path: DeleteDriveSnapshotPath;
+	query?: DeleteDriveSnapshotQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type DeleteDriveSnapshotResponses = {
+	"200": DeleteDriveSnapshotStatus200;
+	"400": DeleteDriveSnapshotStatus400;
+	"401": DeleteDriveSnapshotStatus401;
+	"403": DeleteDriveSnapshotStatus403;
+	"404": DeleteDriveSnapshotStatus404;
+	"410": DeleteDriveSnapshotStatus410;
+	"429": DeleteDriveSnapshotStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteDriveSnapshotResponse = DeleteDriveSnapshotStatus200;
 
 export type InvalidateByTagsQuery = {
 	projectIdOrName: string;
@@ -77272,6 +77818,10 @@ export type AddOrganizationTeamBody =
 					 * @description The ID of an existing team to add to the organization (link mode).
 					 */
 					teamId: string;
+					/**
+					 * @description The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team.
+					 * @example platform
+					 */
 					billingPlan: AddOrganizationTeamRequestBillingPlanEnumKey;
 			  }
 			| {
@@ -77280,11 +77830,15 @@ export type AddOrganizationTeamBody =
 					 * @description The slug of an existing team to link, or the slug for a new team to create.
 					 */
 					slug: string;
+					/**
+					 * @description The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team.
+					 * @example platform
+					 */
 					billingPlan: AddOrganizationTeamRequestBillingPlanEnum2Key;
 			  }
 	  ) & {
 			/**
-			 * @description Whether to create a new team under the organization (\"create\") or link an existing one (\"link\").
+			 * @description Whether to create a new team under the organization ("create") or link an existing one ("link").
 			 */
 			mode: AddOrganizationTeamRequestModeEnum4Key;
 			/**
@@ -77299,6 +77853,10 @@ export type AddOrganizationTeamBody =
 			 * @description The display name for a new team. Required in create mode; rejected in link mode.
 			 */
 			name?: string | undefined;
+			/**
+			 * @description The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team.
+			 * @example platform
+			 */
 			billingPlan?: AddOrganizationTeamRequestBillingPlanEnum3Key | undefined;
 	  })
 	| undefined;
@@ -122804,6 +123362,8 @@ export type ListNamedSandboxesStatus422 = unknown;
 
 export type ListNamedSandboxesStatus429 = unknown;
 
+export type ListNamedSandboxesStatus503 = unknown;
+
 export type ListNamedSandboxesOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -122820,6 +123380,7 @@ export type ListNamedSandboxesResponses = {
 	"410": ListNamedSandboxesStatus410;
 	"422": ListNamedSandboxesStatus422;
 	"429": ListNamedSandboxesStatus429;
+	"503": ListNamedSandboxesStatus503;
 };
 
 /**
@@ -123402,6 +123963,12 @@ export type CreateSandboxesV2Body =
 							 * @pattern ^[a-zA-Z0-9_-]+$
 							 */
 							drive: string;
+							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
 							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */
@@ -124313,6 +124880,8 @@ export type ListSessionsStatus429 = unknown;
 
 export type ListSessionsStatus500 = unknown;
 
+export type ListSessionsStatus503 = unknown;
+
 export type ListSessionsOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -124330,6 +124899,7 @@ export type ListSessionsResponses = {
 	"422": ListSessionsStatus422;
 	"429": ListSessionsStatus429;
 	"500": ListSessionsStatus500;
+	"503": ListSessionsStatus503;
 };
 
 /**
@@ -125050,6 +125620,12 @@ export type UpdateSandboxBody =
 							 * @pattern ^[a-zA-Z0-9_-]+$
 							 */
 							drive: string;
+							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
 							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */
@@ -127091,6 +127667,12 @@ export type CreateSandboxesByNameForkV2Body =
 							 */
 							drive: string;
 							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
+							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */
 							mode?: ModeEnum16Key | undefined;
@@ -127756,6 +128338,12 @@ export type CreateSandboxesV3Body =
 							 * @pattern ^[a-zA-Z0-9_-]+$
 							 */
 							drive: string;
+							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
 							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */
@@ -128446,6 +129034,12 @@ export type CreateSandboxesByNameForkV3Body =
 							 */
 							drive: string;
 							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
+							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */
 							mode?: ModeEnum18Key | undefined;
@@ -129114,6 +129708,12 @@ export type CreateSandboxesV4Body =
 							 * @pattern ^[a-zA-Z0-9_-]+$
 							 */
 							drive: string;
+							/**
+							 * @description Named snapshot from the drive to mount as read-only.
+							 * @maxLength 64
+							 * @pattern ^[a-zA-Z0-9_-]+$
+							 */
+							snapshot?: string | undefined;
 							/**
 							 * @description Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 							 */

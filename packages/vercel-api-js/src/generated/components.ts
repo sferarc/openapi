@@ -426,6 +426,19 @@ import type {
 	CreateDrainStatus403,
 	CreateDrainStatus404,
 	CreateDrainStatus410,
+	CreateDriveSnapshotBody,
+	CreateDriveSnapshotPath,
+	CreateDriveSnapshotQuery,
+	CreateDriveSnapshotResponse,
+	CreateDriveSnapshotStatus400,
+	CreateDriveSnapshotStatus401,
+	CreateDriveSnapshotStatus402,
+	CreateDriveSnapshotStatus403,
+	CreateDriveSnapshotStatus404,
+	CreateDriveSnapshotStatus409,
+	CreateDriveSnapshotStatus410,
+	CreateDriveSnapshotStatus429,
+	CreateDriveSnapshotStatus500,
 	CreateEdgeConfigBody,
 	CreateEdgeConfigQuery,
 	CreateEdgeConfigResponse,
@@ -1084,6 +1097,15 @@ import type {
 	DeleteDrivePath,
 	DeleteDriveQuery,
 	DeleteDriveResponse,
+	DeleteDriveSnapshotPath,
+	DeleteDriveSnapshotQuery,
+	DeleteDriveSnapshotResponse,
+	DeleteDriveSnapshotStatus400,
+	DeleteDriveSnapshotStatus401,
+	DeleteDriveSnapshotStatus403,
+	DeleteDriveSnapshotStatus404,
+	DeleteDriveSnapshotStatus410,
+	DeleteDriveSnapshotStatus429,
 	DeleteDriveStatus400,
 	DeleteDriveStatus401,
 	DeleteDriveStatus403,
@@ -1500,6 +1522,19 @@ import type {
 	ForkDrivePath,
 	ForkDriveQuery,
 	ForkDriveResponse,
+	ForkDriveSnapshotV1Body,
+	ForkDriveSnapshotV1Path,
+	ForkDriveSnapshotV1Query,
+	ForkDriveSnapshotV1Response,
+	ForkDriveSnapshotV1Status400,
+	ForkDriveSnapshotV1Status401,
+	ForkDriveSnapshotV1Status402,
+	ForkDriveSnapshotV1Status403,
+	ForkDriveSnapshotV1Status404,
+	ForkDriveSnapshotV1Status409,
+	ForkDriveSnapshotV1Status410,
+	ForkDriveSnapshotV1Status429,
+	ForkDriveSnapshotV1Status503,
 	ForkDriveStatus400,
 	ForkDriveStatus401,
 	ForkDriveStatus402,
@@ -1955,6 +1990,15 @@ import type {
 	GetDrivePath,
 	GetDriveQuery,
 	GetDriveResponse,
+	GetDriveSnapshotPath,
+	GetDriveSnapshotQuery,
+	GetDriveSnapshotResponse,
+	GetDriveSnapshotStatus400,
+	GetDriveSnapshotStatus401,
+	GetDriveSnapshotStatus403,
+	GetDriveSnapshotStatus404,
+	GetDriveSnapshotStatus410,
+	GetDriveSnapshotStatus429,
 	GetDriveStatus400,
 	GetDriveStatus401,
 	GetDriveStatus403,
@@ -2958,6 +3002,15 @@ import type {
 	ListDeploymentFilesStatus403,
 	ListDeploymentFilesStatus404,
 	ListDeploymentFilesStatus410,
+	ListDriveSnapshotsPath,
+	ListDriveSnapshotsQuery,
+	ListDriveSnapshotsResponse,
+	ListDriveSnapshotsStatus400,
+	ListDriveSnapshotsStatus401,
+	ListDriveSnapshotsStatus403,
+	ListDriveSnapshotsStatus404,
+	ListDriveSnapshotsStatus410,
+	ListDriveSnapshotsStatus429,
 	ListDrivesQuery,
 	ListDrivesResponse,
 	ListDrivesStatus400,
@@ -3054,6 +3107,7 @@ import type {
 	ListNamedSandboxesStatus410,
 	ListNamedSandboxesStatus422,
 	ListNamedSandboxesStatus429,
+	ListNamedSandboxesStatus503,
 	ListNetworksQuery,
 	ListNetworksResponse,
 	ListNetworksStatus400,
@@ -3176,6 +3230,7 @@ import type {
 	ListSessionsStatus422,
 	ListSessionsStatus429,
 	ListSessionsStatus500,
+	ListSessionsStatus503,
 	ListSharedEnvVariableQuery,
 	ListSharedEnvVariableResponse,
 	ListSharedEnvVariableStatus400,
@@ -11461,6 +11516,260 @@ export async function forkDriveV1(
 }
 
 /**
+ * @summary Create a drive snapshot
+ * @description Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+ * @link /v1/drives/{driveName}/snapshots
+ */
+export async function createDriveSnapshot(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: CreateDriveSnapshotPath;
+		body?: CreateDriveSnapshotBody;
+		queryParams?: Partial<CreateDriveSnapshotQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.driveName == null || String(pathParams.driveName) === "") {
+		throw new Error(`Missing required path parameter: driveName`);
+	}
+	const data = await request<
+		CreateDriveSnapshotResponse,
+		ErrorWrapper<
+			| CreateDriveSnapshotStatus400
+			| CreateDriveSnapshotStatus401
+			| CreateDriveSnapshotStatus402
+			| CreateDriveSnapshotStatus403
+			| CreateDriveSnapshotStatus404
+			| CreateDriveSnapshotStatus409
+			| CreateDriveSnapshotStatus410
+			| CreateDriveSnapshotStatus429
+			| CreateDriveSnapshotStatus500
+		>,
+		CreateDriveSnapshotBody,
+		Record<string, string>,
+		Partial<CreateDriveSnapshotQuery>,
+		CreateDriveSnapshotPath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.driveName))}/snapshots`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List drive snapshots
+ * @description Retrieves a paginated list of snapshots from the given drive.
+ * @link /v1/drives/{driveName}/snapshots
+ */
+export async function listDriveSnapshots(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListDriveSnapshotsPath;
+		queryParams?: Partial<ListDriveSnapshotsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.driveName == null || String(pathParams.driveName) === "") {
+		throw new Error(`Missing required path parameter: driveName`);
+	}
+	const data = await request<
+		ListDriveSnapshotsResponse,
+		ErrorWrapper<
+			| ListDriveSnapshotsStatus400
+			| ListDriveSnapshotsStatus401
+			| ListDriveSnapshotsStatus403
+			| ListDriveSnapshotsStatus404
+			| ListDriveSnapshotsStatus410
+			| ListDriveSnapshotsStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListDriveSnapshotsQuery>,
+		ListDriveSnapshotsPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.driveName))}/snapshots`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a drive snapshot
+ * @description Retrieves a drive snapshot by its name.
+ * @link /v1/drives/{driveName}/snapshots/{snapshotName}
+ */
+export async function getDriveSnapshot(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetDriveSnapshotPath;
+		queryParams?: Partial<GetDriveSnapshotQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.driveName == null || String(pathParams.driveName) === "") {
+		throw new Error(`Missing required path parameter: driveName`);
+	}
+
+	if (pathParams?.snapshotName == null || String(pathParams.snapshotName) === "") {
+		throw new Error(`Missing required path parameter: snapshotName`);
+	}
+	const data = await request<
+		GetDriveSnapshotResponse,
+		ErrorWrapper<
+			| GetDriveSnapshotStatus400
+			| GetDriveSnapshotStatus401
+			| GetDriveSnapshotStatus403
+			| GetDriveSnapshotStatus404
+			| GetDriveSnapshotStatus410
+			| GetDriveSnapshotStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetDriveSnapshotQuery>,
+		GetDriveSnapshotPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.driveName))}/snapshots/${encodeURIComponent(String(pathParams.snapshotName))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Fork a drive snapshot
+ * @description Create a writable drive from a named snapshot of the source drive.
+ * @link /v1/drives/{name}/snapshots/{snapshotName}/fork
+ */
+export async function forkDriveSnapshotV1(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: ForkDriveSnapshotV1Path;
+		body?: ForkDriveSnapshotV1Body;
+		queryParams?: Partial<ForkDriveSnapshotV1Query>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+
+	if (pathParams?.snapshotName == null || String(pathParams.snapshotName) === "") {
+		throw new Error(`Missing required path parameter: snapshotName`);
+	}
+	const data = await request<
+		ForkDriveSnapshotV1Response,
+		ErrorWrapper<
+			| ForkDriveSnapshotV1Status400
+			| ForkDriveSnapshotV1Status401
+			| ForkDriveSnapshotV1Status402
+			| ForkDriveSnapshotV1Status403
+			| ForkDriveSnapshotV1Status404
+			| ForkDriveSnapshotV1Status409
+			| ForkDriveSnapshotV1Status410
+			| ForkDriveSnapshotV1Status429
+			| ForkDriveSnapshotV1Status503
+		>,
+		ForkDriveSnapshotV1Body,
+		Record<string, string>,
+		Partial<ForkDriveSnapshotV1Query>,
+		ForkDriveSnapshotV1Path
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/snapshots/${encodeURIComponent(String(pathParams.snapshotName))}/fork`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a drive snapshot
+ * @description Deletes a drive snapshot by name or ID from a drive identified by name or ID.
+ * @link /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}
+ */
+export async function deleteDriveSnapshot(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: DeleteDriveSnapshotPath;
+		queryParams?: Partial<DeleteDriveSnapshotQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.driveNameOrId == null || String(pathParams.driveNameOrId) === "") {
+		throw new Error(`Missing required path parameter: driveNameOrId`);
+	}
+
+	if (pathParams?.snapshotNameOrId == null || String(pathParams.snapshotNameOrId) === "") {
+		throw new Error(`Missing required path parameter: snapshotNameOrId`);
+	}
+	const data = await request<
+		DeleteDriveSnapshotResponse,
+		ErrorWrapper<
+			| DeleteDriveSnapshotStatus400
+			| DeleteDriveSnapshotStatus401
+			| DeleteDriveSnapshotStatus403
+			| DeleteDriveSnapshotStatus404
+			| DeleteDriveSnapshotStatus410
+			| DeleteDriveSnapshotStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<DeleteDriveSnapshotQuery>,
+		DeleteDriveSnapshotPath
+	>({
+		method: "DELETE",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.driveNameOrId))}/snapshots/${encodeURIComponent(String(pathParams.snapshotNameOrId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Invalidate by tag
  * @description Marks a cache tag as stale, causing cache entries associated with that tag to be revalidated in the background on the next request.
  * @link /v1/edge-cache/invalidate-by-tags
@@ -17476,7 +17785,7 @@ export async function listOrganizationTeams(
 
 /**
  * @summary Create or Add Team to Organization
- * @description Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+ * @description Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
  * @link /v1/organizations/{organizationId}/teams
  */
 export async function addOrganizationTeam(
@@ -20680,6 +20989,7 @@ export async function listNamedSandboxes(
 			| ListNamedSandboxesStatus410
 			| ListNamedSandboxesStatus422
 			| ListNamedSandboxesStatus429
+			| ListNamedSandboxesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -21162,6 +21472,7 @@ export async function listSessions(
 			| ListSessionsStatus422
 			| ListSessionsStatus429
 			| ListSessionsStatus500
+			| ListSessionsStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -27943,6 +28254,11 @@ export const operationsByPath = {
 	"DELETE /v1/drives/{nameOrId}": deleteDriveV1,
 	"POST /v1/drives/{name}": getOrCreateDriveV1,
 	"POST /v1/drives/{name}/fork": forkDriveV1,
+	"POST /v1/drives/{driveName}/snapshots": createDriveSnapshot,
+	"GET /v1/drives/{driveName}/snapshots": listDriveSnapshots,
+	"GET /v1/drives/{driveName}/snapshots/{snapshotName}": getDriveSnapshot,
+	"POST /v1/drives/{name}/snapshots/{snapshotName}/fork": forkDriveSnapshotV1,
+	"DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}": deleteDriveSnapshot,
 	"POST /v1/edge-cache/invalidate-by-tags": invalidateByTags,
 	"POST /v1/edge-cache/dangerously-delete-by-tags": dangerouslyDeleteByTags,
 	"POST /v1/edge-cache/invalidate-by-src-images": invalidateBySrcImages,
@@ -28549,6 +28865,11 @@ export const operationsByTag = {
 		deleteDriveV1,
 		getOrCreateDriveV1,
 		forkDriveV1,
+		createDriveSnapshot,
+		listDriveSnapshots,
+		getDriveSnapshot,
+		forkDriveSnapshotV1,
+		deleteDriveSnapshot,
 	},
 	edgeCache: {
 		invalidateByTags,
@@ -29136,9 +29457,9 @@ export const tagDictionary = {
 		PATCH: ["updateDrain"],
 	},
 	drives: {
-		GET: ["listDrivesV1", "getDriveV1"],
-		DELETE: ["deleteDriveV1"],
-		POST: ["getOrCreateDriveV1", "forkDriveV1"],
+		GET: ["listDrivesV1", "getDriveV1", "listDriveSnapshots", "getDriveSnapshot"],
+		DELETE: ["deleteDriveV1", "deleteDriveSnapshot"],
+		POST: ["getOrCreateDriveV1", "forkDriveV1", "createDriveSnapshot", "forkDriveSnapshotV1"],
 	},
 	edgeCache: {
 		POST: [
