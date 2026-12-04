@@ -219293,8 +219293,6 @@ export type AigBillingGetTopupEligibilityStatus403 = AigBillingErrorResponse
 
 export type AigBillingGetTopupEligibilityStatus404 = AigBillingErrorResponse
 
-export type AigBillingGetTopupEligibilityStatus409 = AigBillingErrorResponse
-
 export type AigBillingGetTopupEligibilityStatus500 = AigBillingErrorResponse
 
 export type AigBillingGetTopupEligibilityOptions = {
@@ -219309,7 +219307,6 @@ export type AigBillingGetTopupEligibilityResponses = {
   '400': AigBillingGetTopupEligibilityStatus400;
   '403': AigBillingGetTopupEligibilityStatus403;
   '404': AigBillingGetTopupEligibilityStatus404;
-  '409': AigBillingGetTopupEligibilityStatus409;
   '500': AigBillingGetTopupEligibilityStatus500;
 }
 
@@ -231840,7 +231837,7 @@ export type AiSearchCreateInstanceStatus201 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchCreateInstanceStatus201ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -232353,7 +232350,7 @@ export type AiSearchCreateInstanceBody = {
       } | undefined;
       parse_options?: {
         /**
-         * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+         * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
          * @example load
          */
         browser_rendering_wait_until?: AiSearchCreateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -232868,7 +232865,7 @@ export type AiSearchDeleteInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchDeleteInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -233400,7 +233397,7 @@ export type AiSearchFetchInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchFetchInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -233923,7 +233920,7 @@ export type AiSearchUpdateInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchUpdateInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -234407,7 +234404,7 @@ export type AiSearchUpdateInstanceBody = {
       } | undefined;
       parse_options?: {
         /**
-         * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+         * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
          * @example load
          */
         browser_rendering_wait_until?: AiSearchUpdateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -237003,7 +237000,7 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchNamespaceCreateInstanceStatus201ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -237516,7 +237513,7 @@ export type AiSearchNamespaceCreateInstanceBody = {
       } | undefined;
       parse_options?: {
         /**
-         * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+         * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
          * @example load
          */
         browser_rendering_wait_until?: AiSearchNamespaceCreateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -238034,7 +238031,7 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchNamespaceDeleteInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -238569,7 +238566,7 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchNamespaceFetchInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -239180,7 +239177,7 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
         } | undefined;
         parse_options?: {
           /**
-           * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+           * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
            * @example load
            */
           browser_rendering_wait_until?: AiSearchNamespaceUpdateInstanceStatus200ResultSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -239664,7 +239661,7 @@ export type AiSearchNamespaceUpdateInstanceBody = {
       } | undefined;
       parse_options?: {
         /**
-         * @description Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+         * @description Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
          * @example load
          */
         browser_rendering_wait_until?: AiSearchNamespaceUpdateInstanceRequestSourceParamsWebCrawlerParseOptionsBrowserRenderingWaitUntilEnumKey | undefined;
@@ -377323,6 +377320,68 @@ export type UrlscannerGetScanV2Status200 = {
                */
               status: string;
             };
+            searchForAgents?: {
+              details?: object | undefined;
+              durationMs?: number | undefined;
+              evidence?: {
+                /**
+                 * @example fetch
+                 */
+                action: string;
+                finding?: {
+                  /**
+                   * @example positive
+                   */
+                  outcome: string;
+                  /**
+                   * @example Found valid robots.txt
+                   */
+                  summary: string;
+                } | undefined;
+                /**
+                 * @example GET /robots.txt
+                 */
+                label: string;
+                request?: {
+                  headers?: object | undefined;
+                  /**
+                   * @example GET
+                   */
+                  method: string;
+                  /**
+                   * @example https://example.com/robots.txt
+                   */
+                  url: string;
+                } | undefined;
+                response?: {
+                  bodyPreview?: string | undefined;
+                  bodySize?: number | undefined;
+                  headers?: object | undefined;
+                  redirectedTo?: string | undefined;
+                  /**
+                   * @example 200
+                   */
+                  status: number;
+                  /**
+                   * @example OK
+                   */
+                  statusText: string;
+                } | undefined;
+              }[] | undefined;
+              message?: string | undefined;
+              messageRef?: {
+                /**
+                 * @description Stable, translatable message code.
+                 * @example check.robotsTxt.valid
+                 */
+                code: string;
+                params?: object | undefined;
+              } | undefined;
+              /**
+               * @example fail
+               */
+              status: string;
+            } | undefined;
           };
           discoverability: {
             dnsAid: {
