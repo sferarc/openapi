@@ -2,8 +2,8 @@
 	"lockfileVersion": 1,
 	"files": {
 		"src/generated/OPERATIONS.md": {
-			"source": "b76aac965a3ad73be7b67b422c14768880fa1bd0d43bb62d2fe00584039c3937",
-			"output": "b04705c1c635ed8749d7bc0b99bf15b12e7c50362344b204b56f5571bc6a27d1"
+			"source": "e9ad7ef01b7afc9180bf846a40dd2ff37a0e63bd9cbf39f15743ae7379de0458",
+			"output": "6d2870036851d5a587c2ecf277041ebb2e001a7466f1c9c992c1993e0e7c8f97"
 		},
 		"src/generated/components.ts": {
 			"source": "441f2bb83378dc5b3d59be1ae6eeb2b542abad72a44478ce4148bf863736083f",
