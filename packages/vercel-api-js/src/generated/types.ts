@@ -4947,6 +4947,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read-write:integration-resource": "read-write:integration-resource",
 	"read-write:kms": "read-write:kms",
 	"read-write:messageboard": "read-write:messageboard",
+	"read-write:page-integrity": "read-write:page-integrity",
 	"read-write:project": "read-write:project",
 	"read-write:project-env-vars": "read-write:project-env-vars",
 	"read-write:project-env-vars-non-production": "read-write:project-env-vars-non-production",
@@ -4959,6 +4960,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read-write:remote-cache": "read-write:remote-cache",
 	"read-write:sandbox": "read-write:sandbox",
 	"read-write:schedule": "read-write:schedule",
+	"read-write:team-firewall": "read-write:team-firewall",
 	"read-write:team-members": "read-write:team-members",
 	"read-write:vcr": "read-write:vcr",
 	"read-write:vercel-ci": "read-write:vercel-ci",
@@ -4986,6 +4988,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
 	"read:project-env-vars-production": "read:project-env-vars-production",
@@ -4997,6 +5000,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read:schedule": "read:schedule",
 	"read:speed-insights": "read:speed-insights",
 	"read:team": "read:team",
+	"read:team-firewall": "read:team-firewall",
 	"read:user": "read:user",
 	"read:vcr": "read:vcr",
 	"read:vercel-ci": "read:vercel-ci",
@@ -5054,6 +5058,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read-write:integration-resource": "read-write:integration-resource",
 	"read-write:kms": "read-write:kms",
 	"read-write:messageboard": "read-write:messageboard",
+	"read-write:page-integrity": "read-write:page-integrity",
 	"read-write:project": "read-write:project",
 	"read-write:project-env-vars": "read-write:project-env-vars",
 	"read-write:project-env-vars-non-production": "read-write:project-env-vars-non-production",
@@ -5066,6 +5071,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read-write:remote-cache": "read-write:remote-cache",
 	"read-write:sandbox": "read-write:sandbox",
 	"read-write:schedule": "read-write:schedule",
+	"read-write:team-firewall": "read-write:team-firewall",
 	"read-write:team-members": "read-write:team-members",
 	"read-write:vcr": "read-write:vcr",
 	"read-write:vercel-ci": "read-write:vercel-ci",
@@ -5093,6 +5099,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
 	"read:project-env-vars-production": "read:project-env-vars-production",
@@ -5104,6 +5111,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read:schedule": "read:schedule",
 	"read:speed-insights": "read:speed-insights",
 	"read:team": "read:team",
+	"read:team-firewall": "read:team-firewall",
 	"read:user": "read:user",
 	"read:vcr": "read:vcr",
 	"read:vercel-ci": "read:vercel-ci",
@@ -5159,6 +5167,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read-write:integration-resource": "read-write:integration-resource",
 	"read-write:kms": "read-write:kms",
 	"read-write:messageboard": "read-write:messageboard",
+	"read-write:page-integrity": "read-write:page-integrity",
 	"read-write:project": "read-write:project",
 	"read-write:project-env-vars": "read-write:project-env-vars",
 	"read-write:project-env-vars-non-production": "read-write:project-env-vars-non-production",
@@ -5171,6 +5180,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read-write:remote-cache": "read-write:remote-cache",
 	"read-write:sandbox": "read-write:sandbox",
 	"read-write:schedule": "read-write:schedule",
+	"read-write:team-firewall": "read-write:team-firewall",
 	"read-write:team-members": "read-write:team-members",
 	"read-write:vcr": "read-write:vcr",
 	"read-write:vercel-ci": "read-write:vercel-ci",
@@ -5198,6 +5208,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
 	"read:project-env-vars-production": "read:project-env-vars-production",
@@ -5209,6 +5220,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read:schedule": "read:schedule",
 	"read:speed-insights": "read:speed-insights",
 	"read:team": "read:team",
+	"read:team-firewall": "read:team-firewall",
 	"read:vcr": "read:vcr",
 	"read:vercel-ci": "read:vercel-ci",
 	"read:web-analytics": "read:web-analytics",
@@ -5252,6 +5264,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read-write:integration-resource": "read-write:integration-resource",
 	"read-write:kms": "read-write:kms",
 	"read-write:messageboard": "read-write:messageboard",
+	"read-write:page-integrity": "read-write:page-integrity",
 	"read-write:project": "read-write:project",
 	"read-write:project-env-vars": "read-write:project-env-vars",
 	"read-write:project-env-vars-non-production": "read-write:project-env-vars-non-production",
@@ -5264,6 +5277,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read-write:remote-cache": "read-write:remote-cache",
 	"read-write:sandbox": "read-write:sandbox",
 	"read-write:schedule": "read-write:schedule",
+	"read-write:team-firewall": "read-write:team-firewall",
 	"read-write:team-members": "read-write:team-members",
 	"read-write:vcr": "read-write:vcr",
 	"read-write:vercel-ci": "read-write:vercel-ci",
@@ -5291,6 +5305,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
 	"read:project-env-vars-production": "read:project-env-vars-production",
@@ -5302,6 +5317,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read:schedule": "read:schedule",
 	"read:speed-insights": "read:speed-insights",
 	"read:team": "read:team",
+	"read:team-firewall": "read:team-firewall",
 	"read:vcr": "read:vcr",
 	"read:vercel-ci": "read:vercel-ci",
 	"read:web-analytics": "read:web-analytics",
@@ -5345,6 +5361,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read-write:integration-resource": "read-write:integration-resource",
 	"read-write:kms": "read-write:kms",
 	"read-write:messageboard": "read-write:messageboard",
+	"read-write:page-integrity": "read-write:page-integrity",
 	"read-write:project": "read-write:project",
 	"read-write:project-env-vars": "read-write:project-env-vars",
 	"read-write:project-env-vars-non-production": "read-write:project-env-vars-non-production",
@@ -5357,6 +5374,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read-write:remote-cache": "read-write:remote-cache",
 	"read-write:sandbox": "read-write:sandbox",
 	"read-write:schedule": "read-write:schedule",
+	"read-write:team-firewall": "read-write:team-firewall",
 	"read-write:team-members": "read-write:team-members",
 	"read-write:vcr": "read-write:vcr",
 	"read-write:vercel-ci": "read-write:vercel-ci",
@@ -5384,6 +5402,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
 	"read:project-env-vars-production": "read:project-env-vars-production",
@@ -5395,6 +5414,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read:schedule": "read:schedule",
 	"read:speed-insights": "read:speed-insights",
 	"read:team": "read:team",
+	"read:team-firewall": "read:team-firewall",
 	"read:vcr": "read:vcr",
 	"read:vercel-ci": "read:vercel-ci",
 	"read:web-analytics": "read:web-analytics",
@@ -5823,6 +5843,48 @@ export const userEventPayloadJobNsnbSideEffectActionEnum6 = {
 
 export type UserEventPayloadJobNsnbSideEffectActionEnum6Key =
 	(typeof userEventPayloadJobNsnbSideEffectActionEnum6)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum6];
+
+export const userEventPayloadJobCommitVerificationEnum7 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum7Key =
+	(typeof userEventPayloadJobCommitVerificationEnum7)[keyof typeof userEventPayloadJobCommitVerificationEnum7];
+
+export const userEventPayloadJobGitHashtagVercelEnum7 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum7Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum7)[keyof typeof userEventPayloadJobGitHashtagVercelEnum7];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum7 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum7Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum7)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum7];
 
 export const userEventPayloadRuleNameEnum = {
 	deploymentSources: "deploymentSources",
@@ -6534,6 +6596,7 @@ export type UserEventPayloadPreviousBranchMatcherTypeEnumKey =
 export const userEventPayloadNextGitProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-custom-host": "github-custom-host",
 	"github-limited": "github-limited",
@@ -6548,6 +6611,7 @@ export type UserEventPayloadNextGitProviderEnumKey =
 export const userEventPayloadPreviousGitProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-custom-host": "github-custom-host",
 	"github-limited": "github-limited",
@@ -6562,6 +6626,7 @@ export type UserEventPayloadPreviousGitProviderEnumKey =
 export const userEventPayloadGitProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-custom-host": "github-custom-host",
 	"github-limited": "github-limited",
@@ -6865,6 +6930,14 @@ export const userEventPayloadToEnum = {
 
 export type UserEventPayloadToEnumKey =
 	(typeof userEventPayloadToEnum)[keyof typeof userEventPayloadToEnum];
+
+export const userEventPayloadToEnum2 = {
+	previous: "previous",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadToEnum2Key =
+	(typeof userEventPayloadToEnum2)[keyof typeof userEventPayloadToEnum2];
 
 export const userEventPayloadProcessesEnum = {
 	preserve: "preserve",
@@ -7487,7 +7560,14 @@ export type UserEventPayloadScopeEnum13Key =
 	(typeof userEventPayloadScopeEnum13)[keyof typeof userEventPayloadScopeEnum13];
 
 export const userEventPayloadMethodEnum = {
+	apple: "apple",
+	bitbucket: "bitbucket",
+	chatgpt: "chatgpt",
+	claude: "claude",
 	"email-otp": "email-otp",
+	github: "github",
+	gitlab: "gitlab",
+	google: "google",
 	"recovery-code": "recovery-code",
 	totp: "totp",
 	webauthn: "webauthn",
@@ -7789,6 +7869,7 @@ export const userEventTypeEnum = {
 	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
+	"admin-saml-login-provider-changed": "admin-saml-login-provider-changed",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
 	"admin-saml-sp-signing-key-updated": "admin-saml-sp-signing-key-updated",
 	"admin-secondary-email-added": "admin-secondary-email-added",
@@ -7875,9 +7956,14 @@ export const userEventTypeEnum = {
 	"ai-omniagent": "ai-omniagent",
 	"ai-security-review": "ai-security-review",
 	"ai-verification": "ai-verification",
+	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-mute-updated": "alert-group-mute-updated",
+	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
+	"alert-group-unacknowledged": "alert-group-unacknowledged",
+	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
@@ -8130,6 +8216,7 @@ export const userEventTypeEnum = {
 	"integration-previous-secret-revoked": "integration-previous-secret-revoked",
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
+	"integration-resource-token-minted": "integration-resource-token-minted",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -8159,12 +8246,14 @@ export const userEventTypeEnum = {
 	"messageboard-channel-created": "messageboard-channel-created",
 	"messageboard-channel-updated": "messageboard-channel-updated",
 	"messageboard-created": "messageboard-created",
+	"messageboard-deleted": "messageboard-deleted",
 	"messageboard-grant-created": "messageboard-grant-created",
 	"messageboard-grant-revoked": "messageboard-grant-revoked",
 	"messageboard-grant-updated": "messageboard-grant-updated",
 	"messageboard-private-channel-created": "messageboard-private-channel-created",
 	"messageboard-private-channel-updated": "messageboard-private-channel-updated",
 	"messageboard-private-created": "messageboard-private-created",
+	"messageboard-private-deleted": "messageboard-private-deleted",
 	"messageboard-private-grant-created": "messageboard-private-grant-created",
 	"messageboard-private-grant-revoked": "messageboard-private-grant-revoked",
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
@@ -8216,6 +8305,7 @@ export const userEventTypeEnum = {
 	"organization-domain-verification-created": "organization-domain-verification-created",
 	"organization-domain-verification-deleted": "organization-domain-verification-deleted",
 	"organization-domain-verification-verified": "organization-domain-verification-verified",
+	"organization-dsync-activate": "organization-dsync-activate",
 	"organization-dsync-delete": "organization-dsync-delete",
 	"organization-dsync-group-delete": "organization-dsync-group-delete",
 	"organization-dsync-group-upsert": "organization-dsync-group-upsert",
@@ -10841,6 +10931,88 @@ export type UserEvent = {
 									repo: string;
 									repoId: string;
 									type: "cursor-origin-now-comment";
+							  }
+							| {
+									authorized?: (false | true) | undefined;
+									authorizedBy?: string | undefined;
+									/**
+									 * @description Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+									 */
+									commitVerification?: UserEventPayloadJobCommitVerificationEnum7Key | undefined;
+									/**
+									 * @description Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
+									 */
+									connectedProjectCount?: number | undefined;
+									createdAt?: number | undefined;
+									customEnvId?: (string | null) | undefined;
+									defaultBranch?: string | undefined;
+									deploymentId?: string | undefined;
+									eventful?: (false | true) | undefined;
+									forceNew?: (false | true) | undefined;
+									/**
+									 * @description Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
+									 */
+									gitComments?:
+										| {
+												onCommit: false | true;
+												onPullRequest: false | true;
+										  }
+										| undefined;
+									/**
+									 * @description Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+									 */
+									gitHashtagVercel?: UserEventPayloadJobGitHashtagVercelEnum7Key[] | undefined;
+									headInfo: {
+										owner: string;
+										ref: string;
+										repo: string;
+										repoId: string;
+										sha: string;
+									};
+									/**
+									 * @description Entire plugin installation id (`ins_…`) used to resolve the credential.
+									 */
+									installationId: string;
+									/**
+									 * @description Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+									 */
+									isManualGitDeploy?: (false | true) | undefined;
+									/**
+									 * @description Since December 2022 Pairs of projects and owner ids to build for this build request.
+									 */
+									jobPairs?: string[][] | undefined;
+									/**
+									 * @description Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.
+									 */
+									jobProjectIds?: string[] | undefined;
+									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
+									 */
+									nsnbSideEffect?:
+										| {
+												action: UserEventPayloadJobNsnbSideEffectActionEnum7Key;
+												gitUserLogin: string;
+										  }
+										| undefined;
+									owner: string;
+									/**
+									 * @description Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
+									 */
+									prIdOrZero?: number | undefined;
+									projectId?: string | undefined;
+									provider: "entire";
+									ref: string;
+									repo: string;
+									repoId: string;
+									repoPushedAt?: (number | null) | undefined;
+									sha: string;
+									/**
+									 * @description Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
+									 */
+									skippedJobPairs?: string[][] | undefined;
+									target?: (string | null) | undefined;
+									type: "entire-push";
 							  };
 				  }
 				| {
@@ -11912,6 +12084,15 @@ export type UserEvent = {
 						resourceId: string;
 						key: string;
 						requestKind: "get_key_data";
+				  }
+				| {
+						configurationId: string;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						resourceId: string;
+						resourceName: string;
+						role: string | null;
 				  }
 				| {
 						integrationId: string;
@@ -13819,19 +14000,23 @@ export type UserEvent = {
 						connectionId?: string | undefined;
 						to?: UserEventPayloadToEnumKey | undefined;
 						certificateFingerprints?: string[] | undefined;
-						actorName?: string | undefined;
-						actorType?: "admin" | undefined;
 				  }
 				| {
 						connectionId?: string | undefined;
+						to?: UserEventPayloadToEnum2Key | undefined;
+						certificateFingerprints?: string[] | undefined;
+						actorType: "admin";
+				  }
+				| {
+						connectionId: string;
 						actorName?: string | undefined;
-						actorType?: "admin" | undefined;
+						actorType: "admin";
 						keyId: string;
 				  }
 				| {
-						connectionId?: string | undefined;
+						connectionId: string;
 						actorName?: string | undefined;
-						actorType?: "admin" | undefined;
+						actorType: "admin";
 						keyId: string;
 						signingEnabled: false | true;
 						signingKeyId: string | null;
@@ -14038,7 +14223,7 @@ export type UserEvent = {
 								 */
 								scope?: UserEventPayloadBudgetBudgetItemScopeEnumKey | undefined;
 								/**
-								 * @description What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
+								 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
 								 */
 								scopeId?: string | undefined;
 								/**
@@ -14094,7 +14279,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
 							/**
-							 * @description What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -14154,7 +14339,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
 							/**
-							 * @description What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -14213,7 +14398,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
 							/**
-							 * @description What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -14262,7 +14447,7 @@ export type UserEvent = {
 									 */
 									scope?: UserEventPayloadPrevBudgetScopeEnumKey | undefined;
 									/**
-									 * @description What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
+									 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
 									 */
 									scopeId?: string | undefined;
 									/**
@@ -15313,6 +15498,21 @@ export type UserEvent = {
 						repositoryName: string;
 				  }
 				| {
+						actionId: string;
+						detectionId?: string | undefined;
+						expiresAt?: (number | null) | undefined;
+						groupId: string;
+						occurredAt: number;
+						projectId: string;
+						rules?:
+							| {
+									detectionKey?: string | undefined;
+									previousExpiresAt?: (number | null) | undefined;
+									ruleId: string;
+							  }[]
+							| undefined;
+				  }
+				| {
 						ruleName: string;
 				  }
 				| {
@@ -16167,6 +16367,7 @@ export const listEventTypeNameEnum = {
 	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
+	"admin-saml-login-provider-changed": "admin-saml-login-provider-changed",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
 	"admin-saml-sp-signing-key-updated": "admin-saml-sp-signing-key-updated",
 	"admin-secondary-email-added": "admin-secondary-email-added",
@@ -16253,9 +16454,14 @@ export const listEventTypeNameEnum = {
 	"ai-omniagent": "ai-omniagent",
 	"ai-security-review": "ai-security-review",
 	"ai-verification": "ai-verification",
+	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-mute-updated": "alert-group-mute-updated",
+	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
+	"alert-group-unacknowledged": "alert-group-unacknowledged",
+	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
@@ -16508,6 +16714,7 @@ export const listEventTypeNameEnum = {
 	"integration-previous-secret-revoked": "integration-previous-secret-revoked",
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
+	"integration-resource-token-minted": "integration-resource-token-minted",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -16537,12 +16744,14 @@ export const listEventTypeNameEnum = {
 	"messageboard-channel-created": "messageboard-channel-created",
 	"messageboard-channel-updated": "messageboard-channel-updated",
 	"messageboard-created": "messageboard-created",
+	"messageboard-deleted": "messageboard-deleted",
 	"messageboard-grant-created": "messageboard-grant-created",
 	"messageboard-grant-revoked": "messageboard-grant-revoked",
 	"messageboard-grant-updated": "messageboard-grant-updated",
 	"messageboard-private-channel-created": "messageboard-private-channel-created",
 	"messageboard-private-channel-updated": "messageboard-private-channel-updated",
 	"messageboard-private-created": "messageboard-private-created",
+	"messageboard-private-deleted": "messageboard-private-deleted",
 	"messageboard-private-grant-created": "messageboard-private-grant-created",
 	"messageboard-private-grant-revoked": "messageboard-private-grant-revoked",
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
@@ -16594,6 +16803,7 @@ export const listEventTypeNameEnum = {
 	"organization-domain-verification-created": "organization-domain-verification-created",
 	"organization-domain-verification-deleted": "organization-domain-verification-deleted",
 	"organization-domain-verification-verified": "organization-domain-verification-verified",
+	"organization-dsync-activate": "organization-dsync-activate",
 	"organization-dsync-delete": "organization-dsync-delete",
 	"organization-dsync-group-delete": "organization-dsync-group-delete",
 	"organization-dsync-group-upsert": "organization-dsync-group-upsert",
@@ -17044,6 +17254,7 @@ export const listEventTypeReplacedByEnum = {
 	"admin-project-transfer-request-canceled": "admin-project-transfer-request-canceled",
 	"admin-saml-idp-material-deleted": "admin-saml-idp-material-deleted",
 	"admin-saml-idp-material-set": "admin-saml-idp-material-set",
+	"admin-saml-login-provider-changed": "admin-saml-login-provider-changed",
 	"admin-saml-sp-signing-key-created": "admin-saml-sp-signing-key-created",
 	"admin-saml-sp-signing-key-updated": "admin-saml-sp-signing-key-updated",
 	"admin-secondary-email-added": "admin-secondary-email-added",
@@ -17130,9 +17341,14 @@ export const listEventTypeReplacedByEnum = {
 	"ai-omniagent": "ai-omniagent",
 	"ai-security-review": "ai-security-review",
 	"ai-verification": "ai-verification",
+	"alert-group-acknowledged": "alert-group-acknowledged",
 	"alert-group-detected": "alert-group-detected",
 	"alert-group-investigation-completed": "alert-group-investigation-completed",
+	"alert-group-mute-updated": "alert-group-mute-updated",
+	"alert-group-muted": "alert-group-muted",
 	"alert-group-published": "alert-group-published",
+	"alert-group-unacknowledged": "alert-group-unacknowledged",
+	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
@@ -17385,6 +17601,7 @@ export const listEventTypeReplacedByEnum = {
 	"integration-previous-secret-revoked": "integration-previous-secret-revoked",
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
+	"integration-resource-token-minted": "integration-resource-token-minted",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -17414,12 +17631,14 @@ export const listEventTypeReplacedByEnum = {
 	"messageboard-channel-created": "messageboard-channel-created",
 	"messageboard-channel-updated": "messageboard-channel-updated",
 	"messageboard-created": "messageboard-created",
+	"messageboard-deleted": "messageboard-deleted",
 	"messageboard-grant-created": "messageboard-grant-created",
 	"messageboard-grant-revoked": "messageboard-grant-revoked",
 	"messageboard-grant-updated": "messageboard-grant-updated",
 	"messageboard-private-channel-created": "messageboard-private-channel-created",
 	"messageboard-private-channel-updated": "messageboard-private-channel-updated",
 	"messageboard-private-created": "messageboard-private-created",
+	"messageboard-private-deleted": "messageboard-private-deleted",
 	"messageboard-private-grant-created": "messageboard-private-grant-created",
 	"messageboard-private-grant-revoked": "messageboard-private-grant-revoked",
 	"messageboard-private-grant-updated": "messageboard-private-grant-updated",
@@ -17471,6 +17690,7 @@ export const listEventTypeReplacedByEnum = {
 	"organization-domain-verification-created": "organization-domain-verification-created",
 	"organization-domain-verification-deleted": "organization-domain-verification-deleted",
 	"organization-domain-verification-verified": "organization-domain-verification-verified",
+	"organization-dsync-activate": "organization-dsync-activate",
 	"organization-dsync-delete": "organization-dsync-delete",
 	"organization-dsync-group-delete": "organization-dsync-group-delete",
 	"organization-dsync-group-upsert": "organization-dsync-group-upsert",
@@ -21058,6 +21278,7 @@ export type AuthUserFeatureBlocksSpeedInsightsFreeBlockReasonEnumKey =
 export const authUserImportFlowGitProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-custom-host": "github-custom-host",
 	"github-limited": "github-limited",
@@ -35494,6 +35715,14 @@ export const getDeploymentStatus200GitRepoOwnerTypeEnum5 = {
 export type GetDeploymentStatus200GitRepoOwnerTypeEnum5Key =
 	(typeof getDeploymentStatus200GitRepoOwnerTypeEnum5)[keyof typeof getDeploymentStatus200GitRepoOwnerTypeEnum5];
 
+export const getDeploymentStatus200GitRepoOwnerTypeEnum6 = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type GetDeploymentStatus200GitRepoOwnerTypeEnum6Key =
+	(typeof getDeploymentStatus200GitRepoOwnerTypeEnum6)[keyof typeof getDeploymentStatus200GitRepoOwnerTypeEnum6];
+
 export const getDeploymentStatus200ImagesContentDispositionTypeEnum = {
 	attachment: "attachment",
 	inline: "inline",
@@ -36849,6 +37078,20 @@ export type GetDeploymentStatus200 =
 										repoId: string;
 										type: "cursor-origin";
 								  }
+								| {
+										apiBaseUrl?: string | undefined;
+										cloneUrl?: string | undefined;
+										defaultBranch: string;
+										entireCloneUrl?: string | undefined;
+										name: string;
+										owner: string;
+										ownerType: GetDeploymentStatus200GitRepoOwnerTypeEnum6Key;
+										path: string;
+										private: false | true;
+										repo: string;
+										repoId: string;
+										type: "entire";
+								  }
 						  )
 						| null
 				  )
@@ -36966,6 +37209,37 @@ export type GetDeploymentStatus200 =
 								type: "cursor-origin";
 						  }
 						| {
+								/**
+								 * @description Base URL for repository API calls at the processing primary placement.
+								 */
+								apiBaseUrl?: string | undefined;
+								/**
+								 * @description HTTPS clone URL for build-container.
+								 */
+								cloneUrl?: string | undefined;
+								/**
+								 * @description Entire remote-helper clone URL.
+								 */
+								entireCloneUrl?: string | undefined;
+								/**
+								 * @description Entire project/repository slug pieces, hydrated from the linked project.
+								 */
+								owner?: string | undefined;
+								/**
+								 * @description Entire web/repository path such as `/et/acme/api`.
+								 */
+								path?: string | undefined;
+								prId?: (number | null) | undefined;
+								ref?: (string | null) | undefined;
+								repo?: string | undefined;
+								/**
+								 * @description Stable Entire repository id.
+								 */
+								repoId: string;
+								sha?: string | undefined;
+								type: "entire";
+						  }
+						| {
 								gitUrl: string;
 								ref: string;
 								sha: string;
@@ -37042,6 +37316,18 @@ export type GetDeploymentStatus200 =
 								repoId: string;
 								sha: string;
 								type: "cursor-origin";
+						  }
+						| {
+								apiBaseUrl?: string | undefined;
+								cloneUrl?: string | undefined;
+								entireCloneUrl?: string | undefined;
+								owner: string;
+								path?: string | undefined;
+								ref: string;
+								repo: string;
+								repoId: string;
+								sha: string;
+								type: "entire";
 						  }
 				  )
 				| undefined;
@@ -37904,6 +38190,10 @@ export type GetDeploymentStatus200 =
 																| undefined;
 													  }
 													| undefined;
+												/**
+												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 */
+												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
 												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -38231,6 +38521,10 @@ export type GetDeploymentStatus200 =
 																| undefined;
 													  }
 													| undefined;
+												/**
+												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 */
+												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
 												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -39282,6 +39576,37 @@ export type GetDeploymentStatus200 =
 								type: "cursor-origin";
 						  }
 						| {
+								/**
+								 * @description Base URL for repository API calls at the processing primary placement.
+								 */
+								apiBaseUrl?: string | undefined;
+								/**
+								 * @description HTTPS clone URL for build-container.
+								 */
+								cloneUrl?: string | undefined;
+								/**
+								 * @description Entire remote-helper clone URL.
+								 */
+								entireCloneUrl?: string | undefined;
+								/**
+								 * @description Entire project/repository slug pieces, hydrated from the linked project.
+								 */
+								owner?: string | undefined;
+								/**
+								 * @description Entire web/repository path such as `/et/acme/api`.
+								 */
+								path?: string | undefined;
+								prId?: (number | null) | undefined;
+								ref?: (string | null) | undefined;
+								repo?: string | undefined;
+								/**
+								 * @description Stable Entire repository id.
+								 */
+								repoId: string;
+								sha?: string | undefined;
+								type: "entire";
+						  }
+						| {
 								gitUrl: string;
 								ref: string;
 								sha: string;
@@ -39358,6 +39683,18 @@ export type GetDeploymentStatus200 =
 								repoId: string;
 								sha: string;
 								type: "cursor-origin";
+						  }
+						| {
+								apiBaseUrl?: string | undefined;
+								cloneUrl?: string | undefined;
+								entireCloneUrl?: string | undefined;
+								owner: string;
+								path?: string | undefined;
+								ref: string;
+								repo: string;
+								repoId: string;
+								sha: string;
+								type: "entire";
 						  }
 				  )
 				| undefined;
@@ -39794,6 +40131,14 @@ export const createDeploymentStatus200GitRepoOwnerTypeEnum5 = {
 
 export type CreateDeploymentStatus200GitRepoOwnerTypeEnum5Key =
 	(typeof createDeploymentStatus200GitRepoOwnerTypeEnum5)[keyof typeof createDeploymentStatus200GitRepoOwnerTypeEnum5];
+
+export const createDeploymentStatus200GitRepoOwnerTypeEnum6 = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type CreateDeploymentStatus200GitRepoOwnerTypeEnum6Key =
+	(typeof createDeploymentStatus200GitRepoOwnerTypeEnum6)[keyof typeof createDeploymentStatus200GitRepoOwnerTypeEnum6];
 
 export const createDeploymentStatus200ImagesContentDispositionTypeEnum = {
 	attachment: "attachment",
@@ -40998,6 +41343,20 @@ export type CreateDeploymentStatus200 =
 										repoId: string;
 										type: "cursor-origin";
 								  }
+								| {
+										apiBaseUrl?: string | undefined;
+										cloneUrl?: string | undefined;
+										defaultBranch: string;
+										entireCloneUrl?: string | undefined;
+										name: string;
+										owner: string;
+										ownerType: CreateDeploymentStatus200GitRepoOwnerTypeEnum6Key;
+										path: string;
+										private: false | true;
+										repo: string;
+										repoId: string;
+										type: "entire";
+								  }
 						  )
 						| null
 				  )
@@ -41115,6 +41474,37 @@ export type CreateDeploymentStatus200 =
 								type: "cursor-origin";
 						  }
 						| {
+								/**
+								 * @description Base URL for repository API calls at the processing primary placement.
+								 */
+								apiBaseUrl?: string | undefined;
+								/**
+								 * @description HTTPS clone URL for build-container.
+								 */
+								cloneUrl?: string | undefined;
+								/**
+								 * @description Entire remote-helper clone URL.
+								 */
+								entireCloneUrl?: string | undefined;
+								/**
+								 * @description Entire project/repository slug pieces, hydrated from the linked project.
+								 */
+								owner?: string | undefined;
+								/**
+								 * @description Entire web/repository path such as `/et/acme/api`.
+								 */
+								path?: string | undefined;
+								prId?: (number | null) | undefined;
+								ref?: (string | null) | undefined;
+								repo?: string | undefined;
+								/**
+								 * @description Stable Entire repository id.
+								 */
+								repoId: string;
+								sha?: string | undefined;
+								type: "entire";
+						  }
+						| {
 								gitUrl: string;
 								ref: string;
 								sha: string;
@@ -41191,6 +41581,18 @@ export type CreateDeploymentStatus200 =
 								repoId: string;
 								sha: string;
 								type: "cursor-origin";
+						  }
+						| {
+								apiBaseUrl?: string | undefined;
+								cloneUrl?: string | undefined;
+								entireCloneUrl?: string | undefined;
+								owner: string;
+								path?: string | undefined;
+								ref: string;
+								repo: string;
+								repoId: string;
+								sha: string;
+								type: "entire";
 						  }
 				  )
 				| undefined;
@@ -42055,6 +42457,10 @@ export type CreateDeploymentStatus200 =
 																| undefined;
 													  }
 													| undefined;
+												/**
+												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 */
+												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
 												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -42382,6 +42788,10 @@ export type CreateDeploymentStatus200 =
 																| undefined;
 													  }
 													| undefined;
+												/**
+												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 */
+												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
 												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -43527,6 +43937,34 @@ export type CreateDeploymentBody = {
 						sha?: string | undefined;
 						type: "cursor-origin";
 				  }
+				| {
+						/**
+						 * @description The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project.
+						 * @example bitbucket_user
+						 */
+						owner?: string | undefined;
+						/**
+						 * @description The branch or Git reference to deploy.
+						 * @example main
+						 */
+						ref: string;
+						/**
+						 * @description The Entire repository name. Optional because Vercel resolves it from the linked project.
+						 * @example next.js
+						 */
+						repo?: string | undefined;
+						/**
+						 * @description The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API.
+						 * @example 123456789
+						 */
+						repoId: string;
+						/**
+						 * @description The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
+						 * @example a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+						 */
+						sha?: string | undefined;
+						type: "entire";
+				  }
 		  )
 		| undefined;
 	/**
@@ -43848,6 +44286,14 @@ export const cancelDeploymentStatus200GitRepoOwnerTypeEnum5 = {
 
 export type CancelDeploymentStatus200GitRepoOwnerTypeEnum5Key =
 	(typeof cancelDeploymentStatus200GitRepoOwnerTypeEnum5)[keyof typeof cancelDeploymentStatus200GitRepoOwnerTypeEnum5];
+
+export const cancelDeploymentStatus200GitRepoOwnerTypeEnum6 = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type CancelDeploymentStatus200GitRepoOwnerTypeEnum6Key =
+	(typeof cancelDeploymentStatus200GitRepoOwnerTypeEnum6)[keyof typeof cancelDeploymentStatus200GitRepoOwnerTypeEnum6];
 
 export const cancelDeploymentStatus200ImagesContentDispositionTypeEnum = {
 	attachment: "attachment",
@@ -44985,6 +45431,20 @@ export type CancelDeploymentStatus200 = {
 								repoId: string;
 								type: "cursor-origin";
 						  }
+						| {
+								apiBaseUrl?: string | undefined;
+								cloneUrl?: string | undefined;
+								defaultBranch: string;
+								entireCloneUrl?: string | undefined;
+								name: string;
+								owner: string;
+								ownerType: CancelDeploymentStatus200GitRepoOwnerTypeEnum6Key;
+								path: string;
+								private: false | true;
+								repo: string;
+								repoId: string;
+								type: "entire";
+						  }
 				  )
 				| null
 		  )
@@ -45102,6 +45562,37 @@ export type CancelDeploymentStatus200 = {
 						type: "cursor-origin";
 				  }
 				| {
+						/**
+						 * @description Base URL for repository API calls at the processing primary placement.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for build-container.
+						 */
+						cloneUrl?: string | undefined;
+						/**
+						 * @description Entire remote-helper clone URL.
+						 */
+						entireCloneUrl?: string | undefined;
+						/**
+						 * @description Entire project/repository slug pieces, hydrated from the linked project.
+						 */
+						owner?: string | undefined;
+						/**
+						 * @description Entire web/repository path such as `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						prId?: (number | null) | undefined;
+						ref?: (string | null) | undefined;
+						repo?: string | undefined;
+						/**
+						 * @description Stable Entire repository id.
+						 */
+						repoId: string;
+						sha?: string | undefined;
+						type: "entire";
+				  }
+				| {
 						gitUrl: string;
 						ref: string;
 						sha: string;
@@ -45178,6 +45669,18 @@ export type CancelDeploymentStatus200 = {
 						repoId: string;
 						sha: string;
 						type: "cursor-origin";
+				  }
+				| {
+						apiBaseUrl?: string | undefined;
+						cloneUrl?: string | undefined;
+						entireCloneUrl?: string | undefined;
+						owner: string;
+						path?: string | undefined;
+						ref: string;
+						repo: string;
+						repoId: string;
+						sha: string;
+						type: "entire";
 				  }
 		  )
 		| undefined;
@@ -46040,6 +46543,10 @@ export type CancelDeploymentStatus200 = {
 														| undefined;
 											  }
 											| undefined;
+										/**
+										 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 */
+										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
 										/**
 										 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -46367,6 +46874,10 @@ export type CancelDeploymentStatus200 = {
 														| undefined;
 											  }
 											| undefined;
+										/**
+										 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 */
+										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
 										/**
 										 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
@@ -55441,6 +55952,8 @@ export type ListDrivesV1Status410 = unknown;
 
 export type ListDrivesV1Status429 = unknown;
 
+export type ListDrivesV1Status503 = unknown;
+
 export type ListDrivesV1Options = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -55456,6 +55969,7 @@ export type ListDrivesV1Responses = {
 	"404": ListDrivesV1Status404;
 	"410": ListDrivesV1Status410;
 	"429": ListDrivesV1Status429;
+	"503": ListDrivesV1Status503;
 };
 
 /**
@@ -63598,6 +64112,7 @@ export const searchRepoProviderEnum = {
 	gitlab: "gitlab",
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 } as const;
 
 export type SearchRepoProviderEnumKey =
@@ -63633,18 +64148,13 @@ export const searchRepoStatus200ReposOwnerTypeEnum = {
 export type SearchRepoStatus200ReposOwnerTypeEnumKey =
 	(typeof searchRepoStatus200ReposOwnerTypeEnum)[keyof typeof searchRepoStatus200ReposOwnerTypeEnum];
 
-export const searchRepoStatus200GitAccountProviderEnum = {
-	bitbucket: "bitbucket",
-	"cursor-origin": "cursor-origin",
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-	gitlab: "gitlab",
-	vercel: "vercel",
+export const searchRepoStatus200ErrorCodeEnum2 = {
+	installation_not_found: "installation_not_found",
+	installation_selection_required: "installation_selection_required",
 } as const;
 
-export type SearchRepoStatus200GitAccountProviderEnumKey =
-	(typeof searchRepoStatus200GitAccountProviderEnum)[keyof typeof searchRepoStatus200GitAccountProviderEnum];
+export type SearchRepoStatus200ErrorCodeEnum2Key =
+	(typeof searchRepoStatus200ErrorCodeEnum2)[keyof typeof searchRepoStatus200ErrorCodeEnum2];
 
 export const searchRepoStatus200ReposOwnerTypeEnum2 = {
 	team: "team",
@@ -63654,9 +64164,10 @@ export const searchRepoStatus200ReposOwnerTypeEnum2 = {
 export type SearchRepoStatus200ReposOwnerTypeEnum2Key =
 	(typeof searchRepoStatus200ReposOwnerTypeEnum2)[keyof typeof searchRepoStatus200ReposOwnerTypeEnum2];
 
-export const searchRepoStatus200ReposProviderEnum2 = {
+export const searchRepoStatus200GitAccountProviderEnum2 = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-custom-host": "github-custom-host",
 	"github-limited": "github-limited",
@@ -63664,8 +64175,30 @@ export const searchRepoStatus200ReposProviderEnum2 = {
 	vercel: "vercel",
 } as const;
 
-export type SearchRepoStatus200ReposProviderEnum2Key =
-	(typeof searchRepoStatus200ReposProviderEnum2)[keyof typeof searchRepoStatus200ReposProviderEnum2];
+export type SearchRepoStatus200GitAccountProviderEnum2Key =
+	(typeof searchRepoStatus200GitAccountProviderEnum2)[keyof typeof searchRepoStatus200GitAccountProviderEnum2];
+
+export const searchRepoStatus200ReposOwnerTypeEnum3 = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type SearchRepoStatus200ReposOwnerTypeEnum3Key =
+	(typeof searchRepoStatus200ReposOwnerTypeEnum3)[keyof typeof searchRepoStatus200ReposOwnerTypeEnum3];
+
+export const searchRepoStatus200ReposProviderEnum3 = {
+	bitbucket: "bitbucket",
+	"cursor-origin": "cursor-origin",
+	entire: "entire",
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+	gitlab: "gitlab",
+	vercel: "vercel",
+} as const;
+
+export type SearchRepoStatus200ReposProviderEnum3Key =
+	(typeof searchRepoStatus200ReposProviderEnum3)[keyof typeof searchRepoStatus200ReposProviderEnum3];
 
 export type SearchRepoStatus200 =
 	| object
@@ -63698,9 +64231,37 @@ export type SearchRepoStatus200 =
 			}[];
 	  }
 	| {
+			error: {
+				code: SearchRepoStatus200ErrorCodeEnum2Key;
+				message: string;
+			};
+	  }
+	| {
+			gitAccount: {
+				namespaceId: string | null;
+				provider: "entire";
+			};
+			repos: {
+				defaultBranch: string;
+				id: string;
+				name: string;
+				namespace: string;
+				owner: {
+					id: string;
+					name: string;
+				};
+				ownerType: SearchRepoStatus200ReposOwnerTypeEnum2Key;
+				private: false | true;
+				provider: "entire";
+				slug: string;
+				updatedAt: number;
+				url: string;
+			}[];
+	  }
+	| {
 			gitAccount: {
 				namespaceId: (string | number) | null;
-				provider: SearchRepoStatus200GitAccountProviderEnumKey;
+				provider: SearchRepoStatus200GitAccountProviderEnum2Key;
 			};
 			repos: {
 				defaultBranch: string;
@@ -63711,9 +64272,9 @@ export type SearchRepoStatus200 =
 					id: string | number;
 					name: string;
 				};
-				ownerType: SearchRepoStatus200ReposOwnerTypeEnum2Key;
+				ownerType: SearchRepoStatus200ReposOwnerTypeEnum3Key;
 				private: false | true;
-				provider: SearchRepoStatus200ReposProviderEnum2Key;
+				provider: SearchRepoStatus200ReposProviderEnum3Key;
 				slug: string;
 				updatedAt: number;
 				url: string;
@@ -66090,6 +66651,10 @@ export type UpdateResourceSecretsByIdBody =
 			 * @description If true, will only overwrite the provided secrets instead of replacing all secrets.
 			 */
 			partial?: boolean | undefined;
+			/**
+			 * @description Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`.
+			 */
+			removeSecrets?: string[] | undefined;
 	  }
 	| undefined;
 
@@ -73554,6 +74119,44 @@ export type GetMicrofrontendsInGroupStatus200 = {
 							type: "cursor-origin";
 							updatedAt?: number | undefined;
 					  }
+					| {
+							/**
+							 * @description Entire processing-primary repository API base URL.
+							 */
+							apiBaseUrl?: string | undefined;
+							/**
+							 * @description HTTPS clone URL for Build Container.
+							 */
+							cloneUrl?: string | undefined;
+							createdAt?: number | undefined;
+							deployHooks: {
+								createdAt?: number | undefined;
+								id: string;
+								name: string;
+								ref: string;
+								url: string;
+							}[];
+							/**
+							 * @description Entire clone URL used by `git-remote-entire`.
+							 */
+							entireCloneUrl?: string | undefined;
+							gitCredentialId: string;
+							owner: string;
+							/**
+							 * @description Entire project id that owns the installation.
+							 */
+							ownerId: string;
+							/**
+							 * @description Entire web/repository path, e.g. `/et/acme/api`.
+							 */
+							path?: string | undefined;
+							productionBranch: string;
+							repo: string;
+							repoId: string;
+							sourceless?: (false | true) | undefined;
+							type: "entire";
+							updatedAt?: number | undefined;
+					  }
 			  )
 			| undefined;
 		live?: (false | true) | undefined;
@@ -76836,7 +77439,7 @@ export type PutOrganizationTeamDsyncBody =
 			 */
 			dsyncMode: PutOrganizationTeamDsyncRequestDsyncModeEnumKey;
 			/**
-			 * @description Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it.
+			 * @description Change the root team's mode even if it would leave it without an owner or an Organization Admin.
 			 */
 			overrideLockout?: boolean | undefined;
 	  }
@@ -76994,6 +77597,9 @@ export type PutOrganizationDsyncGroupRequestAssignmentsTeamRolesEnumKey =
 
 export type PutOrganizationDsyncGroupBody =
 	| {
+			/**
+			 * @description The group's configuration. Empty assignments record an explicit decision to grant the group no access.
+			 */
 			assignments: {
 				organizationPermissions?: "OrgAdmin"[] | undefined;
 				teamRoles?: PutOrganizationDsyncGroupRequestAssignmentsTeamRolesEnumKey[] | undefined;
@@ -77015,7 +77621,7 @@ export type PutOrganizationDsyncGroupBody =
 					| undefined;
 			};
 			/**
-			 * @description Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it.
+			 * @description Save even if the change would leave the root team without an owner or an Organization Admin.
 			 */
 			overrideLockout?: boolean | undefined;
 	  }
@@ -77052,7 +77658,7 @@ export type DeleteOrganizationDsyncGroupPath = {
 
 export type DeleteOrganizationDsyncGroupQuery = {
 	/**
-	 * @description Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.
+	 * @description Delete even if it would leave the root team without an owner or an Organization Admin.
 	 */
 	overrideLockout?: boolean | undefined;
 	/**
@@ -83361,6 +83967,44 @@ export type GetProjectsStatus200 =
 										type: "cursor-origin";
 										updatedAt?: number | undefined;
 								  }
+								| {
+										/**
+										 * @description Entire processing-primary repository API base URL.
+										 */
+										apiBaseUrl?: string | undefined;
+										/**
+										 * @description HTTPS clone URL for Build Container.
+										 */
+										cloneUrl?: string | undefined;
+										createdAt?: number | undefined;
+										deployHooks: {
+											createdAt?: number | undefined;
+											id: string;
+											name: string;
+											ref: string;
+											url: string;
+										}[];
+										/**
+										 * @description Entire clone URL used by `git-remote-entire`.
+										 */
+										entireCloneUrl?: string | undefined;
+										gitCredentialId: string;
+										owner: string;
+										/**
+										 * @description Entire project id that owns the installation.
+										 */
+										ownerId: string;
+										/**
+										 * @description Entire web/repository path, e.g. `/et/acme/api`.
+										 */
+										path?: string | undefined;
+										productionBranch: string;
+										repo: string;
+										repoId: string;
+										sourceless?: (false | true) | undefined;
+										type: "entire";
+										updatedAt?: number | undefined;
+								  }
 						  )
 						| undefined;
 					live?: (false | true) | undefined;
@@ -84710,6 +85354,44 @@ export type GetProjectsStatus200 =
 											repoId: string;
 											sourceless?: (false | true) | undefined;
 											type: "cursor-origin";
+											updatedAt?: number | undefined;
+									  }
+									| {
+											/**
+											 * @description Entire processing-primary repository API base URL.
+											 */
+											apiBaseUrl?: string | undefined;
+											/**
+											 * @description HTTPS clone URL for Build Container.
+											 */
+											cloneUrl?: string | undefined;
+											createdAt?: number | undefined;
+											deployHooks: {
+												createdAt?: number | undefined;
+												id: string;
+												name: string;
+												ref: string;
+												url: string;
+											}[];
+											/**
+											 * @description Entire clone URL used by `git-remote-entire`.
+											 */
+											entireCloneUrl?: string | undefined;
+											gitCredentialId: string;
+											owner: string;
+											/**
+											 * @description Entire project id that owns the installation.
+											 */
+											ownerId: string;
+											/**
+											 * @description Entire web/repository path, e.g. `/et/acme/api`.
+											 */
+											path?: string | undefined;
+											productionBranch: string;
+											repo: string;
+											repoId: string;
+											sourceless?: (false | true) | undefined;
+											type: "entire";
 											updatedAt?: number | undefined;
 									  }
 							  )
@@ -86437,6 +87119,44 @@ export type GetProjectsStatus200 =
 											repoId: string;
 											sourceless?: (false | true) | undefined;
 											type: "cursor-origin";
+											updatedAt?: number | undefined;
+									  }
+									| {
+											/**
+											 * @description Entire processing-primary repository API base URL.
+											 */
+											apiBaseUrl?: string | undefined;
+											/**
+											 * @description HTTPS clone URL for Build Container.
+											 */
+											cloneUrl?: string | undefined;
+											createdAt?: number | undefined;
+											deployHooks: {
+												createdAt?: number | undefined;
+												id: string;
+												name: string;
+												ref: string;
+												url: string;
+											}[];
+											/**
+											 * @description Entire clone URL used by `git-remote-entire`.
+											 */
+											entireCloneUrl?: string | undefined;
+											gitCredentialId: string;
+											owner: string;
+											/**
+											 * @description Entire project id that owns the installation.
+											 */
+											ownerId: string;
+											/**
+											 * @description Entire web/repository path, e.g. `/et/acme/api`.
+											 */
+											path?: string | undefined;
+											productionBranch: string;
+											repo: string;
+											repoId: string;
+											sourceless?: (false | true) | undefined;
+											type: "entire";
 											updatedAt?: number | undefined;
 									  }
 							  )
@@ -90615,6 +91335,44 @@ export type CreateProjectStatus200 = {
 						repoId: string;
 						sourceless?: (false | true) | undefined;
 						type: "cursor-origin";
+						updatedAt?: number | undefined;
+				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
 						updatedAt?: number | undefined;
 				  }
 		  )
@@ -95340,6 +96098,44 @@ export type GetProjectStatus200 = {
 						type: "cursor-origin";
 						updatedAt?: number | undefined;
 				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
+						updatedAt?: number | undefined;
+				  }
 		  )
 		| undefined;
 	live?: (false | true) | undefined;
@@ -99390,6 +100186,44 @@ export type UpdateProjectStatus200 = {
 						repoId: string;
 						sourceless?: (false | true) | undefined;
 						type: "cursor-origin";
+						updatedAt?: number | undefined;
+				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
 						updatedAt?: number | undefined;
 				  }
 		  )
@@ -104436,6 +105270,44 @@ export type UploadProjectAvatarStatus200 = {
 						type: "cursor-origin";
 						updatedAt?: number | undefined;
 				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
+						updatedAt?: number | undefined;
+				  }
 		  )
 		| undefined;
 	live?: (false | true) | undefined;
@@ -108524,6 +109396,44 @@ export type DeleteProjectAvatarStatus200 = {
 						repoId: string;
 						sourceless?: (false | true) | undefined;
 						type: "cursor-origin";
+						updatedAt?: number | undefined;
+				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
 						updatedAt?: number | undefined;
 				  }
 		  )
@@ -119423,6 +120333,44 @@ export type UpdateMicrofrontendsStatus200 = {
 						type: "cursor-origin";
 						updatedAt?: number | undefined;
 				  }
+				| {
+						/**
+						 * @description Entire processing-primary repository API base URL.
+						 */
+						apiBaseUrl?: string | undefined;
+						/**
+						 * @description HTTPS clone URL for Build Container.
+						 */
+						cloneUrl?: string | undefined;
+						createdAt?: number | undefined;
+						deployHooks: {
+							createdAt?: number | undefined;
+							id: string;
+							name: string;
+							ref: string;
+							url: string;
+						}[];
+						/**
+						 * @description Entire clone URL used by `git-remote-entire`.
+						 */
+						entireCloneUrl?: string | undefined;
+						gitCredentialId: string;
+						owner: string;
+						/**
+						 * @description Entire project id that owns the installation.
+						 */
+						ownerId: string;
+						/**
+						 * @description Entire web/repository path, e.g. `/et/acme/api`.
+						 */
+						path?: string | undefined;
+						productionBranch: string;
+						repo: string;
+						repoId: string;
+						sourceless?: (false | true) | undefined;
+						type: "entire";
+						updatedAt?: number | undefined;
+				  }
 		  )
 		| undefined;
 	live?: (false | true) | undefined;
@@ -122645,6 +123593,8 @@ export type ListDrivesStatus422 = unknown;
 
 export type ListDrivesStatus429 = unknown;
 
+export type ListDrivesStatus503 = unknown;
+
 /**
  * @deprecated
  */
@@ -122664,6 +123614,7 @@ export type ListDrivesResponses = {
 	"410": ListDrivesStatus410;
 	"422": ListDrivesStatus422;
 	"429": ListDrivesStatus429;
+	"503": ListDrivesStatus503;
 };
 
 /**
@@ -128334,6 +129285,17 @@ export type UpdateAttackChallengeModeResponses = {
  */
 export type UpdateAttackChallengeModeResponse = UpdateAttackChallengeModeStatus200;
 
+export const getSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey =
+	(typeof getSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnum)[keyof typeof getSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnum];
+
 export const getSecurityFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnum = {
 	eq: "eq",
 	ex: "ex",
@@ -128846,6 +129808,17 @@ export const algoEnum11 = {
 
 export type AlgoEnum11Key = (typeof algoEnum11)[keyof typeof algoEnum11];
 
+export const getSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnumKey =
+	(typeof getSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnum)[keyof typeof getSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnum];
+
 export const getSecurityFirewallConfigStatus200DraftConditionsConditionGroupConditionsOpEnum = {
 	eq: "eq",
 	ex: "ex",
@@ -129357,6 +130330,17 @@ export const algoEnum12 = {
 } as const;
 
 export type AlgoEnum12Key = (typeof algoEnum12)[keyof typeof algoEnum12];
+
+export const getSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnumKey =
+	(typeof getSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnum)[keyof typeof getSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnum];
 
 export const getSecurityFirewallConfigStatus200VersionsConditionsConditionGroupConditionsOpEnum = {
 	eq: "eq",
@@ -129874,7 +130858,24 @@ export type AlgoEnum13Key = (typeof algoEnum13)[keyof typeof algoEnum13];
 export type GetSecurityFirewallConfigStatus200 = {
 	active: {
 		botIdEnabled?: (false | true) | undefined;
-		changes: object[];
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: GetSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
 		conditions?:
 			| {
 					active: false | true;
@@ -130177,7 +131178,24 @@ export type GetSecurityFirewallConfigStatus200 = {
 	} | null;
 	draft: {
 		botIdEnabled?: (false | true) | undefined;
-		changes: object[];
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: GetSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
 		conditions?:
 			| {
 					active: false | true;
@@ -130480,7 +131498,24 @@ export type GetSecurityFirewallConfigStatus200 = {
 	} | null;
 	versions: {
 		botIdEnabled?: (false | true) | undefined;
-		changes: object[];
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: GetSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
 		conditions?:
 			| {
 					active: false | true;
@@ -130827,6 +131862,17 @@ export type PutFirewallConfigQuery = {
 	 */
 	slug?: string | undefined;
 };
+
+export const putFirewallConfigStatus200ActiveChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type PutFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey =
+	(typeof putFirewallConfigStatus200ActiveChangesCreatorTypeEnum)[keyof typeof putFirewallConfigStatus200ActiveChangesCreatorTypeEnum];
 
 export const putFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnum = {
 	eq: "eq",
@@ -131343,7 +132389,24 @@ export type AlgoEnum14Key = (typeof algoEnum14)[keyof typeof algoEnum14];
 export type PutFirewallConfigStatus200 = {
 	active: {
 		botIdEnabled?: (false | true) | undefined;
-		changes: object[];
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: PutFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
 		conditions?:
 			| {
 					active: false | true;
@@ -133197,6 +134260,17 @@ export type GetFirewallConfigQuery = {
 	slug?: string | undefined;
 };
 
+export const getFirewallConfigStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetFirewallConfigStatus200ChangesCreatorTypeEnumKey =
+	(typeof getFirewallConfigStatus200ChangesCreatorTypeEnum)[keyof typeof getFirewallConfigStatus200ChangesCreatorTypeEnum];
+
 export const getFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum = {
 	eq: "eq",
 	ex: "ex",
@@ -133711,7 +134785,24 @@ export type AlgoEnum15Key = (typeof algoEnum15)[keyof typeof algoEnum15];
 
 export type GetFirewallConfigStatus200 = {
 	botIdEnabled?: (false | true) | undefined;
-	changes: object[];
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: GetFirewallConfigStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
 	conditions?:
 		| {
 				active: false | true;
@@ -134079,6 +135170,19 @@ export type DeleteSecurityFirewallConfigByConfigVersionPath = {
 	configVersion: string;
 };
 
+export type DeleteSecurityFirewallConfigByConfigVersionQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
 export type DeleteSecurityFirewallConfigByConfigVersionStatus204 = void;
 
 export type DeleteSecurityFirewallConfigByConfigVersionStatus400 = unknown;
@@ -134096,7 +135200,7 @@ export type DeleteSecurityFirewallConfigByConfigVersionStatus500 = unknown;
 export type DeleteSecurityFirewallConfigByConfigVersionOptions = {
 	body?: never | undefined;
 	path: DeleteSecurityFirewallConfigByConfigVersionPath;
-	query?: never | undefined;
+	query?: DeleteSecurityFirewallConfigByConfigVersionQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -134122,6 +135226,30 @@ export type CreateSecurityFirewallConfigByConfigVersionActivatePath = {
 	 */
 	configVersion: string;
 };
+
+export type CreateSecurityFirewallConfigByConfigVersionActivateQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const createSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnumKey =
+	(typeof createSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnum)[keyof typeof createSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnum];
 
 export const createSecurityFirewallConfigByConfigVersionActivateStatus200ConditionsConditionGroupConditionsOpEnum =
 	{
@@ -134659,7 +135787,24 @@ export type AlgoEnum16Key = (typeof algoEnum16)[keyof typeof algoEnum16];
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200 = {
 	botIdEnabled?: (false | true) | undefined;
-	changes: object[];
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: CreateSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
 	conditions?:
 		| {
 				active: false | true;
@@ -134978,7 +136123,7 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateStatus500 = unkno
 export type CreateSecurityFirewallConfigByConfigVersionActivateOptions = {
 	body?: never | undefined;
 	path: CreateSecurityFirewallConfigByConfigVersionActivatePath;
-	query?: never | undefined;
+	query?: CreateSecurityFirewallConfigByConfigVersionActivateQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -136245,6 +137390,7 @@ export type CreateStorageStoresBlobBody =
 			 */
 			access?: CreateStorageStoresBlobRequestAccessEnumKey | undefined;
 			/**
+			 * @description ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`.
 			 * @maxLength 50
 			 */
 			projectId?: string | undefined;
@@ -137762,6 +138908,7 @@ export type CreateIntegrationStoreDirectStatus200 = {
 						title: string;
 				  }[]
 				| undefined;
+			aliases?: string[] | undefined;
 			integration: {
 				capabilities?:
 					| {
@@ -142562,6 +143709,7 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse =
 export const getVercelCiRepositorySettingsProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	gitlab: "gitlab",
 	vercel: "vercel",
@@ -142587,7 +143735,7 @@ export type GetVercelCiRepositorySettingsQuery = {
 };
 
 export type GetVercelCiRepositorySettingsStatus200 = {
-	provider: "bitbucket" | "cursor-origin" | "github" | "gitlab" | "vercel";
+	provider: "bitbucket" | "cursor-origin" | "entire" | "github" | "gitlab" | "vercel";
 	organizationId: string;
 	repository: string;
 	ciEnabled: boolean;
@@ -142660,6 +143808,7 @@ export type GetVercelCiRepositorySettingsResponse = GetVercelCiRepositorySetting
 export const updateVercelCiRepositorySettingsProviderEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	gitlab: "gitlab",
 	vercel: "vercel",
@@ -142685,7 +143834,7 @@ export type UpdateVercelCiRepositorySettingsQuery = {
 };
 
 export type UpdateVercelCiRepositorySettingsStatus200 = {
-	provider: "bitbucket" | "cursor-origin" | "github" | "gitlab" | "vercel";
+	provider: "bitbucket" | "cursor-origin" | "entire" | "github" | "gitlab" | "vercel";
 	organizationId: string;
 	repository: string;
 	ciEnabled: boolean;
@@ -149389,6 +150538,37 @@ export type GetDeploymentsStatus200 = {
 							type: "cursor-origin";
 					  }
 					| {
+							/**
+							 * @description Base URL for repository API calls at the processing primary placement.
+							 */
+							apiBaseUrl?: string | undefined;
+							/**
+							 * @description HTTPS clone URL for build-container.
+							 */
+							cloneUrl?: string | undefined;
+							/**
+							 * @description Entire remote-helper clone URL.
+							 */
+							entireCloneUrl?: string | undefined;
+							/**
+							 * @description Entire project/repository slug pieces, hydrated from the linked project.
+							 */
+							owner?: string | undefined;
+							/**
+							 * @description Entire web/repository path such as `/et/acme/api`.
+							 */
+							path?: string | undefined;
+							prId?: (number | null) | undefined;
+							ref?: (string | null) | undefined;
+							repo?: string | undefined;
+							/**
+							 * @description Stable Entire repository id.
+							 */
+							repoId: string;
+							sha?: string | undefined;
+							type: "entire";
+					  }
+					| {
 							gitUrl: string;
 							ref: string;
 							sha: string;
@@ -149465,6 +150645,18 @@ export type GetDeploymentsStatus200 = {
 							repoId: string;
 							sha: string;
 							type: "cursor-origin";
+					  }
+					| {
+							apiBaseUrl?: string | undefined;
+							cloneUrl?: string | undefined;
+							entireCloneUrl?: string | undefined;
+							owner: string;
+							path?: string | undefined;
+							ref: string;
+							repo: string;
+							repoId: string;
+							sha: string;
+							type: "entire";
 					  }
 			  )
 			| undefined;

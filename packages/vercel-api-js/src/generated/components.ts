@@ -791,6 +791,7 @@ import type {
 	CreateSdkKeyStatus409,
 	CreateSdkKeyStatus410,
 	CreateSecurityFirewallConfigByConfigVersionActivatePath,
+	CreateSecurityFirewallConfigByConfigVersionActivateQuery,
 	CreateSecurityFirewallConfigByConfigVersionActivateResponse,
 	CreateSecurityFirewallConfigByConfigVersionActivateStatus400,
 	CreateSecurityFirewallConfigByConfigVersionActivateStatus401,
@@ -1333,6 +1334,7 @@ import type {
 	DeleteSdkKeyStatus409,
 	DeleteSdkKeyStatus410,
 	DeleteSecurityFirewallConfigByConfigVersionPath,
+	DeleteSecurityFirewallConfigByConfigVersionQuery,
 	DeleteSecurityFirewallConfigByConfigVersionResponse,
 	DeleteSecurityFirewallConfigByConfigVersionStatus400,
 	DeleteSecurityFirewallConfigByConfigVersionStatus401,
@@ -2965,6 +2967,7 @@ import type {
 	ListDrivesStatus410,
 	ListDrivesStatus422,
 	ListDrivesStatus429,
+	ListDrivesStatus503,
 	ListDrivesV1Query,
 	ListDrivesV1Response,
 	ListDrivesV1Status400,
@@ -2973,6 +2976,7 @@ import type {
 	ListDrivesV1Status404,
 	ListDrivesV1Status410,
 	ListDrivesV1Status429,
+	ListDrivesV1Status503,
 	ListEventTypesQuery,
 	ListEventTypesResponse2,
 	ListEventTypesStatus400,
@@ -11242,6 +11246,7 @@ export async function listDrivesV1(
 			| ListDrivesV1Status404
 			| ListDrivesV1Status410
 			| ListDrivesV1Status429
+			| ListDrivesV1Status503
 		>,
 		null,
 		Record<string, string>,
@@ -17566,7 +17571,7 @@ export async function removeOrganizationTeam(
 
 /**
  * @summary Update Organization Team Directory Sync Mode
- * @description Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+ * @description Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
  * @link /v1/organizations/{organizationId}/teams/{targetTeamId}/dsync
  */
 export async function putOrganizationTeamDsync(
@@ -17665,7 +17670,7 @@ export async function listOrganizationDsyncGroups(
 
 /**
  * @summary Create or Replace Organization Directory Sync Group Configuration
- * @description Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+ * @description Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
  * @link /v1/organizations/{organizationId}/dsync/groups/{groupId}
  */
 export async function putOrganizationDsyncGroup(
@@ -17727,7 +17732,7 @@ export async function putOrganizationDsyncGroup(
 
 /**
  * @summary Delete Organization Directory Sync Group Configuration
- * @description Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+ * @description Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
  * @link /v1/organizations/{organizationId}/dsync/groups/{groupId}
  */
 export async function deleteOrganizationDsyncGroup(
@@ -18736,7 +18741,7 @@ export async function deleteProject(
 
 /**
  * @summary Upload a project avatar
- * @description Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
+ * @description Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
  * @link /v1/projects/{idOrName}/avatar
  */
 export async function uploadProjectAvatar(
@@ -18786,7 +18791,7 @@ export async function uploadProjectAvatar(
 
 /**
  * @summary Delete a project avatar
- * @description Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.
+ * @description Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.
  * @link /v1/projects/{idOrName}/avatar
  */
 export async function deleteProjectAvatar(
@@ -19334,7 +19339,7 @@ export async function removeProjectDomain(
 
 /**
  * @summary Add a domain to a project
- * @description Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
+ * @description Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.
  * @link /v10/projects/{idOrName}/domains
  */
 export async function addProjectDomain(
@@ -20768,6 +20773,7 @@ export async function listDrives(
 			| ListDrivesStatus410
 			| ListDrivesStatus422
 			| ListDrivesStatus429
+			| ListDrivesStatus503
 		>,
 		null,
 		Record<string, string>,
@@ -22524,9 +22530,11 @@ export async function getFirewallConfig(
 export async function deleteSecurityFirewallConfigByConfigVersion(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DeleteSecurityFirewallConfigByConfigVersionPath;
+		queryParams?: Partial<DeleteSecurityFirewallConfigByConfigVersionQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -22547,11 +22555,12 @@ export async function deleteSecurityFirewallConfigByConfigVersion(
 		>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DeleteSecurityFirewallConfigByConfigVersionQuery>,
 		DeleteSecurityFirewallConfigByConfigVersionPath
 	>({
 		method: "DELETE",
 		url: `/v1/security/firewall/config/${encodeURIComponent(String(pathParams.configVersion))}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -22567,9 +22576,11 @@ export async function deleteSecurityFirewallConfigByConfigVersion(
 export async function createSecurityFirewallConfigByConfigVersionActivate(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: CreateSecurityFirewallConfigByConfigVersionActivatePath;
+		queryParams?: Partial<CreateSecurityFirewallConfigByConfigVersionActivateQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -22591,11 +22602,12 @@ export async function createSecurityFirewallConfigByConfigVersionActivate(
 		>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<CreateSecurityFirewallConfigByConfigVersionActivateQuery>,
 		CreateSecurityFirewallConfigByConfigVersionActivatePath
 	>({
 		method: "POST",
 		url: `/v1/security/firewall/config/${encodeURIComponent(String(pathParams.configVersion))}/activate`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});

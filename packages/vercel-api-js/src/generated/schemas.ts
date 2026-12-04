@@ -4507,6 +4507,7 @@ export const userEventSchema = z
 								"read-write:integration-resource",
 								"read-write:kms",
 								"read-write:messageboard",
+								"read-write:page-integrity",
 								"read-write:project",
 								"read-write:project-env-vars",
 								"read-write:project-env-vars-non-production",
@@ -4519,6 +4520,7 @@ export const userEventSchema = z
 								"read-write:remote-cache",
 								"read-write:sandbox",
 								"read-write:schedule",
+								"read-write:team-firewall",
 								"read-write:team-members",
 								"read-write:vcr",
 								"read-write:vercel-ci",
@@ -4546,6 +4548,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
 								"read:project-env-vars-production",
@@ -4557,6 +4560,7 @@ export const userEventSchema = z
 								"read:schedule",
 								"read:speed-insights",
 								"read:team",
+								"read:team-firewall",
 								"read:user",
 								"read:vcr",
 								"read:vercel-ci",
@@ -4613,6 +4617,7 @@ export const userEventSchema = z
 								"read-write:integration-resource",
 								"read-write:kms",
 								"read-write:messageboard",
+								"read-write:page-integrity",
 								"read-write:project",
 								"read-write:project-env-vars",
 								"read-write:project-env-vars-non-production",
@@ -4625,6 +4630,7 @@ export const userEventSchema = z
 								"read-write:remote-cache",
 								"read-write:sandbox",
 								"read-write:schedule",
+								"read-write:team-firewall",
 								"read-write:team-members",
 								"read-write:vcr",
 								"read-write:vercel-ci",
@@ -4652,6 +4658,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
 								"read:project-env-vars-production",
@@ -4663,6 +4670,7 @@ export const userEventSchema = z
 								"read:schedule",
 								"read:speed-insights",
 								"read:team",
+								"read:team-firewall",
 								"read:user",
 								"read:vcr",
 								"read:vercel-ci",
@@ -4713,6 +4721,7 @@ export const userEventSchema = z
 										"read-write:integration-resource",
 										"read-write:kms",
 										"read-write:messageboard",
+										"read-write:page-integrity",
 										"read-write:project",
 										"read-write:project-env-vars",
 										"read-write:project-env-vars-non-production",
@@ -4725,6 +4734,7 @@ export const userEventSchema = z
 										"read-write:remote-cache",
 										"read-write:sandbox",
 										"read-write:schedule",
+										"read-write:team-firewall",
 										"read-write:team-members",
 										"read-write:vcr",
 										"read-write:vercel-ci",
@@ -4752,6 +4762,7 @@ export const userEventSchema = z
 										"read:kms",
 										"read:messageboard",
 										"read:monitoring",
+										"read:page-integrity",
 										"read:project",
 										"read:project-env-vars-non-production",
 										"read:project-env-vars-production",
@@ -4763,6 +4774,7 @@ export const userEventSchema = z
 										"read:schedule",
 										"read:speed-insights",
 										"read:team",
+										"read:team-firewall",
 										"read:vcr",
 										"read:vercel-ci",
 										"read:web-analytics",
@@ -4825,6 +4837,7 @@ export const userEventSchema = z
 										"read-write:integration-resource",
 										"read-write:kms",
 										"read-write:messageboard",
+										"read-write:page-integrity",
 										"read-write:project",
 										"read-write:project-env-vars",
 										"read-write:project-env-vars-non-production",
@@ -4837,6 +4850,7 @@ export const userEventSchema = z
 										"read-write:remote-cache",
 										"read-write:sandbox",
 										"read-write:schedule",
+										"read-write:team-firewall",
 										"read-write:team-members",
 										"read-write:vcr",
 										"read-write:vercel-ci",
@@ -4864,6 +4878,7 @@ export const userEventSchema = z
 										"read:kms",
 										"read:messageboard",
 										"read:monitoring",
+										"read:page-integrity",
 										"read:project",
 										"read:project-env-vars-non-production",
 										"read:project-env-vars-production",
@@ -4875,6 +4890,7 @@ export const userEventSchema = z
 										"read:schedule",
 										"read:speed-insights",
 										"read:team",
+										"read:team-firewall",
 										"read:vcr",
 										"read:vercel-ci",
 										"read:web-analytics",
@@ -4940,6 +4956,7 @@ export const userEventSchema = z
 								"read-write:integration-resource",
 								"read-write:kms",
 								"read-write:messageboard",
+								"read-write:page-integrity",
 								"read-write:project",
 								"read-write:project-env-vars",
 								"read-write:project-env-vars-non-production",
@@ -4952,6 +4969,7 @@ export const userEventSchema = z
 								"read-write:remote-cache",
 								"read-write:sandbox",
 								"read-write:schedule",
+								"read-write:team-firewall",
 								"read-write:team-members",
 								"read-write:vcr",
 								"read-write:vercel-ci",
@@ -4979,6 +4997,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
 								"read:project-env-vars-production",
@@ -4990,6 +5009,7 @@ export const userEventSchema = z
 								"read:schedule",
 								"read:speed-insights",
 								"read:team",
+								"read:team-firewall",
 								"read:vcr",
 								"read:vercel-ci",
 								"read:web-analytics",
@@ -6485,6 +6505,127 @@ export const userEventSchema = z
 							repoId: z.string(),
 							type: z.enum(["cursor-origin-now-comment"]),
 						}),
+						z.object({
+							authorized: z.union([z.literal(false), z.literal(true)]).optional(),
+							authorizedBy: z.string().optional(),
+							commitVerification: z
+								.enum(["unknown", "unverified", "verified"])
+								.optional()
+								.describe(
+									"Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported",
+								),
+							connectedProjectCount: z
+								.number()
+								.optional()
+								.describe(
+									"Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.",
+								),
+							createdAt: z.number().optional(),
+							customEnvId: z.string().nullish(),
+							defaultBranch: z.string().optional(),
+							deploymentId: z.string().optional(),
+							eventful: z.union([z.literal(false), z.literal(true)]).optional(),
+							forceNew: z.union([z.literal(false), z.literal(true)]).optional(),
+							gitComments: z
+								.object({
+									onCommit: z.union([z.literal(false), z.literal(true)]),
+									onPullRequest: z.union([z.literal(false), z.literal(true)]),
+								})
+								.optional()
+								.describe(
+									"Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.",
+								),
+							gitHashtagVercel: z
+								.array(
+									z.enum([
+										"#VERCEL_BUILD_MACHINE=TURBO",
+										"#VERCEL_BUILD_PRIO_1",
+										"#VERCEL_BUILD_PRIO_10",
+										"#VERCEL_BUILD_PRIO_2",
+										"#VERCEL_BUILD_PRIO_3",
+										"#VERCEL_BUILD_PRIO_4",
+										"#VERCEL_BUILD_PRIO_5",
+										"#VERCEL_BUILD_PRIO_6",
+										"#VERCEL_BUILD_PRIO_7",
+										"#VERCEL_BUILD_PRIO_8",
+										"#VERCEL_BUILD_PRIO_9",
+										"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+										"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+										"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+										"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+										"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+										"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+										"#VERCEL_SKIP",
+										"#VERCEL_V0_MESSAGE",
+									]),
+								)
+								.optional()
+								.describe(
+									"Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING",
+								),
+							headInfo: z.object({
+								owner: z.string(),
+								ref: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sha: z.string(),
+							}),
+							installationId: z
+								.string()
+								.describe(
+									"Entire plugin installation id (`ins_…`) used to resolve the credential.",
+								),
+							isManualGitDeploy: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment",
+								),
+							jobPairs: z
+								.array(z.array(z.string()).min(2).max(2))
+								.optional()
+								.describe(
+									"Since December 2022 Pairs of projects and owner ids to build for this build request.",
+								),
+							jobProjectIds: z
+								.array(z.string())
+								.optional()
+								.describe(
+									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
+								),
+							linkedProjectId: z.string().optional(),
+							nsnbSideEffect: z
+								.object({
+									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
+									gitUserLogin: z.string(),
+								})
+								.optional()
+								.describe(
+									"Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.",
+								),
+							owner: z.string(),
+							prIdOrZero: z
+								.number()
+								.optional()
+								.describe(
+									"Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.",
+								),
+							projectId: z.string().optional(),
+							provider: z.enum(["entire"]),
+							ref: z.string(),
+							repo: z.string(),
+							repoId: z.string(),
+							repoPushedAt: z.number().nullish(),
+							sha: z.string(),
+							skippedJobPairs: z
+								.array(z.array(z.string()).min(2).max(2))
+								.optional()
+								.describe(
+									"Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.",
+								),
+							target: z.string().nullish(),
+							type: z.enum(["entire-push"]),
+						}),
 					]),
 				}),
 				z.strictObject({
@@ -7550,6 +7691,15 @@ export const userEventSchema = z
 					resourceId: z.string(),
 					key: z.string(),
 					requestKind: z.enum(["get_key_data"]),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					resourceId: z.string(),
+					resourceName: z.string(),
+					role: z.string().nullable(),
 				}),
 				z.strictObject({
 					integrationId: z.string(),
@@ -9003,6 +9153,7 @@ export const userEventSchema = z
 						gitProvider: z.enum([
 							"bitbucket",
 							"cursor-origin",
+							"entire",
 							"github",
 							"github-custom-host",
 							"github-limited",
@@ -9018,6 +9169,7 @@ export const userEventSchema = z
 							gitProvider: z.enum([
 								"bitbucket",
 								"cursor-origin",
+								"entire",
 								"github",
 								"github-custom-host",
 								"github-limited",
@@ -9036,6 +9188,7 @@ export const userEventSchema = z
 					gitProvider: z.enum([
 						"bitbucket",
 						"cursor-origin",
+						"entire",
 						"github",
 						"github-custom-host",
 						"github-limited",
@@ -9826,19 +9979,23 @@ export const userEventSchema = z
 					connectionId: z.string().optional(),
 					to: z.enum(["previous", "vercel"]).optional(),
 					certificateFingerprints: z.array(z.string()).optional(),
-					actorName: z.string().optional(),
-					actorType: z.enum(["admin"]).optional(),
 				}),
 				z.strictObject({
 					connectionId: z.string().optional(),
+					to: z.enum(["previous", "vercel"]).optional(),
+					certificateFingerprints: z.array(z.string()).optional(),
+					actorType: z.enum(["admin"]),
+				}),
+				z.strictObject({
+					connectionId: z.string(),
 					actorName: z.string().optional(),
-					actorType: z.enum(["admin"]).optional(),
+					actorType: z.enum(["admin"]),
 					keyId: z.string(),
 				}),
 				z.strictObject({
-					connectionId: z.string().optional(),
+					connectionId: z.string(),
 					actorName: z.string().optional(),
-					actorType: z.enum(["admin"]).optional(),
+					actorType: z.enum(["admin"]),
 					keyId: z.string(),
 					signingEnabled: z.union([z.literal(false), z.literal(true)]),
 					signingKeyId: z.string().nullable(),
@@ -10052,7 +10209,7 @@ export const userEventSchema = z
 									.string()
 									.optional()
 									.describe(
-										"What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.",
+										"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
 									),
 								teamId: z.string().describe("Partition key"),
 								type: z.enum(["fixed"]),
@@ -10097,7 +10254,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -10144,7 +10301,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -10190,7 +10347,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -10225,7 +10382,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -11255,7 +11412,19 @@ export const userEventSchema = z
 				z.strictObject({
 					flowId: z.string().optional(),
 					loginSessionId: z.string().optional(),
-					method: z.enum(["email-otp", "recovery-code", "totp", "webauthn"]),
+					method: z.enum([
+						"apple",
+						"bitbucket",
+						"chatgpt",
+						"claude",
+						"email-otp",
+						"github",
+						"gitlab",
+						"google",
+						"recovery-code",
+						"totp",
+						"webauthn",
+					]),
 					reason: z.string(),
 				}),
 				z.strictObject({
@@ -11389,6 +11558,23 @@ export const userEventSchema = z
 					projectName: z.string(),
 					removedTeamIds: z.array(z.string()),
 					repositoryName: z.string(),
+				}),
+				z.strictObject({
+					actionId: z.string(),
+					detectionId: z.string().optional(),
+					expiresAt: z.number().nullish(),
+					groupId: z.string(),
+					occurredAt: z.number(),
+					projectId: z.string(),
+					rules: z
+						.array(
+							z.object({
+								detectionKey: z.string().optional(),
+								previousExpiresAt: z.number().nullish(),
+								ruleId: z.string(),
+							}),
+						)
+						.optional(),
 				}),
 				z.strictObject({
 					ruleName: z.string(),
@@ -12197,6 +12383,7 @@ export const userEventSchema = z
 				"admin-project-transfer-request-canceled",
 				"admin-saml-idp-material-deleted",
 				"admin-saml-idp-material-set",
+				"admin-saml-login-provider-changed",
 				"admin-saml-sp-signing-key-created",
 				"admin-saml-sp-signing-key-updated",
 				"admin-secondary-email-added",
@@ -12277,9 +12464,14 @@ export const userEventSchema = z
 				"ai-omniagent",
 				"ai-security-review",
 				"ai-verification",
+				"alert-group-acknowledged",
 				"alert-group-detected",
 				"alert-group-investigation-completed",
+				"alert-group-mute-updated",
+				"alert-group-muted",
 				"alert-group-published",
+				"alert-group-unacknowledged",
+				"alert-group-unmuted",
 				"alert-investigation-project-allowlist-updated",
 				"alert-resolved",
 				"alert-rule-created",
@@ -12529,6 +12721,7 @@ export const userEventSchema = z
 				"integration-previous-secret-revoked",
 				"integration-resource-redis-command-executed",
 				"integration-resource-sql-query-executed",
+				"integration-resource-token-minted",
 				"integration-scope-changed",
 				"integration-secret-rotated",
 				"invoice-modified",
@@ -12558,12 +12751,14 @@ export const userEventSchema = z
 				"messageboard-channel-created",
 				"messageboard-channel-updated",
 				"messageboard-created",
+				"messageboard-deleted",
 				"messageboard-grant-created",
 				"messageboard-grant-revoked",
 				"messageboard-grant-updated",
 				"messageboard-private-channel-created",
 				"messageboard-private-channel-updated",
 				"messageboard-private-created",
+				"messageboard-private-deleted",
 				"messageboard-private-grant-created",
 				"messageboard-private-grant-revoked",
 				"messageboard-private-grant-updated",
@@ -12615,6 +12810,7 @@ export const userEventSchema = z
 				"organization-domain-verification-created",
 				"organization-domain-verification-deleted",
 				"organization-domain-verification-verified",
+				"organization-dsync-activate",
 				"organization-dsync-delete",
 				"organization-dsync-group-delete",
 				"organization-dsync-group-upsert",
@@ -13162,6 +13358,7 @@ export const listEventTypeSchema = z
 				"admin-project-transfer-request-canceled",
 				"admin-saml-idp-material-deleted",
 				"admin-saml-idp-material-set",
+				"admin-saml-login-provider-changed",
 				"admin-saml-sp-signing-key-created",
 				"admin-saml-sp-signing-key-updated",
 				"admin-secondary-email-added",
@@ -13242,9 +13439,14 @@ export const listEventTypeSchema = z
 				"ai-omniagent",
 				"ai-security-review",
 				"ai-verification",
+				"alert-group-acknowledged",
 				"alert-group-detected",
 				"alert-group-investigation-completed",
+				"alert-group-mute-updated",
+				"alert-group-muted",
 				"alert-group-published",
+				"alert-group-unacknowledged",
+				"alert-group-unmuted",
 				"alert-investigation-project-allowlist-updated",
 				"alert-resolved",
 				"alert-rule-created",
@@ -13494,6 +13696,7 @@ export const listEventTypeSchema = z
 				"integration-previous-secret-revoked",
 				"integration-resource-redis-command-executed",
 				"integration-resource-sql-query-executed",
+				"integration-resource-token-minted",
 				"integration-scope-changed",
 				"integration-secret-rotated",
 				"invoice-modified",
@@ -13523,12 +13726,14 @@ export const listEventTypeSchema = z
 				"messageboard-channel-created",
 				"messageboard-channel-updated",
 				"messageboard-created",
+				"messageboard-deleted",
 				"messageboard-grant-created",
 				"messageboard-grant-revoked",
 				"messageboard-grant-updated",
 				"messageboard-private-channel-created",
 				"messageboard-private-channel-updated",
 				"messageboard-private-created",
+				"messageboard-private-deleted",
 				"messageboard-private-grant-created",
 				"messageboard-private-grant-revoked",
 				"messageboard-private-grant-updated",
@@ -13580,6 +13785,7 @@ export const listEventTypeSchema = z
 				"organization-domain-verification-created",
 				"organization-domain-verification-deleted",
 				"organization-domain-verification-verified",
+				"organization-dsync-activate",
 				"organization-dsync-delete",
 				"organization-dsync-group-delete",
 				"organization-dsync-group-upsert",
@@ -14019,6 +14225,7 @@ export const listEventTypeSchema = z
 					"admin-project-transfer-request-canceled",
 					"admin-saml-idp-material-deleted",
 					"admin-saml-idp-material-set",
+					"admin-saml-login-provider-changed",
 					"admin-saml-sp-signing-key-created",
 					"admin-saml-sp-signing-key-updated",
 					"admin-secondary-email-added",
@@ -14099,9 +14306,14 @@ export const listEventTypeSchema = z
 					"ai-omniagent",
 					"ai-security-review",
 					"ai-verification",
+					"alert-group-acknowledged",
 					"alert-group-detected",
 					"alert-group-investigation-completed",
+					"alert-group-mute-updated",
+					"alert-group-muted",
 					"alert-group-published",
+					"alert-group-unacknowledged",
+					"alert-group-unmuted",
 					"alert-investigation-project-allowlist-updated",
 					"alert-resolved",
 					"alert-rule-created",
@@ -14351,6 +14563,7 @@ export const listEventTypeSchema = z
 					"integration-previous-secret-revoked",
 					"integration-resource-redis-command-executed",
 					"integration-resource-sql-query-executed",
+					"integration-resource-token-minted",
 					"integration-scope-changed",
 					"integration-secret-rotated",
 					"invoice-modified",
@@ -14380,12 +14593,14 @@ export const listEventTypeSchema = z
 					"messageboard-channel-created",
 					"messageboard-channel-updated",
 					"messageboard-created",
+					"messageboard-deleted",
 					"messageboard-grant-created",
 					"messageboard-grant-revoked",
 					"messageboard-grant-updated",
 					"messageboard-private-channel-created",
 					"messageboard-private-channel-updated",
 					"messageboard-private-created",
+					"messageboard-private-deleted",
 					"messageboard-private-grant-created",
 					"messageboard-private-grant-revoked",
 					"messageboard-private-grant-updated",
@@ -14437,6 +14652,7 @@ export const listEventTypeSchema = z
 					"organization-domain-verification-created",
 					"organization-domain-verification-deleted",
 					"organization-domain-verification-verified",
+					"organization-dsync-activate",
 					"organization-dsync-delete",
 					"organization-dsync-group-delete",
 					"organization-dsync-group-upsert",
@@ -17566,6 +17782,7 @@ export const authUserSchema = z
 			.enum([
 				"bitbucket",
 				"cursor-origin",
+				"entire",
 				"github",
 				"github-custom-host",
 				"github-limited",
@@ -30867,6 +31084,20 @@ export const getDeploymentStatus200Schema = z.union([
 						repoId: z.string().describe("Origin repository id."),
 						type: z.enum(["cursor-origin"]),
 					}),
+					z.object({
+						apiBaseUrl: z.string().optional(),
+						cloneUrl: z.string().optional(),
+						defaultBranch: z.string(),
+						entireCloneUrl: z.string().optional(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string(),
+						type: z.enum(["entire"]),
+					}),
 				]),
 				z.null().nullable(),
 			])
@@ -30978,6 +31209,28 @@ export const getDeploymentStatus200Schema = z.union([
 					type: z.enum(["cursor-origin"]),
 				}),
 				z.strictObject({
+					apiBaseUrl: z
+						.string()
+						.optional()
+						.describe("Base URL for repository API calls at the processing primary placement."),
+					cloneUrl: z.string().optional().describe("HTTPS clone URL for build-container."),
+					entireCloneUrl: z.string().optional().describe("Entire remote-helper clone URL."),
+					owner: z
+						.string()
+						.optional()
+						.describe("Entire project/repository slug pieces, hydrated from the linked project."),
+					path: z
+						.string()
+						.optional()
+						.describe("Entire web/repository path such as `/et/acme/api`."),
+					prId: z.number().nullish(),
+					ref: z.string().nullish(),
+					repo: z.string().optional(),
+					repoId: z.string().describe("Stable Entire repository id."),
+					sha: z.string().optional(),
+					type: z.enum(["entire"]),
+				}),
+				z.strictObject({
 					gitUrl: z.string(),
 					ref: z.string(),
 					sha: z.string(),
@@ -31054,6 +31307,18 @@ export const getDeploymentStatus200Schema = z.union([
 					repoId: z.string(),
 					sha: z.string(),
 					type: z.enum(["cursor-origin"]),
+				}),
+				z.strictObject({
+					apiBaseUrl: z.string().optional(),
+					cloneUrl: z.string().optional(),
+					entireCloneUrl: z.string().optional(),
+					owner: z.string(),
+					path: z.string().optional(),
+					ref: z.string(),
+					repo: z.string(),
+					repoId: z.string(),
+					sha: z.string(),
+					type: z.enum(["entire"]),
 				}),
 			])
 			.optional(),
@@ -32032,6 +32297,12 @@ export const getDeploymentStatus200Schema = z.union([
 												.optional(),
 										})
 										.optional(),
+									publishContainerImages: z
+										.union([z.literal(false), z.literal(true)])
+										.optional()
+										.describe(
+											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
 										.union([z.literal(false), z.literal(true)])
@@ -32367,6 +32638,12 @@ export const getDeploymentStatus200Schema = z.union([
 													.optional(),
 											})
 											.optional(),
+										publishContainerImages: z
+											.union([z.literal(false), z.literal(true)])
+											.optional()
+											.describe(
+												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
 											.union([z.literal(false), z.literal(true)])
@@ -33498,6 +33775,28 @@ export const getDeploymentStatus200Schema = z.union([
 					type: z.enum(["cursor-origin"]),
 				}),
 				z.strictObject({
+					apiBaseUrl: z
+						.string()
+						.optional()
+						.describe("Base URL for repository API calls at the processing primary placement."),
+					cloneUrl: z.string().optional().describe("HTTPS clone URL for build-container."),
+					entireCloneUrl: z.string().optional().describe("Entire remote-helper clone URL."),
+					owner: z
+						.string()
+						.optional()
+						.describe("Entire project/repository slug pieces, hydrated from the linked project."),
+					path: z
+						.string()
+						.optional()
+						.describe("Entire web/repository path such as `/et/acme/api`."),
+					prId: z.number().nullish(),
+					ref: z.string().nullish(),
+					repo: z.string().optional(),
+					repoId: z.string().describe("Stable Entire repository id."),
+					sha: z.string().optional(),
+					type: z.enum(["entire"]),
+				}),
+				z.strictObject({
 					gitUrl: z.string(),
 					ref: z.string(),
 					sha: z.string(),
@@ -33574,6 +33873,18 @@ export const getDeploymentStatus200Schema = z.union([
 					repoId: z.string(),
 					sha: z.string(),
 					type: z.enum(["cursor-origin"]),
+				}),
+				z.strictObject({
+					apiBaseUrl: z.string().optional(),
+					cloneUrl: z.string().optional(),
+					entireCloneUrl: z.string().optional(),
+					owner: z.string(),
+					path: z.string().optional(),
+					ref: z.string(),
+					repo: z.string(),
+					repoId: z.string(),
+					sha: z.string(),
+					type: z.enum(["entire"]),
 				}),
 			])
 			.optional(),
@@ -34446,6 +34757,20 @@ export const createDeploymentStatus200Schema = z.union([
 						repoId: z.string().describe("Origin repository id."),
 						type: z.enum(["cursor-origin"]),
 					}),
+					z.object({
+						apiBaseUrl: z.string().optional(),
+						cloneUrl: z.string().optional(),
+						defaultBranch: z.string(),
+						entireCloneUrl: z.string().optional(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string(),
+						type: z.enum(["entire"]),
+					}),
 				]),
 				z.null().nullable(),
 			])
@@ -34557,6 +34882,28 @@ export const createDeploymentStatus200Schema = z.union([
 					type: z.enum(["cursor-origin"]),
 				}),
 				z.strictObject({
+					apiBaseUrl: z
+						.string()
+						.optional()
+						.describe("Base URL for repository API calls at the processing primary placement."),
+					cloneUrl: z.string().optional().describe("HTTPS clone URL for build-container."),
+					entireCloneUrl: z.string().optional().describe("Entire remote-helper clone URL."),
+					owner: z
+						.string()
+						.optional()
+						.describe("Entire project/repository slug pieces, hydrated from the linked project."),
+					path: z
+						.string()
+						.optional()
+						.describe("Entire web/repository path such as `/et/acme/api`."),
+					prId: z.number().nullish(),
+					ref: z.string().nullish(),
+					repo: z.string().optional(),
+					repoId: z.string().describe("Stable Entire repository id."),
+					sha: z.string().optional(),
+					type: z.enum(["entire"]),
+				}),
+				z.strictObject({
 					gitUrl: z.string(),
 					ref: z.string(),
 					sha: z.string(),
@@ -34633,6 +34980,18 @@ export const createDeploymentStatus200Schema = z.union([
 					repoId: z.string(),
 					sha: z.string(),
 					type: z.enum(["cursor-origin"]),
+				}),
+				z.strictObject({
+					apiBaseUrl: z.string().optional(),
+					cloneUrl: z.string().optional(),
+					entireCloneUrl: z.string().optional(),
+					owner: z.string(),
+					path: z.string().optional(),
+					ref: z.string(),
+					repo: z.string(),
+					repoId: z.string(),
+					sha: z.string(),
+					type: z.enum(["entire"]),
 				}),
 			])
 			.optional(),
@@ -35611,6 +35970,12 @@ export const createDeploymentStatus200Schema = z.union([
 												.optional(),
 										})
 										.optional(),
+									publishContainerImages: z
+										.union([z.literal(false), z.literal(true)])
+										.optional()
+										.describe(
+											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
 										.union([z.literal(false), z.literal(true)])
@@ -35946,6 +36311,12 @@ export const createDeploymentStatus200Schema = z.union([
 													.optional(),
 											})
 											.optional(),
+										publishContainerImages: z
+											.union([z.literal(false), z.literal(true)])
+											.optional()
+											.describe(
+												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
 											.union([z.literal(false), z.literal(true)])
@@ -37051,6 +37422,40 @@ export const createDeploymentBodySchema = z.strictObject({
 					.meta({ examples: ["a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"] }),
 				type: z.enum(["cursor-origin"]),
 			}),
+			z.object({
+				owner: z
+					.string()
+					.optional()
+					.describe(
+						"The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project.",
+					)
+					.meta({ examples: ["bitbucket_user"] }),
+				ref: z
+					.string()
+					.describe("The branch or Git reference to deploy.")
+					.meta({ examples: ["main"] }),
+				repo: z
+					.string()
+					.optional()
+					.describe(
+						"The Entire repository name. Optional because Vercel resolves it from the linked project.",
+					)
+					.meta({ examples: ["next.js"] }),
+				repoId: z
+					.string()
+					.describe(
+						"The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API.",
+					)
+					.meta({ examples: [123456789] }),
+				sha: z
+					.string()
+					.optional()
+					.describe(
+						"The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.",
+					)
+					.meta({ examples: ["a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0"] }),
+				type: z.enum(["entire"]),
+			}),
 		])
 		.optional()
 		.describe(
@@ -37832,6 +38237,20 @@ export const cancelDeploymentStatus200Schema = z
 						repoId: z.string().describe("Origin repository id."),
 						type: z.enum(["cursor-origin"]),
 					}),
+					z.object({
+						apiBaseUrl: z.string().optional(),
+						cloneUrl: z.string().optional(),
+						defaultBranch: z.string(),
+						entireCloneUrl: z.string().optional(),
+						name: z.string(),
+						owner: z.string(),
+						ownerType: z.enum(["team", "user"]),
+						path: z.string(),
+						private: z.union([z.literal(false), z.literal(true)]),
+						repo: z.string(),
+						repoId: z.string(),
+						type: z.enum(["entire"]),
+					}),
 				]),
 				z.null().nullable(),
 			])
@@ -37943,6 +38362,28 @@ export const cancelDeploymentStatus200Schema = z
 					type: z.enum(["cursor-origin"]),
 				}),
 				z.strictObject({
+					apiBaseUrl: z
+						.string()
+						.optional()
+						.describe("Base URL for repository API calls at the processing primary placement."),
+					cloneUrl: z.string().optional().describe("HTTPS clone URL for build-container."),
+					entireCloneUrl: z.string().optional().describe("Entire remote-helper clone URL."),
+					owner: z
+						.string()
+						.optional()
+						.describe("Entire project/repository slug pieces, hydrated from the linked project."),
+					path: z
+						.string()
+						.optional()
+						.describe("Entire web/repository path such as `/et/acme/api`."),
+					prId: z.number().nullish(),
+					ref: z.string().nullish(),
+					repo: z.string().optional(),
+					repoId: z.string().describe("Stable Entire repository id."),
+					sha: z.string().optional(),
+					type: z.enum(["entire"]),
+				}),
+				z.strictObject({
 					gitUrl: z.string(),
 					ref: z.string(),
 					sha: z.string(),
@@ -38019,6 +38460,18 @@ export const cancelDeploymentStatus200Schema = z
 					repoId: z.string(),
 					sha: z.string(),
 					type: z.enum(["cursor-origin"]),
+				}),
+				z.strictObject({
+					apiBaseUrl: z.string().optional(),
+					cloneUrl: z.string().optional(),
+					entireCloneUrl: z.string().optional(),
+					owner: z.string(),
+					path: z.string().optional(),
+					ref: z.string(),
+					repo: z.string(),
+					repoId: z.string(),
+					sha: z.string(),
+					type: z.enum(["entire"]),
 				}),
 			])
 			.optional(),
@@ -38997,6 +39450,12 @@ export const cancelDeploymentStatus200Schema = z
 												.optional(),
 										})
 										.optional(),
+									publishContainerImages: z
+										.union([z.literal(false), z.literal(true)])
+										.optional()
+										.describe(
+											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
 										.union([z.literal(false), z.literal(true)])
@@ -39332,6 +39791,12 @@ export const cancelDeploymentStatus200Schema = z
 													.optional(),
 											})
 											.optional(),
+										publishContainerImages: z
+											.union([z.literal(false), z.literal(true)])
+											.optional()
+											.describe(
+												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
 											.union([z.literal(false), z.literal(true)])
@@ -46610,6 +47075,8 @@ export const listDrivesV1Status410Schema = z.unknown();
 
 export const listDrivesV1Status429Schema = z.unknown();
 
+export const listDrivesV1Status503Schema = z.unknown();
+
 export const listDrivesV1ResponseSchema = listDrivesV1Status200Schema;
 
 export const listDrivesV1ErrorSchema = z.union([
@@ -46619,6 +47086,7 @@ export const listDrivesV1ErrorSchema = z.union([
 	listDrivesV1Status404Schema,
 	listDrivesV1Status410Schema,
 	listDrivesV1Status429Schema,
+	listDrivesV1Status503Schema,
 ]);
 
 export const listDrivesV1QuerySchema = z.object({
@@ -54793,7 +55261,15 @@ export const searchRepoQueryNamespaceIdSchema = z
 	.optional();
 
 export const searchRepoQueryProviderSchema = z
-	.enum(["github", "github-limited", "github-custom-host", "gitlab", "bitbucket", "cursor-origin"])
+	.enum([
+		"github",
+		"github-limited",
+		"github-custom-host",
+		"gitlab",
+		"bitbucket",
+		"cursor-origin",
+		"entire",
+	])
 	.optional();
 
 export const searchRepoQueryInstallationIdSchema = z.string().optional();
@@ -54858,11 +55334,42 @@ export const searchRepoStatus200Schema = z.union([
 		),
 	}),
 	z.strictObject({
+		error: z.object({
+			code: z.enum(["installation_not_found", "installation_selection_required"]),
+			message: z.string(),
+		}),
+	}),
+	z.strictObject({
+		gitAccount: z.object({
+			namespaceId: z.string().nullable(),
+			provider: z.enum(["entire"]),
+		}),
+		repos: z.array(
+			z.object({
+				defaultBranch: z.string(),
+				id: z.string(),
+				name: z.string(),
+				namespace: z.string(),
+				owner: z.object({
+					id: z.string(),
+					name: z.string(),
+				}),
+				ownerType: z.enum(["team", "user"]),
+				private: z.union([z.literal(false), z.literal(true)]),
+				provider: z.enum(["entire"]),
+				slug: z.string(),
+				updatedAt: z.number(),
+				url: z.string(),
+			}),
+		),
+	}),
+	z.strictObject({
 		gitAccount: z.object({
 			namespaceId: z.union([z.union([z.string(), z.number()]), z.null().nullable()]),
 			provider: z.enum([
 				"bitbucket",
 				"cursor-origin",
+				"entire",
 				"github",
 				"github-custom-host",
 				"github-limited",
@@ -54885,6 +55392,7 @@ export const searchRepoStatus200Schema = z.union([
 				provider: z.enum([
 					"bitbucket",
 					"cursor-origin",
+					"entire",
 					"github",
 					"github-custom-host",
 					"github-limited",
@@ -56763,6 +57271,12 @@ export const updateResourceSecretsByIdBodySchema = z
 			.optional()
 			.describe(
 				"If true, will only overwrite the provided secrets instead of replacing all secrets.",
+			),
+		removeSecrets: z
+			.array(z.string())
+			.optional()
+			.describe(
+				"Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`.",
 			),
 	})
 	.optional();
@@ -62710,6 +63224,40 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						type: z.enum(["cursor-origin"]),
 						updatedAt: z.number().optional(),
 					}),
+					z.object({
+						apiBaseUrl: z
+							.string()
+							.optional()
+							.describe("Entire processing-primary repository API base URL."),
+						cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+						createdAt: z.number().optional(),
+						deployHooks: z.array(
+							z.object({
+								createdAt: z.number().optional(),
+								id: z.string(),
+								name: z.string(),
+								ref: z.string(),
+								url: z.string(),
+							}),
+						),
+						entireCloneUrl: z
+							.string()
+							.optional()
+							.describe("Entire clone URL used by `git-remote-entire`."),
+						gitCredentialId: z.string(),
+						owner: z.string(),
+						ownerId: z.string().describe("Entire project id that owns the installation."),
+						path: z
+							.string()
+							.optional()
+							.describe("Entire web/repository path, e.g. `/et/acme/api`."),
+						productionBranch: z.string(),
+						repo: z.string(),
+						repoId: z.string(),
+						sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+						type: z.enum(["entire"]),
+						updatedAt: z.number().optional(),
+					}),
 				])
 				.optional(),
 			live: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -66828,7 +67376,7 @@ export const putOrganizationTeamDsyncBodySchema = z
 			.boolean()
 			.optional()
 			.describe(
-				"Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it.",
+				"Change the root team's mode even if it would leave it without an owner or an Organization Admin.",
 			),
 	})
 	.optional();
@@ -66987,60 +67535,64 @@ export const putOrganizationDsyncGroupErrorSchema = z.union([
 
 export const putOrganizationDsyncGroupBodySchema = z
 	.strictObject({
-		assignments: z.strictObject({
-			organizationPermissions: z
-				.array(z.enum(["OrgAdmin"]))
-				.refine((items) => new Set(items).size === items.length, {
-					message: "Array entries must be unique",
-				})
-				.optional(),
-			teamRoles: z
-				.array(
-					z.enum([
-						"BILLING",
-						"CONTRIBUTOR",
-						"DEVELOPER",
-						"MEMBER",
-						"OWNER",
-						"SECURITY",
-						"VIEWER",
-						"VIEWER_FOR_PLUS",
-					]),
-				)
-				.refine((items) => new Set(items).size === items.length, {
-					message: "Array entries must be unique",
-				})
-				.optional(),
-			teams: z
-				.record(
-					z.string(),
-					z.strictObject({
-						teamRoles: z
-							.array(
-								z.enum([
-									"BILLING",
-									"CONTRIBUTOR",
-									"DEVELOPER",
-									"MEMBER",
-									"OWNER",
-									"SECURITY",
-									"VIEWER",
-									"VIEWER_FOR_PLUS",
-								]),
-							)
-							.min(1)
-							.refine((items) => new Set(items).size === items.length, {
-								message: "Array entries must be unique",
-							}),
-					}),
-				)
-				.optional(),
-		}),
+		assignments: z
+			.strictObject({
+				organizationPermissions: z
+					.array(z.enum(["OrgAdmin"]))
+					.refine((items) => new Set(items).size === items.length, {
+						message: "Array entries must be unique",
+					})
+					.optional(),
+				teamRoles: z
+					.array(
+						z.enum([
+							"BILLING",
+							"CONTRIBUTOR",
+							"DEVELOPER",
+							"MEMBER",
+							"OWNER",
+							"SECURITY",
+							"VIEWER",
+							"VIEWER_FOR_PLUS",
+						]),
+					)
+					.refine((items) => new Set(items).size === items.length, {
+						message: "Array entries must be unique",
+					})
+					.optional(),
+				teams: z
+					.record(
+						z.string(),
+						z.strictObject({
+							teamRoles: z
+								.array(
+									z.enum([
+										"BILLING",
+										"CONTRIBUTOR",
+										"DEVELOPER",
+										"MEMBER",
+										"OWNER",
+										"SECURITY",
+										"VIEWER",
+										"VIEWER_FOR_PLUS",
+									]),
+								)
+								.min(1)
+								.refine((items) => new Set(items).size === items.length, {
+									message: "Array entries must be unique",
+								}),
+						}),
+					)
+					.optional(),
+			})
+			.describe(
+				"The group's configuration. Empty assignments record an explicit decision to grant the group no access.",
+			),
 		overrideLockout: z
 			.boolean()
 			.optional()
 			.describe(
-				"Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it.",
+				"Save even if the change would leave the root team without an owner or an Organization Admin.",
 			),
 	})
 	.optional();
@@ -67070,13 +67622,13 @@ export const deleteOrganizationDsyncGroupPathOrganizationIdSchema = z.string();
 export const deleteOrganizationDsyncGroupPathGroupIdSchema = z.string();
 
 /**
- * Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.
+ * Delete even if it would leave the root team without an owner or an Organization Admin.
  */
 export const deleteOrganizationDsyncGroupQueryOverrideLockoutSchema = z
 	.boolean()
 	.optional()
 	.describe(
-		"Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.",
+		"Delete even if it would leave the root team without an owner or an Organization Admin.",
 	);
 
 /**
@@ -70704,6 +71256,40 @@ export const getProjectsStatus200Schema = z.union([
 							type: z.enum(["cursor-origin"]),
 							updatedAt: z.number().optional(),
 						}),
+						z.object({
+							apiBaseUrl: z
+								.string()
+								.optional()
+								.describe("Entire processing-primary repository API base URL."),
+							cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+							createdAt: z.number().optional(),
+							deployHooks: z.array(
+								z.object({
+									createdAt: z.number().optional(),
+									id: z.string(),
+									name: z.string(),
+									ref: z.string(),
+									url: z.string(),
+								}),
+							),
+							entireCloneUrl: z
+								.string()
+								.optional()
+								.describe("Entire clone URL used by `git-remote-entire`."),
+							gitCredentialId: z.string(),
+							owner: z.string(),
+							ownerId: z.string().describe("Entire project id that owns the installation."),
+							path: z
+								.string()
+								.optional()
+								.describe("Entire web/repository path, e.g. `/et/acme/api`."),
+							productionBranch: z.string(),
+							repo: z.string(),
+							repoId: z.string(),
+							sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+							type: z.enum(["entire"]),
+							updatedAt: z.number().optional(),
+						}),
 					])
 					.optional(),
 				live: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -72311,6 +72897,40 @@ export const getProjectsStatus200Schema = z.union([
 								repoId: z.string().describe("Origin repository id."),
 								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
 								type: z.enum(["cursor-origin"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								apiBaseUrl: z
+									.string()
+									.optional()
+									.describe("Entire processing-primary repository API base URL."),
+								cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+								createdAt: z.number().optional(),
+								deployHooks: z.array(
+									z.object({
+										createdAt: z.number().optional(),
+										id: z.string(),
+										name: z.string(),
+										ref: z.string(),
+										url: z.string(),
+									}),
+								),
+								entireCloneUrl: z
+									.string()
+									.optional()
+									.describe("Entire clone URL used by `git-remote-entire`."),
+								gitCredentialId: z.string(),
+								owner: z.string(),
+								ownerId: z.string().describe("Entire project id that owns the installation."),
+								path: z
+									.string()
+									.optional()
+									.describe("Entire web/repository path, e.g. `/et/acme/api`."),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["entire"]),
 								updatedAt: z.number().optional(),
 							}),
 						])
@@ -74312,6 +74932,40 @@ export const getProjectsStatus200Schema = z.union([
 								repoId: z.string().describe("Origin repository id."),
 								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
 								type: z.enum(["cursor-origin"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								apiBaseUrl: z
+									.string()
+									.optional()
+									.describe("Entire processing-primary repository API base URL."),
+								cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+								createdAt: z.number().optional(),
+								deployHooks: z.array(
+									z.object({
+										createdAt: z.number().optional(),
+										id: z.string(),
+										name: z.string(),
+										ref: z.string(),
+										url: z.string(),
+									}),
+								),
+								entireCloneUrl: z
+									.string()
+									.optional()
+									.describe("Entire clone URL used by `git-remote-entire`."),
+								gitCredentialId: z.string(),
+								owner: z.string(),
+								ownerId: z.string().describe("Entire project id that owns the installation."),
+								path: z
+									.string()
+									.optional()
+									.describe("Entire web/repository path, e.g. `/et/acme/api`."),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["entire"]),
 								updatedAt: z.number().optional(),
 							}),
 						])
@@ -78592,6 +79246,37 @@ export const createProjectStatus200Schema = z.object({
 				repoId: z.string().describe("Origin repository id."),
 				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["cursor-origin"]),
+				updatedAt: z.number().optional(),
+			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
 				updatedAt: z.number().optional(),
 			}),
 		])
@@ -83261,6 +83946,37 @@ export const getProjectStatus200Schema = z.object({
 				type: z.enum(["cursor-origin"]),
 				updatedAt: z.number().optional(),
 			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
+				updatedAt: z.number().optional(),
+			}),
 		])
 		.optional(),
 	live: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -87390,6 +88106,37 @@ export const updateProjectStatus200Schema = z.object({
 				repoId: z.string().describe("Origin repository id."),
 				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["cursor-origin"]),
+				updatedAt: z.number().optional(),
+			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
 				updatedAt: z.number().optional(),
 			}),
 		])
@@ -92439,6 +93186,37 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				type: z.enum(["cursor-origin"]),
 				updatedAt: z.number().optional(),
 			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
+				updatedAt: z.number().optional(),
+			}),
 		])
 		.optional(),
 	live: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -96577,6 +97355,37 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				repoId: z.string().describe("Origin repository id."),
 				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["cursor-origin"]),
+				updatedAt: z.number().optional(),
+			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
 				updatedAt: z.number().optional(),
 			}),
 		])
@@ -106997,6 +107806,37 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				type: z.enum(["cursor-origin"]),
 				updatedAt: z.number().optional(),
 			}),
+			z.object({
+				apiBaseUrl: z
+					.string()
+					.optional()
+					.describe("Entire processing-primary repository API base URL."),
+				cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+				createdAt: z.number().optional(),
+				deployHooks: z.array(
+					z.object({
+						createdAt: z.number().optional(),
+						id: z.string(),
+						name: z.string(),
+						ref: z.string(),
+						url: z.string(),
+					}),
+				),
+				entireCloneUrl: z
+					.string()
+					.optional()
+					.describe("Entire clone URL used by `git-remote-entire`."),
+				gitCredentialId: z.string(),
+				owner: z.string(),
+				ownerId: z.string().describe("Entire project id that owns the installation."),
+				path: z.string().optional().describe("Entire web/repository path, e.g. `/et/acme/api`."),
+				productionBranch: z.string(),
+				repo: z.string(),
+				repoId: z.string(),
+				sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+				type: z.enum(["entire"]),
+				updatedAt: z.number().optional(),
+			}),
 		])
 		.optional(),
 	live: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -111129,6 +111969,8 @@ export const listDrivesStatus422Schema = z.unknown();
 
 export const listDrivesStatus429Schema = z.unknown();
 
+export const listDrivesStatus503Schema = z.unknown();
+
 export const listDrivesResponseSchema = listDrivesStatus200Schema;
 
 export const listDrivesErrorSchema = z.union([
@@ -111139,6 +111981,7 @@ export const listDrivesErrorSchema = z.union([
 	listDrivesStatus410Schema,
 	listDrivesStatus422Schema,
 	listDrivesStatus429Schema,
+	listDrivesStatus503Schema,
 ]);
 
 export const listDrivesQuerySchema = z.object({
@@ -117177,7 +118020,23 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	active: z
 		.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-			changes: z.array(z.object({})),
+			changes: z.array(
+				z.object({
+					creator: z
+						.object({
+							id: z
+								.string()
+								.describe("The principal's ID; for an integration, its configuration ID."),
+							type: z.enum(["app", "integration", "project", "system", "user"]),
+							name: z
+								.string()
+								.optional()
+								.describe("The display name of an app or integration creator, when available."),
+						})
+						.optional()
+						.describe("Who made the change. Unset on changes recorded without a creator."),
+				}),
+			),
 			conditions: z
 				.array(
 					z.object({
@@ -117731,7 +118590,23 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	draft: z
 		.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-			changes: z.array(z.object({})),
+			changes: z.array(
+				z.object({
+					creator: z
+						.object({
+							id: z
+								.string()
+								.describe("The principal's ID; for an integration, its configuration ID."),
+							type: z.enum(["app", "integration", "project", "system", "user"]),
+							name: z
+								.string()
+								.optional()
+								.describe("The display name of an app or integration creator, when available."),
+						})
+						.optional()
+						.describe("Who made the change. Unset on changes recorded without a creator."),
+				}),
+			),
 			conditions: z
 				.array(
 					z.object({
@@ -118285,7 +119160,23 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	versions: z.array(
 		z.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-			changes: z.array(z.object({})),
+			changes: z.array(
+				z.object({
+					creator: z
+						.object({
+							id: z
+								.string()
+								.describe("The principal's ID; for an integration, its configuration ID."),
+							type: z.enum(["app", "integration", "project", "system", "user"]),
+							name: z
+								.string()
+								.optional()
+								.describe("The display name of an app or integration creator, when available."),
+						})
+						.optional()
+						.describe("Who made the change. Unset on changes recorded without a creator."),
+				}),
+			),
 			conditions: z
 				.array(
 					z.object({
@@ -118881,7 +119772,23 @@ export const putFirewallConfigQuerySlugSchema = z
 export const putFirewallConfigStatus200Schema = z.object({
 	active: z.object({
 		botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-		changes: z.array(z.object({})),
+		changes: z.array(
+			z.object({
+				creator: z
+					.object({
+						id: z
+							.string()
+							.describe("The principal's ID; for an integration, its configuration ID."),
+						type: z.enum(["app", "integration", "project", "system", "user"]),
+						name: z
+							.string()
+							.optional()
+							.describe("The display name of an app or integration creator, when available."),
+					})
+					.optional()
+					.describe("Who made the change. Unset on changes recorded without a creator."),
+			}),
+		),
 		conditions: z
 			.array(
 				z.object({
@@ -120639,7 +121546,21 @@ export const getFirewallConfigPathConfigVersionSchema = z
 
 export const getFirewallConfigStatus200Schema = z.object({
 	botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-	changes: z.array(z.object({})),
+	changes: z.array(
+		z.object({
+			creator: z
+				.object({
+					id: z.string().describe("The principal's ID; for an integration, its configuration ID."),
+					type: z.enum(["app", "integration", "project", "system", "user"]),
+					name: z
+						.string()
+						.optional()
+						.describe("The display name of an app or integration creator, when available."),
+				})
+				.optional()
+				.describe("Who made the change. Unset on changes recorded without a creator."),
+		}),
+	),
 	conditions: z
 		.array(
 			z.object({
@@ -121256,6 +122177,24 @@ export const getFirewallConfigQuerySchema = z.object({
 });
 
 /**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const deleteSecurityFirewallConfigByConfigVersionQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const deleteSecurityFirewallConfigByConfigVersionQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+/**
  * The deployed configVersion for the firewall configuration
  */
 export const deleteSecurityFirewallConfigByConfigVersionPathConfigVersionSchema = z
@@ -121292,6 +122231,29 @@ export const deleteSecurityFirewallConfigByConfigVersionPathSchema = z.object({
 	configVersion: deleteSecurityFirewallConfigByConfigVersionPathConfigVersionSchema,
 });
 
+export const deleteSecurityFirewallConfigByConfigVersionQuerySchema = z.object({
+	teamId: deleteSecurityFirewallConfigByConfigVersionQueryTeamIdSchema,
+	slug: deleteSecurityFirewallConfigByConfigVersionQuerySlugSchema,
+});
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const createSecurityFirewallConfigByConfigVersionActivateQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const createSecurityFirewallConfigByConfigVersionActivateQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
 /**
  * The deployed configVersion for the firewall configuration
  */
@@ -121301,7 +122263,21 @@ export const createSecurityFirewallConfigByConfigVersionActivatePathConfigVersio
 
 export const createSecurityFirewallConfigByConfigVersionActivateStatus200Schema = z.object({
 	botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
-	changes: z.array(z.object({})),
+	changes: z.array(
+		z.object({
+			creator: z
+				.object({
+					id: z.string().describe("The principal's ID; for an integration, its configuration ID."),
+					type: z.enum(["app", "integration", "project", "system", "user"]),
+					name: z
+						.string()
+						.optional()
+						.describe("The display name of an app or integration creator, when available."),
+				})
+				.optional()
+				.describe("Who made the change. Unset on changes recorded without a creator."),
+		}),
+	),
 	conditions: z
 		.array(
 			z.object({
@@ -121873,6 +122849,11 @@ export const createSecurityFirewallConfigByConfigVersionActivateErrorSchema = z.
 
 export const createSecurityFirewallConfigByConfigVersionActivatePathSchema = z.object({
 	configVersion: createSecurityFirewallConfigByConfigVersionActivatePathConfigVersionSchema,
+});
+
+export const createSecurityFirewallConfigByConfigVersionActivateQuerySchema = z.object({
+	teamId: createSecurityFirewallConfigByConfigVersionActivateQueryTeamIdSchema,
+	slug: createSecurityFirewallConfigByConfigVersionActivateQuerySlugSchema,
 });
 
 export const getActiveAttackStatusQueryProjectIdSchema = z.string();
@@ -123068,7 +124049,13 @@ export const createStorageStoresBlobBodySchema = z
 			])
 			.optional(),
 		access: z.enum(["private", "public"]).optional().default("public"),
-		projectId: z.string().max(50).optional(),
+		projectId: z
+			.string()
+			.max(50)
+			.optional()
+			.describe(
+				"ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`.",
+			),
 	})
 	.optional();
 
@@ -124430,6 +125417,7 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 						}),
 					)
 					.optional(),
+				aliases: z.array(z.string()).optional(),
 				integration: z.object({
 					capabilities: z
 						.object({
@@ -129127,6 +130115,7 @@ export const getByTeamSlugByProjectSlugByRepositoryNameTagsListQuerySchema = z.o
 export const getVercelCiRepositorySettingsQueryProviderSchema = z.enum([
 	"bitbucket",
 	"cursor-origin",
+	"entire",
 	"github",
 	"gitlab",
 	"vercel",
@@ -129158,6 +130147,7 @@ export const getVercelCiRepositorySettingsStatus200Schema = z.object({
 	provider: z.union([
 		z.enum(["bitbucket"]),
 		z.enum(["cursor-origin"]),
+		z.enum(["entire"]),
 		z.enum(["github"]),
 		z.enum(["gitlab"]),
 		z.enum(["vercel"]),
@@ -129232,6 +130222,7 @@ export const getVercelCiRepositorySettingsQuerySchema = z.object({
 export const updateVercelCiRepositorySettingsQueryProviderSchema = z.enum([
 	"bitbucket",
 	"cursor-origin",
+	"entire",
 	"github",
 	"gitlab",
 	"vercel",
@@ -129263,6 +130254,7 @@ export const updateVercelCiRepositorySettingsStatus200Schema = z.object({
 	provider: z.union([
 		z.enum(["bitbucket"]),
 		z.enum(["cursor-origin"]),
+		z.enum(["entire"]),
 		z.enum(["github"]),
 		z.enum(["gitlab"]),
 		z.enum(["vercel"]),
@@ -136025,6 +137017,28 @@ export const getDeploymentsStatus200Schema = z.object({
 						type: z.enum(["cursor-origin"]),
 					}),
 					z.strictObject({
+						apiBaseUrl: z
+							.string()
+							.optional()
+							.describe("Base URL for repository API calls at the processing primary placement."),
+						cloneUrl: z.string().optional().describe("HTTPS clone URL for build-container."),
+						entireCloneUrl: z.string().optional().describe("Entire remote-helper clone URL."),
+						owner: z
+							.string()
+							.optional()
+							.describe("Entire project/repository slug pieces, hydrated from the linked project."),
+						path: z
+							.string()
+							.optional()
+							.describe("Entire web/repository path such as `/et/acme/api`."),
+						prId: z.number().nullish(),
+						ref: z.string().nullish(),
+						repo: z.string().optional(),
+						repoId: z.string().describe("Stable Entire repository id."),
+						sha: z.string().optional(),
+						type: z.enum(["entire"]),
+					}),
+					z.strictObject({
 						gitUrl: z.string(),
 						ref: z.string(),
 						sha: z.string(),
@@ -136101,6 +137115,18 @@ export const getDeploymentsStatus200Schema = z.object({
 						repoId: z.string(),
 						sha: z.string(),
 						type: z.enum(["cursor-origin"]),
+					}),
+					z.strictObject({
+						apiBaseUrl: z.string().optional(),
+						cloneUrl: z.string().optional(),
+						entireCloneUrl: z.string().optional(),
+						owner: z.string(),
+						path: z.string().optional(),
+						ref: z.string(),
+						repo: z.string(),
+						repoId: z.string(),
+						sha: z.string(),
+						type: z.enum(["entire"]),
 					}),
 				])
 				.optional(),
