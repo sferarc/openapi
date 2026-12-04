@@ -1777,6 +1777,12 @@ export type DeployFiles = {
 							max?: (number | null) | undefined;
 					  }
 					| undefined;
+				/**
+				 * @description Whether we send a client's requests back to the instance of the server
+				 * that served them last, if it's available. Defaults to false when absent.
+				 *
+				 */
+				sticky_sessions?: boolean | undefined;
 		  }
 		| undefined;
 	function_schedules?:
@@ -7322,6 +7328,12 @@ export type CreateSiteDeployBody = {
 							max?: (number | null) | undefined;
 					  }
 					| undefined;
+				/**
+				 * @description Whether we send a client's requests back to the instance of the server
+				 * that served them last, if it's available. Defaults to false when absent.
+				 *
+				 */
+				sticky_sessions?: boolean | undefined;
 		  }
 		| undefined;
 	function_schedules?:
@@ -7802,6 +7814,12 @@ export type UpdateSiteDeployBody = {
 							max?: (number | null) | undefined;
 					  }
 					| undefined;
+				/**
+				 * @description Whether we send a client's requests back to the instance of the server
+				 * that served them last, if it's available. Defaults to false when absent.
+				 *
+				 */
+				sticky_sessions?: boolean | undefined;
 		  }
 		| undefined;
 	function_schedules?:

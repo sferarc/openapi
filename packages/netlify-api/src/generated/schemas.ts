@@ -1239,6 +1239,12 @@ export const deployFilesSchema = z
 					})
 					.optional()
 					.describe("How many instances of the server run."),
+				sticky_sessions: z
+					.boolean()
+					.optional()
+					.describe(
+						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
+					),
 			})
 			.optional()
 			.describe(
@@ -5322,6 +5328,12 @@ export const createSiteDeployBodySchema = z
 					})
 					.optional()
 					.describe("How many instances of the server run."),
+				sticky_sessions: z
+					.boolean()
+					.optional()
+					.describe(
+						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
+					),
 			})
 			.optional()
 			.describe(
@@ -5705,6 +5717,12 @@ export const updateSiteDeployBodySchema = z
 					})
 					.optional()
 					.describe("How many instances of the server run."),
+				sticky_sessions: z
+					.boolean()
+					.optional()
+					.describe(
+						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
+					),
 			})
 			.optional()
 			.describe(
