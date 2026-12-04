@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 490 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 495 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accessGroups
 
@@ -271,6 +271,11 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 490 operations. C
 | `client.api.drives.deleteDriveV1` | `DELETE /v1/drives/{nameOrId}` | Delete a drive |
 | `client.api.drives.getOrCreateDriveV1` | `POST /v1/drives/{name}` | Get or create a drive |
 | `client.api.drives.forkDriveV1` | `POST /v1/drives/{name}/fork` | Fork a drive |
+| `client.api.drives.createDriveSnapshot` | `POST /v1/drives/{driveName}/snapshots` | Create a drive snapshot |
+| `client.api.drives.listDriveSnapshots` | `GET /v1/drives/{driveName}/snapshots` | List drive snapshots |
+| `client.api.drives.getDriveSnapshot` | `GET /v1/drives/{driveName}/snapshots/{snapshotName}` | Get a drive snapshot |
+| `client.api.drives.forkDriveSnapshotV1` | `POST /v1/drives/{name}/snapshots/{snapshotName}/fork` | Fork a drive snapshot |
+| `client.api.drives.deleteDriveSnapshot` | `DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}` | Delete a drive snapshot |
 
 ## edgeCache
 

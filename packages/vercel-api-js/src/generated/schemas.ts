@@ -3411,6 +3411,41 @@ export const driveSchema = z
 	})
 	.describe("This object contains information related to a Vercel Sandbox Drive.");
 
+/**
+ * This object contains information related to a Vercel Sandbox Drive Snapshot.
+ */
+export const driveSnapshotSchema = z
+	.object({
+		createdAt: z
+			.number()
+			.describe("The time when the drive snapshot was created, in milliseconds since the epoch.")
+			.meta({ examples: [1750344501629] }),
+		driveId: z.string().describe("The ID of the drive that this snapshot was created from."),
+		driveName: z.string().describe("The name of the drive that this snapshot was created from."),
+		id: z
+			.string()
+			.describe("The unique drive snapshot ID.")
+			.meta({ examples: ["drive_snap_abc123"] }),
+		maxSizeBytes: z
+			.number()
+			.describe("The drive snapshot size in bytes.")
+			.meta({ examples: [1099511627776] }),
+		name: z
+			.string()
+			.describe("The unique drive snapshot name within the drive.")
+			.meta({ examples: ["backup"] }),
+		projectId: z
+			.string()
+			.describe("The project that owns the drive.")
+			.meta({ examples: ["prj_abc123"] }),
+		region: z
+			.string()
+			.describe("The region where the drive snapshot is stored.")
+			.meta({ examples: ["iad1"] }),
+		sizeBytes: z.number().describe("The measured snapshot size in bytes."),
+	})
+	.describe("This object contains information related to a Vercel Sandbox Drive Snapshot.");
+
 export const globalConfigItemValueSchema: z.ZodType = z.union([
 	z.union([
 		z.string(),
@@ -3707,6 +3742,13 @@ export const userEventSchema = z
 				z.strictObject({
 					boardId: z.string(),
 					operationId: z.string(),
+				}),
+				z.strictObject({
+					boardId: z.string(),
+					fields: z.array(z.string()),
+					name: z.string(),
+					operationId: z.string(),
+					previousName: z.string(),
 				}),
 				z.strictObject({
 					boardId: z.string(),
@@ -11607,6 +11649,20 @@ export const userEventSchema = z
 					severity: z.string().optional(),
 					destinations: z.object({
 						email: z.literal(true).optional(),
+						emailRecipients: z
+							.array(
+								z.union([
+									z.strictObject({
+										maskedEmail: z.string().optional(),
+										userId: z.string(),
+									}),
+									z.strictObject({
+										maskedEmail: z.string(),
+										userId: z.string().optional(),
+									}),
+								]),
+							)
+							.optional(),
 						inApp: z.literal(true).optional(),
 						push: z.literal(true).optional(),
 						slack: z
@@ -11636,6 +11692,20 @@ export const userEventSchema = z
 					severity: z.string().optional(),
 					destinations: z.object({
 						email: z.literal(true).optional(),
+						emailRecipients: z
+							.array(
+								z.union([
+									z.strictObject({
+										maskedEmail: z.string().optional(),
+										userId: z.string(),
+									}),
+									z.strictObject({
+										maskedEmail: z.string(),
+										userId: z.string().optional(),
+									}),
+								]),
+							)
+							.optional(),
 						inApp: z.literal(true).optional(),
 						push: z.literal(true).optional(),
 						slack: z
@@ -12766,6 +12836,7 @@ export const userEventSchema = z
 				"messageboard-private-project-revoked",
 				"messageboard-private-sync-created",
 				"messageboard-private-sync-removed",
+				"messageboard-private-updated",
 				"messageboard-project-channel-created",
 				"messageboard-project-created",
 				"messageboard-project-granted",
@@ -12774,6 +12845,7 @@ export const userEventSchema = z
 				"messageboard-schema-registered",
 				"messageboard-sync-created",
 				"messageboard-sync-removed",
+				"messageboard-updated",
 				"messageboard-visibility-updated",
 				"microfrontend-group-added",
 				"microfrontend-group-deleted",
@@ -13741,6 +13813,7 @@ export const listEventTypeSchema = z
 				"messageboard-private-project-revoked",
 				"messageboard-private-sync-created",
 				"messageboard-private-sync-removed",
+				"messageboard-private-updated",
 				"messageboard-project-channel-created",
 				"messageboard-project-created",
 				"messageboard-project-granted",
@@ -13749,6 +13822,7 @@ export const listEventTypeSchema = z
 				"messageboard-schema-registered",
 				"messageboard-sync-created",
 				"messageboard-sync-removed",
+				"messageboard-updated",
 				"messageboard-visibility-updated",
 				"microfrontend-group-added",
 				"microfrontend-group-deleted",
@@ -14608,6 +14682,7 @@ export const listEventTypeSchema = z
 					"messageboard-private-project-revoked",
 					"messageboard-private-sync-created",
 					"messageboard-private-sync-removed",
+					"messageboard-private-updated",
 					"messageboard-project-channel-created",
 					"messageboard-project-created",
 					"messageboard-project-granted",
@@ -14616,6 +14691,7 @@ export const listEventTypeSchema = z
 					"messageboard-schema-registered",
 					"messageboard-sync-created",
 					"messageboard-sync-removed",
+					"messageboard-updated",
 					"messageboard-visibility-updated",
 					"microfrontend-group-added",
 					"microfrontend-group-deleted",
@@ -44421,6 +44497,7 @@ export const getAllLogDrainsStatus200Schema = z.union([
 						ai_gateway: z.object({}).optional(),
 						analytics: z.object({}).optional(),
 						audit_log: z.object({}).optional(),
+						cdn_request: z.object({}).optional(),
 						connect: z.object({}).optional(),
 						log: z.object({}).optional(),
 						speed_insights: z.object({}).optional(),
@@ -44623,6 +44700,7 @@ export const getAllLogDrainsStatus200Schema = z.union([
 						ai_gateway: z.object({}).optional(),
 						analytics: z.object({}).optional(),
 						audit_log: z.object({}).optional(),
+						cdn_request: z.object({}).optional(),
 						connect: z.object({}).optional(),
 						log: z.object({}).optional(),
 						speed_insights: z.object({}).optional(),
@@ -44978,6 +45056,7 @@ export const createDrainStatus200Schema = z.union([
 			ai_gateway: z.object({}).optional(),
 			analytics: z.object({}).optional(),
 			audit_log: z.object({}).optional(),
+			cdn_request: z.object({}).optional(),
 			connect: z.object({}).optional(),
 			log: z.object({}).optional(),
 			speed_insights: z.object({}).optional(),
@@ -45176,6 +45255,7 @@ export const createDrainStatus200Schema = z.union([
 			ai_gateway: z.object({}).optional(),
 			analytics: z.object({}).optional(),
 			audit_log: z.object({}).optional(),
+			cdn_request: z.object({}).optional(),
 			connect: z.object({}).optional(),
 			log: z.object({}).optional(),
 			speed_insights: z.object({}).optional(),
@@ -45599,6 +45679,7 @@ export const getDrainsStatus200Schema = z.object({
 					ai_gateway: z.object({}).optional(),
 					analytics: z.object({}).optional(),
 					audit_log: z.object({}).optional(),
+					cdn_request: z.object({}).optional(),
 					connect: z.object({}).optional(),
 					log: z.object({}).optional(),
 					speed_insights: z.object({}).optional(),
@@ -45801,6 +45882,7 @@ export const getDrainsStatus200Schema = z.object({
 					ai_gateway: z.object({}).optional(),
 					analytics: z.object({}).optional(),
 					audit_log: z.object({}).optional(),
+					cdn_request: z.object({}).optional(),
 					connect: z.object({}).optional(),
 					log: z.object({}).optional(),
 					speed_insights: z.object({}).optional(),
@@ -46136,6 +46218,7 @@ export const getDrainStatus200Schema = z.object({
 		ai_gateway: z.object({}).optional(),
 		analytics: z.object({}).optional(),
 		audit_log: z.object({}).optional(),
+		cdn_request: z.object({}).optional(),
 		connect: z.object({}).optional(),
 		log: z.object({}).optional(),
 		speed_insights: z.object({}).optional(),
@@ -46382,6 +46465,7 @@ export const updateDrainStatus200Schema = z.union([
 			ai_gateway: z.object({}).optional(),
 			analytics: z.object({}).optional(),
 			audit_log: z.object({}).optional(),
+			cdn_request: z.object({}).optional(),
 			connect: z.object({}).optional(),
 			log: z.object({}).optional(),
 			speed_insights: z.object({}).optional(),
@@ -46580,6 +46664,7 @@ export const updateDrainStatus200Schema = z.union([
 			ai_gateway: z.object({}).optional(),
 			analytics: z.object({}).optional(),
 			audit_log: z.object({}).optional(),
+			cdn_request: z.object({}).optional(),
 			connect: z.object({}).optional(),
 			log: z.object({}).optional(),
 			speed_insights: z.object({}).optional(),
@@ -47487,6 +47572,522 @@ export const forkDriveV1QuerySchema = z.object({
 	projectId: forkDriveV1QueryProjectIdSchema,
 	teamId: forkDriveV1QueryTeamIdSchema,
 	slug: forkDriveV1QuerySlugSchema,
+});
+
+/**
+ * Name of the source drive.
+ */
+export const createDriveSnapshotPathDriveNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Name of the source drive.")
+	.meta({ examples: ["workspace"] });
+
+/**
+ * The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+ */
+export const createDriveSnapshotQueryProjectIdSchema = z
+	.string()
+	.optional()
+	.describe(
+		"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+	)
+	.meta({ examples: ["prj_abc123"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const createDriveSnapshotQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const createDriveSnapshotQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const createDriveSnapshotStatus201Schema = z.object({
+	snapshot: driveSnapshotSchema.describe(
+		"This object contains information related to a Vercel Sandbox Drive Snapshot.",
+	),
+});
+
+export const createDriveSnapshotStatus400Schema = z.unknown();
+
+export const createDriveSnapshotStatus401Schema = z.unknown();
+
+export const createDriveSnapshotStatus402Schema = z.unknown();
+
+export const createDriveSnapshotStatus403Schema = z.unknown();
+
+export const createDriveSnapshotStatus404Schema = z.unknown();
+
+export const createDriveSnapshotStatus409Schema = z.unknown();
+
+export const createDriveSnapshotStatus410Schema = z.unknown();
+
+export const createDriveSnapshotStatus429Schema = z.unknown();
+
+export const createDriveSnapshotStatus500Schema = z.unknown();
+
+export const createDriveSnapshotResponseSchema = createDriveSnapshotStatus201Schema;
+
+export const createDriveSnapshotErrorSchema = z.union([
+	createDriveSnapshotStatus400Schema,
+	createDriveSnapshotStatus401Schema,
+	createDriveSnapshotStatus402Schema,
+	createDriveSnapshotStatus403Schema,
+	createDriveSnapshotStatus404Schema,
+	createDriveSnapshotStatus409Schema,
+	createDriveSnapshotStatus410Schema,
+	createDriveSnapshotStatus429Schema,
+	createDriveSnapshotStatus500Schema,
+]);
+
+export const createDriveSnapshotBodySchema = z
+	.strictObject({
+		name: z
+			.string()
+			.max(64)
+			.regex(/^[a-zA-Z0-9_-]+$/)
+			.describe("Snapshot name, unique within the drive.")
+			.meta({ examples: ["backup"] }),
+		projectId: z
+			.string()
+			.optional()
+			.describe(
+				"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+			)
+			.meta({ examples: ["prj_abc123"] }),
+	})
+	.optional();
+
+export const createDriveSnapshotPathSchema = z.object({
+	driveName: createDriveSnapshotPathDriveNameSchema,
+});
+
+export const createDriveSnapshotQuerySchema = z.object({
+	projectId: createDriveSnapshotQueryProjectIdSchema,
+	teamId: createDriveSnapshotQueryTeamIdSchema,
+	slug: createDriveSnapshotQuerySlugSchema,
+});
+
+/**
+ * Name of the source drive.
+ */
+export const listDriveSnapshotsPathDriveNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Name of the source drive.")
+	.meta({ examples: ["workspace"] });
+
+/**
+ * The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+ */
+export const listDriveSnapshotsQueryProjectIdSchema = z
+	.string()
+	.optional()
+	.describe(
+		"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+	)
+	.meta({ examples: ["prj_abc123"] });
+
+/**
+ * Maximum number of snapshots to return in the response. Used for pagination.
+ */
+export const listDriveSnapshotsQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(50)
+	.optional()
+	.default(20)
+	.describe("Maximum number of snapshots to return in the response. Used for pagination.")
+	.meta({ examples: [20] });
+
+/**
+ * Opaque pagination cursor from a previous response.
+ */
+export const listDriveSnapshotsQueryCursorSchema = z
+	.string()
+	.optional()
+	.describe("Opaque pagination cursor from a previous response.");
+
+/**
+ * Field to sort snapshots by.
+ */
+export const listDriveSnapshotsQuerySortBySchema = z
+	.enum(["name", "createdAt"])
+	.optional()
+	.default("name")
+	.describe("Field to sort snapshots by.");
+
+/**
+ * Sort direction for results.
+ */
+export const listDriveSnapshotsQuerySortOrderSchema = z
+	.enum(["asc", "desc"])
+	.optional()
+	.default("desc")
+	.describe("Sort direction for results.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const listDriveSnapshotsQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const listDriveSnapshotsQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const listDriveSnapshotsStatus200Schema = z.object({
+	pagination: z.object({
+		count: z.number(),
+		next: z.string().nullable(),
+	}),
+	snapshots: z.array(driveSnapshotSchema),
+});
+
+export const listDriveSnapshotsStatus400Schema = z.unknown();
+
+export const listDriveSnapshotsStatus401Schema = z.unknown();
+
+export const listDriveSnapshotsStatus403Schema = z.unknown();
+
+export const listDriveSnapshotsStatus404Schema = z.unknown();
+
+export const listDriveSnapshotsStatus410Schema = z.unknown();
+
+export const listDriveSnapshotsStatus429Schema = z.unknown();
+
+export const listDriveSnapshotsResponseSchema = listDriveSnapshotsStatus200Schema;
+
+export const listDriveSnapshotsErrorSchema = z.union([
+	listDriveSnapshotsStatus400Schema,
+	listDriveSnapshotsStatus401Schema,
+	listDriveSnapshotsStatus403Schema,
+	listDriveSnapshotsStatus404Schema,
+	listDriveSnapshotsStatus410Schema,
+	listDriveSnapshotsStatus429Schema,
+]);
+
+export const listDriveSnapshotsPathSchema = z.object({
+	driveName: listDriveSnapshotsPathDriveNameSchema,
+});
+
+export const listDriveSnapshotsQuerySchema = z.object({
+	projectId: listDriveSnapshotsQueryProjectIdSchema,
+	limit: listDriveSnapshotsQueryLimitSchema,
+	cursor: listDriveSnapshotsQueryCursorSchema,
+	sortBy: listDriveSnapshotsQuerySortBySchema,
+	sortOrder: listDriveSnapshotsQuerySortOrderSchema,
+	teamId: listDriveSnapshotsQueryTeamIdSchema,
+	slug: listDriveSnapshotsQuerySlugSchema,
+});
+
+/**
+ * Name of the source drive.
+ */
+export const getDriveSnapshotPathDriveNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Name of the source drive.")
+	.meta({ examples: ["workspace"] });
+
+/**
+ * The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+ */
+export const getDriveSnapshotQueryProjectIdSchema = z
+	.string()
+	.optional()
+	.describe(
+		"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+	)
+	.meta({ examples: ["prj_abc123"] });
+
+/**
+ * Snapshot name, unique within the drive.
+ */
+export const getDriveSnapshotPathSnapshotNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Snapshot name, unique within the drive.")
+	.meta({ examples: ["backup"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const getDriveSnapshotQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const getDriveSnapshotQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const getDriveSnapshotStatus200Schema = z.object({
+	snapshot: driveSnapshotSchema.describe(
+		"This object contains information related to a Vercel Sandbox Drive Snapshot.",
+	),
+});
+
+export const getDriveSnapshotStatus400Schema = z.unknown();
+
+export const getDriveSnapshotStatus401Schema = z.unknown();
+
+export const getDriveSnapshotStatus403Schema = z.unknown();
+
+export const getDriveSnapshotStatus404Schema = z.unknown();
+
+export const getDriveSnapshotStatus410Schema = z.unknown();
+
+export const getDriveSnapshotStatus429Schema = z.unknown();
+
+export const getDriveSnapshotResponseSchema = getDriveSnapshotStatus200Schema;
+
+export const getDriveSnapshotErrorSchema = z.union([
+	getDriveSnapshotStatus400Schema,
+	getDriveSnapshotStatus401Schema,
+	getDriveSnapshotStatus403Schema,
+	getDriveSnapshotStatus404Schema,
+	getDriveSnapshotStatus410Schema,
+	getDriveSnapshotStatus429Schema,
+]);
+
+export const getDriveSnapshotPathSchema = z.object({
+	driveName: getDriveSnapshotPathDriveNameSchema,
+	snapshotName: getDriveSnapshotPathSnapshotNameSchema,
+});
+
+export const getDriveSnapshotQuerySchema = z.object({
+	projectId: getDriveSnapshotQueryProjectIdSchema,
+	teamId: getDriveSnapshotQueryTeamIdSchema,
+	slug: getDriveSnapshotQuerySlugSchema,
+});
+
+/**
+ * Name of the source drive to fork.
+ */
+export const forkDriveSnapshotV1PathNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Name of the source drive to fork.")
+	.meta({ examples: ["workspace"] });
+
+/**
+ * The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+ */
+export const forkDriveSnapshotV1QueryProjectIdSchema = z
+	.string()
+	.optional()
+	.describe(
+		"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+	)
+	.meta({ examples: ["prj_abc123"] });
+
+/**
+ * Snapshot name, unique within the drive.
+ */
+export const forkDriveSnapshotV1PathSnapshotNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("Snapshot name, unique within the drive.")
+	.meta({ examples: ["backup"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const forkDriveSnapshotV1QueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const forkDriveSnapshotV1QuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const forkDriveSnapshotV1Status201Schema = z.object({
+	drive: driveSchema.describe(
+		"This object contains information related to a Vercel Sandbox Drive.",
+	),
+});
+
+export const forkDriveSnapshotV1Status400Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status401Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status402Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status403Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status404Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status409Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status410Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status429Schema = z.unknown();
+
+export const forkDriveSnapshotV1Status503Schema = z.unknown();
+
+export const forkDriveSnapshotV1ResponseSchema = forkDriveSnapshotV1Status201Schema;
+
+export const forkDriveSnapshotV1ErrorSchema = z.union([
+	forkDriveSnapshotV1Status400Schema,
+	forkDriveSnapshotV1Status401Schema,
+	forkDriveSnapshotV1Status402Schema,
+	forkDriveSnapshotV1Status403Schema,
+	forkDriveSnapshotV1Status404Schema,
+	forkDriveSnapshotV1Status409Schema,
+	forkDriveSnapshotV1Status410Schema,
+	forkDriveSnapshotV1Status429Schema,
+	forkDriveSnapshotV1Status503Schema,
+]);
+
+export const forkDriveSnapshotV1BodySchema = z
+	.strictObject({
+		name: z
+			.string()
+			.max(64)
+			.regex(/^[a-zA-Z0-9_-]+$/)
+			.describe(
+				"Name for the forked drive. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).",
+			)
+			.meta({ examples: ["workspace-fork"] }),
+	})
+	.optional();
+
+export const forkDriveSnapshotV1PathSchema = z.object({
+	name: forkDriveSnapshotV1PathNameSchema,
+	snapshotName: forkDriveSnapshotV1PathSnapshotNameSchema,
+});
+
+export const forkDriveSnapshotV1QuerySchema = z.object({
+	projectId: forkDriveSnapshotV1QueryProjectIdSchema,
+	teamId: forkDriveSnapshotV1QueryTeamIdSchema,
+	slug: forkDriveSnapshotV1QuerySlugSchema,
+});
+
+/**
+ * The source drive name or ID.
+ */
+export const deleteDriveSnapshotPathDriveNameOrIdSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("The source drive name or ID.")
+	.meta({ examples: ["workspace"] });
+
+/**
+ * The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
+ */
+export const deleteDriveSnapshotQueryProjectIdSchema = z
+	.string()
+	.optional()
+	.describe(
+		"The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.",
+	)
+	.meta({ examples: ["prj_abc123"] });
+
+/**
+ * The snapshot name or ID within the drive.
+ */
+export const deleteDriveSnapshotPathSnapshotNameOrIdSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/)
+	.describe("The snapshot name or ID within the drive.")
+	.meta({ examples: ["backup"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const deleteDriveSnapshotQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const deleteDriveSnapshotQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const deleteDriveSnapshotStatus200Schema = z.object({
+	snapshot: driveSnapshotSchema.describe(
+		"This object contains information related to a Vercel Sandbox Drive Snapshot.",
+	),
+});
+
+export const deleteDriveSnapshotStatus400Schema = z.unknown();
+
+export const deleteDriveSnapshotStatus401Schema = z.unknown();
+
+export const deleteDriveSnapshotStatus403Schema = z.unknown();
+
+export const deleteDriveSnapshotStatus404Schema = z.unknown();
+
+export const deleteDriveSnapshotStatus410Schema = z.unknown();
+
+export const deleteDriveSnapshotStatus429Schema = z.unknown();
+
+export const deleteDriveSnapshotResponseSchema = deleteDriveSnapshotStatus200Schema;
+
+export const deleteDriveSnapshotErrorSchema = z.union([
+	deleteDriveSnapshotStatus400Schema,
+	deleteDriveSnapshotStatus401Schema,
+	deleteDriveSnapshotStatus403Schema,
+	deleteDriveSnapshotStatus404Schema,
+	deleteDriveSnapshotStatus410Schema,
+	deleteDriveSnapshotStatus429Schema,
+]);
+
+export const deleteDriveSnapshotPathSchema = z.object({
+	driveNameOrId: deleteDriveSnapshotPathDriveNameOrIdSchema,
+	snapshotNameOrId: deleteDriveSnapshotPathSnapshotNameOrIdSchema,
+});
+
+export const deleteDriveSnapshotQuerySchema = z.object({
+	projectId: deleteDriveSnapshotQueryProjectIdSchema,
+	teamId: deleteDriveSnapshotQueryTeamIdSchema,
+	slug: deleteDriveSnapshotQuerySlugSchema,
 });
 
 export const invalidateByTagsQueryProjectIdOrNameSchema = z.string();
@@ -67206,7 +67807,12 @@ export const addOrganizationTeamBodySchema = z
 				teamId: z
 					.string()
 					.describe("The ID of an existing team to add to the organization (link mode)."),
-				billingPlan: z.enum(["enterprise", "platform"]),
+				billingPlan: z
+					.enum(["enterprise", "platform"])
+					.describe(
+						'The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization\'s billing team. An `enterprise` child team draws down the organization\'s Flex commit. The API cannot delete an `enterprise` child team.',
+					)
+					.meta({ examples: ["platform"] }),
 			})
 			.refine(
 				(value) =>
@@ -67223,7 +67829,12 @@ export const addOrganizationTeamBodySchema = z
 				slug: z
 					.string()
 					.describe("The slug of an existing team to link, or the slug for a new team to create."),
-				billingPlan: z.enum(["enterprise", "platform"]),
+				billingPlan: z
+					.enum(["enterprise", "platform"])
+					.describe(
+						'The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization\'s billing team. An `enterprise` child team draws down the organization\'s Flex commit. The API cannot delete an `enterprise` child team.',
+					)
+					.meta({ examples: ["platform"] }),
 			})
 			.refine(
 				(value) =>
@@ -67240,7 +67851,7 @@ export const addOrganizationTeamBodySchema = z
 			mode: z
 				.enum(["create", "link"])
 				.describe(
-					'Whether to create a new team under the organization (\\"create\\") or link an existing one (\\"link\\").',
+					'Whether to create a new team under the organization ("create") or link an existing one ("link").',
 				),
 			teamId: z
 				.string()
@@ -67256,7 +67867,13 @@ export const addOrganizationTeamBodySchema = z
 				.describe(
 					"The display name for a new team. Required in create mode; rejected in link mode.",
 				),
-			billingPlan: z.enum(["enterprise", "platform"]).optional(),
+			billingPlan: z
+				.enum(["enterprise", "platform"])
+				.optional()
+				.describe(
+					'The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization\'s billing team. An `enterprise` child team draws down the organization\'s Flex commit. The API cannot delete an `enterprise` child team.',
+				)
+				.meta({ examples: ["platform"] }),
 		}),
 	)
 	.optional();
@@ -111156,6 +111773,8 @@ export const listNamedSandboxesStatus422Schema = z.unknown();
 
 export const listNamedSandboxesStatus429Schema = z.unknown();
 
+export const listNamedSandboxesStatus503Schema = z.unknown();
+
 export const listNamedSandboxesResponseSchema = listNamedSandboxesStatus200Schema;
 
 export const listNamedSandboxesErrorSchema = z.union([
@@ -111166,6 +111785,7 @@ export const listNamedSandboxesErrorSchema = z.union([
 	listNamedSandboxesStatus410Schema,
 	listNamedSandboxesStatus422Schema,
 	listNamedSandboxesStatus429Schema,
+	listNamedSandboxesStatus503Schema,
 ]);
 
 export const listNamedSandboxesQuerySchema = z.object({
@@ -111725,6 +112345,12 @@ export const createSandboxesV2BodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
@@ -112749,6 +113375,8 @@ export const listSessionsStatus429Schema = z.unknown();
 
 export const listSessionsStatus500Schema = z.unknown();
 
+export const listSessionsStatus503Schema = z.unknown();
+
 export const listSessionsResponseSchema = listSessionsStatus200Schema;
 
 export const listSessionsErrorSchema = z.union([
@@ -112760,6 +113388,7 @@ export const listSessionsErrorSchema = z.union([
 	listSessionsStatus422Schema,
 	listSessionsStatus429Schema,
 	listSessionsStatus500Schema,
+	listSessionsStatus503Schema,
 ]);
 
 export const listSessionsQuerySchema = z.object({
@@ -113537,6 +114166,12 @@ export const updateSandboxBodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
@@ -115693,6 +116328,12 @@ export const createSandboxesByNameForkV2BodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
@@ -116380,6 +117021,12 @@ export const createSandboxesV3BodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
@@ -117112,6 +117759,12 @@ export const createSandboxesByNameForkV3BodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
@@ -117804,6 +118457,12 @@ export const createSandboxesV4BodySchema = z
 							.max(64)
 							.regex(/^[a-zA-Z0-9_-]+$/)
 							.describe("Name of the drive to mount. The drive must already exist."),
+						snapshot: z
+							.string()
+							.max(64)
+							.regex(/^[a-zA-Z0-9_-]+$/)
+							.optional()
+							.describe("Named snapshot from the drive to mount as read-only."),
 						mode: z
 							.enum(["read-write", "snapshot"])
 							.optional()
