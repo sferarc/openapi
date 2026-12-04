@@ -4242,6 +4242,8 @@ export type BlogPostsResponse = {
 
 export type BodyAudioTranscriptionsAudioTranscriptionsPost = {
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4249,6 +4251,8 @@ export type BodyAudioTranscriptionsAudioTranscriptionsPost = {
 
 export type BodyAudioTranscriptionsV1AudioTranscriptionsPost = {
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4269,6 +4273,8 @@ export type BodyCreateFileProviderV1FilesPost = {
 	 */
 	custom_llm_provider?: string | undefined;
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4294,6 +4300,8 @@ export type BodyCreateFileFilesPost = {
 	 */
 	custom_llm_provider?: string | undefined;
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4319,6 +4327,8 @@ export type BodyCreateFileV1FilesPost = {
 	 */
 	custom_llm_provider?: string | undefined;
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4398,6 +4408,8 @@ export type BodyTestModelConnectionHealthTestConnectionPost = {
 
 export type BodyUploadLogoUploadLogoPost = {
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	file: Blob;
@@ -4405,6 +4417,8 @@ export type BodyUploadLogoUploadLogoPost = {
 
 export type BodyVideoCreateCharacterV1VideosCharactersPost = {
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	video: Blob;
@@ -4413,6 +4427,8 @@ export type BodyVideoCreateCharacterV1VideosCharactersPost = {
 
 export type BodyVideoCreateCharacterVideosCharactersPost = {
 	/**
+	 * @description
+	 * Format: `binary`
 	 * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
 	 */
 	video: Blob;
