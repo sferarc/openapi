@@ -21845,6 +21845,10 @@ export const listAiGatewayBudgetsStatus410Schema = z.unknown();
 
 export const listAiGatewayBudgetsStatus500Schema = z.unknown();
 
+export const listAiGatewayBudgetsStatus503Schema = z.unknown();
+
+export const listAiGatewayBudgetsStatus504Schema = z.unknown();
+
 export const listAiGatewayBudgetsResponseSchema = listAiGatewayBudgetsStatus200Schema;
 
 export const listAiGatewayBudgetsErrorSchema = z.union([
@@ -21854,6 +21858,8 @@ export const listAiGatewayBudgetsErrorSchema = z.union([
 	listAiGatewayBudgetsStatus404Schema,
 	listAiGatewayBudgetsStatus410Schema,
 	listAiGatewayBudgetsStatus500Schema,
+	listAiGatewayBudgetsStatus503Schema,
+	listAiGatewayBudgetsStatus504Schema,
 ]);
 
 export const listAiGatewayBudgetsQuerySchema = z.object({

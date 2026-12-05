@@ -2891,6 +2891,8 @@ import type {
 	ListAiGatewayBudgetsStatus404,
 	ListAiGatewayBudgetsStatus410,
 	ListAiGatewayBudgetsStatus500,
+	ListAiGatewayBudgetsStatus503,
+	ListAiGatewayBudgetsStatus504,
 	ListAiGatewayByokCredentialsQuery,
 	ListAiGatewayByokCredentialsResponse,
 	ListAiGatewayByokCredentialsStatus400,
@@ -5962,6 +5964,8 @@ export async function listAiGatewayBudgets(
 			| ListAiGatewayBudgetsStatus404
 			| ListAiGatewayBudgetsStatus410
 			| ListAiGatewayBudgetsStatus500
+			| ListAiGatewayBudgetsStatus503
+			| ListAiGatewayBudgetsStatus504
 		>,
 		null,
 		Record<string, string>,
