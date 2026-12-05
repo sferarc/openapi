@@ -111361,6 +111361,12 @@ export type WorkersObservabilityFilterNode = {
   kind: 'group';
 } | WorkersObservabilityFilterLeaf
 
+/**
+ * @description Identifier.
+ * @maxLength 32
+ */
+export type WorkersObservabilityIdentifier = string
+
 export const workersObservabilityIssueOccurrenceErrorMechanismEnum = {
   'structured-log': 'structured-log',
   'error-log': 'error-log',
@@ -346298,8 +346304,10 @@ export type OauthClientsRotateSecretResponse = OauthClientsRotateSecretStatus200
 export type ObservabilityUsageLimitGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type ObservabilityUsageLimitGetStatus200 = {
@@ -385494,8 +385502,10 @@ export type DurableObjectsNamespaceQueryResponse = DurableObjectsNamespaceQueryS
 export type AgentsTracesListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type AgentsTracesListQuery = {
@@ -385650,8 +385660,10 @@ export type AgentsTracesListResponse = AgentsTracesListStatus200
 export type AgentsTracesGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
    * @pattern ^[0-9a-f]{32}$
@@ -385787,8 +385799,10 @@ export type AgentsTracesGetResponse = AgentsTracesGetStatus200
 export type AgentsTracesEventsPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
    * @pattern ^[0-9a-f]{32}$
@@ -385936,8 +385950,10 @@ export type AgentsTracesEventsResponse = AgentsTracesEventsStatus200
 export type DestinationListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const destinationListOrderEnum = {
@@ -386063,8 +386079,10 @@ export type DestinationListResponse = DestinationListStatus200
 export type DestinationCreatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type DestinationCreateStatus201 = {
@@ -386183,8 +386201,10 @@ export type DestinationCreateResponse = DestinationCreateStatus201
 export type DestinationsDeletePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   slug: string;
 }
 
@@ -386287,8 +386307,10 @@ export type DestinationsDeleteResponse = DestinationsDeleteStatus200
 export type DestinationGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @description The destination's slug, which is its name.
    */
@@ -386382,8 +386404,10 @@ export type DestinationGetResponse = DestinationGetStatus200
 export type DestinationUpdatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   slug: string;
 }
 
@@ -386510,8 +386534,10 @@ export type DestinationUpdateResponse = DestinationUpdateStatus200
 export type IssuesListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const issuesListOrderEnum = {
@@ -386729,8 +386755,10 @@ export type IssuesListResponse = IssuesListStatus200
 export type IssuesAutomationsListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type IssuesAutomationsListQuery = {
@@ -386851,8 +386879,10 @@ export type IssuesAutomationsListResponse = IssuesAutomationsListStatus200
 export type IssuesAutomationsCreatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const issuesAutomationsCreateStatus200ResultAutomationScopeEnum = {
@@ -386994,8 +387024,10 @@ export type IssuesAutomationsCreateResponse = IssuesAutomationsCreateStatus200
 export type IssuesAutomationsDeletePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387112,8 +387144,10 @@ export type IssuesAutomationsDeleteResponse = IssuesAutomationsDeleteStatus200
 export type IssuesAutomationsGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387230,8 +387264,10 @@ export type IssuesAutomationsGetResponse = IssuesAutomationsGetStatus200
 export type IssuesAutomationsUpdatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387377,8 +387413,10 @@ export type IssuesAutomationsUpdateResponse = IssuesAutomationsUpdateStatus200
 export type IssuesGroupsCreatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const issuesGroupsCreateStatus200ResultStatusEnum = {
@@ -387518,8 +387556,10 @@ export type IssuesGroupsCreateResponse = IssuesGroupsCreateStatus200
 export type IssuesGroupsDeletePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387606,8 +387646,10 @@ export type IssuesGroupsDeleteResponse = IssuesGroupsDeleteStatus200
 export type IssuesGroupsMembersAddPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387746,8 +387788,10 @@ export type IssuesGroupsMembersAddResponse = IssuesGroupsMembersAddStatus200
 export type IssuesGroupsMembersRemovePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -387886,8 +387930,10 @@ export type IssuesGroupsMembersRemoveResponse = IssuesGroupsMembersRemoveStatus2
 export type IssuesSummaryPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type IssuesSummaryQuery = {
@@ -387977,8 +388023,10 @@ export type IssuesSummaryResponse = IssuesSummaryStatus200
 export type IssuesGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -388139,8 +388187,10 @@ export type IssuesGetResponse = IssuesGetStatus200
 export type IssuesPatchPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -388283,8 +388333,10 @@ export type IssuesPatchResponse = IssuesPatchStatus200
 export type IssuesNotificationRunsCreatePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @minLength 1
    */
@@ -388437,8 +388489,10 @@ export type IssuesNotificationRunsCreateResponse = IssuesNotificationRunsCreateS
 export type IssuesOccurrencesListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @description Issue ID returned by the issues API.
    * @minLength 1
@@ -388587,8 +388641,10 @@ export type IssuesOccurrencesListResponse = IssuesOccurrencesListStatus200
 export type MetricsExportListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const metricsExportListStatus200ResultResourceTypeEnum = {
@@ -388663,8 +388719,10 @@ export type MetricsExportListResponse = MetricsExportListStatus200
 export type MetricsExportUpsertPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const metricsExportUpsertStatus201ResultResourceTypeEnum = {
@@ -388778,8 +388836,10 @@ export type MetricsExportUpsertResponse = MetricsExportUpsertStatus201
 export type QueriesListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const queriesListOrderEnum = {
@@ -388884,8 +388944,10 @@ export type QueriesListResponse = QueriesListStatus200
 export type QueriesPostPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type QueriesPostStatus200 = {
@@ -389144,8 +389206,10 @@ export type QueriesPostResponse = QueriesPostStatus200
 export type QueriesDeletePath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   queryId: string;
 }
 
@@ -389215,8 +389279,10 @@ export type QueriesDeleteResponse = QueriesDeleteStatus200
 export type QueriesGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   queryId: string;
 }
 
@@ -389286,8 +389352,10 @@ export type QueriesGetResponse = QueriesGetStatus200
 export type QueriesPatchPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   queryId: string;
 }
 
@@ -389547,8 +389615,10 @@ export type QueriesPatchResponse = QueriesPatchStatus200
 export type SharedQueryPostPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type SharedQueryPostStatus200 = {
@@ -389985,8 +390055,10 @@ export type SharedQueryPostResponse = SharedQueryPostStatus200
 export type SharedQueryGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
   /**
    * @description Specify the ID of the shared query.
    */
@@ -390089,8 +390161,10 @@ export type SharedQueryGetResponse = SharedQueryGetStatus200
 export type TelemetryKeysListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const telemetryKeysListStatus200ResultTypeEnum = {
@@ -390285,8 +390359,10 @@ export type TelemetryKeysListResponse = TelemetryKeysListStatus200
 export type TelemetryLiveTailPostPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type TelemetryLiveTailPostStatus200 = {
@@ -390410,8 +390486,10 @@ export type TelemetryLiveTailPostResponse = TelemetryLiveTailPostStatus200
 export type TelemetryLiveTailHeartbeatGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type TelemetryLiveTailHeartbeatGetStatus200 = {
@@ -390475,8 +390553,10 @@ export type TelemetryLiveTailHeartbeatGetResponse = TelemetryLiveTailHeartbeatGe
 export type TelemetryQueryPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type TelemetryQueryStatus200 = {
@@ -390935,8 +391015,10 @@ export type TelemetryQueryResponse = TelemetryQueryStatus200
 export type TelemetryValuesListPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export const telemetryValuesListStatus200ResultTypeEnum = {
@@ -391126,8 +391208,10 @@ export type TelemetryValuesListResponse = TelemetryValuesListStatus200
 export type UsageGetPath = {
   /**
    * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  accountId: string;
+  accountId: WorkersObservabilityIdentifier;
 }
 
 export type UsageGetQuery = {
