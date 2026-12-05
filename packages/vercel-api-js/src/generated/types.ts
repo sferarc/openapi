@@ -4535,17 +4535,6 @@ export const userEventEntitiesTypeEnum = {
 export type UserEventEntitiesTypeEnumKey =
 	(typeof userEventEntitiesTypeEnum)[keyof typeof userEventEntitiesTypeEnum];
 
-export const userEventPayloadUpdatedFieldsEnum = {
-	expression: "expression",
-	jitter: "jitter",
-	payload: "payload",
-	target: "target",
-	timezone: "timezone",
-} as const;
-
-export type UserEventPayloadUpdatedFieldsEnumKey =
-	(typeof userEventPayloadUpdatedFieldsEnum)[keyof typeof userEventPayloadUpdatedFieldsEnum];
-
 export const userEventPayloadActionEnum = {
 	archived: "archived",
 	created: "created",
@@ -4592,6 +4581,17 @@ export const userEventPayloadSubjectTypeEnum = {
 
 export type UserEventPayloadSubjectTypeEnumKey =
 	(typeof userEventPayloadSubjectTypeEnum)[keyof typeof userEventPayloadSubjectTypeEnum];
+
+export const userEventPayloadUpdatedFieldsEnum = {
+	expression: "expression",
+	jitter: "jitter",
+	payload: "payload",
+	target: "target",
+	timezone: "timezone",
+} as const;
+
+export type UserEventPayloadUpdatedFieldsEnumKey =
+	(typeof userEventPayloadUpdatedFieldsEnum)[keyof typeof userEventPayloadUpdatedFieldsEnum];
 
 export const userEventPayloadProviderEnum = {
 	chatgpt: "chatgpt",
@@ -4694,6 +4694,1588 @@ export const userEventPayloadActionEnum6 = {
 
 export type UserEventPayloadActionEnum6Key =
 	(typeof userEventPayloadActionEnum6)[keyof typeof userEventPayloadActionEnum6];
+
+export const userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3 = {
+	EARLY_IGNORE_STEP: "EARLY_IGNORE_STEP",
+	IGNORE_STEP: "IGNORE_STEP",
+	NAMESPACE_PRUNED: "NAMESPACE_PRUNED",
+	UNAFFECTED_PROJECT: "UNAFFECTED_PROJECT",
+	UNVERIFIED_COMMIT: "UNVERIFIED_COMMIT",
+} as const;
+
+export type UserEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3Key =
+	(typeof userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3)[keyof typeof userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3];
+
+export const userEventPayloadJobCommitVerificationEnum = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnumKey =
+	(typeof userEventPayloadJobCommitVerificationEnum)[keyof typeof userEventPayloadJobCommitVerificationEnum];
+
+export const userEventPayloadJobGitHashtagVercelEnum = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnumKey =
+	(typeof userEventPayloadJobGitHashtagVercelEnum)[keyof typeof userEventPayloadJobGitHashtagVercelEnum];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnumKey =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum];
+
+export const userEventPayloadJobCommitVerificationEnum2 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum2Key =
+	(typeof userEventPayloadJobCommitVerificationEnum2)[keyof typeof userEventPayloadJobCommitVerificationEnum2];
+
+export const userEventPayloadJobGitHashtagVercelEnum2 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum2Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum2)[keyof typeof userEventPayloadJobGitHashtagVercelEnum2];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum2 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum2Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum2)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum2];
+
+export const userEventPayloadJobProviderEnum3 = {
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+} as const;
+
+export type UserEventPayloadJobProviderEnum3Key =
+	(typeof userEventPayloadJobProviderEnum3)[keyof typeof userEventPayloadJobProviderEnum3];
+
+export const userEventPayloadJobCommitVerificationEnum3 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum3Key =
+	(typeof userEventPayloadJobCommitVerificationEnum3)[keyof typeof userEventPayloadJobCommitVerificationEnum3];
+
+export const userEventPayloadJobGitHashtagVercelEnum3 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum3Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum3)[keyof typeof userEventPayloadJobGitHashtagVercelEnum3];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum3 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum3Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum3)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum3];
+
+export const userEventPayloadJobProviderEnum4 = {
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+} as const;
+
+export type UserEventPayloadJobProviderEnum4Key =
+	(typeof userEventPayloadJobProviderEnum4)[keyof typeof userEventPayloadJobProviderEnum4];
+
+export const userEventPayloadJobProviderEnum5 = {
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+} as const;
+
+export type UserEventPayloadJobProviderEnum5Key =
+	(typeof userEventPayloadJobProviderEnum5)[keyof typeof userEventPayloadJobProviderEnum5];
+
+export const userEventPayloadJobCommitVerificationEnum4 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum4Key =
+	(typeof userEventPayloadJobCommitVerificationEnum4)[keyof typeof userEventPayloadJobCommitVerificationEnum4];
+
+export const userEventPayloadJobGitHashtagVercelEnum4 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum4Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum4)[keyof typeof userEventPayloadJobGitHashtagVercelEnum4];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum4 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum4Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum4)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum4];
+
+export const userEventPayloadJobCommitVerificationEnum5 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum5Key =
+	(typeof userEventPayloadJobCommitVerificationEnum5)[keyof typeof userEventPayloadJobCommitVerificationEnum5];
+
+export const userEventPayloadJobGitHashtagVercelEnum5 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum5Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum5)[keyof typeof userEventPayloadJobGitHashtagVercelEnum5];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum5 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum5Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum5)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum5];
+
+export const userEventPayloadJobCommitVerificationEnum6 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum6Key =
+	(typeof userEventPayloadJobCommitVerificationEnum6)[keyof typeof userEventPayloadJobCommitVerificationEnum6];
+
+export const userEventPayloadJobGitHashtagVercelEnum6 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum6Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum6)[keyof typeof userEventPayloadJobGitHashtagVercelEnum6];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum6 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum6Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum6)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum6];
+
+export const userEventPayloadJobCommitVerificationEnum7 = {
+	unknown: "unknown",
+	unverified: "unverified",
+	verified: "verified",
+} as const;
+
+export type UserEventPayloadJobCommitVerificationEnum7Key =
+	(typeof userEventPayloadJobCommitVerificationEnum7)[keyof typeof userEventPayloadJobCommitVerificationEnum7];
+
+export const userEventPayloadJobGitHashtagVercelEnum7 = {
+	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
+	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
+	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
+	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
+	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
+	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
+	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
+	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
+	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
+	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
+	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
+	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
+	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
+	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
+	"#VERCEL_SKIP": "#VERCEL_SKIP",
+	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
+} as const;
+
+export type UserEventPayloadJobGitHashtagVercelEnum7Key =
+	(typeof userEventPayloadJobGitHashtagVercelEnum7)[keyof typeof userEventPayloadJobGitHashtagVercelEnum7];
+
+export const userEventPayloadJobNsnbSideEffectActionEnum7 = {
+	"auto-approved-member": "auto-approved-member",
+	"auto-approved-pending-invite": "auto-approved-pending-invite",
+} as const;
+
+export type UserEventPayloadJobNsnbSideEffectActionEnum7Key =
+	(typeof userEventPayloadJobNsnbSideEffectActionEnum7)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum7];
+
+export const userEventPayloadRuleNameEnum = {
+	deploymentSources: "deploymentSources",
+	gitSources: "gitSources",
+} as const;
+
+export type UserEventPayloadRuleNameEnumKey =
+	(typeof userEventPayloadRuleNameEnum)[keyof typeof userEventPayloadRuleNameEnum];
+
+export const userEventPayloadRuleProvenanceEnum = {
+	default: "default",
+	project: "project",
+	team: "team",
+} as const;
+
+export type UserEventPayloadRuleProvenanceEnumKey =
+	(typeof userEventPayloadRuleProvenanceEnum)[keyof typeof userEventPayloadRuleProvenanceEnum];
+
+export const userEventPayloadActionEnum7 = {
+	add: "add",
+	delete: "delete",
+	update: "update",
+} as const;
+
+export type UserEventPayloadActionEnum7Key =
+	(typeof userEventPayloadActionEnum7)[keyof typeof userEventPayloadActionEnum7];
+
+export const userEventPayloadInitiatorEnum = {
+	system: "system",
+	user: "user",
+} as const;
+
+export type UserEventPayloadInitiatorEnumKey =
+	(typeof userEventPayloadInitiatorEnum)[keyof typeof userEventPayloadInitiatorEnum];
+
+export const userEventPayloadEchModeEnum = {
+	auto: "auto",
+	disabled: "disabled",
+	enabled: "enabled",
+} as const;
+
+export type UserEventPayloadEchModeEnumKey =
+	(typeof userEventPayloadEchModeEnum)[keyof typeof userEventPayloadEchModeEnum];
+
+export const userEventPayloadPreviousEchModeEnum = {
+	auto: "auto",
+	disabled: "disabled",
+	enabled: "enabled",
+} as const;
+
+export type UserEventPayloadPreviousEchModeEnumKey =
+	(typeof userEventPayloadPreviousEchModeEnum)[keyof typeof userEventPayloadPreviousEchModeEnum];
+
+export const userEventPayloadInitiatorEnum2 = {
+	system: "system",
+	user: "user",
+} as const;
+
+export type UserEventPayloadInitiatorEnum2Key =
+	(typeof userEventPayloadInitiatorEnum2)[keyof typeof userEventPayloadInitiatorEnum2];
+
+export const userEventPayloadUpdateDiffNewTargetEnum = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadUpdateDiffNewTargetEnumKey =
+	(typeof userEventPayloadUpdateDiffNewTargetEnum)[keyof typeof userEventPayloadUpdateDiffNewTargetEnum];
+
+export const userEventPayloadUpdateDiffOldTargetEnum = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadUpdateDiffOldTargetEnumKey =
+	(typeof userEventPayloadUpdateDiffOldTargetEnum)[keyof typeof userEventPayloadUpdateDiffOldTargetEnum];
+
+export const userEventPayloadVisibilityEnum = {
+	config: "config",
+	secret: "secret",
+} as const;
+
+export type UserEventPayloadVisibilityEnumKey =
+	(typeof userEventPayloadVisibilityEnum)[keyof typeof userEventPayloadVisibilityEnum];
+
+export const userEventPayloadTargetEnum = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadTargetEnumKey =
+	(typeof userEventPayloadTargetEnum)[keyof typeof userEventPayloadTargetEnum];
+
+export const userEventPayloadTypeEnum = {
+	encrypted: "encrypted",
+	plain: "plain",
+	sensitive: "sensitive",
+	system: "system",
+} as const;
+
+export type UserEventPayloadTypeEnumKey =
+	(typeof userEventPayloadTypeEnum)[keyof typeof userEventPayloadTypeEnum];
+
+export const userEventPayloadTargetEnum2 = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadTargetEnum2Key =
+	(typeof userEventPayloadTargetEnum2)[keyof typeof userEventPayloadTargetEnum2];
+
+export const userEventPayloadNewEnvVarTargetEnum = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadNewEnvVarTargetEnumKey =
+	(typeof userEventPayloadNewEnvVarTargetEnum)[keyof typeof userEventPayloadNewEnvVarTargetEnum];
+
+export const userEventPayloadNewEnvVarTypeEnum = {
+	encrypted: "encrypted",
+	plain: "plain",
+	sensitive: "sensitive",
+	system: "system",
+} as const;
+
+export type UserEventPayloadNewEnvVarTypeEnumKey =
+	(typeof userEventPayloadNewEnvVarTypeEnum)[keyof typeof userEventPayloadNewEnvVarTypeEnum];
+
+export const userEventPayloadOldEnvVarTargetEnum = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadOldEnvVarTargetEnumKey =
+	(typeof userEventPayloadOldEnvVarTargetEnum)[keyof typeof userEventPayloadOldEnvVarTargetEnum];
+
+export const userEventPayloadOldEnvVarTypeEnum = {
+	encrypted: "encrypted",
+	plain: "plain",
+	sensitive: "sensitive",
+	system: "system",
+} as const;
+
+export type UserEventPayloadOldEnvVarTypeEnumKey =
+	(typeof userEventPayloadOldEnvVarTypeEnum)[keyof typeof userEventPayloadOldEnvVarTypeEnum];
+
+export const userEventPayloadUpdateDiffNewTargetEnum2 = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadUpdateDiffNewTargetEnum2Key =
+	(typeof userEventPayloadUpdateDiffNewTargetEnum2)[keyof typeof userEventPayloadUpdateDiffNewTargetEnum2];
+
+export const userEventPayloadUpdateDiffOldTargetEnum2 = {
+	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadUpdateDiffOldTargetEnum2Key =
+	(typeof userEventPayloadUpdateDiffOldTargetEnum2)[keyof typeof userEventPayloadUpdateDiffOldTargetEnum2];
+
+export const userEventPayloadProviderEnum8 = {
+	apple: "apple",
+	bitbucket: "bitbucket",
+	chatgpt: "chatgpt",
+	claude: "claude",
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+	gitlab: "gitlab",
+	google: "google",
+	saml: "saml",
+} as const;
+
+export type UserEventPayloadProviderEnum8Key =
+	(typeof userEventPayloadProviderEnum8)[keyof typeof userEventPayloadProviderEnum8];
+
+export const userEventPayloadNextEnforcementScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type UserEventPayloadNextEnforcementScopeEnumKey =
+	(typeof userEventPayloadNextEnforcementScopeEnum)[keyof typeof userEventPayloadNextEnforcementScopeEnum];
+
+export const userEventPayloadNextNewResourceBlockingPolicyEnum = {
+	allow: "allow",
+	block: "block",
+} as const;
+
+export type UserEventPayloadNextNewResourceBlockingPolicyEnumKey =
+	(typeof userEventPayloadNextNewResourceBlockingPolicyEnum)[keyof typeof userEventPayloadNextNewResourceBlockingPolicyEnum];
+
+export const userEventPayloadPreviousEnforcementScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type UserEventPayloadPreviousEnforcementScopeEnumKey =
+	(typeof userEventPayloadPreviousEnforcementScopeEnum)[keyof typeof userEventPayloadPreviousEnforcementScopeEnum];
+
+export const userEventPayloadPreviousNewResourceBlockingPolicyEnum = {
+	allow: "allow",
+	block: "block",
+} as const;
+
+export type UserEventPayloadPreviousNewResourceBlockingPolicyEnumKey =
+	(typeof userEventPayloadPreviousNewResourceBlockingPolicyEnum)[keyof typeof userEventPayloadPreviousNewResourceBlockingPolicyEnum];
+
+export const userEventPayloadApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type UserEventPayloadApprovalScopeEnumKey =
+	(typeof userEventPayloadApprovalScopeEnum)[keyof typeof userEventPayloadApprovalScopeEnum];
+
+export const userEventPayloadKindEnum = {
+	connectSrc: "connectSrc",
+	script: "script",
+} as const;
+
+export type UserEventPayloadKindEnumKey =
+	(typeof userEventPayloadKindEnum)[keyof typeof userEventPayloadKindEnum];
+
+export const userEventPayloadKindEnum2 = {
+	connectSrc: "connectSrc",
+	script: "script",
+} as const;
+
+export type UserEventPayloadKindEnum2Key =
+	(typeof userEventPayloadKindEnum2)[keyof typeof userEventPayloadKindEnum2];
+
+export const userEventPayloadNextPassportDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadNextPassportDeploymentTypeEnumKey =
+	(typeof userEventPayloadNextPassportDeploymentTypeEnum)[keyof typeof userEventPayloadNextPassportDeploymentTypeEnum];
+
+export const userEventPayloadPreviousPassportDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadPreviousPassportDeploymentTypeEnumKey =
+	(typeof userEventPayloadPreviousPassportDeploymentTypeEnum)[keyof typeof userEventPayloadPreviousPassportDeploymentTypeEnum];
+
+export const userEventPayloadNextPassportDeploymentTypeEnum2 = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadNextPassportDeploymentTypeEnum2Key =
+	(typeof userEventPayloadNextPassportDeploymentTypeEnum2)[keyof typeof userEventPayloadNextPassportDeploymentTypeEnum2];
+
+export const userEventPayloadPreviousPassportDeploymentTypeEnum2 = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadPreviousPassportDeploymentTypeEnum2Key =
+	(typeof userEventPayloadPreviousPassportDeploymentTypeEnum2)[keyof typeof userEventPayloadPreviousPassportDeploymentTypeEnum2];
+
+export const userEventPayloadActionEnum8 = {
+	disabled: "disabled",
+	enabled: "enabled",
+	regenerated: "regenerated",
+	updated: "updated",
+} as const;
+
+export type UserEventPayloadActionEnum8Key =
+	(typeof userEventPayloadActionEnum8)[keyof typeof userEventPayloadActionEnum8];
+
+export const userEventPayloadWidgetEnum = {
+	alert: "alert",
+	"analytics-online": "analytics-online",
+	"analytics-page-views": "analytics-page-views",
+	"analytics-visitors": "analytics-visitors",
+	"firewall-allowed": "firewall-allowed",
+	"firewall-denied": "firewall-denied",
+	"observability-alert": "observability-alert",
+	"observability-edge-requests": "observability-edge-requests",
+	"observability-error-rate": "observability-error-rate",
+	"observability-function-invocations": "observability-function-invocations",
+	online: "online",
+	res: "res",
+	shortcut: "shortcut",
+	"speed-insights-cls": "speed-insights-cls",
+	"speed-insights-lcp": "speed-insights-lcp",
+	"speed-insights-res": "speed-insights-res",
+} as const;
+
+export type UserEventPayloadWidgetEnumKey =
+	(typeof userEventPayloadWidgetEnum)[keyof typeof userEventPayloadWidgetEnum];
+
+export const userEventPayloadProjectNewConnectConfigurationsEnvId = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadProjectNewConnectConfigurationsEnvIdKey =
+	(typeof userEventPayloadProjectNewConnectConfigurationsEnvId)[keyof typeof userEventPayloadProjectNewConnectConfigurationsEnvId];
+
+export const userEventPayloadProjectOldConnectConfigurationsEnvId = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadProjectOldConnectConfigurationsEnvIdKey =
+	(typeof userEventPayloadProjectOldConnectConfigurationsEnvId)[keyof typeof userEventPayloadProjectOldConnectConfigurationsEnvId];
+
+export const userEventPayloadActionEnum9 = {
+	disabled: "disabled",
+	enabled: "enabled",
+} as const;
+
+export type UserEventPayloadActionEnum9Key =
+	(typeof userEventPayloadActionEnum9)[keyof typeof userEventPayloadActionEnum9];
+
+export const userEventPayloadBuildQueueConfigurationEnum = {
+	SKIP_NAMESPACE_QUEUE: "SKIP_NAMESPACE_QUEUE",
+	WAIT_FOR_NAMESPACE_QUEUE: "WAIT_FOR_NAMESPACE_QUEUE",
+} as const;
+
+export type UserEventPayloadBuildQueueConfigurationEnumKey =
+	(typeof userEventPayloadBuildQueueConfigurationEnum)[keyof typeof userEventPayloadBuildQueueConfigurationEnum];
+
+export const userEventPayloadOldBuildQueueConfigurationEnum = {
+	SKIP_NAMESPACE_QUEUE: "SKIP_NAMESPACE_QUEUE",
+	WAIT_FOR_NAMESPACE_QUEUE: "WAIT_FOR_NAMESPACE_QUEUE",
+} as const;
+
+export type UserEventPayloadOldBuildQueueConfigurationEnumKey =
+	(typeof userEventPayloadOldBuildQueueConfigurationEnum)[keyof typeof userEventPayloadOldBuildQueueConfigurationEnum];
+
+export const userEventPayloadNextBranchMatcherTypeEnum = {
+	endsWith: "endsWith",
+	equals: "equals",
+	startsWith: "startsWith",
+} as const;
+
+export type UserEventPayloadNextBranchMatcherTypeEnumKey =
+	(typeof userEventPayloadNextBranchMatcherTypeEnum)[keyof typeof userEventPayloadNextBranchMatcherTypeEnum];
+
+export const userEventPayloadPreviousBranchMatcherTypeEnum = {
+	endsWith: "endsWith",
+	equals: "equals",
+	startsWith: "startsWith",
+} as const;
+
+export type UserEventPayloadPreviousBranchMatcherTypeEnumKey =
+	(typeof userEventPayloadPreviousBranchMatcherTypeEnum)[keyof typeof userEventPayloadPreviousBranchMatcherTypeEnum];
+
+export const userEventPayloadNextGitProviderEnum = {
+	bitbucket: "bitbucket",
+	"cursor-origin": "cursor-origin",
+	entire: "entire",
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+	gitlab: "gitlab",
+	v0: "v0",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadNextGitProviderEnumKey =
+	(typeof userEventPayloadNextGitProviderEnum)[keyof typeof userEventPayloadNextGitProviderEnum];
+
+export const userEventPayloadPreviousGitProviderEnum = {
+	bitbucket: "bitbucket",
+	"cursor-origin": "cursor-origin",
+	entire: "entire",
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+	gitlab: "gitlab",
+	v0: "v0",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadPreviousGitProviderEnumKey =
+	(typeof userEventPayloadPreviousGitProviderEnum)[keyof typeof userEventPayloadPreviousGitProviderEnum];
+
+export const userEventPayloadGitProviderEnum = {
+	bitbucket: "bitbucket",
+	"cursor-origin": "cursor-origin",
+	entire: "entire",
+	github: "github",
+	"github-custom-host": "github-custom-host",
+	"github-limited": "github-limited",
+	gitlab: "gitlab",
+	v0: "v0",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadGitProviderEnumKey =
+	(typeof userEventPayloadGitProviderEnum)[keyof typeof userEventPayloadGitProviderEnum];
+
+export const userEventPayloadCreateDeploymentsEnum = {
+	disabled: "disabled",
+	enabled: "enabled",
+} as const;
+
+export type UserEventPayloadCreateDeploymentsEnumKey =
+	(typeof userEventPayloadCreateDeploymentsEnum)[keyof typeof userEventPayloadCreateDeploymentsEnum];
+
+export const userEventPayloadProjectsRoleEnum = {
+	ADMIN: "ADMIN",
+	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
+	PROJECT_GUEST: "PROJECT_GUEST",
+	PROJECT_VIEWER: "PROJECT_VIEWER",
+} as const;
+
+export type UserEventPayloadProjectsRoleEnumKey =
+	(typeof userEventPayloadProjectsRoleEnum)[keyof typeof userEventPayloadProjectsRoleEnum];
+
+export const userEventPayloadOldPasswordProtectionDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldPasswordProtectionDeploymentTypeEnumKey =
+	(typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum];
+
+export const userEventPayloadOldPasswordProtection = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldPasswordProtectionKey =
+	(typeof userEventPayloadOldPasswordProtection)[keyof typeof userEventPayloadOldPasswordProtection];
+
+export const userEventPayloadPasswordProtectionDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadPasswordProtectionDeploymentTypeEnumKey =
+	(typeof userEventPayloadPasswordProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadPasswordProtectionDeploymentTypeEnum];
+
+export const userEventPayloadPasswordProtection = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadPasswordProtectionKey =
+	(typeof userEventPayloadPasswordProtection)[keyof typeof userEventPayloadPasswordProtection];
+
+export const userEventPayloadNextEnvId = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadNextEnvIdKey =
+	(typeof userEventPayloadNextEnvId)[keyof typeof userEventPayloadNextEnvId];
+
+export const userEventPayloadPreviousEnvId = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadPreviousEnvIdKey =
+	(typeof userEventPayloadPreviousEnvId)[keyof typeof userEventPayloadPreviousEnvId];
+
+export const userEventPayloadConsentEnum = {
+	granted: "granted",
+	refused: "refused",
+} as const;
+
+export type UserEventPayloadConsentEnumKey =
+	(typeof userEventPayloadConsentEnum)[keyof typeof userEventPayloadConsentEnum];
+
+export const userEventPayloadNextIssuerModeEnum = {
+	global: "global",
+	team: "team",
+} as const;
+
+export type UserEventPayloadNextIssuerModeEnumKey =
+	(typeof userEventPayloadNextIssuerModeEnum)[keyof typeof userEventPayloadNextIssuerModeEnum];
+
+export const userEventPayloadPreviousIssuerModeEnum = {
+	global: "global",
+	team: "team",
+} as const;
+
+export type UserEventPayloadPreviousIssuerModeEnumKey =
+	(typeof userEventPayloadPreviousIssuerModeEnum)[keyof typeof userEventPayloadPreviousIssuerModeEnum];
+
+export const userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey =
+	(typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum)[keyof typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum];
+
+export const userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnumKey =
+	(typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum)[keyof typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum];
+
+export const userEventPayloadOldSsoProtectionDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldSsoProtectionDeploymentTypeEnumKey =
+	(typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum];
+
+export const userEventPayloadOldSsoProtection = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadOldSsoProtectionKey =
+	(typeof userEventPayloadOldSsoProtection)[keyof typeof userEventPayloadOldSsoProtection];
+
+export const userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey =
+	(typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum)[keyof typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum];
+
+export const userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnumKey =
+	(typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum)[keyof typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum];
+
+export const userEventPayloadSsoProtectionDeploymentTypeEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadSsoProtectionDeploymentTypeEnumKey =
+	(typeof userEventPayloadSsoProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadSsoProtectionDeploymentTypeEnum];
+
+export const userEventPayloadSsoProtection = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+} as const;
+
+export type UserEventPayloadSsoProtectionKey =
+	(typeof userEventPayloadSsoProtection)[keyof typeof userEventPayloadSsoProtection];
+
+export const userEventPayloadOldTrustedIpsEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+	production: "production",
+} as const;
+
+export type UserEventPayloadOldTrustedIpsEnumKey =
+	(typeof userEventPayloadOldTrustedIpsEnum)[keyof typeof userEventPayloadOldTrustedIpsEnum];
+
+export const userEventPayloadTrustedIpsEnum = {
+	all: "all",
+	all_except_custom_domains: "all_except_custom_domains",
+	preview: "preview",
+	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+	production: "production",
+} as const;
+
+export type UserEventPayloadTrustedIpsEnumKey =
+	(typeof userEventPayloadTrustedIpsEnum)[keyof typeof userEventPayloadTrustedIpsEnum];
+
+export const userEventPayloadStoreTypeEnum = {
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadStoreTypeEnumKey =
+	(typeof userEventPayloadStoreTypeEnum)[keyof typeof userEventPayloadStoreTypeEnum];
+
+export const userEventPayloadAccessEnum = {
+	private: "private",
+	public: "public",
+} as const;
+
+export type UserEventPayloadAccessEnumKey =
+	(typeof userEventPayloadAccessEnum)[keyof typeof userEventPayloadAccessEnum];
+
+export const userEventPayloadTypeEnum5 = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadTypeEnum5Key =
+	(typeof userEventPayloadTypeEnum5)[keyof typeof userEventPayloadTypeEnum5];
+
+export const userEventPayloadAccessEnum2 = {
+	private: "private",
+	public: "public",
+} as const;
+
+export type UserEventPayloadAccessEnum2Key =
+	(typeof userEventPayloadAccessEnum2)[keyof typeof userEventPayloadAccessEnum2];
+
+export const userEventPayloadTypeEnum6 = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadTypeEnum6Key =
+	(typeof userEventPayloadTypeEnum6)[keyof typeof userEventPayloadTypeEnum6];
+
+export const userEventPayloadActorTypeEnum5 = {
+	admin: "admin",
+	user: "user",
+} as const;
+
+export type UserEventPayloadActorTypeEnum5Key =
+	(typeof userEventPayloadActorTypeEnum5)[keyof typeof userEventPayloadActorTypeEnum5];
+
+export const userEventPayloadNextEnum = {
+	basic: "basic",
+	elastic: "elastic",
+	enhanced: "enhanced",
+	standard: "standard",
+	turbo: "turbo",
+} as const;
+
+export type UserEventPayloadNextEnumKey =
+	(typeof userEventPayloadNextEnum)[keyof typeof userEventPayloadNextEnum];
+
+export const userEventPayloadPreviousEnum = {
+	basic: "basic",
+	elastic: "elastic",
+	enhanced: "enhanced",
+	standard: "standard",
+	turbo: "turbo",
+} as const;
+
+export type UserEventPayloadPreviousEnumKey =
+	(typeof userEventPayloadPreviousEnum)[keyof typeof userEventPayloadPreviousEnum];
+
+export const userEventPayloadReasonEnum2 = {
+	"basic-floor": "basic-floor",
+	"build-timeout-failure": "build-timeout-failure",
+	"enospc-failure": "enospc-failure",
+	"enterprise-floor": "enterprise-floor",
+	"high-peak-disk": "high-peak-disk",
+	"high-peak-memory": "high-peak-memory",
+	"long-build-duration": "long-build-duration",
+	"oom-failure": "oom-failure",
+	"plan-change": "plan-change",
+	"project-transfer": "project-transfer",
+	"short-build-duration": "short-build-duration",
+	"sustained-high-cpu": "sustained-high-cpu",
+} as const;
+
+export type UserEventPayloadReasonEnum2Key =
+	(typeof userEventPayloadReasonEnum2)[keyof typeof userEventPayloadReasonEnum2];
+
+export const roleEnum = {
+	BILLING: "BILLING",
+	CONTRIBUTOR: "CONTRIBUTOR",
+	DEVELOPER: "DEVELOPER",
+	MEMBER: "MEMBER",
+	OWNER: "OWNER",
+	SECURITY: "SECURITY",
+	VIEWER: "VIEWER",
+	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
+} as const;
+
+export type RoleEnumKey = (typeof roleEnum)[keyof typeof roleEnum];
+
+export const userEventPayloadEnvironmentEnum = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadEnvironmentEnumKey =
+	(typeof userEventPayloadEnvironmentEnum)[keyof typeof userEventPayloadEnvironmentEnum];
+
+export const userEventPayloadEnabledEnum = {
+	default: "default",
+	"default-force": "default-force",
+	off: "off",
+	"off-force": "off-force",
+	on: "on",
+	"on-force": "on-force",
+} as const;
+
+export type UserEventPayloadEnabledEnumKey =
+	(typeof userEventPayloadEnabledEnum)[keyof typeof userEventPayloadEnabledEnum];
+
+export const userEventPayloadEnvironmentEnum2 = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadEnvironmentEnum2Key =
+	(typeof userEventPayloadEnvironmentEnum2)[keyof typeof userEventPayloadEnvironmentEnum2];
+
+export const userEventPayloadNewPlanEnum = {
+	enterprise: "enterprise",
+	hobby: "hobby",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadNewPlanEnumKey =
+	(typeof userEventPayloadNewPlanEnum)[keyof typeof userEventPayloadNewPlanEnum];
+
+export const userEventPayloadPreviousPlanEnum = {
+	enterprise: "enterprise",
+	hobby: "hobby",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadPreviousPlanEnumKey =
+	(typeof userEventPayloadPreviousPlanEnum)[keyof typeof userEventPayloadPreviousPlanEnum];
+
+export const userEventPayloadRoleEnum = {
+	BILLING: "BILLING",
+	CONTRIBUTOR: "CONTRIBUTOR",
+	DEVELOPER: "DEVELOPER",
+	MEMBER: "MEMBER",
+	OWNER: "OWNER",
+	SECURITY: "SECURITY",
+	VIEWER: "VIEWER",
+	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
+} as const;
+
+export type UserEventPayloadRoleEnumKey =
+	(typeof userEventPayloadRoleEnum)[keyof typeof userEventPayloadRoleEnum];
+
+export const userEventPayloadSourceEnum = {
+	"account-update": "account-update",
+	bitbucket: "bitbucket",
+	dsync: "dsync",
+	feedback: "feedback",
+	github: "github",
+	gitlab: "gitlab",
+	import: "import",
+	link: "link",
+	mail: "mail",
+	"nsnb-auto-approve": "nsnb-auto-approve",
+	"nsnb-hobby-upgrade": "nsnb-hobby-upgrade",
+	"nsnb-invite": "nsnb-invite",
+	"nsnb-redeploy": "nsnb-redeploy",
+	"nsnb-redeploy-attribution-card": "nsnb-redeploy-attribution-card",
+	"nsnb-request-access": "nsnb-request-access",
+	"nsnb-viewer-upgrade": "nsnb-viewer-upgrade",
+	"org-admin-sync": "org-admin-sync",
+	"organization-teams": "organization-teams",
+	saml: "saml",
+	teams: "teams",
+} as const;
+
+export type UserEventPayloadSourceEnumKey =
+	(typeof userEventPayloadSourceEnum)[keyof typeof userEventPayloadSourceEnum];
+
+export const userEventPayloadPlanEnum = {
+	enterprise: "enterprise",
+	hobby: "hobby",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadPlanEnumKey =
+	(typeof userEventPayloadPlanEnum)[keyof typeof userEventPayloadPlanEnum];
+
+export const userEventPayloadPlanEnum2 = {
+	enterprise: "enterprise",
+	hobby: "hobby",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadPlanEnum2Key =
+	(typeof userEventPayloadPlanEnum2)[keyof typeof userEventPayloadPlanEnum2];
+
+export const userEventPayloadEnabledEnum2 = {
+	default: "default",
+	off: "off",
+	on: "on",
+} as const;
+
+export type UserEventPayloadEnabledEnum2Key =
+	(typeof userEventPayloadEnabledEnum2)[keyof typeof userEventPayloadEnabledEnum2];
+
+export const userEventPayloadScopeEnum2 = {
+	dashboard: "dashboard",
+	"log-drains": "log-drains",
+} as const;
+
+export type UserEventPayloadScopeEnum2Key =
+	(typeof userEventPayloadScopeEnum2)[keyof typeof userEventPayloadScopeEnum2];
+
+export const userEventPayloadSamplingEnvEnum = {
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UserEventPayloadSamplingEnvEnumKey =
+	(typeof userEventPayloadSamplingEnvEnum)[keyof typeof userEventPayloadSamplingEnvEnum];
+
+export const userEventPayloadActorTypeEnum10 = {
+	admin: "admin",
+	user: "user",
+} as const;
+
+export type UserEventPayloadActorTypeEnum10Key =
+	(typeof userEventPayloadActorTypeEnum10)[keyof typeof userEventPayloadActorTypeEnum10];
+
+export const userEventPayloadDecisionBasisEnum = {
+	gmail: "gmail",
+	none: "none",
+	"workspace-mx": "workspace-mx",
+} as const;
+
+export type UserEventPayloadDecisionBasisEnumKey =
+	(typeof userEventPayloadDecisionBasisEnum)[keyof typeof userEventPayloadDecisionBasisEnum];
+
+export const userEventPayloadDecisionMxOutcomeEnum = {
+	google: "google",
+	"lookup-error": "lookup-error",
+	"non-google": "non-google",
+	"not-checked": "not-checked",
+} as const;
+
+export type UserEventPayloadDecisionMxOutcomeEnumKey =
+	(typeof userEventPayloadDecisionMxOutcomeEnum)[keyof typeof userEventPayloadDecisionMxOutcomeEnum];
+
+export const userEventPayloadOutcomeEnum = {
+	"account-matched": "account-matched",
+	"linking-required": "linking-required",
+} as const;
+
+export type UserEventPayloadOutcomeEnumKey =
+	(typeof userEventPayloadOutcomeEnum)[keyof typeof userEventPayloadOutcomeEnum];
+
+export const userEventPayloadCadenceEnum = {
+	monthly: "monthly",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadCadenceEnumKey =
+	(typeof userEventPayloadCadenceEnum)[keyof typeof userEventPayloadCadenceEnum];
+
+export const userEventPayloadScopeEnum3 = {
+	all: "all",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadScopeEnum3Key =
+	(typeof userEventPayloadScopeEnum3)[keyof typeof userEventPayloadScopeEnum3];
+
+export const userEventPayloadScopeEnum4 = {
+	organization: "organization",
+	team: "team",
+} as const;
+
+export type UserEventPayloadScopeEnum4Key =
+	(typeof userEventPayloadScopeEnum4)[keyof typeof userEventPayloadScopeEnum4];
+
+export const userEventPayloadFailureStageEnum = {
+	authorization: "authorization",
+	push: "push",
+	unexpected: "unexpected",
+	unknown: "unknown",
+	validation: "validation",
+} as const;
+
+export type UserEventPayloadFailureStageEnumKey =
+	(typeof userEventPayloadFailureStageEnum)[keyof typeof userEventPayloadFailureStageEnum];
+
+export const userEventPayloadOutcomeEnum2 = {
+	failure: "failure",
+	success: "success",
+} as const;
+
+export type UserEventPayloadOutcomeEnum2Key =
+	(typeof userEventPayloadOutcomeEnum2)[keyof typeof userEventPayloadOutcomeEnum2];
+
+export const userEventPayloadProviderEnum10 = {
+	bitbucket: "bitbucket",
+	"cursor-origin": "cursor-origin",
+	github: "github",
+	gitlab: "gitlab",
+} as const;
+
+export type UserEventPayloadProviderEnum10Key =
+	(typeof userEventPayloadProviderEnum10)[keyof typeof userEventPayloadProviderEnum10];
+
+export const userEventPayloadVisibilityEnum2 = {
+	private: "private",
+	team: "team",
+} as const;
+
+export type UserEventPayloadVisibilityEnum2Key =
+	(typeof userEventPayloadVisibilityEnum2)[keyof typeof userEventPayloadVisibilityEnum2];
+
+export const userEventPayloadMemberKindEnum = {
+	"iam-access-group": "iam-access-group",
+	project: "project",
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadMemberKindEnumKey =
+	(typeof userEventPayloadMemberKindEnum)[keyof typeof userEventPayloadMemberKindEnum];
+
+export const userEventPayloadBudgetRefreshPeriodEnum = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadBudgetRefreshPeriodEnumKey =
+	(typeof userEventPayloadBudgetRefreshPeriodEnum)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum];
+
+export const userEventPayloadBudgetRefreshPeriodEnum2 = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadBudgetRefreshPeriodEnum2Key =
+	(typeof userEventPayloadBudgetRefreshPeriodEnum2)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum2];
+
+export const userEventPayloadChangeEnum = {
+	disable: "disable",
+	enable: "enable",
+	remove: "remove",
+	set: "set",
+} as const;
+
+export type UserEventPayloadChangeEnumKey =
+	(typeof userEventPayloadChangeEnum)[keyof typeof userEventPayloadChangeEnum];
+
+export const userEventPayloadPreviousBudgetRefreshPeriodEnum = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadPreviousBudgetRefreshPeriodEnumKey =
+	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum];
+
+export const userEventPayloadChangeEnum2 = {
+	disable: "disable",
+	"disable-commitment": "disable-commitment",
+	enable: "enable",
+	"enable-commitment": "enable-commitment",
+	update: "update",
+	"update-commitment": "update-commitment",
+} as const;
+
+export type UserEventPayloadChangeEnum2Key =
+	(typeof userEventPayloadChangeEnum2)[keyof typeof userEventPayloadChangeEnum2];
+
+export const userEventPayloadBudgetRefreshPeriodEnum3 = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadBudgetRefreshPeriodEnum3Key =
+	(typeof userEventPayloadBudgetRefreshPeriodEnum3)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum3];
+
+export const userEventPayloadBudgetAppliesToEnum = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadBudgetAppliesToEnumKey =
+	(typeof userEventPayloadBudgetAppliesToEnum)[keyof typeof userEventPayloadBudgetAppliesToEnum];
+
+export const userEventPayloadChangeEnum3 = {
+	disable: "disable",
+	enable: "enable",
+	remove: "remove",
+	set: "set",
+} as const;
+
+export type UserEventPayloadChangeEnum3Key =
+	(typeof userEventPayloadChangeEnum3)[keyof typeof userEventPayloadChangeEnum3];
+
+export const userEventPayloadPreviousBudgetRefreshPeriodEnum2 = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadPreviousBudgetRefreshPeriodEnum2Key =
+	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum2)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum2];
+
+export const userEventPayloadPreviousBudgetAppliesToEnum = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadPreviousBudgetAppliesToEnumKey =
+	(typeof userEventPayloadPreviousBudgetAppliesToEnum)[keyof typeof userEventPayloadPreviousBudgetAppliesToEnum];
+
+export const userEventPayloadScopeTypeEnum = {
+	"api-key": "api-key",
+	app: "app",
+	project: "project",
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadScopeTypeEnumKey =
+	(typeof userEventPayloadScopeTypeEnum)[keyof typeof userEventPayloadScopeTypeEnum];
+
+export const userEventPayloadModeEnum = {
+	enforce: "enforce",
+	shadow: "shadow",
+} as const;
+
+export type UserEventPayloadModeEnumKey =
+	(typeof userEventPayloadModeEnum)[keyof typeof userEventPayloadModeEnum];
+
+export const userEventPayloadFailureModeEnum = {
+	closed: "closed",
+	open: "open",
+} as const;
+
+export type UserEventPayloadFailureModeEnumKey =
+	(typeof userEventPayloadFailureModeEnum)[keyof typeof userEventPayloadFailureModeEnum];
+
+export const userEventPayloadModeEnum2 = {
+	enforce: "enforce",
+	shadow: "shadow",
+} as const;
+
+export type UserEventPayloadModeEnum2Key =
+	(typeof userEventPayloadModeEnum2)[keyof typeof userEventPayloadModeEnum2];
+
+export const userEventPayloadChangedFieldsEnum = {
+	description: "description",
+	enabled: "enabled",
+	reason: "reason",
+	rewriteModel: "rewriteModel",
+} as const;
+
+export type UserEventPayloadChangedFieldsEnumKey =
+	(typeof userEventPayloadChangedFieldsEnum)[keyof typeof userEventPayloadChangedFieldsEnum];
+
+export const userEventPayloadBudgetRefreshPeriodEnum4 = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadBudgetRefreshPeriodEnum4Key =
+	(typeof userEventPayloadBudgetRefreshPeriodEnum4)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum4];
+
+export const userEventPayloadChangeEnum4 = {
+	disable: "disable",
+	enable: "enable",
+	remove: "remove",
+	set: "set",
+} as const;
+
+export type UserEventPayloadChangeEnum4Key =
+	(typeof userEventPayloadChangeEnum4)[keyof typeof userEventPayloadChangeEnum4];
+
+export const userEventPayloadPreviousBudgetRefreshPeriodEnum3 = {
+	daily: "daily",
+	monthly: "monthly",
+	none: "none",
+	weekly: "weekly",
+} as const;
+
+export type UserEventPayloadPreviousBudgetRefreshPeriodEnum3Key =
+	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum3)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum3];
+
+export const userEventPayloadScopeTypeEnum2 = {
+	app: "app",
+	project: "project",
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadScopeTypeEnum2Key =
+	(typeof userEventPayloadScopeTypeEnum2)[keyof typeof userEventPayloadScopeTypeEnum2];
+
+export const userEventPayloadRetentionCeilingModeEnum = {
+	days: "days",
+	"until-requested": "until-requested",
+} as const;
+
+export type UserEventPayloadRetentionCeilingModeEnumKey =
+	(typeof userEventPayloadRetentionCeilingModeEnum)[keyof typeof userEventPayloadRetentionCeilingModeEnum];
+
+export const userEventPayloadRetentionDefaultModeEnum = {
+	days: "days",
+	"until-requested": "until-requested",
+} as const;
+
+export type UserEventPayloadRetentionDefaultModeEnumKey =
+	(typeof userEventPayloadRetentionDefaultModeEnum)[keyof typeof userEventPayloadRetentionDefaultModeEnum];
+
+export const userEventPayloadChangedFieldsEnum2 = {
+	allowFallbackFromFast: "allowFallbackFromFast",
+	baseUrl: "baseUrl",
+	byokCredentialIds: "byokCredentialIds",
+	caching: "caching",
+	description: "description",
+	disallowPromptTraining: "disallowPromptTraining",
+	displayName: "displayName",
+	has: "has",
+	hipaaCompliant: "hipaaCompliant",
+	inferenceRegion: "inferenceRegion",
+	modelSlug: "modelSlug",
+	models: "models",
+	observabilityTags: "observabilityTags",
+	providerOnly: "providerOnly",
+	providerOptions: "providerOptions",
+	providerOrder: "providerOrder",
+	providerTimeouts: "providerTimeouts",
+	selector: "selector",
+	selectorOptions: "selectorOptions",
+	serviceTier: "serviceTier",
+	sort: "sort",
+	speed: "speed",
+	status: "status",
+	visibility: "visibility",
+	zeroDataRetention: "zeroDataRetention",
+} as const;
+
+export type UserEventPayloadChangedFieldsEnum2Key =
+	(typeof userEventPayloadChangedFieldsEnum2)[keyof typeof userEventPayloadChangedFieldsEnum2];
+
+export const actionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnumKey = (typeof actionEnum)[keyof typeof actionEnum];
+
+export const userEventPayloadActionEnum10 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UserEventPayloadActionEnum10Key =
+	(typeof userEventPayloadActionEnum10)[keyof typeof userEventPayloadActionEnum10];
+
+export const userEventPayloadActionEnum11 = {
+	disable: "disable",
+	enable: "enable",
+} as const;
+
+export type UserEventPayloadActionEnum11Key =
+	(typeof userEventPayloadActionEnum11)[keyof typeof userEventPayloadActionEnum11];
+
+export const userEventPayloadFromAccountTypeEnum = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadFromAccountTypeEnumKey =
+	(typeof userEventPayloadFromAccountTypeEnum)[keyof typeof userEventPayloadFromAccountTypeEnum];
+
+export const userEventPayloadToAccountTypeEnum = {
+	team: "team",
+	user: "user",
+} as const;
+
+export type UserEventPayloadToAccountTypeEnumKey =
+	(typeof userEventPayloadToAccountTypeEnum)[keyof typeof userEventPayloadToAccountTypeEnum];
+
+export const userEventPayloadNextRoleEnum = {
+	ADMIN: "ADMIN",
+	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
+	PROJECT_GUEST: "PROJECT_GUEST",
+	PROJECT_VIEWER: "PROJECT_VIEWER",
+} as const;
+
+export type UserEventPayloadNextRoleEnumKey =
+	(typeof userEventPayloadNextRoleEnum)[keyof typeof userEventPayloadNextRoleEnum];
+
+export const userEventPayloadPreviousRoleEnum = {
+	ADMIN: "ADMIN",
+	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
+	PROJECT_GUEST: "PROJECT_GUEST",
+	PROJECT_VIEWER: "PROJECT_VIEWER",
+} as const;
+
+export type UserEventPayloadPreviousRoleEnumKey =
+	(typeof userEventPayloadPreviousRoleEnum)[keyof typeof userEventPayloadPreviousRoleEnum];
 
 export const userEventPayloadPermissionsEnum = {
 	"*": "*",
@@ -5208,451 +6790,102 @@ export const userEventPayloadPermissionsEnum2 = {
 export type UserEventPayloadPermissionsEnum2Key =
 	(typeof userEventPayloadPermissionsEnum2)[keyof typeof userEventPayloadPermissionsEnum2];
 
-export const userEventPayloadOldPasswordProtectionDeploymentTypeEnum = {
+export const userEventPayloadOldPasswordProtectionDeploymentTypeEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadOldPasswordProtectionDeploymentTypeEnumKey =
-	(typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum];
+export type UserEventPayloadOldPasswordProtectionDeploymentTypeEnum2Key =
+	(typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadPasswordProtectionDeploymentTypeEnum = {
+export const userEventPayloadPasswordProtectionDeploymentTypeEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadPasswordProtectionDeploymentTypeEnumKey =
-	(typeof userEventPayloadPasswordProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadPasswordProtectionDeploymentTypeEnum];
+export type UserEventPayloadPasswordProtectionDeploymentTypeEnum2Key =
+	(typeof userEventPayloadPasswordProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadPasswordProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum = {
+export const userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey =
-	(typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum)[keyof typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum];
+export type UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key =
+	(typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2)[keyof typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2];
 
-export const userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum = {
+export const userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnumKey =
-	(typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum)[keyof typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum];
+export type UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2Key =
+	(typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2)[keyof typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2];
 
-export const userEventPayloadOldSsoProtectionDeploymentTypeEnum = {
+export const userEventPayloadOldSsoProtectionDeploymentTypeEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadOldSsoProtectionDeploymentTypeEnumKey =
-	(typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum];
+export type UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key =
+	(typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadScopeEnum2 = {
+export const userEventPayloadScopeEnum12 = {
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadScopeEnum2Key =
-	(typeof userEventPayloadScopeEnum2)[keyof typeof userEventPayloadScopeEnum2];
+export type UserEventPayloadScopeEnum12Key =
+	(typeof userEventPayloadScopeEnum12)[keyof typeof userEventPayloadScopeEnum12];
 
-export const userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum = {
+export const userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey =
-	(typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum)[keyof typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum];
+export type UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key =
+	(typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2)[keyof typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2];
 
-export const userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum = {
+export const userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnumKey =
-	(typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum)[keyof typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum];
+export type UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2Key =
+	(typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2)[keyof typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2];
 
-export const userEventPayloadSsoProtectionDeploymentTypeEnum = {
+export const userEventPayloadSsoProtectionDeploymentTypeEnum2 = {
 	all: "all",
 	all_except_custom_domains: "all_except_custom_domains",
 	preview: "preview",
 	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
 } as const;
 
-export type UserEventPayloadSsoProtectionDeploymentTypeEnumKey =
-	(typeof userEventPayloadSsoProtectionDeploymentTypeEnum)[keyof typeof userEventPayloadSsoProtectionDeploymentTypeEnum];
+export type UserEventPayloadSsoProtectionDeploymentTypeEnum2Key =
+	(typeof userEventPayloadSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadSsoProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3 = {
-	EARLY_IGNORE_STEP: "EARLY_IGNORE_STEP",
-	IGNORE_STEP: "IGNORE_STEP",
-	NAMESPACE_PRUNED: "NAMESPACE_PRUNED",
-	UNAFFECTED_PROJECT: "UNAFFECTED_PROJECT",
-	UNVERIFIED_COMMIT: "UNVERIFIED_COMMIT",
-} as const;
-
-export type UserEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3Key =
-	(typeof userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3)[keyof typeof userEventPayloadDeploymentAllowListedReadyStateReasonInternalEnum3];
-
-export const userEventPayloadJobCommitVerificationEnum = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnumKey =
-	(typeof userEventPayloadJobCommitVerificationEnum)[keyof typeof userEventPayloadJobCommitVerificationEnum];
-
-export const userEventPayloadJobGitHashtagVercelEnum = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnumKey =
-	(typeof userEventPayloadJobGitHashtagVercelEnum)[keyof typeof userEventPayloadJobGitHashtagVercelEnum];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnumKey =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum];
-
-export const userEventPayloadJobCommitVerificationEnum2 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum2Key =
-	(typeof userEventPayloadJobCommitVerificationEnum2)[keyof typeof userEventPayloadJobCommitVerificationEnum2];
-
-export const userEventPayloadJobGitHashtagVercelEnum2 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum2Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum2)[keyof typeof userEventPayloadJobGitHashtagVercelEnum2];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum2 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum2Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum2)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum2];
-
-export const userEventPayloadJobProviderEnum3 = {
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-} as const;
-
-export type UserEventPayloadJobProviderEnum3Key =
-	(typeof userEventPayloadJobProviderEnum3)[keyof typeof userEventPayloadJobProviderEnum3];
-
-export const userEventPayloadJobCommitVerificationEnum3 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum3Key =
-	(typeof userEventPayloadJobCommitVerificationEnum3)[keyof typeof userEventPayloadJobCommitVerificationEnum3];
-
-export const userEventPayloadJobGitHashtagVercelEnum3 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum3Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum3)[keyof typeof userEventPayloadJobGitHashtagVercelEnum3];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum3 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum3Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum3)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum3];
-
-export const userEventPayloadJobProviderEnum4 = {
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-} as const;
-
-export type UserEventPayloadJobProviderEnum4Key =
-	(typeof userEventPayloadJobProviderEnum4)[keyof typeof userEventPayloadJobProviderEnum4];
-
-export const userEventPayloadJobProviderEnum5 = {
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-} as const;
-
-export type UserEventPayloadJobProviderEnum5Key =
-	(typeof userEventPayloadJobProviderEnum5)[keyof typeof userEventPayloadJobProviderEnum5];
-
-export const userEventPayloadJobCommitVerificationEnum4 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum4Key =
-	(typeof userEventPayloadJobCommitVerificationEnum4)[keyof typeof userEventPayloadJobCommitVerificationEnum4];
-
-export const userEventPayloadJobGitHashtagVercelEnum4 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum4Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum4)[keyof typeof userEventPayloadJobGitHashtagVercelEnum4];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum4 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum4Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum4)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum4];
-
-export const userEventPayloadJobCommitVerificationEnum5 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum5Key =
-	(typeof userEventPayloadJobCommitVerificationEnum5)[keyof typeof userEventPayloadJobCommitVerificationEnum5];
-
-export const userEventPayloadJobGitHashtagVercelEnum5 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum5Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum5)[keyof typeof userEventPayloadJobGitHashtagVercelEnum5];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum5 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum5Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum5)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum5];
-
-export const userEventPayloadJobCommitVerificationEnum6 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum6Key =
-	(typeof userEventPayloadJobCommitVerificationEnum6)[keyof typeof userEventPayloadJobCommitVerificationEnum6];
-
-export const userEventPayloadJobGitHashtagVercelEnum6 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum6Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum6)[keyof typeof userEventPayloadJobGitHashtagVercelEnum6];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum6 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum6Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum6)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum6];
-
-export const userEventPayloadJobCommitVerificationEnum7 = {
-	unknown: "unknown",
-	unverified: "unverified",
-	verified: "verified",
-} as const;
-
-export type UserEventPayloadJobCommitVerificationEnum7Key =
-	(typeof userEventPayloadJobCommitVerificationEnum7)[keyof typeof userEventPayloadJobCommitVerificationEnum7];
-
-export const userEventPayloadJobGitHashtagVercelEnum7 = {
-	"#VERCEL_BUILD_MACHINE=TURBO": "#VERCEL_BUILD_MACHINE=TURBO",
-	"#VERCEL_BUILD_PRIO_1": "#VERCEL_BUILD_PRIO_1",
-	"#VERCEL_BUILD_PRIO_10": "#VERCEL_BUILD_PRIO_10",
-	"#VERCEL_BUILD_PRIO_2": "#VERCEL_BUILD_PRIO_2",
-	"#VERCEL_BUILD_PRIO_3": "#VERCEL_BUILD_PRIO_3",
-	"#VERCEL_BUILD_PRIO_4": "#VERCEL_BUILD_PRIO_4",
-	"#VERCEL_BUILD_PRIO_5": "#VERCEL_BUILD_PRIO_5",
-	"#VERCEL_BUILD_PRIO_6": "#VERCEL_BUILD_PRIO_6",
-	"#VERCEL_BUILD_PRIO_7": "#VERCEL_BUILD_PRIO_7",
-	"#VERCEL_BUILD_PRIO_8": "#VERCEL_BUILD_PRIO_8",
-	"#VERCEL_BUILD_PRIO_9": "#VERCEL_BUILD_PRIO_9",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL",
-	"#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR": "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR",
-	"#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR": "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR",
-	"#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR": "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR",
-	"#VERCEL_SKIP": "#VERCEL_SKIP",
-	"#VERCEL_V0_MESSAGE": "#VERCEL_V0_MESSAGE",
-} as const;
-
-export type UserEventPayloadJobGitHashtagVercelEnum7Key =
-	(typeof userEventPayloadJobGitHashtagVercelEnum7)[keyof typeof userEventPayloadJobGitHashtagVercelEnum7];
-
-export const userEventPayloadJobNsnbSideEffectActionEnum7 = {
-	"auto-approved-member": "auto-approved-member",
-	"auto-approved-pending-invite": "auto-approved-pending-invite",
-} as const;
-
-export type UserEventPayloadJobNsnbSideEffectActionEnum7Key =
-	(typeof userEventPayloadJobNsnbSideEffectActionEnum7)[keyof typeof userEventPayloadJobNsnbSideEffectActionEnum7];
-
-export const userEventPayloadRuleNameEnum = {
-	deploymentSources: "deploymentSources",
-	gitSources: "gitSources",
-} as const;
-
-export type UserEventPayloadRuleNameEnumKey =
-	(typeof userEventPayloadRuleNameEnum)[keyof typeof userEventPayloadRuleNameEnum];
-
-export const userEventPayloadRuleProvenanceEnum = {
-	default: "default",
-	project: "project",
-	team: "team",
-} as const;
-
-export type UserEventPayloadRuleProvenanceEnumKey =
-	(typeof userEventPayloadRuleProvenanceEnum)[keyof typeof userEventPayloadRuleProvenanceEnum];
-
-export const userEventPayloadModeEnum2 = {
+export const userEventPayloadModeEnum4 = {
 	all: "all",
 	"email-domain": "email-domain",
 	none: "none",
 } as const;
 
-export type UserEventPayloadModeEnum2Key =
-	(typeof userEventPayloadModeEnum2)[keyof typeof userEventPayloadModeEnum2];
+export type UserEventPayloadModeEnum4Key =
+	(typeof userEventPayloadModeEnum4)[keyof typeof userEventPayloadModeEnum4];
 
 export const userEventPayloadPreviousModeEnum2 = {
 	all: "all",
@@ -5662,223 +6895,6 @@ export const userEventPayloadPreviousModeEnum2 = {
 
 export type UserEventPayloadPreviousModeEnum2Key =
 	(typeof userEventPayloadPreviousModeEnum2)[keyof typeof userEventPayloadPreviousModeEnum2];
-
-export const userEventPayloadActionEnum7 = {
-	add: "add",
-	delete: "delete",
-	update: "update",
-} as const;
-
-export type UserEventPayloadActionEnum7Key =
-	(typeof userEventPayloadActionEnum7)[keyof typeof userEventPayloadActionEnum7];
-
-export const userEventPayloadInitiatorEnum = {
-	system: "system",
-	user: "user",
-} as const;
-
-export type UserEventPayloadInitiatorEnumKey =
-	(typeof userEventPayloadInitiatorEnum)[keyof typeof userEventPayloadInitiatorEnum];
-
-export const userEventPayloadEchModeEnum = {
-	auto: "auto",
-	disabled: "disabled",
-	enabled: "enabled",
-} as const;
-
-export type UserEventPayloadEchModeEnumKey =
-	(typeof userEventPayloadEchModeEnum)[keyof typeof userEventPayloadEchModeEnum];
-
-export const userEventPayloadPreviousEchModeEnum = {
-	auto: "auto",
-	disabled: "disabled",
-	enabled: "enabled",
-} as const;
-
-export type UserEventPayloadPreviousEchModeEnumKey =
-	(typeof userEventPayloadPreviousEchModeEnum)[keyof typeof userEventPayloadPreviousEchModeEnum];
-
-export const userEventPayloadInitiatorEnum2 = {
-	system: "system",
-	user: "user",
-} as const;
-
-export type UserEventPayloadInitiatorEnum2Key =
-	(typeof userEventPayloadInitiatorEnum2)[keyof typeof userEventPayloadInitiatorEnum2];
-
-export const userEventPayloadUpdateDiffNewTargetEnum = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadUpdateDiffNewTargetEnumKey =
-	(typeof userEventPayloadUpdateDiffNewTargetEnum)[keyof typeof userEventPayloadUpdateDiffNewTargetEnum];
-
-export const userEventPayloadUpdateDiffOldTargetEnum = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadUpdateDiffOldTargetEnumKey =
-	(typeof userEventPayloadUpdateDiffOldTargetEnum)[keyof typeof userEventPayloadUpdateDiffOldTargetEnum];
-
-export const userEventPayloadVisibilityEnum = {
-	config: "config",
-	secret: "secret",
-} as const;
-
-export type UserEventPayloadVisibilityEnumKey =
-	(typeof userEventPayloadVisibilityEnum)[keyof typeof userEventPayloadVisibilityEnum];
-
-export const userEventPayloadTargetEnum = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadTargetEnumKey =
-	(typeof userEventPayloadTargetEnum)[keyof typeof userEventPayloadTargetEnum];
-
-export const userEventPayloadTypeEnum = {
-	encrypted: "encrypted",
-	plain: "plain",
-	sensitive: "sensitive",
-	system: "system",
-} as const;
-
-export type UserEventPayloadTypeEnumKey =
-	(typeof userEventPayloadTypeEnum)[keyof typeof userEventPayloadTypeEnum];
-
-export const userEventPayloadTargetEnum2 = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadTargetEnum2Key =
-	(typeof userEventPayloadTargetEnum2)[keyof typeof userEventPayloadTargetEnum2];
-
-export const userEventPayloadNewEnvVarTargetEnum = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadNewEnvVarTargetEnumKey =
-	(typeof userEventPayloadNewEnvVarTargetEnum)[keyof typeof userEventPayloadNewEnvVarTargetEnum];
-
-export const userEventPayloadNewEnvVarTypeEnum = {
-	encrypted: "encrypted",
-	plain: "plain",
-	sensitive: "sensitive",
-	system: "system",
-} as const;
-
-export type UserEventPayloadNewEnvVarTypeEnumKey =
-	(typeof userEventPayloadNewEnvVarTypeEnum)[keyof typeof userEventPayloadNewEnvVarTypeEnum];
-
-export const userEventPayloadOldEnvVarTargetEnum = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadOldEnvVarTargetEnumKey =
-	(typeof userEventPayloadOldEnvVarTargetEnum)[keyof typeof userEventPayloadOldEnvVarTargetEnum];
-
-export const userEventPayloadOldEnvVarTypeEnum = {
-	encrypted: "encrypted",
-	plain: "plain",
-	sensitive: "sensitive",
-	system: "system",
-} as const;
-
-export type UserEventPayloadOldEnvVarTypeEnumKey =
-	(typeof userEventPayloadOldEnvVarTypeEnum)[keyof typeof userEventPayloadOldEnvVarTypeEnum];
-
-export const userEventPayloadUpdateDiffNewTargetEnum2 = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadUpdateDiffNewTargetEnum2Key =
-	(typeof userEventPayloadUpdateDiffNewTargetEnum2)[keyof typeof userEventPayloadUpdateDiffNewTargetEnum2];
-
-export const userEventPayloadUpdateDiffOldTargetEnum2 = {
-	development: "development",
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadUpdateDiffOldTargetEnum2Key =
-	(typeof userEventPayloadUpdateDiffOldTargetEnum2)[keyof typeof userEventPayloadUpdateDiffOldTargetEnum2];
-
-export const userEventPayloadSourceEnum = {
-	create: "create",
-	enable: "enable",
-	upgrade: "upgrade",
-} as const;
-
-export type UserEventPayloadSourceEnumKey =
-	(typeof userEventPayloadSourceEnum)[keyof typeof userEventPayloadSourceEnum];
-
-export const userEventPayloadFailureStageEnum = {
-	authorization: "authorization",
-	push: "push",
-	unexpected: "unexpected",
-	unknown: "unknown",
-	validation: "validation",
-} as const;
-
-export type UserEventPayloadFailureStageEnumKey =
-	(typeof userEventPayloadFailureStageEnum)[keyof typeof userEventPayloadFailureStageEnum];
-
-export const userEventPayloadOutcomeEnum = {
-	failure: "failure",
-	success: "success",
-} as const;
-
-export type UserEventPayloadOutcomeEnumKey =
-	(typeof userEventPayloadOutcomeEnum)[keyof typeof userEventPayloadOutcomeEnum];
-
-export const userEventPayloadProviderEnum8 = {
-	bitbucket: "bitbucket",
-	"cursor-origin": "cursor-origin",
-	github: "github",
-	gitlab: "gitlab",
-} as const;
-
-export type UserEventPayloadProviderEnum8Key =
-	(typeof userEventPayloadProviderEnum8)[keyof typeof userEventPayloadProviderEnum8];
-
-export const userEventPayloadFromAccountTypeEnum = {
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadFromAccountTypeEnumKey =
-	(typeof userEventPayloadFromAccountTypeEnum)[keyof typeof userEventPayloadFromAccountTypeEnum];
-
-export const userEventPayloadToAccountTypeEnum = {
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadToAccountTypeEnumKey =
-	(typeof userEventPayloadToAccountTypeEnum)[keyof typeof userEventPayloadToAccountTypeEnum];
-
-export const userEventPayloadQueryTypeEnum = {
-	"data-edit": "data-edit",
-	"data-view": "data-view",
-	schema: "schema",
-	user: "user",
-} as const;
-
-export type UserEventPayloadQueryTypeEnumKey =
-	(typeof userEventPayloadQueryTypeEnum)[keyof typeof userEventPayloadQueryTypeEnum];
 
 export const userEventPayloadFactorsOriginEnum = {
 	apple: "apple",
@@ -5931,7 +6947,7 @@ export const userEventPayloadFactorsOriginEnum3 = {
 export type UserEventPayloadFactorsOriginEnum3Key =
 	(typeof userEventPayloadFactorsOriginEnum3)[keyof typeof userEventPayloadFactorsOriginEnum3];
 
-export const userEventPayloadProviderEnum9 = {
+export const userEventPayloadProviderEnum11 = {
 	apple: "apple",
 	bitbucket: "bitbucket",
 	chatgpt: "chatgpt",
@@ -5944,273 +6960,77 @@ export const userEventPayloadProviderEnum9 = {
 	saml: "saml",
 } as const;
 
-export type UserEventPayloadProviderEnum9Key =
-	(typeof userEventPayloadProviderEnum9)[keyof typeof userEventPayloadProviderEnum9];
+export type UserEventPayloadProviderEnum11Key =
+	(typeof userEventPayloadProviderEnum11)[keyof typeof userEventPayloadProviderEnum11];
 
-export const userEventPayloadProviderEnum10 = {
-	apple: "apple",
-	bitbucket: "bitbucket",
-	chatgpt: "chatgpt",
-	claude: "claude",
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-	gitlab: "gitlab",
-	google: "google",
-	saml: "saml",
+export const userEventPayloadNextTeamRolesEnum = {
+	BILLING: "BILLING",
+	CONTRIBUTOR: "CONTRIBUTOR",
+	DEVELOPER: "DEVELOPER",
+	MEMBER: "MEMBER",
+	OWNER: "OWNER",
+	SECURITY: "SECURITY",
+	VIEWER: "VIEWER",
+	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
 } as const;
 
-export type UserEventPayloadProviderEnum10Key =
-	(typeof userEventPayloadProviderEnum10)[keyof typeof userEventPayloadProviderEnum10];
+export type UserEventPayloadNextTeamRolesEnumKey =
+	(typeof userEventPayloadNextTeamRolesEnum)[keyof typeof userEventPayloadNextTeamRolesEnum];
 
-export const userEventPayloadNextEnforcementScopeEnum = {
-	all: "all",
-	preview: "preview",
+export const userEventPayloadTriggerEnum = {
+	directory_sync_updated: "directory_sync_updated",
+	domain_deleted: "domain_deleted",
+	domain_verified: "domain_verified",
+	organization_deleted: "organization_deleted",
+	saml_updated: "saml_updated",
+	team_attached: "team_attached",
+	team_participation_updated: "team_participation_updated",
+	team_removed: "team_removed",
+	toggle: "toggle",
 } as const;
 
-export type UserEventPayloadNextEnforcementScopeEnumKey =
-	(typeof userEventPayloadNextEnforcementScopeEnum)[keyof typeof userEventPayloadNextEnforcementScopeEnum];
+export type UserEventPayloadTriggerEnumKey =
+	(typeof userEventPayloadTriggerEnum)[keyof typeof userEventPayloadTriggerEnum];
 
-export const userEventPayloadNextNewResourceBlockingPolicyEnum = {
-	allow: "allow",
-	block: "block",
+export const userEventPayloadBillingPlanEnum = {
+	enterprise: "enterprise",
+	platform: "platform",
 } as const;
 
-export type UserEventPayloadNextNewResourceBlockingPolicyEnumKey =
-	(typeof userEventPayloadNextNewResourceBlockingPolicyEnum)[keyof typeof userEventPayloadNextNewResourceBlockingPolicyEnum];
+export type UserEventPayloadBillingPlanEnumKey =
+	(typeof userEventPayloadBillingPlanEnum)[keyof typeof userEventPayloadBillingPlanEnum];
 
-export const userEventPayloadPreviousEnforcementScopeEnum = {
-	all: "all",
-	preview: "preview",
+export const userEventPayloadNextDsyncModeEnum = {
+	organization: "organization",
+	team: "team",
 } as const;
 
-export type UserEventPayloadPreviousEnforcementScopeEnumKey =
-	(typeof userEventPayloadPreviousEnforcementScopeEnum)[keyof typeof userEventPayloadPreviousEnforcementScopeEnum];
+export type UserEventPayloadNextDsyncModeEnumKey =
+	(typeof userEventPayloadNextDsyncModeEnum)[keyof typeof userEventPayloadNextDsyncModeEnum];
 
-export const userEventPayloadPreviousNewResourceBlockingPolicyEnum = {
-	allow: "allow",
-	block: "block",
+export const userEventPayloadPreviousDsyncModeEnum = {
+	organization: "organization",
+	team: "team",
 } as const;
 
-export type UserEventPayloadPreviousNewResourceBlockingPolicyEnumKey =
-	(typeof userEventPayloadPreviousNewResourceBlockingPolicyEnum)[keyof typeof userEventPayloadPreviousNewResourceBlockingPolicyEnum];
+export type UserEventPayloadPreviousDsyncModeEnumKey =
+	(typeof userEventPayloadPreviousDsyncModeEnum)[keyof typeof userEventPayloadPreviousDsyncModeEnum];
 
-export const userEventPayloadApprovalScopeEnum = {
-	all: "all",
-	preview: "preview",
+export const userEventPayloadModeEnum5 = {
+	organization: "organization",
+	team: "team",
 } as const;
 
-export type UserEventPayloadApprovalScopeEnumKey =
-	(typeof userEventPayloadApprovalScopeEnum)[keyof typeof userEventPayloadApprovalScopeEnum];
+export type UserEventPayloadModeEnum5Key =
+	(typeof userEventPayloadModeEnum5)[keyof typeof userEventPayloadModeEnum5];
 
-export const userEventPayloadKindEnum = {
-	connectSrc: "connectSrc",
-	script: "script",
+export const userEventPayloadPreviousModeEnum3 = {
+	organization: "organization",
+	team: "team",
 } as const;
 
-export type UserEventPayloadKindEnumKey =
-	(typeof userEventPayloadKindEnum)[keyof typeof userEventPayloadKindEnum];
-
-export const userEventPayloadKindEnum2 = {
-	connectSrc: "connectSrc",
-	script: "script",
-} as const;
-
-export type UserEventPayloadKindEnum2Key =
-	(typeof userEventPayloadKindEnum2)[keyof typeof userEventPayloadKindEnum2];
-
-export const userEventPayloadNextPassportDeploymentTypeEnum = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadNextPassportDeploymentTypeEnumKey =
-	(typeof userEventPayloadNextPassportDeploymentTypeEnum)[keyof typeof userEventPayloadNextPassportDeploymentTypeEnum];
-
-export const userEventPayloadPreviousPassportDeploymentTypeEnum = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadPreviousPassportDeploymentTypeEnumKey =
-	(typeof userEventPayloadPreviousPassportDeploymentTypeEnum)[keyof typeof userEventPayloadPreviousPassportDeploymentTypeEnum];
-
-export const userEventPayloadNextPassportDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadNextPassportDeploymentTypeEnum2Key =
-	(typeof userEventPayloadNextPassportDeploymentTypeEnum2)[keyof typeof userEventPayloadNextPassportDeploymentTypeEnum2];
-
-export const userEventPayloadPreviousPassportDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadPreviousPassportDeploymentTypeEnum2Key =
-	(typeof userEventPayloadPreviousPassportDeploymentTypeEnum2)[keyof typeof userEventPayloadPreviousPassportDeploymentTypeEnum2];
-
-export const userEventPayloadActionEnum8 = {
-	disabled: "disabled",
-	enabled: "enabled",
-	regenerated: "regenerated",
-	updated: "updated",
-} as const;
-
-export type UserEventPayloadActionEnum8Key =
-	(typeof userEventPayloadActionEnum8)[keyof typeof userEventPayloadActionEnum8];
-
-export const userEventPayloadWidgetEnum = {
-	alert: "alert",
-	"analytics-online": "analytics-online",
-	"analytics-page-views": "analytics-page-views",
-	"analytics-visitors": "analytics-visitors",
-	"firewall-allowed": "firewall-allowed",
-	"firewall-denied": "firewall-denied",
-	"observability-alert": "observability-alert",
-	"observability-edge-requests": "observability-edge-requests",
-	"observability-error-rate": "observability-error-rate",
-	"observability-function-invocations": "observability-function-invocations",
-	online: "online",
-	res: "res",
-	shortcut: "shortcut",
-	"speed-insights-cls": "speed-insights-cls",
-	"speed-insights-lcp": "speed-insights-lcp",
-	"speed-insights-res": "speed-insights-res",
-} as const;
-
-export type UserEventPayloadWidgetEnumKey =
-	(typeof userEventPayloadWidgetEnum)[keyof typeof userEventPayloadWidgetEnum];
-
-export const userEventPayloadProjectNewConnectConfigurationsEnvId = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadProjectNewConnectConfigurationsEnvIdKey =
-	(typeof userEventPayloadProjectNewConnectConfigurationsEnvId)[keyof typeof userEventPayloadProjectNewConnectConfigurationsEnvId];
-
-export const userEventPayloadProjectOldConnectConfigurationsEnvId = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadProjectOldConnectConfigurationsEnvIdKey =
-	(typeof userEventPayloadProjectOldConnectConfigurationsEnvId)[keyof typeof userEventPayloadProjectOldConnectConfigurationsEnvId];
-
-export const userEventPayloadActionEnum9 = {
-	disabled: "disabled",
-	enabled: "enabled",
-} as const;
-
-export type UserEventPayloadActionEnum9Key =
-	(typeof userEventPayloadActionEnum9)[keyof typeof userEventPayloadActionEnum9];
-
-export const userEventPayloadBuildQueueConfigurationEnum = {
-	SKIP_NAMESPACE_QUEUE: "SKIP_NAMESPACE_QUEUE",
-	WAIT_FOR_NAMESPACE_QUEUE: "WAIT_FOR_NAMESPACE_QUEUE",
-} as const;
-
-export type UserEventPayloadBuildQueueConfigurationEnumKey =
-	(typeof userEventPayloadBuildQueueConfigurationEnum)[keyof typeof userEventPayloadBuildQueueConfigurationEnum];
-
-export const userEventPayloadOldBuildQueueConfigurationEnum = {
-	SKIP_NAMESPACE_QUEUE: "SKIP_NAMESPACE_QUEUE",
-	WAIT_FOR_NAMESPACE_QUEUE: "WAIT_FOR_NAMESPACE_QUEUE",
-} as const;
-
-export type UserEventPayloadOldBuildQueueConfigurationEnumKey =
-	(typeof userEventPayloadOldBuildQueueConfigurationEnum)[keyof typeof userEventPayloadOldBuildQueueConfigurationEnum];
-
-export const userEventPayloadNextBranchMatcherTypeEnum = {
-	endsWith: "endsWith",
-	equals: "equals",
-	startsWith: "startsWith",
-} as const;
-
-export type UserEventPayloadNextBranchMatcherTypeEnumKey =
-	(typeof userEventPayloadNextBranchMatcherTypeEnum)[keyof typeof userEventPayloadNextBranchMatcherTypeEnum];
-
-export const userEventPayloadPreviousBranchMatcherTypeEnum = {
-	endsWith: "endsWith",
-	equals: "equals",
-	startsWith: "startsWith",
-} as const;
-
-export type UserEventPayloadPreviousBranchMatcherTypeEnumKey =
-	(typeof userEventPayloadPreviousBranchMatcherTypeEnum)[keyof typeof userEventPayloadPreviousBranchMatcherTypeEnum];
-
-export const userEventPayloadNextGitProviderEnum = {
-	bitbucket: "bitbucket",
-	"cursor-origin": "cursor-origin",
-	entire: "entire",
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-	gitlab: "gitlab",
-	v0: "v0",
-	vercel: "vercel",
-} as const;
-
-export type UserEventPayloadNextGitProviderEnumKey =
-	(typeof userEventPayloadNextGitProviderEnum)[keyof typeof userEventPayloadNextGitProviderEnum];
-
-export const userEventPayloadPreviousGitProviderEnum = {
-	bitbucket: "bitbucket",
-	"cursor-origin": "cursor-origin",
-	entire: "entire",
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-	gitlab: "gitlab",
-	v0: "v0",
-	vercel: "vercel",
-} as const;
-
-export type UserEventPayloadPreviousGitProviderEnumKey =
-	(typeof userEventPayloadPreviousGitProviderEnum)[keyof typeof userEventPayloadPreviousGitProviderEnum];
-
-export const userEventPayloadGitProviderEnum = {
-	bitbucket: "bitbucket",
-	"cursor-origin": "cursor-origin",
-	entire: "entire",
-	github: "github",
-	"github-custom-host": "github-custom-host",
-	"github-limited": "github-limited",
-	gitlab: "gitlab",
-	v0: "v0",
-	vercel: "vercel",
-} as const;
-
-export type UserEventPayloadGitProviderEnumKey =
-	(typeof userEventPayloadGitProviderEnum)[keyof typeof userEventPayloadGitProviderEnum];
-
-export const userEventPayloadCreateDeploymentsEnum = {
-	disabled: "disabled",
-	enabled: "enabled",
-} as const;
-
-export type UserEventPayloadCreateDeploymentsEnumKey =
-	(typeof userEventPayloadCreateDeploymentsEnum)[keyof typeof userEventPayloadCreateDeploymentsEnum];
-
-export const userEventPayloadProjectsRoleEnum = {
-	ADMIN: "ADMIN",
-	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
-	PROJECT_GUEST: "PROJECT_GUEST",
-	PROJECT_VIEWER: "PROJECT_VIEWER",
-} as const;
-
-export type UserEventPayloadProjectsRoleEnumKey =
-	(typeof userEventPayloadProjectsRoleEnum)[keyof typeof userEventPayloadProjectsRoleEnum];
+export type UserEventPayloadPreviousModeEnum3Key =
+	(typeof userEventPayloadPreviousModeEnum3)[keyof typeof userEventPayloadPreviousModeEnum3];
 
 export const userEventPayloadProjectMembershipRoleEnum = {
 	ADMIN: "ADMIN",
@@ -6262,195 +7082,45 @@ export const userEventPayloadProjectMembershipPreviousRoleEnum = {
 export type UserEventPayloadProjectMembershipPreviousRoleEnumKey =
 	(typeof userEventPayloadProjectMembershipPreviousRoleEnum)[keyof typeof userEventPayloadProjectMembershipPreviousRoleEnum];
 
-export const userEventPayloadOldPasswordProtectionDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+export const userEventPayloadDeliveryModeEnum = {
+	directed: "directed",
+	link: "link",
 } as const;
 
-export type UserEventPayloadOldPasswordProtectionDeploymentTypeEnum2Key =
-	(typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadOldPasswordProtectionDeploymentTypeEnum2];
+export type UserEventPayloadDeliveryModeEnumKey =
+	(typeof userEventPayloadDeliveryModeEnum)[keyof typeof userEventPayloadDeliveryModeEnum];
 
-export const userEventPayloadOldPasswordProtection = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+export const userEventPayloadDeliveryModeEnum2 = {
+	directed: "directed",
+	link: "link",
 } as const;
 
-export type UserEventPayloadOldPasswordProtectionKey =
-	(typeof userEventPayloadOldPasswordProtection)[keyof typeof userEventPayloadOldPasswordProtection];
+export type UserEventPayloadDeliveryModeEnum2Key =
+	(typeof userEventPayloadDeliveryModeEnum2)[keyof typeof userEventPayloadDeliveryModeEnum2];
 
-export const userEventPayloadPasswordProtectionDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+export const userEventPayloadDeliveryModeEnum3 = {
+	directed: "directed",
+	link: "link",
 } as const;
 
-export type UserEventPayloadPasswordProtectionDeploymentTypeEnum2Key =
-	(typeof userEventPayloadPasswordProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadPasswordProtectionDeploymentTypeEnum2];
+export type UserEventPayloadDeliveryModeEnum3Key =
+	(typeof userEventPayloadDeliveryModeEnum3)[keyof typeof userEventPayloadDeliveryModeEnum3];
 
-export const userEventPayloadPasswordProtection = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
+export const userEventPayloadToEnum = {
+	previous: "previous",
+	vercel: "vercel",
 } as const;
 
-export type UserEventPayloadPasswordProtectionKey =
-	(typeof userEventPayloadPasswordProtection)[keyof typeof userEventPayloadPasswordProtection];
+export type UserEventPayloadToEnumKey =
+	(typeof userEventPayloadToEnum)[keyof typeof userEventPayloadToEnum];
 
-export const userEventPayloadNextEnvId = {
-	preview: "preview",
-	production: "production",
+export const userEventPayloadToEnum2 = {
+	previous: "previous",
+	vercel: "vercel",
 } as const;
 
-export type UserEventPayloadNextEnvIdKey =
-	(typeof userEventPayloadNextEnvId)[keyof typeof userEventPayloadNextEnvId];
-
-export const userEventPayloadPreviousEnvId = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadPreviousEnvIdKey =
-	(typeof userEventPayloadPreviousEnvId)[keyof typeof userEventPayloadPreviousEnvId];
-
-export const userEventPayloadConsentEnum = {
-	granted: "granted",
-	refused: "refused",
-} as const;
-
-export type UserEventPayloadConsentEnumKey =
-	(typeof userEventPayloadConsentEnum)[keyof typeof userEventPayloadConsentEnum];
-
-export const userEventPayloadNextIssuerModeEnum = {
-	global: "global",
-	team: "team",
-} as const;
-
-export type UserEventPayloadNextIssuerModeEnumKey =
-	(typeof userEventPayloadNextIssuerModeEnum)[keyof typeof userEventPayloadNextIssuerModeEnum];
-
-export const userEventPayloadPreviousIssuerModeEnum = {
-	global: "global",
-	team: "team",
-} as const;
-
-export type UserEventPayloadPreviousIssuerModeEnumKey =
-	(typeof userEventPayloadPreviousIssuerModeEnum)[keyof typeof userEventPayloadPreviousIssuerModeEnum];
-
-export const userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key =
-	(typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2)[keyof typeof userEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2];
-
-export const userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2Key =
-	(typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2)[keyof typeof userEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2];
-
-export const userEventPayloadOldSsoProtectionDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key =
-	(typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2];
-
-export const userEventPayloadOldSsoProtection = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadOldSsoProtectionKey =
-	(typeof userEventPayloadOldSsoProtection)[keyof typeof userEventPayloadOldSsoProtection];
-
-export const userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key =
-	(typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2)[keyof typeof userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2];
-
-export const userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2Key =
-	(typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2)[keyof typeof userEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2];
-
-export const userEventPayloadSsoProtectionDeploymentTypeEnum2 = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadSsoProtectionDeploymentTypeEnum2Key =
-	(typeof userEventPayloadSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadSsoProtectionDeploymentTypeEnum2];
-
-export const userEventPayloadSsoProtection = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-} as const;
-
-export type UserEventPayloadSsoProtectionKey =
-	(typeof userEventPayloadSsoProtection)[keyof typeof userEventPayloadSsoProtection];
-
-export const userEventPayloadOldTrustedIpsEnum = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-	production: "production",
-} as const;
-
-export type UserEventPayloadOldTrustedIpsEnumKey =
-	(typeof userEventPayloadOldTrustedIpsEnum)[keyof typeof userEventPayloadOldTrustedIpsEnum];
-
-export const userEventPayloadTrustedIpsEnum = {
-	all: "all",
-	all_except_custom_domains: "all_except_custom_domains",
-	preview: "preview",
-	prod_deployment_urls_and_all_previews: "prod_deployment_urls_and_all_previews",
-	production: "production",
-} as const;
-
-export type UserEventPayloadTrustedIpsEnumKey =
-	(typeof userEventPayloadTrustedIpsEnum)[keyof typeof userEventPayloadTrustedIpsEnum];
-
-export const userEventPayloadProcessesEnum = {
-	preserve: "preserve",
-	stop: "stop",
-} as const;
-
-export type UserEventPayloadProcessesEnumKey =
-	(typeof userEventPayloadProcessesEnum)[keyof typeof userEventPayloadProcessesEnum];
+export type UserEventPayloadToEnum2Key =
+	(typeof userEventPayloadToEnum2)[keyof typeof userEventPayloadToEnum2];
 
 export const userEventPayloadFactorsOriginEnum4 = {
 	apple: "apple",
@@ -6468,257 +7138,31 @@ export const userEventPayloadFactorsOriginEnum4 = {
 export type UserEventPayloadFactorsOriginEnum4Key =
 	(typeof userEventPayloadFactorsOriginEnum4)[keyof typeof userEventPayloadFactorsOriginEnum4];
 
-export const userEventPayloadStoreTypeEnum = {
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadStoreTypeEnumKey =
-	(typeof userEventPayloadStoreTypeEnum)[keyof typeof userEventPayloadStoreTypeEnum];
-
-export const userEventPayloadAccessEnum = {
-	private: "private",
-	public: "public",
-} as const;
-
-export type UserEventPayloadAccessEnumKey =
-	(typeof userEventPayloadAccessEnum)[keyof typeof userEventPayloadAccessEnum];
-
-export const userEventPayloadTypeEnum5 = {
-	blob: "blob",
-	"edge-config": "edge-config",
-	integration: "integration",
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadTypeEnum5Key =
-	(typeof userEventPayloadTypeEnum5)[keyof typeof userEventPayloadTypeEnum5];
-
-export const userEventPayloadAccessEnum2 = {
-	private: "private",
-	public: "public",
-} as const;
-
-export type UserEventPayloadAccessEnum2Key =
-	(typeof userEventPayloadAccessEnum2)[keyof typeof userEventPayloadAccessEnum2];
-
-export const userEventPayloadTypeEnum6 = {
-	blob: "blob",
-	"edge-config": "edge-config",
-	integration: "integration",
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadTypeEnum6Key =
-	(typeof userEventPayloadTypeEnum6)[keyof typeof userEventPayloadTypeEnum6];
-
-export const userEventPayloadStoreTypeEnum2 = {
-	blob: "blob",
-	"edge-config": "edge-config",
-	integration: "integration",
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadStoreTypeEnum2Key =
-	(typeof userEventPayloadStoreTypeEnum2)[keyof typeof userEventPayloadStoreTypeEnum2];
-
-export const userEventPayloadStoreTypeEnum3 = {
-	blob: "blob",
-	"edge-config": "edge-config",
-	integration: "integration",
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadStoreTypeEnum3Key =
-	(typeof userEventPayloadStoreTypeEnum3)[keyof typeof userEventPayloadStoreTypeEnum3];
-
-export const userEventPayloadStoreTypeEnum4 = {
-	blob: "blob",
-	"edge-config": "edge-config",
-	integration: "integration",
-	postgres: "postgres",
-	redis: "redis",
-} as const;
-
-export type UserEventPayloadStoreTypeEnum4Key =
-	(typeof userEventPayloadStoreTypeEnum4)[keyof typeof userEventPayloadStoreTypeEnum4];
-
-export const userEventPayloadActorTypeEnum5 = {
-	admin: "admin",
-	user: "user",
-} as const;
-
-export type UserEventPayloadActorTypeEnum5Key =
-	(typeof userEventPayloadActorTypeEnum5)[keyof typeof userEventPayloadActorTypeEnum5];
-
-export const userEventPayloadNextEnum = {
-	"auto-approval": "auto-approval",
-	block: "block",
-	"manual-approval": "manual-approval",
-} as const;
-
-export type UserEventPayloadNextEnumKey =
-	(typeof userEventPayloadNextEnum)[keyof typeof userEventPayloadNextEnum];
-
-export const userEventPayloadPreviousEnum = {
-	"auto-approval": "auto-approval",
-	block: "block",
-	"manual-approval": "manual-approval",
-} as const;
-
-export type UserEventPayloadPreviousEnumKey =
-	(typeof userEventPayloadPreviousEnum)[keyof typeof userEventPayloadPreviousEnum];
-
-export const userEventPayloadActionEnum10 = {
-	reset: "reset",
-	updated: "updated",
-} as const;
-
-export type UserEventPayloadActionEnum10Key =
-	(typeof userEventPayloadActionEnum10)[keyof typeof userEventPayloadActionEnum10];
-
 export const userEventPayloadNextEnum2 = {
-	basic: "basic",
-	elastic: "elastic",
-	enhanced: "enhanced",
-	standard: "standard",
-	turbo: "turbo",
+	"auto-approval": "auto-approval",
+	block: "block",
+	"manual-approval": "manual-approval",
 } as const;
 
 export type UserEventPayloadNextEnum2Key =
 	(typeof userEventPayloadNextEnum2)[keyof typeof userEventPayloadNextEnum2];
 
 export const userEventPayloadPreviousEnum2 = {
-	basic: "basic",
-	elastic: "elastic",
-	enhanced: "enhanced",
-	standard: "standard",
-	turbo: "turbo",
+	"auto-approval": "auto-approval",
+	block: "block",
+	"manual-approval": "manual-approval",
 } as const;
 
 export type UserEventPayloadPreviousEnum2Key =
 	(typeof userEventPayloadPreviousEnum2)[keyof typeof userEventPayloadPreviousEnum2];
 
-export const userEventPayloadReasonEnum2 = {
-	"basic-floor": "basic-floor",
-	"build-timeout-failure": "build-timeout-failure",
-	"enospc-failure": "enospc-failure",
-	"enterprise-floor": "enterprise-floor",
-	"high-peak-disk": "high-peak-disk",
-	"high-peak-memory": "high-peak-memory",
-	"long-build-duration": "long-build-duration",
-	"oom-failure": "oom-failure",
-	"plan-change": "plan-change",
-	"project-transfer": "project-transfer",
-	"short-build-duration": "short-build-duration",
-	"sustained-high-cpu": "sustained-high-cpu",
+export const userEventPayloadActionEnum12 = {
+	reset: "reset",
+	updated: "updated",
 } as const;
 
-export type UserEventPayloadReasonEnum2Key =
-	(typeof userEventPayloadReasonEnum2)[keyof typeof userEventPayloadReasonEnum2];
-
-export const roleEnum = {
-	BILLING: "BILLING",
-	CONTRIBUTOR: "CONTRIBUTOR",
-	DEVELOPER: "DEVELOPER",
-	MEMBER: "MEMBER",
-	OWNER: "OWNER",
-	SECURITY: "SECURITY",
-	VIEWER: "VIEWER",
-	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
-} as const;
-
-export type RoleEnumKey = (typeof roleEnum)[keyof typeof roleEnum];
-
-export const userEventPayloadEnvironmentEnum = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadEnvironmentEnumKey =
-	(typeof userEventPayloadEnvironmentEnum)[keyof typeof userEventPayloadEnvironmentEnum];
-
-export const userEventPayloadEnabledEnum = {
-	default: "default",
-	"default-force": "default-force",
-	off: "off",
-	"off-force": "off-force",
-	on: "on",
-	"on-force": "on-force",
-} as const;
-
-export type UserEventPayloadEnabledEnumKey =
-	(typeof userEventPayloadEnabledEnum)[keyof typeof userEventPayloadEnabledEnum];
-
-export const userEventPayloadEnvironmentEnum2 = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadEnvironmentEnum2Key =
-	(typeof userEventPayloadEnvironmentEnum2)[keyof typeof userEventPayloadEnvironmentEnum2];
-
-export const userEventPayloadNewPlanEnum = {
-	enterprise: "enterprise",
-	hobby: "hobby",
-	pro: "pro",
-} as const;
-
-export type UserEventPayloadNewPlanEnumKey =
-	(typeof userEventPayloadNewPlanEnum)[keyof typeof userEventPayloadNewPlanEnum];
-
-export const userEventPayloadPreviousPlanEnum = {
-	enterprise: "enterprise",
-	hobby: "hobby",
-	pro: "pro",
-} as const;
-
-export type UserEventPayloadPreviousPlanEnumKey =
-	(typeof userEventPayloadPreviousPlanEnum)[keyof typeof userEventPayloadPreviousPlanEnum];
-
-export const userEventPayloadRoleEnum = {
-	BILLING: "BILLING",
-	CONTRIBUTOR: "CONTRIBUTOR",
-	DEVELOPER: "DEVELOPER",
-	MEMBER: "MEMBER",
-	OWNER: "OWNER",
-	SECURITY: "SECURITY",
-	VIEWER: "VIEWER",
-	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
-} as const;
-
-export type UserEventPayloadRoleEnumKey =
-	(typeof userEventPayloadRoleEnum)[keyof typeof userEventPayloadRoleEnum];
-
-export const userEventPayloadSourceEnum2 = {
-	"account-update": "account-update",
-	bitbucket: "bitbucket",
-	dsync: "dsync",
-	feedback: "feedback",
-	github: "github",
-	gitlab: "gitlab",
-	import: "import",
-	link: "link",
-	mail: "mail",
-	"nsnb-auto-approve": "nsnb-auto-approve",
-	"nsnb-hobby-upgrade": "nsnb-hobby-upgrade",
-	"nsnb-invite": "nsnb-invite",
-	"nsnb-redeploy": "nsnb-redeploy",
-	"nsnb-redeploy-attribution-card": "nsnb-redeploy-attribution-card",
-	"nsnb-request-access": "nsnb-request-access",
-	"nsnb-viewer-upgrade": "nsnb-viewer-upgrade",
-	"org-admin-sync": "org-admin-sync",
-	"organization-teams": "organization-teams",
-	saml: "saml",
-	teams: "teams",
-} as const;
-
-export type UserEventPayloadSourceEnum2Key =
-	(typeof userEventPayloadSourceEnum2)[keyof typeof userEventPayloadSourceEnum2];
+export type UserEventPayloadActionEnum12Key =
+	(typeof userEventPayloadActionEnum12)[keyof typeof userEventPayloadActionEnum12];
 
 export const userEventPayloadPreviousTeamPermissionsEnum = {
 	AiGatewayBudgetManager: "AiGatewayBudgetManager",
@@ -6798,24 +7242,6 @@ export const userEventPayloadTeamRolesEnum = {
 export type UserEventPayloadTeamRolesEnumKey =
 	(typeof userEventPayloadTeamRolesEnum)[keyof typeof userEventPayloadTeamRolesEnum];
 
-export const userEventPayloadPlanEnum = {
-	enterprise: "enterprise",
-	hobby: "hobby",
-	pro: "pro",
-} as const;
-
-export type UserEventPayloadPlanEnumKey =
-	(typeof userEventPayloadPlanEnum)[keyof typeof userEventPayloadPlanEnum];
-
-export const userEventPayloadPlanEnum2 = {
-	enterprise: "enterprise",
-	hobby: "hobby",
-	pro: "pro",
-} as const;
-
-export type UserEventPayloadPlanEnum2Key =
-	(typeof userEventPayloadPlanEnum2)[keyof typeof userEventPayloadPlanEnum2];
-
 export const userEventPayloadConsentEnum2 = {
 	granted: "granted",
 	refused: "refused",
@@ -6824,508 +7250,14 @@ export const userEventPayloadConsentEnum2 = {
 export type UserEventPayloadConsentEnum2Key =
 	(typeof userEventPayloadConsentEnum2)[keyof typeof userEventPayloadConsentEnum2];
 
-export const userEventPayloadEnabledEnum2 = {
-	default: "default",
-	off: "off",
-	on: "on",
-} as const;
-
-export type UserEventPayloadEnabledEnum2Key =
-	(typeof userEventPayloadEnabledEnum2)[keyof typeof userEventPayloadEnabledEnum2];
-
-export const userEventPayloadScopeEnum12 = {
-	dashboard: "dashboard",
-	"log-drains": "log-drains",
-} as const;
-
-export type UserEventPayloadScopeEnum12Key =
-	(typeof userEventPayloadScopeEnum12)[keyof typeof userEventPayloadScopeEnum12];
-
-export const userEventPayloadSamplingEnvEnum = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type UserEventPayloadSamplingEnvEnumKey =
-	(typeof userEventPayloadSamplingEnvEnum)[keyof typeof userEventPayloadSamplingEnvEnum];
-
-export const userEventPayloadActorTypeEnum10 = {
-	admin: "admin",
-	user: "user",
-} as const;
-
-export type UserEventPayloadActorTypeEnum10Key =
-	(typeof userEventPayloadActorTypeEnum10)[keyof typeof userEventPayloadActorTypeEnum10];
-
-export const userEventPayloadScopeEnum13 = {
-	default: "default",
-	organization: "organization",
-	team: "team",
-} as const;
-
-export type UserEventPayloadScopeEnum13Key =
-	(typeof userEventPayloadScopeEnum13)[keyof typeof userEventPayloadScopeEnum13];
-
-export const userEventPayloadDecisionBasisEnum = {
-	gmail: "gmail",
-	none: "none",
-	"workspace-mx": "workspace-mx",
-} as const;
-
-export type UserEventPayloadDecisionBasisEnumKey =
-	(typeof userEventPayloadDecisionBasisEnum)[keyof typeof userEventPayloadDecisionBasisEnum];
-
-export const userEventPayloadDecisionMxOutcomeEnum = {
-	google: "google",
-	"lookup-error": "lookup-error",
-	"non-google": "non-google",
-	"not-checked": "not-checked",
-} as const;
-
-export type UserEventPayloadDecisionMxOutcomeEnumKey =
-	(typeof userEventPayloadDecisionMxOutcomeEnum)[keyof typeof userEventPayloadDecisionMxOutcomeEnum];
-
-export const userEventPayloadOutcomeEnum2 = {
-	"account-matched": "account-matched",
-	"linking-required": "linking-required",
-} as const;
-
-export type UserEventPayloadOutcomeEnum2Key =
-	(typeof userEventPayloadOutcomeEnum2)[keyof typeof userEventPayloadOutcomeEnum2];
-
-export const userEventPayloadCadenceEnum = {
-	monthly: "monthly",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadCadenceEnumKey =
-	(typeof userEventPayloadCadenceEnum)[keyof typeof userEventPayloadCadenceEnum];
-
-export const userEventPayloadScopeEnum14 = {
-	all: "all",
-	selected: "selected",
-} as const;
-
-export type UserEventPayloadScopeEnum14Key =
-	(typeof userEventPayloadScopeEnum14)[keyof typeof userEventPayloadScopeEnum14];
-
-export const userEventPayloadTierEnum = {
-	plus: "plus",
-	pro: "pro",
-} as const;
-
-export type UserEventPayloadTierEnumKey =
-	(typeof userEventPayloadTierEnum)[keyof typeof userEventPayloadTierEnum];
-
 export const userEventPayloadScopeEnum15 = {
+	default: "default",
 	organization: "organization",
 	team: "team",
 } as const;
 
 export type UserEventPayloadScopeEnum15Key =
 	(typeof userEventPayloadScopeEnum15)[keyof typeof userEventPayloadScopeEnum15];
-
-export const userEventPayloadVisibilityEnum2 = {
-	private: "private",
-	team: "team",
-} as const;
-
-export type UserEventPayloadVisibilityEnum2Key =
-	(typeof userEventPayloadVisibilityEnum2)[keyof typeof userEventPayloadVisibilityEnum2];
-
-export const userEventPayloadMemberKindEnum = {
-	"iam-access-group": "iam-access-group",
-	project: "project",
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadMemberKindEnumKey =
-	(typeof userEventPayloadMemberKindEnum)[keyof typeof userEventPayloadMemberKindEnum];
-
-export const userEventPayloadBudgetRefreshPeriodEnum = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadBudgetRefreshPeriodEnumKey =
-	(typeof userEventPayloadBudgetRefreshPeriodEnum)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum];
-
-export const userEventPayloadBudgetRefreshPeriodEnum2 = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadBudgetRefreshPeriodEnum2Key =
-	(typeof userEventPayloadBudgetRefreshPeriodEnum2)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum2];
-
-export const userEventPayloadChangeEnum = {
-	disable: "disable",
-	enable: "enable",
-	remove: "remove",
-	set: "set",
-} as const;
-
-export type UserEventPayloadChangeEnumKey =
-	(typeof userEventPayloadChangeEnum)[keyof typeof userEventPayloadChangeEnum];
-
-export const userEventPayloadPreviousBudgetRefreshPeriodEnum = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadPreviousBudgetRefreshPeriodEnumKey =
-	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum];
-
-export const userEventPayloadChangeEnum2 = {
-	disable: "disable",
-	"disable-commitment": "disable-commitment",
-	enable: "enable",
-	"enable-commitment": "enable-commitment",
-	update: "update",
-	"update-commitment": "update-commitment",
-} as const;
-
-export type UserEventPayloadChangeEnum2Key =
-	(typeof userEventPayloadChangeEnum2)[keyof typeof userEventPayloadChangeEnum2];
-
-export const userEventPayloadBudgetRefreshPeriodEnum3 = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadBudgetRefreshPeriodEnum3Key =
-	(typeof userEventPayloadBudgetRefreshPeriodEnum3)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum3];
-
-export const userEventPayloadBudgetAppliesToEnum = {
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadBudgetAppliesToEnumKey =
-	(typeof userEventPayloadBudgetAppliesToEnum)[keyof typeof userEventPayloadBudgetAppliesToEnum];
-
-export const userEventPayloadChangeEnum3 = {
-	disable: "disable",
-	enable: "enable",
-	remove: "remove",
-	set: "set",
-} as const;
-
-export type UserEventPayloadChangeEnum3Key =
-	(typeof userEventPayloadChangeEnum3)[keyof typeof userEventPayloadChangeEnum3];
-
-export const userEventPayloadPreviousBudgetRefreshPeriodEnum2 = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadPreviousBudgetRefreshPeriodEnum2Key =
-	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum2)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum2];
-
-export const userEventPayloadPreviousBudgetAppliesToEnum = {
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadPreviousBudgetAppliesToEnumKey =
-	(typeof userEventPayloadPreviousBudgetAppliesToEnum)[keyof typeof userEventPayloadPreviousBudgetAppliesToEnum];
-
-export const userEventPayloadScopeTypeEnum = {
-	"api-key": "api-key",
-	app: "app",
-	project: "project",
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadScopeTypeEnumKey =
-	(typeof userEventPayloadScopeTypeEnum)[keyof typeof userEventPayloadScopeTypeEnum];
-
-export const userEventPayloadModeEnum3 = {
-	enforce: "enforce",
-	shadow: "shadow",
-} as const;
-
-export type UserEventPayloadModeEnum3Key =
-	(typeof userEventPayloadModeEnum3)[keyof typeof userEventPayloadModeEnum3];
-
-export const userEventPayloadFailureModeEnum = {
-	closed: "closed",
-	open: "open",
-} as const;
-
-export type UserEventPayloadFailureModeEnumKey =
-	(typeof userEventPayloadFailureModeEnum)[keyof typeof userEventPayloadFailureModeEnum];
-
-export const userEventPayloadModeEnum4 = {
-	enforce: "enforce",
-	shadow: "shadow",
-} as const;
-
-export type UserEventPayloadModeEnum4Key =
-	(typeof userEventPayloadModeEnum4)[keyof typeof userEventPayloadModeEnum4];
-
-export const userEventPayloadChangedFieldsEnum = {
-	description: "description",
-	enabled: "enabled",
-	reason: "reason",
-	rewriteModel: "rewriteModel",
-} as const;
-
-export type UserEventPayloadChangedFieldsEnumKey =
-	(typeof userEventPayloadChangedFieldsEnum)[keyof typeof userEventPayloadChangedFieldsEnum];
-
-export const userEventPayloadBudgetRefreshPeriodEnum4 = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadBudgetRefreshPeriodEnum4Key =
-	(typeof userEventPayloadBudgetRefreshPeriodEnum4)[keyof typeof userEventPayloadBudgetRefreshPeriodEnum4];
-
-export const userEventPayloadChangeEnum4 = {
-	disable: "disable",
-	enable: "enable",
-	remove: "remove",
-	set: "set",
-} as const;
-
-export type UserEventPayloadChangeEnum4Key =
-	(typeof userEventPayloadChangeEnum4)[keyof typeof userEventPayloadChangeEnum4];
-
-export const userEventPayloadPreviousBudgetRefreshPeriodEnum3 = {
-	daily: "daily",
-	monthly: "monthly",
-	none: "none",
-	weekly: "weekly",
-} as const;
-
-export type UserEventPayloadPreviousBudgetRefreshPeriodEnum3Key =
-	(typeof userEventPayloadPreviousBudgetRefreshPeriodEnum3)[keyof typeof userEventPayloadPreviousBudgetRefreshPeriodEnum3];
-
-export const userEventPayloadScopeTypeEnum2 = {
-	app: "app",
-	project: "project",
-	team: "team",
-	user: "user",
-} as const;
-
-export type UserEventPayloadScopeTypeEnum2Key =
-	(typeof userEventPayloadScopeTypeEnum2)[keyof typeof userEventPayloadScopeTypeEnum2];
-
-export const userEventPayloadRetentionCeilingModeEnum = {
-	days: "days",
-	"until-requested": "until-requested",
-} as const;
-
-export type UserEventPayloadRetentionCeilingModeEnumKey =
-	(typeof userEventPayloadRetentionCeilingModeEnum)[keyof typeof userEventPayloadRetentionCeilingModeEnum];
-
-export const userEventPayloadRetentionDefaultModeEnum = {
-	days: "days",
-	"until-requested": "until-requested",
-} as const;
-
-export type UserEventPayloadRetentionDefaultModeEnumKey =
-	(typeof userEventPayloadRetentionDefaultModeEnum)[keyof typeof userEventPayloadRetentionDefaultModeEnum];
-
-export const userEventPayloadChangedFieldsEnum2 = {
-	allowFallbackFromFast: "allowFallbackFromFast",
-	baseUrl: "baseUrl",
-	byokCredentialIds: "byokCredentialIds",
-	caching: "caching",
-	description: "description",
-	disallowPromptTraining: "disallowPromptTraining",
-	displayName: "displayName",
-	has: "has",
-	hipaaCompliant: "hipaaCompliant",
-	inferenceRegion: "inferenceRegion",
-	modelSlug: "modelSlug",
-	models: "models",
-	observabilityTags: "observabilityTags",
-	providerOnly: "providerOnly",
-	providerOptions: "providerOptions",
-	providerOrder: "providerOrder",
-	providerTimeouts: "providerTimeouts",
-	selector: "selector",
-	selectorOptions: "selectorOptions",
-	serviceTier: "serviceTier",
-	sort: "sort",
-	speed: "speed",
-	status: "status",
-	visibility: "visibility",
-	zeroDataRetention: "zeroDataRetention",
-} as const;
-
-export type UserEventPayloadChangedFieldsEnum2Key =
-	(typeof userEventPayloadChangedFieldsEnum2)[keyof typeof userEventPayloadChangedFieldsEnum2];
-
-export const actionEnum = {
-	challenge: "challenge",
-	deny: "deny",
-	log: "log",
-} as const;
-
-export type ActionEnumKey = (typeof actionEnum)[keyof typeof actionEnum];
-
-export const userEventPayloadActionEnum11 = {
-	challenge: "challenge",
-	deny: "deny",
-	log: "log",
-} as const;
-
-export type UserEventPayloadActionEnum11Key =
-	(typeof userEventPayloadActionEnum11)[keyof typeof userEventPayloadActionEnum11];
-
-export const userEventPayloadActionEnum12 = {
-	disable: "disable",
-	enable: "enable",
-} as const;
-
-export type UserEventPayloadActionEnum12Key =
-	(typeof userEventPayloadActionEnum12)[keyof typeof userEventPayloadActionEnum12];
-
-export const userEventPayloadNextRoleEnum = {
-	ADMIN: "ADMIN",
-	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
-	PROJECT_GUEST: "PROJECT_GUEST",
-	PROJECT_VIEWER: "PROJECT_VIEWER",
-} as const;
-
-export type UserEventPayloadNextRoleEnumKey =
-	(typeof userEventPayloadNextRoleEnum)[keyof typeof userEventPayloadNextRoleEnum];
-
-export const userEventPayloadPreviousRoleEnum = {
-	ADMIN: "ADMIN",
-	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
-	PROJECT_GUEST: "PROJECT_GUEST",
-	PROJECT_VIEWER: "PROJECT_VIEWER",
-} as const;
-
-export type UserEventPayloadPreviousRoleEnumKey =
-	(typeof userEventPayloadPreviousRoleEnum)[keyof typeof userEventPayloadPreviousRoleEnum];
-
-export const userEventPayloadNextTeamRolesEnum = {
-	BILLING: "BILLING",
-	CONTRIBUTOR: "CONTRIBUTOR",
-	DEVELOPER: "DEVELOPER",
-	MEMBER: "MEMBER",
-	OWNER: "OWNER",
-	SECURITY: "SECURITY",
-	VIEWER: "VIEWER",
-	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
-} as const;
-
-export type UserEventPayloadNextTeamRolesEnumKey =
-	(typeof userEventPayloadNextTeamRolesEnum)[keyof typeof userEventPayloadNextTeamRolesEnum];
-
-export const userEventPayloadTriggerEnum = {
-	directory_sync_updated: "directory_sync_updated",
-	domain_deleted: "domain_deleted",
-	domain_verified: "domain_verified",
-	organization_deleted: "organization_deleted",
-	saml_updated: "saml_updated",
-	team_attached: "team_attached",
-	team_participation_updated: "team_participation_updated",
-	team_removed: "team_removed",
-	toggle: "toggle",
-} as const;
-
-export type UserEventPayloadTriggerEnumKey =
-	(typeof userEventPayloadTriggerEnum)[keyof typeof userEventPayloadTriggerEnum];
-
-export const userEventPayloadBillingPlanEnum = {
-	enterprise: "enterprise",
-	platform: "platform",
-} as const;
-
-export type UserEventPayloadBillingPlanEnumKey =
-	(typeof userEventPayloadBillingPlanEnum)[keyof typeof userEventPayloadBillingPlanEnum];
-
-export const userEventPayloadNextDsyncModeEnum = {
-	organization: "organization",
-	team: "team",
-} as const;
-
-export type UserEventPayloadNextDsyncModeEnumKey =
-	(typeof userEventPayloadNextDsyncModeEnum)[keyof typeof userEventPayloadNextDsyncModeEnum];
-
-export const userEventPayloadPreviousDsyncModeEnum = {
-	organization: "organization",
-	team: "team",
-} as const;
-
-export type UserEventPayloadPreviousDsyncModeEnumKey =
-	(typeof userEventPayloadPreviousDsyncModeEnum)[keyof typeof userEventPayloadPreviousDsyncModeEnum];
-
-export const userEventPayloadModeEnum5 = {
-	organization: "organization",
-	team: "team",
-} as const;
-
-export type UserEventPayloadModeEnum5Key =
-	(typeof userEventPayloadModeEnum5)[keyof typeof userEventPayloadModeEnum5];
-
-export const userEventPayloadPreviousModeEnum3 = {
-	organization: "organization",
-	team: "team",
-} as const;
-
-export type UserEventPayloadPreviousModeEnum3Key =
-	(typeof userEventPayloadPreviousModeEnum3)[keyof typeof userEventPayloadPreviousModeEnum3];
-
-export const userEventPayloadDeliveryModeEnum = {
-	directed: "directed",
-	link: "link",
-} as const;
-
-export type UserEventPayloadDeliveryModeEnumKey =
-	(typeof userEventPayloadDeliveryModeEnum)[keyof typeof userEventPayloadDeliveryModeEnum];
-
-export const userEventPayloadDeliveryModeEnum2 = {
-	directed: "directed",
-	link: "link",
-} as const;
-
-export type UserEventPayloadDeliveryModeEnum2Key =
-	(typeof userEventPayloadDeliveryModeEnum2)[keyof typeof userEventPayloadDeliveryModeEnum2];
-
-export const userEventPayloadDeliveryModeEnum3 = {
-	directed: "directed",
-	link: "link",
-} as const;
-
-export type UserEventPayloadDeliveryModeEnum3Key =
-	(typeof userEventPayloadDeliveryModeEnum3)[keyof typeof userEventPayloadDeliveryModeEnum3];
-
-export const userEventPayloadToEnum = {
-	previous: "previous",
-	vercel: "vercel",
-} as const;
-
-export type UserEventPayloadToEnumKey =
-	(typeof userEventPayloadToEnum)[keyof typeof userEventPayloadToEnum];
-
-export const userEventPayloadToEnum2 = {
-	previous: "previous",
-	vercel: "vercel",
-} as const;
-
-export type UserEventPayloadToEnum2Key =
-	(typeof userEventPayloadToEnum2)[keyof typeof userEventPayloadToEnum2];
 
 export const userEventPayloadMethodEnum = {
 	apple: "apple",
@@ -7384,6 +7316,49 @@ export const userEventPayloadContextEnum = {
 export type UserEventPayloadContextEnumKey =
 	(typeof userEventPayloadContextEnum)[keyof typeof userEventPayloadContextEnum];
 
+export const userEventPayloadQueryTypeEnum = {
+	"data-edit": "data-edit",
+	"data-view": "data-view",
+	schema: "schema",
+	user: "user",
+} as const;
+
+export type UserEventPayloadQueryTypeEnumKey =
+	(typeof userEventPayloadQueryTypeEnum)[keyof typeof userEventPayloadQueryTypeEnum];
+
+export const userEventPayloadStoreTypeEnum2 = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadStoreTypeEnum2Key =
+	(typeof userEventPayloadStoreTypeEnum2)[keyof typeof userEventPayloadStoreTypeEnum2];
+
+export const userEventPayloadStoreTypeEnum3 = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadStoreTypeEnum3Key =
+	(typeof userEventPayloadStoreTypeEnum3)[keyof typeof userEventPayloadStoreTypeEnum3];
+
+export const userEventPayloadStoreTypeEnum4 = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type UserEventPayloadStoreTypeEnum4Key =
+	(typeof userEventPayloadStoreTypeEnum4)[keyof typeof userEventPayloadStoreTypeEnum4];
+
 export const userEventPayloadSettlementMethodEnum = {
 	"credited-paid": "credited-paid",
 	"credited-payment-pending": "credited-payment-pending",
@@ -7421,6 +7396,15 @@ export const userEventPayloadDataPlanSlugEnum3 = {
 
 export type UserEventPayloadDataPlanSlugEnum3Key =
 	(typeof userEventPayloadDataPlanSlugEnum3)[keyof typeof userEventPayloadDataPlanSlugEnum3];
+
+export const userEventPayloadSourceEnum2 = {
+	create: "create",
+	enable: "enable",
+	upgrade: "upgrade",
+} as const;
+
+export type UserEventPayloadSourceEnum2Key =
+	(typeof userEventPayloadSourceEnum2)[keyof typeof userEventPayloadSourceEnum2];
 
 export const originEnum = {
 	"account-update": "account-update",
@@ -7575,6 +7559,14 @@ export const userEventPayloadPrevBudgetScopeEnum = {
 export type UserEventPayloadPrevBudgetScopeEnumKey =
 	(typeof userEventPayloadPrevBudgetScopeEnum)[keyof typeof userEventPayloadPrevBudgetScopeEnum];
 
+export const userEventPayloadTierEnum = {
+	plus: "plus",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadTierEnumKey =
+	(typeof userEventPayloadTierEnum)[keyof typeof userEventPayloadTierEnum];
+
 export const userEventPayloadDestinationsUnavailableEnum = {
 	slack: "slack",
 	webhooks: "webhooks",
@@ -7590,6 +7582,14 @@ export const userEventPayloadDestinationsUnavailableEnum2 = {
 
 export type UserEventPayloadDestinationsUnavailableEnum2Key =
 	(typeof userEventPayloadDestinationsUnavailableEnum2)[keyof typeof userEventPayloadDestinationsUnavailableEnum2];
+
+export const userEventPayloadProcessesEnum = {
+	preserve: "preserve",
+	stop: "stop",
+} as const;
+
+export type UserEventPayloadProcessesEnumKey =
+	(typeof userEventPayloadProcessesEnum)[keyof typeof userEventPayloadProcessesEnum];
 
 export const userEventPayloadNextAccessEnum = {
 	default: "default",
@@ -8864,21 +8864,6 @@ export type UserEvent = {
 						sandboxId: string;
 				  }
 				| {
-						namespace: string;
-						projectId: string;
-						projectName: string;
-						scheduleId: string;
-						scheduleName: string;
-				  }
-				| {
-						namespace: string;
-						projectId: string;
-						projectName: string;
-						scheduleId: string;
-						scheduleName: string;
-						updatedFields: UserEventPayloadUpdatedFieldsEnumKey[];
-				  }
-				| {
 						enabled: false | true;
 						slackConfigured: false | true;
 				  }
@@ -8941,8 +8926,19 @@ export type UserEvent = {
 						triggerDestinationCount?: number | undefined;
 				  }
 				| {
-						currency?: string | undefined;
-						price?: number | undefined;
+						namespace: string;
+						projectId: string;
+						projectName: string;
+						scheduleId: string;
+						scheduleName: string;
+				  }
+				| {
+						namespace: string;
+						projectId: string;
+						projectName: string;
+						scheduleId: string;
+						scheduleName: string;
+						updatedFields: UserEventPayloadUpdatedFieldsEnumKey[];
 				  }
 				| {
 						/**
@@ -9197,125 +9193,6 @@ export type UserEvent = {
 						username?: string | undefined;
 				  }
 				| {
-						appId?: string | undefined;
-						appName: string;
-						permissions?: UserEventPayloadPermissionsEnumKey[] | undefined;
-						scopes: UserEventPayloadScopesEnumKey[];
-				  }
-				| {
-						appId?: string | undefined;
-						appName: string;
-				  }
-				| {
-						appId?: string | undefined;
-						appName: string;
-						nextPermissions?: UserEventPayloadNextPermissionsEnumKey[] | undefined;
-						nextScopes: UserEventPayloadNextScopesEnumKey[];
-				  }
-				| {
-						after?:
-							| {
-									permissions?: UserEventPayloadAfterPermissionsEnumKey[] | undefined;
-									resources?:
-										| {
-												/**
-												 * @description Specific project IDs or all projects on the team (`['*']`).
-												 */
-												projectIds: {
-													items: {
-														type: "string";
-													};
-													required: true;
-													type: "list";
-												};
-										  }
-										| undefined;
-							  }
-							| undefined;
-						appId?: string | undefined;
-						appName: string;
-						before?:
-							| {
-									permissions?: UserEventPayloadBeforePermissionsEnumKey[] | undefined;
-									resources?:
-										| {
-												/**
-												 * @description Specific project IDs or all projects on the team (`['*']`).
-												 */
-												projectIds: {
-													items: {
-														type: "string";
-													};
-													required: true;
-													type: "list";
-												};
-										  }
-										| undefined;
-							  }
-							| undefined;
-						installationId?: string | undefined;
-						organizationId?: string | undefined;
-				  }
-				| {
-						appId?: string | undefined;
-						appName: string;
-						organizationId?: string | undefined;
-						permissions?: UserEventPayloadPermissionsEnum2Key[] | undefined;
-						resources?:
-							| {
-									/**
-									 * @description Specific project IDs or all projects on the team (`['*']`).
-									 */
-									projectIds: {
-										items: {
-											type: "string";
-										};
-										required: true;
-										type: "list";
-									};
-							  }
-							| undefined;
-				  }
-				| {
-						appId?: string | undefined;
-						appName: string;
-						secretLastFourChars?: string | undefined;
-				  }
-				| {
-						/**
-						 * @description Note that not all historical events have this field.
-						 */
-						app?:
-							| {
-									/**
-									 * @description The App's ID.
-									 */
-									id: string;
-									/**
-									 * @description The App's name at the moment this even was published (it may have changed since then).
-									 */
-									name: string;
-							  }
-							| undefined;
-						/**
-						 * @description The App's ID. Note that not all historical events have this field.
-						 */
-						appId?: string | undefined;
-						/**
-						 * @description The App's name at the moment this even was published (it may have changed since then).
-						 */
-						appName: string;
-						/**
-						 * @description UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field.
-						 */
-						issuedBefore?: number | undefined;
-				  }
-				| {
-						appId?: string | undefined;
-						appName: string;
-						organizationId?: string | undefined;
-				  }
-				| {
 						attackModeActiveUntil?: (number | null) | undefined;
 						attackModeEnabled: false | true;
 						prevAttackModeActiveUntil?: (number | null) | undefined;
@@ -9323,28 +9200,9 @@ export type UserEvent = {
 						projectId: string;
 				  }
 				| {
-						/**
-						 * @description UNIX timestamp in milliseconds.
-						 */
-						expiresAt: number;
-						name?: string | undefined;
-						/**
-						 * @description The session it was started from.
-						 */
-						originSessionId: string;
-						sessionId: string;
-				  }
-				| {
-						name?: string | undefined;
-						sessionId: string;
-				  }
-				| {
 						autoExposeSystemEnvs: false | true;
 						projectId?: string | undefined;
 						projectName: string;
-				  }
-				| {
-						avatar?: string | undefined;
 				  }
 				| {
 						bulkRedirectsLimit: number;
@@ -9404,62 +9262,6 @@ export type UserEvent = {
 						cns?: string[] | undefined;
 				  }
 				| {
-						/**
-						 * @description Stable GitHub user id.
-						 */
-						actorAccountId: number | null;
-						/**
-						 * @description Display name only. Logins are mutable; join on `actorAccountId`.
-						 */
-						actorLogin: string;
-						gitOwnerName: string;
-						gitRepositoryName: string;
-						headSha: string;
-						/**
-						 * @description The actor opted in on their own pull request instead of approving it.
-						 */
-						isAuthor?: (false | true) | undefined;
-						prNumber: number;
-						reviewUrl: string;
-						/**
-						 * @description The `:must-assume` team the approval counted for, e.g. "vercel/leads".
-						 */
-						team: string;
-				  }
-				| {
-						gitOwnerName: string;
-						gitRepositoryName: string;
-						next: {
-							autoAddReviewers: false | true;
-							enabled: false | true;
-						};
-						previous: {
-							autoAddReviewers: false | true;
-							enabled: false | true;
-						};
-				  }
-				| {
-						documentId: string;
-						fingerprint: string;
-						slug: string;
-						title: string;
-				  }
-				| {
-						count: number;
-						documents: {
-							documentId: string;
-							fingerprint: string;
-							slug: string;
-							title: string;
-						}[];
-				  }
-				| {
-						configuration: {
-							id: string;
-							name: string;
-						};
-				  }
-				| {
 						buildsEnabled?: (false | true) | undefined;
 						configuration: {
 							id: string;
@@ -9505,17 +9307,6 @@ export type UserEvent = {
 						};
 				  }
 				| {
-						configuration: {
-							id: string;
-							name?: string | undefined;
-						};
-						newName: string;
-						team: {
-							id: string;
-							name: string;
-						};
-				  }
-				| {
 						githubLogin: string;
 						host?: string | undefined;
 				  }
@@ -9555,10 +9346,6 @@ export type UserEvent = {
 						purchasedAmount: number;
 				  }
 				| {
-						metricName: string;
-						[key: string]: unknown;
-				  }
-				| {
 						reason?: string | undefined;
 						suffix: string;
 				  }
@@ -9568,37 +9355,6 @@ export type UserEvent = {
 				  }
 				| {
 						suffix: string;
-				  }
-				| {
-						oldPasswordProtection: {
-							deploymentType: UserEventPayloadOldPasswordProtectionDeploymentTypeEnumKey;
-						} | null;
-						passwordChanged?: (false | true) | undefined;
-						passwordProtection: {
-							deploymentType: UserEventPayloadPasswordProtectionDeploymentTypeEnumKey;
-						} | null;
-						scope: "team";
-				  }
-				| {
-						oldSsoProtection: {
-							april2026SecurityIncidentMigrationAppliedFrom?:
-								| (UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey | null)
-								| undefined;
-							cve55182MigrationAppliedFrom?:
-								| (UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnumKey | null)
-								| undefined;
-							deploymentType: UserEventPayloadOldSsoProtectionDeploymentTypeEnumKey;
-						} | null;
-						scope: UserEventPayloadScopeEnum2Key;
-						ssoProtection: {
-							april2026SecurityIncidentMigrationAppliedFrom?:
-								| (UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey | null)
-								| undefined;
-							cve55182MigrationAppliedFrom?:
-								| (UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnumKey | null)
-								| undefined;
-							deploymentType: UserEventPayloadSsoProtectionDeploymentTypeEnumKey;
-						} | null;
 				  }
 				| {
 						hookName: string;
@@ -10528,13 +10284,6 @@ export type UserEvent = {
 							  };
 				  }
 				| {
-						checkId: string;
-						checkName: string;
-						projectId: string;
-						projectName: string;
-				  }
-				| DeploymentCheckUpdatedPayload
-				| {
 						newTeam?:
 							| {
 									name: string;
@@ -10557,19 +10306,6 @@ export type UserEvent = {
 						source: string;
 				  }
 				| {
-						deployment: {
-							id: string;
-							meta: {
-								[key: string]: string;
-							};
-							name: string;
-							url: string;
-						};
-						deploymentId: string;
-						projectId?: string | undefined;
-						url: string;
-				  }
-				| {
 						/**
 						 * @description The blocked deployment's id (e.g. `dpl_…`). When present, the message links it to the deployment details (inspector) page. Optional so events emitted before this field was added still render.
 						 */
@@ -10588,15 +10324,6 @@ export type UserEvent = {
 						 * @description Classified deploy source, e.g. 'cli', 'git', 'integration'.
 						 */
 						source: string;
-				  }
-				| {
-						mode: "none" | null;
-						previousMode: "none" | null;
-						scope: "organization";
-				  }
-				| {
-						mode: UserEventPayloadModeEnum2Key;
-						previousMode: UserEventPayloadPreviousModeEnum2Key;
 				  }
 				| {
 						deploymentId: string;
@@ -10745,63 +10472,8 @@ export type UserEvent = {
 						integrationName?: string | undefined;
 				  }
 				| {
-						projectId: string;
-						projectName: string;
-						srcImages: string[];
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						tags: string[];
-						target?: string | undefined;
-				  }
-				| {
-						path: string;
-						projectId: string;
-						projectName: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-				  }
-				| {
 						email: string;
 						name: string;
-				  }
-				| {
-						previousRule: {
-							email: string;
-						};
-						team: {
-							id: string;
-							name?: string | undefined;
-						};
-				  }
-				| {
-						nextRule?:
-							| {
-									email: string;
-							  }
-							| undefined;
-						previousRule?:
-							| {
-									email: string;
-							  }
-							| undefined;
-						team: {
-							id: string;
-							name?: string | undefined;
-						};
-				  }
-				| {
-						deletedUid?: string | undefined;
-						deletedUser?:
-							| {
-									email: string;
-									username: string;
-							  }
-							| undefined;
-						emailDomain?: string | undefined;
 				  }
 				| {
 						customEnvironmentSlugs?: string[] | undefined;
@@ -11258,162 +10930,11 @@ export type UserEvent = {
 							| undefined;
 				  }
 				| {
-						source: UserEventPayloadSourceEnumKey;
-				  }
-				| {
-						effectiveAt: number;
-				  }
-				| {
-						/**
-						 * @description Stable account id on `provider`.
-						 */
-						actorAccountId: string | null;
-						/**
-						 * @description Display name only. Logins are mutable; join on `actorAccountId`.
-						 */
-						actorLogin: string | null;
-						/**
-						 * @description Branch actually pushed to, or the requested one if blocked.
-						 */
-						destinationBranch: string | null;
-						/**
-						 * @description "owner/name", or the raw request value if blocked before it resolved.
-						 */
-						destinationRepo: string;
-						/**
-						 * @description Sanitized code, never a raw error message.
-						 */
-						failureCode?: string | undefined;
-						/**
-						 * @description Mirrors `PushFailureStage` in `api-git-providers`.
-						 */
-						failureStage?: UserEventPayloadFailureStageEnumKey | undefined;
-						/**
-						 * @description Set only when an App installation token was minted (GitHub only).
-						 */
-						installationId: string | null;
-						outcome: UserEventPayloadOutcomeEnumKey;
-						provider: UserEventPayloadProviderEnum8Key;
-						resultCommitSha: string | null;
-						sourceCommitSha: string | null;
-						/**
-						 * @description Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.
-						 */
-						sourceRepo: string | null;
-						usedAppToken: false | true;
-				  }
-				| {
-						edgeConfigDigest: string;
-						edgeConfigId: string;
-						edgeConfigSlug: string;
-				  }
-				| {
-						edgeConfigDigest: string;
-						edgeConfigId: string;
-						edgeConfigSlug: string;
-						edgeConfigBackupVersionId: string;
-				  }
-				| {
-						edgeConfigId: string;
-						edgeConfigSchema?: object | undefined;
-						edgeConfigSlug: string;
-				  }
-				| {
-						edgeConfigDigest?: string | undefined;
-						edgeConfigId: string;
-						edgeConfigSlug: string;
-				  }
-				| {
-						edgeConfig: {
-							id: string;
-							slug: string;
-						};
-						fromAccount: {
-							id: string;
-							slug?: string | undefined;
-							type: UserEventPayloadFromAccountTypeEnumKey;
-							username?: string | undefined;
-						};
-						toAccount: {
-							id: string;
-							slug?: string | undefined;
-							type: UserEventPayloadToAccountTypeEnumKey;
-							username?: string | undefined;
-						};
-				  }
-				| {
-						edgeConfigId: string;
-						edgeConfigSlug: string;
-						edgeConfigTokenId: string;
-						label: string;
-				  }
-				| {
-						edgeConfigId: string;
-						edgeConfigSlug: string;
-						/**
-						 * @description ids of deleted tokens
-						 */
-						edgeConfigTokenIds: string[];
-				  }
-				| {
 						fromDeploymentId: string;
 						projectId: string;
 						projectName: string;
 						reason?: string | undefined;
 						toDeploymentId: string;
-				  }
-				| {
-						accessTokenRotation: false | true;
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-						permanentTokensExpireAt?: number | undefined;
-				  }
-				| {
-						configurationId: string;
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-				  }
-				| {
-						configurationId: string;
-						integrationId: string;
-						integrationName?: string | undefined;
-						integrationSlug: string;
-						newOwner: {
-							id: string;
-							username: string;
-						} | null;
-						userId: string;
-				  }
-				| {
-						configurationId: string;
-						confirmedScopes: string[];
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-						ownerId: string;
-						projectIds?: string[] | undefined;
-				  }
-				| {
-						integration: {
-							configurationId: string;
-							id: string;
-							name: string;
-							slug: string;
-						};
-						destinationTeamId: string;
-						destinationTeamName: string;
-				  }
-				| {
-						integration: {
-							configurationId: string;
-							id: string;
-							name: string;
-							slug: string;
-						};
-						originTeamId: string;
-						originTeamName: string;
 				  }
 				| {
 						configurations: {
@@ -11425,99 +10946,6 @@ export type UserEvent = {
 						ownerId: string;
 				  }
 				| {
-						billingPlanId: string;
-						billingPlanName?: string | undefined;
-						configurationId: string;
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-						ownerId: string;
-				  }
-				| {
-						configurationId: string;
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-						ownerId: string;
-						projectIds?: (string[] | "all") | undefined;
-				  }
-				| {
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-				  }
-				| {
-						configurationId: string;
-						errorCode?: string | undefined;
-						integrationId: string;
-						integrationProductSlug: string;
-						integrationSlug: string;
-						resourceId: string;
-						commands: {
-							command: string;
-							errorCode?: string | undefined;
-						}[];
-						errorIndex?: number | undefined;
-						readonly: false | true;
-						requestKind: "raw_commands";
-				  }
-				| {
-						configurationId: string;
-						errorCode?: string | undefined;
-						integrationId: string;
-						integrationProductSlug: string;
-						integrationSlug: string;
-						resourceId: string;
-						pattern?: string | undefined;
-						requestKind: "list_keys";
-						type?: string | undefined;
-				  }
-				| {
-						configurationId: string;
-						errorCode?: string | undefined;
-						integrationId: string;
-						integrationProductSlug: string;
-						integrationSlug: string;
-						resourceId: string;
-						keys: string[];
-						requestKind: "get_keys_metadata";
-				  }
-				| {
-						configurationId: string;
-						errorCode?: string | undefined;
-						integrationId: string;
-						integrationProductSlug: string;
-						integrationSlug: string;
-						resourceId: string;
-						key: string;
-						requestKind: "get_key_data";
-				  }
-				| {
-						configurationId: string;
-						databaseName: string;
-						errorCode: string | null;
-						failedQueryIndex: number | null;
-						integrationId: string;
-						integrationProductSlug: string;
-						integrationSlug: string;
-						queries: {
-							command: string | null;
-							primaryKey?:
-								| {
-										column: string;
-										value: string | null;
-								  }[]
-								| undefined;
-							rowCount?: number | undefined;
-							tables?: string[] | undefined;
-						}[];
-						queryCount: number;
-						queryType: UserEventPayloadQueryTypeEnumKey;
-						readonly: false | true;
-						resourceId: string;
-						rolledBack: false | true;
-				  }
-				| {
 						configurationId: string;
 						integrationId: string;
 						integrationName: string;
@@ -11525,43 +10953,6 @@ export type UserEvent = {
 						resourceId: string;
 						resourceName: string;
 						role: string | null;
-				  }
-				| {
-						integrationId: string;
-						integrationName: string;
-						integrationSlug: string;
-						previousSecretExpiresAt: number | null;
-				  }
-				| {
-						algorithm: string;
-						issuerId: string;
-						issuerName: string;
-						managedBy?: string | undefined;
-						origin: string;
-				  }
-				| {
-						issuerId: string;
-						issuerName: string;
-						managedBy?: string | undefined;
-				  }
-				| {
-						issuerId: string;
-						issuerName: string;
-						keyId?: string | undefined;
-				  }
-				| {
-						clientId?: string | undefined;
-						environments?: string[] | undefined;
-						issuerId: string;
-						issuerName: string;
-						kind: string;
-						projectId?: string | undefined;
-				  }
-				| {
-						issuerId: string;
-						issuerName: string;
-						kind: string;
-						policyKey: string;
 				  }
 				| {
 						integrationName?: string | undefined;
@@ -11572,77 +10963,7 @@ export type UserEvent = {
 						logDrainUrl: string;
 				  }
 				| {
-						env?: string | undefined;
-						factors?:
-							| (
-									| {
-											legacy?: (false | true) | undefined;
-											origin: UserEventPayloadFactorsOriginEnumKey;
-											ssoType?: string | undefined;
-											teamId?: string | undefined;
-											username?: string | undefined;
-									  }[]
-									| (
-											| {
-													legacy?: (false | true) | undefined;
-													origin: UserEventPayloadFactorsOriginEnum2Key;
-													ssoType?: string | undefined;
-													teamId?: string | undefined;
-													username?: string | undefined;
-											  }
-											| {
-													origin: UserEventPayloadFactorsOriginEnum3Key;
-											  }
-									  )[]
-							  )
-							| undefined;
-						geolocation?:
-							| ({
-									city?:
-										| {
-												names: {
-													en: string;
-												};
-										  }
-										| undefined;
-									country: {
-										names: {
-											en: string;
-										};
-									};
-									most_specific_subdivision?:
-										| {
-												names: {
-													en: string;
-												};
-										  }
-										| undefined;
-									regionName?: string | undefined;
-							  } | null)
-							| undefined;
-						/**
-						 * @description Browser login correlation ID. This is not an authentication credential.
-						 */
-						loginSessionId?: string | undefined;
-						os?: string | undefined;
-						ssoType?: string | undefined;
-						userAgent?: string | undefined;
-						username?: string | undefined;
-						viaApple?: (false | true) | undefined;
-						viaBitbucket?: (false | true) | undefined;
-						viaGithub?: (false | true) | undefined;
-						viaGitlab?: (false | true) | undefined;
-						viaGoogle?: (false | true) | undefined;
-						viaOTP?: (false | true) | undefined;
-						viaPasskey?: (false | true) | undefined;
-						viaSamlSso?: (false | true) | undefined;
-				  }
-				| {
-						login: string;
-						provider: UserEventPayloadProviderEnum9Key;
-				  }
-				| {
-						provider: UserEventPayloadProviderEnum10Key;
+						provider: UserEventPayloadProviderEnum8Key;
 				  }
 				| {
 						projectId: string;
@@ -11650,42 +10971,9 @@ export type UserEvent = {
 						toDeploymentId: string;
 				  }
 				| {
-						invoiceCollection: false | true;
-				  }
-				| {
-						enabled: false | true;
-				  }
-				| {
-						periods: {
-							endDate: string;
-							percent: string;
-							periodNumber: number;
-							startDate: string;
-						}[];
-				  }
-				| {
-						allowedIntegrationCount?: number | undefined;
-						allowedIntegrationIds?: string[] | undefined;
-						enabled: false | true;
-						resourceOnlyIntegrationCount?: number | undefined;
-				  }
-				| {
 						id: string;
 						name: string;
 						slug: string;
-				  }
-				| {
-						enablePolyrepoBranchRouting?: (false | true) | undefined;
-						fallbackEnvironment?: string | undefined;
-						id: string;
-						name?: string | undefined;
-						prev: {
-							enablePolyrepoBranchRouting?: (false | true) | undefined;
-							fallbackEnvironment: string;
-							name: string;
-							slug: string;
-						};
-						slug?: string | undefined;
 				  }
 				| {
 						group: {
@@ -11861,10 +11149,6 @@ export type UserEvent = {
 						actorId: string;
 						actorName?: string | undefined;
 						actorType: "admin";
-				  }
-				| {
-						projectId?: string | undefined;
-						projectName: string;
 				  }
 				| {
 						blockReason?: string | undefined;
@@ -12044,26 +11328,6 @@ export type UserEvent = {
 						scope?: "organization" | undefined;
 				  }
 				| {
-						perimeter: {
-							id: string;
-							name: string;
-							version: number;
-						};
-				  }
-				| {
-						perimeter: {
-							id: string;
-							name: string;
-							version: number;
-						};
-						sourceVersion: number;
-				  }
-				| {
-						currency?: string | undefined;
-						enabled?: (false | true) | undefined;
-						price?: number | undefined;
-				  }
-				| {
 						previewDeploymentSuffix?: (string | null) | undefined;
 						previousPreviewDeploymentSuffix?: (string | null) | undefined;
 				  }
@@ -12077,95 +11341,6 @@ export type UserEvent = {
 						actorId: string;
 						actorName?: string | undefined;
 						actorType: "admin";
-				  }
-				| {
-						endpoint: {
-							awsServiceName: string;
-							configurationId: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							vercelRegion: string;
-						};
-						networkName?: string | undefined;
-						scope: "network";
-				  }
-				| {
-						endpoint: {
-							awsServiceName: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							projectId: string;
-							vercelRegion: string;
-						};
-						projectName?: string | undefined;
-						scope?: "project" | undefined;
-				  }
-				| {
-						privateLinkEndpoint: {
-							id: string;
-							name: string;
-						};
-						projectId: string;
-						projectName?: string | undefined;
-						scope?: "project" | undefined;
-				  }
-				| {
-						current: {
-							awsServiceName: string;
-							configurationId: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							vercelRegion: string;
-						};
-						networkName?: string | undefined;
-						prev: {
-							awsServiceName: string;
-							configurationId: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							vercelRegion: string;
-						};
-						scope: "network";
-				  }
-				| {
-						current: {
-							awsServiceName: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							projectId: string;
-							vercelRegion: string;
-						};
-						prev: {
-							awsServiceName: string;
-							id: string;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-							projectId: string;
-							vercelRegion: string;
-						};
-						projectName?: string | undefined;
-						scope?: "project" | undefined;
-				  }
-				| {
-						previousEndpoint: {
-							environmentIds?: string[] | undefined;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-						};
-						privateLinkEndpoint: {
-							id: string;
-							environmentIds?: string[] | undefined;
-							name: string;
-							privateDnsNames?: string[] | undefined;
-						};
-						projectId: string;
-						projectName?: string | undefined;
-						scope?: "project" | undefined;
 				  }
 				| {
 						branch: string;
@@ -12354,10 +11529,6 @@ export type UserEvent = {
 						} | null;
 						projectId: string;
 						projectName: string;
-				  }
-				| {
-						name: string;
-						ownerId: string;
 				  }
 				| {
 						buildQueueConfiguration?: UserEventPayloadBuildQueueConfigurationEnumKey | undefined;
@@ -12632,52 +11803,6 @@ export type UserEvent = {
 						target: string;
 				  }
 				| {
-						project: {
-							id?: string | undefined;
-							name: string;
-						};
-						projectMembership: {
-							createdAt: number;
-							role: UserEventPayloadProjectMembershipRoleEnumKey;
-							uid: string;
-							username?: string | undefined;
-						} | null;
-				  }
-				| {
-						project: {
-							id?: string | undefined;
-							invitedUserId?: string | undefined;
-							invitedUserName: string;
-							name: string;
-							role: UserEventPayloadProjectRoleEnumKey;
-						};
-				  }
-				| {
-						project: {
-							id?: string | undefined;
-							name: string;
-						};
-						removedMembership: {
-							createdAt: number;
-							role: UserEventPayloadRemovedMembershipRoleEnumKey;
-							uid: string;
-							username?: string | undefined;
-						};
-				  }
-				| {
-						project: {
-							id: string;
-							name: string;
-						};
-						projectMembership: {
-							createdAt?: number | undefined;
-							role?: UserEventPayloadProjectMembershipRoleEnum2Key | undefined;
-							uid?: string | undefined;
-							previousRole?: UserEventPayloadProjectMembershipPreviousRoleEnumKey | undefined;
-							username?: string | undefined;
-						};
-				  }
-				| {
 						newProjectId?: string | undefined;
 						newProjectName: string;
 						originAccountName: string;
@@ -12734,7 +11859,7 @@ export type UserEvent = {
 						oldPasswordProtection:
 							| (
 									| {
-											deploymentType: UserEventPayloadOldPasswordProtectionDeploymentTypeEnum2Key;
+											deploymentType: UserEventPayloadOldPasswordProtectionDeploymentTypeEnumKey;
 									  }
 									| UserEventPayloadOldPasswordProtectionKey
 							  )
@@ -12743,7 +11868,7 @@ export type UserEvent = {
 						passwordProtection:
 							| (
 									| {
-											deploymentType: UserEventPayloadPasswordProtectionDeploymentTypeEnum2Key;
+											deploymentType: UserEventPayloadPasswordProtectionDeploymentTypeEnumKey;
 									  }
 									| UserEventPayloadPasswordProtectionKey
 							  )
@@ -12984,12 +12109,12 @@ export type UserEvent = {
 							| (
 									| {
 											april2026SecurityIncidentMigrationAppliedFrom?:
-												| (UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key | null)
+												| (UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey | null)
 												| undefined;
 											cve55182MigrationAppliedFrom?:
-												| (UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2Key | null)
+												| (UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnumKey | null)
 												| undefined;
-											deploymentType: UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key;
+											deploymentType: UserEventPayloadOldSsoProtectionDeploymentTypeEnumKey;
 									  }
 									| UserEventPayloadOldSsoProtectionKey
 							  )
@@ -13000,12 +12125,12 @@ export type UserEvent = {
 							| (
 									| {
 											april2026SecurityIncidentMigrationAppliedFrom?:
-												| (UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key | null)
+												| (UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnumKey | null)
 												| undefined;
 											cve55182MigrationAppliedFrom?:
-												| (UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2Key | null)
+												| (UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnumKey | null)
 												| undefined;
-											deploymentType: UserEventPayloadSsoProtectionDeploymentTypeEnum2Key;
+											deploymentType: UserEventPayloadSsoProtectionDeploymentTypeEnumKey;
 									  }
 									| UserEventPayloadSsoProtectionKey
 							  )
@@ -13061,64 +12186,10 @@ export type UserEvent = {
 						removedProviders: string[];
 				  }
 				| {
-						prevProjectWebAnalytics?:
-							| ({
-									canceledAt?: number | undefined;
-									disabledAt?: number | undefined;
-									enabledAt?: number | undefined;
-									hasData?: true | undefined;
-									id: string;
-							  } | null)
-							| undefined;
-						projectId: string;
-						projectName: string;
-						projectWebAnalytics?:
-							| {
-									canceledAt?: number | undefined;
-									disabledAt?: number | undefined;
-									enabledAt?: number | undefined;
-									hasData?: true | undefined;
-									id: string;
-							  }
-							| undefined;
-				  }
-				| {
-						gitProvider: string;
-						gitProviderGroupDescriptor: string;
-						gitScope: string;
-				  }
-				| {
-						projectId: string;
-						sandboxId: string;
-				  }
-				| {
 						alias: string;
 						projectId?: string | undefined;
 						sandboxId?: string | undefined;
 						sandboxName: string;
-				  }
-				| {
-						expiryNotificationLeadTime: number;
-						projectId: string;
-						projectName: string;
-						sandboxName: string;
-				  }
-				| {
-						processes: UserEventPayloadProcessesEnumKey;
-						projectId: string;
-						sandboxName: string;
-				  }
-				| {
-						email: string;
-						name: string;
-						projectId: string;
-						sandboxId: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						snapshotId: string;
-						targetRegions: string[];
 				  }
 				| {
 						instances: number;
@@ -13176,76 +12247,6 @@ export type UserEvent = {
 						url: string;
 				  }
 				| {
-						env?: string | undefined;
-						factors?:
-							| {
-									legacy?: (false | true) | undefined;
-									origin: UserEventPayloadFactorsOriginEnum4Key;
-									ssoType?: string | undefined;
-									teamId?: string | undefined;
-									username?: string | undefined;
-							  }[]
-							| undefined;
-						geolocation?:
-							| ({
-									city?:
-										| {
-												names: {
-													en: string;
-												};
-										  }
-										| undefined;
-									country: {
-										names: {
-											en: string;
-										};
-									};
-									most_specific_subdivision?:
-										| {
-												names: {
-													en: string;
-												};
-										  }
-										| undefined;
-									regionName?: string | undefined;
-							  } | null)
-							| undefined;
-						os?: string | undefined;
-						ssoType?: string | undefined;
-						userAgent?: string | undefined;
-						username?: string | undefined;
-						viaApple?: (false | true) | undefined;
-						viaBitbucket?: (false | true) | undefined;
-						viaGithub?: (false | true) | undefined;
-						viaGitlab?: (false | true) | undefined;
-						viaGoogle?: (false | true) | undefined;
-						viaOTP?: (false | true) | undefined;
-						viaPasskey?: (false | true) | undefined;
-						viaSamlSso?: (false | true) | undefined;
-				  }
-				| {
-						bitbucketEmail: string;
-						bitbucketLogin: string;
-						bitbucketName: string;
-						email: string;
-						zeitAccount: string;
-						zeitAccountType: string;
-				  }
-				| {
-						email: string;
-						githubLogin: string;
-						zeitAccount: string;
-						zeitAccountType: string;
-				  }
-				| {
-						email: string;
-						gitlabEmail: string;
-						gitlabLogin: string;
-						gitlabName: string;
-						zeitAccount: string;
-						zeitAccountType: string;
-				  }
-				| {
 						analyticsId?: string | undefined;
 						previous: {
 							sampleRatePercent: number | null;
@@ -13255,10 +12256,6 @@ export type UserEvent = {
 						projectName?: string | undefined;
 						sampleRatePercent: number | null;
 						spendLimitInDollars: number | null;
-				  }
-				| {
-						acceptanceId: string;
-						termsVersion: string;
 				  }
 				| {
 						storeType: UserEventPayloadStoreTypeEnumKey;
@@ -13290,31 +12287,6 @@ export type UserEvent = {
 						locked: false | true;
 				  }
 				| {
-						store: {
-							id: string;
-							name?: string | undefined;
-							type: UserEventPayloadStoreTypeEnum2Key;
-						};
-				  }
-				| {
-						store: {
-							id: string;
-							name?: string | undefined;
-							type: UserEventPayloadStoreTypeEnum3Key;
-						};
-						destinationTeamId: string;
-						destinationTeamName: string;
-				  }
-				| {
-						store: {
-							id: string;
-							name?: string | undefined;
-							type: UserEventPayloadStoreTypeEnum4Key;
-						};
-						originTeamId: string;
-						originTeamName: string;
-				  }
-				| {
 						actorId?: string | undefined;
 						actorType?: UserEventPayloadActorTypeEnum5Key | undefined;
 						caseNumber?: string | undefined;
@@ -13325,23 +12297,14 @@ export type UserEvent = {
 						slug: string;
 				  }
 				| {
-						next: UserEventPayloadNextEnumKey | null;
-						previous: UserEventPayloadPreviousEnumKey | null;
-						teamSlug?: string | undefined;
-				  }
-				| {
-						action: UserEventPayloadActionEnum10Key;
-						targetId: string;
-				  }
-				| {
 						disabled?: (false | true) | undefined;
 						actorName?: string | undefined;
 						actorType?: "admin" | undefined;
 				  }
 				| {
 						isSystemInitiated?: (false | true) | undefined;
-						next?: UserEventPayloadNextEnum2Key | undefined;
-						previous?: UserEventPayloadPreviousEnum2Key | undefined;
+						next?: UserEventPayloadNextEnumKey | undefined;
+						previous?: UserEventPayloadPreviousEnumKey | undefined;
 						reason?: UserEventPayloadReasonEnum2Key | undefined;
 				  }
 				| {
@@ -13368,20 +12331,6 @@ export type UserEvent = {
 						timestamp?: number | undefined;
 				  }
 				| {
-						next: {
-							deploymentSources?: (unknown[] | null) | undefined;
-							gitSources?: (unknown[] | null) | undefined;
-						} | null;
-						previous: {
-							deploymentSources?: (unknown[] | null) | undefined;
-							gitSources?: (unknown[] | null) | undefined;
-						} | null;
-				  }
-				| {
-						enabled: false | true;
-						scope?: "organization" | undefined;
-				  }
-				| {
 						domain?: string | undefined;
 						enabled: false | true;
 				  }
@@ -13399,37 +12348,6 @@ export type UserEvent = {
 						emailDomain?: (string | null) | undefined;
 				  }
 				| {
-						deletedCount: number;
-						inviteIds: string[];
-				  }
-				| {
-						expiresAt: string;
-						maxUses: number;
-						name?: string | undefined;
-						publicId: string;
-						role: string;
-				  }
-				| {
-						name?: string | undefined;
-						publicId: string;
-				  }
-				| {
-						directoryType?: string | undefined;
-						entitlements?: string[] | undefined;
-						invitationRole?: string | undefined;
-						invitedEmail?: string | undefined;
-						invitedUid?: string | undefined;
-						invitedUser?:
-							| {
-									email: string;
-									username: string;
-							  }
-							| undefined;
-						origin?: string | undefined;
-						ssoType?: string | undefined;
-						teamSlug?: string | undefined;
-				  }
-				| {
 						bitbucketUsername?: (string | null) | undefined;
 						githubUsername?: (string | null) | undefined;
 						gitlabUsername?: (string | null) | undefined;
@@ -13437,14 +12355,6 @@ export type UserEvent = {
 						teamId?: string | undefined;
 						teamName: string;
 						updatedUid?: string | undefined;
-						username?: string | undefined;
-				  }
-				| {
-						bitbucketUsername?: (string | null) | undefined;
-						githubUsername?: (string | null) | undefined;
-						gitlabUsername?: (string | null) | undefined;
-						gitUsername?: (string | null) | undefined;
-						teamName: string;
 						username?: string | undefined;
 				  }
 				| {
@@ -13517,34 +12427,7 @@ export type UserEvent = {
 						requestedTeamName: string;
 						requestedTeamSlug?: string | undefined;
 						requestedUserName?: string | undefined;
-						source?: UserEventPayloadSourceEnum2Key | undefined;
-				  }
-				| {
-						directoryType?: string | undefined;
-						origin?: string | undefined;
-						previousRole: string;
-						previousTeamPermissions?: UserEventPayloadPreviousTeamPermissionsEnumKey[] | undefined;
-						previousTeamRoles?: UserEventPayloadPreviousTeamRolesEnumKey[] | undefined;
-						role?: string | undefined;
-						ssoType?: string | undefined;
-						teamPermissions?: UserEventPayloadTeamPermissionsEnumKey[] | undefined;
-						teamRoles?: UserEventPayloadTeamRolesEnumKey[] | undefined;
-						teamSlug?: string | undefined;
-						updatedUid?: string | undefined;
-						updatedUser?:
-							| {
-									email: string;
-									username: string;
-							  }
-							| undefined;
-				  }
-				| {
-						authorized: false | true;
-						email?: string | undefined;
-						reason?: string | undefined;
-				  }
-				| {
-						enforced: false | true;
+						source?: UserEventPayloadSourceEnumKey | undefined;
 				  }
 				| {
 						nextConcurrentBuilds: number;
@@ -13580,9 +12463,6 @@ export type UserEvent = {
 						actorType: "admin";
 				  }
 				| {
-						consent: UserEventPayloadConsentEnum2Key;
-				  }
-				| {
 						/**
 						 * @description Represents configuration for remote caching
 						 */
@@ -13605,7 +12485,10 @@ export type UserEvent = {
 				  }
 				| {
 						enabled: false | true;
-						scope: UserEventPayloadScopeEnum12Key;
+						scope: UserEventPayloadScopeEnum2Key;
+				  }
+				| {
+						enforced: false | true;
 				  }
 				| {
 						next?:
@@ -13766,16 +12649,6 @@ export type UserEvent = {
 						reason: "limits-exceeded";
 				  }
 				| {
-						organizationId: string;
-				  }
-				| {
-						organizationId: string;
-						teamIds: string[];
-				  }
-				| {
-						teamName?: string | undefined;
-				  }
-				| {
 						actorId?: string | undefined;
 						/**
 						 * @description Human-readable admin who performed the removal.
@@ -13832,10 +12705,6 @@ export type UserEvent = {
 						reason?: string | undefined;
 				  }
 				| {
-						scope: UserEventPayloadScopeEnum13Key;
-						scopeId?: string | undefined;
-				  }
-				| {
 						email: string;
 						prevEmail: string;
 				  }
@@ -13858,7 +12727,7 @@ export type UserEvent = {
 							hostedDomainMatch: false | true;
 							mxOutcome: UserEventPayloadDecisionMxOutcomeEnumKey;
 						};
-						outcome: UserEventPayloadOutcomeEnum2Key;
+						outcome: UserEventPayloadOutcomeEnumKey;
 						provider: "google";
 						providerSubjectId: string;
 				  }
@@ -13872,55 +12741,6 @@ export type UserEvent = {
 						actorType: "admin";
 				  }
 				| {
-						projectId: string;
-						projectName: string;
-						repositoryName: string;
-				  }
-				| {
-						digest: string;
-						projectId: string;
-						projectName: string;
-						reference: string;
-						repositoryName: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						reference: string;
-						repositoryName: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						repositoryName: string;
-						sharedWithTeamId: string;
-						sharedWithTeamSlug: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						repositoryName: string;
-						sharedWithTeamId: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						public: false | true;
-						repositoryName: string;
-				  }
-				| {
-						projectId: string;
-						projectName: string;
-						removedTeamIds: string[];
-						repositoryName: string;
-				  }
-				| {
-						enabled: false | true;
-						organizationId?: string | undefined;
-						repository?: string | undefined;
-						repositoryId: string;
-				  }
-				| {
 						ciEnabled: false | true;
 						organizationId: string;
 						repository: string;
@@ -13930,6 +12750,91 @@ export type UserEvent = {
 						 * @description When the pause would have ended on its own, in epoch milliseconds.
 						 */
 						blockedUntil: number;
+				  }
+				| {
+						cadence: UserEventPayloadCadenceEnumKey;
+						projectIds: string[];
+						scope?: UserEventPayloadScopeEnum3Key | undefined;
+						team: {
+							id: string;
+							name?: string | undefined;
+						};
+				  }
+				| {
+						next: {
+							enabled: false | true;
+							issuerUrls: string[];
+						};
+						previous: {
+							enabled: false | true;
+							issuerUrls: string[];
+						};
+						scope: UserEventPayloadScopeEnum4Key;
+				  }
+				| {
+						checkId: string;
+						checkName: string;
+						projectId: string;
+						projectName: string;
+				  }
+				| DeploymentCheckUpdatedPayload
+				| {
+						deployment: {
+							id: string;
+							meta: {
+								[key: string]: string;
+							};
+							name: string;
+							url: string;
+						};
+						deploymentId: string;
+						projectId?: string | undefined;
+						url: string;
+				  }
+				| {
+						/**
+						 * @description Stable account id on `provider`.
+						 */
+						actorAccountId: string | null;
+						/**
+						 * @description Display name only. Logins are mutable; join on `actorAccountId`.
+						 */
+						actorLogin: string | null;
+						/**
+						 * @description Branch actually pushed to, or the requested one if blocked.
+						 */
+						destinationBranch: string | null;
+						/**
+						 * @description "owner/name", or the raw request value if blocked before it resolved.
+						 */
+						destinationRepo: string;
+						/**
+						 * @description Sanitized code, never a raw error message.
+						 */
+						failureCode?: string | undefined;
+						/**
+						 * @description Mirrors `PushFailureStage` in `api-git-providers`.
+						 */
+						failureStage?: UserEventPayloadFailureStageEnumKey | undefined;
+						/**
+						 * @description Set only when an App installation token was minted (GitHub only).
+						 */
+						installationId: string | null;
+						outcome: UserEventPayloadOutcomeEnum2Key;
+						provider: UserEventPayloadProviderEnum10Key;
+						resultCommitSha: string | null;
+						sourceCommitSha: string | null;
+						/**
+						 * @description Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.
+						 */
+						sourceRepo: string | null;
+						usedAppToken: false | true;
+				  }
+				| {
+						enabled: false | true;
+						organizationId?: string | undefined;
+						repository?: string | undefined;
+						repositoryId: string;
 				  }
 				| {
 						commitSha: string;
@@ -13945,87 +12850,39 @@ export type UserEvent = {
 						repository: string;
 				  }
 				| {
-						configuration: {
-							id: string;
-							name?: string | undefined;
-						};
-						peering: {
-							accountId: string;
-							id: string;
-							region: string;
-							vpcId: string;
-						};
-						team: {
-							id: string;
-							name: string;
-						};
+						/**
+						 * @description Stable GitHub user id.
+						 */
+						actorAccountId: number | null;
+						/**
+						 * @description Display name only. Logins are mutable; join on `actorAccountId`.
+						 */
+						actorLogin: string;
+						gitOwnerName: string;
+						gitRepositoryName: string;
+						headSha: string;
+						/**
+						 * @description The actor opted in on their own pull request instead of approving it.
+						 */
+						isAuthor?: (false | true) | undefined;
+						prNumber: number;
+						reviewUrl: string;
+						/**
+						 * @description The `:must-assume` team the approval counted for, e.g. "vercel/leads".
+						 */
+						team: string;
 				  }
 				| {
-						configuration: {
-							id: string;
-							name?: string | undefined;
-						};
-						peering: {
-							id: string;
-							name?: string | undefined;
-						};
-						team: {
-							id: string;
-							name: string;
-						};
-				  }
-				| {
-						configuration: {
-							id: string;
-							name?: string | undefined;
-						};
-						newName?: string | undefined;
-						peering: {
-							id: string;
-							name?: string | undefined;
-						};
-						team: {
-							id: string;
-							name: string;
-						};
-				  }
-				| {
-						protectedProjectCount: number;
-						protectionEnabled: false | true;
-						vulnerabilities: string[];
-				  }
-				| {
-						cadence: UserEventPayloadCadenceEnumKey;
-						projectIds: string[];
-						scope?: UserEventPayloadScopeEnum14Key | undefined;
-						team: {
-							id: string;
-							name?: string | undefined;
-						};
-				  }
-				| {
-						tier: UserEventPayloadTierEnumKey;
-				  }
-				| {
-						id: string;
-						url: string;
-				  }
-				| {
-						deploymentId: string;
-						projectId: string;
-						projectName?: string | undefined;
-						runId: string;
-				  }
-				| {
+						gitOwnerName: string;
+						gitRepositoryName: string;
 						next: {
+							autoAddReviewers: false | true;
 							enabled: false | true;
-							issuerUrls: string[];
 						};
 						previous: {
+							autoAddReviewers: false | true;
 							enabled: false | true;
-							issuerUrls: string[];
 						};
-						scope: UserEventPayloadScopeEnum15Key;
 				  }
 				| {
 						boardId: string;
@@ -14342,6 +13199,9 @@ export type UserEvent = {
 						removed: string[];
 				  }
 				| {
+						enabled: false | true;
+				  }
+				| {
 						amount: string;
 						purchaseIntentId: string;
 				  }
@@ -14360,14 +13220,14 @@ export type UserEvent = {
 				  }
 				| {
 						enabled: false | true;
-						mode: UserEventPayloadModeEnum3Key;
+						mode: UserEventPayloadModeEnumKey;
 				  }
 				| {
 						endpointOrigin: string;
 				  }
 				| {
 						failureMode?: UserEventPayloadFailureModeEnumKey | undefined;
-						mode?: UserEventPayloadModeEnum4Key | undefined;
+						mode?: UserEventPayloadModeEnum2Key | undefined;
 						rolloutPercent?: number | undefined;
 						timeoutMs?: number | undefined;
 				  }
@@ -14497,6 +13357,30 @@ export type UserEvent = {
 						};
 				  }
 				| {
+						name: string;
+						ownerId: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						srcImages: string[];
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						tags: string[];
+						target?: string | undefined;
+				  }
+				| {
+						path: string;
+						projectId: string;
+						projectName: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+				  }
+				| {
 						expiresAt?: (number | null) | undefined;
 						projectId: string;
 						scope: string;
@@ -14539,7 +13423,7 @@ export type UserEvent = {
 						rulesetName: string;
 				  }
 				| {
-						action?: UserEventPayloadActionEnum11Key | undefined;
+						action?: UserEventPayloadActionEnum10Key | undefined;
 						active: false | true;
 						projectId: string;
 						rulesetName: string;
@@ -14551,7 +13435,7 @@ export type UserEvent = {
 						projectName?: string | undefined;
 				  }
 				| {
-						action: UserEventPayloadActionEnum12Key;
+						action: UserEventPayloadActionEnum11Key;
 				  }
 				| {
 						environment: string;
@@ -14575,6 +13459,267 @@ export type UserEvent = {
 						previousOwnerId: string;
 						projectId: string;
 						projectName?: string | undefined;
+				  }
+				| {
+						edgeConfigDigest: string;
+						edgeConfigId: string;
+						edgeConfigSlug: string;
+				  }
+				| {
+						edgeConfigDigest: string;
+						edgeConfigId: string;
+						edgeConfigSlug: string;
+						edgeConfigBackupVersionId: string;
+				  }
+				| {
+						edgeConfigId: string;
+						edgeConfigSchema?: object | undefined;
+						edgeConfigSlug: string;
+				  }
+				| {
+						edgeConfigDigest?: string | undefined;
+						edgeConfigId: string;
+						edgeConfigSlug: string;
+				  }
+				| {
+						edgeConfig: {
+							id: string;
+							slug: string;
+						};
+						fromAccount: {
+							id: string;
+							slug?: string | undefined;
+							type: UserEventPayloadFromAccountTypeEnumKey;
+							username?: string | undefined;
+						};
+						toAccount: {
+							id: string;
+							slug?: string | undefined;
+							type: UserEventPayloadToAccountTypeEnumKey;
+							username?: string | undefined;
+						};
+				  }
+				| {
+						edgeConfigId: string;
+						edgeConfigSlug: string;
+						edgeConfigTokenId: string;
+						label: string;
+				  }
+				| {
+						edgeConfigId: string;
+						edgeConfigSlug: string;
+						/**
+						 * @description ids of deleted tokens
+						 */
+						edgeConfigTokenIds: string[];
+				  }
+				| {
+						prevProjectWebAnalytics?:
+							| ({
+									canceledAt?: number | undefined;
+									disabledAt?: number | undefined;
+									enabledAt?: number | undefined;
+									hasData?: true | undefined;
+									id: string;
+							  } | null)
+							| undefined;
+						projectId: string;
+						projectName: string;
+						projectWebAnalytics?:
+							| {
+									canceledAt?: number | undefined;
+									disabledAt?: number | undefined;
+									enabledAt?: number | undefined;
+									hasData?: true | undefined;
+									id: string;
+							  }
+							| undefined;
+				  }
+				| {
+						documentId: string;
+						fingerprint: string;
+						slug: string;
+						title: string;
+				  }
+				| {
+						count: number;
+						documents: {
+							documentId: string;
+							fingerprint: string;
+							slug: string;
+							title: string;
+						}[];
+				  }
+				| {
+						protectedProjectCount: number;
+						protectionEnabled: false | true;
+						vulnerabilities: string[];
+				  }
+				| {
+						configuration: {
+							id: string;
+							name: string;
+						};
+				  }
+				| {
+						configuration: {
+							id: string;
+							name?: string | undefined;
+						};
+						newName: string;
+						team: {
+							id: string;
+							name: string;
+						};
+				  }
+				| {
+						perimeter: {
+							id: string;
+							name: string;
+							version: number;
+						};
+				  }
+				| {
+						perimeter: {
+							id: string;
+							name: string;
+							version: number;
+						};
+						sourceVersion: number;
+				  }
+				| {
+						endpoint: {
+							awsServiceName: string;
+							configurationId: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							vercelRegion: string;
+						};
+						networkName?: string | undefined;
+						scope: "network";
+				  }
+				| {
+						endpoint: {
+							awsServiceName: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							projectId: string;
+							vercelRegion: string;
+						};
+						projectName?: string | undefined;
+						scope?: "project" | undefined;
+				  }
+				| {
+						privateLinkEndpoint: {
+							id: string;
+							name: string;
+						};
+						projectId: string;
+						projectName?: string | undefined;
+						scope?: "project" | undefined;
+				  }
+				| {
+						current: {
+							awsServiceName: string;
+							configurationId: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							vercelRegion: string;
+						};
+						networkName?: string | undefined;
+						prev: {
+							awsServiceName: string;
+							configurationId: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							vercelRegion: string;
+						};
+						scope: "network";
+				  }
+				| {
+						current: {
+							awsServiceName: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							projectId: string;
+							vercelRegion: string;
+						};
+						prev: {
+							awsServiceName: string;
+							id: string;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+							projectId: string;
+							vercelRegion: string;
+						};
+						projectName?: string | undefined;
+						scope?: "project" | undefined;
+				  }
+				| {
+						previousEndpoint: {
+							environmentIds?: string[] | undefined;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+						};
+						privateLinkEndpoint: {
+							id: string;
+							environmentIds?: string[] | undefined;
+							name: string;
+							privateDnsNames?: string[] | undefined;
+						};
+						projectId: string;
+						projectName?: string | undefined;
+						scope?: "project" | undefined;
+				  }
+				| {
+						configuration: {
+							id: string;
+							name?: string | undefined;
+						};
+						peering: {
+							accountId: string;
+							id: string;
+							region: string;
+							vpcId: string;
+						};
+						team: {
+							id: string;
+							name: string;
+						};
+				  }
+				| {
+						configuration: {
+							id: string;
+							name?: string | undefined;
+						};
+						peering: {
+							id: string;
+							name?: string | undefined;
+						};
+						team: {
+							id: string;
+							name: string;
+						};
+				  }
+				| {
+						configuration: {
+							id: string;
+							name?: string | undefined;
+						};
+						newName?: string | undefined;
+						peering: {
+							id: string;
+							name?: string | undefined;
+						};
+						team: {
+							id: string;
+							name: string;
+						};
 				  }
 				| {
 						accessGroup: {
@@ -14628,6 +13773,333 @@ export type UserEvent = {
 							id: string;
 							username?: string | undefined;
 						};
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+						permissions?: UserEventPayloadPermissionsEnumKey[] | undefined;
+						scopes: UserEventPayloadScopesEnumKey[];
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+						nextPermissions?: UserEventPayloadNextPermissionsEnumKey[] | undefined;
+						nextScopes: UserEventPayloadNextScopesEnumKey[];
+				  }
+				| {
+						after?:
+							| {
+									permissions?: UserEventPayloadAfterPermissionsEnumKey[] | undefined;
+									resources?:
+										| {
+												/**
+												 * @description Specific project IDs or all projects on the team (`['*']`).
+												 */
+												projectIds: {
+													items: {
+														type: "string";
+													};
+													required: true;
+													type: "list";
+												};
+										  }
+										| undefined;
+							  }
+							| undefined;
+						appId?: string | undefined;
+						appName: string;
+						before?:
+							| {
+									permissions?: UserEventPayloadBeforePermissionsEnumKey[] | undefined;
+									resources?:
+										| {
+												/**
+												 * @description Specific project IDs or all projects on the team (`['*']`).
+												 */
+												projectIds: {
+													items: {
+														type: "string";
+													};
+													required: true;
+													type: "list";
+												};
+										  }
+										| undefined;
+							  }
+							| undefined;
+						installationId?: string | undefined;
+						organizationId?: string | undefined;
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+						organizationId?: string | undefined;
+						permissions?: UserEventPayloadPermissionsEnum2Key[] | undefined;
+						resources?:
+							| {
+									/**
+									 * @description Specific project IDs or all projects on the team (`['*']`).
+									 */
+									projectIds: {
+										items: {
+											type: "string";
+										};
+										required: true;
+										type: "list";
+									};
+							  }
+							| undefined;
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+						secretLastFourChars?: string | undefined;
+				  }
+				| {
+						/**
+						 * @description Note that not all historical events have this field.
+						 */
+						app?:
+							| {
+									/**
+									 * @description The App's ID.
+									 */
+									id: string;
+									/**
+									 * @description The App's name at the moment this even was published (it may have changed since then).
+									 */
+									name: string;
+							  }
+							| undefined;
+						/**
+						 * @description The App's ID. Note that not all historical events have this field.
+						 */
+						appId?: string | undefined;
+						/**
+						 * @description The App's name at the moment this even was published (it may have changed since then).
+						 */
+						appName: string;
+						/**
+						 * @description UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field.
+						 */
+						issuedBefore?: number | undefined;
+				  }
+				| {
+						appId?: string | undefined;
+						appName: string;
+						organizationId?: string | undefined;
+				  }
+				| {
+						/**
+						 * @description UNIX timestamp in milliseconds.
+						 */
+						expiresAt: number;
+						name?: string | undefined;
+						/**
+						 * @description The session it was started from.
+						 */
+						originSessionId: string;
+						sessionId: string;
+				  }
+				| {
+						name?: string | undefined;
+						sessionId: string;
+				  }
+				| {
+						avatar?: string | undefined;
+				  }
+				| {
+						oldPasswordProtection: {
+							deploymentType: UserEventPayloadOldPasswordProtectionDeploymentTypeEnum2Key;
+						} | null;
+						passwordChanged?: (false | true) | undefined;
+						passwordProtection: {
+							deploymentType: UserEventPayloadPasswordProtectionDeploymentTypeEnum2Key;
+						} | null;
+						scope: "team";
+				  }
+				| {
+						oldSsoProtection: {
+							april2026SecurityIncidentMigrationAppliedFrom?:
+								| (UserEventPayloadOldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key | null)
+								| undefined;
+							cve55182MigrationAppliedFrom?:
+								| (UserEventPayloadOldSsoProtectionCve55182MigrationAppliedFromEnum2Key | null)
+								| undefined;
+							deploymentType: UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key;
+						} | null;
+						scope: UserEventPayloadScopeEnum12Key;
+						ssoProtection: {
+							april2026SecurityIncidentMigrationAppliedFrom?:
+								| (UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key | null)
+								| undefined;
+							cve55182MigrationAppliedFrom?:
+								| (UserEventPayloadSsoProtectionCve55182MigrationAppliedFromEnum2Key | null)
+								| undefined;
+							deploymentType: UserEventPayloadSsoProtectionDeploymentTypeEnum2Key;
+						} | null;
+				  }
+				| {
+						mode: "none" | null;
+						previousMode: "none" | null;
+						scope: "organization";
+				  }
+				| {
+						mode: UserEventPayloadModeEnum4Key;
+						previousMode: UserEventPayloadPreviousModeEnum2Key;
+				  }
+				| {
+						previousRule: {
+							email: string;
+						};
+						team: {
+							id: string;
+							name?: string | undefined;
+						};
+				  }
+				| {
+						nextRule?:
+							| {
+									email: string;
+							  }
+							| undefined;
+						previousRule?:
+							| {
+									email: string;
+							  }
+							| undefined;
+						team: {
+							id: string;
+							name?: string | undefined;
+						};
+				  }
+				| {
+						deletedUid?: string | undefined;
+						deletedUser?:
+							| {
+									email: string;
+									username: string;
+							  }
+							| undefined;
+						emailDomain?: string | undefined;
+				  }
+				| {
+						algorithm: string;
+						issuerId: string;
+						issuerName: string;
+						managedBy?: string | undefined;
+						origin: string;
+				  }
+				| {
+						issuerId: string;
+						issuerName: string;
+						managedBy?: string | undefined;
+				  }
+				| {
+						issuerId: string;
+						issuerName: string;
+						keyId?: string | undefined;
+				  }
+				| {
+						clientId?: string | undefined;
+						environments?: string[] | undefined;
+						issuerId: string;
+						issuerName: string;
+						kind: string;
+						projectId?: string | undefined;
+				  }
+				| {
+						issuerId: string;
+						issuerName: string;
+						kind: string;
+						policyKey: string;
+				  }
+				| {
+						env?: string | undefined;
+						factors?:
+							| (
+									| {
+											legacy?: (false | true) | undefined;
+											origin: UserEventPayloadFactorsOriginEnumKey;
+											ssoType?: string | undefined;
+											teamId?: string | undefined;
+											username?: string | undefined;
+									  }[]
+									| (
+											| {
+													legacy?: (false | true) | undefined;
+													origin: UserEventPayloadFactorsOriginEnum2Key;
+													ssoType?: string | undefined;
+													teamId?: string | undefined;
+													username?: string | undefined;
+											  }
+											| {
+													origin: UserEventPayloadFactorsOriginEnum3Key;
+											  }
+									  )[]
+							  )
+							| undefined;
+						geolocation?:
+							| ({
+									city?:
+										| {
+												names: {
+													en: string;
+												};
+										  }
+										| undefined;
+									country: {
+										names: {
+											en: string;
+										};
+									};
+									most_specific_subdivision?:
+										| {
+												names: {
+													en: string;
+												};
+										  }
+										| undefined;
+									regionName?: string | undefined;
+							  } | null)
+							| undefined;
+						/**
+						 * @description Browser login correlation ID. This is not an authentication credential.
+						 */
+						loginSessionId?: string | undefined;
+						os?: string | undefined;
+						ssoType?: string | undefined;
+						userAgent?: string | undefined;
+						username?: string | undefined;
+						viaApple?: (false | true) | undefined;
+						viaBitbucket?: (false | true) | undefined;
+						viaGithub?: (false | true) | undefined;
+						viaGitlab?: (false | true) | undefined;
+						viaGoogle?: (false | true) | undefined;
+						viaOTP?: (false | true) | undefined;
+						viaPasskey?: (false | true) | undefined;
+						viaSamlSso?: (false | true) | undefined;
+				  }
+				| {
+						login: string;
+						provider: UserEventPayloadProviderEnum11Key;
+				  }
+				| {
+						enablePolyrepoBranchRouting?: (false | true) | undefined;
+						fallbackEnvironment?: string | undefined;
+						id: string;
+						name?: string | undefined;
+						prev: {
+							enablePolyrepoBranchRouting?: (false | true) | undefined;
+							fallbackEnvironment: string;
+							name: string;
+							slug: string;
+						};
+						slug?: string | undefined;
 				  }
 				| {
 						organizationId: string;
@@ -14768,6 +14240,52 @@ export type UserEvent = {
 						teamName: string;
 				  }
 				| {
+						project: {
+							id?: string | undefined;
+							name: string;
+						};
+						projectMembership: {
+							createdAt: number;
+							role: UserEventPayloadProjectMembershipRoleEnumKey;
+							uid: string;
+							username?: string | undefined;
+						} | null;
+				  }
+				| {
+						project: {
+							id?: string | undefined;
+							invitedUserId?: string | undefined;
+							invitedUserName: string;
+							name: string;
+							role: UserEventPayloadProjectRoleEnumKey;
+						};
+				  }
+				| {
+						project: {
+							id?: string | undefined;
+							name: string;
+						};
+						removedMembership: {
+							createdAt: number;
+							role: UserEventPayloadRemovedMembershipRoleEnumKey;
+							uid: string;
+							username?: string | undefined;
+						};
+				  }
+				| {
+						project: {
+							id: string;
+							name: string;
+						};
+						projectMembership: {
+							createdAt?: number | undefined;
+							role?: UserEventPayloadProjectMembershipRoleEnum2Key | undefined;
+							uid?: string | undefined;
+							previousRole?: UserEventPayloadProjectMembershipPreviousRoleEnumKey | undefined;
+							username?: string | undefined;
+						};
+				  }
+				| {
 						deliveryMode: UserEventPayloadDeliveryModeEnumKey;
 						destinationAccountId?: string | undefined;
 						destinationAccountName?: string | undefined;
@@ -14798,6 +14316,11 @@ export type UserEvent = {
 						projectName: string;
 						requestedByUserId?: string | undefined;
 						actorType: "admin";
+				  }
+				| {
+						gitProvider: string;
+						gitProviderGroupDescriptor: string;
+						gitScope: string;
 				  }
 				| {
 						connectionId: string;
@@ -14871,6 +14394,183 @@ export type UserEvent = {
 						signingKeyId: string | null;
 				  }
 				| {
+						env?: string | undefined;
+						factors?:
+							| {
+									legacy?: (false | true) | undefined;
+									origin: UserEventPayloadFactorsOriginEnum4Key;
+									ssoType?: string | undefined;
+									teamId?: string | undefined;
+									username?: string | undefined;
+							  }[]
+							| undefined;
+						geolocation?:
+							| ({
+									city?:
+										| {
+												names: {
+													en: string;
+												};
+										  }
+										| undefined;
+									country: {
+										names: {
+											en: string;
+										};
+									};
+									most_specific_subdivision?:
+										| {
+												names: {
+													en: string;
+												};
+										  }
+										| undefined;
+									regionName?: string | undefined;
+							  } | null)
+							| undefined;
+						os?: string | undefined;
+						ssoType?: string | undefined;
+						userAgent?: string | undefined;
+						username?: string | undefined;
+						viaApple?: (false | true) | undefined;
+						viaBitbucket?: (false | true) | undefined;
+						viaGithub?: (false | true) | undefined;
+						viaGitlab?: (false | true) | undefined;
+						viaGoogle?: (false | true) | undefined;
+						viaOTP?: (false | true) | undefined;
+						viaPasskey?: (false | true) | undefined;
+						viaSamlSso?: (false | true) | undefined;
+				  }
+				| {
+						bitbucketEmail: string;
+						bitbucketLogin: string;
+						bitbucketName: string;
+						email: string;
+						zeitAccount: string;
+						zeitAccountType: string;
+				  }
+				| {
+						email: string;
+						githubLogin: string;
+						zeitAccount: string;
+						zeitAccountType: string;
+				  }
+				| {
+						email: string;
+						gitlabEmail: string;
+						gitlabLogin: string;
+						gitlabName: string;
+						zeitAccount: string;
+						zeitAccountType: string;
+				  }
+				| {
+						acceptanceId: string;
+						termsVersion: string;
+				  }
+				| {
+						next: UserEventPayloadNextEnum2Key | null;
+						previous: UserEventPayloadPreviousEnum2Key | null;
+						teamSlug?: string | undefined;
+				  }
+				| {
+						action: UserEventPayloadActionEnum12Key;
+						targetId: string;
+				  }
+				| {
+						next: {
+							deploymentSources?: (unknown[] | null) | undefined;
+							gitSources?: (unknown[] | null) | undefined;
+						} | null;
+						previous: {
+							deploymentSources?: (unknown[] | null) | undefined;
+							gitSources?: (unknown[] | null) | undefined;
+						} | null;
+				  }
+				| {
+						enabled: false | true;
+						scope?: "organization" | undefined;
+				  }
+				| {
+						deletedCount: number;
+						inviteIds: string[];
+				  }
+				| {
+						expiresAt: string;
+						maxUses: number;
+						name?: string | undefined;
+						publicId: string;
+						role: string;
+				  }
+				| {
+						name?: string | undefined;
+						publicId: string;
+				  }
+				| {
+						directoryType?: string | undefined;
+						entitlements?: string[] | undefined;
+						invitationRole?: string | undefined;
+						invitedEmail?: string | undefined;
+						invitedUid?: string | undefined;
+						invitedUser?:
+							| {
+									email: string;
+									username: string;
+							  }
+							| undefined;
+						origin?: string | undefined;
+						ssoType?: string | undefined;
+						teamSlug?: string | undefined;
+				  }
+				| {
+						bitbucketUsername?: (string | null) | undefined;
+						githubUsername?: (string | null) | undefined;
+						gitlabUsername?: (string | null) | undefined;
+						gitUsername?: (string | null) | undefined;
+						teamName: string;
+						username?: string | undefined;
+				  }
+				| {
+						directoryType?: string | undefined;
+						origin?: string | undefined;
+						previousRole: string;
+						previousTeamPermissions?: UserEventPayloadPreviousTeamPermissionsEnumKey[] | undefined;
+						previousTeamRoles?: UserEventPayloadPreviousTeamRolesEnumKey[] | undefined;
+						role?: string | undefined;
+						ssoType?: string | undefined;
+						teamPermissions?: UserEventPayloadTeamPermissionsEnumKey[] | undefined;
+						teamRoles?: UserEventPayloadTeamRolesEnumKey[] | undefined;
+						teamSlug?: string | undefined;
+						updatedUid?: string | undefined;
+						updatedUser?:
+							| {
+									email: string;
+									username: string;
+							  }
+							| undefined;
+				  }
+				| {
+						authorized: false | true;
+						email?: string | undefined;
+						reason?: string | undefined;
+				  }
+				| {
+						consent: UserEventPayloadConsentEnum2Key;
+				  }
+				| {
+						organizationId: string;
+				  }
+				| {
+						organizationId: string;
+						teamIds: string[];
+				  }
+				| {
+						teamName?: string | undefined;
+				  }
+				| {
+						scope: UserEventPayloadScopeEnum15Key;
+						scopeId?: string | undefined;
+				  }
+				| {
 						flowId?: string | undefined;
 						loginSessionId?: string | undefined;
 						method: UserEventPayloadMethodEnumKey;
@@ -14926,6 +14626,208 @@ export type UserEvent = {
 							enabled: false | true;
 							totpVerified: false | true;
 						};
+				  }
+				| {
+						accessTokenRotation: false | true;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						permanentTokensExpireAt?: number | undefined;
+				  }
+				| {
+						configurationId: string;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+				  }
+				| {
+						configurationId: string;
+						integrationId: string;
+						integrationName?: string | undefined;
+						integrationSlug: string;
+						newOwner: {
+							id: string;
+							username: string;
+						} | null;
+						userId: string;
+				  }
+				| {
+						configurationId: string;
+						confirmedScopes: string[];
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						ownerId: string;
+						projectIds?: string[] | undefined;
+				  }
+				| {
+						integration: {
+							configurationId: string;
+							id: string;
+							name: string;
+							slug: string;
+						};
+						destinationTeamId: string;
+						destinationTeamName: string;
+				  }
+				| {
+						integration: {
+							configurationId: string;
+							id: string;
+							name: string;
+							slug: string;
+						};
+						originTeamId: string;
+						originTeamName: string;
+				  }
+				| {
+						billingPlanId: string;
+						billingPlanName?: string | undefined;
+						configurationId: string;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						ownerId: string;
+				  }
+				| {
+						configurationId: string;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						ownerId: string;
+						projectIds?: (string[] | "all") | undefined;
+				  }
+				| {
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+				  }
+				| {
+						configurationId: string;
+						errorCode?: string | undefined;
+						integrationId: string;
+						integrationProductSlug: string;
+						integrationSlug: string;
+						resourceId: string;
+						commands: {
+							command: string;
+							errorCode?: string | undefined;
+						}[];
+						errorIndex?: number | undefined;
+						readonly: false | true;
+						requestKind: "raw_commands";
+				  }
+				| {
+						configurationId: string;
+						errorCode?: string | undefined;
+						integrationId: string;
+						integrationProductSlug: string;
+						integrationSlug: string;
+						resourceId: string;
+						pattern?: string | undefined;
+						requestKind: "list_keys";
+						type?: string | undefined;
+				  }
+				| {
+						configurationId: string;
+						errorCode?: string | undefined;
+						integrationId: string;
+						integrationProductSlug: string;
+						integrationSlug: string;
+						resourceId: string;
+						keys: string[];
+						requestKind: "get_keys_metadata";
+				  }
+				| {
+						configurationId: string;
+						errorCode?: string | undefined;
+						integrationId: string;
+						integrationProductSlug: string;
+						integrationSlug: string;
+						resourceId: string;
+						key: string;
+						requestKind: "get_key_data";
+				  }
+				| {
+						configurationId: string;
+						databaseName: string;
+						errorCode: string | null;
+						failedQueryIndex: number | null;
+						integrationId: string;
+						integrationProductSlug: string;
+						integrationSlug: string;
+						queries: {
+							command: string | null;
+							primaryKey?:
+								| {
+										column: string;
+										value: string | null;
+								  }[]
+								| undefined;
+							rowCount?: number | undefined;
+							tables?: string[] | undefined;
+						}[];
+						queryCount: number;
+						queryType: UserEventPayloadQueryTypeEnumKey;
+						readonly: false | true;
+						resourceId: string;
+						rolledBack: false | true;
+				  }
+				| {
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						previousSecretExpiresAt: number | null;
+				  }
+				| {
+						invoiceCollection: false | true;
+				  }
+				| {
+						periods: {
+							endDate: string;
+							percent: string;
+							periodNumber: number;
+							startDate: string;
+						}[];
+				  }
+				| {
+						allowedIntegrationCount?: number | undefined;
+						allowedIntegrationIds?: string[] | undefined;
+						enabled: false | true;
+						resourceOnlyIntegrationCount?: number | undefined;
+				  }
+				| {
+						store: {
+							id: string;
+							name?: string | undefined;
+							type: UserEventPayloadStoreTypeEnum2Key;
+						};
+				  }
+				| {
+						store: {
+							id: string;
+							name?: string | undefined;
+							type: UserEventPayloadStoreTypeEnum3Key;
+						};
+						destinationTeamId: string;
+						destinationTeamName: string;
+				  }
+				| {
+						store: {
+							id: string;
+							name?: string | undefined;
+							type: UserEventPayloadStoreTypeEnum4Key;
+						};
+						originTeamId: string;
+						originTeamName: string;
+				  }
+				| {
+						id: string;
+						url: string;
+				  }
+				| {
+						currency?: string | undefined;
+						price?: number | undefined;
 				  }
 				| {
 						amount: number;
@@ -14987,6 +14889,12 @@ export type UserEvent = {
 				| {
 						subscriptionId?: string | undefined;
 						productAliases: string[];
+				  }
+				| {
+						source: UserEventPayloadSourceEnum2Key;
+				  }
+				| {
+						effectiveAt: number;
 				  }
 				| {
 						/**
@@ -15087,6 +14995,11 @@ export type UserEvent = {
 						actorId: string;
 						actorName?: string | undefined;
 						actorType: "admin";
+				  }
+				| {
+						currency?: string | undefined;
+						enabled?: (false | true) | undefined;
+						price?: number | undefined;
 				  }
 				| {
 						/**
@@ -15405,6 +15318,17 @@ export type UserEvent = {
 						webhookUrl?: string | undefined;
 				  }
 				| {
+						tier: UserEventPayloadTierEnumKey;
+				  }
+				| {
+						metricName: string;
+						[key: string]: unknown;
+				  }
+				| {
+						projectId?: string | undefined;
+						projectName: string;
+				  }
+				| {
 						actionId: string;
 						detectionId?: string | undefined;
 						expiresAt?: (number | null) | undefined;
@@ -15539,6 +15463,76 @@ export type UserEvent = {
 						region: string;
 						snapshotId: string;
 						snapshotName: string;
+				  }
+				| {
+						projectId: string;
+						sandboxId: string;
+				  }
+				| {
+						expiryNotificationLeadTime: number;
+						projectId: string;
+						projectName: string;
+						sandboxName: string;
+				  }
+				| {
+						processes: UserEventPayloadProcessesEnumKey;
+						projectId: string;
+						sandboxName: string;
+				  }
+				| {
+						email: string;
+						name: string;
+						projectId: string;
+						sandboxId: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						snapshotId: string;
+						targetRegions: string[];
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						repositoryName: string;
+				  }
+				| {
+						digest: string;
+						projectId: string;
+						projectName: string;
+						reference: string;
+						repositoryName: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						reference: string;
+						repositoryName: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						repositoryName: string;
+						sharedWithTeamId: string;
+						sharedWithTeamSlug: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						repositoryName: string;
+						sharedWithTeamId: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						public: false | true;
+						repositoryName: string;
+				  }
+				| {
+						projectId: string;
+						projectName: string;
+						removedTeamIds: string[];
+						repositoryName: string;
 				  }
 				| {
 						chatId: string;
@@ -15904,6 +15898,16 @@ export type UserEvent = {
 						projectName?: string | undefined;
 				  }
 				| {
+						deploymentId: string;
+						projectId: string;
+						projectName?: string | undefined;
+						runId: string;
+				  }
+				| {
+						domain: string;
+						projectId: string;
+				  }
+				| {
 						/**
 						 * @description optional since entries prior to 2025-10-13 do not contain app information
 						 */
@@ -16143,10 +16147,6 @@ export type UserEvent = {
 							updatedAt: number;
 						};
 						appName?: string | undefined;
-				  }
-				| {
-						domain: string;
-						projectId: string;
 				  }
 				| {
 						createdByParentTeamId?: string | undefined;

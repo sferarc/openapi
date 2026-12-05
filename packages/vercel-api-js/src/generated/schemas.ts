@@ -3658,21 +3658,6 @@ export const userEventSchema = z
 					sandboxId: z.string(),
 				}),
 				z.strictObject({
-					namespace: z.string(),
-					projectId: z.string(),
-					projectName: z.string(),
-					scheduleId: z.string(),
-					scheduleName: z.string(),
-				}),
-				z.strictObject({
-					namespace: z.string(),
-					projectId: z.string(),
-					projectName: z.string(),
-					scheduleId: z.string(),
-					scheduleName: z.string(),
-					updatedFields: z.array(z.enum(["expression", "jitter", "payload", "target", "timezone"])),
-				}),
-				z.strictObject({
 					enabled: z.union([z.literal(false), z.literal(true)]),
 					slackConfigured: z.union([z.literal(false), z.literal(true)]),
 				}),
@@ -3735,8 +3720,19 @@ export const userEventSchema = z
 					triggerDestinationCount: z.number().optional(),
 				}),
 				z.strictObject({
-					currency: z.string().optional(),
-					price: z.number().optional(),
+					namespace: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					scheduleId: z.string(),
+					scheduleName: z.string(),
+				}),
+				z.strictObject({
+					namespace: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					scheduleId: z.string(),
+					scheduleName: z.string(),
+					updatedFields: z.array(z.enum(["expression", "jitter", "payload", "target", "timezone"])),
 				}),
 				z.strictObject({
 					provider: z
@@ -3996,609 +3992,6 @@ export const userEventSchema = z
 					username: z.string().optional(),
 				}),
 				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-					permissions: z
-						.array(
-							z.enum([
-								"*",
-								"manage:speed-insights",
-								"manage:web-analytics",
-								"read-write:access-group",
-								"read-write:ai-gateway-api-key",
-								"read-write:ai-gateway-budgets",
-								"read-write:ai-gateway-byok-credentials",
-								"read-write:ai-gateway-guardrails",
-								"read-write:ai-gateway-private-models",
-								"read-write:ai-gateway-rules",
-								"read-write:ai-gateway-virtual-model-configs",
-								"read-write:alerts",
-								"read-write:automations",
-								"read-write:billing",
-								"read-write:blob",
-								"read-write:connect",
-								"read-write:connect-any-user-token",
-								"read-write:connect-app-token",
-								"read-write:deployment",
-								"read-write:desktop-device",
-								"read-write:domain",
-								"read-write:domain-registrar",
-								"read-write:drains",
-								"read-write:drive",
-								"read-write:edge-cache",
-								"read-write:edge-config",
-								"read-write:firewall",
-								"read-write:integration-configuration",
-								"read-write:integration-resource",
-								"read-write:kms",
-								"read-write:messageboard",
-								"read-write:page-integrity",
-								"read-write:project",
-								"read-write:project-env-vars",
-								"read-write:project-env-vars-non-production",
-								"read-write:project-env-vars-production",
-								"read-write:project-flags-non-production",
-								"read-write:project-flags-production",
-								"read-write:project-members",
-								"read-write:project-protection-bypass",
-								"read-write:project-trusted-sources",
-								"read-write:remote-cache",
-								"read-write:sandbox",
-								"read-write:schedule",
-								"read-write:team-firewall",
-								"read-write:team-members",
-								"read-write:vcr",
-								"read-write:vercel-ci",
-								"read-write:webhooks",
-								"read:access-group",
-								"read:ai-gateway-budgets",
-								"read:ai-gateway-byok-credentials",
-								"read:ai-gateway-guardrails",
-								"read:ai-gateway-private-models",
-								"read:ai-gateway-rules",
-								"read:ai-gateway-virtual-model-configs",
-								"read:alerts",
-								"read:audit-log",
-								"read:automations",
-								"read:billing",
-								"read:connect",
-								"read:deployment",
-								"read:deployment-check",
-								"read:domain",
-								"read:drive",
-								"read:event",
-								"read:firewall",
-								"read:integration-configuration",
-								"read:integration-resource",
-								"read:kms",
-								"read:messageboard",
-								"read:monitoring",
-								"read:page-integrity",
-								"read:project",
-								"read:project-env-vars-non-production",
-								"read:project-env-vars-production",
-								"read:project-flags",
-								"read:project-members",
-								"read:project-trusted-sources",
-								"read:remote-cache",
-								"read:sandbox",
-								"read:schedule",
-								"read:speed-insights",
-								"read:team",
-								"read:team-firewall",
-								"read:user",
-								"read:vcr",
-								"read:vercel-ci",
-								"read:web-analytics",
-								"read:webhooks",
-								"use:ai-gateway",
-								"use:github",
-								"use:private-npm",
-								"use:project-flags-overrides-non-production",
-								"use:project-flags-overrides-production",
-							]),
-						)
-						.optional(),
-					scopes: z.array(z.enum(["email", "offline_access", "openid", "profile"])),
-				}),
-				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-				}),
-				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-					nextPermissions: z
-						.array(
-							z.enum([
-								"*",
-								"manage:speed-insights",
-								"manage:web-analytics",
-								"read-write:access-group",
-								"read-write:ai-gateway-api-key",
-								"read-write:ai-gateway-budgets",
-								"read-write:ai-gateway-byok-credentials",
-								"read-write:ai-gateway-guardrails",
-								"read-write:ai-gateway-private-models",
-								"read-write:ai-gateway-rules",
-								"read-write:ai-gateway-virtual-model-configs",
-								"read-write:alerts",
-								"read-write:automations",
-								"read-write:billing",
-								"read-write:blob",
-								"read-write:connect",
-								"read-write:connect-any-user-token",
-								"read-write:connect-app-token",
-								"read-write:deployment",
-								"read-write:desktop-device",
-								"read-write:domain",
-								"read-write:domain-registrar",
-								"read-write:drains",
-								"read-write:drive",
-								"read-write:edge-cache",
-								"read-write:edge-config",
-								"read-write:firewall",
-								"read-write:integration-configuration",
-								"read-write:integration-resource",
-								"read-write:kms",
-								"read-write:messageboard",
-								"read-write:page-integrity",
-								"read-write:project",
-								"read-write:project-env-vars",
-								"read-write:project-env-vars-non-production",
-								"read-write:project-env-vars-production",
-								"read-write:project-flags-non-production",
-								"read-write:project-flags-production",
-								"read-write:project-members",
-								"read-write:project-protection-bypass",
-								"read-write:project-trusted-sources",
-								"read-write:remote-cache",
-								"read-write:sandbox",
-								"read-write:schedule",
-								"read-write:team-firewall",
-								"read-write:team-members",
-								"read-write:vcr",
-								"read-write:vercel-ci",
-								"read-write:webhooks",
-								"read:access-group",
-								"read:ai-gateway-budgets",
-								"read:ai-gateway-byok-credentials",
-								"read:ai-gateway-guardrails",
-								"read:ai-gateway-private-models",
-								"read:ai-gateway-rules",
-								"read:ai-gateway-virtual-model-configs",
-								"read:alerts",
-								"read:audit-log",
-								"read:automations",
-								"read:billing",
-								"read:connect",
-								"read:deployment",
-								"read:deployment-check",
-								"read:domain",
-								"read:drive",
-								"read:event",
-								"read:firewall",
-								"read:integration-configuration",
-								"read:integration-resource",
-								"read:kms",
-								"read:messageboard",
-								"read:monitoring",
-								"read:page-integrity",
-								"read:project",
-								"read:project-env-vars-non-production",
-								"read:project-env-vars-production",
-								"read:project-flags",
-								"read:project-members",
-								"read:project-trusted-sources",
-								"read:remote-cache",
-								"read:sandbox",
-								"read:schedule",
-								"read:speed-insights",
-								"read:team",
-								"read:team-firewall",
-								"read:user",
-								"read:vcr",
-								"read:vercel-ci",
-								"read:web-analytics",
-								"read:webhooks",
-								"use:ai-gateway",
-								"use:github",
-								"use:private-npm",
-								"use:project-flags-overrides-non-production",
-								"use:project-flags-overrides-production",
-							]),
-						)
-						.optional(),
-					nextScopes: z.array(z.enum(["email", "offline_access", "openid", "profile"])),
-				}),
-				z.strictObject({
-					after: z
-						.object({
-							permissions: z
-								.array(
-									z.enum([
-										"manage:speed-insights",
-										"manage:web-analytics",
-										"read-write:access-group",
-										"read-write:ai-gateway-api-key",
-										"read-write:ai-gateway-budgets",
-										"read-write:ai-gateway-byok-credentials",
-										"read-write:ai-gateway-guardrails",
-										"read-write:ai-gateway-private-models",
-										"read-write:ai-gateway-rules",
-										"read-write:ai-gateway-virtual-model-configs",
-										"read-write:alerts",
-										"read-write:automations",
-										"read-write:billing",
-										"read-write:blob",
-										"read-write:connect",
-										"read-write:connect-any-user-token",
-										"read-write:connect-app-token",
-										"read-write:deployment",
-										"read-write:domain",
-										"read-write:domain-registrar",
-										"read-write:drains",
-										"read-write:drive",
-										"read-write:edge-cache",
-										"read-write:edge-config",
-										"read-write:firewall",
-										"read-write:integration-configuration",
-										"read-write:integration-resource",
-										"read-write:kms",
-										"read-write:messageboard",
-										"read-write:page-integrity",
-										"read-write:project",
-										"read-write:project-env-vars",
-										"read-write:project-env-vars-non-production",
-										"read-write:project-env-vars-production",
-										"read-write:project-flags-non-production",
-										"read-write:project-flags-production",
-										"read-write:project-members",
-										"read-write:project-protection-bypass",
-										"read-write:project-trusted-sources",
-										"read-write:remote-cache",
-										"read-write:sandbox",
-										"read-write:schedule",
-										"read-write:team-firewall",
-										"read-write:team-members",
-										"read-write:vcr",
-										"read-write:vercel-ci",
-										"read-write:webhooks",
-										"read:access-group",
-										"read:ai-gateway-budgets",
-										"read:ai-gateway-byok-credentials",
-										"read:ai-gateway-guardrails",
-										"read:ai-gateway-private-models",
-										"read:ai-gateway-rules",
-										"read:ai-gateway-virtual-model-configs",
-										"read:alerts",
-										"read:audit-log",
-										"read:automations",
-										"read:billing",
-										"read:connect",
-										"read:deployment",
-										"read:deployment-check",
-										"read:domain",
-										"read:drive",
-										"read:event",
-										"read:firewall",
-										"read:integration-configuration",
-										"read:integration-resource",
-										"read:kms",
-										"read:messageboard",
-										"read:monitoring",
-										"read:page-integrity",
-										"read:project",
-										"read:project-env-vars-non-production",
-										"read:project-env-vars-production",
-										"read:project-flags",
-										"read:project-members",
-										"read:project-trusted-sources",
-										"read:remote-cache",
-										"read:sandbox",
-										"read:schedule",
-										"read:speed-insights",
-										"read:team",
-										"read:team-firewall",
-										"read:vcr",
-										"read:vercel-ci",
-										"read:web-analytics",
-										"read:webhooks",
-										"use:ai-gateway",
-										"use:private-npm",
-										"use:project-flags-overrides-non-production",
-										"use:project-flags-overrides-production",
-									]),
-								)
-								.optional(),
-							resources: z
-								.object({
-									projectIds: z
-										.object({
-											items: z.object({
-												type: z.enum(["string"]),
-											}),
-											required: z.literal(true),
-											type: z.enum(["list"]),
-										})
-										.describe("Specific project IDs or all projects on the team (`['*']`)."),
-								})
-								.optional(),
-						})
-						.optional(),
-					appId: z.string().optional(),
-					appName: z.string(),
-					before: z
-						.object({
-							permissions: z
-								.array(
-									z.enum([
-										"manage:speed-insights",
-										"manage:web-analytics",
-										"read-write:access-group",
-										"read-write:ai-gateway-api-key",
-										"read-write:ai-gateway-budgets",
-										"read-write:ai-gateway-byok-credentials",
-										"read-write:ai-gateway-guardrails",
-										"read-write:ai-gateway-private-models",
-										"read-write:ai-gateway-rules",
-										"read-write:ai-gateway-virtual-model-configs",
-										"read-write:alerts",
-										"read-write:automations",
-										"read-write:billing",
-										"read-write:blob",
-										"read-write:connect",
-										"read-write:connect-any-user-token",
-										"read-write:connect-app-token",
-										"read-write:deployment",
-										"read-write:domain",
-										"read-write:domain-registrar",
-										"read-write:drains",
-										"read-write:drive",
-										"read-write:edge-cache",
-										"read-write:edge-config",
-										"read-write:firewall",
-										"read-write:integration-configuration",
-										"read-write:integration-resource",
-										"read-write:kms",
-										"read-write:messageboard",
-										"read-write:page-integrity",
-										"read-write:project",
-										"read-write:project-env-vars",
-										"read-write:project-env-vars-non-production",
-										"read-write:project-env-vars-production",
-										"read-write:project-flags-non-production",
-										"read-write:project-flags-production",
-										"read-write:project-members",
-										"read-write:project-protection-bypass",
-										"read-write:project-trusted-sources",
-										"read-write:remote-cache",
-										"read-write:sandbox",
-										"read-write:schedule",
-										"read-write:team-firewall",
-										"read-write:team-members",
-										"read-write:vcr",
-										"read-write:vercel-ci",
-										"read-write:webhooks",
-										"read:access-group",
-										"read:ai-gateway-budgets",
-										"read:ai-gateway-byok-credentials",
-										"read:ai-gateway-guardrails",
-										"read:ai-gateway-private-models",
-										"read:ai-gateway-rules",
-										"read:ai-gateway-virtual-model-configs",
-										"read:alerts",
-										"read:audit-log",
-										"read:automations",
-										"read:billing",
-										"read:connect",
-										"read:deployment",
-										"read:deployment-check",
-										"read:domain",
-										"read:drive",
-										"read:event",
-										"read:firewall",
-										"read:integration-configuration",
-										"read:integration-resource",
-										"read:kms",
-										"read:messageboard",
-										"read:monitoring",
-										"read:page-integrity",
-										"read:project",
-										"read:project-env-vars-non-production",
-										"read:project-env-vars-production",
-										"read:project-flags",
-										"read:project-members",
-										"read:project-trusted-sources",
-										"read:remote-cache",
-										"read:sandbox",
-										"read:schedule",
-										"read:speed-insights",
-										"read:team",
-										"read:team-firewall",
-										"read:vcr",
-										"read:vercel-ci",
-										"read:web-analytics",
-										"read:webhooks",
-										"use:ai-gateway",
-										"use:private-npm",
-										"use:project-flags-overrides-non-production",
-										"use:project-flags-overrides-production",
-									]),
-								)
-								.optional(),
-							resources: z
-								.object({
-									projectIds: z
-										.object({
-											items: z.object({
-												type: z.enum(["string"]),
-											}),
-											required: z.literal(true),
-											type: z.enum(["list"]),
-										})
-										.describe("Specific project IDs or all projects on the team (`['*']`)."),
-								})
-								.optional(),
-						})
-						.optional(),
-					installationId: z.string().optional(),
-					organizationId: z.string().optional(),
-				}),
-				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-					organizationId: z.string().optional(),
-					permissions: z
-						.array(
-							z.enum([
-								"manage:speed-insights",
-								"manage:web-analytics",
-								"read-write:access-group",
-								"read-write:ai-gateway-api-key",
-								"read-write:ai-gateway-budgets",
-								"read-write:ai-gateway-byok-credentials",
-								"read-write:ai-gateway-guardrails",
-								"read-write:ai-gateway-private-models",
-								"read-write:ai-gateway-rules",
-								"read-write:ai-gateway-virtual-model-configs",
-								"read-write:alerts",
-								"read-write:automations",
-								"read-write:billing",
-								"read-write:blob",
-								"read-write:connect",
-								"read-write:connect-any-user-token",
-								"read-write:connect-app-token",
-								"read-write:deployment",
-								"read-write:domain",
-								"read-write:domain-registrar",
-								"read-write:drains",
-								"read-write:drive",
-								"read-write:edge-cache",
-								"read-write:edge-config",
-								"read-write:firewall",
-								"read-write:integration-configuration",
-								"read-write:integration-resource",
-								"read-write:kms",
-								"read-write:messageboard",
-								"read-write:page-integrity",
-								"read-write:project",
-								"read-write:project-env-vars",
-								"read-write:project-env-vars-non-production",
-								"read-write:project-env-vars-production",
-								"read-write:project-flags-non-production",
-								"read-write:project-flags-production",
-								"read-write:project-members",
-								"read-write:project-protection-bypass",
-								"read-write:project-trusted-sources",
-								"read-write:remote-cache",
-								"read-write:sandbox",
-								"read-write:schedule",
-								"read-write:team-firewall",
-								"read-write:team-members",
-								"read-write:vcr",
-								"read-write:vercel-ci",
-								"read-write:webhooks",
-								"read:access-group",
-								"read:ai-gateway-budgets",
-								"read:ai-gateway-byok-credentials",
-								"read:ai-gateway-guardrails",
-								"read:ai-gateway-private-models",
-								"read:ai-gateway-rules",
-								"read:ai-gateway-virtual-model-configs",
-								"read:alerts",
-								"read:audit-log",
-								"read:automations",
-								"read:billing",
-								"read:connect",
-								"read:deployment",
-								"read:deployment-check",
-								"read:domain",
-								"read:drive",
-								"read:event",
-								"read:firewall",
-								"read:integration-configuration",
-								"read:integration-resource",
-								"read:kms",
-								"read:messageboard",
-								"read:monitoring",
-								"read:page-integrity",
-								"read:project",
-								"read:project-env-vars-non-production",
-								"read:project-env-vars-production",
-								"read:project-flags",
-								"read:project-members",
-								"read:project-trusted-sources",
-								"read:remote-cache",
-								"read:sandbox",
-								"read:schedule",
-								"read:speed-insights",
-								"read:team",
-								"read:team-firewall",
-								"read:vcr",
-								"read:vercel-ci",
-								"read:web-analytics",
-								"read:webhooks",
-								"use:ai-gateway",
-								"use:private-npm",
-								"use:project-flags-overrides-non-production",
-								"use:project-flags-overrides-production",
-							]),
-						)
-						.optional(),
-					resources: z
-						.object({
-							projectIds: z
-								.object({
-									items: z.object({
-										type: z.enum(["string"]),
-									}),
-									required: z.literal(true),
-									type: z.enum(["list"]),
-								})
-								.describe("Specific project IDs or all projects on the team (`['*']`)."),
-						})
-						.optional(),
-				}),
-				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-					secretLastFourChars: z.string().optional(),
-				}),
-				z.strictObject({
-					app: z
-						.object({
-							id: z.string().describe("The App's ID."),
-							name: z
-								.string()
-								.describe(
-									"The App's name at the moment this even was published (it may have changed since then).",
-								),
-						})
-						.optional()
-						.describe("Note that not all historical events have this field."),
-					appId: z
-						.string()
-						.optional()
-						.describe("The App's ID. Note that not all historical events have this field."),
-					appName: z
-						.string()
-						.describe(
-							"The App's name at the moment this even was published (it may have changed since then).",
-						),
-					issuedBefore: z
-						.number()
-						.optional()
-						.describe(
-							"UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field.",
-						),
-				}),
-				z.strictObject({
-					appId: z.string().optional(),
-					appName: z.string(),
-					organizationId: z.string().optional(),
-				}),
-				z.strictObject({
 					attackModeActiveUntil: z.number().nullish(),
 					attackModeEnabled: z.union([z.literal(false), z.literal(true)]),
 					prevAttackModeActiveUntil: z.number().nullish(),
@@ -4606,22 +3999,9 @@ export const userEventSchema = z
 					projectId: z.string(),
 				}),
 				z.strictObject({
-					expiresAt: z.number().describe("UNIX timestamp in milliseconds."),
-					name: z.string().optional(),
-					originSessionId: z.string().describe("The session it was started from."),
-					sessionId: z.string(),
-				}),
-				z.strictObject({
-					name: z.string().optional(),
-					sessionId: z.string(),
-				}),
-				z.strictObject({
 					autoExposeSystemEnvs: z.union([z.literal(false), z.literal(true)]),
 					projectId: z.string().optional(),
 					projectName: z.string(),
-				}),
-				z.strictObject({
-					avatar: z.string().optional(),
 				}),
 				z.strictObject({
 					bulkRedirectsLimit: z.number(),
@@ -4681,59 +4061,6 @@ export const userEventSchema = z
 					cns: z.array(z.string()).optional(),
 				}),
 				z.strictObject({
-					actorAccountId: z.number().nullable().describe("Stable GitHub user id."),
-					actorLogin: z
-						.string()
-						.describe("Display name only. Logins are mutable; join on `actorAccountId`."),
-					gitOwnerName: z.string(),
-					gitRepositoryName: z.string(),
-					headSha: z.string(),
-					isAuthor: z
-						.union([z.literal(false), z.literal(true)])
-						.optional()
-						.describe("The actor opted in on their own pull request instead of approving it."),
-					prNumber: z.number(),
-					reviewUrl: z.string(),
-					team: z
-						.string()
-						.describe('The `:must-assume` team the approval counted for, e.g. "vercel/leads".'),
-				}),
-				z.strictObject({
-					gitOwnerName: z.string(),
-					gitRepositoryName: z.string(),
-					next: z.object({
-						autoAddReviewers: z.union([z.literal(false), z.literal(true)]),
-						enabled: z.union([z.literal(false), z.literal(true)]),
-					}),
-					previous: z.object({
-						autoAddReviewers: z.union([z.literal(false), z.literal(true)]),
-						enabled: z.union([z.literal(false), z.literal(true)]),
-					}),
-				}),
-				z.strictObject({
-					documentId: z.string(),
-					fingerprint: z.string(),
-					slug: z.string(),
-					title: z.string(),
-				}),
-				z.strictObject({
-					count: z.number(),
-					documents: z.array(
-						z.object({
-							documentId: z.string(),
-							fingerprint: z.string(),
-							slug: z.string(),
-							title: z.string(),
-						}),
-					),
-				}),
-				z.strictObject({
-					configuration: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-				}),
-				z.strictObject({
 					buildsEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 					configuration: z.object({
 						id: z.string(),
@@ -4779,17 +4106,6 @@ export const userEventSchema = z
 					}),
 				}),
 				z.strictObject({
-					configuration: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					newName: z.string(),
-					team: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-				}),
-				z.strictObject({
 					githubLogin: z.string(),
 					host: z.string().optional(),
 				}),
@@ -4828,9 +4144,6 @@ export const userEventSchema = z
 					}),
 					purchasedAmount: z.number(),
 				}),
-				z.looseObject({
-					metricName: z.string(),
-				}),
 				z.strictObject({
 					reason: z.string().optional(),
 					suffix: z.string(),
@@ -4841,85 +4154,6 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					suffix: z.string(),
-				}),
-				z.strictObject({
-					oldPasswordProtection: z
-						.object({
-							deploymentType: z.enum([
-								"all",
-								"all_except_custom_domains",
-								"preview",
-								"prod_deployment_urls_and_all_previews",
-							]),
-						})
-						.nullable(),
-					passwordChanged: z.union([z.literal(false), z.literal(true)]).optional(),
-					passwordProtection: z
-						.object({
-							deploymentType: z.enum([
-								"all",
-								"all_except_custom_domains",
-								"preview",
-								"prod_deployment_urls_and_all_previews",
-							]),
-						})
-						.nullable(),
-					scope: z.enum(["team"]),
-				}),
-				z.strictObject({
-					oldSsoProtection: z
-						.object({
-							april2026SecurityIncidentMigrationAppliedFrom: z
-								.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-								])
-								.nullish(),
-							cve55182MigrationAppliedFrom: z
-								.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-								])
-								.nullish(),
-							deploymentType: z.enum([
-								"all",
-								"all_except_custom_domains",
-								"preview",
-								"prod_deployment_urls_and_all_previews",
-							]),
-						})
-						.nullable(),
-					scope: z.enum(["organization", "team"]),
-					ssoProtection: z
-						.object({
-							april2026SecurityIncidentMigrationAppliedFrom: z
-								.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-								])
-								.nullish(),
-							cve55182MigrationAppliedFrom: z
-								.enum([
-									"all",
-									"all_except_custom_domains",
-									"preview",
-									"prod_deployment_urls_and_all_previews",
-								])
-								.nullish(),
-							deploymentType: z.enum([
-								"all",
-								"all_except_custom_domains",
-								"preview",
-								"prod_deployment_urls_and_all_previews",
-							]),
-						})
-						.nullable(),
 				}),
 				z.strictObject({
 					hookName: z.string(),
@@ -6092,13 +5326,6 @@ export const userEventSchema = z
 					]),
 				}),
 				z.strictObject({
-					checkId: z.string(),
-					checkName: z.string(),
-					projectId: z.string(),
-					projectName: z.string(),
-				}),
-				deploymentCheckUpdatedPayloadSchema.strict(),
-				z.strictObject({
 					newTeam: z
 						.object({
 							name: z.string(),
@@ -6121,17 +5348,6 @@ export const userEventSchema = z
 					source: z.string(),
 				}),
 				z.strictObject({
-					deployment: z.object({
-						id: z.string(),
-						meta: z.record(z.string(), z.string()),
-						name: z.string(),
-						url: z.string(),
-					}),
-					deploymentId: z.string(),
-					projectId: z.string().optional(),
-					url: z.string(),
-				}),
-				z.strictObject({
 					deploymentId: z
 						.string()
 						.optional()
@@ -6149,15 +5365,6 @@ export const userEventSchema = z
 					source: z
 						.string()
 						.describe("Classified deploy source, e.g. 'cli', 'git', 'integration'."),
-				}),
-				z.strictObject({
-					mode: z.enum(["none"]).nullable(),
-					previousMode: z.enum(["none"]).nullable(),
-					scope: z.enum(["organization"]),
-				}),
-				z.strictObject({
-					mode: z.enum(["all", "email-domain", "none"]),
-					previousMode: z.enum(["all", "email-domain", "none"]),
 				}),
 				z.strictObject({
 					deploymentId: z.string(),
@@ -6306,63 +5513,8 @@ export const userEventSchema = z
 					integrationName: z.string().optional(),
 				}),
 				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					srcImages: z.array(z.string()),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					tags: z.array(z.string()),
-					target: z.string().optional(),
-				}),
-				z.strictObject({
-					path: z.string(),
-					projectId: z.string(),
-					projectName: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-				}),
-				z.strictObject({
 					email: z.string(),
 					name: z.string(),
-				}),
-				z.strictObject({
-					previousRule: z.object({
-						email: z.string(),
-					}),
-					team: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-				}),
-				z.strictObject({
-					nextRule: z
-						.object({
-							email: z.string(),
-						})
-						.optional(),
-					previousRule: z
-						.object({
-							email: z.string(),
-						})
-						.optional(),
-					team: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-				}),
-				z.strictObject({
-					deletedUid: z.string().optional(),
-					deletedUser: z
-						.object({
-							email: z.string(),
-							username: z.string(),
-						})
-						.optional(),
-					emailDomain: z.string().optional(),
 				}),
 				z.strictObject({
 					customEnvironmentSlugs: z.array(z.string()).optional(),
@@ -6818,156 +5970,11 @@ export const userEventSchema = z
 						.optional(),
 				}),
 				z.strictObject({
-					source: z.enum(["create", "enable", "upgrade"]),
-				}),
-				z.strictObject({
-					effectiveAt: z.number(),
-				}),
-				z.strictObject({
-					actorAccountId: z.string().nullable().describe("Stable account id on `provider`."),
-					actorLogin: z
-						.string()
-						.nullable()
-						.describe("Display name only. Logins are mutable; join on `actorAccountId`."),
-					destinationBranch: z
-						.string()
-						.nullable()
-						.describe("Branch actually pushed to, or the requested one if blocked."),
-					destinationRepo: z
-						.string()
-						.describe('"owner/name", or the raw request value if blocked before it resolved.'),
-					failureCode: z.string().optional().describe("Sanitized code, never a raw error message."),
-					failureStage: z
-						.enum(["authorization", "push", "unexpected", "unknown", "validation"])
-						.optional()
-						.describe("Mirrors `PushFailureStage` in `api-git-providers`."),
-					installationId: z
-						.string()
-						.nullable()
-						.describe("Set only when an App installation token was minted (GitHub only)."),
-					outcome: z.enum(["failure", "success"]),
-					provider: z.enum(["bitbucket", "cursor-origin", "github", "gitlab"]),
-					resultCommitSha: z.string().nullable(),
-					sourceCommitSha: z.string().nullable(),
-					sourceRepo: z
-						.string()
-						.nullable()
-						.describe(
-							'Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.',
-						),
-					usedAppToken: z.union([z.literal(false), z.literal(true)]),
-				}),
-				z.strictObject({
-					edgeConfigDigest: z.string(),
-					edgeConfigId: z.string(),
-					edgeConfigSlug: z.string(),
-				}),
-				z.strictObject({
-					edgeConfigDigest: z.string(),
-					edgeConfigId: z.string(),
-					edgeConfigSlug: z.string(),
-					edgeConfigBackupVersionId: z.string(),
-				}),
-				z.strictObject({
-					edgeConfigId: z.string(),
-					edgeConfigSchema: z.object({}).optional(),
-					edgeConfigSlug: z.string(),
-				}),
-				z.strictObject({
-					edgeConfigDigest: z.string().optional(),
-					edgeConfigId: z.string(),
-					edgeConfigSlug: z.string(),
-				}),
-				z.strictObject({
-					edgeConfig: z.object({
-						id: z.string(),
-						slug: z.string(),
-					}),
-					fromAccount: z.object({
-						id: z.string(),
-						slug: z.string().optional(),
-						type: z.enum(["team", "user"]),
-						username: z.string().optional(),
-					}),
-					toAccount: z.object({
-						id: z.string(),
-						slug: z.string().optional(),
-						type: z.enum(["team", "user"]),
-						username: z.string().optional(),
-					}),
-				}),
-				z.strictObject({
-					edgeConfigId: z.string(),
-					edgeConfigSlug: z.string(),
-					edgeConfigTokenId: z.string(),
-					label: z.string(),
-				}),
-				z.strictObject({
-					edgeConfigId: z.string(),
-					edgeConfigSlug: z.string(),
-					edgeConfigTokenIds: z.array(z.string()).describe("ids of deleted tokens"),
-				}),
-				z.strictObject({
 					fromDeploymentId: z.string(),
 					projectId: z.string(),
 					projectName: z.string(),
 					reason: z.string().optional(),
 					toDeploymentId: z.string(),
-				}),
-				z.strictObject({
-					accessTokenRotation: z.union([z.literal(false), z.literal(true)]),
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-					permanentTokensExpireAt: z.number().optional(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					integrationId: z.string(),
-					integrationName: z.string().optional(),
-					integrationSlug: z.string(),
-					newOwner: z
-						.object({
-							id: z.string(),
-							username: z.string(),
-						})
-						.nullable(),
-					userId: z.string(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					confirmedScopes: z.array(z.string()),
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-					ownerId: z.string(),
-					projectIds: z.array(z.string()).optional(),
-				}),
-				z.strictObject({
-					integration: z.object({
-						configurationId: z.string(),
-						id: z.string(),
-						name: z.string(),
-						slug: z.string(),
-					}),
-					destinationTeamId: z.string(),
-					destinationTeamName: z.string(),
-				}),
-				z.strictObject({
-					integration: z.object({
-						configurationId: z.string(),
-						id: z.string(),
-						name: z.string(),
-						slug: z.string(),
-					}),
-					originTeamId: z.string(),
-					originTeamName: z.string(),
 				}),
 				z.strictObject({
 					configurations: z.array(
@@ -6981,105 +5988,6 @@ export const userEventSchema = z
 					ownerId: z.string(),
 				}),
 				z.strictObject({
-					billingPlanId: z.string(),
-					billingPlanName: z.string().optional(),
-					configurationId: z.string(),
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-					ownerId: z.string(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-					ownerId: z.string(),
-					projectIds: z.union([z.array(z.string()), z.enum(["all"])]).optional(),
-				}),
-				z.strictObject({
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					errorCode: z.string().optional(),
-					integrationId: z.string(),
-					integrationProductSlug: z.string(),
-					integrationSlug: z.string(),
-					resourceId: z.string(),
-					commands: z.array(
-						z.object({
-							command: z.string(),
-							errorCode: z.string().optional(),
-						}),
-					),
-					errorIndex: z.number().optional(),
-					readonly: z.union([z.literal(false), z.literal(true)]),
-					requestKind: z.enum(["raw_commands"]),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					errorCode: z.string().optional(),
-					integrationId: z.string(),
-					integrationProductSlug: z.string(),
-					integrationSlug: z.string(),
-					resourceId: z.string(),
-					pattern: z.string().optional(),
-					requestKind: z.enum(["list_keys"]),
-					type: z.string().optional(),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					errorCode: z.string().optional(),
-					integrationId: z.string(),
-					integrationProductSlug: z.string(),
-					integrationSlug: z.string(),
-					resourceId: z.string(),
-					keys: z.array(z.string()),
-					requestKind: z.enum(["get_keys_metadata"]),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					errorCode: z.string().optional(),
-					integrationId: z.string(),
-					integrationProductSlug: z.string(),
-					integrationSlug: z.string(),
-					resourceId: z.string(),
-					key: z.string(),
-					requestKind: z.enum(["get_key_data"]),
-				}),
-				z.strictObject({
-					configurationId: z.string(),
-					databaseName: z.string(),
-					errorCode: z.string().nullable(),
-					failedQueryIndex: z.number().nullable(),
-					integrationId: z.string(),
-					integrationProductSlug: z.string(),
-					integrationSlug: z.string(),
-					queries: z.array(
-						z.object({
-							command: z.string().nullable(),
-							primaryKey: z
-								.array(
-									z.object({
-										column: z.string(),
-										value: z.string().nullable(),
-									}),
-								)
-								.optional(),
-							rowCount: z.number().optional(),
-							tables: z.array(z.string()).optional(),
-						}),
-					),
-					queryCount: z.number(),
-					queryType: z.enum(["data-edit", "data-view", "schema", "user"]),
-					readonly: z.union([z.literal(false), z.literal(true)]),
-					resourceId: z.string(),
-					rolledBack: z.union([z.literal(false), z.literal(true)]),
-				}),
-				z.strictObject({
 					configurationId: z.string(),
 					integrationId: z.string(),
 					integrationName: z.string(),
@@ -7089,172 +5997,12 @@ export const userEventSchema = z
 					role: z.string().nullable(),
 				}),
 				z.strictObject({
-					integrationId: z.string(),
-					integrationName: z.string(),
-					integrationSlug: z.string(),
-					previousSecretExpiresAt: z.number().nullable(),
-				}),
-				z.strictObject({
-					algorithm: z.string(),
-					issuerId: z.string(),
-					issuerName: z.string(),
-					managedBy: z.string().optional(),
-					origin: z.string(),
-				}),
-				z.strictObject({
-					issuerId: z.string(),
-					issuerName: z.string(),
-					managedBy: z.string().optional(),
-				}),
-				z.strictObject({
-					issuerId: z.string(),
-					issuerName: z.string(),
-					keyId: z.string().optional(),
-				}),
-				z.strictObject({
-					clientId: z.string().optional(),
-					environments: z.array(z.string()).optional(),
-					issuerId: z.string(),
-					issuerName: z.string(),
-					kind: z.string(),
-					projectId: z.string().optional(),
-				}),
-				z.strictObject({
-					issuerId: z.string(),
-					issuerName: z.string(),
-					kind: z.string(),
-					policyKey: z.string(),
-				}),
-				z.strictObject({
 					integrationName: z.string().optional(),
 					logDrainUrl: z.string().nullable(),
 				}),
 				z.strictObject({
 					integrationName: z.string().optional(),
 					logDrainUrl: z.string(),
-				}),
-				z.strictObject({
-					env: z.string().optional(),
-					factors: z
-						.union([
-							z
-								.array(
-									z.object({
-										legacy: z.union([z.literal(false), z.literal(true)]).optional(),
-										origin: z.enum([
-											"apple",
-											"bitbucket",
-											"chatgpt",
-											"claude",
-											"email",
-											"emu-recovery",
-											"github",
-											"gitlab",
-											"google",
-											"invite",
-											"magic-link",
-											"otp",
-											"otp-link",
-											"saml",
-											"webauthn",
-										]),
-										ssoType: z.string().optional(),
-										teamId: z.string().optional(),
-										username: z.string().optional(),
-									}),
-								)
-								.min(1)
-								.max(1),
-							z
-								.array(
-									z.union([
-										z.strictObject({
-											legacy: z.union([z.literal(false), z.literal(true)]).optional(),
-											origin: z.enum([
-												"apple",
-												"bitbucket",
-												"chatgpt",
-												"claude",
-												"email",
-												"emu-recovery",
-												"github",
-												"gitlab",
-												"google",
-												"invite",
-												"magic-link",
-												"otp",
-												"otp-link",
-												"saml",
-												"webauthn",
-											]),
-											ssoType: z.string().optional(),
-											teamId: z.string().optional(),
-											username: z.string().optional(),
-										}),
-										z.strictObject({
-											origin: z.enum(["recovery-code", "totp", "webauthn"]),
-										}),
-									]),
-								)
-								.min(2)
-								.max(2),
-						])
-						.optional(),
-					geolocation: z
-						.object({
-							city: z
-								.object({
-									names: z.object({
-										en: z.string(),
-									}),
-								})
-								.optional(),
-							country: z.object({
-								names: z.object({
-									en: z.string(),
-								}),
-							}),
-							most_specific_subdivision: z
-								.object({
-									names: z.object({
-										en: z.string(),
-									}),
-								})
-								.optional(),
-							regionName: z.string().optional(),
-						})
-						.nullish(),
-					loginSessionId: z
-						.string()
-						.optional()
-						.describe("Browser login correlation ID. This is not an authentication credential."),
-					os: z.string().optional(),
-					ssoType: z.string().optional(),
-					userAgent: z.string().optional(),
-					username: z.string().optional(),
-					viaApple: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaBitbucket: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGithub: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGitlab: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGoogle: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaOTP: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaPasskey: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaSamlSso: z.union([z.literal(false), z.literal(true)]).optional(),
-				}),
-				z.strictObject({
-					login: z.string(),
-					provider: z.enum([
-						"apple",
-						"bitbucket",
-						"chatgpt",
-						"claude",
-						"github",
-						"github-custom-host",
-						"github-limited",
-						"gitlab",
-						"google",
-						"saml",
-					]),
 				}),
 				z.strictObject({
 					provider: z.enum([
@@ -7276,44 +6024,9 @@ export const userEventSchema = z
 					toDeploymentId: z.string(),
 				}),
 				z.strictObject({
-					invoiceCollection: z.union([z.literal(false), z.literal(true)]),
-				}),
-				z.strictObject({
-					enabled: z.union([z.literal(false), z.literal(true)]),
-				}),
-				z.strictObject({
-					periods: z.array(
-						z.object({
-							endDate: z.string(),
-							percent: z.string(),
-							periodNumber: z.number(),
-							startDate: z.string(),
-						}),
-					),
-				}),
-				z.strictObject({
-					allowedIntegrationCount: z.number().optional(),
-					allowedIntegrationIds: z.array(z.string()).optional(),
-					enabled: z.union([z.literal(false), z.literal(true)]),
-					resourceOnlyIntegrationCount: z.number().optional(),
-				}),
-				z.strictObject({
 					id: z.string(),
 					name: z.string(),
 					slug: z.string(),
-				}),
-				z.strictObject({
-					enablePolyrepoBranchRouting: z.union([z.literal(false), z.literal(true)]).optional(),
-					fallbackEnvironment: z.string().optional(),
-					id: z.string(),
-					name: z.string().optional(),
-					prev: z.object({
-						enablePolyrepoBranchRouting: z.union([z.literal(false), z.literal(true)]).optional(),
-						fallbackEnvironment: z.string(),
-						name: z.string(),
-						slug: z.string(),
-					}),
-					slug: z.string().optional(),
 				}),
 				z.strictObject({
 					group: z.object({
@@ -7520,10 +6233,6 @@ export const userEventSchema = z
 					actorType: z.enum(["admin"]),
 				}),
 				z.strictObject({
-					projectId: z.string().optional(),
-					projectName: z.string(),
-				}),
-				z.strictObject({
 					blockReason: z.string().optional(),
 					cause: z.string(),
 					ownerId: z.string(),
@@ -7726,26 +6435,6 @@ export const userEventSchema = z
 					scope: z.enum(["organization"]).optional(),
 				}),
 				z.strictObject({
-					perimeter: z.object({
-						id: z.string(),
-						name: z.string(),
-						version: z.number(),
-					}),
-				}),
-				z.strictObject({
-					perimeter: z.object({
-						id: z.string(),
-						name: z.string(),
-						version: z.number(),
-					}),
-					sourceVersion: z.number(),
-				}),
-				z.strictObject({
-					currency: z.string().optional(),
-					enabled: z.union([z.literal(false), z.literal(true)]).optional(),
-					price: z.number().optional(),
-				}),
-				z.strictObject({
 					previewDeploymentSuffix: z.string().nullish(),
 					previousPreviewDeploymentSuffix: z.string().nullish(),
 				}),
@@ -7756,95 +6445,6 @@ export const userEventSchema = z
 					actorId: z.string().describe("Okta user id."),
 					actorName: z.string().optional(),
 					actorType: z.enum(["admin"]),
-				}),
-				z.strictObject({
-					endpoint: z.object({
-						awsServiceName: z.string(),
-						configurationId: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						vercelRegion: z.string(),
-					}),
-					networkName: z.string().optional(),
-					scope: z.enum(["network"]),
-				}),
-				z.strictObject({
-					endpoint: z.object({
-						awsServiceName: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						projectId: z.string(),
-						vercelRegion: z.string(),
-					}),
-					projectName: z.string().optional(),
-					scope: z.enum(["project"]).optional(),
-				}),
-				z.strictObject({
-					privateLinkEndpoint: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-					projectId: z.string(),
-					projectName: z.string().optional(),
-					scope: z.enum(["project"]).optional(),
-				}),
-				z.strictObject({
-					current: z.object({
-						awsServiceName: z.string(),
-						configurationId: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						vercelRegion: z.string(),
-					}),
-					networkName: z.string().optional(),
-					prev: z.object({
-						awsServiceName: z.string(),
-						configurationId: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						vercelRegion: z.string(),
-					}),
-					scope: z.enum(["network"]),
-				}),
-				z.strictObject({
-					current: z.object({
-						awsServiceName: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						projectId: z.string(),
-						vercelRegion: z.string(),
-					}),
-					prev: z.object({
-						awsServiceName: z.string(),
-						id: z.string(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-						projectId: z.string(),
-						vercelRegion: z.string(),
-					}),
-					projectName: z.string().optional(),
-					scope: z.enum(["project"]).optional(),
-				}),
-				z.strictObject({
-					previousEndpoint: z.object({
-						environmentIds: z.array(z.string()).optional(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-					}),
-					privateLinkEndpoint: z.object({
-						id: z.string(),
-						environmentIds: z.array(z.string()).optional(),
-						name: z.string(),
-						privateDnsNames: z.array(z.string()).optional(),
-					}),
-					projectId: z.string(),
-					projectName: z.string().optional(),
-					scope: z.enum(["project"]).optional(),
 				}),
 				z.strictObject({
 					branch: z.string(),
@@ -8058,10 +6658,6 @@ export const userEventSchema = z
 						.nullable(),
 					projectId: z.string(),
 					projectName: z.string(),
-				}),
-				z.strictObject({
-					name: z.string(),
-					ownerId: z.string(),
 				}),
 				z.strictObject({
 					buildQueueConfiguration: z
@@ -8362,58 +6958,6 @@ export const userEventSchema = z
 					projectId: z.string(),
 					projectName: z.string(),
 					target: z.string(),
-				}),
-				z.strictObject({
-					project: z.object({
-						id: z.string().optional(),
-						name: z.string(),
-					}),
-					projectMembership: z
-						.object({
-							createdAt: z.number(),
-							role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
-							uid: z.string(),
-							username: z.string().optional(),
-						})
-						.nullable(),
-				}),
-				z.strictObject({
-					project: z.object({
-						id: z.string().optional(),
-						invitedUserId: z.string().optional(),
-						invitedUserName: z.string(),
-						name: z.string(),
-						role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
-					}),
-				}),
-				z.strictObject({
-					project: z.object({
-						id: z.string().optional(),
-						name: z.string(),
-					}),
-					removedMembership: z.object({
-						createdAt: z.number(),
-						role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
-						uid: z.string(),
-						username: z.string().optional(),
-					}),
-				}),
-				z.strictObject({
-					project: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-					projectMembership: z.object({
-						createdAt: z.number().optional(),
-						role: z
-							.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"])
-							.optional(),
-						uid: z.string().optional(),
-						previousRole: z
-							.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"])
-							.optional(),
-						username: z.string().optional(),
-					}),
 				}),
 				z.strictObject({
 					newProjectId: z.string().optional(),
@@ -8902,64 +7446,10 @@ export const userEventSchema = z
 					removedProviders: z.array(z.string()),
 				}),
 				z.strictObject({
-					prevProjectWebAnalytics: z
-						.object({
-							canceledAt: z.number().optional(),
-							disabledAt: z.number().optional(),
-							enabledAt: z.number().optional(),
-							hasData: z.literal(true).optional(),
-							id: z.string(),
-						})
-						.nullish(),
-					projectId: z.string(),
-					projectName: z.string(),
-					projectWebAnalytics: z
-						.object({
-							canceledAt: z.number().optional(),
-							disabledAt: z.number().optional(),
-							enabledAt: z.number().optional(),
-							hasData: z.literal(true).optional(),
-							id: z.string(),
-						})
-						.optional(),
-				}),
-				z.strictObject({
-					gitProvider: z.string(),
-					gitProviderGroupDescriptor: z.string(),
-					gitScope: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					sandboxId: z.string(),
-				}),
-				z.strictObject({
 					alias: z.string(),
 					projectId: z.string().optional(),
 					sandboxId: z.string().optional(),
 					sandboxName: z.string(),
-				}),
-				z.strictObject({
-					expiryNotificationLeadTime: z.number(),
-					projectId: z.string(),
-					projectName: z.string(),
-					sandboxName: z.string(),
-				}),
-				z.strictObject({
-					processes: z.enum(["preserve", "stop"]),
-					projectId: z.string(),
-					sandboxName: z.string(),
-				}),
-				z.strictObject({
-					email: z.string(),
-					name: z.string(),
-					projectId: z.string(),
-					sandboxId: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					snapshotId: z.string(),
-					targetRegions: z.array(z.string()),
 				}),
 				z.strictObject({
 					instances: z.number(),
@@ -9016,91 +7506,6 @@ export const userEventSchema = z
 					url: z.string(),
 				}),
 				z.strictObject({
-					env: z.string().optional(),
-					factors: z
-						.array(
-							z.object({
-								legacy: z.union([z.literal(false), z.literal(true)]).optional(),
-								origin: z.enum([
-									"apple",
-									"bitbucket",
-									"chatgpt",
-									"claude",
-									"email",
-									"github",
-									"gitlab",
-									"google",
-									"otp",
-									"saml",
-								]),
-								ssoType: z.string().optional(),
-								teamId: z.string().optional(),
-								username: z.string().optional(),
-							}),
-						)
-						.min(1)
-						.max(1)
-						.optional(),
-					geolocation: z
-						.object({
-							city: z
-								.object({
-									names: z.object({
-										en: z.string(),
-									}),
-								})
-								.optional(),
-							country: z.object({
-								names: z.object({
-									en: z.string(),
-								}),
-							}),
-							most_specific_subdivision: z
-								.object({
-									names: z.object({
-										en: z.string(),
-									}),
-								})
-								.optional(),
-							regionName: z.string().optional(),
-						})
-						.nullish(),
-					os: z.string().optional(),
-					ssoType: z.string().optional(),
-					userAgent: z.string().optional(),
-					username: z.string().optional(),
-					viaApple: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaBitbucket: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGithub: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGitlab: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaGoogle: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaOTP: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaPasskey: z.union([z.literal(false), z.literal(true)]).optional(),
-					viaSamlSso: z.union([z.literal(false), z.literal(true)]).optional(),
-				}),
-				z.strictObject({
-					bitbucketEmail: z.string(),
-					bitbucketLogin: z.string(),
-					bitbucketName: z.string(),
-					email: z.string(),
-					zeitAccount: z.string(),
-					zeitAccountType: z.string(),
-				}),
-				z.strictObject({
-					email: z.string(),
-					githubLogin: z.string(),
-					zeitAccount: z.string(),
-					zeitAccountType: z.string(),
-				}),
-				z.strictObject({
-					email: z.string(),
-					gitlabEmail: z.string(),
-					gitlabLogin: z.string(),
-					gitlabName: z.string(),
-					zeitAccount: z.string(),
-					zeitAccountType: z.string(),
-				}),
-				z.strictObject({
 					analyticsId: z.string().optional(),
 					previous: z.object({
 						sampleRatePercent: z.number().nullable(),
@@ -9110,10 +7515,6 @@ export const userEventSchema = z
 					projectName: z.string().optional(),
 					sampleRatePercent: z.number().nullable(),
 					spendLimitInDollars: z.number().nullable(),
-				}),
-				z.strictObject({
-					acceptanceId: z.string(),
-					termsVersion: z.string(),
 				}),
 				z.strictObject({
 					storeType: z.enum(["postgres", "redis"]),
@@ -9145,31 +7546,6 @@ export const userEventSchema = z
 					locked: z.union([z.literal(false), z.literal(true)]),
 				}),
 				z.strictObject({
-					store: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
-					}),
-				}),
-				z.strictObject({
-					store: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
-					}),
-					destinationTeamId: z.string(),
-					destinationTeamName: z.string(),
-				}),
-				z.strictObject({
-					store: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
-					}),
-					originTeamId: z.string(),
-					originTeamName: z.string(),
-				}),
-				z.strictObject({
 					actorId: z.string().optional(),
 					actorType: z.enum(["admin", "user"]).optional(),
 					caseNumber: z.string().optional(),
@@ -9178,15 +7554,6 @@ export const userEventSchema = z
 				}),
 				z.strictObject({
 					slug: z.string(),
-				}),
-				z.strictObject({
-					next: z.enum(["auto-approval", "block", "manual-approval"]).nullable(),
-					previous: z.enum(["auto-approval", "block", "manual-approval"]).nullable(),
-					teamSlug: z.string().optional(),
-				}),
-				z.strictObject({
-					action: z.enum(["reset", "updated"]),
-					targetId: z.string(),
 				}),
 				z.strictObject({
 					disabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -9250,24 +7617,6 @@ export const userEventSchema = z
 					timestamp: z.number().optional(),
 				}),
 				z.strictObject({
-					next: z
-						.object({
-							deploymentSources: z.array(z.unknown()).nullish(),
-							gitSources: z.array(z.unknown()).nullish(),
-						})
-						.nullable(),
-					previous: z
-						.object({
-							deploymentSources: z.array(z.unknown()).nullish(),
-							gitSources: z.array(z.unknown()).nullish(),
-						})
-						.nullable(),
-				}),
-				z.strictObject({
-					enabled: z.union([z.literal(false), z.literal(true)]),
-					scope: z.enum(["organization"]).optional(),
-				}),
-				z.strictObject({
 					domain: z.string().optional(),
 					enabled: z.union([z.literal(false), z.literal(true)]),
 				}),
@@ -9285,37 +7634,6 @@ export const userEventSchema = z
 					emailDomain: z.string().nullish(),
 				}),
 				z.strictObject({
-					deletedCount: z.number(),
-					inviteIds: z.array(z.string()),
-				}),
-				z.strictObject({
-					expiresAt: z.string(),
-					maxUses: z.number(),
-					name: z.string().optional(),
-					publicId: z.string(),
-					role: z.string(),
-				}),
-				z.strictObject({
-					name: z.string().optional(),
-					publicId: z.string(),
-				}),
-				z.strictObject({
-					directoryType: z.string().optional(),
-					entitlements: z.array(z.string()).optional(),
-					invitationRole: z.string().optional(),
-					invitedEmail: z.string().optional(),
-					invitedUid: z.string().optional(),
-					invitedUser: z
-						.object({
-							email: z.string(),
-							username: z.string(),
-						})
-						.optional(),
-					origin: z.string().optional(),
-					ssoType: z.string().optional(),
-					teamSlug: z.string().optional(),
-				}),
-				z.strictObject({
 					bitbucketUsername: z.string().nullish(),
 					githubUsername: z.string().nullish(),
 					gitlabUsername: z.string().nullish(),
@@ -9323,14 +7641,6 @@ export const userEventSchema = z
 					teamId: z.string().optional(),
 					teamName: z.string(),
 					updatedUid: z.string().optional(),
-					username: z.string().optional(),
-				}),
-				z.strictObject({
-					bitbucketUsername: z.string().nullish(),
-					githubUsername: z.string().nullish(),
-					gitlabUsername: z.string().nullish(),
-					gitUsername: z.string().nullish(),
-					teamName: z.string(),
 					username: z.string().optional(),
 				}),
 				z.strictObject({
@@ -9442,107 +7752,6 @@ export const userEventSchema = z
 						.optional(),
 				}),
 				z.strictObject({
-					directoryType: z.string().optional(),
-					origin: z.string().optional(),
-					previousRole: z.string(),
-					previousTeamPermissions: z
-						.array(
-							z.enum([
-								"AiGatewayBudgetManager",
-								"AiGatewayCredits",
-								"AiGatewaySettings",
-								"AiGatewayTranscriptsManager",
-								"AiGatewayTranscriptsViewer",
-								"AiGatewayUser",
-								"ConnectorManager",
-								"CreateProject",
-								"EnvVariableManager",
-								"EnvironmentManager",
-								"FullProductionDeployment",
-								"IntegrationManager",
-								"OrgAdmin",
-								"OrgViewer",
-								"UsageViewer",
-								"V0Builder",
-								"V0Chatter",
-								"V0Viewer",
-								"WorkflowDecryptor",
-							]),
-						)
-						.optional(),
-					previousTeamRoles: z
-						.array(
-							z.enum([
-								"BILLING",
-								"CONTRIBUTOR",
-								"DEVELOPER",
-								"MEMBER",
-								"OWNER",
-								"SECURITY",
-								"VIEWER",
-								"VIEWER_FOR_PLUS",
-							]),
-						)
-						.optional(),
-					role: z.string().optional(),
-					ssoType: z.string().optional(),
-					teamPermissions: z
-						.array(
-							z.enum([
-								"AiGatewayBudgetManager",
-								"AiGatewayCredits",
-								"AiGatewaySettings",
-								"AiGatewayTranscriptsManager",
-								"AiGatewayTranscriptsViewer",
-								"AiGatewayUser",
-								"ConnectorManager",
-								"CreateProject",
-								"EnvVariableManager",
-								"EnvironmentManager",
-								"FullProductionDeployment",
-								"IntegrationManager",
-								"OrgAdmin",
-								"OrgViewer",
-								"UsageViewer",
-								"V0Builder",
-								"V0Chatter",
-								"V0Viewer",
-								"WorkflowDecryptor",
-							]),
-						)
-						.optional(),
-					teamRoles: z
-						.array(
-							z.enum([
-								"BILLING",
-								"CONTRIBUTOR",
-								"DEVELOPER",
-								"MEMBER",
-								"OWNER",
-								"SECURITY",
-								"VIEWER",
-								"VIEWER_FOR_PLUS",
-							]),
-						)
-						.optional(),
-					teamSlug: z.string().optional(),
-					updatedUid: z.string().optional(),
-					updatedUser: z
-						.object({
-							email: z.string(),
-							username: z.string(),
-						})
-						.optional(),
-				}),
-				z.strictObject({
-					authorized: z.union([z.literal(false), z.literal(true)]),
-					email: z.string().optional(),
-					reason: z.string().optional(),
-				}),
-				z.strictObject({
-					enforced: z.union([z.literal(false), z.literal(true)]),
-				}),
-				z.strictObject({
 					nextConcurrentBuilds: z.number(),
 					previousConcurrentBuilds: z.number(),
 				}),
@@ -9573,9 +7782,6 @@ export const userEventSchema = z
 					actorType: z.enum(["admin"]),
 				}),
 				z.strictObject({
-					consent: z.enum(["granted", "refused"]),
-				}),
-				z.strictObject({
 					remoteCaching: z
 						.object({
 							enabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -9597,6 +7803,9 @@ export const userEventSchema = z
 				z.strictObject({
 					enabled: z.union([z.literal(false), z.literal(true)]),
 					scope: z.enum(["dashboard", "log-drains"]),
+				}),
+				z.strictObject({
+					enforced: z.union([z.literal(false), z.literal(true)]),
 				}),
 				z.strictObject({
 					next: z
@@ -9768,16 +7977,6 @@ export const userEventSchema = z
 					reason: z.enum(["limits-exceeded"]),
 				}),
 				z.strictObject({
-					organizationId: z.string(),
-				}),
-				z.strictObject({
-					organizationId: z.string(),
-					teamIds: z.array(z.string()),
-				}),
-				z.strictObject({
-					teamName: z.string().optional(),
-				}),
-				z.strictObject({
 					actorId: z.string().optional(),
 					actorName: z
 						.string()
@@ -9831,10 +8030,6 @@ export const userEventSchema = z
 					reason: z.string().optional(),
 				}),
 				z.strictObject({
-					scope: z.enum(["default", "organization", "team"]),
-					scopeId: z.string().optional(),
-				}),
-				z.strictObject({
 					email: z.string(),
 					prevEmail: z.string(),
 				}),
@@ -9865,55 +8060,6 @@ export const userEventSchema = z
 					actorType: z.enum(["admin"]),
 				}),
 				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					repositoryName: z.string(),
-				}),
-				z.strictObject({
-					digest: z.string(),
-					projectId: z.string(),
-					projectName: z.string(),
-					reference: z.string(),
-					repositoryName: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					reference: z.string(),
-					repositoryName: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					repositoryName: z.string(),
-					sharedWithTeamId: z.string(),
-					sharedWithTeamSlug: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					repositoryName: z.string(),
-					sharedWithTeamId: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					public: z.union([z.literal(false), z.literal(true)]),
-					repositoryName: z.string(),
-				}),
-				z.strictObject({
-					projectId: z.string(),
-					projectName: z.string(),
-					removedTeamIds: z.array(z.string()),
-					repositoryName: z.string(),
-				}),
-				z.strictObject({
-					enabled: z.union([z.literal(false), z.literal(true)]),
-					organizationId: z.string().optional(),
-					repository: z.string().optional(),
-					repositoryId: z.string(),
-				}),
-				z.strictObject({
 					ciEnabled: z.union([z.literal(false), z.literal(true)]),
 					organizationId: z.string(),
 					repository: z.string(),
@@ -9922,6 +8068,84 @@ export const userEventSchema = z
 					blockedUntil: z
 						.number()
 						.describe("When the pause would have ended on its own, in epoch milliseconds."),
+				}),
+				z.strictObject({
+					cadence: z.enum(["monthly", "weekly"]),
+					projectIds: z.array(z.string()),
+					scope: z.enum(["all", "selected"]).optional(),
+					team: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
+					next: z.object({
+						enabled: z.union([z.literal(false), z.literal(true)]),
+						issuerUrls: z.array(z.string()),
+					}),
+					previous: z.object({
+						enabled: z.union([z.literal(false), z.literal(true)]),
+						issuerUrls: z.array(z.string()),
+					}),
+					scope: z.enum(["organization", "team"]),
+				}),
+				z.strictObject({
+					checkId: z.string(),
+					checkName: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+				}),
+				deploymentCheckUpdatedPayloadSchema.strict(),
+				z.strictObject({
+					deployment: z.object({
+						id: z.string(),
+						meta: z.record(z.string(), z.string()),
+						name: z.string(),
+						url: z.string(),
+					}),
+					deploymentId: z.string(),
+					projectId: z.string().optional(),
+					url: z.string(),
+				}),
+				z.strictObject({
+					actorAccountId: z.string().nullable().describe("Stable account id on `provider`."),
+					actorLogin: z
+						.string()
+						.nullable()
+						.describe("Display name only. Logins are mutable; join on `actorAccountId`."),
+					destinationBranch: z
+						.string()
+						.nullable()
+						.describe("Branch actually pushed to, or the requested one if blocked."),
+					destinationRepo: z
+						.string()
+						.describe('"owner/name", or the raw request value if blocked before it resolved.'),
+					failureCode: z.string().optional().describe("Sanitized code, never a raw error message."),
+					failureStage: z
+						.enum(["authorization", "push", "unexpected", "unknown", "validation"])
+						.optional()
+						.describe("Mirrors `PushFailureStage` in `api-git-providers`."),
+					installationId: z
+						.string()
+						.nullable()
+						.describe("Set only when an App installation token was minted (GitHub only)."),
+					outcome: z.enum(["failure", "success"]),
+					provider: z.enum(["bitbucket", "cursor-origin", "github", "gitlab"]),
+					resultCommitSha: z.string().nullable(),
+					sourceCommitSha: z.string().nullable(),
+					sourceRepo: z
+						.string()
+						.nullable()
+						.describe(
+							'Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.',
+						),
+					usedAppToken: z.union([z.literal(false), z.literal(true)]),
+				}),
+				z.strictObject({
+					enabled: z.union([z.literal(false), z.literal(true)]),
+					organizationId: z.string().optional(),
+					repository: z.string().optional(),
+					repositoryId: z.string(),
 				}),
 				z.strictObject({
 					commitSha: z.string(),
@@ -9937,87 +8161,34 @@ export const userEventSchema = z
 					repository: z.string(),
 				}),
 				z.strictObject({
-					configuration: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					peering: z.object({
-						accountId: z.string(),
-						id: z.string(),
-						region: z.string(),
-						vpcId: z.string(),
-					}),
-					team: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
+					actorAccountId: z.number().nullable().describe("Stable GitHub user id."),
+					actorLogin: z
+						.string()
+						.describe("Display name only. Logins are mutable; join on `actorAccountId`."),
+					gitOwnerName: z.string(),
+					gitRepositoryName: z.string(),
+					headSha: z.string(),
+					isAuthor: z
+						.union([z.literal(false), z.literal(true)])
+						.optional()
+						.describe("The actor opted in on their own pull request instead of approving it."),
+					prNumber: z.number(),
+					reviewUrl: z.string(),
+					team: z
+						.string()
+						.describe('The `:must-assume` team the approval counted for, e.g. "vercel/leads".'),
 				}),
 				z.strictObject({
-					configuration: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					peering: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					team: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-				}),
-				z.strictObject({
-					configuration: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					newName: z.string().optional(),
-					peering: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-					team: z.object({
-						id: z.string(),
-						name: z.string(),
-					}),
-				}),
-				z.strictObject({
-					protectedProjectCount: z.number(),
-					protectionEnabled: z.union([z.literal(false), z.literal(true)]),
-					vulnerabilities: z.array(z.string()),
-				}),
-				z.strictObject({
-					cadence: z.enum(["monthly", "weekly"]),
-					projectIds: z.array(z.string()),
-					scope: z.enum(["all", "selected"]).optional(),
-					team: z.object({
-						id: z.string(),
-						name: z.string().optional(),
-					}),
-				}),
-				z.strictObject({
-					tier: z.enum(["plus", "pro"]),
-				}),
-				z.strictObject({
-					id: z.string(),
-					url: z.string(),
-				}),
-				z.strictObject({
-					deploymentId: z.string(),
-					projectId: z.string(),
-					projectName: z.string().optional(),
-					runId: z.string(),
-				}),
-				z.strictObject({
+					gitOwnerName: z.string(),
+					gitRepositoryName: z.string(),
 					next: z.object({
+						autoAddReviewers: z.union([z.literal(false), z.literal(true)]),
 						enabled: z.union([z.literal(false), z.literal(true)]),
-						issuerUrls: z.array(z.string()),
 					}),
 					previous: z.object({
+						autoAddReviewers: z.union([z.literal(false), z.literal(true)]),
 						enabled: z.union([z.literal(false), z.literal(true)]),
-						issuerUrls: z.array(z.string()),
 					}),
-					scope: z.enum(["organization", "team"]),
 				}),
 				z.strictObject({
 					boardId: z.string(),
@@ -10326,6 +8497,9 @@ export const userEventSchema = z
 					removed: z.array(z.string()),
 				}),
 				z.strictObject({
+					enabled: z.union([z.literal(false), z.literal(true)]),
+				}),
+				z.strictObject({
 					amount: z.string(),
 					purchaseIntentId: z.string(),
 				}),
@@ -10507,6 +8681,30 @@ export const userEventSchema = z
 					}),
 				}),
 				z.strictObject({
+					name: z.string(),
+					ownerId: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					srcImages: z.array(z.string()),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					tags: z.array(z.string()),
+					target: z.string().optional(),
+				}),
+				z.strictObject({
+					path: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+				}),
+				z.strictObject({
 					expiresAt: z.number().nullish(),
 					projectId: z.string(),
 					scope: z.string(),
@@ -10583,6 +8781,266 @@ export const userEventSchema = z
 					projectName: z.string().optional(),
 				}),
 				z.strictObject({
+					edgeConfigDigest: z.string(),
+					edgeConfigId: z.string(),
+					edgeConfigSlug: z.string(),
+				}),
+				z.strictObject({
+					edgeConfigDigest: z.string(),
+					edgeConfigId: z.string(),
+					edgeConfigSlug: z.string(),
+					edgeConfigBackupVersionId: z.string(),
+				}),
+				z.strictObject({
+					edgeConfigId: z.string(),
+					edgeConfigSchema: z.object({}).optional(),
+					edgeConfigSlug: z.string(),
+				}),
+				z.strictObject({
+					edgeConfigDigest: z.string().optional(),
+					edgeConfigId: z.string(),
+					edgeConfigSlug: z.string(),
+				}),
+				z.strictObject({
+					edgeConfig: z.object({
+						id: z.string(),
+						slug: z.string(),
+					}),
+					fromAccount: z.object({
+						id: z.string(),
+						slug: z.string().optional(),
+						type: z.enum(["team", "user"]),
+						username: z.string().optional(),
+					}),
+					toAccount: z.object({
+						id: z.string(),
+						slug: z.string().optional(),
+						type: z.enum(["team", "user"]),
+						username: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
+					edgeConfigId: z.string(),
+					edgeConfigSlug: z.string(),
+					edgeConfigTokenId: z.string(),
+					label: z.string(),
+				}),
+				z.strictObject({
+					edgeConfigId: z.string(),
+					edgeConfigSlug: z.string(),
+					edgeConfigTokenIds: z.array(z.string()).describe("ids of deleted tokens"),
+				}),
+				z.strictObject({
+					prevProjectWebAnalytics: z
+						.object({
+							canceledAt: z.number().optional(),
+							disabledAt: z.number().optional(),
+							enabledAt: z.number().optional(),
+							hasData: z.literal(true).optional(),
+							id: z.string(),
+						})
+						.nullish(),
+					projectId: z.string(),
+					projectName: z.string(),
+					projectWebAnalytics: z
+						.object({
+							canceledAt: z.number().optional(),
+							disabledAt: z.number().optional(),
+							enabledAt: z.number().optional(),
+							hasData: z.literal(true).optional(),
+							id: z.string(),
+						})
+						.optional(),
+				}),
+				z.strictObject({
+					documentId: z.string(),
+					fingerprint: z.string(),
+					slug: z.string(),
+					title: z.string(),
+				}),
+				z.strictObject({
+					count: z.number(),
+					documents: z.array(
+						z.object({
+							documentId: z.string(),
+							fingerprint: z.string(),
+							slug: z.string(),
+							title: z.string(),
+						}),
+					),
+				}),
+				z.strictObject({
+					protectedProjectCount: z.number(),
+					protectionEnabled: z.union([z.literal(false), z.literal(true)]),
+					vulnerabilities: z.array(z.string()),
+				}),
+				z.strictObject({
+					configuration: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				}),
+				z.strictObject({
+					configuration: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					newName: z.string(),
+					team: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				}),
+				z.strictObject({
+					perimeter: z.object({
+						id: z.string(),
+						name: z.string(),
+						version: z.number(),
+					}),
+				}),
+				z.strictObject({
+					perimeter: z.object({
+						id: z.string(),
+						name: z.string(),
+						version: z.number(),
+					}),
+					sourceVersion: z.number(),
+				}),
+				z.strictObject({
+					endpoint: z.object({
+						awsServiceName: z.string(),
+						configurationId: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						vercelRegion: z.string(),
+					}),
+					networkName: z.string().optional(),
+					scope: z.enum(["network"]),
+				}),
+				z.strictObject({
+					endpoint: z.object({
+						awsServiceName: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						projectId: z.string(),
+						vercelRegion: z.string(),
+					}),
+					projectName: z.string().optional(),
+					scope: z.enum(["project"]).optional(),
+				}),
+				z.strictObject({
+					privateLinkEndpoint: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+					projectId: z.string(),
+					projectName: z.string().optional(),
+					scope: z.enum(["project"]).optional(),
+				}),
+				z.strictObject({
+					current: z.object({
+						awsServiceName: z.string(),
+						configurationId: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						vercelRegion: z.string(),
+					}),
+					networkName: z.string().optional(),
+					prev: z.object({
+						awsServiceName: z.string(),
+						configurationId: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						vercelRegion: z.string(),
+					}),
+					scope: z.enum(["network"]),
+				}),
+				z.strictObject({
+					current: z.object({
+						awsServiceName: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						projectId: z.string(),
+						vercelRegion: z.string(),
+					}),
+					prev: z.object({
+						awsServiceName: z.string(),
+						id: z.string(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+						projectId: z.string(),
+						vercelRegion: z.string(),
+					}),
+					projectName: z.string().optional(),
+					scope: z.enum(["project"]).optional(),
+				}),
+				z.strictObject({
+					previousEndpoint: z.object({
+						environmentIds: z.array(z.string()).optional(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+					}),
+					privateLinkEndpoint: z.object({
+						id: z.string(),
+						environmentIds: z.array(z.string()).optional(),
+						name: z.string(),
+						privateDnsNames: z.array(z.string()).optional(),
+					}),
+					projectId: z.string(),
+					projectName: z.string().optional(),
+					scope: z.enum(["project"]).optional(),
+				}),
+				z.strictObject({
+					configuration: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					peering: z.object({
+						accountId: z.string(),
+						id: z.string(),
+						region: z.string(),
+						vpcId: z.string(),
+					}),
+					team: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				}),
+				z.strictObject({
+					configuration: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					peering: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					team: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				}),
+				z.strictObject({
+					configuration: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					newName: z.string().optional(),
+					peering: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+					team: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				}),
+				z.strictObject({
 					accessGroup: z.object({
 						id: z.string(),
 						name: z.string(),
@@ -10638,6 +9096,912 @@ export const userEventSchema = z
 						id: z.string(),
 						username: z.string().optional(),
 					}),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+					permissions: z
+						.array(
+							z.enum([
+								"*",
+								"manage:speed-insights",
+								"manage:web-analytics",
+								"read-write:access-group",
+								"read-write:ai-gateway-api-key",
+								"read-write:ai-gateway-budgets",
+								"read-write:ai-gateway-byok-credentials",
+								"read-write:ai-gateway-guardrails",
+								"read-write:ai-gateway-private-models",
+								"read-write:ai-gateway-rules",
+								"read-write:ai-gateway-virtual-model-configs",
+								"read-write:alerts",
+								"read-write:automations",
+								"read-write:billing",
+								"read-write:blob",
+								"read-write:connect",
+								"read-write:connect-any-user-token",
+								"read-write:connect-app-token",
+								"read-write:deployment",
+								"read-write:desktop-device",
+								"read-write:domain",
+								"read-write:domain-registrar",
+								"read-write:drains",
+								"read-write:drive",
+								"read-write:edge-cache",
+								"read-write:edge-config",
+								"read-write:firewall",
+								"read-write:integration-configuration",
+								"read-write:integration-resource",
+								"read-write:kms",
+								"read-write:messageboard",
+								"read-write:page-integrity",
+								"read-write:project",
+								"read-write:project-env-vars",
+								"read-write:project-env-vars-non-production",
+								"read-write:project-env-vars-production",
+								"read-write:project-flags-non-production",
+								"read-write:project-flags-production",
+								"read-write:project-members",
+								"read-write:project-protection-bypass",
+								"read-write:project-trusted-sources",
+								"read-write:remote-cache",
+								"read-write:sandbox",
+								"read-write:schedule",
+								"read-write:team-firewall",
+								"read-write:team-members",
+								"read-write:vcr",
+								"read-write:vercel-ci",
+								"read-write:webhooks",
+								"read:access-group",
+								"read:ai-gateway-budgets",
+								"read:ai-gateway-byok-credentials",
+								"read:ai-gateway-guardrails",
+								"read:ai-gateway-private-models",
+								"read:ai-gateway-rules",
+								"read:ai-gateway-virtual-model-configs",
+								"read:alerts",
+								"read:audit-log",
+								"read:automations",
+								"read:billing",
+								"read:connect",
+								"read:deployment",
+								"read:deployment-check",
+								"read:domain",
+								"read:drive",
+								"read:event",
+								"read:firewall",
+								"read:integration-configuration",
+								"read:integration-resource",
+								"read:kms",
+								"read:messageboard",
+								"read:monitoring",
+								"read:page-integrity",
+								"read:project",
+								"read:project-env-vars-non-production",
+								"read:project-env-vars-production",
+								"read:project-flags",
+								"read:project-members",
+								"read:project-trusted-sources",
+								"read:remote-cache",
+								"read:sandbox",
+								"read:schedule",
+								"read:speed-insights",
+								"read:team",
+								"read:team-firewall",
+								"read:user",
+								"read:vcr",
+								"read:vercel-ci",
+								"read:web-analytics",
+								"read:webhooks",
+								"use:ai-gateway",
+								"use:github",
+								"use:private-npm",
+								"use:project-flags-overrides-non-production",
+								"use:project-flags-overrides-production",
+							]),
+						)
+						.optional(),
+					scopes: z.array(z.enum(["email", "offline_access", "openid", "profile"])),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+					nextPermissions: z
+						.array(
+							z.enum([
+								"*",
+								"manage:speed-insights",
+								"manage:web-analytics",
+								"read-write:access-group",
+								"read-write:ai-gateway-api-key",
+								"read-write:ai-gateway-budgets",
+								"read-write:ai-gateway-byok-credentials",
+								"read-write:ai-gateway-guardrails",
+								"read-write:ai-gateway-private-models",
+								"read-write:ai-gateway-rules",
+								"read-write:ai-gateway-virtual-model-configs",
+								"read-write:alerts",
+								"read-write:automations",
+								"read-write:billing",
+								"read-write:blob",
+								"read-write:connect",
+								"read-write:connect-any-user-token",
+								"read-write:connect-app-token",
+								"read-write:deployment",
+								"read-write:desktop-device",
+								"read-write:domain",
+								"read-write:domain-registrar",
+								"read-write:drains",
+								"read-write:drive",
+								"read-write:edge-cache",
+								"read-write:edge-config",
+								"read-write:firewall",
+								"read-write:integration-configuration",
+								"read-write:integration-resource",
+								"read-write:kms",
+								"read-write:messageboard",
+								"read-write:page-integrity",
+								"read-write:project",
+								"read-write:project-env-vars",
+								"read-write:project-env-vars-non-production",
+								"read-write:project-env-vars-production",
+								"read-write:project-flags-non-production",
+								"read-write:project-flags-production",
+								"read-write:project-members",
+								"read-write:project-protection-bypass",
+								"read-write:project-trusted-sources",
+								"read-write:remote-cache",
+								"read-write:sandbox",
+								"read-write:schedule",
+								"read-write:team-firewall",
+								"read-write:team-members",
+								"read-write:vcr",
+								"read-write:vercel-ci",
+								"read-write:webhooks",
+								"read:access-group",
+								"read:ai-gateway-budgets",
+								"read:ai-gateway-byok-credentials",
+								"read:ai-gateway-guardrails",
+								"read:ai-gateway-private-models",
+								"read:ai-gateway-rules",
+								"read:ai-gateway-virtual-model-configs",
+								"read:alerts",
+								"read:audit-log",
+								"read:automations",
+								"read:billing",
+								"read:connect",
+								"read:deployment",
+								"read:deployment-check",
+								"read:domain",
+								"read:drive",
+								"read:event",
+								"read:firewall",
+								"read:integration-configuration",
+								"read:integration-resource",
+								"read:kms",
+								"read:messageboard",
+								"read:monitoring",
+								"read:page-integrity",
+								"read:project",
+								"read:project-env-vars-non-production",
+								"read:project-env-vars-production",
+								"read:project-flags",
+								"read:project-members",
+								"read:project-trusted-sources",
+								"read:remote-cache",
+								"read:sandbox",
+								"read:schedule",
+								"read:speed-insights",
+								"read:team",
+								"read:team-firewall",
+								"read:user",
+								"read:vcr",
+								"read:vercel-ci",
+								"read:web-analytics",
+								"read:webhooks",
+								"use:ai-gateway",
+								"use:github",
+								"use:private-npm",
+								"use:project-flags-overrides-non-production",
+								"use:project-flags-overrides-production",
+							]),
+						)
+						.optional(),
+					nextScopes: z.array(z.enum(["email", "offline_access", "openid", "profile"])),
+				}),
+				z.strictObject({
+					after: z
+						.object({
+							permissions: z
+								.array(
+									z.enum([
+										"manage:speed-insights",
+										"manage:web-analytics",
+										"read-write:access-group",
+										"read-write:ai-gateway-api-key",
+										"read-write:ai-gateway-budgets",
+										"read-write:ai-gateway-byok-credentials",
+										"read-write:ai-gateway-guardrails",
+										"read-write:ai-gateway-private-models",
+										"read-write:ai-gateway-rules",
+										"read-write:ai-gateway-virtual-model-configs",
+										"read-write:alerts",
+										"read-write:automations",
+										"read-write:billing",
+										"read-write:blob",
+										"read-write:connect",
+										"read-write:connect-any-user-token",
+										"read-write:connect-app-token",
+										"read-write:deployment",
+										"read-write:domain",
+										"read-write:domain-registrar",
+										"read-write:drains",
+										"read-write:drive",
+										"read-write:edge-cache",
+										"read-write:edge-config",
+										"read-write:firewall",
+										"read-write:integration-configuration",
+										"read-write:integration-resource",
+										"read-write:kms",
+										"read-write:messageboard",
+										"read-write:page-integrity",
+										"read-write:project",
+										"read-write:project-env-vars",
+										"read-write:project-env-vars-non-production",
+										"read-write:project-env-vars-production",
+										"read-write:project-flags-non-production",
+										"read-write:project-flags-production",
+										"read-write:project-members",
+										"read-write:project-protection-bypass",
+										"read-write:project-trusted-sources",
+										"read-write:remote-cache",
+										"read-write:sandbox",
+										"read-write:schedule",
+										"read-write:team-firewall",
+										"read-write:team-members",
+										"read-write:vcr",
+										"read-write:vercel-ci",
+										"read-write:webhooks",
+										"read:access-group",
+										"read:ai-gateway-budgets",
+										"read:ai-gateway-byok-credentials",
+										"read:ai-gateway-guardrails",
+										"read:ai-gateway-private-models",
+										"read:ai-gateway-rules",
+										"read:ai-gateway-virtual-model-configs",
+										"read:alerts",
+										"read:audit-log",
+										"read:automations",
+										"read:billing",
+										"read:connect",
+										"read:deployment",
+										"read:deployment-check",
+										"read:domain",
+										"read:drive",
+										"read:event",
+										"read:firewall",
+										"read:integration-configuration",
+										"read:integration-resource",
+										"read:kms",
+										"read:messageboard",
+										"read:monitoring",
+										"read:page-integrity",
+										"read:project",
+										"read:project-env-vars-non-production",
+										"read:project-env-vars-production",
+										"read:project-flags",
+										"read:project-members",
+										"read:project-trusted-sources",
+										"read:remote-cache",
+										"read:sandbox",
+										"read:schedule",
+										"read:speed-insights",
+										"read:team",
+										"read:team-firewall",
+										"read:vcr",
+										"read:vercel-ci",
+										"read:web-analytics",
+										"read:webhooks",
+										"use:ai-gateway",
+										"use:private-npm",
+										"use:project-flags-overrides-non-production",
+										"use:project-flags-overrides-production",
+									]),
+								)
+								.optional(),
+							resources: z
+								.object({
+									projectIds: z
+										.object({
+											items: z.object({
+												type: z.enum(["string"]),
+											}),
+											required: z.literal(true),
+											type: z.enum(["list"]),
+										})
+										.describe("Specific project IDs or all projects on the team (`['*']`)."),
+								})
+								.optional(),
+						})
+						.optional(),
+					appId: z.string().optional(),
+					appName: z.string(),
+					before: z
+						.object({
+							permissions: z
+								.array(
+									z.enum([
+										"manage:speed-insights",
+										"manage:web-analytics",
+										"read-write:access-group",
+										"read-write:ai-gateway-api-key",
+										"read-write:ai-gateway-budgets",
+										"read-write:ai-gateway-byok-credentials",
+										"read-write:ai-gateway-guardrails",
+										"read-write:ai-gateway-private-models",
+										"read-write:ai-gateway-rules",
+										"read-write:ai-gateway-virtual-model-configs",
+										"read-write:alerts",
+										"read-write:automations",
+										"read-write:billing",
+										"read-write:blob",
+										"read-write:connect",
+										"read-write:connect-any-user-token",
+										"read-write:connect-app-token",
+										"read-write:deployment",
+										"read-write:domain",
+										"read-write:domain-registrar",
+										"read-write:drains",
+										"read-write:drive",
+										"read-write:edge-cache",
+										"read-write:edge-config",
+										"read-write:firewall",
+										"read-write:integration-configuration",
+										"read-write:integration-resource",
+										"read-write:kms",
+										"read-write:messageboard",
+										"read-write:page-integrity",
+										"read-write:project",
+										"read-write:project-env-vars",
+										"read-write:project-env-vars-non-production",
+										"read-write:project-env-vars-production",
+										"read-write:project-flags-non-production",
+										"read-write:project-flags-production",
+										"read-write:project-members",
+										"read-write:project-protection-bypass",
+										"read-write:project-trusted-sources",
+										"read-write:remote-cache",
+										"read-write:sandbox",
+										"read-write:schedule",
+										"read-write:team-firewall",
+										"read-write:team-members",
+										"read-write:vcr",
+										"read-write:vercel-ci",
+										"read-write:webhooks",
+										"read:access-group",
+										"read:ai-gateway-budgets",
+										"read:ai-gateway-byok-credentials",
+										"read:ai-gateway-guardrails",
+										"read:ai-gateway-private-models",
+										"read:ai-gateway-rules",
+										"read:ai-gateway-virtual-model-configs",
+										"read:alerts",
+										"read:audit-log",
+										"read:automations",
+										"read:billing",
+										"read:connect",
+										"read:deployment",
+										"read:deployment-check",
+										"read:domain",
+										"read:drive",
+										"read:event",
+										"read:firewall",
+										"read:integration-configuration",
+										"read:integration-resource",
+										"read:kms",
+										"read:messageboard",
+										"read:monitoring",
+										"read:page-integrity",
+										"read:project",
+										"read:project-env-vars-non-production",
+										"read:project-env-vars-production",
+										"read:project-flags",
+										"read:project-members",
+										"read:project-trusted-sources",
+										"read:remote-cache",
+										"read:sandbox",
+										"read:schedule",
+										"read:speed-insights",
+										"read:team",
+										"read:team-firewall",
+										"read:vcr",
+										"read:vercel-ci",
+										"read:web-analytics",
+										"read:webhooks",
+										"use:ai-gateway",
+										"use:private-npm",
+										"use:project-flags-overrides-non-production",
+										"use:project-flags-overrides-production",
+									]),
+								)
+								.optional(),
+							resources: z
+								.object({
+									projectIds: z
+										.object({
+											items: z.object({
+												type: z.enum(["string"]),
+											}),
+											required: z.literal(true),
+											type: z.enum(["list"]),
+										})
+										.describe("Specific project IDs or all projects on the team (`['*']`)."),
+								})
+								.optional(),
+						})
+						.optional(),
+					installationId: z.string().optional(),
+					organizationId: z.string().optional(),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+					organizationId: z.string().optional(),
+					permissions: z
+						.array(
+							z.enum([
+								"manage:speed-insights",
+								"manage:web-analytics",
+								"read-write:access-group",
+								"read-write:ai-gateway-api-key",
+								"read-write:ai-gateway-budgets",
+								"read-write:ai-gateway-byok-credentials",
+								"read-write:ai-gateway-guardrails",
+								"read-write:ai-gateway-private-models",
+								"read-write:ai-gateway-rules",
+								"read-write:ai-gateway-virtual-model-configs",
+								"read-write:alerts",
+								"read-write:automations",
+								"read-write:billing",
+								"read-write:blob",
+								"read-write:connect",
+								"read-write:connect-any-user-token",
+								"read-write:connect-app-token",
+								"read-write:deployment",
+								"read-write:domain",
+								"read-write:domain-registrar",
+								"read-write:drains",
+								"read-write:drive",
+								"read-write:edge-cache",
+								"read-write:edge-config",
+								"read-write:firewall",
+								"read-write:integration-configuration",
+								"read-write:integration-resource",
+								"read-write:kms",
+								"read-write:messageboard",
+								"read-write:page-integrity",
+								"read-write:project",
+								"read-write:project-env-vars",
+								"read-write:project-env-vars-non-production",
+								"read-write:project-env-vars-production",
+								"read-write:project-flags-non-production",
+								"read-write:project-flags-production",
+								"read-write:project-members",
+								"read-write:project-protection-bypass",
+								"read-write:project-trusted-sources",
+								"read-write:remote-cache",
+								"read-write:sandbox",
+								"read-write:schedule",
+								"read-write:team-firewall",
+								"read-write:team-members",
+								"read-write:vcr",
+								"read-write:vercel-ci",
+								"read-write:webhooks",
+								"read:access-group",
+								"read:ai-gateway-budgets",
+								"read:ai-gateway-byok-credentials",
+								"read:ai-gateway-guardrails",
+								"read:ai-gateway-private-models",
+								"read:ai-gateway-rules",
+								"read:ai-gateway-virtual-model-configs",
+								"read:alerts",
+								"read:audit-log",
+								"read:automations",
+								"read:billing",
+								"read:connect",
+								"read:deployment",
+								"read:deployment-check",
+								"read:domain",
+								"read:drive",
+								"read:event",
+								"read:firewall",
+								"read:integration-configuration",
+								"read:integration-resource",
+								"read:kms",
+								"read:messageboard",
+								"read:monitoring",
+								"read:page-integrity",
+								"read:project",
+								"read:project-env-vars-non-production",
+								"read:project-env-vars-production",
+								"read:project-flags",
+								"read:project-members",
+								"read:project-trusted-sources",
+								"read:remote-cache",
+								"read:sandbox",
+								"read:schedule",
+								"read:speed-insights",
+								"read:team",
+								"read:team-firewall",
+								"read:vcr",
+								"read:vercel-ci",
+								"read:web-analytics",
+								"read:webhooks",
+								"use:ai-gateway",
+								"use:private-npm",
+								"use:project-flags-overrides-non-production",
+								"use:project-flags-overrides-production",
+							]),
+						)
+						.optional(),
+					resources: z
+						.object({
+							projectIds: z
+								.object({
+									items: z.object({
+										type: z.enum(["string"]),
+									}),
+									required: z.literal(true),
+									type: z.enum(["list"]),
+								})
+								.describe("Specific project IDs or all projects on the team (`['*']`)."),
+						})
+						.optional(),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+					secretLastFourChars: z.string().optional(),
+				}),
+				z.strictObject({
+					app: z
+						.object({
+							id: z.string().describe("The App's ID."),
+							name: z
+								.string()
+								.describe(
+									"The App's name at the moment this even was published (it may have changed since then).",
+								),
+						})
+						.optional()
+						.describe("Note that not all historical events have this field."),
+					appId: z
+						.string()
+						.optional()
+						.describe("The App's ID. Note that not all historical events have this field."),
+					appName: z
+						.string()
+						.describe(
+							"The App's name at the moment this even was published (it may have changed since then).",
+						),
+					issuedBefore: z
+						.number()
+						.optional()
+						.describe(
+							"UNIX timestamp in seconds. Tokens issued before this timestamp will be revoked. Note that not all historical events have this field.",
+						),
+				}),
+				z.strictObject({
+					appId: z.string().optional(),
+					appName: z.string(),
+					organizationId: z.string().optional(),
+				}),
+				z.strictObject({
+					expiresAt: z.number().describe("UNIX timestamp in milliseconds."),
+					name: z.string().optional(),
+					originSessionId: z.string().describe("The session it was started from."),
+					sessionId: z.string(),
+				}),
+				z.strictObject({
+					name: z.string().optional(),
+					sessionId: z.string(),
+				}),
+				z.strictObject({
+					avatar: z.string().optional(),
+				}),
+				z.strictObject({
+					oldPasswordProtection: z
+						.object({
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+							]),
+						})
+						.nullable(),
+					passwordChanged: z.union([z.literal(false), z.literal(true)]).optional(),
+					passwordProtection: z
+						.object({
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+							]),
+						})
+						.nullable(),
+					scope: z.enum(["team"]),
+				}),
+				z.strictObject({
+					oldSsoProtection: z
+						.object({
+							april2026SecurityIncidentMigrationAppliedFrom: z
+								.enum([
+									"all",
+									"all_except_custom_domains",
+									"preview",
+									"prod_deployment_urls_and_all_previews",
+								])
+								.nullish(),
+							cve55182MigrationAppliedFrom: z
+								.enum([
+									"all",
+									"all_except_custom_domains",
+									"preview",
+									"prod_deployment_urls_and_all_previews",
+								])
+								.nullish(),
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+							]),
+						})
+						.nullable(),
+					scope: z.enum(["organization", "team"]),
+					ssoProtection: z
+						.object({
+							april2026SecurityIncidentMigrationAppliedFrom: z
+								.enum([
+									"all",
+									"all_except_custom_domains",
+									"preview",
+									"prod_deployment_urls_and_all_previews",
+								])
+								.nullish(),
+							cve55182MigrationAppliedFrom: z
+								.enum([
+									"all",
+									"all_except_custom_domains",
+									"preview",
+									"prod_deployment_urls_and_all_previews",
+								])
+								.nullish(),
+							deploymentType: z.enum([
+								"all",
+								"all_except_custom_domains",
+								"preview",
+								"prod_deployment_urls_and_all_previews",
+							]),
+						})
+						.nullable(),
+				}),
+				z.strictObject({
+					mode: z.enum(["none"]).nullable(),
+					previousMode: z.enum(["none"]).nullable(),
+					scope: z.enum(["organization"]),
+				}),
+				z.strictObject({
+					mode: z.enum(["all", "email-domain", "none"]),
+					previousMode: z.enum(["all", "email-domain", "none"]),
+				}),
+				z.strictObject({
+					previousRule: z.object({
+						email: z.string(),
+					}),
+					team: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
+					nextRule: z
+						.object({
+							email: z.string(),
+						})
+						.optional(),
+					previousRule: z
+						.object({
+							email: z.string(),
+						})
+						.optional(),
+					team: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
+					deletedUid: z.string().optional(),
+					deletedUser: z
+						.object({
+							email: z.string(),
+							username: z.string(),
+						})
+						.optional(),
+					emailDomain: z.string().optional(),
+				}),
+				z.strictObject({
+					algorithm: z.string(),
+					issuerId: z.string(),
+					issuerName: z.string(),
+					managedBy: z.string().optional(),
+					origin: z.string(),
+				}),
+				z.strictObject({
+					issuerId: z.string(),
+					issuerName: z.string(),
+					managedBy: z.string().optional(),
+				}),
+				z.strictObject({
+					issuerId: z.string(),
+					issuerName: z.string(),
+					keyId: z.string().optional(),
+				}),
+				z.strictObject({
+					clientId: z.string().optional(),
+					environments: z.array(z.string()).optional(),
+					issuerId: z.string(),
+					issuerName: z.string(),
+					kind: z.string(),
+					projectId: z.string().optional(),
+				}),
+				z.strictObject({
+					issuerId: z.string(),
+					issuerName: z.string(),
+					kind: z.string(),
+					policyKey: z.string(),
+				}),
+				z.strictObject({
+					env: z.string().optional(),
+					factors: z
+						.union([
+							z
+								.array(
+									z.object({
+										legacy: z.union([z.literal(false), z.literal(true)]).optional(),
+										origin: z.enum([
+											"apple",
+											"bitbucket",
+											"chatgpt",
+											"claude",
+											"email",
+											"emu-recovery",
+											"github",
+											"gitlab",
+											"google",
+											"invite",
+											"magic-link",
+											"otp",
+											"otp-link",
+											"saml",
+											"webauthn",
+										]),
+										ssoType: z.string().optional(),
+										teamId: z.string().optional(),
+										username: z.string().optional(),
+									}),
+								)
+								.min(1)
+								.max(1),
+							z
+								.array(
+									z.union([
+										z.strictObject({
+											legacy: z.union([z.literal(false), z.literal(true)]).optional(),
+											origin: z.enum([
+												"apple",
+												"bitbucket",
+												"chatgpt",
+												"claude",
+												"email",
+												"emu-recovery",
+												"github",
+												"gitlab",
+												"google",
+												"invite",
+												"magic-link",
+												"otp",
+												"otp-link",
+												"saml",
+												"webauthn",
+											]),
+											ssoType: z.string().optional(),
+											teamId: z.string().optional(),
+											username: z.string().optional(),
+										}),
+										z.strictObject({
+											origin: z.enum(["recovery-code", "totp", "webauthn"]),
+										}),
+									]),
+								)
+								.min(2)
+								.max(2),
+						])
+						.optional(),
+					geolocation: z
+						.object({
+							city: z
+								.object({
+									names: z.object({
+										en: z.string(),
+									}),
+								})
+								.optional(),
+							country: z.object({
+								names: z.object({
+									en: z.string(),
+								}),
+							}),
+							most_specific_subdivision: z
+								.object({
+									names: z.object({
+										en: z.string(),
+									}),
+								})
+								.optional(),
+							regionName: z.string().optional(),
+						})
+						.nullish(),
+					loginSessionId: z
+						.string()
+						.optional()
+						.describe("Browser login correlation ID. This is not an authentication credential."),
+					os: z.string().optional(),
+					ssoType: z.string().optional(),
+					userAgent: z.string().optional(),
+					username: z.string().optional(),
+					viaApple: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaBitbucket: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGithub: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGitlab: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGoogle: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaOTP: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaPasskey: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaSamlSso: z.union([z.literal(false), z.literal(true)]).optional(),
+				}),
+				z.strictObject({
+					login: z.string(),
+					provider: z.enum([
+						"apple",
+						"bitbucket",
+						"chatgpt",
+						"claude",
+						"github",
+						"github-custom-host",
+						"github-limited",
+						"gitlab",
+						"google",
+						"saml",
+					]),
+				}),
+				z.strictObject({
+					enablePolyrepoBranchRouting: z.union([z.literal(false), z.literal(true)]).optional(),
+					fallbackEnvironment: z.string().optional(),
+					id: z.string(),
+					name: z.string().optional(),
+					prev: z.object({
+						enablePolyrepoBranchRouting: z.union([z.literal(false), z.literal(true)]).optional(),
+						fallbackEnvironment: z.string(),
+						name: z.string(),
+						slug: z.string(),
+					}),
+					slug: z.string().optional(),
 				}),
 				z.strictObject({
 					organizationId: z.string(),
@@ -10802,6 +10166,58 @@ export const userEventSchema = z
 					teamName: z.string(),
 				}),
 				z.strictObject({
+					project: z.object({
+						id: z.string().optional(),
+						name: z.string(),
+					}),
+					projectMembership: z
+						.object({
+							createdAt: z.number(),
+							role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
+							uid: z.string(),
+							username: z.string().optional(),
+						})
+						.nullable(),
+				}),
+				z.strictObject({
+					project: z.object({
+						id: z.string().optional(),
+						invitedUserId: z.string().optional(),
+						invitedUserName: z.string(),
+						name: z.string(),
+						role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
+					}),
+				}),
+				z.strictObject({
+					project: z.object({
+						id: z.string().optional(),
+						name: z.string(),
+					}),
+					removedMembership: z.object({
+						createdAt: z.number(),
+						role: z.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"]),
+						uid: z.string(),
+						username: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
+					project: z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+					projectMembership: z.object({
+						createdAt: z.number().optional(),
+						role: z
+							.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"])
+							.optional(),
+						uid: z.string().optional(),
+						previousRole: z
+							.enum(["ADMIN", "PROJECT_DEVELOPER", "PROJECT_GUEST", "PROJECT_VIEWER"])
+							.optional(),
+						username: z.string().optional(),
+					}),
+				}),
+				z.strictObject({
 					deliveryMode: z.enum(["directed", "link"]),
 					destinationAccountId: z.string().optional(),
 					destinationAccountName: z.string().optional(),
@@ -10832,6 +10248,11 @@ export const userEventSchema = z
 					projectName: z.string(),
 					requestedByUserId: z.string().optional(),
 					actorType: z.enum(["admin"]),
+				}),
+				z.strictObject({
+					gitProvider: z.string(),
+					gitProviderGroupDescriptor: z.string(),
+					gitScope: z.string(),
 				}),
 				z.strictObject({
 					connectionId: z.string(),
@@ -10903,6 +10324,276 @@ export const userEventSchema = z
 					keyId: z.string(),
 					signingEnabled: z.union([z.literal(false), z.literal(true)]),
 					signingKeyId: z.string().nullable(),
+				}),
+				z.strictObject({
+					env: z.string().optional(),
+					factors: z
+						.array(
+							z.object({
+								legacy: z.union([z.literal(false), z.literal(true)]).optional(),
+								origin: z.enum([
+									"apple",
+									"bitbucket",
+									"chatgpt",
+									"claude",
+									"email",
+									"github",
+									"gitlab",
+									"google",
+									"otp",
+									"saml",
+								]),
+								ssoType: z.string().optional(),
+								teamId: z.string().optional(),
+								username: z.string().optional(),
+							}),
+						)
+						.min(1)
+						.max(1)
+						.optional(),
+					geolocation: z
+						.object({
+							city: z
+								.object({
+									names: z.object({
+										en: z.string(),
+									}),
+								})
+								.optional(),
+							country: z.object({
+								names: z.object({
+									en: z.string(),
+								}),
+							}),
+							most_specific_subdivision: z
+								.object({
+									names: z.object({
+										en: z.string(),
+									}),
+								})
+								.optional(),
+							regionName: z.string().optional(),
+						})
+						.nullish(),
+					os: z.string().optional(),
+					ssoType: z.string().optional(),
+					userAgent: z.string().optional(),
+					username: z.string().optional(),
+					viaApple: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaBitbucket: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGithub: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGitlab: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaGoogle: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaOTP: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaPasskey: z.union([z.literal(false), z.literal(true)]).optional(),
+					viaSamlSso: z.union([z.literal(false), z.literal(true)]).optional(),
+				}),
+				z.strictObject({
+					bitbucketEmail: z.string(),
+					bitbucketLogin: z.string(),
+					bitbucketName: z.string(),
+					email: z.string(),
+					zeitAccount: z.string(),
+					zeitAccountType: z.string(),
+				}),
+				z.strictObject({
+					email: z.string(),
+					githubLogin: z.string(),
+					zeitAccount: z.string(),
+					zeitAccountType: z.string(),
+				}),
+				z.strictObject({
+					email: z.string(),
+					gitlabEmail: z.string(),
+					gitlabLogin: z.string(),
+					gitlabName: z.string(),
+					zeitAccount: z.string(),
+					zeitAccountType: z.string(),
+				}),
+				z.strictObject({
+					acceptanceId: z.string(),
+					termsVersion: z.string(),
+				}),
+				z.strictObject({
+					next: z.enum(["auto-approval", "block", "manual-approval"]).nullable(),
+					previous: z.enum(["auto-approval", "block", "manual-approval"]).nullable(),
+					teamSlug: z.string().optional(),
+				}),
+				z.strictObject({
+					action: z.enum(["reset", "updated"]),
+					targetId: z.string(),
+				}),
+				z.strictObject({
+					next: z
+						.object({
+							deploymentSources: z.array(z.unknown()).nullish(),
+							gitSources: z.array(z.unknown()).nullish(),
+						})
+						.nullable(),
+					previous: z
+						.object({
+							deploymentSources: z.array(z.unknown()).nullish(),
+							gitSources: z.array(z.unknown()).nullish(),
+						})
+						.nullable(),
+				}),
+				z.strictObject({
+					enabled: z.union([z.literal(false), z.literal(true)]),
+					scope: z.enum(["organization"]).optional(),
+				}),
+				z.strictObject({
+					deletedCount: z.number(),
+					inviteIds: z.array(z.string()),
+				}),
+				z.strictObject({
+					expiresAt: z.string(),
+					maxUses: z.number(),
+					name: z.string().optional(),
+					publicId: z.string(),
+					role: z.string(),
+				}),
+				z.strictObject({
+					name: z.string().optional(),
+					publicId: z.string(),
+				}),
+				z.strictObject({
+					directoryType: z.string().optional(),
+					entitlements: z.array(z.string()).optional(),
+					invitationRole: z.string().optional(),
+					invitedEmail: z.string().optional(),
+					invitedUid: z.string().optional(),
+					invitedUser: z
+						.object({
+							email: z.string(),
+							username: z.string(),
+						})
+						.optional(),
+					origin: z.string().optional(),
+					ssoType: z.string().optional(),
+					teamSlug: z.string().optional(),
+				}),
+				z.strictObject({
+					bitbucketUsername: z.string().nullish(),
+					githubUsername: z.string().nullish(),
+					gitlabUsername: z.string().nullish(),
+					gitUsername: z.string().nullish(),
+					teamName: z.string(),
+					username: z.string().optional(),
+				}),
+				z.strictObject({
+					directoryType: z.string().optional(),
+					origin: z.string().optional(),
+					previousRole: z.string(),
+					previousTeamPermissions: z
+						.array(
+							z.enum([
+								"AiGatewayBudgetManager",
+								"AiGatewayCredits",
+								"AiGatewaySettings",
+								"AiGatewayTranscriptsManager",
+								"AiGatewayTranscriptsViewer",
+								"AiGatewayUser",
+								"ConnectorManager",
+								"CreateProject",
+								"EnvVariableManager",
+								"EnvironmentManager",
+								"FullProductionDeployment",
+								"IntegrationManager",
+								"OrgAdmin",
+								"OrgViewer",
+								"UsageViewer",
+								"V0Builder",
+								"V0Chatter",
+								"V0Viewer",
+								"WorkflowDecryptor",
+							]),
+						)
+						.optional(),
+					previousTeamRoles: z
+						.array(
+							z.enum([
+								"BILLING",
+								"CONTRIBUTOR",
+								"DEVELOPER",
+								"MEMBER",
+								"OWNER",
+								"SECURITY",
+								"VIEWER",
+								"VIEWER_FOR_PLUS",
+							]),
+						)
+						.optional(),
+					role: z.string().optional(),
+					ssoType: z.string().optional(),
+					teamPermissions: z
+						.array(
+							z.enum([
+								"AiGatewayBudgetManager",
+								"AiGatewayCredits",
+								"AiGatewaySettings",
+								"AiGatewayTranscriptsManager",
+								"AiGatewayTranscriptsViewer",
+								"AiGatewayUser",
+								"ConnectorManager",
+								"CreateProject",
+								"EnvVariableManager",
+								"EnvironmentManager",
+								"FullProductionDeployment",
+								"IntegrationManager",
+								"OrgAdmin",
+								"OrgViewer",
+								"UsageViewer",
+								"V0Builder",
+								"V0Chatter",
+								"V0Viewer",
+								"WorkflowDecryptor",
+							]),
+						)
+						.optional(),
+					teamRoles: z
+						.array(
+							z.enum([
+								"BILLING",
+								"CONTRIBUTOR",
+								"DEVELOPER",
+								"MEMBER",
+								"OWNER",
+								"SECURITY",
+								"VIEWER",
+								"VIEWER_FOR_PLUS",
+							]),
+						)
+						.optional(),
+					teamSlug: z.string().optional(),
+					updatedUid: z.string().optional(),
+					updatedUser: z
+						.object({
+							email: z.string(),
+							username: z.string(),
+						})
+						.optional(),
+				}),
+				z.strictObject({
+					authorized: z.union([z.literal(false), z.literal(true)]),
+					email: z.string().optional(),
+					reason: z.string().optional(),
+				}),
+				z.strictObject({
+					consent: z.enum(["granted", "refused"]),
+				}),
+				z.strictObject({
+					organizationId: z.string(),
+				}),
+				z.strictObject({
+					organizationId: z.string(),
+					teamIds: z.array(z.string()),
+				}),
+				z.strictObject({
+					teamName: z.string().optional(),
+				}),
+				z.strictObject({
+					scope: z.enum(["default", "organization", "team"]),
+					scopeId: z.string().optional(),
 				}),
 				z.strictObject({
 					flowId: z.string().optional(),
@@ -10982,6 +10673,218 @@ export const userEventSchema = z
 					}),
 				}),
 				z.strictObject({
+					accessTokenRotation: z.union([z.literal(false), z.literal(true)]),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					permanentTokensExpireAt: z.number().optional(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					integrationId: z.string(),
+					integrationName: z.string().optional(),
+					integrationSlug: z.string(),
+					newOwner: z
+						.object({
+							id: z.string(),
+							username: z.string(),
+						})
+						.nullable(),
+					userId: z.string(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					confirmedScopes: z.array(z.string()),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					ownerId: z.string(),
+					projectIds: z.array(z.string()).optional(),
+				}),
+				z.strictObject({
+					integration: z.object({
+						configurationId: z.string(),
+						id: z.string(),
+						name: z.string(),
+						slug: z.string(),
+					}),
+					destinationTeamId: z.string(),
+					destinationTeamName: z.string(),
+				}),
+				z.strictObject({
+					integration: z.object({
+						configurationId: z.string(),
+						id: z.string(),
+						name: z.string(),
+						slug: z.string(),
+					}),
+					originTeamId: z.string(),
+					originTeamName: z.string(),
+				}),
+				z.strictObject({
+					billingPlanId: z.string(),
+					billingPlanName: z.string().optional(),
+					configurationId: z.string(),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					ownerId: z.string(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					ownerId: z.string(),
+					projectIds: z.union([z.array(z.string()), z.enum(["all"])]).optional(),
+				}),
+				z.strictObject({
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					errorCode: z.string().optional(),
+					integrationId: z.string(),
+					integrationProductSlug: z.string(),
+					integrationSlug: z.string(),
+					resourceId: z.string(),
+					commands: z.array(
+						z.object({
+							command: z.string(),
+							errorCode: z.string().optional(),
+						}),
+					),
+					errorIndex: z.number().optional(),
+					readonly: z.union([z.literal(false), z.literal(true)]),
+					requestKind: z.enum(["raw_commands"]),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					errorCode: z.string().optional(),
+					integrationId: z.string(),
+					integrationProductSlug: z.string(),
+					integrationSlug: z.string(),
+					resourceId: z.string(),
+					pattern: z.string().optional(),
+					requestKind: z.enum(["list_keys"]),
+					type: z.string().optional(),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					errorCode: z.string().optional(),
+					integrationId: z.string(),
+					integrationProductSlug: z.string(),
+					integrationSlug: z.string(),
+					resourceId: z.string(),
+					keys: z.array(z.string()),
+					requestKind: z.enum(["get_keys_metadata"]),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					errorCode: z.string().optional(),
+					integrationId: z.string(),
+					integrationProductSlug: z.string(),
+					integrationSlug: z.string(),
+					resourceId: z.string(),
+					key: z.string(),
+					requestKind: z.enum(["get_key_data"]),
+				}),
+				z.strictObject({
+					configurationId: z.string(),
+					databaseName: z.string(),
+					errorCode: z.string().nullable(),
+					failedQueryIndex: z.number().nullable(),
+					integrationId: z.string(),
+					integrationProductSlug: z.string(),
+					integrationSlug: z.string(),
+					queries: z.array(
+						z.object({
+							command: z.string().nullable(),
+							primaryKey: z
+								.array(
+									z.object({
+										column: z.string(),
+										value: z.string().nullable(),
+									}),
+								)
+								.optional(),
+							rowCount: z.number().optional(),
+							tables: z.array(z.string()).optional(),
+						}),
+					),
+					queryCount: z.number(),
+					queryType: z.enum(["data-edit", "data-view", "schema", "user"]),
+					readonly: z.union([z.literal(false), z.literal(true)]),
+					resourceId: z.string(),
+					rolledBack: z.union([z.literal(false), z.literal(true)]),
+				}),
+				z.strictObject({
+					integrationId: z.string(),
+					integrationName: z.string(),
+					integrationSlug: z.string(),
+					previousSecretExpiresAt: z.number().nullable(),
+				}),
+				z.strictObject({
+					invoiceCollection: z.union([z.literal(false), z.literal(true)]),
+				}),
+				z.strictObject({
+					periods: z.array(
+						z.object({
+							endDate: z.string(),
+							percent: z.string(),
+							periodNumber: z.number(),
+							startDate: z.string(),
+						}),
+					),
+				}),
+				z.strictObject({
+					allowedIntegrationCount: z.number().optional(),
+					allowedIntegrationIds: z.array(z.string()).optional(),
+					enabled: z.union([z.literal(false), z.literal(true)]),
+					resourceOnlyIntegrationCount: z.number().optional(),
+				}),
+				z.strictObject({
+					store: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
+					}),
+				}),
+				z.strictObject({
+					store: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
+					}),
+					destinationTeamId: z.string(),
+					destinationTeamName: z.string(),
+				}),
+				z.strictObject({
+					store: z.object({
+						id: z.string(),
+						name: z.string().optional(),
+						type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
+					}),
+					originTeamId: z.string(),
+					originTeamName: z.string(),
+				}),
+				z.strictObject({
+					id: z.string(),
+					url: z.string(),
+				}),
+				z.strictObject({
+					currency: z.string().optional(),
+					price: z.number().optional(),
+				}),
+				z.strictObject({
 					amount: z.number(),
 					invoiceId: z.string(),
 					lineItemCount: z.number(),
@@ -11047,6 +10950,12 @@ export const userEventSchema = z
 				z.strictObject({
 					subscriptionId: z.string().optional(),
 					productAliases: z.array(z.string()),
+				}),
+				z.strictObject({
+					source: z.enum(["create", "enable", "upgrade"]),
+				}),
+				z.strictObject({
+					effectiveAt: z.number(),
 				}),
 				z.strictObject({
 					automated: z
@@ -11210,6 +11119,11 @@ export const userEventSchema = z
 					actorId: z.string().describe("Okta user id."),
 					actorName: z.string().optional(),
 					actorType: z.enum(["admin"]),
+				}),
+				z.strictObject({
+					currency: z.string().optional(),
+					enabled: z.union([z.literal(false), z.literal(true)]).optional(),
+					price: z.number().optional(),
 				}),
 				z.strictObject({
 					budgetId: z
@@ -11470,6 +11384,16 @@ export const userEventSchema = z
 					webhookUrl: z.string().optional(),
 				}),
 				z.strictObject({
+					tier: z.enum(["plus", "pro"]),
+				}),
+				z.looseObject({
+					metricName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string().optional(),
+					projectName: z.string(),
+				}),
+				z.strictObject({
 					actionId: z.string(),
 					detectionId: z.string().optional(),
 					expiresAt: z.number().nullish(),
@@ -11620,6 +11544,76 @@ export const userEventSchema = z
 					region: z.string(),
 					snapshotId: z.string(),
 					snapshotName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					sandboxId: z.string(),
+				}),
+				z.strictObject({
+					expiryNotificationLeadTime: z.number(),
+					projectId: z.string(),
+					projectName: z.string(),
+					sandboxName: z.string(),
+				}),
+				z.strictObject({
+					processes: z.enum(["preserve", "stop"]),
+					projectId: z.string(),
+					sandboxName: z.string(),
+				}),
+				z.strictObject({
+					email: z.string(),
+					name: z.string(),
+					projectId: z.string(),
+					sandboxId: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					snapshotId: z.string(),
+					targetRegions: z.array(z.string()),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					repositoryName: z.string(),
+				}),
+				z.strictObject({
+					digest: z.string(),
+					projectId: z.string(),
+					projectName: z.string(),
+					reference: z.string(),
+					repositoryName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					reference: z.string(),
+					repositoryName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					repositoryName: z.string(),
+					sharedWithTeamId: z.string(),
+					sharedWithTeamSlug: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					repositoryName: z.string(),
+					sharedWithTeamId: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					public: z.union([z.literal(false), z.literal(true)]),
+					repositoryName: z.string(),
+				}),
+				z.strictObject({
+					projectId: z.string(),
+					projectName: z.string(),
+					removedTeamIds: z.array(z.string()),
+					repositoryName: z.string(),
 				}),
 				z.strictObject({
 					chatId: z.string(),
@@ -11966,6 +11960,16 @@ export const userEventSchema = z
 					projectName: z.string().optional(),
 				}),
 				z.strictObject({
+					deploymentId: z.string(),
+					projectId: z.string(),
+					projectName: z.string().optional(),
+					runId: z.string(),
+				}),
+				z.strictObject({
+					domain: z.string(),
+					projectId: z.string(),
+				}),
+				z.strictObject({
 					app: z
 						.object({
 							clientAuthenticationUsed: z.object({
@@ -12224,10 +12228,6 @@ export const userEventSchema = z
 							"A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.",
 						),
 					appName: z.string().optional(),
-				}),
-				z.strictObject({
-					domain: z.string(),
-					projectId: z.string(),
 				}),
 				z.strictObject({
 					createdByParentTeamId: z.string().optional(),
