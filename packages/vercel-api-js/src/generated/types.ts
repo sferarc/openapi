@@ -25671,6 +25671,10 @@ export type ListAiGatewayBudgetsStatus410 = unknown;
 
 export type ListAiGatewayBudgetsStatus500 = unknown;
 
+export type ListAiGatewayBudgetsStatus503 = unknown;
+
+export type ListAiGatewayBudgetsStatus504 = unknown;
+
 export type ListAiGatewayBudgetsOptions = {
 	body?: never | undefined;
 	path?: never | undefined;
@@ -25686,6 +25690,8 @@ export type ListAiGatewayBudgetsResponses = {
 	"404": ListAiGatewayBudgetsStatus404;
 	"410": ListAiGatewayBudgetsStatus410;
 	"500": ListAiGatewayBudgetsStatus500;
+	"503": ListAiGatewayBudgetsStatus503;
+	"504": ListAiGatewayBudgetsStatus504;
 };
 
 /**
