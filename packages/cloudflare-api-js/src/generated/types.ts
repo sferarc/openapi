@@ -94858,7 +94858,8 @@ export type SpeedWorkerScriptName = string
  * @description Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
  * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
  * include the Worker's own hostname if it serves the images. Omit to allow only images from the
- * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+ * zone of the request. To allow any origin, set a single `*` entry. Ignored when `enabled` is
+ * `false`.
  */
 export type SpeedWorkerTransformationsAllowedOrigins = string[]
 
@@ -94876,7 +94877,8 @@ export type SpeedWorkerTransformations = {
    * @description Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
    * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
    * include the Worker's own hostname if it serves the images. Omit to allow only images from the
-   * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+   * zone of the request. To allow any origin, set a single `*` entry. Ignored when `enabled` is
+   * `false`.
    *
    * @example ["images.example.com"]
    */
@@ -94903,7 +94905,8 @@ export type SpeedWorkerTransformationsResult = {
    * @description Origins that source images may be fetched from, without a protocol, e.g. `images.example.com`,
    * `*.example.com` or `images.example.com/uploads/`. When set, only these origins are allowed, so
    * include the Worker's own hostname if it serves the images. Omit to allow only images from the
-   * zone of the request. Use `["*"]` to allow any origin. Ignored when `enabled` is `false`.
+   * zone of the request. To allow any origin, set a single `*` entry. Ignored when `enabled` is
+   * `false`.
    *
    * @example ["images.example.com"]
    */
