@@ -118690,6 +118690,21 @@ export type ZeroTrustGatewayCfAccountId = string
  */
 export type ZeroTrustGatewayClientDefault = boolean
 
+export const zeroTrustGatewayCompatibleFiltersEnum = {
+  http: 'http',
+  dns: 'dns',
+  dns_resolver: 'dns_resolver',
+  l4: 'l4',
+  egress: 'egress',
+} as const;
+
+export type ZeroTrustGatewayCompatibleFiltersEnumKey = (typeof zeroTrustGatewayCompatibleFiltersEnum)[keyof typeof zeroTrustGatewayCompatibleFiltersEnum]
+
+/**
+ * @description The filters the profile is compatible with, derived from the expression.
+ */
+export type ZeroTrustGatewayCompatibleFilters = ZeroTrustGatewayCompatibleFiltersEnumKey[]
+
 /**
  * @description Actual contents of the PAC file
  */
@@ -118846,12 +118861,18 @@ export type ZeroTrustGatewayDescription2 = string
 export type ZeroTrustGatewayDescription4 = string
 
 /**
+ * @description A description of the profile. Defaults to an empty string when omitted on create or update.
+ * @default ''
+ */
+export type ZeroTrustGatewayDescription5 = string
+
+/**
  * @description Provide the list item description (optional).
  */
 export type ZeroTrustGatewayDescriptionItem = string
 
 /**
- * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+ * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
  * @default ''
  */
 export type ZeroTrustGatewayDevicePosture = string
@@ -119070,6 +119091,18 @@ export type ZeroTrustGatewayExpiration = {
   readonly expired?: boolean | undefined;
   expires_at: ZeroTrustGatewayTimestamp & string;
 } | null
+
+/**
+ * @description A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters
+ * consume more than one byte; the API enforces this byte limit.
+ * All selectors must belong to a single section (traffic, identity, or
+ * device posture), and the expression must be compatible with at least
+ * one Gateway filter.
+ * Profiles cannot reference other profiles using expand().
+ * @minLength 1
+ * @maxLength 4096
+ */
+export type ZeroTrustGatewayExpression = string
 
 /**
  * @description Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses `.` or `+` modifiers.
@@ -119444,7 +119477,7 @@ export type ZeroTrustGatewayIdentifier2 = string
 export type ZeroTrustGatewayIdentifier3 = string
 
 /**
- * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+ * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
  * @default ''
  */
 export type ZeroTrustGatewayIdentity = string
@@ -119740,6 +119773,15 @@ export type ZeroTrustGatewayName6 = string
 export type ZeroTrustGatewayName7 = string
 
 /**
+ * @description Profile name, unique within the account ignoring case. Must be between
+ * 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;
+ * the API enforces this byte limit.
+ * @minLength 1
+ * @maxLength 200
+ */
+export type ZeroTrustGatewayName8 = string
+
+/**
  * @description Provide metadata describing the resource the operation acts on. The fields present depend on the `operation_type`.
  */
 export type ZeroTrustGatewayOperationData = object
@@ -119861,6 +119903,125 @@ export type ZeroTrustGatewayPatchDescription = string
 export type ZeroTrustGatewayPrecedence = number
 
 /**
+ * @description A server-generated timestamp in RFC 3339 format.
+ * Format: `date-time`
+ */
+export type ZeroTrustGatewayReadOnlyTimestamp2 = ZeroTrustGatewayTimestamp
+
+/**
+ * @description Identify the resource with a UUID.
+ * @maxLength 36
+ */
+export type ZeroTrustGatewayUuid6 = string
+
+/**
+ * @description A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+ */
+export type ZeroTrustGatewayReferencingCount = {
+  /**
+   * @description The number of Secure Web Gateway rules that reference the profile.
+   * @minimum 0
+   * @example 2
+   */
+  rules: number;
+}
+
+export const zeroTrustGatewaySection = {
+  traffic: 'traffic',
+  identity: 'identity',
+  device_posture: 'device_posture',
+} as const;
+
+export type ZeroTrustGatewaySectionKey = (typeof zeroTrustGatewaySection)[keyof typeof zeroTrustGatewaySection]
+
+export type ZeroTrustGatewayProfile = {
+  /**
+   * @description The filters the profile is compatible with, derived from the expression.
+   */
+  readonly compatible_filters: ZeroTrustGatewayCompatibleFilters;
+  /**
+   * @description The date and time the profile was created.
+   */
+  readonly created_at: ZeroTrustGatewayReadOnlyTimestamp2;
+  /**
+   * @description A description of the profile. Defaults to an empty string when omitted on create or update.
+   * @default ''
+   * @example Matches corporate HTTP traffic.
+   */
+  description: ZeroTrustGatewayDescription5;
+  /**
+   * @description A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters
+   * consume more than one byte; the API enforces this byte limit.
+   * All selectors must belong to a single section (traffic, identity, or
+   * device posture), and the expression must be compatible with at least
+   * one Gateway filter.
+   * Profiles cannot reference other profiles using expand().
+   * @minLength 1
+   * @maxLength 4096
+   * @example http.request.host == "example.com"
+   */
+  expression: ZeroTrustGatewayExpression;
+  /**
+   * @description The server-generated identifier of the profile.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  readonly id: ZeroTrustGatewayUuid6;
+  /**
+   * @description Profile name, unique within the account ignoring case. Must be between
+   * 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;
+   * the API enforces this byte limit.
+   * @minLength 1
+   * @maxLength 200
+   * @example Corporate HTTP profile
+   */
+  name: ZeroTrustGatewayName8;
+  /**
+   * @description A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+   */
+  readonly referencing_count?: ZeroTrustGatewayReferencingCount | undefined;
+  /**
+   * @description The section the profile's expression selects, derived from the expression.
+   * @example traffic
+   */
+  readonly section: ZeroTrustGatewaySectionKey;
+  /**
+   * @description The date and time the profile was last updated.
+   */
+  readonly updated_at: ZeroTrustGatewayReadOnlyTimestamp2;
+}
+
+export type ZeroTrustGatewayProfileRequest = {
+  /**
+   * @description A description of the profile. Defaults to an empty string when omitted on create or update.
+   * @default ''
+   * @example Matches corporate HTTP traffic.
+   */
+  description?: ZeroTrustGatewayDescription5 | undefined;
+  /**
+   * @description A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters
+   * consume more than one byte; the API enforces this byte limit.
+   * All selectors must belong to a single section (traffic, identity, or
+   * device posture), and the expression must be compatible with at least
+   * one Gateway filter.
+   * Profiles cannot reference other profiles using expand().
+   * @minLength 1
+   * @maxLength 4096
+   * @example http.request.host == "example.com"
+   */
+  expression: ZeroTrustGatewayExpression;
+  /**
+   * @description Profile name, unique within the account ignoring case. Must be between
+   * 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte;
+   * the API enforces this byte limit.
+   * @minLength 1
+   * @maxLength 200
+   * @example Corporate HTTP profile
+   */
+  name: ZeroTrustGatewayName8;
+}
+
+/**
  * @description Specify the subdomain to use as the destination in the proxy client.
  */
 export type ZeroTrustGatewaySubdomain2 = string
@@ -119979,6 +120140,35 @@ export type ZeroTrustGatewayPublicKey = string
  */
 export type ZeroTrustGatewayReadOnly = boolean
 
+export type ZeroTrustGatewayReferencingRule = {
+  /**
+   * @description Identify the resource with a UUID.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  id: ZeroTrustGatewayUuid6;
+  /**
+   * @description The name of the referencing rule.
+   * @example Block example.com
+   */
+  name: string;
+}
+
+export type ZeroTrustGatewayReferencesResponse = ZeroTrustGatewayApiResponseSingle & {
+  result?: {
+    /**
+     * @description The rules that reference the profile and that the caller can read. Rules the caller cannot read are omitted.
+     */
+    referencing_rules: ZeroTrustGatewayReferencingRule[];
+    /**
+     * @description The total number of rules that reference the profile, including rules the caller cannot read.
+     * @minimum 0
+     * @example 2
+     */
+    total_referencing_count: number;
+  } | undefined;
+}
+
 export type ZeroTrustGatewayResponseCollection = ZeroTrustGatewayApiResponseCollection & {
   result?: ZeroTrustGatewayCertificates[] | undefined;
 }
@@ -120030,6 +120220,10 @@ export type ZeroTrustGatewayResponseCollection10 = ZeroTrustGatewayApiResponseCo
      */
     total_pages?: number | undefined;
   } | undefined;
+}
+
+export type ZeroTrustGatewayResponseCollection11 = ZeroTrustGatewayApiResponseCommon & {
+  result?: ZeroTrustGatewayProfile[] | undefined;
 }
 
 export type ZeroTrustGatewayResponseCollection2 = ZeroTrustGatewayApiResponseCollection & {
@@ -120522,7 +120716,7 @@ export type ZeroTrustGatewaySharable = boolean
 export type ZeroTrustGatewaySourceAccount = string
 
 /**
- * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+ * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
  * @default ''
  */
 export type ZeroTrustGatewayTraffic = string
@@ -120562,7 +120756,7 @@ export type ZeroTrustGatewayRules = {
    */
   description?: ZeroTrustGatewayDescription2 | undefined;
   /**
-   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})
    */
@@ -120591,7 +120785,7 @@ export type ZeroTrustGatewayRules = {
    */
   id?: ZeroTrustGatewayUuid4 | undefined;
   /**
-   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(identity.groups.name[*] in {"finance"})
    */
@@ -120626,7 +120820,7 @@ export type ZeroTrustGatewayRules = {
    */
   readonly source_account?: ZeroTrustGatewaySourceAccount | undefined;
   /**
-   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10
    */
@@ -120722,6 +120916,10 @@ export type ZeroTrustGatewaySingleResponse6 = ZeroTrustGatewayApiResponseSingle 
 
 export type ZeroTrustGatewaySingleResponse7 = ZeroTrustGatewayApiResponseSingle & {
   result?: ZeroTrustGatewayPacfile | undefined;
+}
+
+export type ZeroTrustGatewaySingleResponse8 = ZeroTrustGatewayApiResponseSingle & {
+  result?: ZeroTrustGatewayProfile | undefined;
 }
 
 export type ZeroTrustGatewaySingleResponseWithListItems = ZeroTrustGatewayApiResponseSingle & {
@@ -159456,6 +159654,1178 @@ export type RadarGetCtTimeseriesGroupResponses = {
  * @description Union of all possible responses
  */
 export type RadarGetCtTimeseriesGroupResponse = RadarGetCtTimeseriesGroupStatus200
+
+export const radarGetCvesSeverityEnum = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+  NONE: 'NONE',
+  UNSCORED: 'UNSCORED',
+} as const;
+
+export type RadarGetCvesSeverityEnumKey = (typeof radarGetCvesSeverityEnum)[keyof typeof radarGetCvesSeverityEnum]
+
+export const radarGetCvesStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCvesStateEnumKey = (typeof radarGetCvesStateEnum)[keyof typeof radarGetCvesStateEnum]
+
+export const radarGetCvesSortByEnum = {
+  PUBLISHED: 'PUBLISHED',
+  SCORE: 'SCORE',
+} as const;
+
+export type RadarGetCvesSortByEnumKey = (typeof radarGetCvesSortByEnum)[keyof typeof radarGetCvesSortByEnum]
+
+export const radarGetCvesSortOrderEnum = {
+  ASC: 'ASC',
+  DESC: 'DESC',
+} as const;
+
+export type RadarGetCvesSortOrderEnumKey = (typeof radarGetCvesSortOrderEnum)[keyof typeof radarGetCvesSortOrderEnum]
+
+export const radarGetCvesFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCvesFormatEnumKey = (typeof radarGetCvesFormatEnum)[keyof typeof radarGetCvesFormatEnum]
+
+export type RadarGetCvesQuery = {
+  /**
+   * @description Searches CVEs. An ID, its start or its number (`CVE-2021-44228`, `2021-442`, `44228`) match by ID, and a year (`2021`) matches its IDs; other text matches the title, description, products and weaknesses, up to the 50 best matches, before the filters and sort apply.
+   * @minLength 2
+   * @maxLength 200
+   * @example log4j
+   */
+  query?: string | undefined;
+  /**
+   * @description Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.
+   * @example CRITICAL
+   */
+  severity?: RadarGetCvesSeverityEnumKey[] | undefined;
+  /**
+   * @description Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.
+   * @example PUBLISHED
+   */
+  state?: RadarGetCvesStateEnumKey[] | undefined;
+  /**
+   * @description Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.
+   * @example true
+   */
+  kev?: boolean | undefined;
+  /**
+   * @description Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.
+   * @example GitHub, Inc.
+   */
+  assigner?: string[] | undefined;
+  /**
+   * @description Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.
+   * @example NIST
+   */
+  cvssSource?: string[] | undefined;
+  /**
+   * @description Filters CVEs whose lead CVSS score is at least this, from 0 to 10. Leaves out unscored CVEs.
+   * @minimum 0
+   * @maximum 10
+   * @example 8
+   */
+  scoreMin?: number | undefined;
+  /**
+   * @description Filters CVEs whose lead CVSS score is at most this, from 0 to 10. Leaves out unscored CVEs.
+   * @minimum 0
+   * @maximum 10
+   * @example 10
+   */
+  scoreMax?: number | undefined;
+  /**
+   * @description Filters CVEs published in a relative date range ending at the current time: `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Mutually exclusive with `dateStart`/`dateEnd`.
+   * @pattern ^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$
+   * @example 7d
+   */
+  dateRange?: string | undefined;
+  /**
+   * @description Filters CVEs published at or after this time.
+   *
+   * Format: `date-time`
+   * @example 2025-01-01T00:00:00Z
+   */
+  dateStart?: string | undefined;
+  /**
+   * @description Filters CVEs published before this time.
+   *
+   * Format: `date-time`
+   * @example 2026-01-01T00:00:00Z
+   */
+  dateEnd?: string | undefined;
+  /**
+   * @description Sorts CVEs by when they were published or by their lead CVSS score. Sorting by score leaves out unscored CVEs.
+   * @default 'PUBLISHED'
+   * @example SCORE
+   */
+  sortBy?: RadarGetCvesSortByEnumKey | undefined;
+  /**
+   * @description Sort order.
+   * @example desc
+   */
+  sortOrder?: RadarGetCvesSortOrderEnumKey | undefined;
+  /**
+   * @description Limits the number of CVEs returned, up to 100.
+   * @default 20
+   * @example 20
+   */
+  limit?: number | undefined;
+  /**
+   * @description Skips the specified number of CVEs, up to 1,000,000.
+   * @minimum 0
+   * @example 0
+   */
+  offset?: number | undefined;
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCvesFormatEnumKey | undefined;
+}
+
+export const radarGetCvesStatus200ResultCvesCvssVersionEnum = {
+  '4.0': '4.0',
+  '3.1': '3.1',
+  '3.0': '3.0',
+  '2.0': '2.0',
+} as const;
+
+export type RadarGetCvesStatus200ResultCvesCvssVersionEnumKey = (typeof radarGetCvesStatus200ResultCvesCvssVersionEnum)[keyof typeof radarGetCvesStatus200ResultCvesCvssVersionEnum]
+
+export const radarGetCvesStatus200ResultCvesSeverityEnum = {
+  NONE: 'NONE',
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL',
+} as const;
+
+export type RadarGetCvesStatus200ResultCvesSeverityEnumKey = (typeof radarGetCvesStatus200ResultCvesSeverityEnum)[keyof typeof radarGetCvesStatus200ResultCvesSeverityEnum]
+
+export const radarGetCvesStatus200ResultCvesStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCvesStatus200ResultCvesStateEnumKey = (typeof radarGetCvesStatus200ResultCvesStateEnum)[keyof typeof radarGetCvesStatus200ResultCvesStateEnum]
+
+export type RadarGetCvesStatus200 = {
+  result: {
+    /**
+     * @description A page of CVEs, sorted as requested.
+     */
+    cves: {
+      /**
+       * @description The lead score's CVSS version.
+       */
+      cvssVersion?: RadarGetCvesStatus200ResultCvesCvssVersionEnumKey | undefined;
+      /**
+       * @description The CNA's description, in English.
+       */
+      description: string;
+      /**
+       * @description `true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.
+       */
+      fixAvailable?: true | undefined;
+      /**
+       * @description The CVE ID.
+       * @example CVE-2021-44228
+       */
+      id: string;
+      /**
+       * @description CISA's Known Exploited Vulnerabilities entry, when it lists the CVE: the details have the rest.
+       */
+      kev?: {
+        /**
+         * @description When CISA added it to the catalog.
+         *
+         * Format: `date`
+         */
+        dateAdded: string;
+      } | undefined;
+      /**
+       * @description When the CVE was published.
+       *
+       * Format: `date-time`
+       * @example 2021-12-10T10:15:09.143Z
+       */
+      published: string;
+      /**
+       * @description The lead CVSS score.
+       * @minimum 0
+       * @maximum 10
+       * @example 10
+       */
+      score?: number | undefined;
+      /**
+       * @description Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored.
+       * @example CRITICAL
+       */
+      severity?: RadarGetCvesStatus200ResultCvesSeverityEnumKey | undefined;
+      /**
+       * @description CVE state.
+       */
+      state: RadarGetCvesStatus200ResultCvesStateEnumKey;
+      /**
+       * @description The CNA's title; many CVEs have none.
+       */
+      title?: string | undefined;
+      /**
+       * @description When the CVE was last updated.
+       *
+       * Format: `date-time`
+       * @example 2025-02-04T14:25:34.416Z
+       */
+      updated: string;
+    }[];
+    /**
+     * @description CVEs matching the query and filters, read with the page in one snapshot. With the same filters and dates, it matches the CVE stats.
+     * @example 1820
+     */
+    totalCount: number;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesOptions = {
+  body?: never | undefined;
+  path?: never | undefined;
+  query?: RadarGetCvesQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCvesResponses = {
+  '200': RadarGetCvesStatus200;
+  '400': RadarGetCvesStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCvesResponse = RadarGetCvesStatus200
+
+export const radarGetCvesSummaryDimensionEnum = {
+  severity: 'severity',
+  state: 'state',
+  assigner: 'assigner',
+  kev: 'kev',
+  cvss_source: 'cvss_source',
+  cwe: 'cwe',
+  vendor: 'vendor',
+  cvss_version: 'cvss_version',
+} as const;
+
+export type RadarGetCvesSummaryDimensionEnumKey = (typeof radarGetCvesSummaryDimensionEnum)[keyof typeof radarGetCvesSummaryDimensionEnum]
+
+export type RadarGetCvesSummaryPath = {
+  /**
+   * @description Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.
+   */
+  dimension: RadarGetCvesSummaryDimensionEnumKey;
+}
+
+export const radarGetCvesSummarySeverityEnum = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+  NONE: 'NONE',
+  UNSCORED: 'UNSCORED',
+} as const;
+
+export type RadarGetCvesSummarySeverityEnumKey = (typeof radarGetCvesSummarySeverityEnum)[keyof typeof radarGetCvesSummarySeverityEnum]
+
+export const radarGetCvesSummaryStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCvesSummaryStateEnumKey = (typeof radarGetCvesSummaryStateEnum)[keyof typeof radarGetCvesSummaryStateEnum]
+
+export const radarGetCvesSummaryNormalizationEnum = {
+  RAW_VALUES: 'RAW_VALUES',
+  PERCENTAGE: 'PERCENTAGE',
+} as const;
+
+export type RadarGetCvesSummaryNormalizationEnumKey = (typeof radarGetCvesSummaryNormalizationEnum)[keyof typeof radarGetCvesSummaryNormalizationEnum]
+
+export const radarGetCvesSummaryFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCvesSummaryFormatEnumKey = (typeof radarGetCvesSummaryFormatEnum)[keyof typeof radarGetCvesSummaryFormatEnum]
+
+export type RadarGetCvesSummaryQuery = {
+  /**
+   * @description Array of names used to label the series in the response.
+   */
+  name?: string[] | undefined;
+  /**
+   * @description Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).
+   * @example 7d
+   */
+  dateRange?: string[] | undefined;
+  /**
+   * @description Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateStart?: string[] | undefined;
+  /**
+   * @description End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateEnd?: string[] | undefined;
+  /**
+   * @description Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.
+   * @example CRITICAL
+   */
+  severity?: RadarGetCvesSummarySeverityEnumKey[] | undefined;
+  /**
+   * @description Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.
+   * @example PUBLISHED
+   */
+  state?: RadarGetCvesSummaryStateEnumKey[] | undefined;
+  /**
+   * @description Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.
+   * @example true
+   */
+  kev?: boolean | undefined;
+  /**
+   * @description Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.
+   * @example GitHub, Inc.
+   */
+  assigner?: string[] | undefined;
+  /**
+   * @description Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.
+   * @example NIST
+   */
+  cvssSource?: string[] | undefined;
+  /**
+   * @description Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.
+   * @example 10
+   */
+  limitPerGroup?: number | undefined;
+  /**
+   * @description Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+   * @default 'RAW_VALUES'
+   * @example RAW_VALUES
+   */
+  normalization?: RadarGetCvesSummaryNormalizationEnumKey | undefined;
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCvesSummaryFormatEnumKey | undefined;
+}
+
+export const radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum = {
+  ALL: 'ALL',
+  AI_BOTS: 'AI_BOTS',
+  AI_GATEWAY: 'AI_GATEWAY',
+  BGP: 'BGP',
+  BOTS: 'BOTS',
+  CONNECTION_ANOMALY: 'CONNECTION_ANOMALY',
+  CT: 'CT',
+  DNS: 'DNS',
+  DNS_MAGNITUDE: 'DNS_MAGNITUDE',
+  DNS_AS112: 'DNS_AS112',
+  DOS: 'DOS',
+  EMAIL_ROUTING: 'EMAIL_ROUTING',
+  EMAIL_SECURITY: 'EMAIL_SECURITY',
+  FW: 'FW',
+  FW_PG: 'FW_PG',
+  HTTP: 'HTTP',
+  HTTP_CONTROL: 'HTTP_CONTROL',
+  HTTP_CRAWLER_REFERER: 'HTTP_CRAWLER_REFERER',
+  HTTP_ORIGINS: 'HTTP_ORIGINS',
+  IQI: 'IQI',
+  LEAKED_CREDENTIALS: 'LEAKED_CREDENTIALS',
+  NET: 'NET',
+  ROBOTS_TXT: 'ROBOTS_TXT',
+  SPEED: 'SPEED',
+  WORKERS_AI: 'WORKERS_AI',
+} as const;
+
+export type RadarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey = (typeof radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum)[keyof typeof radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum]
+
+export const radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum = {
+  GENERAL: 'GENERAL',
+  OUTAGE: 'OUTAGE',
+  PARTIAL_PROJECTION: 'PARTIAL_PROJECTION',
+  PIPELINE: 'PIPELINE',
+  TRAFFIC_ANOMALY: 'TRAFFIC_ANOMALY',
+} as const;
+
+export type RadarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey = (typeof radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum)[keyof typeof radarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum]
+
+export const radarGetCvesSummaryStatus200ResultMetaNormalizationEnum = {
+  PERCENTAGE: 'PERCENTAGE',
+  MIN0_MAX: 'MIN0_MAX',
+  MIN_MAX: 'MIN_MAX',
+  RAW_VALUES: 'RAW_VALUES',
+  PERCENTAGE_CHANGE: 'PERCENTAGE_CHANGE',
+  ROLLING_AVERAGE: 'ROLLING_AVERAGE',
+  OVERLAPPED_PERCENTAGE: 'OVERLAPPED_PERCENTAGE',
+  RATIO: 'RATIO',
+} as const;
+
+export type RadarGetCvesSummaryStatus200ResultMetaNormalizationEnumKey = (typeof radarGetCvesSummaryStatus200ResultMetaNormalizationEnum)[keyof typeof radarGetCvesSummaryStatus200ResultMetaNormalizationEnum]
+
+export type RadarGetCvesSummaryStatus200 = {
+  result: {
+    meta: {
+      confidenceInfo: {
+        annotations: {
+          /**
+           * @description Data source for annotations.
+           */
+          dataSource: RadarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey;
+          /**
+           * @example Cable cut in Tonga
+           */
+          description: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          endDate: string;
+          /**
+           * @description Event type for annotations.
+           */
+          eventType: RadarGetCvesSummaryStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey;
+          /**
+           * @description Whether event is a single point in time or a time range.
+           */
+          isInstantaneous: boolean;
+          /**
+           * @description
+           * Format: `uri`
+           */
+          linkedUrl: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          startDate: string;
+          tags?: string[] | undefined;
+        }[];
+        /**
+         * @description Provides an indication of how much confidence Cloudflare has in the data.
+         */
+        level: number;
+      };
+      dateRange: {
+        /**
+         * @description Adjusted end of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-17T10:22:57.555Z
+         */
+        endTime: string;
+        /**
+         * @description Adjusted start of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-16T10:22:57.555Z
+         */
+        startTime: string;
+      }[];
+      /**
+       * @description Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names.
+       * @example {"CWE-79":"Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')","microsoft":"Microsoft"}
+       */
+      labels?: {
+        [key: string]: string;
+      } | undefined;
+      /**
+       * @description Timestamp of the last dataset update.
+       *
+       * Format: `date-time`
+       */
+      lastUpdated: string | null;
+      /**
+       * @description Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+       */
+      normalization: RadarGetCvesSummaryStatus200ResultMetaNormalizationEnumKey;
+      /**
+       * @description CVEs matching the filters, by series.
+       * @example {"summary_0":"17075"}
+       */
+      totals: {
+        [key: string]: string;
+      };
+      /**
+       * @description Measurement units for the results.
+       */
+      units: {
+        /**
+         * @example *
+         */
+        name: string;
+        /**
+         * @example requests
+         */
+        value: string;
+      }[];
+    };
+    [key: string]: unknown;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesSummaryStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesSummaryOptions = {
+  body?: never | undefined;
+  path: RadarGetCvesSummaryPath;
+  query?: RadarGetCvesSummaryQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCvesSummaryResponses = {
+  '200': RadarGetCvesSummaryStatus200;
+  '400': RadarGetCvesSummaryStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCvesSummaryResponse = RadarGetCvesSummaryStatus200
+
+export const radarGetCvesTimeseriesAggIntervalEnum = {
+  '1h': '1h',
+  '1d': '1d',
+  '1w': '1w',
+  '1M': '1M',
+  '1y': '1y',
+} as const;
+
+export type RadarGetCvesTimeseriesAggIntervalEnumKey = (typeof radarGetCvesTimeseriesAggIntervalEnum)[keyof typeof radarGetCvesTimeseriesAggIntervalEnum]
+
+export const radarGetCvesTimeseriesSeverityEnum = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+  NONE: 'NONE',
+  UNSCORED: 'UNSCORED',
+} as const;
+
+export type RadarGetCvesTimeseriesSeverityEnumKey = (typeof radarGetCvesTimeseriesSeverityEnum)[keyof typeof radarGetCvesTimeseriesSeverityEnum]
+
+export const radarGetCvesTimeseriesStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCvesTimeseriesStateEnumKey = (typeof radarGetCvesTimeseriesStateEnum)[keyof typeof radarGetCvesTimeseriesStateEnum]
+
+export const radarGetCvesTimeseriesFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCvesTimeseriesFormatEnumKey = (typeof radarGetCvesTimeseriesFormatEnum)[keyof typeof radarGetCvesTimeseriesFormatEnum]
+
+export type RadarGetCvesTimeseriesQuery = {
+  /**
+   * @description Aggregation interval of the results, in UTC. Weeks start on Monday. `1h` is only available for time series of up to 7 days. When omitted, it is selected from the date range.
+   * @example 1d
+   */
+  aggInterval?: RadarGetCvesTimeseriesAggIntervalEnumKey | undefined;
+  /**
+   * @description Array of names used to label the series in the response.
+   */
+  name?: string[] | undefined;
+  /**
+   * @description Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).
+   * @example 7d
+   */
+  dateRange?: string[] | undefined;
+  /**
+   * @description Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateStart?: string[] | undefined;
+  /**
+   * @description End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateEnd?: string[] | undefined;
+  /**
+   * @description Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.
+   * @example CRITICAL
+   */
+  severity?: RadarGetCvesTimeseriesSeverityEnumKey[] | undefined;
+  /**
+   * @description Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.
+   * @example PUBLISHED
+   */
+  state?: RadarGetCvesTimeseriesStateEnumKey[] | undefined;
+  /**
+   * @description Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.
+   * @example true
+   */
+  kev?: boolean | undefined;
+  /**
+   * @description Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.
+   * @example GitHub, Inc.
+   */
+  assigner?: string[] | undefined;
+  /**
+   * @description Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.
+   * @example NIST
+   */
+  cvssSource?: string[] | undefined;
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCvesTimeseriesFormatEnumKey | undefined;
+}
+
+export const radarGetCvesTimeseriesStatus200ResultMetaAggIntervalEnum = {
+  ONE_HOUR: 'ONE_HOUR',
+  ONE_DAY: 'ONE_DAY',
+  ONE_WEEK: 'ONE_WEEK',
+  ONE_MONTH: 'ONE_MONTH',
+  ONE_YEAR: 'ONE_YEAR',
+} as const;
+
+export type RadarGetCvesTimeseriesStatus200ResultMetaAggIntervalEnumKey = (typeof radarGetCvesTimeseriesStatus200ResultMetaAggIntervalEnum)[keyof typeof radarGetCvesTimeseriesStatus200ResultMetaAggIntervalEnum]
+
+export const radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum = {
+  ALL: 'ALL',
+  AI_BOTS: 'AI_BOTS',
+  AI_GATEWAY: 'AI_GATEWAY',
+  BGP: 'BGP',
+  BOTS: 'BOTS',
+  CONNECTION_ANOMALY: 'CONNECTION_ANOMALY',
+  CT: 'CT',
+  DNS: 'DNS',
+  DNS_MAGNITUDE: 'DNS_MAGNITUDE',
+  DNS_AS112: 'DNS_AS112',
+  DOS: 'DOS',
+  EMAIL_ROUTING: 'EMAIL_ROUTING',
+  EMAIL_SECURITY: 'EMAIL_SECURITY',
+  FW: 'FW',
+  FW_PG: 'FW_PG',
+  HTTP: 'HTTP',
+  HTTP_CONTROL: 'HTTP_CONTROL',
+  HTTP_CRAWLER_REFERER: 'HTTP_CRAWLER_REFERER',
+  HTTP_ORIGINS: 'HTTP_ORIGINS',
+  IQI: 'IQI',
+  LEAKED_CREDENTIALS: 'LEAKED_CREDENTIALS',
+  NET: 'NET',
+  ROBOTS_TXT: 'ROBOTS_TXT',
+  SPEED: 'SPEED',
+  WORKERS_AI: 'WORKERS_AI',
+} as const;
+
+export type RadarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey = (typeof radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum)[keyof typeof radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum]
+
+export const radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum = {
+  GENERAL: 'GENERAL',
+  OUTAGE: 'OUTAGE',
+  PARTIAL_PROJECTION: 'PARTIAL_PROJECTION',
+  PIPELINE: 'PIPELINE',
+  TRAFFIC_ANOMALY: 'TRAFFIC_ANOMALY',
+} as const;
+
+export type RadarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey = (typeof radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum)[keyof typeof radarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum]
+
+export const radarGetCvesTimeseriesStatus200ResultMetaNormalizationEnum = {
+  PERCENTAGE: 'PERCENTAGE',
+  MIN0_MAX: 'MIN0_MAX',
+  MIN_MAX: 'MIN_MAX',
+  RAW_VALUES: 'RAW_VALUES',
+  PERCENTAGE_CHANGE: 'PERCENTAGE_CHANGE',
+  ROLLING_AVERAGE: 'ROLLING_AVERAGE',
+  OVERLAPPED_PERCENTAGE: 'OVERLAPPED_PERCENTAGE',
+  RATIO: 'RATIO',
+} as const;
+
+export type RadarGetCvesTimeseriesStatus200ResultMetaNormalizationEnumKey = (typeof radarGetCvesTimeseriesStatus200ResultMetaNormalizationEnum)[keyof typeof radarGetCvesTimeseriesStatus200ResultMetaNormalizationEnum]
+
+export type RadarGetCvesTimeseriesStatus200 = {
+  result: {
+    meta: {
+      /**
+       * @description Aggregation interval of the results.
+       */
+      aggInterval: RadarGetCvesTimeseriesStatus200ResultMetaAggIntervalEnumKey;
+      confidenceInfo: {
+        annotations: {
+          /**
+           * @description Data source for annotations.
+           */
+          dataSource: RadarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey;
+          /**
+           * @example Cable cut in Tonga
+           */
+          description: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          endDate: string;
+          /**
+           * @description Event type for annotations.
+           */
+          eventType: RadarGetCvesTimeseriesStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey;
+          /**
+           * @description Whether event is a single point in time or a time range.
+           */
+          isInstantaneous: boolean;
+          /**
+           * @description
+           * Format: `uri`
+           */
+          linkedUrl: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          startDate: string;
+          tags?: string[] | undefined;
+        }[];
+        /**
+         * @description Provides an indication of how much confidence Cloudflare has in the data.
+         */
+        level: number;
+      };
+      dateRange: {
+        /**
+         * @description Adjusted end of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-17T10:22:57.555Z
+         */
+        endTime: string;
+        /**
+         * @description Adjusted start of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-16T10:22:57.555Z
+         */
+        startTime: string;
+      }[];
+      /**
+       * @description Timestamp of the last dataset update.
+       *
+       * Format: `date-time`
+       */
+      lastUpdated: string | null;
+      /**
+       * @description Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+       */
+      normalization: RadarGetCvesTimeseriesStatus200ResultMetaNormalizationEnumKey;
+      /**
+       * @description Measurement units for the results.
+       */
+      units: {
+        /**
+         * @example *
+         */
+        name: string;
+        /**
+         * @example requests
+         */
+        value: string;
+      }[];
+    };
+    [key: string]: unknown;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesTimeseriesStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesTimeseriesOptions = {
+  body?: never | undefined;
+  path?: never | undefined;
+  query?: RadarGetCvesTimeseriesQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCvesTimeseriesResponses = {
+  '200': RadarGetCvesTimeseriesStatus200;
+  '400': RadarGetCvesTimeseriesStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCvesTimeseriesResponse = RadarGetCvesTimeseriesStatus200
+
+export const radarGetCvesTimeseriesGroupsDimensionEnum = {
+  severity: 'severity',
+  state: 'state',
+  assigner: 'assigner',
+  kev: 'kev',
+  cvss_source: 'cvss_source',
+  cwe: 'cwe',
+  vendor: 'vendor',
+  cvss_version: 'cvss_version',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsDimensionEnumKey = (typeof radarGetCvesTimeseriesGroupsDimensionEnum)[keyof typeof radarGetCvesTimeseriesGroupsDimensionEnum]
+
+export type RadarGetCvesTimeseriesGroupsPath = {
+  /**
+   * @description Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%.
+   */
+  dimension: RadarGetCvesTimeseriesGroupsDimensionEnumKey;
+}
+
+export const radarGetCvesTimeseriesGroupsAggIntervalEnum = {
+  '1d': '1d',
+  '1w': '1w',
+  '1M': '1M',
+  '1y': '1y',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsAggIntervalEnumKey = (typeof radarGetCvesTimeseriesGroupsAggIntervalEnum)[keyof typeof radarGetCvesTimeseriesGroupsAggIntervalEnum]
+
+export const radarGetCvesTimeseriesGroupsSeverityEnum = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+  NONE: 'NONE',
+  UNSCORED: 'UNSCORED',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsSeverityEnumKey = (typeof radarGetCvesTimeseriesGroupsSeverityEnum)[keyof typeof radarGetCvesTimeseriesGroupsSeverityEnum]
+
+export const radarGetCvesTimeseriesGroupsStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsStateEnumKey = (typeof radarGetCvesTimeseriesGroupsStateEnum)[keyof typeof radarGetCvesTimeseriesGroupsStateEnum]
+
+export const radarGetCvesTimeseriesGroupsNormalizationEnum = {
+  RAW_VALUES: 'RAW_VALUES',
+  PERCENTAGE: 'PERCENTAGE',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsNormalizationEnumKey = (typeof radarGetCvesTimeseriesGroupsNormalizationEnum)[keyof typeof radarGetCvesTimeseriesGroupsNormalizationEnum]
+
+export const radarGetCvesTimeseriesGroupsFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsFormatEnumKey = (typeof radarGetCvesTimeseriesGroupsFormatEnum)[keyof typeof radarGetCvesTimeseriesGroupsFormatEnum]
+
+export type RadarGetCvesTimeseriesGroupsQuery = {
+  /**
+   * @description Aggregation interval of the results, in UTC. Weeks start on Monday. When omitted, it is selected from the date range.
+   * @example 1d
+   */
+  aggInterval?: RadarGetCvesTimeseriesGroupsAggIntervalEnumKey | undefined;
+  /**
+   * @description Array of names used to label the series in the response.
+   */
+  name?: string[] | undefined;
+  /**
+   * @description Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).
+   * @example 7d
+   */
+  dateRange?: string[] | undefined;
+  /**
+   * @description Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateStart?: string[] | undefined;
+  /**
+   * @description End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+   * @example 2023-09-01T11:41:33.782Z
+   */
+  dateEnd?: string[] | undefined;
+  /**
+   * @description Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet.
+   * @example CRITICAL
+   */
+  severity?: RadarGetCvesTimeseriesGroupsSeverityEnumKey[] | undefined;
+  /**
+   * @description Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state.
+   * @example PUBLISHED
+   */
+  state?: RadarGetCvesTimeseriesGroupsStateEnumKey[] | undefined;
+  /**
+   * @description Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog.
+   * @example true
+   */
+  kev?: boolean | undefined;
+  /**
+   * @description Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name.
+   * @example GitHub, Inc.
+   */
+  assigner?: string[] | undefined;
+  /**
+   * @description Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet.
+   * @example NIST
+   */
+  cvssSource?: string[] | undefined;
+  /**
+   * @description Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2.
+   * @example 10
+   */
+  limitPerGroup?: number | undefined;
+  /**
+   * @description Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+   * @default 'RAW_VALUES'
+   * @example RAW_VALUES
+   */
+  normalization?: RadarGetCvesTimeseriesGroupsNormalizationEnumKey | undefined;
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCvesTimeseriesGroupsFormatEnumKey | undefined;
+}
+
+export const radarGetCvesTimeseriesGroupsStatus200ResultMetaAggIntervalEnum = {
+  ONE_HOUR: 'ONE_HOUR',
+  ONE_DAY: 'ONE_DAY',
+  ONE_WEEK: 'ONE_WEEK',
+  ONE_MONTH: 'ONE_MONTH',
+  ONE_YEAR: 'ONE_YEAR',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsStatus200ResultMetaAggIntervalEnumKey = (typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaAggIntervalEnum)[keyof typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaAggIntervalEnum]
+
+export const radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum = {
+  ALL: 'ALL',
+  AI_BOTS: 'AI_BOTS',
+  AI_GATEWAY: 'AI_GATEWAY',
+  BGP: 'BGP',
+  BOTS: 'BOTS',
+  CONNECTION_ANOMALY: 'CONNECTION_ANOMALY',
+  CT: 'CT',
+  DNS: 'DNS',
+  DNS_MAGNITUDE: 'DNS_MAGNITUDE',
+  DNS_AS112: 'DNS_AS112',
+  DOS: 'DOS',
+  EMAIL_ROUTING: 'EMAIL_ROUTING',
+  EMAIL_SECURITY: 'EMAIL_SECURITY',
+  FW: 'FW',
+  FW_PG: 'FW_PG',
+  HTTP: 'HTTP',
+  HTTP_CONTROL: 'HTTP_CONTROL',
+  HTTP_CRAWLER_REFERER: 'HTTP_CRAWLER_REFERER',
+  HTTP_ORIGINS: 'HTTP_ORIGINS',
+  IQI: 'IQI',
+  LEAKED_CREDENTIALS: 'LEAKED_CREDENTIALS',
+  NET: 'NET',
+  ROBOTS_TXT: 'ROBOTS_TXT',
+  SPEED: 'SPEED',
+  WORKERS_AI: 'WORKERS_AI',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey = (typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum)[keyof typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnum]
+
+export const radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum = {
+  GENERAL: 'GENERAL',
+  OUTAGE: 'OUTAGE',
+  PARTIAL_PROJECTION: 'PARTIAL_PROJECTION',
+  PIPELINE: 'PIPELINE',
+  TRAFFIC_ANOMALY: 'TRAFFIC_ANOMALY',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey = (typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum)[keyof typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnum]
+
+export const radarGetCvesTimeseriesGroupsStatus200ResultMetaNormalizationEnum = {
+  PERCENTAGE: 'PERCENTAGE',
+  MIN0_MAX: 'MIN0_MAX',
+  MIN_MAX: 'MIN_MAX',
+  RAW_VALUES: 'RAW_VALUES',
+  PERCENTAGE_CHANGE: 'PERCENTAGE_CHANGE',
+  ROLLING_AVERAGE: 'ROLLING_AVERAGE',
+  OVERLAPPED_PERCENTAGE: 'OVERLAPPED_PERCENTAGE',
+  RATIO: 'RATIO',
+} as const;
+
+export type RadarGetCvesTimeseriesGroupsStatus200ResultMetaNormalizationEnumKey = (typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaNormalizationEnum)[keyof typeof radarGetCvesTimeseriesGroupsStatus200ResultMetaNormalizationEnum]
+
+export type RadarGetCvesTimeseriesGroupsStatus200 = {
+  result: {
+    meta: {
+      /**
+       * @description Aggregation interval of the results.
+       */
+      aggInterval: RadarGetCvesTimeseriesGroupsStatus200ResultMetaAggIntervalEnumKey;
+      confidenceInfo: {
+        annotations: {
+          /**
+           * @description Data source for annotations.
+           */
+          dataSource: RadarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsDataSourceEnumKey;
+          /**
+           * @example Cable cut in Tonga
+           */
+          description: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          endDate: string;
+          /**
+           * @description Event type for annotations.
+           */
+          eventType: RadarGetCvesTimeseriesGroupsStatus200ResultMetaConfidenceInfoAnnotationsEventTypeEnumKey;
+          /**
+           * @description Whether event is a single point in time or a time range.
+           */
+          isInstantaneous: boolean;
+          /**
+           * @description
+           * Format: `uri`
+           */
+          linkedUrl: string;
+          /**
+           * @description
+           * Format: `date-time`
+           */
+          startDate: string;
+          tags?: string[] | undefined;
+        }[];
+        /**
+         * @description Provides an indication of how much confidence Cloudflare has in the data.
+         */
+        level: number;
+      };
+      dateRange: {
+        /**
+         * @description Adjusted end of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-17T10:22:57.555Z
+         */
+        endTime: string;
+        /**
+         * @description Adjusted start of date range.
+         *
+         * Format: `date-time`
+         * @example 2022-09-16T10:22:57.555Z
+         */
+        startTime: string;
+      }[];
+      /**
+       * @description Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names.
+       * @example {"CWE-79":"Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')","microsoft":"Microsoft"}
+       */
+      labels?: {
+        [key: string]: string;
+      } | undefined;
+      /**
+       * @description Timestamp of the last dataset update.
+       *
+       * Format: `date-time`
+       */
+      lastUpdated: string | null;
+      /**
+       * @description Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+       */
+      normalization: RadarGetCvesTimeseriesGroupsStatus200ResultMetaNormalizationEnumKey;
+      /**
+       * @description Measurement units for the results.
+       */
+      units: {
+        /**
+         * @example *
+         */
+        name: string;
+        /**
+         * @example requests
+         */
+        value: string;
+      }[];
+    };
+    [key: string]: unknown;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesTimeseriesGroupsStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCvesTimeseriesGroupsOptions = {
+  body?: never | undefined;
+  path: RadarGetCvesTimeseriesGroupsPath;
+  query?: RadarGetCvesTimeseriesGroupsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCvesTimeseriesGroupsResponses = {
+  '200': RadarGetCvesTimeseriesGroupsStatus200;
+  '400': RadarGetCvesTimeseriesGroupsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCvesTimeseriesGroupsResponse = RadarGetCvesTimeseriesGroupsStatus200
 
 export const radarGetReportsDatasetsDatasetTypeEnum = {
   RANKING_BUCKET: 'RANKING_BUCKET',
@@ -200497,6 +201867,7 @@ export const radarGetSearchGlobalIncludeEnum = {
   BOT_OPERATORS: 'BOT_OPERATORS',
   CERTIFICATE_AUTHORITIES: 'CERTIFICATE_AUTHORITIES',
   CERTIFICATE_LOGS: 'CERTIFICATE_LOGS',
+  CVES: 'CVES',
   ORIGINS: 'ORIGINS',
   ORIGIN_REGIONS: 'ORIGIN_REGIONS',
   INDUSTRIES: 'INDUSTRIES',
@@ -200515,6 +201886,7 @@ export const radarGetSearchGlobalExcludeEnum = {
   BOT_OPERATORS: 'BOT_OPERATORS',
   CERTIFICATE_AUTHORITIES: 'CERTIFICATE_AUTHORITIES',
   CERTIFICATE_LOGS: 'CERTIFICATE_LOGS',
+  CVES: 'CVES',
   ORIGINS: 'ORIGINS',
   ORIGIN_REGIONS: 'ORIGIN_REGIONS',
   INDUSTRIES: 'INDUSTRIES',
@@ -328929,6 +330301,272 @@ export type ZeroTrustGatewayPacfilesUpdateResponses = {
  */
 export type ZeroTrustGatewayPacfilesUpdateResponse = ZeroTrustGatewayPacfilesUpdateStatus200
 
+export type ZeroTrustGatewayProfilesListProfilesPath = {
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export const zeroTrustGatewayProfilesListProfilesOrderByEnum = {
+  name: 'name',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+} as const;
+
+export type ZeroTrustGatewayProfilesListProfilesOrderByEnumKey = (typeof zeroTrustGatewayProfilesListProfilesOrderByEnum)[keyof typeof zeroTrustGatewayProfilesListProfilesOrderByEnum]
+
+export const zeroTrustGatewayProfilesListProfilesDirectionEnum = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type ZeroTrustGatewayProfilesListProfilesDirectionEnumKey = (typeof zeroTrustGatewayProfilesListProfilesDirectionEnum)[keyof typeof zeroTrustGatewayProfilesListProfilesDirectionEnum]
+
+export type ZeroTrustGatewayProfilesListProfilesQuery = {
+  /**
+   * @description Filter the returned profiles by one or more `field:value` pairs.
+   * Repeat the parameter to apply multiple filters; they are combined with
+   * logical AND (a profile must satisfy every filter to be returned).
+   *
+   * Supported fields and their matching behaviour:
+   *   * `name` — case-insensitive substring match on the profile name.
+   *   * `id` — substring match on the profile ID (UUID), with or without dashes.
+   *   * `section` — exact match on the profile section. The value must be one of
+   *     `traffic`, `identity`, or `device_posture`; any other value returns `400`.
+   *   * `expression` — case-insensitive substring match on the profile expression.
+   *
+   * Each entry must match one of the per-field patterns below: the field must be
+   * one of `name`, `id`, `section`, or `expression`; all accept a free-form value
+   * (`section` values are validated server-side against the known sections).
+   *
+   * Limits: each filter value may be at most **1024 bytes**, and at most **32**
+   * filter clauses may be supplied per request. Exceeding either limit returns `400`.
+   * @example ["name:prod","section:traffic"]
+   * @example ["section:traffic"]
+   */
+  filter?: (string | string | string | string)[] | undefined;
+  /**
+   * @description Case-insensitive substring match on the profile name or description. When
+   * combined with `filter`, both must match (logical AND).
+   *
+   * The search value may be at most **1024 bytes**; exceeding this limit returns `400`.
+   */
+  search?: string | undefined;
+  /**
+   * @description Field to sort the returned profiles by. When omitted, results are ordered by
+   * `name` in ascending order. Supported values:
+   *   * `name` — sort alphabetically by profile name.
+   *   * `created_at` — sort by creation time; defaults to descending unless `direction` is set.
+   *   * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
+   */
+  order_by?: ZeroTrustGatewayProfilesListProfilesOrderByEnumKey | undefined;
+  /**
+   * @description Sort direction. Applies to the field named in `order_by`; when `order_by`
+   * is omitted it applies to the default `name` ordering. When `direction` is
+   * omitted the default is field-specific: `created_at` and `updated_at`
+   * default to descending (newest first); `name` defaults to ascending.
+   *   * `asc` — ascending.
+   *   * `desc` — descending.
+   */
+  direction?: ZeroTrustGatewayProfilesListProfilesDirectionEnumKey | undefined;
+}
+
+export type ZeroTrustGatewayProfilesListProfilesStatus200 = ZeroTrustGatewayResponseCollection11
+
+export type ZeroTrustGatewayProfilesListProfilesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesListProfilesOptions = {
+  body?: never | undefined;
+  path: ZeroTrustGatewayProfilesListProfilesPath;
+  query?: ZeroTrustGatewayProfilesListProfilesQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesListProfilesResponses = {
+  '200': ZeroTrustGatewayProfilesListProfilesStatus200;
+  '400': ZeroTrustGatewayProfilesListProfilesStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesListProfilesResponse = ZeroTrustGatewayProfilesListProfilesStatus200
+
+export type ZeroTrustGatewayProfilesCreateProfilePath = {
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export type ZeroTrustGatewayProfilesCreateProfileStatus200 = ZeroTrustGatewaySingleResponse8
+
+export type ZeroTrustGatewayProfilesCreateProfileStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesCreateProfileBody = ZeroTrustGatewayProfileRequest
+
+export type ZeroTrustGatewayProfilesCreateProfileOptions = {
+  body: ZeroTrustGatewayProfilesCreateProfileBody;
+  path: ZeroTrustGatewayProfilesCreateProfilePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesCreateProfileResponses = {
+  '200': ZeroTrustGatewayProfilesCreateProfileStatus200;
+  '400': ZeroTrustGatewayProfilesCreateProfileStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesCreateProfileResponse = ZeroTrustGatewayProfilesCreateProfileStatus200
+
+export type ZeroTrustGatewayProfilesDeleteProfilePath = {
+  /**
+   * @description Identify the resource with a UUID.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  profileId: ZeroTrustGatewayUuid6;
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export type ZeroTrustGatewayProfilesDeleteProfileStatus200 = ZeroTrustGatewayEmptyResponse
+
+export type ZeroTrustGatewayProfilesDeleteProfileStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesDeleteProfileOptions = {
+  body?: never | undefined;
+  path: ZeroTrustGatewayProfilesDeleteProfilePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesDeleteProfileResponses = {
+  '200': ZeroTrustGatewayProfilesDeleteProfileStatus200;
+  '400': ZeroTrustGatewayProfilesDeleteProfileStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesDeleteProfileResponse = ZeroTrustGatewayProfilesDeleteProfileStatus200
+
+export type ZeroTrustGatewayProfilesProfileDetailsPath = {
+  /**
+   * @description Identify the resource with a UUID.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  profileId: ZeroTrustGatewayUuid6;
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export type ZeroTrustGatewayProfilesProfileDetailsStatus200 = ZeroTrustGatewaySingleResponse8
+
+export type ZeroTrustGatewayProfilesProfileDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesProfileDetailsOptions = {
+  body?: never | undefined;
+  path: ZeroTrustGatewayProfilesProfileDetailsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesProfileDetailsResponses = {
+  '200': ZeroTrustGatewayProfilesProfileDetailsStatus200;
+  '400': ZeroTrustGatewayProfilesProfileDetailsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesProfileDetailsResponse = ZeroTrustGatewayProfilesProfileDetailsStatus200
+
+export type ZeroTrustGatewayProfilesUpdateProfilePath = {
+  /**
+   * @description Identify the resource with a UUID.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  profileId: ZeroTrustGatewayUuid6;
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export type ZeroTrustGatewayProfilesUpdateProfileStatus200 = ZeroTrustGatewaySingleResponse8
+
+export type ZeroTrustGatewayProfilesUpdateProfileStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesUpdateProfileBody = ZeroTrustGatewayProfileRequest
+
+export type ZeroTrustGatewayProfilesUpdateProfileOptions = {
+  body: ZeroTrustGatewayProfilesUpdateProfileBody;
+  path: ZeroTrustGatewayProfilesUpdateProfilePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesUpdateProfileResponses = {
+  '200': ZeroTrustGatewayProfilesUpdateProfileStatus200;
+  '400': ZeroTrustGatewayProfilesUpdateProfileStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesUpdateProfileResponse = ZeroTrustGatewayProfilesUpdateProfileStatus200
+
+export type ZeroTrustGatewayProfilesProfileReferencesPath = {
+  /**
+   * @description Identify the resource with a UUID.
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  profileId: ZeroTrustGatewayUuid6;
+  /**
+   * @description Specify the Cloudflare account identifier.
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  accountId: ZeroTrustGatewayIdentifier2;
+}
+
+export type ZeroTrustGatewayProfilesProfileReferencesStatus200 = ZeroTrustGatewayReferencesResponse
+
+export type ZeroTrustGatewayProfilesProfileReferencesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
+
+export type ZeroTrustGatewayProfilesProfileReferencesOptions = {
+  body?: never | undefined;
+  path: ZeroTrustGatewayProfilesProfileReferencesPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustGatewayProfilesProfileReferencesResponses = {
+  '200': ZeroTrustGatewayProfilesProfileReferencesStatus200;
+  '400': ZeroTrustGatewayProfilesProfileReferencesStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustGatewayProfilesProfileReferencesResponse = ZeroTrustGatewayProfilesProfileReferencesStatus200
+
 export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsPath = {
   /**
    * @description Specify the Cloudflare account identifier.
@@ -329334,7 +330972,7 @@ export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleBody = {
    */
   description?: ZeroTrustGatewayDescription2 | undefined;
   /**
-   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})
    */
@@ -329355,7 +330993,7 @@ export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleBody = {
    */
   filters?: ZeroTrustGatewayFilters | undefined;
   /**
-   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(identity.groups.name[*] in {"finance"})
    */
@@ -329378,7 +331016,7 @@ export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleBody = {
    */
   schedule?: (ZeroTrustGatewaySchedule | null) | undefined;
   /**
-   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10
    */
@@ -329598,7 +331236,7 @@ export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleBody = {
    */
   description?: ZeroTrustGatewayDescription2 | undefined;
   /**
-   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})
    */
@@ -329619,7 +331257,7 @@ export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleBody = {
    */
   filters?: ZeroTrustGatewayFilters | undefined;
   /**
-   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example any(identity.groups.name[*] in {"finance"})
    */
@@ -329642,7 +331280,7 @@ export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleBody = {
    */
   schedule?: (ZeroTrustGatewaySchedule | null) | undefined;
   /**
-   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+   * @description Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
    * @default ''
    * @example http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10
    */
@@ -402598,6 +404236,1643 @@ export type RadarGetCertificateLogDetailsResponses = {
  * @description Union of all possible responses
  */
 export type RadarGetCertificateLogDetailsResponse = RadarGetCertificateLogDetailsStatus200
+
+export type RadarGetCveCapecPath = {
+  /**
+   * @description CAPEC ID, with or without its `CAPEC-` prefix.
+   * @pattern ^(CAPEC-)?\d+$/i
+   * @example CAPEC-586
+   */
+  capecId: string;
+}
+
+export const radarGetCveCapecFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCveCapecFormatEnumKey = (typeof radarGetCveCapecFormatEnum)[keyof typeof radarGetCveCapecFormatEnum]
+
+export type RadarGetCveCapecQuery = {
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCveCapecFormatEnumKey | undefined;
+}
+
+export type RadarGetCveCapecStatus200 = {
+  result: {
+    /**
+     * @description MITRE's CAPEC entry.
+     */
+    capec: {
+      /**
+       * @description Other names for it.
+       */
+      alternateTerms?: {
+        /**
+         * @description Where the name is used.
+         */
+        description?: string | undefined;
+        /**
+         * @description Another name for it.
+         */
+        term: string;
+      }[] | undefined;
+      /**
+       * @description MITRE ATT&CK techniques it maps to.
+       */
+      attackTechniques?: {
+        /**
+         * @description The ATT&CK technique ID.
+         * @example T1574.010
+         */
+        id: string;
+        /**
+         * @description The technique's name.
+         */
+        name?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description What a successful attack leads to.
+       */
+      consequences?: {
+        /**
+         * @description How, e.g. `Modify Data`.
+         */
+        impacts: string[];
+        /**
+         * @description MITRE's likelihood, e.g. `High`.
+         */
+        likelihood?: string | undefined;
+        /**
+         * @description More about the consequence.
+         */
+        note?: string | undefined;
+        /**
+         * @description What it hits, e.g. `Confidentiality`.
+         */
+        scopes: string[];
+      }[] | undefined;
+      /**
+       * @description MITRE's description.
+       */
+      description?: string | undefined;
+      /**
+       * @description Example attacks.
+       */
+      examples?: string[] | undefined;
+      /**
+       * @description The steps of the attack, in order.
+       */
+      executionFlow?: {
+        /**
+         * @description What the attacker does.
+         */
+        description?: string | undefined;
+        /**
+         * @description `Explore`, `Experiment` or `Exploit`.
+         */
+        phase?: string | undefined;
+        /**
+         * @description The step number.
+         */
+        step?: number | undefined;
+        /**
+         * @description Ways to do it.
+         */
+        techniques?: string[] | undefined;
+      }[] | undefined;
+      /**
+       * @description MITRE's longer description.
+       */
+      extendedDescription?: string | undefined;
+      /**
+       * @description The CAPEC ID.
+       * @example CAPEC-586
+       */
+      id: string;
+      /**
+       * @description Signs an attack is under way.
+       */
+      indicators?: string[] | undefined;
+      /**
+       * @description Likelihood of attack.
+       */
+      likelihood?: string | undefined;
+      /**
+       * @description Ways to prevent it.
+       */
+      mitigations?: string[] | undefined;
+      /**
+       * @description When MITRE last changed it, `YYYY-MM-DD`.
+       * @example 2025-04-03T00:00:00Z
+       */
+      modified?: string | undefined;
+      /**
+       * @description MITRE's name.
+       * @example Object Injection
+       */
+      name: string;
+      /**
+       * @description MITRE's notes.
+       */
+      notes?: {
+        /**
+         * @description The note.
+         */
+        text: string;
+        /**
+         * @description e.g. `Relationship`, `Terminology`.
+         */
+        type?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description What must be true for the attack to work.
+       */
+      prerequisites?: string[] | undefined;
+      /**
+       * @description Sources MITRE cites.
+       */
+      references?: {
+        /**
+         * @description The authors.
+         */
+        authors?: string[] | undefined;
+        /**
+         * @description MITRE's reference ID.
+         * @example REF-6
+         */
+        id: string;
+        /**
+         * @description Where it was published.
+         */
+        publication?: string | undefined;
+        /**
+         * @description The publisher.
+         */
+        publisher?: string | undefined;
+        /**
+         * @description Where in the source, e.g. `Chapter 10`.
+         */
+        section?: string | undefined;
+        /**
+         * @description The title.
+         */
+        title: string;
+        /**
+         * @description Where to read it.
+         */
+        url?: string | undefined;
+        /**
+         * @description The year it was published.
+         */
+        year?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description How it relates to other attack patterns.
+       */
+      relatedPatterns?: {
+        /**
+         * @description The related pattern's CAPEC ID.
+         * @example CAPEC-248
+         */
+        id: string;
+        /**
+         * @description e.g. `ChildOf`.
+         */
+        nature: string;
+      }[] | undefined;
+      /**
+       * @description CWEs it exploits.
+       */
+      relatedWeaknesses?: string[] | undefined;
+      /**
+       * @description What an attacker needs to have.
+       */
+      resources?: string[] | undefined;
+      /**
+       * @description Typical severity.
+       */
+      severity?: string | undefined;
+      /**
+       * @description What an attacker needs to know, and how well.
+       */
+      skills?: {
+        /**
+         * @description The skill.
+         */
+        description?: string | undefined;
+        /**
+         * @description MITRE's level, e.g. `High`, `Medium`, `Low`.
+         */
+        level?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description MITRE's status, e.g. `Draft`.
+       */
+      status: string;
+      /**
+       * @description When MITRE added it, `YYYY-MM-DD`.
+       * @example 2006-07-19T00:00:00Z
+       */
+      submitted?: string | undefined;
+      /**
+       * @description Entries in other taxonomies it maps to.
+       */
+      taxonomyMappings?: {
+        /**
+         * @description How well it fits, e.g. `Exact`, `CWE More Specific`.
+         */
+        fit?: string | undefined;
+        /**
+         * @description The entry's ID in it.
+         * @example A1
+         */
+        id?: string | undefined;
+        /**
+         * @description The entry's name in it.
+         */
+        name?: string | undefined;
+        /**
+         * @description The taxonomy.
+         * @example OWASP Top Ten 2004
+         */
+        taxonomy: string;
+      }[] | undefined;
+    };
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCveCapecStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCveCapecOptions = {
+  body?: never | undefined;
+  path: RadarGetCveCapecPath;
+  query?: RadarGetCveCapecQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCveCapecResponses = {
+  '200': RadarGetCveCapecStatus200;
+  '400': RadarGetCveCapecStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCveCapecResponse = RadarGetCveCapecStatus200
+
+export type RadarGetCveCwePath = {
+  /**
+   * @description CWE ID, with or without its `CWE-` prefix.
+   * @pattern ^(CWE-)?\d+$/i
+   * @example CWE-502
+   */
+  cweId: string;
+}
+
+export const radarGetCveCweFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCveCweFormatEnumKey = (typeof radarGetCveCweFormatEnum)[keyof typeof radarGetCveCweFormatEnum]
+
+export type RadarGetCveCweQuery = {
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCveCweFormatEnumKey | undefined;
+}
+
+export const radarGetCveCweStatus200ResultCweKindEnum = {
+  WEAKNESS: 'WEAKNESS',
+  CATEGORY: 'CATEGORY',
+  GROUPING: 'GROUPING',
+  VIEW: 'VIEW',
+} as const;
+
+export type RadarGetCveCweStatus200ResultCweKindEnumKey = (typeof radarGetCveCweStatus200ResultCweKindEnum)[keyof typeof radarGetCveCweStatus200ResultCweKindEnum]
+
+export type RadarGetCveCweStatus200 = {
+  result: {
+    /**
+     * @description MITRE's CWE entry.
+     */
+    cwe: {
+      /**
+       * @description MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.
+       */
+      abstraction?: string | undefined;
+      /**
+       * @description Resources it affects, e.g. `Memory`.
+       */
+      affectedResources?: string[] | undefined;
+      /**
+       * @description Other names for it.
+       */
+      alternateTerms?: {
+        /**
+         * @description Where the name is used.
+         */
+        description?: string | undefined;
+        /**
+         * @description Another name for it.
+         */
+        term: string;
+      }[] | undefined;
+      /**
+       * @description IDs of CAPEC attack patterns that exploit it.
+       */
+      attackPatterns?: string[] | undefined;
+      /**
+       * @description Background to understand it.
+       */
+      backgroundDetails?: string[] | undefined;
+      /**
+       * @description What exploiting it can lead to.
+       */
+      consequences?: {
+        /**
+         * @description How, e.g. `Read Memory`.
+         */
+        impacts: string[];
+        /**
+         * @description MITRE's value, e.g. `High`, `Medium`, `Low`.
+         */
+        likelihood?: string | undefined;
+        /**
+         * @description More about the consequence.
+         */
+        note?: string | undefined;
+        /**
+         * @description What it hits, e.g. `Confidentiality`.
+         */
+        scopes: string[];
+      }[] | undefined;
+      /**
+       * @description MITRE's description.
+       */
+      description?: string | undefined;
+      /**
+       * @description Ways to detect it.
+       */
+      detectionMethods?: {
+        /**
+         * @description How it detects the weakness.
+         */
+        description?: string | undefined;
+        /**
+         * @description MITRE's rating, e.g. `High`.
+         */
+        effectiveness?: string | undefined;
+        /**
+         * @description More about how effective it is.
+         */
+        effectivenessNotes?: string | undefined;
+        /**
+         * @description The method, e.g. `Automated Static Analysis`.
+         */
+        method: string;
+      }[] | undefined;
+      /**
+       * @description MITRE's longer description.
+       */
+      extendedDescription?: string | undefined;
+      /**
+       * @description Functional areas it shows up in, e.g. `Authentication`.
+       */
+      functionalAreas?: string[] | undefined;
+      /**
+       * @description The CWE ID.
+       * @example CWE-502
+       */
+      id: string;
+      /**
+       * @description When in the lifecycle it gets introduced.
+       */
+      introduction?: {
+        /**
+         * @description How it gets introduced then.
+         */
+        note?: string | undefined;
+        /**
+         * @description The phase, e.g. `Implementation`.
+         */
+        phase: string;
+      }[] | undefined;
+      /**
+       * @description What the entry is in MITRE's catalog.
+       */
+      kind: RadarGetCveCweStatus200ResultCweKindEnumKey;
+      /**
+       * @description MITRE's value, e.g. `High`, `Medium`, `Low`.
+       */
+      likelihoodOfExploit?: string | undefined;
+      /**
+       * @description Whether CVEs should cite it.
+       */
+      mappingUsage?: string | undefined;
+      /**
+       * @description Ways to prevent it or limit its impact.
+       */
+      mitigations?: {
+        /**
+         * @description What to do.
+         */
+        description: string;
+        /**
+         * @description MITRE's rating, e.g. `High`.
+         */
+        effectiveness?: string | undefined;
+        /**
+         * @description More about how effective it is.
+         */
+        effectivenessNotes?: string | undefined;
+        /**
+         * @description When to apply it, e.g. `Implementation`.
+         */
+        phases: string[];
+        /**
+         * @description The strategy, e.g. `Input Validation`.
+         */
+        strategy?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description When MITRE last changed it, `YYYY-MM-DD`.
+       * @example 2025-04-03T00:00:00Z
+       */
+      modified?: string | undefined;
+      /**
+       * @description MITRE's name.
+       * @example Deserialization of Untrusted Data
+       */
+      name: string;
+      /**
+       * @description MITRE's notes.
+       */
+      notes?: {
+        /**
+         * @description The note.
+         */
+        text: string;
+        /**
+         * @description e.g. `Relationship`, `Terminology`.
+         */
+        type?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description Real vulnerabilities that show it.
+       */
+      observedExamples?: {
+        /**
+         * @description How it shows the weakness.
+         */
+        description: string;
+        /**
+         * @description The example, usually a CVE ID.
+         */
+        reference: string;
+      }[] | undefined;
+      /**
+       * @description Whether it occurs on its own or results from another weakness.
+       */
+      ordinalities?: {
+        /**
+         * @description When it applies.
+         */
+        description?: string | undefined;
+        /**
+         * @description `Primary`, `Resultant` or `Indirect`.
+         */
+        ordinality: string;
+      }[] | undefined;
+      /**
+       * @description The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first.
+       */
+      parents?: {
+        /**
+         * @description The parent's CWE ID.
+         * @example CWE-913
+         */
+        id: string;
+        /**
+         * @description The parent's name.
+         */
+        name?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description Where it shows up, and how often.
+       */
+      platforms?: {
+        /**
+         * @description Hardware architectures.
+         */
+        architectures?: {
+          /**
+           * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+           */
+          name: string;
+          /**
+           * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+           */
+          prevalence?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description Programming languages.
+         */
+        languages?: {
+          /**
+           * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+           */
+          name: string;
+          /**
+           * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+           */
+          prevalence?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description Operating systems.
+         */
+        operatingSystems?: {
+          /**
+           * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+           */
+          name: string;
+          /**
+           * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+           */
+          prevalence?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description Technologies, e.g. `Web Server`.
+         */
+        technologies?: {
+          /**
+           * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+           */
+          name: string;
+          /**
+           * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+           */
+          prevalence?: string | undefined;
+        }[] | undefined;
+      } | undefined;
+      /**
+       * @description Sources MITRE cites.
+       */
+      references?: {
+        /**
+         * @description The authors.
+         */
+        authors?: string[] | undefined;
+        /**
+         * @description MITRE's reference ID.
+         * @example REF-6
+         */
+        id: string;
+        /**
+         * @description Where it was published.
+         */
+        publication?: string | undefined;
+        /**
+         * @description The publisher.
+         */
+        publisher?: string | undefined;
+        /**
+         * @description Where in the source, e.g. `Chapter 10`.
+         */
+        section?: string | undefined;
+        /**
+         * @description The title.
+         */
+        title: string;
+        /**
+         * @description Where to read it.
+         */
+        url?: string | undefined;
+        /**
+         * @description The year it was published.
+         */
+        year?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description How it relates to other CWEs.
+       */
+      relatedWeaknesses?: {
+        /**
+         * @description The related CWE's ID.
+         * @example CWE-913
+         */
+        id: string;
+        /**
+         * @description e.g. `ChildOf`, `CanPrecede`.
+         */
+        nature: string;
+        /**
+         * @description The view the relationship is in, e.g. `1000`.
+         */
+        view?: string | undefined;
+      }[] | undefined;
+      /**
+       * @description MITRE's status, e.g. `Draft`.
+       */
+      status: string;
+      /**
+       * @description When MITRE added it, `YYYY-MM-DD`.
+       * @example 2006-07-19T00:00:00Z
+       */
+      submitted?: string | undefined;
+      /**
+       * @description Entries in other taxonomies it maps to.
+       */
+      taxonomyMappings?: {
+        /**
+         * @description How well it fits, e.g. `Exact`, `CWE More Specific`.
+         */
+        fit?: string | undefined;
+        /**
+         * @description The entry's ID in it.
+         * @example A1
+         */
+        id?: string | undefined;
+        /**
+         * @description The entry's name in it.
+         */
+        name?: string | undefined;
+        /**
+         * @description The taxonomy.
+         * @example OWASP Top Ten 2004
+         */
+        taxonomy: string;
+      }[] | undefined;
+      /**
+       * @description Technical subtleties of it.
+       */
+      technicalNuance?: string | undefined;
+    };
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCveCweStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCveCweOptions = {
+  body?: never | undefined;
+  path: RadarGetCveCwePath;
+  query?: RadarGetCveCweQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCveCweResponses = {
+  '200': RadarGetCveCweStatus200;
+  '400': RadarGetCveCweStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCveCweResponse = RadarGetCveCweStatus200
+
+export type RadarGetCvePath = {
+  /**
+   * @description CVE ID, in any case.
+   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @example CVE-2021-44228
+   */
+  cveId: string;
+}
+
+export const radarGetCveFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCveFormatEnumKey = (typeof radarGetCveFormatEnum)[keyof typeof radarGetCveFormatEnum]
+
+export type RadarGetCveQuery = {
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCveFormatEnumKey | undefined;
+}
+
+export const radarGetCveStatus200ResultCveAffectedVersionsStatusEnum = {
+  affected: 'affected',
+  unaffected: 'unaffected',
+  unknown: 'unknown',
+} as const;
+
+export type RadarGetCveStatus200ResultCveAffectedVersionsStatusEnumKey = (typeof radarGetCveStatus200ResultCveAffectedVersionsStatusEnum)[keyof typeof radarGetCveStatus200ResultCveAffectedVersionsStatusEnum]
+
+export const radarGetCveStatus200ResultCveCvssSeverityEnum = {
+  NONE: 'NONE',
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL',
+} as const;
+
+export type RadarGetCveStatus200ResultCveCvssSeverityEnumKey = (typeof radarGetCveStatus200ResultCveCvssSeverityEnum)[keyof typeof radarGetCveStatus200ResultCveCvssSeverityEnum]
+
+export const radarGetCveStatus200ResultCveCvssTypeEnum = {
+  PRIMARY: 'PRIMARY',
+  SECONDARY: 'SECONDARY',
+} as const;
+
+export type RadarGetCveStatus200ResultCveCvssTypeEnumKey = (typeof radarGetCveStatus200ResultCveCvssTypeEnum)[keyof typeof radarGetCveStatus200ResultCveCvssTypeEnum]
+
+export const radarGetCveStatus200ResultCveCvssVersionEnum = {
+  '4.0': '4.0',
+  '3.1': '3.1',
+  '3.0': '3.0',
+  '2.0': '2.0',
+} as const;
+
+export type RadarGetCveStatus200ResultCveCvssVersionEnumKey = (typeof radarGetCveStatus200ResultCveCvssVersionEnum)[keyof typeof radarGetCveStatus200ResultCveCvssVersionEnum]
+
+export const radarGetCveStatus200ResultCveCvssVersionEnum2 = {
+  '4.0': '4.0',
+  '3.1': '3.1',
+  '3.0': '3.0',
+  '2.0': '2.0',
+} as const;
+
+export type RadarGetCveStatus200ResultCveCvssVersionEnum2Key = (typeof radarGetCveStatus200ResultCveCvssVersionEnum2)[keyof typeof radarGetCveStatus200ResultCveCvssVersionEnum2]
+
+export const radarGetCveStatus200ResultCveSeverityEnum = {
+  NONE: 'NONE',
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL',
+} as const;
+
+export type RadarGetCveStatus200ResultCveSeverityEnumKey = (typeof radarGetCveStatus200ResultCveSeverityEnum)[keyof typeof radarGetCveStatus200ResultCveSeverityEnum]
+
+export const radarGetCveStatus200ResultCveSsvcExploitationEnum = {
+  NONE: 'NONE',
+  POC: 'POC',
+  ACTIVE: 'ACTIVE',
+} as const;
+
+export type RadarGetCveStatus200ResultCveSsvcExploitationEnumKey = (typeof radarGetCveStatus200ResultCveSsvcExploitationEnum)[keyof typeof radarGetCveStatus200ResultCveSsvcExploitationEnum]
+
+export const radarGetCveStatus200ResultCveSsvcTechnicalImpactEnum = {
+  PARTIAL: 'PARTIAL',
+  TOTAL: 'TOTAL',
+} as const;
+
+export type RadarGetCveStatus200ResultCveSsvcTechnicalImpactEnumKey = (typeof radarGetCveStatus200ResultCveSsvcTechnicalImpactEnum)[keyof typeof radarGetCveStatus200ResultCveSsvcTechnicalImpactEnum]
+
+export const radarGetCveStatus200ResultCveStateEnum = {
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCveStatus200ResultCveStateEnumKey = (typeof radarGetCveStatus200ResultCveStateEnum)[keyof typeof radarGetCveStatus200ResultCveStateEnum]
+
+export type RadarGetCveStatus200 = {
+  result: {
+    /**
+     * @description The CVE.
+     */
+    cve: {
+      /**
+       * @description Products the CNA lists as affected.
+       */
+      affected: {
+        /**
+         * @description The package registry, for ecosystem packages, e.g. `https://pypi.org`.
+         */
+        collectionURL?: string | undefined;
+        /**
+         * @description The product, or the package name for ecosystem packages.
+         */
+        product: string;
+        /**
+         * @description Missing for ecosystem packages, which have `collectionURL` instead.
+         */
+        vendor?: string | undefined;
+        /**
+         * @description Versions and ranges the CNA lists, with their status.
+         */
+        versions: {
+          /**
+           * @description The end of the range, exclusive.
+           */
+          lessThan?: string | undefined;
+          /**
+           * @description The end of the range, inclusive.
+           */
+          lessThanOrEqual?: string | undefined;
+          /**
+           * @description As in the CVE record format.
+           */
+          status: RadarGetCveStatus200ResultCveAffectedVersionsStatusEnumKey;
+          /**
+           * @description A version, or the first of a range.
+           */
+          version: string;
+        }[];
+      }[];
+      /**
+       * @description Who assigned the ID; left out when NVD doesn't say.
+       */
+      assigner?: {
+        /**
+         * @description An email or UUID, as NVD cites it.
+         * @example security@apache.org
+         */
+        id: string;
+        /**
+         * @description NVD's name for it.
+         * @example Apache Software Foundation
+         */
+        name?: string | undefined;
+      } | undefined;
+      /**
+       * @description Short name of the CNA that assigned the ID.
+       * @example apache
+       */
+      cna?: string | undefined;
+      /**
+       * @description Vulnerable CPE matches from NVD's analysis; empty until NVD analyzes it.
+       */
+      cpes: {
+        /**
+         * @description The CPE 2.3 name matched.
+         * @example cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*
+         */
+        criteria: string;
+        /**
+         * @description The first version not vulnerable: usually the fix.
+         */
+        versionEndExcluding?: string | undefined;
+        /**
+         * @description The last vulnerable version, inclusive.
+         */
+        versionEndIncluding?: string | undefined;
+        /**
+         * @description The version vulnerable ones come after, exclusive.
+         */
+        versionStartExcluding?: string | undefined;
+        /**
+         * @description The first vulnerable version, inclusive.
+         */
+        versionStartIncluding?: string | undefined;
+      }[];
+      /**
+       * @description CVSS scores, best first: newest version, then primary before secondary.
+       */
+      cvss: {
+        /**
+         * @description The CVSS base score, 0 to 10.
+         * @minimum 0
+         * @maximum 10
+         */
+        score: number;
+        /**
+         * @description The score's severity.
+         * @example CRITICAL
+         */
+        severity: RadarGetCveStatus200ResultCveCvssSeverityEnumKey;
+        /**
+         * @description Who scored it.
+         */
+        source: {
+          /**
+           * @description An email or UUID, as NVD cites it.
+           * @example security@apache.org
+           */
+          id: string;
+          /**
+           * @description NVD's name for it.
+           * @example Apache Software Foundation
+           */
+          name?: string | undefined;
+        };
+        /**
+         * @description `PRIMARY` is the scorer of record.
+         */
+        type: RadarGetCveStatus200ResultCveCvssTypeEnumKey;
+        /**
+         * @description The CVSS vector string.
+         * @example CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+         */
+        vector: string;
+        /**
+         * @description The CVSS version.
+         */
+        version: RadarGetCveStatus200ResultCveCvssVersionEnumKey;
+      }[];
+      /**
+       * @description The lead score's CVSS version.
+       */
+      cvssVersion?: RadarGetCveStatus200ResultCveCvssVersionEnum2Key | undefined;
+      /**
+       * @description The CNA's description, in English.
+       */
+      description: string;
+      /**
+       * @description FIRST's EPSS score, updated daily.
+       */
+      epss?: {
+        /**
+         * @description The score date.
+         *
+         * Format: `date`
+         */
+        date: string;
+        /**
+         * @description Share of scored CVEs with a lower score.
+         * @minimum 0
+         * @maximum 1
+         */
+        percentile: number;
+        /**
+         * @description Probability of exploitation in the next 30 days.
+         * @minimum 0
+         * @maximum 1
+         */
+        score: number;
+      } | undefined;
+      /**
+       * @description `true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.
+       */
+      fixAvailable?: true | undefined;
+      /**
+       * @description The CVE ID.
+       * @example CVE-2021-44228
+       */
+      id: string;
+      /**
+       * @description CISA's Known Exploited Vulnerabilities entry.
+       */
+      kev?: {
+        /**
+         * @description When CISA added it to the catalog.
+         *
+         * Format: `date`
+         */
+        dateAdded: string;
+        /**
+         * @description When US federal agencies must have acted on it.
+         *
+         * Format: `date`
+         */
+        dueDate?: string | undefined;
+        /**
+         * @description Whether CISA asks agencies to check for compromise, not only patch.
+         */
+        forensicTriage?: boolean | undefined;
+        /**
+         * @description CISA's name for the vulnerability.
+         */
+        name: string;
+        /**
+         * @description Whether CISA knows of ransomware campaigns using it.
+         */
+        ransomware?: boolean | undefined;
+        /**
+         * @description What CISA requires agencies to do.
+         */
+        requiredAction?: string | undefined;
+      } | undefined;
+      /**
+       * @description When the CVE was published.
+       *
+       * Format: `date-time`
+       * @example 2021-12-10T10:15:09.143Z
+       */
+      published: string;
+      /**
+       * @description Advisories, patches and other links about the CVE.
+       */
+      references: {
+        /**
+         * @description NVD's tags, e.g. `Patch`, `Vendor Advisory`; the CNA's, lowercase, until NVD analyzes it.
+         */
+        tags?: string[] | undefined;
+        /**
+         * @description The reference URL.
+         */
+        url: string;
+      }[];
+      /**
+       * @description The lead CVSS score.
+       * @minimum 0
+       * @maximum 10
+       * @example 10
+       */
+      score?: number | undefined;
+      /**
+       * @description Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored.
+       * @example CRITICAL
+       */
+      severity?: RadarGetCveStatus200ResultCveSeverityEnumKey | undefined;
+      /**
+       * @description The CNA's fixes.
+       */
+      solutions?: string[] | undefined;
+      /**
+       * @description The record's sources: NVD and the CVE List.
+       */
+      sources: {
+        /**
+         * @description The CVE List's record; left out when it wasn't read.
+         */
+        cvelist?: {
+          /**
+           * @description When its CNA last updated it in the CVE List.
+           */
+          dateUpdated: string;
+        } | undefined;
+        /**
+         * @description NVD's entry; left out until NVD has it.
+         */
+        nvd?: {
+          /**
+           * @description When NVD last changed it.
+           */
+          lastModified: string;
+          /**
+           * @description NVD's analysis status, e.g. `Analyzed` or `Awaiting Analysis`.
+           */
+          status: string;
+        } | undefined;
+      };
+      /**
+       * @description CISA's Stakeholder-Specific Vulnerability Categorization, from its Vulnrichment.
+       */
+      ssvc?: {
+        /**
+         * @description When CISA assessed it.
+         */
+        assessed?: string | undefined;
+        /**
+         * @description Whether an attacker can automate exploiting it.
+         */
+        automatable: boolean;
+        /**
+         * @description `POC`: a public proof of concept exists; `ACTIVE`: exploited in the wild.
+         */
+        exploitation: RadarGetCveStatus200ResultCveSsvcExploitationEnumKey;
+        /**
+         * @description `TOTAL`: the attacker gets full control of the affected system.
+         */
+        technicalImpact: RadarGetCveStatus200ResultCveSsvcTechnicalImpactEnumKey;
+      } | undefined;
+      /**
+       * @description CVE state.
+       */
+      state: RadarGetCveStatus200ResultCveStateEnumKey;
+      /**
+       * @description The CNA's title; many CVEs have none.
+       */
+      title?: string | undefined;
+      /**
+       * @description When the CVE was last updated.
+       *
+       * Format: `date-time`
+       * @example 2025-02-04T14:25:34.416Z
+       */
+      updated: string;
+      /**
+       * @description The CWEs the CVE cites, in NVD's order.
+       */
+      weaknesses: {
+        /**
+         * @description MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.
+         */
+        abstraction?: string | undefined;
+        /**
+         * @description Resources it affects, e.g. `Memory`.
+         */
+        affectedResources?: string[] | undefined;
+        /**
+         * @description Other names for it.
+         */
+        alternateTerms?: {
+          /**
+           * @description Where the name is used.
+           */
+          description?: string | undefined;
+          /**
+           * @description Another name for it.
+           */
+          term: string;
+        }[] | undefined;
+        /**
+         * @description CAPEC attack patterns that exploit it, most severe first (unknown severity last), then by ID.
+         */
+        attackPatterns?: {
+          /**
+           * @description The CAPEC ID.
+           * @example CAPEC-586
+           */
+          id: string;
+          /**
+           * @description Likelihood of attack.
+           */
+          likelihood?: string | undefined;
+          /**
+           * @description MITRE's name; left out for IDs its catalog doesn't list.
+           */
+          name?: string | undefined;
+          /**
+           * @description Typical severity.
+           */
+          severity?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description What exploiting it can lead to.
+         */
+        consequences?: {
+          /**
+           * @description How, e.g. `Read Memory`.
+           */
+          impacts: string[];
+          /**
+           * @description MITRE's value, e.g. `High`, `Medium`, `Low`.
+           */
+          likelihood?: string | undefined;
+          /**
+           * @description More about the consequence.
+           */
+          note?: string | undefined;
+          /**
+           * @description What it hits, e.g. `Confidentiality`.
+           */
+          scopes: string[];
+        }[] | undefined;
+        /**
+         * @description MITRE's description.
+         */
+        description?: string | undefined;
+        /**
+         * @description Ways to detect it.
+         */
+        detectionMethods?: {
+          /**
+           * @description How it detects the weakness.
+           */
+          description?: string | undefined;
+          /**
+           * @description MITRE's rating, e.g. `High`.
+           */
+          effectiveness?: string | undefined;
+          /**
+           * @description More about how effective it is.
+           */
+          effectivenessNotes?: string | undefined;
+          /**
+           * @description The method, e.g. `Automated Static Analysis`.
+           */
+          method: string;
+        }[] | undefined;
+        /**
+         * @description MITRE's longer description.
+         */
+        extendedDescription?: string | undefined;
+        /**
+         * @description Functional areas it shows up in, e.g. `Authentication`.
+         */
+        functionalAreas?: string[] | undefined;
+        /**
+         * @description The CWE ID, or NVD's `NVD-CWE-noinfo` and `NVD-CWE-Other`.
+         * @example CWE-502
+         */
+        id: string;
+        /**
+         * @description When in the lifecycle it gets introduced.
+         */
+        introduction?: {
+          /**
+           * @description How it gets introduced then.
+           */
+          note?: string | undefined;
+          /**
+           * @description The phase, e.g. `Implementation`.
+           */
+          phase: string;
+        }[] | undefined;
+        /**
+         * @description MITRE's value, e.g. `High`, `Medium`, `Low`.
+         */
+        likelihoodOfExploit?: string | undefined;
+        /**
+         * @description Whether CVEs should cite it.
+         */
+        mappingUsage?: string | undefined;
+        /**
+         * @description Ways to prevent it or limit its impact.
+         */
+        mitigations?: {
+          /**
+           * @description What to do.
+           */
+          description: string;
+          /**
+           * @description MITRE's rating, e.g. `High`.
+           */
+          effectiveness?: string | undefined;
+          /**
+           * @description More about how effective it is.
+           */
+          effectivenessNotes?: string | undefined;
+          /**
+           * @description When to apply it, e.g. `Implementation`.
+           */
+          phases: string[];
+          /**
+           * @description The strategy, e.g. `Input Validation`.
+           */
+          strategy?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description When MITRE last changed it, `YYYY-MM-DD`.
+         * @example 2025-04-03T00:00:00Z
+         */
+        modified?: string | undefined;
+        /**
+         * @description MITRE's name; left out for IDs its catalog doesn't list.
+         * @example Deserialization of Untrusted Data
+         */
+        name?: string | undefined;
+        /**
+         * @description Real vulnerabilities that show it.
+         */
+        observedExamples?: {
+          /**
+           * @description How it shows the weakness.
+           */
+          description: string;
+          /**
+           * @description The example, usually a CVE ID.
+           */
+          reference: string;
+        }[] | undefined;
+        /**
+         * @description Whether it occurs on its own or results from another weakness.
+         */
+        ordinalities?: {
+          /**
+           * @description When it applies.
+           */
+          description?: string | undefined;
+          /**
+           * @description `Primary`, `Resultant` or `Indirect`.
+           */
+          ordinality: string;
+        }[] | undefined;
+        /**
+         * @description The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first.
+         */
+        parents?: {
+          /**
+           * @description The parent's CWE ID.
+           * @example CWE-913
+           */
+          id: string;
+          /**
+           * @description The parent's name.
+           */
+          name?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description Where it shows up, and how often.
+         */
+        platforms?: {
+          /**
+           * @description Hardware architectures.
+           */
+          architectures?: {
+            /**
+             * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+             */
+            name: string;
+            /**
+             * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+             */
+            prevalence?: string | undefined;
+          }[] | undefined;
+          /**
+           * @description Programming languages.
+           */
+          languages?: {
+            /**
+             * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+             */
+            name: string;
+            /**
+             * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+             */
+            prevalence?: string | undefined;
+          }[] | undefined;
+          /**
+           * @description Operating systems.
+           */
+          operatingSystems?: {
+            /**
+             * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+             */
+            name: string;
+            /**
+             * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+             */
+            prevalence?: string | undefined;
+          }[] | undefined;
+          /**
+           * @description Technologies, e.g. `Web Server`.
+           */
+          technologies?: {
+            /**
+             * @description MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+             */
+            name: string;
+            /**
+             * @description MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+             */
+            prevalence?: string | undefined;
+          }[] | undefined;
+        } | undefined;
+        /**
+         * @description How it relates to other CWEs.
+         */
+        relatedWeaknesses?: {
+          /**
+           * @description The related CWE's ID.
+           * @example CWE-913
+           */
+          id: string;
+          /**
+           * @description e.g. `ChildOf`, `CanPrecede`.
+           */
+          nature: string;
+          /**
+           * @description The view the relationship is in, e.g. `1000`.
+           */
+          view?: string | undefined;
+        }[] | undefined;
+        /**
+         * @description When MITRE added it, `YYYY-MM-DD`.
+         * @example 2006-07-19T00:00:00Z
+         */
+        submitted?: string | undefined;
+        /**
+         * @description Entries in other taxonomies it maps to.
+         */
+        taxonomyMappings?: {
+          /**
+           * @description How well it fits, e.g. `Exact`, `CWE More Specific`.
+           */
+          fit?: string | undefined;
+          /**
+           * @description The entry's ID in it.
+           * @example A1
+           */
+          id?: string | undefined;
+          /**
+           * @description The entry's name in it.
+           */
+          name?: string | undefined;
+          /**
+           * @description The taxonomy.
+           * @example OWASP Top Ten 2004
+           */
+          taxonomy: string;
+        }[] | undefined;
+      }[];
+      /**
+       * @description The CNA's workarounds.
+       */
+      workarounds?: string[] | undefined;
+    };
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export const radarGetCveStatus404ErrorsStateEnum = {
+  RESERVED: 'RESERVED',
+  PUBLISHED: 'PUBLISHED',
+  REJECTED: 'REJECTED',
+} as const;
+
+export type RadarGetCveStatus404ErrorsStateEnumKey = (typeof radarGetCveStatus404ErrorsStateEnum)[keyof typeof radarGetCveStatus404ErrorsStateEnum]
+
+export type RadarGetCveStatus404 = {
+  errors: {
+    /**
+     * @description `7003`, as other not found errors.
+     */
+    code: number;
+    /**
+     * @description What went wrong.
+     */
+    message: string;
+    /**
+     * @description The CVE Program's state for the ID; left out when it isn't assigned or the lookup fails.
+     */
+    state?: RadarGetCveStatus404ErrorsStateEnumKey | undefined;
+  }[];
+  success: false;
+}
+
+export type RadarGetCveOptions = {
+  body?: never | undefined;
+  path: RadarGetCvePath;
+  query?: RadarGetCveQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCveResponses = {
+  '200': RadarGetCveStatus200;
+  '404': RadarGetCveStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCveResponse = RadarGetCveStatus200
+
+export type RadarGetCveEpssPath = {
+  /**
+   * @description CVE ID, in any case.
+   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @example CVE-2021-44228
+   */
+  cveId: string;
+}
+
+export const radarGetCveEpssFormatEnum = {
+  JSON: 'JSON',
+  CSV: 'CSV',
+} as const;
+
+export type RadarGetCveEpssFormatEnumKey = (typeof radarGetCveEpssFormatEnum)[keyof typeof radarGetCveEpssFormatEnum]
+
+export type RadarGetCveEpssQuery = {
+  /**
+   * @description Filters the history by a relative range of whole UTC days ending today: `<n>d` for the last n days, today included (up to `364d`; today has no score until FIRST publishes it, see `until`), or `<n>w` for weeks (up to `52w`). Append `control` for the previous period, as in other `dateRange` parameters. Mutually exclusive with `dateStart`/`dateEnd`; without any of them, the whole history is returned.
+   * @pattern ^((([1-9]|[1-9][0-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-4])[d](control)?)|(([1-9]|[1-4][0-9]|5[0-2])[w](control)?))$
+   * @example 28d
+   */
+  dateRange?: string | undefined;
+  /**
+   * @description The first day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the start of the history.
+   *
+   * Format: `date`
+   * @example 2025-01-01
+   */
+  dateStart?: string | undefined;
+  /**
+   * @description The last day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the latest day.
+   *
+   * Format: `date`
+   * @example 2025-12-31
+   */
+  dateEnd?: string | undefined;
+  /**
+   * @description Format in which results will be returned.
+   * @example json
+   */
+  format?: RadarGetCveEpssFormatEnumKey | undefined;
+}
+
+export const radarGetCveEpssStatus200ResultEventsTypeEnum = {
+  MODEL: 'MODEL',
+  SHIFT: 'SHIFT',
+} as const;
+
+export type RadarGetCveEpssStatus200ResultEventsTypeEnumKey = (typeof radarGetCveEpssStatus200ResultEventsTypeEnum)[keyof typeof radarGetCveEpssStatus200ResultEventsTypeEnum]
+
+export type RadarGetCveEpssStatus200 = {
+  result: {
+    /**
+     * @description The CVE ID.
+     * @example CVE-2024-3400
+     */
+    cveId: string;
+    /**
+     * @description Days in the range when FIRST changed all scores at once, oldest first.
+     */
+    events: {
+      /**
+       * @description The share of scored CVEs whose score changed from the day before, 0 to 1; `SHIFT` only.
+       * @example 0.5
+       */
+      changed?: number | undefined;
+      /**
+       * @description The day, `YYYY-MM-DD`.
+       * @example 2025-03-17T00:00:00Z
+       */
+      date: string;
+      /**
+       * @description The new model's version, as FIRST names it; `MODEL` only.
+       * @example v2025.03.14
+       */
+      model?: string | undefined;
+      /**
+       * @description `MODEL`: FIRST released a new model. `SHIFT`: at least a quarter of all scores changed that day.
+       */
+      type: RadarGetCveEpssStatus200ResultEventsTypeEnumKey;
+    }[];
+    /**
+     * @description Points where the score or percentile changed, oldest first. Each holds from its `date` until the next point, or `until` for the last, so draw them as steps. The first is the one in effect at `dateStart`, dated `dateStart`. Empty for CVEs FIRST never scored.
+     */
+    scores: {
+      /**
+       * @description The day the score and percentile took effect, `YYYY-MM-DD`.
+       * @example 2024-04-13T00:00:00Z
+       */
+      date: string;
+      /**
+       * @description Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.
+       * @minimum 0
+       * @maximum 1
+       * @example 0.99953
+       */
+      percentile: number | null;
+      /**
+       * @description Probability of exploitation in the next 30 days, 0 to 1. `null` from a day FIRST stopped scoring the CVE.
+       * @minimum 0
+       * @maximum 1
+       * @example 0.94358
+       */
+      score: number | null;
+    }[];
+    /**
+     * @description The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.
+     * @example 2026-11-26T00:00:00Z
+     */
+    until: string | null;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetCveEpssStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetCveEpssOptions = {
+  body?: never | undefined;
+  path: RadarGetCveEpssPath;
+  query?: RadarGetCveEpssQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetCveEpssResponses = {
+  '200': RadarGetCveEpssStatus200;
+  '400': RadarGetCveEpssStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetCveEpssResponse = RadarGetCveEpssStatus200
 
 export type RadarGetGeolocationDetailsPath = {
   /**

@@ -11967,6 +11967,36 @@ import type {
 	RadarGetCtTimeseriesQuery,
 	RadarGetCtTimeseriesResponse,
 	RadarGetCtTimeseriesStatus400,
+	RadarGetCveCapecPath,
+	RadarGetCveCapecQuery,
+	RadarGetCveCapecResponse,
+	RadarGetCveCapecStatus400,
+	RadarGetCveCwePath,
+	RadarGetCveCweQuery,
+	RadarGetCveCweResponse,
+	RadarGetCveCweStatus400,
+	RadarGetCveEpssPath,
+	RadarGetCveEpssQuery,
+	RadarGetCveEpssResponse,
+	RadarGetCveEpssStatus400,
+	RadarGetCvePath,
+	RadarGetCveQuery,
+	RadarGetCveResponse,
+	RadarGetCveStatus404,
+	RadarGetCvesQuery,
+	RadarGetCvesResponse,
+	RadarGetCvesStatus400,
+	RadarGetCvesSummaryPath,
+	RadarGetCvesSummaryQuery,
+	RadarGetCvesSummaryResponse,
+	RadarGetCvesSummaryStatus400,
+	RadarGetCvesTimeseriesGroupsPath,
+	RadarGetCvesTimeseriesGroupsQuery,
+	RadarGetCvesTimeseriesGroupsResponse,
+	RadarGetCvesTimeseriesGroupsStatus400,
+	RadarGetCvesTimeseriesQuery,
+	RadarGetCvesTimeseriesResponse,
+	RadarGetCvesTimeseriesStatus400,
 	RadarGetDnsAs112SummaryPath,
 	RadarGetDnsAs112SummaryQuery,
 	RadarGetDnsAs112SummaryResponse,
@@ -15589,6 +15619,27 @@ import type {
 	ZeroTrustGatewayPacfilesUpdatePath,
 	ZeroTrustGatewayPacfilesUpdateResponse,
 	ZeroTrustGatewayPacfilesUpdateStatus400,
+	ZeroTrustGatewayProfilesCreateProfileBody,
+	ZeroTrustGatewayProfilesCreateProfilePath,
+	ZeroTrustGatewayProfilesCreateProfileResponse,
+	ZeroTrustGatewayProfilesCreateProfileStatus400,
+	ZeroTrustGatewayProfilesDeleteProfilePath,
+	ZeroTrustGatewayProfilesDeleteProfileResponse,
+	ZeroTrustGatewayProfilesDeleteProfileStatus400,
+	ZeroTrustGatewayProfilesListProfilesPath,
+	ZeroTrustGatewayProfilesListProfilesQuery,
+	ZeroTrustGatewayProfilesListProfilesResponse,
+	ZeroTrustGatewayProfilesListProfilesStatus400,
+	ZeroTrustGatewayProfilesProfileDetailsPath,
+	ZeroTrustGatewayProfilesProfileDetailsResponse,
+	ZeroTrustGatewayProfilesProfileDetailsStatus400,
+	ZeroTrustGatewayProfilesProfileReferencesPath,
+	ZeroTrustGatewayProfilesProfileReferencesResponse,
+	ZeroTrustGatewayProfilesProfileReferencesStatus400,
+	ZeroTrustGatewayProfilesUpdateProfileBody,
+	ZeroTrustGatewayProfilesUpdateProfilePath,
+	ZeroTrustGatewayProfilesUpdateProfileResponse,
+	ZeroTrustGatewayProfilesUpdateProfileStatus400,
 	ZeroTrustGatewayProxyEndpointsCreateProxyEndpointBody,
 	ZeroTrustGatewayProxyEndpointsCreateProxyEndpointPath,
 	ZeroTrustGatewayProxyEndpointsCreateProxyEndpointResponse,
@@ -21192,6 +21243,152 @@ export async function radarGetCtTimeseriesGroup(
 }
 
 /**
+ * @summary List CVEs
+ * @description Retrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KEV entries. Filters work as in the CVE stats, plus a lead CVSS score range and a published date range. `totalCount` is how many CVEs match.
+ * @link /radar/cves
+ */
+export async function radarGetCves(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<RadarGetCvesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		RadarGetCvesResponse,
+		ErrorWrapper<RadarGetCvesStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCvesQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/radar/cves`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CVEs summary
+ * @description Retrieves the distribution of CVEs published in the date range by the specified dimension. Single-valued dimensions group the rest under `other`. `meta.totals` has the CVEs each series counts, what percentages divide by. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters.
+ * @link /radar/cves/summary/{dimension}
+ */
+export async function radarGetCvesSummary(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCvesSummaryPath;
+		queryParams?: Partial<RadarGetCvesSummaryQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.dimension == null || String(pathParams.dimension) === "") {
+		throw new Error(`Missing required path parameter: dimension`);
+	}
+	const data = await request<
+		RadarGetCvesSummaryResponse,
+		ErrorWrapper<RadarGetCvesSummaryStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCvesSummaryQuery>,
+		RadarGetCvesSummaryPath
+	>({
+		method: "GET",
+		url: `/radar/cves/summary/${encodeURIComponent(String(pathParams.dimension))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CVEs time series
+ * @description Retrieves the number of CVEs published over time, by publication date (UTC). Counts published CVEs unless filtered by state. `1h` intervals cover up to the last 7 days.
+ * @link /radar/cves/timeseries
+ */
+export async function radarGetCvesTimeseries(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<RadarGetCvesTimeseriesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		RadarGetCvesTimeseriesResponse,
+		ErrorWrapper<RadarGetCvesTimeseriesStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCvesTimeseriesQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/radar/cves/timeseries`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CVEs time series grouped by dimension
+ * @description Retrieves the distribution of CVEs published over time by the specified dimension, for the dimension’s top items in the date range. Single-valued dimensions group the rest under `other`; percentages divide by the CVEs published in each interval. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters.
+ * @link /radar/cves/timeseries_groups/{dimension}
+ */
+export async function radarGetCvesTimeseriesGroups(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCvesTimeseriesGroupsPath;
+		queryParams?: Partial<RadarGetCvesTimeseriesGroupsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.dimension == null || String(pathParams.dimension) === "") {
+		throw new Error(`Missing required path parameter: dimension`);
+	}
+	const data = await request<
+		RadarGetCvesTimeseriesGroupsResponse,
+		ErrorWrapper<RadarGetCvesTimeseriesGroupsStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCvesTimeseriesGroupsQuery>,
+		RadarGetCvesTimeseriesGroupsPath
+	>({
+		method: "GET",
+		url: `/radar/cves/timeseries_groups/${encodeURIComponent(String(pathParams.dimension))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List datasets
  * @description Retrieves a list of datasets.
  * @link /radar/datasets
@@ -26066,7 +26263,7 @@ export async function radarGetRobotsTxtTopUserAgentsByDirective(
 
 /**
  * @summary Search for locations, ASes, reports, and more
- * @description Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries and verticals. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
+ * @description Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals and CVEs. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
  * @link /radar/search/global
  */
 export async function radarGetSearchGlobal(
@@ -91575,6 +91772,260 @@ export async function zeroTrustGatewayPacfilesUpdate(
 }
 
 /**
+ * @summary List Zero Trust Gateway profiles
+ * @description List the Zero Trust Gateway profiles the caller can read in an account.
+ * Returns all matching profiles in a single response.
+ * @link /accounts/{accountId}/gateway/profiles
+ */
+export async function zeroTrustGatewayProfilesListProfiles(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesListProfilesPath;
+		queryParams?: Partial<ZeroTrustGatewayProfilesListProfilesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesListProfilesResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesListProfilesStatus400>,
+		null,
+		Record<string, string>,
+		Partial<ZeroTrustGatewayProfilesListProfilesQuery>,
+		ZeroTrustGatewayProfilesListProfilesPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a Zero Trust Gateway profile
+ * @description Create a reusable policy expression. The API derives its section and
+ * compatible filters from the expression. Reference the returned profile ID
+ * in a rule with `expand("<profile_id>")` in the matching `traffic`,
+ * `identity`, or `device_posture` field. Profile names must be unique
+ * within the account, ignoring case.
+ * @link /accounts/{accountId}/gateway/profiles
+ */
+export async function zeroTrustGatewayProfilesCreateProfile(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesCreateProfilePath;
+		body: ZeroTrustGatewayProfilesCreateProfileBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesCreateProfileResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesCreateProfileStatus400>,
+		ZeroTrustGatewayProfilesCreateProfileBody,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustGatewayProfilesCreateProfilePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a Zero Trust Gateway profile
+ * @description Delete a profile. Remove all rule references first; deleting a profile
+ * that is still referenced returns `409`.
+ * @link /accounts/{accountId}/gateway/profiles/{profileId}
+ */
+export async function zeroTrustGatewayProfilesDeleteProfile(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesDeleteProfilePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.profileId == null || String(pathParams.profileId) === "") {
+		throw new Error(`Missing required path parameter: profileId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesDeleteProfileResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesDeleteProfileStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustGatewayProfilesDeleteProfilePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles/${encodeURIComponent(String(pathParams.profileId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a Zero Trust Gateway profile
+ * @description Get a single Zero Trust Gateway profile.
+ * @link /accounts/{accountId}/gateway/profiles/{profileId}
+ */
+export async function zeroTrustGatewayProfilesProfileDetails(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesProfileDetailsPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.profileId == null || String(pathParams.profileId) === "") {
+		throw new Error(`Missing required path parameter: profileId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesProfileDetailsResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesProfileDetailsStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustGatewayProfilesProfileDetailsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles/${encodeURIComponent(String(pathParams.profileId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a Zero Trust Gateway profile
+ * @description Replace a profile's name, description, and expression. Supply both name
+ * and expression; omitting description clears it. Names must remain unique
+ * within the account, ignoring case.
+ * Expression changes apply to all rules referencing the profile. The API
+ * rejects changes that make any referencing rule invalid, and rejects
+ * changes to the derived section while rules reference the profile.
+ * @link /accounts/{accountId}/gateway/profiles/{profileId}
+ */
+export async function zeroTrustGatewayProfilesUpdateProfile(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesUpdateProfilePath;
+		body: ZeroTrustGatewayProfilesUpdateProfileBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.profileId == null || String(pathParams.profileId) === "") {
+		throw new Error(`Missing required path parameter: profileId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesUpdateProfileResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesUpdateProfileStatus400>,
+		ZeroTrustGatewayProfilesUpdateProfileBody,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustGatewayProfilesUpdateProfilePath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles/${encodeURIComponent(String(pathParams.profileId))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Zero Trust Gateway profile references
+ * @description List the rules that reference a profile and that the caller can read.
+ * The total count includes all referencing rules, including rules the
+ * caller cannot read, so it may exceed the returned array's length.
+ * @link /accounts/{accountId}/gateway/profiles/{profileId}/references
+ */
+export async function zeroTrustGatewayProfilesProfileReferences(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ZeroTrustGatewayProfilesProfileReferencesPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.profileId == null || String(pathParams.profileId) === "") {
+		throw new Error(`Missing required path parameter: profileId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ZeroTrustGatewayProfilesProfileReferencesResponse,
+		ErrorWrapper<ZeroTrustGatewayProfilesProfileReferencesStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustGatewayProfilesProfileReferencesPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/profiles/${encodeURIComponent(String(pathParams.profileId))}/references`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List proxy endpoints
  * @description List all Zero Trust Gateway proxy endpoints for an account.
  * @link /accounts/{accountId}/gateway/proxy_endpoints
@@ -145877,6 +146328,162 @@ export async function radarGetCertificateLogDetails(
 }
 
 /**
+ * @summary Get CAPEC attack pattern details
+ * @description Retrieves everything MITRE's CAPEC catalog says about an attack pattern, synced weekly. Fields MITRE gives nothing for are left out.
+ * @link /radar/cves/capecs/{capecId}
+ */
+export async function radarGetCveCapec(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCveCapecPath;
+		queryParams?: Partial<RadarGetCveCapecQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.capecId == null || String(pathParams.capecId) === "") {
+		throw new Error(`Missing required path parameter: capecId`);
+	}
+	const data = await request<
+		RadarGetCveCapecResponse,
+		ErrorWrapper<RadarGetCveCapecStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCveCapecQuery>,
+		RadarGetCveCapecPath
+	>({
+		method: "GET",
+		url: `/radar/cves/capecs/${encodeURIComponent(String(pathParams.capecId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CWE details
+ * @description Retrieves everything MITRE's CWE catalog keeps about a weakness, category, grouping or view, synced weekly: what CVE details show, plus background details, technical nuance, notes, references and every observed example. Fields MITRE gives nothing for are left out.
+ * @link /radar/cves/cwes/{cweId}
+ */
+export async function radarGetCveCwe(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCveCwePath;
+		queryParams?: Partial<RadarGetCveCweQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.cweId == null || String(pathParams.cweId) === "") {
+		throw new Error(`Missing required path parameter: cweId`);
+	}
+	const data = await request<
+		RadarGetCveCweResponse,
+		ErrorWrapper<RadarGetCveCweStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCveCweQuery>,
+		RadarGetCveCwePath
+	>({
+		method: "GET",
+		url: `/radar/cves/cwes/${encodeURIComponent(String(pathParams.cweId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CVE details
+ * @description Retrieves a CVE from the CVE List and NVD, with its CVSS scores, CWE weaknesses and their CAPEC attack patterns, affected products, references, CISA's KEV entry and SSVC decision, and FIRST's EPSS score. A CVE that isn't published here yet is a 404, whose `errors[0].state` is the CVE Program's state for the ID when known: `RESERVED` until its CNA publishes it, `PUBLISHED` until it is ingested, or `REJECTED`.
+ * @link /radar/cves/{cveId}
+ */
+export async function radarGetCve(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCvePath;
+		queryParams?: Partial<RadarGetCveQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.cveId == null || String(pathParams.cveId) === "") {
+		throw new Error(`Missing required path parameter: cveId`);
+	}
+	const data = await request<
+		RadarGetCveResponse,
+		ErrorWrapper<RadarGetCveStatus404>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCveQuery>,
+		RadarGetCvePath
+	>({
+		method: "GET",
+		url: `/radar/cves/${encodeURIComponent(String(pathParams.cveId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get CVE EPSS history
+ * @description Retrieves FIRST's EPSS score and percentile for a CVE over time, since FIRST's history starts (2021-04-14), updated daily. Rather than a point per day, `scores` has the points where the score or percentile changed: each holds until the next one. `events` marks days FIRST changed every score at once, with a new model or a broad shift.
+ * @link /radar/cves/{cveId}/epss
+ */
+export async function radarGetCveEpss(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: RadarGetCveEpssPath;
+		queryParams?: Partial<RadarGetCveEpssQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.cveId == null || String(pathParams.cveId) === "") {
+		throw new Error(`Missing required path parameter: cveId`);
+	}
+	const data = await request<
+		RadarGetCveEpssResponse,
+		ErrorWrapper<RadarGetCveEpssStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetCveEpssQuery>,
+		RadarGetCveEpssPath
+	>({
+		method: "GET",
+		url: `/radar/cves/${encodeURIComponent(String(pathParams.cveId))}/epss`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get Geolocation details
  * @description Retrieves the requested Geolocation information. Geolocation names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`).
  * @link /radar/geolocations/{geoId}
@@ -182323,6 +182930,10 @@ export const operationsByPath = {
 	"GET /radar/ct/summary/{dimension}": radarGetCtSummary,
 	"GET /radar/ct/timeseries": radarGetCtTimeseries,
 	"GET /radar/ct/timeseries_groups/{dimension}": radarGetCtTimeseriesGroup,
+	"GET /radar/cves": radarGetCves,
+	"GET /radar/cves/summary/{dimension}": radarGetCvesSummary,
+	"GET /radar/cves/timeseries": radarGetCvesTimeseries,
+	"GET /radar/cves/timeseries_groups/{dimension}": radarGetCvesTimeseriesGroups,
 	"GET /radar/datasets": radarGetReportsDatasets,
 	"POST /radar/datasets/download": radarPostReportsDatasetDownloadUrl,
 	"GET /radar/datasets/{alias}": radarGetReportsDatasetDownload,
@@ -184716,6 +185327,14 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/gateway/pacfiles/{pacfileId}": zeroTrustGatewayPacfilesDelete,
 	"GET /accounts/{accountId}/gateway/pacfiles/{pacfileId}": zeroTrustGatewayPacfilesDetails,
 	"PUT /accounts/{accountId}/gateway/pacfiles/{pacfileId}": zeroTrustGatewayPacfilesUpdate,
+	"GET /accounts/{accountId}/gateway/profiles": zeroTrustGatewayProfilesListProfiles,
+	"POST /accounts/{accountId}/gateway/profiles": zeroTrustGatewayProfilesCreateProfile,
+	"DELETE /accounts/{accountId}/gateway/profiles/{profileId}":
+		zeroTrustGatewayProfilesDeleteProfile,
+	"GET /accounts/{accountId}/gateway/profiles/{profileId}": zeroTrustGatewayProfilesProfileDetails,
+	"PUT /accounts/{accountId}/gateway/profiles/{profileId}": zeroTrustGatewayProfilesUpdateProfile,
+	"GET /accounts/{accountId}/gateway/profiles/{profileId}/references":
+		zeroTrustGatewayProfilesProfileReferences,
 	"GET /accounts/{accountId}/gateway/proxy_endpoints":
 		zeroTrustGatewayProxyEndpointsListProxyEndpoints,
 	"POST /accounts/{accountId}/gateway/proxy_endpoints":
@@ -186481,6 +187100,10 @@ export const operationsByPath = {
 	"GET /radar/bots/{botSlug}": radarGetBotDetails,
 	"GET /radar/ct/authorities/{caSlug}": radarGetCertificateAuthorityDetails,
 	"GET /radar/ct/logs/{logSlug}": radarGetCertificateLogDetails,
+	"GET /radar/cves/capecs/{capecId}": radarGetCveCapec,
+	"GET /radar/cves/cwes/{cweId}": radarGetCveCwe,
+	"GET /radar/cves/{cveId}": radarGetCve,
+	"GET /radar/cves/{cveId}/epss": radarGetCveEpss,
 	"GET /radar/geolocations/{geoId}": radarGetGeolocationDetails,
 	"GET /radar/http/top/ases/bot_class/{botClass}": radarGetHttpTopAsesByBotClass,
 	"GET /radar/http/top/ases/browser_family/{browserFamily}": radarGetHttpTopAsesByBrowserFamily,
@@ -188021,6 +188644,16 @@ export const operationsByTag = {
 		radarGetCtTimeseriesGroup,
 		radarGetCertificateAuthorityDetails,
 		radarGetCertificateLogDetails,
+	},
+	radarCves: {
+		radarGetCves,
+		radarGetCvesSummary,
+		radarGetCvesTimeseries,
+		radarGetCvesTimeseriesGroups,
+		radarGetCveCapec,
+		radarGetCveCwe,
+		radarGetCve,
+		radarGetCveEpss,
 	},
 	radarDatasets: {
 		radarGetReportsDatasets,
@@ -190502,6 +191135,14 @@ export const operationsByTag = {
 		zeroTrustGatewayPacfilesDelete,
 		zeroTrustGatewayPacfilesDetails,
 		zeroTrustGatewayPacfilesUpdate,
+	},
+	zeroTrustGatewayProfiles: {
+		zeroTrustGatewayProfilesListProfiles,
+		zeroTrustGatewayProfilesCreateProfile,
+		zeroTrustGatewayProfilesDeleteProfile,
+		zeroTrustGatewayProfilesProfileDetails,
+		zeroTrustGatewayProfilesUpdateProfile,
+		zeroTrustGatewayProfilesProfileReferences,
 	},
 	zeroTrustGatewayProxyEndpoints: {
 		zeroTrustGatewayProxyEndpointsListProxyEndpoints,
@@ -193250,6 +193891,18 @@ export const tagDictionary = {
 			"radarGetCertificateLogDetails",
 		],
 	},
+	radarCves: {
+		GET: [
+			"radarGetCves",
+			"radarGetCvesSummary",
+			"radarGetCvesTimeseries",
+			"radarGetCvesTimeseriesGroups",
+			"radarGetCveCapec",
+			"radarGetCveCwe",
+			"radarGetCve",
+			"radarGetCveEpss",
+		],
+	},
 	radarDatasets: {
 		GET: ["radarGetReportsDatasets", "radarGetReportsDatasetDownload"],
 		POST: ["radarPostReportsDatasetDownloadUrl"],
@@ -195918,6 +196571,16 @@ export const tagDictionary = {
 		POST: ["zeroTrustGatewayPacfilesCreatePacfile"],
 		DELETE: ["zeroTrustGatewayPacfilesDelete"],
 		PUT: ["zeroTrustGatewayPacfilesUpdate"],
+	},
+	zeroTrustGatewayProfiles: {
+		GET: [
+			"zeroTrustGatewayProfilesListProfiles",
+			"zeroTrustGatewayProfilesProfileDetails",
+			"zeroTrustGatewayProfilesProfileReferences",
+		],
+		POST: ["zeroTrustGatewayProfilesCreateProfile"],
+		DELETE: ["zeroTrustGatewayProfilesDeleteProfile"],
+		PUT: ["zeroTrustGatewayProfilesUpdateProfile"],
 	},
 	zeroTrustGatewayProxyEndpoints: {
 		GET: [
