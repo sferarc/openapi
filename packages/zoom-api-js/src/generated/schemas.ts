@@ -19324,6 +19324,11 @@ export const meetingSurveyGetStatus200Schema = z
 	.object({
 		custom_survey: z
 			.object({
+				survey_id: z
+					.string()
+					.optional()
+					.describe("The custom survey's ID.")
+					.meta({ examples: ["survey_7f3c2a91"] }),
 				title: z
 					.string()
 					.max(64)
@@ -19369,6 +19374,12 @@ export const meetingSurveyGetStatus200Schema = z
 				questions: z
 					.array(
 						z.object({
+							question_id: z
+								.string()
+								.max(64)
+								.optional()
+								.describe("The question's ID.")
+								.meta({ examples: ["question_2b6e4d80"] }),
 							name: z
 								.string()
 								.optional()
@@ -19631,6 +19642,14 @@ export const meetingSurveyUpdateBodySchema = z
 				questions: z
 					.array(
 						z.object({
+							question_id: z
+								.string()
+								.max(64)
+								.optional()
+								.describe(
+									"The question ID returned by [Get a meeting survey](/docs/api-reference/zoom-api/methods#operation/meetingSurveyGet). Include this value to retain the existing question ID when updating a survey. If omitted or empty, an ID is generated automatically. Non-empty IDs must be unique within the request.",
+								)
+								.meta({ examples: ["question_2b6e4d80"] }),
 							name: z
 								.string()
 								.optional()
@@ -28750,6 +28769,11 @@ export const webinarSurveyGetStatus200Schema = z
 	.object({
 		custom_survey: z
 			.object({
+				survey_id: z
+					.string()
+					.optional()
+					.describe("The custom survey's ID.")
+					.meta({ examples: ["survey_7f3c2a91"] }),
 				title: z
 					.string()
 					.max(64)
@@ -28795,6 +28819,12 @@ export const webinarSurveyGetStatus200Schema = z
 				questions: z
 					.array(
 						z.object({
+							question_id: z
+								.string()
+								.max(64)
+								.optional()
+								.describe("The question's ID.")
+								.meta({ examples: ["question_2b6e4d80"] }),
 							name: z
 								.string()
 								.optional()
@@ -29059,6 +29089,14 @@ export const webinarSurveyUpdateBodySchema = z
 				questions: z
 					.array(
 						z.object({
+							question_id: z
+								.string()
+								.max(64)
+								.optional()
+								.describe(
+									"The question ID returned by the Get a webinar survey API. Include it to retain the existing question ID when updating a survey. If omitted or empty, an ID is generated automatically. Non-empty IDs must be unique within the request.",
+								)
+								.meta({ examples: ["question_2b6e4d80"] }),
 							name: z
 								.string()
 								.optional()

@@ -22734,6 +22734,11 @@ export type MeetingSurveyGetStatus200 = {
 	custom_survey?:
 		| {
 				/**
+				 * @description The custom survey's ID.
+				 * @example survey_7f3c2a91
+				 */
+				readonly survey_id?: string | undefined;
+				/**
 				 * @description The survey's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
@@ -22776,6 +22781,12 @@ export type MeetingSurveyGetStatus200 = {
 				 */
 				questions?:
 					| {
+							/**
+							 * @description The question's ID.
+							 * @maxLength 64
+							 * @example question_2b6e4d80
+							 */
+							question_id?: string | undefined;
 							/**
 							 * @description The survey question, up to 420 characters.
 							 * @example How useful was this meeting?
@@ -23077,6 +23088,12 @@ export type MeetingSurveyUpdateBody =
 						 */
 						questions?:
 							| {
+									/**
+									 * @description The question ID returned by [Get a meeting survey](/docs/api-reference/zoom-api/methods#operation/meetingSurveyGet). Include this value to retain the existing question ID when updating a survey. If omitted or empty, an ID is generated automatically. Non-empty IDs must be unique within the request.
+									 * @maxLength 64
+									 * @example question_2b6e4d80
+									 */
+									question_id?: string | undefined;
 									/**
 									 * @description The survey question, up to 420 characters.
 									 * @example How useful was this meeting?
@@ -34623,6 +34640,11 @@ export type WebinarSurveyGetStatus200 = {
 	custom_survey?:
 		| {
 				/**
+				 * @description The custom survey's ID.
+				 * @example survey_7f3c2a91
+				 */
+				readonly survey_id?: string | undefined;
+				/**
 				 * @description The survey's title, up to 64 characters.
 				 * @maxLength 64
 				 * @example Learn something new
@@ -34667,6 +34689,12 @@ export type WebinarSurveyGetStatus200 = {
 				 */
 				questions?:
 					| {
+							/**
+							 * @description The question's ID.
+							 * @maxLength 64
+							 * @example question_2b6e4d80
+							 */
+							question_id?: string | undefined;
 							/**
 							 * @description The survey question, up to 420 characters.
 							 * @example How useful was this webinar?
@@ -34976,6 +35004,12 @@ export type WebinarSurveyUpdateBody =
 						 */
 						questions?:
 							| {
+									/**
+									 * @description The question ID returned by the Get a webinar survey API. Include it to retain the existing question ID when updating a survey. If omitted or empty, an ID is generated automatically. Non-empty IDs must be unique within the request.
+									 * @maxLength 64
+									 * @example question_2b6e4d80
+									 */
+									question_id?: string | undefined;
 									/**
 									 * @description The survey question, up to 420 characters.
 									 * @example How useful was this webinar?
