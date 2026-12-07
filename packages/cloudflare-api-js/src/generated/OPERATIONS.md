@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3976 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3990 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -385,6 +385,19 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3976 operatio
 | `client.api.radarCertificateTransparency.radarGetCtTimeseriesGroup` | `GET /radar/ct/timeseries_groups/{dimension}` | Get time series of certificate distribution by dimension |
 | `client.api.radarCertificateTransparency.radarGetCertificateAuthorityDetails` | `GET /radar/ct/authorities/{caSlug}` | Get certificate authority details |
 | `client.api.radarCertificateTransparency.radarGetCertificateLogDetails` | `GET /radar/ct/logs/{logSlug}` | Get certificate log details |
+
+## radarCves
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.radarCves.radarGetCves` | `GET /radar/cves` | List CVEs |
+| `client.api.radarCves.radarGetCvesSummary` | `GET /radar/cves/summary/{dimension}` | Get CVEs summary |
+| `client.api.radarCves.radarGetCvesTimeseries` | `GET /radar/cves/timeseries` | Get CVEs time series |
+| `client.api.radarCves.radarGetCvesTimeseriesGroups` | `GET /radar/cves/timeseries_groups/{dimension}` | Get CVEs time series grouped by dimension |
+| `client.api.radarCves.radarGetCveCapec` | `GET /radar/cves/capecs/{capecId}` | Get CAPEC attack pattern details |
+| `client.api.radarCves.radarGetCveCwe` | `GET /radar/cves/cwes/{cweId}` | Get CWE details |
+| `client.api.radarCves.radarGetCve` | `GET /radar/cves/{cveId}` | Get CVE details |
+| `client.api.radarCves.radarGetCveEpss` | `GET /radar/cves/{cveId}/epss` | Get CVE EPSS history |
 
 ## radarDatasets
 
@@ -3727,6 +3740,17 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3976 operatio
 | `client.api.zeroTrustGatewayPacFiles.zeroTrustGatewayPacfilesDelete` | `DELETE /accounts/{accountId}/gateway/pacfiles/{pacfileId}` | Delete a PAC file |
 | `client.api.zeroTrustGatewayPacFiles.zeroTrustGatewayPacfilesDetails` | `GET /accounts/{accountId}/gateway/pacfiles/{pacfileId}` | Get a PAC file |
 | `client.api.zeroTrustGatewayPacFiles.zeroTrustGatewayPacfilesUpdate` | `PUT /accounts/{accountId}/gateway/pacfiles/{pacfileId}` | Update a Zero Trust Gateway PAC file |
+
+## zeroTrustGatewayProfiles
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesListProfiles` | `GET /accounts/{accountId}/gateway/profiles` | List Zero Trust Gateway profiles |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesCreateProfile` | `POST /accounts/{accountId}/gateway/profiles` | Create a Zero Trust Gateway profile |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesDeleteProfile` | `DELETE /accounts/{accountId}/gateway/profiles/{profileId}` | Delete a Zero Trust Gateway profile |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesProfileDetails` | `GET /accounts/{accountId}/gateway/profiles/{profileId}` | Get a Zero Trust Gateway profile |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesUpdateProfile` | `PUT /accounts/{accountId}/gateway/profiles/{profileId}` | Update a Zero Trust Gateway profile |
+| `client.api.zeroTrustGatewayProfiles.zeroTrustGatewayProfilesProfileReferences` | `GET /accounts/{accountId}/gateway/profiles/{profileId}/references` | List Zero Trust Gateway profile references |
 
 ## zeroTrustGatewayProxyEndpoints
 
