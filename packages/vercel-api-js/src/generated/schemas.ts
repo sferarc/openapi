@@ -126201,6 +126201,7 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 							mcp: z.union([z.literal(false), z.literal(true)]).optional(),
 							mcpConfiguration: z.union([z.literal(false), z.literal(true)]).optional(),
 							mcpReadonly: z.union([z.literal(false), z.literal(true)]).optional(),
+							multipleConnectedAccounts: z.union([z.literal(false), z.literal(true)]).optional(),
 							nativeImportResource: z.union([z.literal(false), z.literal(true)]).optional(),
 							provisioning: z.union([z.literal(false), z.literal(true)]).optional(),
 							requiresBrowserInstall: z.union([z.literal(false), z.literal(true)]).optional(),

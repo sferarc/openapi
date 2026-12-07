@@ -139652,6 +139652,7 @@ export type CreateIntegrationStoreDirectStatus200 = {
 							mcp?: (false | true) | undefined;
 							mcpConfiguration?: (false | true) | undefined;
 							mcpReadonly?: (false | true) | undefined;
+							multipleConnectedAccounts?: (false | true) | undefined;
 							nativeImportResource?: (false | true) | undefined;
 							provisioning?: (false | true) | undefined;
 							requiresBrowserInstall?: (false | true) | undefined;
