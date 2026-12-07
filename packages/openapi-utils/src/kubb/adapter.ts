@@ -184,25 +184,28 @@ export function adapterOasWithRawBodies(options: AdapterOasOptions): Adapter {
 				fallback.parse(source, parseOptions),
 			]);
 			const fallbackOperations = new Map(
-				everyMediaType.operations.map((node) => [operationKey(node), node]),
+				everyMediaType.node.operations.map((node) => [operationKey(node), node]),
 			);
 			fallbackOperations.delete(undefined);
 			return {
 				...input,
-				operations: input.operations.map((node) => {
-					const fallback = fallbackOperations.get(operationKey(node));
-					const method = ast.isHttpOperationNode(node) ? node.method : undefined;
-					const responses = node.responses.map((response) =>
-						withFallbackResponse(
-							response,
-							fallback?.responses.find((other) => other.statusCode === response.statusCode),
-							method,
-						),
-					);
-					if (node.requestBody?.content?.length) return { ...node, responses };
-					const requestBody = requestBodyFallback(fallback?.requestBody);
-					return requestBody ? { ...node, responses, requestBody } : { ...node, responses };
-				}),
+				node: {
+					...input.node,
+					operations: input.node.operations.map((node) => {
+						const fallback = fallbackOperations.get(operationKey(node));
+						const method = ast.isHttpOperationNode(node) ? node.method : undefined;
+						const responses = node.responses.map((response) =>
+							withFallbackResponse(
+								response,
+								fallback?.responses.find((other) => other.statusCode === response.statusCode),
+								method,
+							),
+						);
+						if (node.requestBody?.content?.length) return { ...node, responses };
+						const requestBody = requestBodyFallback(fallback?.requestBody);
+						return requestBody ? { ...node, responses, requestBody } : { ...node, responses };
+					}),
+				},
 			};
 		},
 	};
