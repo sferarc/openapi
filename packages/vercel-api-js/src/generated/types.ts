@@ -125254,6 +125254,8 @@ export type UpdateSandboxStatus429 = unknown;
 
 export type UpdateSandboxStatus500 = unknown;
 
+export type UpdateSandboxStatus503 = unknown;
+
 export const updateSandboxRequestRuntimeEnum = {
 	node22: "node22",
 	node24: "node24",
@@ -125794,6 +125796,7 @@ export type UpdateSandboxResponses = {
 	"422": UpdateSandboxStatus422;
 	"429": UpdateSandboxStatus429;
 	"500": UpdateSandboxStatus500;
+	"503": UpdateSandboxStatus503;
 };
 
 /**
@@ -147679,6 +147682,7 @@ export type AggregatePageviewsStatus200 = {
 				environment?: string | undefined;
 				flags?: string | undefined;
 				groupId?: string | undefined;
+				isBot?: string | undefined;
 				osName?: string | undefined;
 				projectId?: string | undefined;
 				projectName?: string | undefined;
@@ -147709,6 +147713,7 @@ export type AggregatePageviewsStatus200 = {
 				environment: string;
 				flags: string;
 				groupId: string;
+				isBot: string;
 				osName: string;
 				projectId: string;
 				projectName: string;
@@ -147901,6 +147906,7 @@ export type AggregateEventsStatus200 = {
 				eventName?: string | undefined;
 				flags?: string | undefined;
 				groupId?: string | undefined;
+				isBot?: string | undefined;
 				osName?: string | undefined;
 				projectId?: string | undefined;
 				projectName?: string | undefined;
@@ -147933,6 +147939,7 @@ export type AggregateEventsStatus200 = {
 				eventName: string;
 				flags: string;
 				groupId: string;
+				isBot: string;
 				osName: string;
 				projectId: string;
 				projectName: string;
@@ -148056,6 +148063,7 @@ export type CountPageviewsStatus200 = {
 				environment: string;
 				flags: string;
 				groupId: string;
+				isBot: string;
 				osName: string;
 				projectId: string;
 				projectName: string;
@@ -148183,6 +148191,7 @@ export type CountEventsStatus200 = {
 				eventName: string;
 				flags: string;
 				groupId: string;
+				isBot: string;
 				osName: string;
 				projectId: string;
 				projectName: string;

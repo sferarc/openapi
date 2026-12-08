@@ -113785,6 +113785,8 @@ export const updateSandboxStatus429Schema = z.unknown();
 
 export const updateSandboxStatus500Schema = z.unknown();
 
+export const updateSandboxStatus503Schema = z.unknown();
+
 export const updateSandboxResponseSchema = updateSandboxStatus200Schema;
 
 export const updateSandboxErrorSchema = z.union([
@@ -113797,6 +113799,7 @@ export const updateSandboxErrorSchema = z.union([
 	updateSandboxStatus422Schema,
 	updateSandboxStatus429Schema,
 	updateSandboxStatus500Schema,
+	updateSandboxStatus503Schema,
 ]);
 
 export const updateSandboxBodySchema = z
@@ -134451,6 +134454,7 @@ export const aggregatePageviewsStatus200Schema = z.object({
 				environment: z.string().optional(),
 				flags: z.string().optional(),
 				groupId: z.string().optional(),
+				isBot: z.string().optional(),
 				osName: z.string().optional(),
 				projectId: z.string().optional(),
 				projectName: z.string().optional(),
@@ -134480,6 +134484,7 @@ export const aggregatePageviewsStatus200Schema = z.object({
 					environment: z.string(),
 					flags: z.string(),
 					groupId: z.string(),
+					isBot: z.string(),
 					osName: z.string(),
 					projectId: z.string(),
 					projectName: z.string(),
@@ -134707,6 +134712,7 @@ export const aggregateEventsStatus200Schema = z.object({
 				eventName: z.string().optional(),
 				flags: z.string().optional(),
 				groupId: z.string().optional(),
+				isBot: z.string().optional(),
 				osName: z.string().optional(),
 				projectId: z.string().optional(),
 				projectName: z.string().optional(),
@@ -134738,6 +134744,7 @@ export const aggregateEventsStatus200Schema = z.object({
 					eventName: z.string(),
 					flags: z.string(),
 					groupId: z.string(),
+					isBot: z.string(),
 					osName: z.string(),
 					projectId: z.string(),
 					projectName: z.string(),
@@ -134908,6 +134915,7 @@ export const countPageviewsStatus200Schema = z.object({
 				environment: z.string(),
 				flags: z.string(),
 				groupId: z.string(),
+				isBot: z.string(),
 				osName: z.string(),
 				projectId: z.string(),
 				projectName: z.string(),
@@ -135055,6 +135063,7 @@ export const countEventsStatus200Schema = z.object({
 				eventName: z.string(),
 				flags: z.string(),
 				groupId: z.string(),
+				isBot: z.string(),
 				osName: z.string(),
 				projectId: z.string(),
 				projectName: z.string(),
