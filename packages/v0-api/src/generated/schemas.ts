@@ -3367,6 +3367,7 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 							"Slack",
 							"Nitrosend",
 							"Datadog",
+							"Amplitude",
 						]),
 					)
 					.optional()
