@@ -7024,9 +7024,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.urlNormalization.deleteUrlNormalization` | `DELETE /zones/{zoneId}/url_normalization` | Delete URL Normalization settings |
-| `client.api.urlNormalization.getUrlNormalization` | `GET /zones/{zoneId}/url_normalization` | Get URL Normalization settings |
-| `client.api.urlNormalization.updateUrlNormalization` | `PUT /zones/{zoneId}/url_normalization` | Update URL Normalization settings |
+| `client.api.urlNormalization.deleteUrlNormalization` | `DELETE /zones/{zoneId}/url_normalization` | Delete URL normalization settings for a zone |
+| `client.api.urlNormalization.getUrlNormalization` | `GET /zones/{zoneId}/url_normalization` | Get URL normalization settings for a zone |
+| `client.api.urlNormalization.updateUrlNormalization` | `PUT /zones/{zoneId}/url_normalization` | Update URL normalization settings for a zone |
 
 ## web3Hostname
 

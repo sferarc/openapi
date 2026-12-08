@@ -164228,7 +164228,7 @@ export async function getZonesZoneIdLogsReceivedFields(
 
 /**
  * @summary Delete Managed Transforms
- * @description Disables all Managed Transforms.
+ * @description Disables all Managed Transforms for a zone.
  * @link /zones/{zoneId}/managed_headers
  */
 export async function deleteManagedTransforms(
@@ -164264,7 +164264,7 @@ export async function deleteManagedTransforms(
 
 /**
  * @summary List Managed Transforms
- * @description Fetches a list of all Managed Transforms.
+ * @description Lists the available Managed Transforms for a zone, including their enabled state, grouped by request and response headers.
  * @link /zones/{zoneId}/managed_headers
  */
 export async function listManagedTransforms(
@@ -164300,7 +164300,7 @@ export async function listManagedTransforms(
 
 /**
  * @summary Update Managed Transforms
- * @description Updates the status of one or more Managed Transforms.
+ * @description Updates the enabled state of one or more Managed Transforms for a zone. Returns the available Managed Transforms and their updated state, grouped by request and response headers.
  * @link /zones/{zoneId}/managed_headers
  */
 export async function updateManagedTransforms(
@@ -175043,8 +175043,8 @@ export async function tokenValidationRulesEdit(
 }
 
 /**
- * @summary Delete URL Normalization settings
- * @description Deletes the URL Normalization settings.
+ * @summary Delete URL normalization settings for a zone
+ * @description Deletes the URL normalization settings for the zone.
  * @link /zones/{zoneId}/url_normalization
  */
 export async function deleteUrlNormalization(
@@ -175079,8 +175079,8 @@ export async function deleteUrlNormalization(
 }
 
 /**
- * @summary Get URL Normalization settings
- * @description Fetches the current URL Normalization settings.
+ * @summary Get URL normalization settings for a zone
+ * @description Returns the URL normalization type and scope configured for the zone.
  * @link /zones/{zoneId}/url_normalization
  */
 export async function getUrlNormalization(
@@ -175115,8 +175115,8 @@ export async function getUrlNormalization(
 }
 
 /**
- * @summary Update URL Normalization settings
- * @description Updates the URL Normalization settings.
+ * @summary Update URL normalization settings for a zone
+ * @description Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare's baseline URL normalization still applies when the scope is none.
  * @link /zones/{zoneId}/url_normalization
  */
 export async function updateUrlNormalization(
