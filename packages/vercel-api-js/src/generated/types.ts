@@ -5728,6 +5728,7 @@ export const userEventPayloadReasonEnum2 = {
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"plan-change": "plan-change",
 	"project-transfer": "project-transfer",
@@ -5968,6 +5969,14 @@ export const userEventPayloadProviderEnum10 = {
 export type UserEventPayloadProviderEnum10Key =
 	(typeof userEventPayloadProviderEnum10)[keyof typeof userEventPayloadProviderEnum10];
 
+export const userEventPayloadModeEnum = {
+	cancel: "cancel",
+	stop: "stop",
+} as const;
+
+export type UserEventPayloadModeEnumKey =
+	(typeof userEventPayloadModeEnum)[keyof typeof userEventPayloadModeEnum];
+
 export const userEventPayloadVisibilityEnum2 = {
 	private: "private",
 	team: "team",
@@ -6095,13 +6104,13 @@ export const userEventPayloadScopeTypeEnum = {
 export type UserEventPayloadScopeTypeEnumKey =
 	(typeof userEventPayloadScopeTypeEnum)[keyof typeof userEventPayloadScopeTypeEnum];
 
-export const userEventPayloadModeEnum = {
+export const userEventPayloadModeEnum2 = {
 	enforce: "enforce",
 	shadow: "shadow",
 } as const;
 
-export type UserEventPayloadModeEnumKey =
-	(typeof userEventPayloadModeEnum)[keyof typeof userEventPayloadModeEnum];
+export type UserEventPayloadModeEnum2Key =
+	(typeof userEventPayloadModeEnum2)[keyof typeof userEventPayloadModeEnum2];
 
 export const userEventPayloadFailureModeEnum = {
 	closed: "closed",
@@ -6111,13 +6120,13 @@ export const userEventPayloadFailureModeEnum = {
 export type UserEventPayloadFailureModeEnumKey =
 	(typeof userEventPayloadFailureModeEnum)[keyof typeof userEventPayloadFailureModeEnum];
 
-export const userEventPayloadModeEnum2 = {
+export const userEventPayloadModeEnum3 = {
 	enforce: "enforce",
 	shadow: "shadow",
 } as const;
 
-export type UserEventPayloadModeEnum2Key =
-	(typeof userEventPayloadModeEnum2)[keyof typeof userEventPayloadModeEnum2];
+export type UserEventPayloadModeEnum3Key =
+	(typeof userEventPayloadModeEnum3)[keyof typeof userEventPayloadModeEnum3];
 
 export const userEventPayloadChangedFieldsEnum = {
 	description: "description",
@@ -6878,14 +6887,14 @@ export const userEventPayloadSsoProtectionDeploymentTypeEnum2 = {
 export type UserEventPayloadSsoProtectionDeploymentTypeEnum2Key =
 	(typeof userEventPayloadSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadSsoProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadModeEnum4 = {
+export const userEventPayloadModeEnum5 = {
 	all: "all",
 	"email-domain": "email-domain",
 	none: "none",
 } as const;
 
-export type UserEventPayloadModeEnum4Key =
-	(typeof userEventPayloadModeEnum4)[keyof typeof userEventPayloadModeEnum4];
+export type UserEventPayloadModeEnum5Key =
+	(typeof userEventPayloadModeEnum5)[keyof typeof userEventPayloadModeEnum5];
 
 export const userEventPayloadPreviousModeEnum2 = {
 	all: "all",
@@ -7016,13 +7025,13 @@ export const userEventPayloadPreviousDsyncModeEnum = {
 export type UserEventPayloadPreviousDsyncModeEnumKey =
 	(typeof userEventPayloadPreviousDsyncModeEnum)[keyof typeof userEventPayloadPreviousDsyncModeEnum];
 
-export const userEventPayloadModeEnum5 = {
+export const userEventPayloadModeEnum6 = {
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadModeEnum5Key =
-	(typeof userEventPayloadModeEnum5)[keyof typeof userEventPayloadModeEnum5];
+export type UserEventPayloadModeEnum6Key =
+	(typeof userEventPayloadModeEnum6)[keyof typeof userEventPayloadModeEnum6];
 
 export const userEventPayloadPreviousModeEnum3 = {
 	organization: "organization",
@@ -8776,6 +8785,7 @@ export const userEventTypeEnum = {
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
 	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
+	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
@@ -12844,6 +12854,13 @@ export type UserEvent = {
 						repository: string;
 				  }
 				| {
+						attempt: number;
+						invocationId: string;
+						mode: UserEventPayloadModeEnumKey;
+						organizationId: string;
+						repository: string;
+				  }
+				| {
 						analysisId: string;
 						commitSha: string;
 						organizationId: string;
@@ -13220,14 +13237,14 @@ export type UserEvent = {
 				  }
 				| {
 						enabled: false | true;
-						mode: UserEventPayloadModeEnumKey;
+						mode: UserEventPayloadModeEnum2Key;
 				  }
 				| {
 						endpointOrigin: string;
 				  }
 				| {
 						failureMode?: UserEventPayloadFailureModeEnumKey | undefined;
-						mode?: UserEventPayloadModeEnum2Key | undefined;
+						mode?: UserEventPayloadModeEnum3Key | undefined;
 						rolloutPercent?: number | undefined;
 						timeoutMs?: number | undefined;
 				  }
@@ -13949,7 +13966,7 @@ export type UserEvent = {
 						scope: "organization";
 				  }
 				| {
-						mode: UserEventPayloadModeEnum4Key;
+						mode: UserEventPayloadModeEnum5Key;
 						previousMode: UserEventPayloadPreviousModeEnum2Key;
 				  }
 				| {
@@ -14233,7 +14250,7 @@ export type UserEvent = {
 						previousEnabled: false | true;
 				  }
 				| {
-						mode: UserEventPayloadModeEnum5Key;
+						mode: UserEventPayloadModeEnum6Key;
 						organizationId: string;
 						previousMode: UserEventPayloadPreviousModeEnum3Key;
 						teamId: string;
@@ -17361,6 +17378,7 @@ export const listEventTypeNameEnum = {
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
 	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
+	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
@@ -18253,6 +18271,7 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-ci-repository-settings-updated": "vercel-ci-repository-settings-updated",
 	"vercel-ci-resumed": "vercel-ci-resumed",
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
+	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
@@ -20063,7 +20082,10 @@ export const teamDeploymentStorageRolloutCohortEnum = {
 	high: "high",
 	low: "low",
 	medium: "medium",
+	medium_no_billing_history: "medium_no_billing_history",
 	medium_plus: "medium_plus",
+	medium_under_50g: "medium_under_50g",
+	medium_under_5_percent: "medium_under_5_percent",
 	metered_opt_in: "metered_opt_in",
 } as const;
 
@@ -21356,6 +21378,10 @@ export type AuthToken = {
 						origin?: AuthTokenScopesOriginEnumKey | undefined;
 						sudo?:
 							| {
+									/**
+									 * @description The address an `email-otp` sudo code was sent to.
+									 */
+									email?: string | undefined;
 									expiresAt: number;
 									/**
 									 * @description Possible step-up auth origins
@@ -34213,6 +34239,8 @@ export type GetConnectorTokenStatus429 = unknown;
 
 export type GetConnectorTokenStatus500 = unknown;
 
+export type GetConnectorTokenStatus504 = unknown;
+
 export type GetConnectorTokenBody =
 	| {
 			subject?:
@@ -34284,6 +34312,7 @@ export type GetConnectorTokenResponses = {
 	"422": GetConnectorTokenStatus422;
 	"429": GetConnectorTokenStatus429;
 	"500": GetConnectorTokenStatus500;
+	"504": GetConnectorTokenStatus504;
 };
 
 /**
@@ -70535,6 +70564,14 @@ export type ListKmsIssuersStatus200 = {
 					updatedAt: string;
 			  }
 		)[];
+		rotationPolicy?:
+			| {
+					activationDelayHours: number;
+					intervalHours: number;
+					nextRotationAt: string;
+					revokePreviousAfterHours: number;
+			  }
+			| undefined;
 		signingKeys: {
 			activateAt?: string | undefined;
 			/**
@@ -70729,6 +70766,14 @@ export type CreateKmsIssuerStatus201 = {
 				updatedAt: string;
 		  }
 	)[];
+	rotationPolicy?:
+		| {
+				activationDelayHours: number;
+				intervalHours: number;
+				nextRotationAt: string;
+				revokePreviousAfterHours: number;
+		  }
+		| undefined;
 	signingKeys: {
 		activateAt?: string | undefined;
 		/**
@@ -71308,6 +71353,14 @@ export type RevokeKmsSigningKeyStatus200 = {
 				updatedAt: string;
 		  }
 	)[];
+	rotationPolicy?:
+		| {
+				activationDelayHours: number;
+				intervalHours: number;
+				nextRotationAt: string;
+				revokePreviousAfterHours: number;
+		  }
+		| undefined;
 	signingKeys: {
 		activateAt?: string | undefined;
 		/**
@@ -71507,6 +71560,14 @@ export type GetKmsIssuerStatus200 = {
 				updatedAt: string;
 		  }
 	)[];
+	rotationPolicy?:
+		| {
+				activationDelayHours: number;
+				intervalHours: number;
+				nextRotationAt: string;
+				revokePreviousAfterHours: number;
+		  }
+		| undefined;
 	signingKeys: {
 		activateAt?: string | undefined;
 		/**
@@ -71703,6 +71764,14 @@ export type UpdateKmsIssuerStatus200 = {
 				updatedAt: string;
 		  }
 	)[];
+	rotationPolicy?:
+		| {
+				activationDelayHours: number;
+				intervalHours: number;
+				nextRotationAt: string;
+				revokePreviousAfterHours: number;
+		  }
+		| undefined;
 	signingKeys: {
 		activateAt?: string | undefined;
 		/**
@@ -71761,6 +71830,8 @@ export type UpdateKmsIssuerStatus403 = unknown;
 
 export type UpdateKmsIssuerStatus404 = unknown;
 
+export type UpdateKmsIssuerStatus409 = unknown;
+
 export type UpdateKmsIssuerStatus410 = unknown;
 
 export type UpdateKmsIssuerBody =
@@ -71793,6 +71864,7 @@ export type UpdateKmsIssuerResponses = {
 	"401": UpdateKmsIssuerStatus401;
 	"403": UpdateKmsIssuerStatus403;
 	"404": UpdateKmsIssuerStatus404;
+	"409": UpdateKmsIssuerStatus409;
 	"410": UpdateKmsIssuerStatus410;
 };
 
@@ -72860,6 +72932,7 @@ export const getMicrofrontendsInGroupStatus200ProjectsDefaultResourceConfigBuild
 		"high-peak-disk": "high-peak-disk",
 		"high-peak-memory": "high-peak-memory",
 		"long-build-duration": "long-build-duration",
+		"low-utilization": "low-utilization",
 		"oom-failure": "oom-failure",
 		"short-build-duration": "short-build-duration",
 		"sustained-high-cpu": "sustained-high-cpu",
@@ -73217,6 +73290,7 @@ export const getMicrofrontendsInGroupStatus200ProjectsResourceConfigBuildMachine
 		"high-peak-disk": "high-peak-disk",
 		"high-peak-memory": "high-peak-memory",
 		"long-build-duration": "long-build-duration",
+		"low-utilization": "low-utilization",
 		"oom-failure": "oom-failure",
 		"short-build-duration": "short-build-duration",
 		"sustained-high-cpu": "sustained-high-cpu",
@@ -76023,6 +76097,12 @@ export type GetMicrofrontendsInGroupStatus200 = {
 								createdBy: string;
 								integrationId: string;
 								scope: "integration-automation-bypass";
+						  }
+						| {
+								appId: string;
+								createdAt: number;
+								createdBy: string;
+								scope: "app-automation-bypass";
 						  }
 						| {
 								createdAt: number;
@@ -81861,6 +81941,7 @@ export const getProjectsStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -82503,6 +82584,7 @@ export const getProjectsStatus200ProjectsResourceConfigBuildMachineElasticReason
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -82957,6 +83039,7 @@ export const getProjectsStatus200ProjectsDefaultResourceConfigBuildMachineElasti
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -83343,6 +83426,7 @@ export const getProjectsStatus200ProjectsResourceConfigBuildMachineElasticReason
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -89039,6 +89123,12 @@ export type GetProjectsStatus200 =
 												scope: "integration-automation-bypass";
 										  }
 										| {
+												appId: string;
+												createdAt: number;
+												createdBy: string;
+												scope: "app-automation-bypass";
+										  }
+										| {
 												createdAt: number;
 												createdBy: string;
 												/**
@@ -89967,6 +90057,7 @@ export const createProjectStatus200DefaultResourceConfigBuildMachineElasticReaso
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -90353,6 +90444,7 @@ export const createProjectStatus200ResourceConfigBuildMachineElasticReasonEnum =
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -93253,6 +93345,12 @@ export type CreateProjectStatus200 = {
 							scope: "integration-automation-bypass";
 					  }
 					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
+					  }
+					| {
 							createdAt: number;
 							createdBy: string;
 							/**
@@ -94128,6 +94226,7 @@ export const createProjectRequestResourceConfigBuildMachineElasticReasonEnum = {
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -94717,6 +94816,7 @@ export const getProjectStatus200DefaultResourceConfigBuildMachineElasticReasonEn
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -95102,6 +95202,7 @@ export const getProjectStatus200ResourceConfigBuildMachineElasticReasonEnum = {
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -98014,6 +98115,12 @@ export type GetProjectStatus200 = {
 							scope: "integration-automation-bypass";
 					  }
 					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
+					  }
+					| {
 							createdAt: number;
 							createdBy: string;
 							/**
@@ -98829,6 +98936,7 @@ export const updateProjectStatus200DefaultResourceConfigBuildMachineElasticReaso
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -99206,6 +99314,7 @@ export const updateProjectStatus200ResourceConfigBuildMachineElasticReasonEnum =
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -102104,6 +102213,12 @@ export type UpdateProjectStatus200 = {
 							scope: "integration-automation-bypass";
 					  }
 					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
+					  }
+					| {
 							createdAt: number;
 							createdBy: string;
 							/**
@@ -102883,6 +102998,7 @@ export const updateProjectRequestResourceConfigBuildMachineElasticReasonEnum = {
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -103893,6 +104009,7 @@ export const uploadProjectAvatarStatus200DefaultResourceConfigBuildMachineElasti
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -104279,6 +104396,7 @@ export const uploadProjectAvatarStatus200ResourceConfigBuildMachineElasticReason
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -107189,6 +107307,12 @@ export type UploadProjectAvatarStatus200 = {
 							scope: "integration-automation-bypass";
 					  }
 					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
+					  }
+					| {
 							createdAt: number;
 							createdBy: string;
 							/**
@@ -108021,6 +108145,7 @@ export const deleteProjectAvatarStatus200DefaultResourceConfigBuildMachineElasti
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -108407,6 +108532,7 @@ export const deleteProjectAvatarStatus200ResourceConfigBuildMachineElasticReason
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -111315,6 +111441,12 @@ export type DeleteProjectAvatarStatus200 = {
 							createdBy: string;
 							integrationId: string;
 							scope: "integration-automation-bypass";
+					  }
+					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
 					  }
 					| {
 							createdAt: number;
@@ -118560,6 +118692,12 @@ export type UpdateProjectProtectionBypassStatus200 = {
 							scope: "integration-automation-bypass";
 					  }
 					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
+					  }
+					| {
 							createdAt: number;
 							createdBy: string;
 							/**
@@ -118955,6 +119093,7 @@ export const updateMicrofrontendsStatus200DefaultResourceConfigBuildMachineElast
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -119342,6 +119481,7 @@ export const updateMicrofrontendsStatus200ResourceConfigBuildMachineElasticReaso
 	"high-peak-disk": "high-peak-disk",
 	"high-peak-memory": "high-peak-memory",
 	"long-build-duration": "long-build-duration",
+	"low-utilization": "low-utilization",
 	"oom-failure": "oom-failure",
 	"short-build-duration": "short-build-duration",
 	"sustained-high-cpu": "sustained-high-cpu",
@@ -122250,6 +122390,12 @@ export type UpdateMicrofrontendsStatus200 = {
 							createdBy: string;
 							integrationId: string;
 							scope: "integration-automation-bypass";
+					  }
+					| {
+							appId: string;
+							createdAt: number;
+							createdBy: string;
+							scope: "app-automation-bypass";
 					  }
 					| {
 							createdAt: number;

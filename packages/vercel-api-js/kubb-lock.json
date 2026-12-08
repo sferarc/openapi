@@ -1,21 +1,27 @@
 {
 	"lockfileVersion": 1,
+	"inputs": {
+		"src/generated": {
+			"hash": "f23c584194bd9a8ab894fe2c9dfae9aba9d054828c09c6b96f5c1d53316e6059",
+			"sources": []
+		}
+	},
 	"files": {
 		"src/generated/OPERATIONS.md": {
 			"source": "e1c97f77a27b6846cad200333727b5dd0a0f2dfe927da7c4a358da08b35a9e58",
 			"output": "562fda21fb8863b013b9edc36dcb18c3d6db10754a5d717e280d35edc35ec2f2"
 		},
 		"src/generated/components.ts": {
-			"source": "c366dba92035550c3f40c8fcd64033c8fd61a20fb98ac166a9c2c699805f497e",
-			"output": "5290b1dc80fd326f77389a24a0c2e859ada2048789d14277c4739c2619d5eab4"
+			"source": "d8e1dd8e56e93590f2daf73558a02773757db5e80c9d78618701c7c27d858343",
+			"output": "4662b212e30f57d4ba26894351920cc1e30efa089fbb676aa22b385740e704f5"
 		},
 		"src/generated/schemas.ts": {
-			"source": "67c44b4b83439efbbee38a8bcd2eeece4cf7c5184f77e2756fc63d1db6c4b32e",
-			"output": "9c60deb2c2531e881c6ab5149efb845975f075239b5256a2304a6e8e2c14ad66"
+			"source": "88e9120b22e43322dbca69f4171517c92b1583c862f10edbd38ea165e292109f",
+			"output": "b382ac9b7f752457978334b2425e430d767c49acadd5973c9f3d141982f0a7bc"
 		},
 		"src/generated/types.ts": {
-			"source": "780b546feae4580704df4c5690da1725d2c785ed1a420be22644c13f8311206a",
-			"output": "c6c9d0a853d0fb3a9647c4bcbca85871cc8aad49c2c912b3338378a1b900175c"
+			"source": "bb16a7574d40aa7e48f2e48ab106981c9cdbba8268c601f7dbd6025655473e05",
+			"output": "69347b6d387f88d0e49916025243fb957f27081c757c22b2fa16fd3cb902abc6"
 		}
 	}
 }
