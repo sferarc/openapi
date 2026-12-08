@@ -56191,7 +56191,8 @@ export type ListsName = string
 export type ListsNumItems = number
 
 /**
- * @description The number of [filters](/api/resources/filters/) referencing the list.
+ * @description Deprecated. Always returns 0. This field does not count Rulesets references.
+ * @deprecated
  */
 export type ListsNumReferencingFilters = number
 
@@ -56237,8 +56238,9 @@ export type ListsList = {
    */
   readonly num_items: ListsNumItems;
   /**
-   * @description The number of [filters](/api/resources/filters/) referencing the list.
-   * @example 2
+   * @description Deprecated. Always returns 0. This field does not count Rulesets references.
+   * @deprecated
+   * @example 0
    */
   readonly num_referencing_filters: ListsNumReferencingFilters;
 }
@@ -392301,6 +392303,7 @@ export type SharedQueryPostRequestParametersOrderByOrderEnumKey = (typeof shared
 
 export const sharedQueryPostRequestViewEnum = {
   traces: 'traces',
+  'trace-summaries': 'trace-summaries',
   events: 'events',
   calculations: 'calculations',
   invocations: 'invocations',
@@ -392520,7 +392523,7 @@ export type SharedQueryPostBody = {
     to: number;
   };
   /**
-   * @description Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace summaries. 'agents': agent-specific trace summaries.
+   * @description Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace list (and optionally summaries when chart is true). 'trace-summaries': slowest distributed trace summaries for the scatter chart. 'agents': agent-specific trace summaries.
    * @default 'calculations'
    */
   view?: SharedQueryPostRequestViewEnumKey | undefined;
@@ -393259,6 +393262,7 @@ export type TelemetryQueryRequestParametersOrderByOrderEnumKey = (typeof telemet
 
 export const telemetryQueryRequestViewEnum = {
   traces: 'traces',
+  'trace-summaries': 'trace-summaries',
   events: 'events',
   calculations: 'calculations',
   invocations: 'invocations',
@@ -393478,7 +393482,7 @@ export type TelemetryQueryBody = {
     to: number;
   };
   /**
-   * @description Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace summaries. 'agents': agent-specific trace summaries.
+   * @description Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace list (and optionally summaries when chart is true). 'trace-summaries': slowest distributed trace summaries for the scatter chart. 'agents': agent-specific trace summaries.
    * @default 'calculations'
    */
   view?: TelemetryQueryRequestViewEnumKey | undefined;
