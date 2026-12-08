@@ -4465,6 +4465,7 @@ import type {
 	UpdateSandboxStatus422,
 	UpdateSandboxStatus429,
 	UpdateSandboxStatus500,
+	UpdateSandboxStatus503,
 	UpdateSessionNetworkPolicyBody,
 	UpdateSessionNetworkPolicyPath,
 	UpdateSessionNetworkPolicyQuery,
@@ -21632,6 +21633,7 @@ export async function updateSandbox(
 			| UpdateSandboxStatus422
 			| UpdateSandboxStatus429
 			| UpdateSandboxStatus500
+			| UpdateSandboxStatus503
 		>,
 		UpdateSandboxBody,
 		Record<string, string>,
