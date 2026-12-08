@@ -6506,7 +6506,6 @@ import type {
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsResponse,
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserBody,
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserPath,
-	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserQuery,
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserResponse,
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserStatus400,
 	GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsStatus400,
@@ -11483,6 +11482,7 @@ import type {
 	R2CreateBucketResponse,
 	R2CreateBucketStatus400,
 	R2CreateTempAccessCredentialsBody,
+	R2CreateTempAccessCredentialsHeaders,
 	R2CreateTempAccessCredentialsPath,
 	R2CreateTempAccessCredentialsResponse,
 	R2CreateTempAccessCredentialsStatus400,
@@ -12583,6 +12583,12 @@ import type {
 	RadarGetVerifiedBotsTopCategoriesByHttpRequestsQuery,
 	RadarGetVerifiedBotsTopCategoriesByHttpRequestsResponse,
 	RadarGetVerifiedBotsTopCategoriesByHttpRequestsStatus404,
+	RadarGetZeroWireBriefingPath,
+	RadarGetZeroWireBriefingResponse,
+	RadarGetZeroWireBriefingStatus404,
+	RadarGetZeroWireBriefingsQuery,
+	RadarGetZeroWireBriefingsResponse,
+	RadarGetZeroWireBriefingsStatus400,
 	RadarPostReportsDatasetDownloadUrlBody,
 	RadarPostReportsDatasetDownloadUrlQuery,
 	RadarPostReportsDatasetDownloadUrlResponse,
@@ -13172,6 +13178,14 @@ import type {
 	SecretsStoreSecretsListQuery,
 	SecretsStoreSecretsListResponse,
 	SecretsStoreSecretsListStatus400,
+	SetResourceLibraryApplicationTagsBody,
+	SetResourceLibraryApplicationTagsPath,
+	SetResourceLibraryApplicationTagsResponse,
+	SetResourceLibraryApplicationTagsStatus400,
+	SetResourceLibraryApplicationTagsStatus403,
+	SetResourceLibraryApplicationTagsStatus404,
+	SetResourceLibraryApplicationTagsStatus422,
+	SetResourceLibraryApplicationTagsStatus502,
 	ShareCreateBody,
 	ShareCreatePath,
 	ShareCreateResponse,
@@ -15280,6 +15294,22 @@ import type {
 	WorkersAiListPublicFinetunesQuery,
 	WorkersAiListPublicFinetunesResponse,
 	WorkersAiListPublicFinetunesStatus400,
+	WorkersAiPostAnthropicMessagesBody,
+	WorkersAiPostAnthropicMessagesPath,
+	WorkersAiPostAnthropicMessagesResponse,
+	WorkersAiPostAnthropicMessagesStatus400,
+	WorkersAiPostOpenaiChatBody,
+	WorkersAiPostOpenaiChatPath,
+	WorkersAiPostOpenaiChatResponse,
+	WorkersAiPostOpenaiChatStatus400,
+	WorkersAiPostOpenaiEmbeddingsBody,
+	WorkersAiPostOpenaiEmbeddingsPath,
+	WorkersAiPostOpenaiEmbeddingsResponse,
+	WorkersAiPostOpenaiEmbeddingsStatus400,
+	WorkersAiPostOpenaiResponseBody,
+	WorkersAiPostOpenaiResponsePath,
+	WorkersAiPostOpenaiResponseResponse,
+	WorkersAiPostOpenaiResponseStatus400,
 	WorkersAiPostRunGenericBody,
 	WorkersAiPostRunGenericPath,
 	WorkersAiPostRunGenericResponse,
@@ -15799,7 +15829,6 @@ import type {
 	ZeroTrustOrganizationReplaceTrustSettingsStatus400,
 	ZeroTrustOrganizationRevokeAllAccessTokensForAUserBody,
 	ZeroTrustOrganizationRevokeAllAccessTokensForAUserPath,
-	ZeroTrustOrganizationRevokeAllAccessTokensForAUserQuery,
 	ZeroTrustOrganizationRevokeAllAccessTokensForAUserResponse,
 	ZeroTrustOrganizationRevokeAllAccessTokensForAUserStatus400,
 	ZeroTrustOrganizationUpdateTrustSettingsBody,
@@ -16580,7 +16609,7 @@ export async function sqlApiQueryPost(
 
 /**
  * @summary List available analytics datasets
- * @description Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Set `include_columns` to include each dataset's column names, descriptions, data types, and hidden flags. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
+ * @description Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
  * The catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.
  * Workers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them.
  * Log Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.
@@ -26263,7 +26292,7 @@ export async function radarGetRobotsTxtTopUserAgentsByDirective(
 
 /**
  * @summary Search for locations, ASes, reports, and more
- * @description Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals and CVEs. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
+ * @description Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals, CVEs and Zero Wire briefings. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
  * @link /radar/search/global
  */
 export async function radarGetSearchGlobal(
@@ -26684,6 +26713,76 @@ export async function radarGetVerifiedBotsTopCategoriesByHttpRequests(
 		method: "GET",
 		url: `/radar/verified_bots/top/categories`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Zero Wire briefings
+ * @description Retrieves Cloudforce One's published Zero Wire vulnerability briefings, latest update first: what each threat is, why it matters and what to do. `totalCount` is how many briefings match the query and filters.
+ * @link /radar/zero_wire/briefings
+ */
+export async function radarGetZeroWireBriefings(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<RadarGetZeroWireBriefingsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		RadarGetZeroWireBriefingsResponse,
+		ErrorWrapper<RadarGetZeroWireBriefingsStatus400>,
+		null,
+		Record<string, string>,
+		Partial<RadarGetZeroWireBriefingsQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/radar/zero_wire/briefings`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a Zero Wire briefing
+ * @description Retrieves a published Zero Wire briefing: its risk, recommended steps, Cloudflare product coverage, dated updates and sources.
+ * @link /radar/zero_wire/briefings/{slug}
+ */
+export async function radarGetZeroWireBriefing(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RadarGetZeroWireBriefingPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.slug == null || String(pathParams.slug) === "") {
+		throw new Error(`Missing required path parameter: slug`);
+	}
+	const data = await request<
+		RadarGetZeroWireBriefingResponse,
+		ErrorWrapper<RadarGetZeroWireBriefingStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RadarGetZeroWireBriefingPath
+	>({
+		method: "GET",
+		url: `/radar/zero_wire/briefings/${encodeURIComponent(String(pathParams.slug))}`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -28409,7 +28508,7 @@ export async function listSubmittedAbuseReportEmails(
 /**
  * @summary Check whether a report can be appealed
  * @description Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse.
- * Report-level appeals are currently available only for DMCA (copyright) reports. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account.
+ * Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account.
  * @link /accounts/{accountId}/abuse-reports/{reportId}/appeals/eligibility
  */
 export async function checkAppealEligibility(
@@ -28544,7 +28643,7 @@ export async function listMitigations(
  * @summary Request review on mitigations
  * @description Request a review of mitigations applied because of an abuse report, or submit a report-level appeal.
  * - To request a review of specific mitigations, send `appeals` with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state.
- * - To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are currently available only for DMCA (copyright) reports.
+ * - To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled.
  * @link /accounts/{accountId}/abuse-reports/{reportId}/mitigations/appeal
  */
 export async function requestReview(
@@ -32353,12 +32452,10 @@ export async function zeroTrustOrganizationRevokeAllAccessTokensForAUser(
 	{
 		pathParams,
 		body,
-		queryParams,
 		config,
 	}: {
 		pathParams: ZeroTrustOrganizationRevokeAllAccessTokensForAUserPath;
 		body: ZeroTrustOrganizationRevokeAllAccessTokensForAUserBody;
-		queryParams?: Partial<ZeroTrustOrganizationRevokeAllAccessTokensForAUserQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -32372,12 +32469,11 @@ export async function zeroTrustOrganizationRevokeAllAccessTokensForAUser(
 		ErrorWrapper<ZeroTrustOrganizationRevokeAllAccessTokensForAUserStatus400>,
 		ZeroTrustOrganizationRevokeAllAccessTokensForAUserBody,
 		Record<string, string>,
-		Partial<ZeroTrustOrganizationRevokeAllAccessTokensForAUserQuery>,
+		Record<string, string>,
 		ZeroTrustOrganizationRevokeAllAccessTokensForAUserPath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/organizations/revoke_user`,
-		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -43224,6 +43320,162 @@ export async function workersAiGetToMarkdownSupported(
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/tomarkdown/supported`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Execute Chat Models Using an OpenAI-Compatible API
+ * @description Creates a chat completion using an OpenAI-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses.
+ * @link /accounts/{accountId}/ai/v1/chat/completions
+ */
+export async function workersAiPostOpenaiChat(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: WorkersAiPostOpenaiChatPath;
+		body?: WorkersAiPostOpenaiChatBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		WorkersAiPostOpenaiChatResponse,
+		ErrorWrapper<WorkersAiPostOpenaiChatStatus400>,
+		WorkersAiPostOpenaiChatBody,
+		Record<string, string>,
+		Record<string, string>,
+		WorkersAiPostOpenaiChatPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/v1/chat/completions`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Execute Embeddings Models Using an OpenAI-Compatible API
+ * @description Generates vector embeddings for the provided input text using an OpenAI-compatible API backed by Workers AI models.
+ * @link /accounts/{accountId}/ai/v1/embeddings
+ */
+export async function workersAiPostOpenaiEmbeddings(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: WorkersAiPostOpenaiEmbeddingsPath;
+		body?: WorkersAiPostOpenaiEmbeddingsBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		WorkersAiPostOpenaiEmbeddingsResponse,
+		ErrorWrapper<WorkersAiPostOpenaiEmbeddingsStatus400>,
+		WorkersAiPostOpenaiEmbeddingsBody,
+		Record<string, string>,
+		Record<string, string>,
+		WorkersAiPostOpenaiEmbeddingsPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/v1/embeddings`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Execute models using an Anthropic Messages-Compatible API
+ * @description Creates a message using an Anthropic Messages-compatible API backed by Workers AI and AI Gateway models. Supports both JSON and Server-Sent Events streaming responses.
+ * @link /accounts/{accountId}/ai/v1/messages
+ */
+export async function workersAiPostAnthropicMessages(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: WorkersAiPostAnthropicMessagesPath;
+		body?: WorkersAiPostAnthropicMessagesBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		WorkersAiPostAnthropicMessagesResponse,
+		ErrorWrapper<WorkersAiPostAnthropicMessagesStatus400>,
+		WorkersAiPostAnthropicMessagesBody,
+		Record<string, string>,
+		Record<string, string>,
+		WorkersAiPostAnthropicMessagesPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/v1/messages`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Generate model responses using an OpenAI-Compatible API
+ * @description Creates a model response using an OpenAI Responses-compatible API backed by Workers AI models. Supports both JSON and Server-Sent Events streaming responses.
+ * @link /accounts/{accountId}/ai/v1/responses
+ */
+export async function workersAiPostOpenaiResponse(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: WorkersAiPostOpenaiResponsePath;
+		body?: WorkersAiPostOpenaiResponseBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		WorkersAiPostOpenaiResponseResponse,
+		ErrorWrapper<WorkersAiPostOpenaiResponseStatus400>,
+		WorkersAiPostOpenaiResponseBody,
+		Record<string, string>,
+		Record<string, string>,
+		WorkersAiPostOpenaiResponsePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/v1/responses`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -115473,7 +115725,7 @@ export async function r2ListCustomDomainsLegacy(
 
 /**
  * @summary Attach Custom Domain To Bucket (Deprecated)
- * @description Registers a new custom domain for an existing R2 bucket. This endpoint does not change whether the domain is enabled; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). A domain that was enabled on this bucket and then removed with the deprecated remove endpoint is enabled again as soon as it is attached.
+ * @description Registers a new custom domain for an existing R2 bucket. This endpoint does not enable the domain; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/).
  * Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed.
  * @deprecated
  * @link /accounts/{accountId}/r2/buckets/{bucketName}/custom_domains
@@ -115525,7 +115777,7 @@ export async function r2AddCustomDomainLegacy(
 
 /**
  * @summary Remove Custom Domain From Bucket (Deprecated)
- * @description Disconnects a custom domain from an R2 bucket and removes its configuration. Unlike the replacement endpoint, it does not reset whether the domain is enabled, so attaching the same domain to this bucket again restores its previous state: a domain that was enabled before removal is enabled again immediately. It succeeds when the account has no such domain, and fails with 409 when the domain is attached to a different bucket.
+ * @description Disconnects a custom domain from an R2 bucket, removes its configuration and disables it. It succeeds when the account has no such domain, fails with 404 when the bucket does not exist, and fails with 409 when the domain is attached to a different bucket.
  * Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed.
  * @deprecated
  * @link /accounts/{accountId}/r2/buckets/{bucketName}/custom_domains/{domain}
@@ -116882,17 +117134,19 @@ export async function r2GetAccountLevelMetrics(
 
 /**
  * @summary Create Temporary Access Credentials
- * @description Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions.
+ * @description Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint.
  * @link /accounts/{accountId}/r2/temp-access-credentials
  */
 export async function r2CreateTempAccessCredentials(
 	{
 		pathParams,
 		body,
+		headers,
 		config,
 	}: {
 		pathParams: R2CreateTempAccessCredentialsPath;
 		body: R2CreateTempAccessCredentialsBody;
+		headers?: Partial<R2CreateTempAccessCredentialsHeaders>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -116905,7 +117159,7 @@ export async function r2CreateTempAccessCredentials(
 		R2CreateTempAccessCredentialsResponse,
 		ErrorWrapper<R2CreateTempAccessCredentialsStatus400>,
 		R2CreateTempAccessCredentialsBody,
-		Record<string, string>,
+		Partial<R2CreateTempAccessCredentialsHeaders>,
 		Record<string, string>,
 		R2CreateTempAccessCredentialsPath
 	>({
@@ -116913,7 +117167,12 @@ export async function r2CreateTempAccessCredentials(
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/r2/temp-access-credentials`,
 		body: body,
 		...requestConfig,
-		headers: { ...requestConfig.headers },
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
 	});
 
 	return data;
@@ -121797,6 +122056,58 @@ export async function getResourceLibraryApplicationReferences(
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/resource-library/applications/${encodeURIComponent(String(pathParams.id))}/references`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Set application tags
+ * @description Replace the account's tags on an application. The request holds the full tag set: keys that are left out are removed, and an empty `tags` object removes every tag. An empty value makes a key-only tag.
+ * Any application available to the account can be tagged, including global applications. Tags belong to the account, so other accounts do not see them.
+ * Tagging an application needs the same permission as editing it. Tag-based rules match tags exactly, by key and value, and are case-sensitive.
+ * When two requests for the same application overlap, the one that finishes last decides the tags, and the other may fail.
+ * @link /accounts/{accountId}/resource-library/applications/{id}/tags
+ */
+export async function setResourceLibraryApplicationTags(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: SetResourceLibraryApplicationTagsPath;
+		body: SetResourceLibraryApplicationTagsBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		SetResourceLibraryApplicationTagsResponse,
+		ErrorWrapper<
+			| SetResourceLibraryApplicationTagsStatus400
+			| SetResourceLibraryApplicationTagsStatus403
+			| SetResourceLibraryApplicationTagsStatus404
+			| SetResourceLibraryApplicationTagsStatus422
+			| SetResourceLibraryApplicationTagsStatus502
+		>,
+		SetResourceLibraryApplicationTagsBody,
+		Record<string, string>,
+		Record<string, string>,
+		SetResourceLibraryApplicationTagsPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/resource-library/applications/${encodeURIComponent(String(pathParams.id))}/tags`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -178304,12 +178615,10 @@ export async function generatedPostAccountOrZoneAccountOrZoneIdAccessOrganizatio
 	{
 		pathParams,
 		body,
-		queryParams,
 		config,
 	}: {
 		pathParams: GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserPath;
 		body: GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserBody;
-		queryParams?: Partial<GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -178327,12 +178636,11 @@ export async function generatedPostAccountOrZoneAccountOrZoneIdAccessOrganizatio
 		ErrorWrapper<GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserStatus400>,
 		GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserBody,
 		Record<string, string>,
-		Partial<GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserQuery>,
+		Record<string, string>,
 		GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserPath
 	>({
 		method: "POST",
 		url: `/${encodeURIComponent(String(pathParams.accountOrZone))}/${encodeURIComponent(String(pathParams.accountOrZoneId))}/access/organizations/revoke_user`,
-		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -183098,6 +183406,8 @@ export const operationsByPath = {
 	"GET /radar/traffic_anomalies/{uuid}": radarGetTrafficAnomalyByUuid,
 	"GET /radar/verified_bots/top/bots": radarGetVerifiedBotsTopByHttpRequests,
 	"GET /radar/verified_bots/top/categories": radarGetVerifiedBotsTopCategoriesByHttpRequests,
+	"GET /radar/zero_wire/briefings": radarGetZeroWireBriefings,
+	"GET /radar/zero_wire/briefings/{slug}": radarGetZeroWireBriefing,
 	"GET /ready": getReady,
 	"GET /signed-url": getSignedUrl,
 	"GET /subscriptions": getK2Subscriptions,
@@ -183691,6 +184001,10 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/ai/tasks/search": workersAiSearchTask,
 	"POST /accounts/{accountId}/ai/tomarkdown": workersAiPostToMarkdown,
 	"GET /accounts/{accountId}/ai/tomarkdown/supported": workersAiGetToMarkdownSupported,
+	"POST /accounts/{accountId}/ai/v1/chat/completions": workersAiPostOpenaiChat,
+	"POST /accounts/{accountId}/ai/v1/embeddings": workersAiPostOpenaiEmbeddings,
+	"POST /accounts/{accountId}/ai/v1/messages": workersAiPostAnthropicMessages,
+	"POST /accounts/{accountId}/ai/v1/responses": workersAiPostOpenaiResponse,
 	"POST /accounts/{accountId}/ai/websearch": workersAiAiGatewayWebSearch,
 	"GET /accounts/{accountId}/alerting/v3/available_alerts": notificationAlertTypesGetAlertTypes,
 	"GET /accounts/{accountId}/alerting/v3/destinations/eligible":
@@ -186313,6 +186627,8 @@ export const operationsByPath = {
 		updateResourceLibraryApplication,
 	"GET /accounts/{accountId}/resource-library/applications/{id}/references":
 		getResourceLibraryApplicationReferences,
+	"PUT /accounts/{accountId}/resource-library/applications/{id}/tags":
+		setResourceLibraryApplicationTags,
 	"GET /accounts/{accountId}/resource-library/categories": getResourceLibraryCategories,
 	"GET /accounts/{accountId}/resource-library/categories/{id}": getResourceLibraryCategoryById,
 	"GET /accounts/{accountId}/roles": accountRolesListRoles,
@@ -188863,6 +189179,10 @@ export const operationsByTag = {
 		radarGetVerifiedBotsTopByHttpRequests,
 		radarGetVerifiedBotsTopCategoriesByHttpRequests,
 	},
+	radarZeroWire: {
+		radarGetZeroWireBriefings,
+		radarGetZeroWireBriefing,
+	},
 	logoMatch: {
 		getSignedUrl,
 		getAccountsAccountIdBrandProtectionLogoMatches,
@@ -189520,6 +189840,14 @@ export const operationsByTag = {
 	},
 	finetuneAsset: {
 		workersAiDownloadFinetuneAsset,
+	},
+	workersAiOpenaiCompatible: {
+		workersAiPostOpenaiChat,
+		workersAiPostOpenaiEmbeddings,
+		workersAiPostOpenaiResponse,
+	},
+	workersAiAnthropicCompatible: {
+		workersAiPostAnthropicMessages,
 	},
 	notificationAlertTypes: {
 		notificationAlertTypesGetAlertTypes,
@@ -190264,6 +190592,7 @@ export const operationsByTag = {
 		getResourceLibraryApplicationById,
 		updateResourceLibraryApplication,
 		getResourceLibraryApplicationReferences,
+		setResourceLibraryApplicationTags,
 	},
 	containerInstances: {
 		listContainerInstances,
@@ -194139,6 +194468,9 @@ export const tagDictionary = {
 			"radarGetVerifiedBotsTopCategoriesByHttpRequests",
 		],
 	},
+	radarZeroWire: {
+		GET: ["radarGetZeroWireBriefings", "radarGetZeroWireBriefing"],
+	},
 	logoMatch: {
 		GET: [
 			"getSignedUrl",
@@ -194873,6 +195205,16 @@ export const tagDictionary = {
 	},
 	finetuneAsset: {
 		GET: ["workersAiDownloadFinetuneAsset"],
+	},
+	workersAiOpenaiCompatible: {
+		POST: [
+			"workersAiPostOpenaiChat",
+			"workersAiPostOpenaiEmbeddings",
+			"workersAiPostOpenaiResponse",
+		],
+	},
+	workersAiAnthropicCompatible: {
+		POST: ["workersAiPostAnthropicMessages"],
 	},
 	notificationAlertTypes: {
 		GET: ["notificationAlertTypesGetAlertTypes"],
@@ -195626,6 +195968,7 @@ export const tagDictionary = {
 		],
 		DELETE: ["deleteApplication", "deleteResourceLibraryApplication"],
 		PATCH: ["modifyApplication", "updateResourceLibraryApplication"],
+		PUT: ["setResourceLibraryApplicationTags"],
 	},
 	containerInstances: {
 		GET: ["listContainerInstances", "listContainerInstancesV2", "getContainerInstance"],

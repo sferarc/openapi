@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3990 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -672,6 +672,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3990 operatio
 | --- | --- | --- |
 | `client.api.radarVerifiedBots.radarGetVerifiedBotsTopByHttpRequests` | `GET /radar/verified_bots/top/bots` | Get top verified bots by HTTP requests |
 | `client.api.radarVerifiedBots.radarGetVerifiedBotsTopCategoriesByHttpRequests` | `GET /radar/verified_bots/top/categories` | Get top verified bot categories by HTTP requests |
+
+## radarZeroWire
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.radarZeroWire.radarGetZeroWireBriefings` | `GET /radar/zero_wire/briefings` | List Zero Wire briefings |
+| `client.api.radarZeroWire.radarGetZeroWireBriefing` | `GET /radar/zero_wire/briefings/{slug}` | Get a Zero Wire briefing |
 
 ## logoMatch
 
@@ -1573,6 +1580,20 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3990 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.finetuneAsset.workersAiDownloadFinetuneAsset` | `GET /accounts/{accountId}/ai/finetunes/{finetuneId}/finetune-assets/{fileName}` | Download a Finetune Asset |
+
+## workersAiOpenaiCompatible
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.workersAiOpenaiCompatible.workersAiPostOpenaiChat` | `POST /accounts/{accountId}/ai/v1/chat/completions` | Execute Chat Models Using an OpenAI-Compatible API |
+| `client.api.workersAiOpenaiCompatible.workersAiPostOpenaiEmbeddings` | `POST /accounts/{accountId}/ai/v1/embeddings` | Execute Embeddings Models Using an OpenAI-Compatible API |
+| `client.api.workersAiOpenaiCompatible.workersAiPostOpenaiResponse` | `POST /accounts/{accountId}/ai/v1/responses` | Generate model responses using an OpenAI-Compatible API |
+
+## workersAiAnthropicCompatible
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.workersAiAnthropicCompatible.workersAiPostAnthropicMessages` | `POST /accounts/{accountId}/ai/v1/messages` | Execute models using an Anthropic Messages-Compatible API |
 
 ## notificationAlertTypes
 
@@ -2569,6 +2590,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3990 operatio
 | `client.api.applications.getResourceLibraryApplicationById` | `GET /accounts/{accountId}/resource-library/applications/{id}` | Get application |
 | `client.api.applications.updateResourceLibraryApplication` | `PATCH /accounts/{accountId}/resource-library/applications/{id}` | Update application |
 | `client.api.applications.getResourceLibraryApplicationReferences` | `GET /accounts/{accountId}/resource-library/applications/{id}/references` | Get application references |
+| `client.api.applications.setResourceLibraryApplicationTags` | `PUT /accounts/{accountId}/resource-library/applications/{id}/tags` | Set application tags |
 
 ## containerInstances
 

@@ -1871,6 +1871,7 @@ export type AbuseReportsAppealReasonKey = (typeof abuseReportsAppealReason)[keyo
 export const abuseReportsAppealType = {
   counter_notice: 'counter_notice',
   content_removed: 'content_removed',
+  misclassified: 'misclassified',
 } as const;
 
 export type AbuseReportsAppealTypeKey = (typeof abuseReportsAppealType)[keyof typeof abuseReportsAppealType]
@@ -2127,7 +2128,7 @@ export type AbuseReportsCloudflareAPIErrorResponse = {
 export type AbuseReportsDBError = string
 
 /**
- * @description Counter-notice details supporting an appeal.
+ * @description Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.
  */
 export type AbuseReportsDMCACounterNotice = {
   city: string;
@@ -2403,7 +2404,7 @@ export type AbuseReportsMitigationAppeal = {
 }
 
 /**
- * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. A "content_removed" appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true.
+ * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports.
  */
 export type AbuseReportsMitigationAppealRequest = ({
   /**
@@ -2412,7 +2413,7 @@ export type AbuseReportsMitigationAppealRequest = ({
   appeals: AbuseReportsMitigationAppeal[];
 } | {
   /**
-   * @description The type of appeal being submitted.
+   * @description The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive").
    * @example counter_notice
    */
   type: AbuseReportsAppealTypeKey;
@@ -2422,16 +2423,16 @@ export type AbuseReportsMitigationAppealRequest = ({
    */
   appeals?: AbuseReportsMitigationAppeal[] | undefined;
   /**
-   * @description Counter-notice details supporting an appeal.
+   * @description Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.
    */
   data?: AbuseReportsDMCACounterNotice | undefined;
   /**
-   * @description Optional explanation for a "content_removed" appeal, such as how the content was removed. Not accepted for other appeal types.
+   * @description Optional explanation for a "content_removed" appeal, such as how the content was removed, or for a "misclassified" appeal, such as why the report is a mistake. Not accepted for "counter_notice".
    * @maxLength 5000
    */
   explanation?: string | undefined;
   /**
-   * @description The type of appeal being submitted.
+   * @description The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive").
    * @example counter_notice
    */
   type?: AbuseReportsAppealTypeKey | undefined;
@@ -14166,6 +14167,23 @@ export type AlexandriaApplicationReferencesResponse = AlexandriaApiResponseCommo
 }
 
 /**
+ * @description Tags as key-value pairs. An empty value makes a key-only tag.
+ */
+export type AlexandriaApplicationTags = {
+  [key: string]: string;
+}
+
+export type AlexandriaApplicationTagsResponse = AlexandriaApiResponseCommon & {
+  result: {
+    /**
+     * @description Tags as key-value pairs. An empty value makes a key-only tag.
+     * @example {"env":"prod","vc":""}
+     */
+    tags: AlexandriaApplicationTags;
+  };
+}
+
+/**
  * @description Returns the list of applications.
  */
 export type AlexandriaApplications = AlexandriaApplicationListItem[]
@@ -14332,6 +14350,14 @@ export type AlexandriaLookupApplicationsRequest = {
   lookup: string;
 }
 
+export type AlexandriaSetApplicationTagsRequest = {
+  /**
+   * @description Tags as key-value pairs. An empty value makes a key-only tag.
+   * @example {"env":"prod","vc":""}
+   */
+  tags: AlexandriaApplicationTags;
+}
+
 /**
  * @description Update the network matchers for the application. The service preserves omitted
  * matcher lists; send an empty array to clear a list. The resulting application must
@@ -14427,6 +14453,14 @@ export type AnalyticsSqlAttribute = {
  * @description Execution statistics. All counters are zero for queries authorized through Worker script grants.
  */
 export type AnalyticsSqlSqlQueryStatistics = {
+  /**
+   * @description Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope.
+   *
+   *
+   * Format: `double`
+   * @minimum 1
+   */
+  abr_multiplier: number;
   /**
    * @description Number of source bytes read while executing the query.
    *
@@ -14560,7 +14594,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   events?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -14570,7 +14604,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   logs?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -14581,7 +14615,7 @@ export type AnalyticsSqlIntrospectionDatasetKind = {
    */
   states?: {
     /**
-     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly.
+     * @description Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.
      *
      */
     sampling: AnalyticsSqlIntrospectionSamplingKey;
@@ -14604,7 +14638,7 @@ export type AnalyticsSqlIntrospectionDataset = {
    */
   category: string;
   /**
-   * @description Present when `include_columns` is true.
+   * @description Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied.
    */
   columns?: AnalyticsSqlIntrospectionColumn[] | undefined;
   /**
@@ -20292,7 +20326,7 @@ export type BrandProtectionApiURLSubmit = {
 }
 
 export type BrapiCrawlJsonValue = (string | null) | (number | null) | (boolean | null) | (BrapiCrawlJsonValue[] | null) | ({
-  [key: string]: unknown;
+  [key: string]: BrapiCrawlJsonValue;
 } | null)
 
 /**
@@ -48357,7 +48391,7 @@ export type FirewallWafActionKey = (typeof firewallWafAction)[keyof typeof firew
  * @description An object that allows you to override the action of specific WAF rules. Each key of this object must be the ID of a WAF rule, and each value must be a valid WAF action. Unless you are disabling a rule, ensure that you also enable the rule group that this WAF rule belongs to. When creating a new URI-based WAF override, you must provide a `groups` object or a `rules` object.
  */
 export type FirewallRules = {
-  [key: string]: unknown;
+  [key: string]: FirewallWafActionKey;
 }
 
 /**
@@ -57500,7 +57534,7 @@ export type LoadBalancingLoadShedding = {
    */
   default_policy?: LoadBalancingLoadSheddingDefaultPolicyEnumKey | undefined;
   /**
-   * @description How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.
+   * @description How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta.
    */
   mode?: 'dynamic' | undefined;
   /**
@@ -64487,6 +64521,13 @@ export type ManagedDefenseVulnerabilityDiscoveryScanRepository = {
   status: ManagedDefenseVulnerabilityDiscoveryScanRepositoryStatusEnumKey;
 }
 
+export const managedDefenseVulnerabilityDiscoveryScanInitiatedByEnum = {
+  customer: 'customer',
+  operator: 'operator',
+} as const;
+
+export type ManagedDefenseVulnerabilityDiscoveryScanInitiatedByEnumKey = (typeof managedDefenseVulnerabilityDiscoveryScanInitiatedByEnum)[keyof typeof managedDefenseVulnerabilityDiscoveryScanInitiatedByEnum]
+
 export const managedDefenseVulnerabilityDiscoveryScanPhaseEnum = {
   provisioning: 'provisioning',
   indexing: 'indexing',
@@ -64521,6 +64562,10 @@ export type ManagedDefenseVulnerabilityDiscoveryScan = {
    */
   id: string;
   /**
+   * @description Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API.
+   */
+  initiated_by: ManagedDefenseVulnerabilityDiscoveryScanInitiatedByEnumKey;
+  /**
    * @maxLength 1024
    */
   message: string | null;
@@ -64537,6 +64582,12 @@ export type ManagedDefenseVulnerabilityDiscoveryScan = {
    * Format: `date-time`
    */
   readonly submitted_at: string;
+  /**
+   * @description ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement.
+   *
+   * Format: `uuid`
+   */
+  superseded_by: string | null;
   /**
    * @description Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
    */
@@ -95287,7 +95338,7 @@ export type StreamRequireSignedURLs = boolean
  * @description Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
  * Format: `date-time`
  */
-export type StreamScheduledDeletion = string
+export type StreamScheduledDeletion = string | null
 
 /**
  * @description The size of the media item in bytes.
@@ -95626,7 +95677,7 @@ export type StreamVideos = {
    * Format: `date-time`
    * @example 2014-01-02T02:20:00Z
    */
-  scheduledDeletion?: StreamScheduledDeletion | undefined;
+  scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
   /**
    * @description The size of the media item in bytes.
    * @example 4190963
@@ -95702,13 +95753,13 @@ export type StreamCopyAudioTrack = {
 /**
  * @description Sets the creator ID asssociated with this live input.
  */
-export type StreamLiveInputDefaultCreator = string
+export type StreamLiveInputDefaultCreator = string | null
 
 /**
  * @description Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion.
  * @minimum 30
  */
-export type StreamLiveInputRecordingDeletion = number
+export type StreamLiveInputRecordingDeletion = number | null
 
 /**
  * @description Indicates whether the live input is enabled and can accept streams.
@@ -95795,13 +95846,13 @@ export type StreamCreateInputRequest = {
   /**
    * @description Sets the creator ID asssociated with this live input.
    */
-  defaultCreator?: StreamLiveInputDefaultCreator | undefined;
+  defaultCreator?: (StreamLiveInputDefaultCreator | null) | undefined;
   /**
    * @description Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion.
    * @minimum 30
    * @example 45
    */
-  deleteRecordingAfterDays?: StreamLiveInputRecordingDeletion | undefined;
+  deleteRecordingAfterDays?: (StreamLiveInputRecordingDeletion | null) | undefined;
   /**
    * @description Indicates whether the live input is enabled and can accept streams.
    * @default true
@@ -95925,7 +95976,7 @@ export type StreamDirectUploadRequest = {
    * Format: `date-time`
    * @example 2014-01-02T02:20:00Z
    */
-  scheduledDeletion?: StreamScheduledDeletion | undefined;
+  scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
   /**
    * @description The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video.  If this value is not set, the default thumbnail image is taken from 0s of the video.
    * @minimum 0
@@ -95945,7 +95996,7 @@ export type StreamDirectUploadResponse = StreamApiResponseSingle & {
      * Format: `date-time`
      * @example 2014-01-02T02:20:00Z
      */
-    scheduledDeletion?: StreamScheduledDeletion | undefined;
+    scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
     /**
      * @description A Cloudflare-generated unique identifier for a media item.
      * @maxLength 32
@@ -96268,7 +96319,7 @@ export type StreamLiveInputObjectWithoutUrl = {
    * @minimum 30
    * @example 45
    */
-  deleteRecordingAfterDays?: StreamLiveInputRecordingDeletion | undefined;
+  deleteRecordingAfterDays?: (StreamLiveInputRecordingDeletion | null) | undefined;
   /**
    * @description Indicates whether the live input is enabled and can accept streams.
    * @default true
@@ -96444,7 +96495,7 @@ export type StreamLiveInput2 = {
    * @minimum 30
    * @example 45
    */
-  deleteRecordingAfterDays?: StreamLiveInputRecordingDeletion | undefined;
+  deleteRecordingAfterDays?: (StreamLiveInputRecordingDeletion | null) | undefined;
   /**
    * @description Indicates whether the live input is enabled and can accept streams.
    * @default true
@@ -96680,13 +96731,13 @@ export type StreamUpdateInputRequest = {
   /**
    * @description Sets the creator ID asssociated with this live input.
    */
-  defaultCreator?: StreamLiveInputDefaultCreator | undefined;
+  defaultCreator?: (StreamLiveInputDefaultCreator | null) | undefined;
   /**
    * @description Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a `null` value to remove an existing scheduled deletion.
    * @minimum 30
    * @example 45
    */
-  deleteRecordingAfterDays?: StreamLiveInputRecordingDeletion | undefined;
+  deleteRecordingAfterDays?: (StreamLiveInputRecordingDeletion | null) | undefined;
   /**
    * @description Indicates whether the live input is enabled and can accept streams.
    * @default true
@@ -96784,7 +96835,7 @@ export type StreamVideoClipStandard = {
    * Format: `date-time`
    * @example 2014-01-02T02:20:00Z
    */
-  scheduledDeletion?: StreamScheduledDeletion | undefined;
+  scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
   /**
    * @description Specifies the start time for the video clip in seconds.
    */
@@ -96872,7 +96923,7 @@ export type StreamVideoCopyRequest = ({
    * Format: `date-time`
    * @example 2014-01-02T02:20:00Z
    */
-  scheduledDeletion?: StreamScheduledDeletion | undefined;
+  scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
   /**
    * @description The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video.  If this value is not set, the default thumbnail image is taken from 0s of the video.
    * @minimum 0
@@ -96959,7 +97010,7 @@ export type StreamVideoUpdate = {
    * Format: `date-time`
    * @example 2014-01-02T02:20:00Z
    */
-  scheduledDeletion?: StreamScheduledDeletion | undefined;
+  scheduledDeletion?: (StreamScheduledDeletion | null) | undefined;
   /**
    * @description The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video.  If this value is not set, the default thumbnail image is taken from 0s of the video.
    * @minimum 0
@@ -110840,11 +110891,11 @@ export type WorkersKvBulkGetResultWithMetadata = {
       /**
        * @description The metadata associated with the key.
        */
-      metadata: unknown;
+      metadata: WorkersKvAny;
       /**
        * @description The value associated with the key.
        */
-      value: unknown;
+      value: WorkersKvAny;
     } | null;
   } | undefined;
 }
@@ -117036,7 +117087,7 @@ export type WorkersSecretPatchRequest = {
    *
    */
   secrets?: {
-    [key: string]: unknown | null;
+    [key: string]: WorkersSecret | null;
   } | undefined;
   /**
    * @description Optional version tags to apply to the new script version.
@@ -127868,8 +127919,8 @@ export type SqlApiIntrospectionQuery = {
    */
   account_tag: string;
   /**
-   * @description Include column metadata for each returned dataset.
-   * @default false
+   * @description Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.
+   *
    */
   include_columns?: boolean | undefined;
   /**
@@ -201875,6 +201926,7 @@ export const radarGetSearchGlobalIncludeEnum = {
   NOTEBOOKS: 'NOTEBOOKS',
   TLDS: 'TLDS',
   VERTICALS: 'VERTICALS',
+  ZERO_WIRE_BRIEFINGS: 'ZERO_WIRE_BRIEFINGS',
 } as const;
 
 export type RadarGetSearchGlobalIncludeEnumKey = (typeof radarGetSearchGlobalIncludeEnum)[keyof typeof radarGetSearchGlobalIncludeEnum]
@@ -201894,6 +201946,7 @@ export const radarGetSearchGlobalExcludeEnum = {
   NOTEBOOKS: 'NOTEBOOKS',
   TLDS: 'TLDS',
   VERTICALS: 'VERTICALS',
+  ZERO_WIRE_BRIEFINGS: 'ZERO_WIRE_BRIEFINGS',
 } as const;
 
 export type RadarGetSearchGlobalExcludeEnumKey = (typeof radarGetSearchGlobalExcludeEnum)[keyof typeof radarGetSearchGlobalExcludeEnum]
@@ -204238,6 +204291,463 @@ export type RadarGetVerifiedBotsTopCategoriesByHttpRequestsResponses = {
  */
 export type RadarGetVerifiedBotsTopCategoriesByHttpRequestsResponse = RadarGetVerifiedBotsTopCategoriesByHttpRequestsStatus200
 
+export const radarGetZeroWireBriefingsMainActionEnum = {
+  PATCH: 'PATCH',
+  ASSESS: 'ASSESS',
+  UPDATE: 'UPDATE',
+  REVIEW: 'REVIEW',
+} as const;
+
+export type RadarGetZeroWireBriefingsMainActionEnumKey = (typeof radarGetZeroWireBriefingsMainActionEnum)[keyof typeof radarGetZeroWireBriefingsMainActionEnum]
+
+export type RadarGetZeroWireBriefingsQuery = {
+  /**
+   * @description Searches briefings' text and tags by meaning and keywords, up to the 50 best matches, before the filters apply. They stay in latest-update order.
+   * @minLength 2
+   * @maxLength 200
+   * @example remote code execution in php
+   */
+  query?: string | undefined;
+  /**
+   * @description Filters briefings by topic tag, by name or slug (`Node.js` or `node-js`). Keeps briefings with any of them.
+   * @example rce
+   */
+  tag?: string[] | undefined;
+  /**
+   * @description Filters briefings covering this CVE.
+   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @example CVE-2026-1234
+   */
+  cve?: string | undefined;
+  /**
+   * @description Filters briefings by the reader's main action.
+   * @example PATCH
+   */
+  mainAction?: RadarGetZeroWireBriefingsMainActionEnumKey[] | undefined;
+  /**
+   * @description Limits the number of briefings returned, up to 100.
+   * @default 20
+   * @example 20
+   */
+  limit?: number | undefined;
+  /**
+   * @description Skips the specified number of objects before fetching the results.
+   * @minimum 0
+   * @example 0
+   */
+  offset?: number | undefined;
+}
+
+export const radarGetZeroWireBriefingsStatus200ResultBriefingsMainActionEnum = {
+  PATCH: 'PATCH',
+  ASSESS: 'ASSESS',
+  UPDATE: 'UPDATE',
+  REVIEW: 'REVIEW',
+} as const;
+
+export type RadarGetZeroWireBriefingsStatus200ResultBriefingsMainActionEnumKey = (typeof radarGetZeroWireBriefingsStatus200ResultBriefingsMainActionEnum)[keyof typeof radarGetZeroWireBriefingsStatus200ResultBriefingsMainActionEnum]
+
+export type RadarGetZeroWireBriefingsStatus200 = {
+  result: {
+    /**
+     * @description A page of briefings, latest update first.
+     */
+    briefings: {
+      /**
+       * @description The CVEs the briefing covers.
+       * @example ["CVE-2026-1234"]
+       */
+      cves: string[];
+      /**
+       * @description The latest update, or `lastReviewed` for a briefing without updates. Briefings are sorted by it, newest first.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      dateModified: string;
+      /**
+       * @description The first update, or `lastReviewed` for a briefing without updates.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      datePublished: string;
+      /**
+       * @description When the evidence was last reviewed.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      lastReviewed: string;
+      /**
+       * @description The reader's main action. Left out when the briefing sets none, or one this API doesn't know yet.
+       */
+      mainAction?: RadarGetZeroWireBriefingsStatus200ResultBriefingsMainActionEnumKey | undefined;
+      /**
+       * @description Whether a Cloudflare product mitigates the threat.
+       */
+      mitigationAvailable: boolean;
+      /**
+       * @description The recommended action; the details have its steps. Plain text; paragraphs are separated by a blank line.
+       */
+      recommendedAction: string;
+      /**
+       * @description Why to act. Plain text; paragraphs are separated by a blank line.
+       */
+      risk: string;
+      /**
+       * @description The briefing's ID, which never changes once published.
+       * @example exampleserver-remote-administration-rce
+       */
+      slug: string;
+      /**
+       * @description The issue and its direct consequence. Plain text; paragraphs are separated by a blank line.
+       */
+      summary: string;
+      /**
+       * @description Topic tags; the CVEs are in `cves`.
+       * @example ["RCE","ExampleServer"]
+       */
+      tags: string[];
+      /**
+       * @description Names the affected product and the issue.
+       * @example ExampleServer remote administration RCE
+       */
+      title: string;
+    }[];
+    /**
+     * @description Briefings matching the query and filters.
+     * @example 14
+     */
+    totalCount: number;
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetZeroWireBriefingsStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type RadarGetZeroWireBriefingsOptions = {
+  body?: never | undefined;
+  path?: never | undefined;
+  query?: RadarGetZeroWireBriefingsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetZeroWireBriefingsResponses = {
+  '200': RadarGetZeroWireBriefingsStatus200;
+  '400': RadarGetZeroWireBriefingsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetZeroWireBriefingsResponse = RadarGetZeroWireBriefingsStatus200
+
+export type RadarGetZeroWireBriefingPath = {
+  /**
+   * @description The briefing's slug.
+   * @maxLength 200
+   * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+   * @example exampleserver-remote-administration-rce
+   */
+  slug: string;
+}
+
+export const radarGetZeroWireBriefingStatus200ResultBriefingMainActionEnum = {
+  PATCH: 'PATCH',
+  ASSESS: 'ASSESS',
+  UPDATE: 'UPDATE',
+  REVIEW: 'REVIEW',
+} as const;
+
+export type RadarGetZeroWireBriefingStatus200ResultBriefingMainActionEnumKey = (typeof radarGetZeroWireBriefingStatus200ResultBriefingMainActionEnum)[keyof typeof radarGetZeroWireBriefingStatus200ResultBriefingMainActionEnum]
+
+export const radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesDefaultActionEnum = {
+  BLOCK: 'BLOCK',
+  LOG: 'LOG',
+} as const;
+
+export type RadarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesDefaultActionEnumKey = (typeof radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesDefaultActionEnum)[keyof typeof radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesDefaultActionEnum]
+
+export const radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesPlansEnum = {
+  FREE: 'FREE',
+  PAID: 'PAID',
+} as const;
+
+export type RadarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesPlansEnumKey = (typeof radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesPlansEnum)[keyof typeof radarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesPlansEnum]
+
+export type RadarGetZeroWireBriefingStatus200 = {
+  result: {
+    /**
+     * @description The briefing.
+     */
+    briefing: {
+      /**
+       * @description The deployments the issue affects. Plain text; paragraphs are separated by a blank line.
+       */
+      affectedDeployments?: string | undefined;
+      /**
+       * @description A related Cloudflare blog post.
+       */
+      blogPost?: {
+        /**
+         * @description What the link opens.
+         * @example Vendor advisory
+         */
+        label: string;
+        /**
+         * @description The URL.
+         * @example https://example.com/advisory
+         */
+        url: string;
+      } | undefined;
+      /**
+       * @description The CVEs the briefing covers.
+       * @example ["CVE-2026-1234"]
+       */
+      cves: string[];
+      /**
+       * @description The latest update, or `lastReviewed` for a briefing without updates. Briefings are sorted by it, newest first.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      dateModified: string;
+      /**
+       * @description The first update, or `lastReviewed` for a briefing without updates.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      datePublished: string;
+      /**
+       * @description The mechanism and affected scope. Plain text; paragraphs are separated by a blank line.
+       */
+      details?: string | undefined;
+      /**
+       * @description When the evidence was last reviewed.
+       *
+       * Format: `date`
+       * @example 2026-12-01
+       */
+      lastReviewed: string;
+      /**
+       * @description The reader's main action. Left out when the briefing sets none, or one this API doesn't know yet.
+       */
+      mainAction?: RadarGetZeroWireBriefingStatus200ResultBriefingMainActionEnumKey | undefined;
+      /**
+       * @description Whether a Cloudflare product mitigates the threat.
+       */
+      mitigationAvailable: boolean;
+      /**
+       * @description Left out when the briefing lists no coverage.
+       */
+      productCoverage?: {
+        callToAction?: {
+          /**
+           * @description What to check. Plain text; paragraphs are separated by a blank line.
+           */
+          description?: string | undefined;
+          /**
+           * @description A link per action, such as a dashboard page.
+           */
+          links: {
+            /**
+             * @description What the link opens.
+             * @example Vendor advisory
+             */
+            label: string;
+            /**
+             * @description The URL.
+             * @example https://example.com/advisory
+             */
+            url: string;
+          }[];
+        } | undefined;
+        /**
+         * @description Mitigations keyed by product; a product without any is left out.
+         */
+        mitigations: {
+          waf?: {
+            rules: {
+              /**
+               * @description The CVEs the rule covers.
+               */
+              cves: string[];
+              /**
+               * @description The rule's default action, when known.
+               */
+              defaultAction?: RadarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesDefaultActionEnumKey | undefined;
+              /**
+               * @description As named in the dashboard.
+               */
+              name: string;
+              /**
+               * @description The plans whose ruleset includes the rule. Empty when unknown.
+               */
+              plans: RadarGetZeroWireBriefingStatus200ResultBriefingProductCoverageMitigationsWafRulesPlansEnumKey[];
+            }[];
+          } | undefined;
+        };
+        /**
+         * @description How Cloudflare products cover the threat. Plain text; paragraphs are separated by a blank line.
+         */
+        text?: string | undefined;
+      } | undefined;
+      recommendedAction: {
+        /**
+         * @description A read-only assessment task for an AI agent. Plain text; paragraphs are separated by a blank line.
+         */
+        assessmentPrompt?: string | undefined;
+        /**
+         * @description The recommended action. Plain text; paragraphs are separated by a blank line.
+         */
+        description: string;
+        /**
+         * @description The procedure, in order.
+         */
+        steps: {
+          /**
+           * @description Sources for the step.
+           */
+          links: {
+            /**
+             * @description What the link opens.
+             * @example Vendor advisory
+             */
+            label: string;
+            /**
+             * @description The URL.
+             * @example https://example.com/advisory
+             */
+            url: string;
+          }[];
+          /**
+           * @description One step. Plain text; paragraphs are separated by a blank line.
+           */
+          text: string;
+        }[];
+      };
+      /**
+       * @description Why to act. Plain text; paragraphs are separated by a blank line.
+       */
+      risk: string;
+      /**
+       * @description Cloudflare's approved statement on its own services. Plain text; paragraphs are separated by a blank line.
+       */
+      serviceStatus?: string | undefined;
+      /**
+       * @description The briefing's ID, which never changes once published.
+       * @example exampleserver-remote-administration-rce
+       */
+      slug: string;
+      /**
+       * @description Advisories, CVE records and research behind the briefing.
+       */
+      sources: {
+        /**
+         * @description What the source shows. Plain text; paragraphs are separated by a blank line.
+         */
+        description?: string | undefined;
+        links: {
+          /**
+           * @description What the link opens.
+           * @example Vendor advisory
+           */
+          label: string;
+          /**
+           * @description The URL.
+           * @example https://example.com/advisory
+           */
+          url: string;
+        }[];
+        title: string;
+      }[];
+      /**
+       * @description The issue and its direct consequence. Plain text; paragraphs are separated by a blank line.
+       */
+      summary: string;
+      /**
+       * @description Topic tags; the CVEs are in `cves`.
+       * @example ["RCE","ExampleServer"]
+       */
+      tags: string[];
+      /**
+       * @description Names the affected product and the issue.
+       * @example ExampleServer remote administration RCE
+       */
+      title: string;
+      /**
+       * @description Meaningful changes, newest first.
+       */
+      updates: {
+        /**
+         * @description When the change happened.
+         *
+         * Format: `date`
+         * @example 2026-12-01
+         */
+        date: string;
+        /**
+         * @description In text order.
+         */
+        links: {
+          /**
+           * @description The exact phrase of the update's `text` the link is on.
+           */
+          text: string;
+          url: string;
+        }[];
+        /**
+         * @description What changed. Plain text; paragraphs are separated by a blank line.
+         */
+        text: string;
+      }[];
+    };
+  };
+  /**
+   * @example true
+   */
+  success: boolean;
+}
+
+export type RadarGetZeroWireBriefingStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type RadarGetZeroWireBriefingOptions = {
+  body?: never | undefined;
+  path: RadarGetZeroWireBriefingPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RadarGetZeroWireBriefingResponses = {
+  '200': RadarGetZeroWireBriefingStatus200;
+  '404': RadarGetZeroWireBriefingStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RadarGetZeroWireBriefingResponse = RadarGetZeroWireBriefingStatus200
+
 export type GetReadyStatus200 = unknown
 
 export type GetReadyStatus400 = BrandProtectionApiError
@@ -205411,7 +205921,7 @@ export type UserSubscriptionCreateUserSubscriptionStatus200 = BillSubsUserSubscr
 
 export type UserSubscriptionCreateUserSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type UserSubscriptionCreateUserSubscriptionBody = BillSubsSubscriptionV2
+export type UserSubscriptionCreateUserSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type UserSubscriptionCreateUserSubscriptionOptions = {
   body: UserSubscriptionCreateUserSubscriptionBody;
@@ -205513,7 +206023,7 @@ export type UserSubscriptionUpdateUserSubscriptionStatus200 = BillSubsUserSubscr
 
 export type UserSubscriptionUpdateUserSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type UserSubscriptionUpdateUserSubscriptionBody = BillSubsSubscriptionV2
+export type UserSubscriptionUpdateUserSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type UserSubscriptionUpdateUserSubscriptionOptions = {
   body: UserSubscriptionUpdateUserSubscriptionBody;
@@ -206106,7 +206616,7 @@ export type AccountsUpdateAccountStatus200 = IamResponseSingleAccount
 
 export type AccountsUpdateAccountStatus400 = IamApiResponseCommonFailure
 
-export type AccountsUpdateAccountBody = IamComponentsSchemasAccountWritable
+export type AccountsUpdateAccountBody = Omit<NonNullable<IamComponentsSchemasAccountWritable>, 'created_on' | 'legacy_flags' | 'type'>
 
 export type AccountsUpdateAccountOptions = {
   body: AccountsUpdateAccountBody;
@@ -206754,7 +207264,7 @@ export type RequestReviewStatus500 = {
 }
 
 /**
- * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. A "content_removed" appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true.
+ * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports.
  */
 export type RequestReviewBody = AbuseReportsMitigationAppealRequest
 
@@ -214313,14 +214823,6 @@ export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserPath = {
   accountId: AccessIdentifier;
 }
 
-export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserQuery = {
-  /**
-   * @description When set to `true`, all devices associated with the user will be revoked.
-   * @example true
-   */
-  devices?: boolean | undefined;
-}
-
 export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserStatus200 = AccessEmptyResponse
 
 export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserStatus400 = AccessApiResponseCommonFailure
@@ -214351,7 +214853,7 @@ export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserBody = {
 export type ZeroTrustOrganizationRevokeAllAccessTokensForAUserOptions = {
   body: ZeroTrustOrganizationRevokeAllAccessTokensForAUserBody;
   path: ZeroTrustOrganizationRevokeAllAccessTokensForAUserPath;
-  query?: ZeroTrustOrganizationRevokeAllAccessTokensForAUserQuery | undefined;
+  query?: never | undefined;
   headers?: never | undefined;
 }
 
@@ -247699,6 +248201,286 @@ export type WorkersAiGetToMarkdownSupportedResponses = {
  */
 export type WorkersAiGetToMarkdownSupportedResponse = WorkersAiGetToMarkdownSupportedStatus200
 
+export type WorkersAiPostOpenaiChatPath = {
+  /**
+   * @description Cloudflare account ID used for this AI model request.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export type WorkersAiPostOpenaiChatStatus200 = {
+  choices: {
+    /**
+     * @example stop
+     */
+    finish_reason: string;
+    index: number;
+    logprobs?: string | undefined;
+    message: {
+      /**
+       * @example response
+       */
+      content: string;
+      /**
+       * @example assistant
+       */
+      role: string;
+    };
+  }[];
+  /**
+   * @example 1714650034
+   */
+  created: number;
+  /**
+   * @example id-1714650034256
+   */
+  id: string;
+  /**
+   * @example @cf/meta/llama-2-7b-chat-int8
+   */
+  model: string;
+  /**
+   * @example chat.completion
+   */
+  object: string;
+}
+
+export type WorkersAiPostOpenaiChatStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type WorkersAiPostOpenaiChatBody = {
+  messages: {
+    content?: ((string | ({
+      text?: string | undefined;
+      type: 'text';
+    } | {
+      image_url: {
+        url: string;
+      };
+      type: 'image_url';
+    } | {
+      type: 'video_url';
+      video_url: {
+        url: string;
+      };
+    })[]) | null) | undefined;
+    role: string;
+  }[];
+  model: string;
+  stream?: boolean | undefined;
+} | undefined
+
+export type WorkersAiPostOpenaiChatOptions = {
+  body?: WorkersAiPostOpenaiChatBody | undefined;
+  path: WorkersAiPostOpenaiChatPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type WorkersAiPostOpenaiChatResponses = {
+  '200': WorkersAiPostOpenaiChatStatus200;
+  '400': WorkersAiPostOpenaiChatStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type WorkersAiPostOpenaiChatResponse = WorkersAiPostOpenaiChatStatus200
+
+export type WorkersAiPostOpenaiEmbeddingsPath = {
+  /**
+   * @description Cloudflare account ID used for this AI model request.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export type WorkersAiPostOpenaiEmbeddingsStatus200 = {
+  data: {
+    embedding: number[];
+    index: number;
+    /**
+     * @example embedding
+     */
+    object: string;
+  }[];
+  /**
+   * @example @cf/baai/bge-base-en-v1.5
+   */
+  model: string;
+  /**
+   * @example list
+   */
+  object: string;
+}
+
+export type WorkersAiPostOpenaiEmbeddingsStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type WorkersAiPostOpenaiEmbeddingsBody = {
+  input: string | string[];
+  model: string;
+} | undefined
+
+export type WorkersAiPostOpenaiEmbeddingsOptions = {
+  body?: WorkersAiPostOpenaiEmbeddingsBody | undefined;
+  path: WorkersAiPostOpenaiEmbeddingsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type WorkersAiPostOpenaiEmbeddingsResponses = {
+  '200': WorkersAiPostOpenaiEmbeddingsStatus200;
+  '400': WorkersAiPostOpenaiEmbeddingsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type WorkersAiPostOpenaiEmbeddingsResponse = WorkersAiPostOpenaiEmbeddingsStatus200
+
+export type WorkersAiPostAnthropicMessagesPath = {
+  /**
+   * @description Cloudflare account ID used for this AI model request.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export type WorkersAiPostAnthropicMessagesStatus200 = {
+  /**
+   * @example msg_1714650034256
+   */
+  id: string;
+  /**
+   * @example anthropic/claude-3-5-sonnet-20241022
+   */
+  model: string;
+  /**
+   * @example assistant
+   */
+  role: string;
+  /**
+   * @example message
+   */
+  type: string;
+}
+
+export type WorkersAiPostAnthropicMessagesStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type WorkersAiPostAnthropicMessagesBody = {
+  max_tokens: number;
+  messages: object[];
+  model: string;
+  stream?: boolean | undefined;
+} | undefined
+
+export type WorkersAiPostAnthropicMessagesOptions = {
+  body?: WorkersAiPostAnthropicMessagesBody | undefined;
+  path: WorkersAiPostAnthropicMessagesPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type WorkersAiPostAnthropicMessagesResponses = {
+  '200': WorkersAiPostAnthropicMessagesStatus200;
+  '400': WorkersAiPostAnthropicMessagesStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type WorkersAiPostAnthropicMessagesResponse = WorkersAiPostAnthropicMessagesStatus200
+
+export type WorkersAiPostOpenaiResponsePath = {
+  /**
+   * @description Cloudflare account ID used for this AI model request.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export type WorkersAiPostOpenaiResponseStatus200 = {
+  /**
+   * @example 1714650034
+   */
+  created: number;
+  /**
+   * @example id-1714650034256
+   */
+  id: string;
+  /**
+   * @example @cf/meta/llama-2-7b-chat-int8
+   */
+  model: string;
+  /**
+   * @example response
+   */
+  object: string;
+}
+
+export type WorkersAiPostOpenaiResponseStatus400 = {
+  errors: {
+    message: string;
+  }[];
+  result: object;
+  /**
+   * @example false
+   */
+  success: boolean;
+}
+
+export type WorkersAiPostOpenaiResponseBody = {
+  input?: (string | object[]) | undefined;
+  model?: string | undefined;
+  previous_response_id?: string | undefined;
+  store?: boolean | undefined;
+  stream?: boolean | undefined;
+} | undefined
+
+export type WorkersAiPostOpenaiResponseOptions = {
+  body?: WorkersAiPostOpenaiResponseBody | undefined;
+  path: WorkersAiPostOpenaiResponsePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type WorkersAiPostOpenaiResponseResponses = {
+  '200': WorkersAiPostOpenaiResponseStatus200;
+  '400': WorkersAiPostOpenaiResponseStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type WorkersAiPostOpenaiResponseResponse = WorkersAiPostOpenaiResponseStatus200
+
 export type WorkersAiAiGatewayWebSearchPath = {
   /**
    * @example 023e105f4ecef8ad9ca31a8372d0c353
@@ -249302,8 +250084,8 @@ export type SqlApiIntrospectionAccountScopedPath = {
 
 export type SqlApiIntrospectionAccountScopedQuery = {
   /**
-   * @description Include column metadata for each returned dataset.
-   * @default false
+   * @description Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.
+   *
    */
   include_columns?: boolean | undefined;
   /**
@@ -313624,7 +314406,7 @@ export type DeviceDexTestCreateDeviceDexTestStatus200 = DigitalExperienceMonitor
 
 export type DeviceDexTestCreateDeviceDexTestStatus400 = DigitalExperienceMonitoringApiResponseCommonFailure
 
-export type DeviceDexTestCreateDeviceDexTestBody = Omit<NonNullable<DigitalExperienceMonitoringDeviceDexTestSchemasHttp>, 'created' | 'updated'>
+export type DeviceDexTestCreateDeviceDexTestBody = Omit<NonNullable<DigitalExperienceMonitoringDeviceDexTestSchemasHttp>, 'created' | 'test_id' | 'updated'>
 
 export type DeviceDexTestCreateDeviceDexTestOptions = {
   body: DeviceDexTestCreateDeviceDexTestBody;
@@ -313734,7 +314516,7 @@ export type DeviceDexTestUpdateDeviceDexTestStatus200 = DigitalExperienceMonitor
 
 export type DeviceDexTestUpdateDeviceDexTestStatus400 = DigitalExperienceMonitoringApiResponseCommonFailure
 
-export type DeviceDexTestUpdateDeviceDexTestBody = Omit<NonNullable<DigitalExperienceMonitoringDeviceDexTestSchemasHttp>, 'created' | 'updated'>
+export type DeviceDexTestUpdateDeviceDexTestBody = Omit<NonNullable<DigitalExperienceMonitoringDeviceDexTestSchemasHttp>, 'created' | 'test_id' | 'updated'>
 
 export type DeviceDexTestUpdateDeviceDexTestOptions = {
   body: DeviceDexTestUpdateDeviceDexTestBody;
@@ -320216,7 +320998,7 @@ export type DnsViewsForAnAccountCreateInternalDnsViewsStatus200 = DnsSettingsDns
 
 export type DnsViewsForAnAccountCreateInternalDnsViewsStatus400 = DnsSettingsDnsViewResponseSingle & DnsSettingsApiResponseCommonFailure
 
-export type DnsViewsForAnAccountCreateInternalDnsViewsBody = DnsSettingsDnsViewPost
+export type DnsViewsForAnAccountCreateInternalDnsViewsBody = Omit<NonNullable<DnsSettingsDnsViewPost>, 'created_time' | 'modified_time'>
 
 export type DnsViewsForAnAccountCreateInternalDnsViewsOptions = {
   body: DnsViewsForAnAccountCreateInternalDnsViewsBody;
@@ -320344,7 +321126,7 @@ export type DnsViewsForAnAccountUpdateInternalDnsViewStatus200 = DnsSettingsDnsV
 
 export type DnsViewsForAnAccountUpdateInternalDnsViewStatus400 = DnsSettingsDnsViewResponseSingle & DnsSettingsApiResponseCommonFailure
 
-export type DnsViewsForAnAccountUpdateInternalDnsViewBody = DnsSettingsDnsViewPatch
+export type DnsViewsForAnAccountUpdateInternalDnsViewBody = Omit<NonNullable<DnsSettingsDnsViewPatch>, 'created_time' | 'modified_time'>
 
 export type DnsViewsForAnAccountUpdateInternalDnsViewOptions = {
   body: DnsViewsForAnAccountUpdateInternalDnsViewBody;
@@ -321532,7 +322314,7 @@ export type EmailSecurityCreateAllowPolicyStatus400 = EmailSecurityApiResponseCo
 /**
  * @description Create an allow policy.
  */
-export type EmailSecurityCreateAllowPolicyBody = EmailSecurityCreateAllowPolicyWritable
+export type EmailSecurityCreateAllowPolicyBody = Omit<NonNullable<EmailSecurityCreateAllowPolicyWritable>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityCreateAllowPolicyOptions = {
   body: EmailSecurityCreateAllowPolicyBody;
@@ -321740,7 +322522,7 @@ export type EmailSecurityUpdateAllowPolicyStatus400 = EmailSecurityApiResponseCo
 /**
  * @description Update an allow policy.
  */
-export type EmailSecurityUpdateAllowPolicyBody = EmailSecurityUpdateAllowPolicyWritable
+export type EmailSecurityUpdateAllowPolicyBody = Omit<NonNullable<EmailSecurityUpdateAllowPolicyWritable>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityUpdateAllowPolicyOptions = {
   body: EmailSecurityUpdateAllowPolicyBody;
@@ -321787,7 +322569,7 @@ export type EmailSecurityReplaceAllowPolicyStatus400 = EmailSecurityApiResponseC
 /**
  * @description Create an allow policy.
  */
-export type EmailSecurityReplaceAllowPolicyBody = EmailSecurityCreateAllowPolicyWritable
+export type EmailSecurityReplaceAllowPolicyBody = Omit<NonNullable<EmailSecurityCreateAllowPolicyWritable>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityReplaceAllowPolicyOptions = {
   body: EmailSecurityReplaceAllowPolicyBody;
@@ -321916,7 +322698,7 @@ export type EmailSecurityCreateBlockedSenderStatus400 = EmailSecurityApiResponse
 /**
  * @description Create a blocked sender pattern.
  */
-export type EmailSecurityCreateBlockedSenderBody = EmailSecurityCreateBlockedSender
+export type EmailSecurityCreateBlockedSenderBody = Omit<NonNullable<EmailSecurityCreateBlockedSender>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityCreateBlockedSenderOptions = {
   body: EmailSecurityCreateBlockedSenderBody;
@@ -322124,7 +322906,7 @@ export type EmailSecurityUpdateBlockedSenderStatus400 = EmailSecurityApiResponse
 /**
  * @description Update a blocked sender pattern.
  */
-export type EmailSecurityUpdateBlockedSenderBody = EmailSecurityUpdateBlockedSender
+export type EmailSecurityUpdateBlockedSenderBody = Omit<NonNullable<EmailSecurityUpdateBlockedSender>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityUpdateBlockedSenderOptions = {
   body: EmailSecurityUpdateBlockedSenderBody;
@@ -322171,7 +322953,7 @@ export type EmailSecurityReplaceBlockedSenderStatus400 = EmailSecurityApiRespons
 /**
  * @description Create a blocked sender pattern.
  */
-export type EmailSecurityReplaceBlockedSenderBody = EmailSecurityCreateBlockedSender
+export type EmailSecurityReplaceBlockedSenderBody = Omit<NonNullable<EmailSecurityCreateBlockedSender>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityReplaceBlockedSenderOptions = {
   body: EmailSecurityReplaceBlockedSenderBody;
@@ -322299,7 +323081,7 @@ export type EmailSecurityCreateContentPolicyStatus400 = EmailSecurityApiResponse
 /**
  * @description Create a content policy.
  */
-export type EmailSecurityCreateContentPolicyBody = EmailSecurityCreateContentPolicy
+export type EmailSecurityCreateContentPolicyBody = Omit<NonNullable<EmailSecurityCreateContentPolicy>, 'created_at' | 'id' | 'modified_at'>
 
 export type EmailSecurityCreateContentPolicyOptions = {
   body: EmailSecurityCreateContentPolicyBody;
@@ -322507,7 +323289,7 @@ export type EmailSecurityUpdateContentPolicyStatus400 = EmailSecurityApiResponse
 /**
  * @description Update a content policy.
  */
-export type EmailSecurityUpdateContentPolicyBody = EmailSecurityUpdateContentPolicy
+export type EmailSecurityUpdateContentPolicyBody = Omit<NonNullable<EmailSecurityUpdateContentPolicy>, 'created_at' | 'id' | 'modified_at'>
 
 export type EmailSecurityUpdateContentPolicyOptions = {
   body: EmailSecurityUpdateContentPolicyBody;
@@ -323085,7 +323867,7 @@ export type EmailSecurityCreateImpersonationRegistryStatus400 = EmailSecurityApi
 /**
  * @description Create an impersonation registry entry.
  */
-export type EmailSecurityCreateImpersonationRegistryBody = EmailSecurityCreateImpersonationRegistry
+export type EmailSecurityCreateImpersonationRegistryBody = Omit<NonNullable<EmailSecurityCreateImpersonationRegistry>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityCreateImpersonationRegistryOptions = {
   body: EmailSecurityCreateImpersonationRegistryBody;
@@ -323213,7 +323995,7 @@ export type EmailSecurityUpdateImpersonationRegistryStatus400 = EmailSecurityApi
 /**
  * @description Update an impersonation registry entry.
  */
-export type EmailSecurityUpdateImpersonationRegistryBody = EmailSecurityUpdateImpersonationRegistry
+export type EmailSecurityUpdateImpersonationRegistryBody = Omit<NonNullable<EmailSecurityUpdateImpersonationRegistry>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityUpdateImpersonationRegistryOptions = {
   body: EmailSecurityUpdateImpersonationRegistryBody;
@@ -323329,7 +324111,7 @@ export type EmailSecurityCreateSendingDomainRestrictionStatus400 = EmailSecurity
 /**
  * @description Create a sending domain restriction.
  */
-export type EmailSecurityCreateSendingDomainRestrictionBody = EmailSecurityCreateSendingDomainRestriction
+export type EmailSecurityCreateSendingDomainRestrictionBody = Omit<NonNullable<EmailSecurityCreateSendingDomainRestriction>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityCreateSendingDomainRestrictionOptions = {
   body: EmailSecurityCreateSendingDomainRestrictionBody;
@@ -323514,7 +324296,7 @@ export type EmailSecurityUpdateSendingDomainRestrictionStatus400 = EmailSecurity
 /**
  * @description Update a sending domain restriction.
  */
-export type EmailSecurityUpdateSendingDomainRestrictionBody = EmailSecurityUpdateSendingDomainRestriction
+export type EmailSecurityUpdateSendingDomainRestrictionBody = Omit<NonNullable<EmailSecurityUpdateSendingDomainRestriction>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityUpdateSendingDomainRestrictionOptions = {
   body: EmailSecurityUpdateSendingDomainRestrictionBody;
@@ -323639,7 +324421,7 @@ export type EmailSecurityCreateTrustedDomainStatus400 = EmailSecurityApiResponse
 /**
  * @description Create a trusted domain.
  */
-export type EmailSecurityCreateTrustedDomainBody = EmailSecurityCreateTrustedDomain
+export type EmailSecurityCreateTrustedDomainBody = Omit<NonNullable<EmailSecurityCreateTrustedDomain>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityCreateTrustedDomainOptions = {
   body: EmailSecurityCreateTrustedDomainBody;
@@ -323847,7 +324629,7 @@ export type EmailSecurityUpdateTrustedDomainStatus400 = EmailSecurityApiResponse
 /**
  * @description Update a trusted domain.
  */
-export type EmailSecurityUpdateTrustedDomainBody = EmailSecurityUpdateTrustedDomain
+export type EmailSecurityUpdateTrustedDomainBody = Omit<NonNullable<EmailSecurityUpdateTrustedDomain>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityUpdateTrustedDomainOptions = {
   body: EmailSecurityUpdateTrustedDomainBody;
@@ -323894,7 +324676,7 @@ export type EmailSecurityReplaceTrustedDomainStatus400 = EmailSecurityApiRespons
 /**
  * @description Create a trusted domain.
  */
-export type EmailSecurityReplaceTrustedDomainBody = EmailSecurityCreateTrustedDomain
+export type EmailSecurityReplaceTrustedDomainBody = Omit<NonNullable<EmailSecurityCreateTrustedDomain>, 'created_at' | 'id' | 'last_modified' | 'modified_at'>
 
 export type EmailSecurityReplaceTrustedDomainOptions = {
   body: EmailSecurityReplaceTrustedDomainBody;
@@ -327263,7 +328045,7 @@ export type IpAccessRulesForAnAccountUpdateAnIpAccessRuleStatus200 = FirewallRes
 
 export type IpAccessRulesForAnAccountUpdateAnIpAccessRuleStatus400 = FirewallApiResponseCommonFailure
 
-export type IpAccessRulesForAnAccountUpdateAnIpAccessRuleBody = FirewallSchemasRuleWritable
+export type IpAccessRulesForAnAccountUpdateAnIpAccessRuleBody = Omit<NonNullable<FirewallSchemasRuleWritable>, 'allowed_modes' | 'created_on' | 'id' | 'modified_on' | 'scope'>
 
 export type IpAccessRulesForAnAccountUpdateAnIpAccessRuleOptions = {
   body: IpAccessRulesForAnAccountUpdateAnIpAccessRuleBody;
@@ -331563,7 +332345,7 @@ export type UpdateHyperdriveStatus200 = HyperdriveApiResponseSingle & {
 
 export type UpdateHyperdriveStatus400 = HyperdriveApiResponseCommonFailure
 
-export type UpdateHyperdriveBody = Omit<NonNullable<HyperdriveHyperdriveConfig>, 'created_on' | 'modified_on' | 'restarted_on'>
+export type UpdateHyperdriveBody = Omit<NonNullable<HyperdriveHyperdriveConfig>, 'created_on' | 'id' | 'modified_on' | 'restarted_on'>
 
 export type UpdateHyperdriveOptions = {
   body: UpdateHyperdriveBody;
@@ -337050,7 +337832,7 @@ export type AccountLoadBalancerPoolsPatchPoolStatus200 = LoadBalancingSchemasSin
 
 export type AccountLoadBalancerPoolsPatchPoolStatus400 = LoadBalancingApiResponseCommonFailure
 
-export type AccountLoadBalancerPoolsPatchPoolBody = {
+export type AccountLoadBalancerPoolsPatchPoolBody = Omit<NonNullable<{
   /**
    * @description A list of regions from which to run health checks. Null means every Cloudflare data center.
    * @example ["WEU","ENAM"]
@@ -337133,7 +337915,7 @@ export type AccountLoadBalancerPoolsPatchPoolBody = {
    * @description The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy.
    */
   origins?: LoadBalancingOrigins | undefined;
-}
+}>, 'disabled_at'>
 
 export type AccountLoadBalancerPoolsPatchPoolOptions = {
   body: AccountLoadBalancerPoolsPatchPoolBody;
@@ -337169,7 +337951,7 @@ export type AccountLoadBalancerPoolsUpdatePoolStatus200 = LoadBalancingSchemasSi
 
 export type AccountLoadBalancerPoolsUpdatePoolStatus400 = LoadBalancingApiResponseCommonFailure
 
-export type AccountLoadBalancerPoolsUpdatePoolBody = {
+export type AccountLoadBalancerPoolsUpdatePoolBody = Omit<NonNullable<{
   /**
    * @description A list of regions from which to run health checks. Null means every Cloudflare data center.
    * @example ["WEU","ENAM"]
@@ -337252,7 +338034,7 @@ export type AccountLoadBalancerPoolsUpdatePoolBody = {
    * @description The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy.
    */
   origins: LoadBalancingOrigins;
-}
+}>, 'disabled_at'>
 
 export type AccountLoadBalancerPoolsUpdatePoolOptions = {
   body: AccountLoadBalancerPoolsUpdatePoolBody;
@@ -358846,6 +359628,24 @@ export type R2CreateTempAccessCredentialsPath = {
   accountId: R2AccountIdentifier;
 }
 
+export const R2CreateTempAccessCredentialsCfR2JurisdictionEnum = {
+  default: 'default',
+  eu: 'eu',
+  us: 'us',
+  fedramp: 'fedramp',
+  'fedramp-high': 'fedramp-high',
+} as const;
+
+export type R2CreateTempAccessCredentialsCfR2JurisdictionEnumKey = (typeof R2CreateTempAccessCredentialsCfR2JurisdictionEnum)[keyof typeof R2CreateTempAccessCredentialsCfR2JurisdictionEnum]
+
+export type R2CreateTempAccessCredentialsHeaders = {
+  /**
+   * @description Jurisdiction where objects in this bucket are guaranteed to be stored.
+   * @default 'default'
+   */
+  'cf-r2-jurisdiction'?: R2CreateTempAccessCredentialsCfR2JurisdictionEnumKey | undefined;
+}
+
 export type R2CreateTempAccessCredentialsStatus200 = R2V4Response & {
   /**
    * @example {"accessKeyId":"example-access-key-id","secretAccessKey":"example-secret-key","sessionToken":"example-session-token"}
@@ -358861,7 +359661,7 @@ export type R2CreateTempAccessCredentialsOptions = {
   body: R2CreateTempAccessCredentialsBody;
   path: R2CreateTempAccessCredentialsPath;
   query?: never | undefined;
-  headers?: never | undefined;
+  headers?: R2CreateTempAccessCredentialsHeaders | undefined;
 }
 
 export type R2CreateTempAccessCredentialsResponses = {
@@ -364673,6 +365473,7 @@ export type GetResourceLibraryApplicationsQuery = {
    * - `category_name`: category name (for example, `category_name:HR`).
    * - `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.
    * - `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.
+   * - `tag`: a tag the account set on the application. `tag:vc` matches the key-only tag `vc`, and `tag:env=prod` matches the key `env` with exactly the value `prod`. The key ends at the first `=`, and matching is case-sensitive. Repeat `tag` to require several tags: an application must carry all of them. At most 25 `tag` filters. Available only to accounts with application tags enabled; for other accounts `tag` is an unknown key.
    *
    * @example name:HR
    */
@@ -365096,6 +365897,58 @@ export type GetResourceLibraryApplicationReferencesResponses = {
  * @description Union of all possible responses
  */
 export type GetResourceLibraryApplicationReferencesResponse = GetResourceLibraryApplicationReferencesStatus200
+
+export type SetResourceLibraryApplicationTagsPath = {
+  /**
+   * @description Account ID.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description Application ID.
+   *
+   * Format: `int64`
+   * @minimum 0
+   * @maximum 4294967295
+   * @example 498
+   */
+  id: AlexandriaApplicationId;
+}
+
+export type SetResourceLibraryApplicationTagsStatus200 = AlexandriaApplicationTagsResponse
+
+export type SetResourceLibraryApplicationTagsStatus400 = AlexandriaApiResponseCommonFailure
+
+export type SetResourceLibraryApplicationTagsStatus403 = AlexandriaApiResponseCommonFailure
+
+export type SetResourceLibraryApplicationTagsStatus404 = AlexandriaApiResponseCommonFailure
+
+export type SetResourceLibraryApplicationTagsStatus422 = AlexandriaApiResponseCommonFailure
+
+export type SetResourceLibraryApplicationTagsStatus502 = AlexandriaApiResponseCommonFailure
+
+export type SetResourceLibraryApplicationTagsBody = AlexandriaSetApplicationTagsRequest
+
+export type SetResourceLibraryApplicationTagsOptions = {
+  body: SetResourceLibraryApplicationTagsBody;
+  path: SetResourceLibraryApplicationTagsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type SetResourceLibraryApplicationTagsResponses = {
+  '200': SetResourceLibraryApplicationTagsStatus200;
+  '400': SetResourceLibraryApplicationTagsStatus400;
+  '403': SetResourceLibraryApplicationTagsStatus403;
+  '404': SetResourceLibraryApplicationTagsStatus404;
+  '422': SetResourceLibraryApplicationTagsStatus422;
+  '502': SetResourceLibraryApplicationTagsStatus502;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type SetResourceLibraryApplicationTagsResponse = SetResourceLibraryApplicationTagsStatus200
 
 export type GetResourceLibraryCategoriesPath = {
   /**
@@ -365865,7 +366718,7 @@ export type CreateAccountRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type CreateAccountRulesetBody = RulesetsRulesetWritable & {
+export type CreateAccountRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -365900,7 +366753,7 @@ export type CreateAccountRulesetBody = RulesetsRulesetWritable & {
    * @example http_request_firewall_custom
    */
   phase: RulesetsRulesetPhaseKey;
-}
+}>, 'last_updated' | 'version'>
 
 export type CreateAccountRulesetOptions = {
   body: CreateAccountRulesetBody;
@@ -366026,13 +366879,13 @@ export type UpdateAccountEntrypointRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type UpdateAccountEntrypointRulesetBody = RulesetsRulesetWritable & {
+export type UpdateAccountEntrypointRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The list of rules in the ruleset.
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type UpdateAccountEntrypointRulesetOptions = {
   body: UpdateAccountEntrypointRulesetBody;
@@ -366332,7 +367185,7 @@ export type UpdateAccountRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type UpdateAccountRulesetBody = RulesetsRulesetWritable & {
+export type UpdateAccountRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -366348,7 +367201,7 @@ export type UpdateAccountRulesetBody = RulesetsRulesetWritable & {
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type UpdateAccountRulesetOptions = {
   body: UpdateAccountRulesetBody;
@@ -368223,7 +369076,7 @@ export type SecondaryDnsAclUpdateAclStatus200 = SecondaryDnsSingleResponse3
 
 export type SecondaryDnsAclUpdateAclStatus400 = SecondaryDnsSingleResponse3 & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsAclUpdateAclBody = SecondaryDnsAcl
+export type SecondaryDnsAclUpdateAclBody = Omit<NonNullable<SecondaryDnsAcl>, 'id'>
 
 export type SecondaryDnsAclUpdateAclOptions = {
   body: SecondaryDnsAclUpdateAclBody;
@@ -368385,7 +369238,7 @@ export type SecondaryDnsPeerUpdatePeerStatus200 = SecondaryDnsSingleResponse2
 
 export type SecondaryDnsPeerUpdatePeerStatus400 = SecondaryDnsSingleResponse2 & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsPeerUpdatePeerBody = SecondaryDnsPeer
+export type SecondaryDnsPeerUpdatePeerBody = Omit<NonNullable<SecondaryDnsPeer>, 'id'>
 
 export type SecondaryDnsPeerUpdatePeerOptions = {
   body: SecondaryDnsPeerUpdatePeerBody;
@@ -368443,7 +369296,7 @@ export type SecondaryDnsTsigCreateTsigStatus200 = SecondaryDnsSingleResponse
 
 export type SecondaryDnsTsigCreateTsigStatus400 = SecondaryDnsSingleResponse & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsTsigCreateTsigBody = SecondaryDnsTsig
+export type SecondaryDnsTsigCreateTsigBody = Omit<NonNullable<SecondaryDnsTsig>, 'id'>
 
 export type SecondaryDnsTsigCreateTsigOptions = {
   body: SecondaryDnsTsigCreateTsigBody;
@@ -368541,7 +369394,7 @@ export type SecondaryDnsTsigUpdateTsigStatus200 = SecondaryDnsSingleResponse
 
 export type SecondaryDnsTsigUpdateTsigStatus400 = SecondaryDnsSingleResponse & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsTsigUpdateTsigBody = SecondaryDnsTsig
+export type SecondaryDnsTsigUpdateTsigBody = Omit<NonNullable<SecondaryDnsTsig>, 'id'>
 
 export type SecondaryDnsTsigUpdateTsigOptions = {
   body: SecondaryDnsTsigUpdateTsigBody;
@@ -374850,7 +375703,7 @@ export type AccountSubscriptionsCreateSubscriptionStatus200 = BillSubsAccountSub
 
 export type AccountSubscriptionsCreateSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type AccountSubscriptionsCreateSubscriptionBody = BillSubsSubscriptionV2
+export type AccountSubscriptionsCreateSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type AccountSubscriptionsCreateSubscriptionOptions = {
   body: AccountSubscriptionsCreateSubscriptionBody;
@@ -375012,7 +375865,7 @@ export type AccountSubscriptionsUpdateSubscriptionStatus200 = BillSubsAccountSub
 
 export type AccountSubscriptionsUpdateSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type AccountSubscriptionsUpdateSubscriptionBody = BillSubsSubscriptionV2
+export type AccountSubscriptionsUpdateSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type AccountSubscriptionsUpdateSubscriptionOptions = {
   body: AccountSubscriptionsUpdateSubscriptionBody;
@@ -375050,7 +375903,7 @@ export type AccountSubscriptionsActionAppendSubscriptionStatus200 = BillSubsAcco
 
 export type AccountSubscriptionsActionAppendSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type AccountSubscriptionsActionAppendSubscriptionBody = BillSubsSubscriptionV2
+export type AccountSubscriptionsActionAppendSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type AccountSubscriptionsActionAppendSubscriptionOptions = {
   body: AccountSubscriptionsActionAppendSubscriptionBody;
@@ -375602,7 +376455,7 @@ export type TunnelRouteCreateATunnelRouteStatus200 = TunnelRouteResponseSingle
 
 export type TunnelRouteCreateATunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
 
-export type TunnelRouteCreateATunnelRouteBody = {
+export type TunnelRouteCreateATunnelRouteBody = Omit<NonNullable<{
   /**
    * @description Optional remark describing the route.
    * @maxLength 100
@@ -375630,7 +376483,7 @@ export type TunnelRouteCreateATunnelRouteBody = {
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
   virtual_network_id?: TunnelVirtualNetworkIdComputedOptional | undefined;
-}
+}>, 'tunnel_id'>
 
 export type TunnelRouteCreateATunnelRouteOptions = {
   body: TunnelRouteCreateATunnelRouteBody;
@@ -375815,7 +376668,7 @@ export type TunnelRouteCreateATunnelRouteWithCidrStatus200 = TunnelRouteResponse
 
 export type TunnelRouteCreateATunnelRouteWithCidrStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
 
-export type TunnelRouteCreateATunnelRouteWithCidrBody = {
+export type TunnelRouteCreateATunnelRouteWithCidrBody = Omit<NonNullable<{
   /**
    * @description Optional remark describing the route.
    * @maxLength 100
@@ -375838,7 +376691,7 @@ export type TunnelRouteCreateATunnelRouteWithCidrBody = {
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
   virtual_network_id?: TunnelVirtualNetworkId | undefined;
-}
+}>, 'tunnel_id'>
 
 /**
  * @deprecated
@@ -375951,7 +376804,7 @@ export type TunnelRouteUpdateATunnelRouteStatus200 = TunnelRouteResponseSingle
 
 export type TunnelRouteUpdateATunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
 
-export type TunnelRouteUpdateATunnelRouteBody = {
+export type TunnelRouteUpdateATunnelRouteBody = Omit<NonNullable<{
   /**
    * @description Optional remark describing the route.
    * @maxLength 100
@@ -375979,7 +376832,7 @@ export type TunnelRouteUpdateATunnelRouteBody = {
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
   virtual_network_id?: TunnelVirtualNetworkIdComputedOptional | undefined;
-}
+}>, 'tunnel_id'>
 
 export type TunnelRouteUpdateATunnelRouteOptions = {
   body: TunnelRouteUpdateATunnelRouteBody;
@@ -376506,7 +377359,7 @@ export type AccountApiTokensUpdateTokenStatus200 = IamSingleTokenResponse
 
 export type AccountApiTokensUpdateTokenStatus400 = IamApiResponseCommonFailure
 
-export type AccountApiTokensUpdateTokenBody = IamTokenBody
+export type AccountApiTokensUpdateTokenBody = Omit<NonNullable<IamTokenBody>, 'creator_email_at_creation' | 'id' | 'issued_on' | 'last_used_on' | 'modified_on' | 'provisioner_id' | 'provisioner_type' | 'token_prefix' | 'token_suffix'>
 
 export type AccountApiTokensUpdateTokenOptions = {
   body: AccountApiTokensUpdateTokenBody;
@@ -386808,7 +387661,7 @@ export type WorkersDomainsUpdateStatus200 = WorkersApiResponseCommon & {
 
 export type WorkersDomainsUpdateStatus400 = WorkersApiResponseCommonFailure
 
-export type WorkersDomainsUpdateBody = WorkersDomainWritable & {
+export type WorkersDomainsUpdateBody = Omit<NonNullable<WorkersDomainWritable & {
   /**
    * @description Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
    * @example app.example.com
@@ -386819,7 +387672,7 @@ export type WorkersDomainsUpdateBody = WorkersDomainWritable & {
    * @example my-worker
    */
   service: string;
-}
+}>, 'cert_id' | 'environment' | 'id'>
 
 export type WorkersDomainsUpdateOptions = {
   body: WorkersDomainsUpdateBody;
@@ -395206,14 +396059,14 @@ export type CreateWorkerStatus500 = WorkersApiResponseCommonFailure & {
 /**
  * @description Worker creation parameters.
  */
-export type CreateWorkerBody = WorkersWorkerWritable & {
+export type CreateWorkerBody = Omit<NonNullable<WorkersWorkerWritable & {
   /**
    * @description Name of the Worker.
    * @pattern ^[a-z0-9_][a-z0-9-_]*$
    * @example my-worker
    */
   name: string;
-}
+}>, 'created_on' | 'deployed_on' | 'id' | 'references' | 'updated_on'>
 
 export type CreateWorkerOptions = {
   body: CreateWorkerBody;
@@ -395412,7 +396265,7 @@ export type EditWorkerStatus500 = WorkersApiResponseCommonFailure & {
 /**
  * @description Worker partial update parameters.
  */
-export type EditWorkerBody = WorkersWorkerWritable & object
+export type EditWorkerBody = Omit<NonNullable<WorkersWorkerWritable & object>, 'created_on' | 'deployed_on' | 'id' | 'references' | 'updated_on'>
 
 export type EditWorkerOptions = {
   body: EditWorkerBody;
@@ -395502,14 +396355,14 @@ export type UpdateWorkerStatus500 = WorkersApiResponseCommonFailure & {
 /**
  * @description Worker update parameters.
  */
-export type UpdateWorkerBody = WorkersWorkerWritable & {
+export type UpdateWorkerBody = Omit<NonNullable<WorkersWorkerWritable & {
   /**
    * @description Name of the Worker.
    * @pattern ^[a-z0-9_][a-z0-9-_]*$
    * @example my-worker
    */
   name: string;
-}
+}>, 'created_on' | 'deployed_on' | 'id' | 'references' | 'updated_on'>
 
 export type UpdateWorkerOptions = {
   body: UpdateWorkerBody;
@@ -395649,7 +396502,7 @@ export type WorkersPreviewsCreateStatus400 = WorkersApiResponseCommonFailure
 /**
  * @description Preview creation parameters.
  */
-export type WorkersPreviewsCreateBody = WorkersPreviewWritable & {
+export type WorkersPreviewsCreateBody = Omit<NonNullable<WorkersPreviewWritable & {
   /**
    * @description Human-readable name of the Preview.
    * @maxLength 256
@@ -395657,7 +396510,7 @@ export type WorkersPreviewsCreateBody = WorkersPreviewWritable & {
    * @example feature/my-branch
    */
   name: string;
-}
+}>, 'created_on' | 'deployed_on' | 'id' | 'slug' | 'updated_on' | 'urls'>
 
 export type WorkersPreviewsCreateOptions = {
   body: WorkersPreviewsCreateBody;
@@ -395787,7 +396640,7 @@ export type WorkersPreviewsEditStatus400 = WorkersApiResponseCommonFailure
 /**
  * @description Preview partial update parameters.
  */
-export type WorkersPreviewsEditBody = WorkersPreviewWritable & object
+export type WorkersPreviewsEditBody = Omit<NonNullable<WorkersPreviewWritable & object>, 'created_on' | 'deployed_on' | 'id' | 'slug' | 'updated_on' | 'urls'>
 
 export type WorkersPreviewsEditOptions = {
   body: WorkersPreviewsEditBody;
@@ -395839,7 +396692,7 @@ export type WorkersPreviewsUpdateStatus400 = WorkersApiResponseCommonFailure
 /**
  * @description Preview update parameters.
  */
-export type WorkersPreviewsUpdateBody = WorkersPreviewWritable & {
+export type WorkersPreviewsUpdateBody = Omit<NonNullable<WorkersPreviewWritable & {
   /**
    * @description Human-readable name of the Preview.
    * @maxLength 256
@@ -395847,7 +396700,7 @@ export type WorkersPreviewsUpdateBody = WorkersPreviewWritable & {
    * @example feature/my-branch
    */
   name: string;
-}
+}>, 'created_on' | 'deployed_on' | 'id' | 'slug' | 'updated_on' | 'urls'>
 
 export type WorkersPreviewsUpdateOptions = {
   body: WorkersPreviewsUpdateBody;
@@ -396412,7 +397265,7 @@ export type PatchLatestWorkerVersionStatus400 = WorkersApiResponseCommonFailure 
 /**
  * @description JSON Merge Patch to apply to the latest version. An empty object creates a new version with no changes.
  */
-export type PatchLatestWorkerVersionBody = WorkersVersionWritable & object | undefined
+export type PatchLatestWorkerVersionBody = Omit<NonNullable<WorkersVersionWritable & object>, 'author_email' | 'author_id' | 'created_on' | 'id' | 'migration_tag' | 'number' | 'source' | 'startup_time_ms' | 'urls'> | undefined
 
 export type PatchLatestWorkerVersionOptions = {
   body?: PatchLatestWorkerVersionBody | undefined;
@@ -412138,7 +412991,7 @@ export type LoadBalancerPoolsPatchPoolStatus200 = LoadBalancingSchemasSingleResp
 
 export type LoadBalancerPoolsPatchPoolStatus400 = LoadBalancingApiResponseCommonFailure
 
-export type LoadBalancerPoolsPatchPoolBody = {
+export type LoadBalancerPoolsPatchPoolBody = Omit<NonNullable<{
   /**
    * @description A list of regions from which to run health checks. Null means every Cloudflare data center.
    * @example ["WEU","ENAM"]
@@ -412221,7 +413074,7 @@ export type LoadBalancerPoolsPatchPoolBody = {
    * @description The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy.
    */
   origins?: LoadBalancingOrigins | undefined;
-}
+}>, 'disabled_at'>
 
 export type LoadBalancerPoolsPatchPoolOptions = {
   body: LoadBalancerPoolsPatchPoolBody;
@@ -412251,7 +413104,7 @@ export type LoadBalancerPoolsUpdatePoolStatus200 = LoadBalancingSchemasSingleRes
 
 export type LoadBalancerPoolsUpdatePoolStatus400 = LoadBalancingApiResponseCommonFailure
 
-export type LoadBalancerPoolsUpdatePoolBody = {
+export type LoadBalancerPoolsUpdatePoolBody = Omit<NonNullable<{
   /**
    * @description A list of regions from which to run health checks. Null means every Cloudflare data center.
    * @example ["WEU","ENAM"]
@@ -412334,7 +413187,7 @@ export type LoadBalancerPoolsUpdatePoolBody = {
    * @description The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy.
    */
   origins: LoadBalancingOrigins;
-}
+}>, 'disabled_at'>
 
 export type LoadBalancerPoolsUpdatePoolOptions = {
   body: LoadBalancerPoolsUpdatePoolBody;
@@ -412646,7 +413499,7 @@ export type UserApiTokensUpdateTokenStatus200 = IamSingleTokenResponse
 
 export type UserApiTokensUpdateTokenStatus400 = IamApiResponseCommonFailure
 
-export type UserApiTokensUpdateTokenBody = IamTokenBody
+export type UserApiTokensUpdateTokenBody = Omit<NonNullable<IamTokenBody>, 'creator_email_at_creation' | 'id' | 'issued_on' | 'last_used_on' | 'modified_on' | 'provisioner_id' | 'provisioner_type' | 'token_prefix' | 'token_suffix'>
 
 export type UserApiTokensUpdateTokenOptions = {
   body: UserApiTokensUpdateTokenBody;
@@ -424168,7 +425021,7 @@ export type FiltersUpdateAFilterStatus200 = FirewallFilterResponseSingle
 
 export type FiltersUpdateAFilterStatus400 = FirewallApiResponseCommonFailure
 
-export type FiltersUpdateAFilterBody = FirewallFilter
+export type FiltersUpdateAFilterBody = Omit<NonNullable<FirewallFilter>, 'id'>
 
 /**
  * @deprecated
@@ -424834,14 +425687,14 @@ export type FirewallRulesDeleteFirewallRulesStatus200 = FirewallFilterRulesRespo
 
 export type FirewallRulesDeleteFirewallRulesStatus400 = FirewallApiResponseCommonFailure
 
-export type FirewallRulesDeleteFirewallRulesBody = {
+export type FirewallRulesDeleteFirewallRulesBody = Omit<NonNullable<{
   /**
    * @description The unique identifier of the firewall rule.
    * @maxLength 32
    * @example 372e67954025e0ba6aaa6d586b9e0b60
    */
   readonly id: FirewallFirewallRulesComponentsSchemasId;
-}
+}>, 'id'>
 
 /**
  * @deprecated
@@ -425167,14 +426020,14 @@ export type FirewallRulesUpdatePriorityOfAFirewallRuleStatus200 = FirewallFilter
 
 export type FirewallRulesUpdatePriorityOfAFirewallRuleStatus400 = FirewallApiResponseCommonFailure
 
-export type FirewallRulesUpdatePriorityOfAFirewallRuleBody = {
+export type FirewallRulesUpdatePriorityOfAFirewallRuleBody = Omit<NonNullable<{
   /**
    * @description The unique identifier of the resource.
    * @maxLength 32
    * @example de677e5818985db1285d0e80225f06e5
    */
   readonly id: FirewallComponentsSchemasIdentifier;
-}
+}>, 'id'>
 
 /**
  * @deprecated
@@ -425215,7 +426068,7 @@ export type FirewallRulesUpdateAFirewallRuleStatus200 = FirewallFilterRulesSingl
 
 export type FirewallRulesUpdateAFirewallRuleStatus400 = FirewallApiResponseCommonFailure
 
-export type FirewallRulesUpdateAFirewallRuleBody = {
+export type FirewallRulesUpdateAFirewallRuleBody = Omit<NonNullable<{
   /**
    * @description The action to perform when the threshold of matched traffic within the configured period is exceeded.
    */
@@ -425227,7 +426080,7 @@ export type FirewallRulesUpdateAFirewallRuleBody = {
    * @example de677e5818985db1285d0e80225f06e5
    */
   readonly id: FirewallComponentsSchemasIdentifier;
-}
+}>, 'id'>
 
 /**
  * @deprecated
@@ -425460,7 +426313,7 @@ export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleStatus200 = Firewa
 
 export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleStatus400 = FirewallApiResponseCommonFailure
 
-export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleBody = {
+export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleBody = Omit<NonNullable<{
   /**
    * @description The rule configuration.
    */
@@ -425487,7 +426340,7 @@ export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleBody = {
    * @example false
    */
   paused?: FirewallSchemasPaused | undefined;
-}
+}>, 'id'>
 
 export type UserAgentBlockingRulesUpdateAUserAgentBlockingRuleOptions = {
   body: UserAgentBlockingRulesUpdateAUserAgentBlockingRuleBody;
@@ -425678,7 +426531,7 @@ export type WafOverridesUpdateWafOverridePath = {
 
 export type WafOverridesUpdateWafOverrideStatus410 = FirewallApiResponseDeprecated
 
-export type WafOverridesUpdateWafOverrideBody = {
+export type WafOverridesUpdateWafOverrideBody = Omit<NonNullable<{
   /**
    * @description Defines an identifier.
    * @maxLength 32
@@ -425698,7 +426551,7 @@ export type WafOverridesUpdateWafOverrideBody = {
    * @description The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns.
    */
   urls: FirewallUrls;
-}
+}>, 'id'>
 
 /**
  * @deprecated
@@ -434188,7 +435041,7 @@ export type CreateZoneRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type CreateZoneRulesetBody = RulesetsRulesetWritable & {
+export type CreateZoneRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -434223,7 +435076,7 @@ export type CreateZoneRulesetBody = RulesetsRulesetWritable & {
    * @example http_request_firewall_custom
    */
   phase: RulesetsRulesetPhaseKey;
-}
+}>, 'last_updated' | 'version'>
 
 export type CreateZoneRulesetOptions = {
   body: CreateZoneRulesetBody;
@@ -434349,13 +435202,13 @@ export type UpdateZoneEntrypointRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type UpdateZoneEntrypointRulesetBody = RulesetsRulesetWritable & {
+export type UpdateZoneEntrypointRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The list of rules in the ruleset.
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type UpdateZoneEntrypointRulesetOptions = {
   body: UpdateZoneEntrypointRulesetBody;
@@ -434655,7 +435508,7 @@ export type UpdateZoneRulesetStatus400 = RulesetsResponse & {
   success?: false | undefined;
 }
 
-export type UpdateZoneRulesetBody = RulesetsRulesetWritable & {
+export type UpdateZoneRulesetBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -434671,7 +435524,7 @@ export type UpdateZoneRulesetBody = RulesetsRulesetWritable & {
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type UpdateZoneRulesetOptions = {
   body: UpdateZoneRulesetBody;
@@ -435975,7 +436828,7 @@ export type SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationStatus200 =
 
 export type SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationStatus400 = SecondaryDnsSingleResponseIncoming & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationBody = SecondaryDnsDnsSecondarySecondaryZone
+export type SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationBody = Omit<NonNullable<SecondaryDnsDnsSecondarySecondaryZone>, 'id'>
 
 export type SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationOptions = {
   body: SecondaryDnsSecondaryZoneCreateSecondaryZoneConfigurationBody;
@@ -436005,7 +436858,7 @@ export type SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationStatus200 =
 
 export type SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationStatus400 = SecondaryDnsSingleResponseIncoming & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationBody = SecondaryDnsDnsSecondarySecondaryZone
+export type SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationBody = Omit<NonNullable<SecondaryDnsDnsSecondarySecondaryZone>, 'id'>
 
 export type SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationOptions = {
   body: SecondaryDnsSecondaryZoneUpdateSecondaryZoneConfigurationBody;
@@ -436091,7 +436944,7 @@ export type SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationStatus200 = Sec
 
 export type SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationStatus400 = SecondaryDnsSingleResponseOutgoing & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationBody = SecondaryDnsSingleRequestOutgoing
+export type SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationBody = Omit<NonNullable<SecondaryDnsSingleRequestOutgoing>, 'id'>
 
 export type SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationOptions = {
   body: SecondaryDnsPrimaryZoneCreatePrimaryZoneConfigurationBody;
@@ -436121,7 +436974,7 @@ export type SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationStatus200 = Sec
 
 export type SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationStatus400 = SecondaryDnsSingleResponseOutgoing & SecondaryDnsApiResponseCommonFailure
 
-export type SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationBody = SecondaryDnsSingleRequestOutgoing
+export type SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationBody = Omit<NonNullable<SecondaryDnsSingleRequestOutgoing>, 'id'>
 
 export type SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationOptions = {
   body: SecondaryDnsPrimaryZoneUpdatePrimaryZoneConfigurationBody;
@@ -441686,7 +442539,7 @@ export type ZoneSubscriptionCreateZoneSubscriptionStatus200 = BillSubsZoneSubscr
 
 export type ZoneSubscriptionCreateZoneSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type ZoneSubscriptionCreateZoneSubscriptionBody = BillSubsSubscriptionV2
+export type ZoneSubscriptionCreateZoneSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type ZoneSubscriptionCreateZoneSubscriptionOptions = {
   body: ZoneSubscriptionCreateZoneSubscriptionBody;
@@ -441718,7 +442571,7 @@ export type ZoneSubscriptionUpdateZoneSubscriptionStatus200 = BillSubsZoneSubscr
 
 export type ZoneSubscriptionUpdateZoneSubscriptionStatus400 = BillSubsApiResponseCommonFailure
 
-export type ZoneSubscriptionUpdateZoneSubscriptionBody = BillSubsSubscriptionV2
+export type ZoneSubscriptionUpdateZoneSubscriptionBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type ZoneSubscriptionUpdateZoneSubscriptionOptions = {
   body: ZoneSubscriptionUpdateZoneSubscriptionBody;
@@ -441789,7 +442642,7 @@ export type ZoneSubscriptionCreateZoneSubscriptionsStatus200 = BillSubsZoneSubsc
 
 export type ZoneSubscriptionCreateZoneSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
 
-export type ZoneSubscriptionCreateZoneSubscriptionsBody = BillSubsSubscriptionV2
+export type ZoneSubscriptionCreateZoneSubscriptionsBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type ZoneSubscriptionCreateZoneSubscriptionsOptions = {
   body: ZoneSubscriptionCreateZoneSubscriptionsBody;
@@ -441821,7 +442674,7 @@ export type ZoneSubscriptionUpdateZoneSubscriptionsStatus200 = BillSubsZoneSubsc
 
 export type ZoneSubscriptionUpdateZoneSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
 
-export type ZoneSubscriptionUpdateZoneSubscriptionsBody = BillSubsSubscriptionV2
+export type ZoneSubscriptionUpdateZoneSubscriptionsBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type ZoneSubscriptionUpdateZoneSubscriptionsOptions = {
   body: ZoneSubscriptionUpdateZoneSubscriptionsBody;
@@ -446628,14 +447481,6 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUs
   accountOrZoneId: AccessIdentifier;
 }
 
-export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserQuery = {
-  /**
-   * @description When set to `true`, all devices associated with the user will be revoked.
-   * @example true
-   */
-  devices?: boolean | undefined;
-}
-
 export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserStatus200 = AccessEmptyResponse
 
 export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserStatus400 = AccessApiResponseCommonFailure
@@ -446666,7 +447511,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUs
 export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserOptions = {
   body: GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserBody;
   path: GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserPath;
-  query?: GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsRevokeUserQuery | undefined;
+  query?: never | undefined;
   headers?: never | undefined;
 }
 
@@ -448352,7 +449197,7 @@ export type GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRu
 
 export type GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleIdStatus400 = FirewallApiResponseCommonFailure
 
-export type GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleIdBody = FirewallSchemasRuleWritable
+export type GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleIdBody = Omit<NonNullable<FirewallSchemasRuleWritable>, 'allowed_modes' | 'created_on' | 'id' | 'modified_on' | 'scope'>
 
 export type GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleIdOptions = {
   body: GeneratedPatchAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesRuleIdBody;
@@ -450452,7 +451297,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsStatus400 = Ruleset
   success?: false | undefined;
 }
 
-export type GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsBody = RulesetsRulesetWritable & {
+export type GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -450487,7 +451332,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsBody = RulesetsRule
    * @example http_request_firewall_custom
    */
   phase: RulesetsRulesetPhaseKey;
-}
+}>, 'last_updated' | 'version'>
 
 export type GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsOptions = {
   body: GeneratedPostAccountOrZoneAccountOrZoneIdRulesetsBody;
@@ -450635,13 +451480,13 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEn
   success?: false | undefined;
 }
 
-export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointBody = RulesetsRulesetWritable & {
+export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The list of rules in the ruleset.
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointOptions = {
   body: GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsPhasesRulesetPhaseEntrypointBody;
@@ -450996,7 +451841,7 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdStatus400 =
   success?: false | undefined;
 }
 
-export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdBody = RulesetsRulesetWritable & {
+export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdBody = Omit<NonNullable<RulesetsRulesetWritable & {
   /**
    * @description The kind of the ruleset.
    * @example root
@@ -451012,7 +451857,7 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdBody = Rule
    * @default []
    */
   rules?: RulesetsRequestRulesWritable | undefined;
-}
+}>, 'last_updated' | 'version'>
 
 export type GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdOptions = {
   body: GeneratedPutAccountOrZoneAccountOrZoneIdRulesetsRulesetIdBody;
@@ -452620,7 +453465,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsStatus200 = Bi
 
 export type GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsStatus400 = BillSubsApiResponseCommonFailure
 
-export type GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsBody = BillSubsSubscriptionV2
+export type GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsBody = Omit<NonNullable<BillSubsSubscriptionV2>, 'currency' | 'current_period_end' | 'current_period_start' | 'id' | 'price' | 'state'>
 
 export type GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsOptions = {
   body: GeneratedPostAccountOrZoneAccountOrZoneIdSubscriptionsBody;
