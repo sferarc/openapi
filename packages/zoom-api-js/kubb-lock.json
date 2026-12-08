@@ -1,5 +1,11 @@
 {
 	"lockfileVersion": 1,
+	"inputs": {
+		"src/generated": {
+			"hash": "bfc42f724fcf7c1cb4871c39f68d23972c1201eb5e0316bb892950e5352aba29",
+			"sources": []
+		}
+	},
 	"files": {
 		"src/generated/OPERATIONS.md": {
 			"source": "8c61822f8f1905b3cf82f03747cc39972cb4b9ffe8868d6b9f8d1162c0fc1424",
