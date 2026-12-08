@@ -1811,6 +1811,7 @@ import type {
 	GetConnectorTokenStatus422,
 	GetConnectorTokenStatus429,
 	GetConnectorTokenStatus500,
+	GetConnectorTokenStatus504,
 	GetContactInfoSchemaPath,
 	GetContactInfoSchemaQuery,
 	GetContactInfoSchemaResponse,
@@ -4277,6 +4278,7 @@ import type {
 	UpdateKmsIssuerStatus401,
 	UpdateKmsIssuerStatus403,
 	UpdateKmsIssuerStatus404,
+	UpdateKmsIssuerStatus409,
 	UpdateKmsIssuerStatus410,
 	UpdateMicrofrontendsBody,
 	UpdateMicrofrontendsGroupBody,
@@ -8819,6 +8821,7 @@ export async function getConnectorToken(
 			| GetConnectorTokenStatus422
 			| GetConnectorTokenStatus429
 			| GetConnectorTokenStatus500
+			| GetConnectorTokenStatus504
 		>,
 		GetConnectorTokenBody,
 		Record<string, string>,
@@ -16565,6 +16568,7 @@ export async function updateKmsIssuer(
 			| UpdateKmsIssuerStatus401
 			| UpdateKmsIssuerStatus403
 			| UpdateKmsIssuerStatus404
+			| UpdateKmsIssuerStatus409
 			| UpdateKmsIssuerStatus410
 		>,
 		UpdateKmsIssuerBody,
@@ -23919,7 +23923,7 @@ export async function getTeams(
 
 /**
  * @summary Create a Team
- * @description Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name.
+ * @description Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`.
  * @link /v1/teams
  */
 export async function createTeam(

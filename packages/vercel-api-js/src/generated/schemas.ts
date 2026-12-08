@@ -7573,6 +7573,7 @@ export const userEventSchema = z
 							"high-peak-disk",
 							"high-peak-memory",
 							"long-build-duration",
+							"low-utilization",
 							"oom-failure",
 							"plan-change",
 							"project-transfer",
@@ -8152,6 +8153,13 @@ export const userEventSchema = z
 					invocationId: z.string(),
 					organizationId: z.string(),
 					pullRequestNumber: z.number(),
+					repository: z.string(),
+				}),
+				z.strictObject({
+					attempt: z.number(),
+					invocationId: z.string(),
+					mode: z.enum(["cancel", "stop"]),
+					organizationId: z.string(),
 					repository: z.string(),
 				}),
 				z.strictObject({
@@ -13339,6 +13347,7 @@ export const userEventSchema = z
 				"vercel-ci-repository-settings-updated",
 				"vercel-ci-resumed",
 				"vercel-ci-run-approved",
+				"vercel-ci-run-canceled",
 				"vercel-ci-task-analysis-created",
 				"vercel-toolbar",
 				"vpc-peering-connection-accepted",
@@ -14319,6 +14328,7 @@ export const listEventTypeSchema = z
 				"vercel-ci-repository-settings-updated",
 				"vercel-ci-resumed",
 				"vercel-ci-run-approved",
+				"vercel-ci-run-canceled",
 				"vercel-ci-task-analysis-created",
 				"vercel-toolbar",
 				"vpc-peering-connection-accepted",
@@ -15191,6 +15201,7 @@ export const listEventTypeSchema = z
 					"vercel-ci-repository-settings-updated",
 					"vercel-ci-resumed",
 					"vercel-ci-run-approved",
+					"vercel-ci-run-canceled",
 					"vercel-ci-task-analysis-created",
 					"vercel-toolbar",
 					"vpc-peering-connection-accepted",
@@ -16857,7 +16868,10 @@ export const teamSchema = z
 					"high",
 					"low",
 					"medium",
+					"medium_no_billing_history",
 					"medium_plus",
+					"medium_under_50g",
+					"medium_under_5_percent",
 					"metered_opt_in",
 				]),
 				meteredAt: z
@@ -17718,6 +17732,10 @@ export const authTokenSchema = z
 							.optional(),
 						sudo: z
 							.object({
+								email: z
+									.string()
+									.optional()
+									.describe("The address an `email-otp` sudo code was sent to."),
 								expiresAt: z.number(),
 								origin: z
 									.enum(["email-otp", "otp", "recovery-code", "totp", "webauthn"])
@@ -29269,6 +29287,8 @@ export const getConnectorTokenStatus429Schema = z.unknown();
 
 export const getConnectorTokenStatus500Schema = z.unknown();
 
+export const getConnectorTokenStatus504Schema = z.unknown();
+
 export const getConnectorTokenResponseSchema = getConnectorTokenStatus200Schema;
 
 export const getConnectorTokenErrorSchema = z.union([
@@ -29281,6 +29301,7 @@ export const getConnectorTokenErrorSchema = z.union([
 	getConnectorTokenStatus422Schema,
 	getConnectorTokenStatus429Schema,
 	getConnectorTokenStatus500Schema,
+	getConnectorTokenStatus504Schema,
 ]);
 
 export const getConnectorTokenBodySchema = z
@@ -60701,6 +60722,14 @@ export const listKmsIssuersStatus200Schema = z.object({
 					}),
 				]),
 			),
+			rotationPolicy: z
+				.object({
+					activationDelayHours: z.number(),
+					intervalHours: z.number(),
+					nextRotationAt: z.string(),
+					revokePreviousAfterHours: z.number(),
+				})
+				.optional(),
 			signingKeys: z.array(
 				z.object({
 					activateAt: z.string().optional(),
@@ -60868,6 +60897,14 @@ export const createKmsIssuerStatus201Schema = z.object({
 			}),
 		]),
 	),
+	rotationPolicy: z
+		.object({
+			activationDelayHours: z.number(),
+			intervalHours: z.number(),
+			nextRotationAt: z.string(),
+			revokePreviousAfterHours: z.number(),
+		})
+		.optional(),
 	signingKeys: z.array(
 		z.object({
 			activateAt: z.string().optional(),
@@ -61395,6 +61432,14 @@ export const revokeKmsSigningKeyStatus200Schema = z.object({
 			}),
 		]),
 	),
+	rotationPolicy: z
+		.object({
+			activationDelayHours: z.number(),
+			intervalHours: z.number(),
+			nextRotationAt: z.string(),
+			revokePreviousAfterHours: z.number(),
+		})
+		.optional(),
 	signingKeys: z.array(
 		z.object({
 			activateAt: z.string().optional(),
@@ -61567,6 +61612,14 @@ export const getKmsIssuerStatus200Schema = z.object({
 			}),
 		]),
 	),
+	rotationPolicy: z
+		.object({
+			activationDelayHours: z.number(),
+			intervalHours: z.number(),
+			nextRotationAt: z.string(),
+			revokePreviousAfterHours: z.number(),
+		})
+		.optional(),
 	signingKeys: z.array(
 		z.object({
 			activateAt: z.string().optional(),
@@ -61735,6 +61788,14 @@ export const updateKmsIssuerStatus200Schema = z.object({
 			}),
 		]),
 	),
+	rotationPolicy: z
+		.object({
+			activationDelayHours: z.number(),
+			intervalHours: z.number(),
+			nextRotationAt: z.string(),
+			revokePreviousAfterHours: z.number(),
+		})
+		.optional(),
 	signingKeys: z.array(
 		z.object({
 			activateAt: z.string().optional(),
@@ -61808,6 +61869,8 @@ export const updateKmsIssuerStatus403Schema = z.unknown();
 
 export const updateKmsIssuerStatus404Schema = z.unknown();
 
+export const updateKmsIssuerStatus409Schema = z.unknown();
+
 export const updateKmsIssuerStatus410Schema = z.unknown();
 
 export const updateKmsIssuerResponseSchema = updateKmsIssuerStatus200Schema;
@@ -61817,6 +61880,7 @@ export const updateKmsIssuerErrorSchema = z.union([
 	updateKmsIssuerStatus401Schema,
 	updateKmsIssuerStatus403Schema,
 	updateKmsIssuerStatus404Schema,
+	updateKmsIssuerStatus409Schema,
 	updateKmsIssuerStatus410Schema,
 ]);
 
@@ -63055,6 +63119,7 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 							"high-peak-disk",
 							"high-peak-memory",
 							"long-build-duration",
+							"low-utilization",
 							"oom-failure",
 							"short-build-duration",
 							"sustained-high-cpu",
@@ -65844,6 +65909,12 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 							scope: z.enum(["integration-automation-bypass"]),
 						}),
 						z.object({
+							appId: z.string(),
+							createdAt: z.number(),
+							createdBy: z.string(),
+							scope: z.enum(["app-automation-bypass"]),
+						}),
+						z.object({
 							createdAt: z.number(),
 							createdBy: z.string(),
 							isEnvVar: z
@@ -65882,6 +65953,7 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 							"high-peak-disk",
 							"high-peak-memory",
 							"long-build-duration",
+							"low-utilization",
 							"oom-failure",
 							"short-build-duration",
 							"sustained-high-cpu",
@@ -71933,6 +72005,7 @@ export const getProjectsStatus200Schema = z.union([
 								"high-peak-disk",
 								"high-peak-memory",
 								"long-build-duration",
+								"low-utilization",
 								"oom-failure",
 								"short-build-duration",
 								"sustained-high-cpu",
@@ -73576,6 +73649,7 @@ export const getProjectsStatus200Schema = z.union([
 									"high-peak-disk",
 									"high-peak-memory",
 									"long-build-duration",
+									"low-utilization",
 									"oom-failure",
 									"short-build-duration",
 									"sustained-high-cpu",
@@ -74642,6 +74716,7 @@ export const getProjectsStatus200Schema = z.union([
 									"high-peak-disk",
 									"high-peak-memory",
 									"long-build-duration",
+									"low-utilization",
 									"oom-failure",
 									"short-build-duration",
 									"sustained-high-cpu",
@@ -77570,6 +77645,12 @@ export const getProjectsStatus200Schema = z.union([
 									scope: z.enum(["integration-automation-bypass"]),
 								}),
 								z.object({
+									appId: z.string(),
+									createdAt: z.number(),
+									createdBy: z.string(),
+									scope: z.enum(["app-automation-bypass"]),
+								}),
+								z.object({
 									createdAt: z.number(),
 									createdBy: z.string(),
 									isEnvVar: z
@@ -77610,6 +77691,7 @@ export const getProjectsStatus200Schema = z.union([
 									"high-peak-disk",
 									"high-peak-memory",
 									"long-build-duration",
+									"low-utilization",
 									"oom-failure",
 									"short-build-duration",
 									"sustained-high-cpu",
@@ -78966,6 +79048,7 @@ export const createProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -81877,6 +81960,12 @@ export const createProjectStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -81915,6 +82004,7 @@ export const createProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -83079,6 +83169,7 @@ export const createProjectBodySchema = z
 						"high-peak-disk",
 						"high-peak-memory",
 						"long-build-duration",
+						"low-utilization",
 						"oom-failure",
 						"short-build-duration",
 						"sustained-high-cpu",
@@ -83646,6 +83737,7 @@ export const getProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -86575,6 +86667,12 @@ export const getProjectStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -86613,6 +86711,7 @@ export const getProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -87829,6 +87928,7 @@ export const updateProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -90737,6 +90837,12 @@ export const updateProjectStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -90775,6 +90881,7 @@ export const updateProjectStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -91789,6 +91896,7 @@ export const updateProjectBodySchema = z.strictObject({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -92909,6 +93017,7 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -95820,6 +95929,12 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -95858,6 +95973,7 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -97080,6 +97196,7 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -99991,6 +100108,12 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -100029,6 +100152,7 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -106898,6 +107022,12 @@ export const updateProjectProtectionBypassStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -107529,6 +107659,7 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
@@ -110440,6 +110571,12 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 					scope: z.enum(["integration-automation-bypass"]),
 				}),
 				z.object({
+					appId: z.string(),
+					createdAt: z.number(),
+					createdBy: z.string(),
+					scope: z.enum(["app-automation-bypass"]),
+				}),
+				z.object({
 					createdAt: z.number(),
 					createdBy: z.string(),
 					isEnvVar: z
@@ -110478,6 +110615,7 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 					"high-peak-disk",
 					"high-peak-memory",
 					"long-build-duration",
+					"low-utilization",
 					"oom-failure",
 					"short-build-duration",
 					"sustained-high-cpu",
