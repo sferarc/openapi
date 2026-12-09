@@ -10600,6 +10600,10 @@ export const userEventSchema = z
 					actorName: z.string().optional(),
 					actorType: z.enum(["admin"]).optional(),
 					certificateFingerprints: z.array(z.string()),
+					activatedFromPending: z
+						.literal(true)
+						.optional()
+						.describe("The details went live from ones saved earlier and tested."),
 					attributeMappingChanged: z.literal(true).optional(),
 					attributeMappingOnly: z
 						.literal(true)
@@ -10613,6 +10617,10 @@ export const userEventSchema = z
 						.describe("The IdP or the user id rule changed, so members re-bind by email once."),
 				}),
 				z.strictObject({
+					activatedFromPending: z
+						.literal(true)
+						.optional()
+						.describe("The details went live from ones saved earlier and tested."),
 					attributeMappingChanged: z.literal(true).optional(),
 					attributeMappingOnly: z
 						.literal(true)
@@ -10626,6 +10634,13 @@ export const userEventSchema = z
 						.literal(true)
 						.optional()
 						.describe("The IdP or the user id rule changed, so members re-bind by email once."),
+				}),
+				z.strictObject({
+					connectionId: z.string(),
+					certificateFingerprints: z.array(z.string()),
+					attributeMappingChanged: z.literal(true).optional(),
+					attributeMappingOnly: z.literal(true).optional(),
+					liveCertificateFingerprints: z.array(z.string()),
 				}),
 				z.strictObject({
 					connectionId: z.string().optional(),
@@ -11469,7 +11484,9 @@ export const userEventSchema = z
 						.describe(
 							"The budget that paused the project, for `BUDGET_REACHED`. Absent on older events.",
 						),
-					budgetScope: z.enum(["organization", "product", "project", "team"]).optional(),
+					budgetScope: z
+						.enum(["organization", "product", "product_group", "project", "team"])
+						.optional(),
 					projectId: z.string(),
 					projectName: z
 						.string()
@@ -11506,7 +11523,7 @@ export const userEventSchema = z
 									.describe("Should all projects be paused if budget is exceeded"),
 								previousSpend: z.array(z.number()),
 								scope: z
-									.enum(["organization", "product", "project", "team"])
+									.enum(["organization", "product", "product_group", "project", "team"])
 									.optional()
 									.describe(
 										"Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).",
@@ -11515,7 +11532,7 @@ export const userEventSchema = z
 									.string()
 									.optional()
 									.describe(
-										"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
+										"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.",
 									),
 								teamId: z.string().describe("Partition key"),
 								type: z.enum(["fixed"]),
@@ -11551,7 +11568,7 @@ export const userEventSchema = z
 								.describe("Should all projects be paused if budget is exceeded"),
 							previousSpend: z.array(z.number()),
 							scope: z
-								.enum(["organization", "product", "project", "team"])
+								.enum(["organization", "product", "product_group", "project", "team"])
 								.optional()
 								.describe(
 									"Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).",
@@ -11560,7 +11577,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -11598,7 +11615,7 @@ export const userEventSchema = z
 								.describe("Should all projects be paused if budget is exceeded"),
 							previousSpend: z.array(z.number()),
 							scope: z
-								.enum(["organization", "product", "project", "team"])
+								.enum(["organization", "product", "product_group", "project", "team"])
 								.optional()
 								.describe(
 									"Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).",
@@ -11607,7 +11624,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -11644,7 +11661,7 @@ export const userEventSchema = z
 								.describe("Should all projects be paused if budget is exceeded"),
 							previousSpend: z.array(z.number()),
 							scope: z
-								.enum(["organization", "product", "project", "team"])
+								.enum(["organization", "product", "product_group", "project", "team"])
 								.optional()
 								.describe(
 									"Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).",
@@ -11653,7 +11670,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -11679,7 +11696,7 @@ export const userEventSchema = z
 								.describe("Should all projects be paused if budget is exceeded"),
 							previousSpend: z.array(z.number()),
 							scope: z
-								.enum(["organization", "product", "project", "team"])
+								.enum(["organization", "product", "product_group", "project", "team"])
 								.optional()
 								.describe(
 									"Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).",
@@ -11688,7 +11705,7 @@ export const userEventSchema = z
 								.string()
 								.optional()
 								.describe(
-									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.",
+									"What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.",
 								),
 							teamId: z.string().describe("Partition key"),
 							type: z.enum(["fixed"]),
@@ -12185,6 +12202,38 @@ export const userEventSchema = z
 					requestedScopes: z
 						.array(z.string())
 						.describe("Scopes requested by the model-authored plan."),
+				}),
+				z.strictObject({
+					eventId: z.string(),
+					occurredAt: z.number(),
+					sessionId: z.string(),
+					sessionKind: z.string().describe("Currently emitted session kinds: chat, investigation."),
+					surface: z
+						.string()
+						.describe(
+							"Currently emitted surfaces: dashboard, internal, slack, automation, github.",
+						),
+					elevatedScopeCount: z.number(),
+					elevatedScopes: z
+						.array(z.string())
+						.describe("Requested Vercel scopes that are not included in the baseline token."),
+					githubScopeCount: z.number(),
+					githubScopes: z
+						.array(z.string())
+						.describe(
+							"External GitHub scopes requested by the plan; these are not Vercel token scopes.",
+						),
+					mergedScopeCount: z.number(),
+					mergedScopes: z
+						.array(z.string())
+						.describe("Baseline plus elevated Vercel scopes used when minting scoped tokens."),
+					planId: z.string(),
+					requestedScopeCount: z.number(),
+					requestedScopes: z
+						.array(z.string())
+						.describe("Scopes requested by the model-authored plan."),
+					outcome: z.enum(["cancelled", "completed", "failed"]),
+					reason: z.string(),
 				}),
 				z.strictObject({
 					eventId: z.string(),
@@ -13473,6 +13522,7 @@ export const userEventSchema = z
 				"saml-connection-created",
 				"saml-connection-deleted",
 				"saml-idp-material-deleted",
+				"saml-idp-material-pending-set",
 				"saml-idp-material-set",
 				"saml-idp-material-system-deleted",
 				"saml-idp-material-system-set",
@@ -13664,6 +13714,8 @@ export const userEventSchema = z
 				"vcr-repository-permissions-cleared",
 				"vcr-repository-visibility-changed",
 				"vercel-agent-elevated-permissions-approved",
+				"vercel-agent-elevated-permissions-closed",
+				"vercel-agent-elevated-permissions-denied",
 				"vercel-agent-elevated-permissions-requested",
 				"vercel-agent-security-finding-closed",
 				"vercel-agent-security-finding-created",
@@ -14462,6 +14514,7 @@ export const listEventTypeSchema = z
 				"saml-connection-created",
 				"saml-connection-deleted",
 				"saml-idp-material-deleted",
+				"saml-idp-material-pending-set",
 				"saml-idp-material-set",
 				"saml-idp-material-system-deleted",
 				"saml-idp-material-system-set",
@@ -14653,6 +14706,8 @@ export const listEventTypeSchema = z
 				"vcr-repository-permissions-cleared",
 				"vcr-repository-visibility-changed",
 				"vercel-agent-elevated-permissions-approved",
+				"vercel-agent-elevated-permissions-closed",
+				"vercel-agent-elevated-permissions-denied",
 				"vercel-agent-elevated-permissions-requested",
 				"vercel-agent-security-finding-closed",
 				"vercel-agent-security-finding-created",
@@ -15343,6 +15398,7 @@ export const listEventTypeSchema = z
 					"saml-connection-created",
 					"saml-connection-deleted",
 					"saml-idp-material-deleted",
+					"saml-idp-material-pending-set",
 					"saml-idp-material-set",
 					"saml-idp-material-system-deleted",
 					"saml-idp-material-system-set",
@@ -15534,6 +15590,8 @@ export const listEventTypeSchema = z
 					"vcr-repository-permissions-cleared",
 					"vcr-repository-visibility-changed",
 					"vercel-agent-elevated-permissions-approved",
+					"vercel-agent-elevated-permissions-closed",
+					"vercel-agent-elevated-permissions-denied",
 					"vercel-agent-elevated-permissions-requested",
 					"vercel-agent-security-finding-closed",
 					"vercel-agent-security-finding-created",
@@ -69338,6 +69396,7 @@ export const createMicrofrontendsGroupWithApplicationsBodySchema = z
 					),
 				defaultRoute: z
 					.string()
+					.max(256)
 					.optional()
 					.describe("The default route for the default app of the new microfrontend group"),
 			})
@@ -69350,6 +69409,7 @@ export const createMicrofrontendsGroupWithApplicationsBodySchema = z
 						.describe("The id of the project that will be used in the new microfrontend group"),
 					defaultRoute: z
 						.string()
+						.max(256)
 						.optional()
 						.describe("The default route for the application in the new microfrontend group"),
 				}),
@@ -113607,6 +113667,7 @@ export const updateMicrofrontendsBodySchema = z
 			.meta({ examples: [true] }),
 		defaultRoute: z
 			.string()
+			.max(256)
 			.optional()
 			.describe("The default route used for screenshots and preview links for the project")
 			.meta({ examples: ["/home"] }),
@@ -139782,6 +139843,19 @@ export const getDeploymentsQueryProjectIdsSchema = z
 	.meta({ examples: [["prj_123", "prj_456"]] });
 
 /**
+ * Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.
+ */
+export const getDeploymentsQueryIdsSchema = z
+	.array(z.string())
+	.min(1)
+	.max(100)
+	.optional()
+	.describe(
+		"Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.",
+	)
+	.meta({ examples: [["dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd"]] });
+
+/**
  * Filter deployments based on the environment.
  */
 export const getDeploymentsQueryTargetSchema = z
@@ -140676,6 +140750,7 @@ export const getDeploymentsQuerySchema = z.object({
 	limit: getDeploymentsQueryLimitSchema,
 	projectId: getDeploymentsQueryProjectIdSchema,
 	projectIds: getDeploymentsQueryProjectIdsSchema,
+	ids: getDeploymentsQueryIdsSchema,
 	target: getDeploymentsQueryTargetSchema,
 	to: getDeploymentsQueryToSchema,
 	users: getDeploymentsQueryUsersSchema,

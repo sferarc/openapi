@@ -7764,6 +7764,7 @@ export type RoleEnum3Key = (typeof roleEnum3)[keyof typeof roleEnum3];
 export const userEventPayloadBudgetScopeEnum = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -7791,6 +7792,7 @@ export type UserEventPayloadReasonCodeEnum2Key =
 export const userEventPayloadBudgetBudgetItemScopeEnum = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -7801,6 +7803,7 @@ export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
 export const userEventPayloadBudgetScopeEnum2 = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -7811,6 +7814,7 @@ export type UserEventPayloadBudgetScopeEnum2Key =
 export const userEventPayloadBudgetScopeEnum3 = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -7821,6 +7825,7 @@ export type UserEventPayloadBudgetScopeEnum3Key =
 export const userEventPayloadBudgetScopeEnum4 = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -7831,6 +7836,7 @@ export type UserEventPayloadBudgetScopeEnum4Key =
 export const userEventPayloadPrevBudgetScopeEnum = {
 	organization: "organization",
 	product: "product",
+	product_group: "product_group",
 	project: "project",
 	team: "team",
 } as const;
@@ -8012,6 +8018,15 @@ export const userEventPayloadPreviousRepositoryScopeEnum2 = {
 
 export type UserEventPayloadPreviousRepositoryScopeEnum2Key =
 	(typeof userEventPayloadPreviousRepositoryScopeEnum2)[keyof typeof userEventPayloadPreviousRepositoryScopeEnum2];
+
+export const userEventPayloadOutcomeEnum3 = {
+	cancelled: "cancelled",
+	completed: "completed",
+	failed: "failed",
+} as const;
+
+export type UserEventPayloadOutcomeEnum3Key =
+	(typeof userEventPayloadOutcomeEnum3)[keyof typeof userEventPayloadOutcomeEnum3];
 
 export const userEventPayloadTargetKindEnum = {
 	project: "project",
@@ -8852,6 +8867,7 @@ export const userEventTypeEnum = {
 	"saml-connection-created": "saml-connection-created",
 	"saml-connection-deleted": "saml-connection-deleted",
 	"saml-idp-material-deleted": "saml-idp-material-deleted",
+	"saml-idp-material-pending-set": "saml-idp-material-pending-set",
 	"saml-idp-material-set": "saml-idp-material-set",
 	"saml-idp-material-system-deleted": "saml-idp-material-system-deleted",
 	"saml-idp-material-system-set": "saml-idp-material-system-set",
@@ -9043,6 +9059,8 @@ export const userEventTypeEnum = {
 	"vcr-repository-permissions-cleared": "vcr-repository-permissions-cleared",
 	"vcr-repository-visibility-changed": "vcr-repository-visibility-changed",
 	"vercel-agent-elevated-permissions-approved": "vercel-agent-elevated-permissions-approved",
+	"vercel-agent-elevated-permissions-closed": "vercel-agent-elevated-permissions-closed",
+	"vercel-agent-elevated-permissions-denied": "vercel-agent-elevated-permissions-denied",
 	"vercel-agent-elevated-permissions-requested": "vercel-agent-elevated-permissions-requested",
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
@@ -14728,6 +14746,10 @@ export type UserEvent = {
 						actorName?: string | undefined;
 						actorType?: "admin" | undefined;
 						certificateFingerprints: string[];
+						/**
+						 * @description The details went live from ones saved earlier and tested.
+						 */
+						activatedFromPending?: true | undefined;
 						attributeMappingChanged?: true | undefined;
 						/**
 						 * @description Only the attribute mapping changed; the IdP and its URLs are kept.
@@ -14741,6 +14763,10 @@ export type UserEvent = {
 						rebind?: true | undefined;
 				  }
 				| {
+						/**
+						 * @description The details went live from ones saved earlier and tested.
+						 */
+						activatedFromPending?: true | undefined;
 						attributeMappingChanged?: true | undefined;
 						/**
 						 * @description Only the attribute mapping changed; the IdP and its URLs are kept.
@@ -14754,6 +14780,13 @@ export type UserEvent = {
 						 * @description The IdP or the user id rule changed, so members re-bind by email once.
 						 */
 						rebind?: true | undefined;
+				  }
+				| {
+						connectionId: string;
+						certificateFingerprints: string[];
+						attributeMappingChanged?: true | undefined;
+						attributeMappingOnly?: true | undefined;
+						liveCertificateFingerprints: string[];
 				  }
 				| {
 						connectionId?: string | undefined;
@@ -15452,7 +15485,7 @@ export type UserEvent = {
 								 */
 								scope?: UserEventPayloadBudgetBudgetItemScopeEnumKey | undefined;
 								/**
-								 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
+								 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 								 */
 								scopeId?: string | undefined;
 								/**
@@ -15508,7 +15541,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -15568,7 +15601,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -15627,7 +15660,7 @@ export type UserEvent = {
 							 */
 							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
 							/**
-							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
+							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
 							scopeId?: string | undefined;
 							/**
@@ -15676,7 +15709,7 @@ export type UserEvent = {
 									 */
 									scope?: UserEventPayloadPrevBudgetScopeEnumKey | undefined;
 									/**
-									 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`.
+									 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 									 */
 									scopeId?: string | undefined;
 									/**
@@ -16171,6 +16204,42 @@ export type UserEvent = {
 						 * @description Scopes requested by the model-authored plan.
 						 */
 						requestedScopes: string[];
+				  }
+				| {
+						eventId: string;
+						occurredAt: number;
+						sessionId: string;
+						/**
+						 * @description Currently emitted session kinds: chat, investigation.
+						 */
+						sessionKind: string;
+						/**
+						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
+						 */
+						surface: string;
+						elevatedScopeCount: number;
+						/**
+						 * @description Requested Vercel scopes that are not included in the baseline token.
+						 */
+						elevatedScopes: string[];
+						githubScopeCount: number;
+						/**
+						 * @description External GitHub scopes requested by the plan; these are not Vercel token scopes.
+						 */
+						githubScopes: string[];
+						mergedScopeCount: number;
+						/**
+						 * @description Baseline plus elevated Vercel scopes used when minting scoped tokens.
+						 */
+						mergedScopes: string[];
+						planId: string;
+						requestedScopeCount: number;
+						/**
+						 * @description Scopes requested by the model-authored plan.
+						 */
+						requestedScopes: string[];
+						outcome: UserEventPayloadOutcomeEnum3Key;
+						reason: string;
 				  }
 				| {
 						eventId: string;
@@ -17555,6 +17624,7 @@ export const listEventTypeNameEnum = {
 	"saml-connection-created": "saml-connection-created",
 	"saml-connection-deleted": "saml-connection-deleted",
 	"saml-idp-material-deleted": "saml-idp-material-deleted",
+	"saml-idp-material-pending-set": "saml-idp-material-pending-set",
 	"saml-idp-material-set": "saml-idp-material-set",
 	"saml-idp-material-system-deleted": "saml-idp-material-system-deleted",
 	"saml-idp-material-system-set": "saml-idp-material-system-set",
@@ -17746,6 +17816,8 @@ export const listEventTypeNameEnum = {
 	"vcr-repository-permissions-cleared": "vcr-repository-permissions-cleared",
 	"vcr-repository-visibility-changed": "vcr-repository-visibility-changed",
 	"vercel-agent-elevated-permissions-approved": "vercel-agent-elevated-permissions-approved",
+	"vercel-agent-elevated-permissions-closed": "vercel-agent-elevated-permissions-closed",
+	"vercel-agent-elevated-permissions-denied": "vercel-agent-elevated-permissions-denied",
 	"vercel-agent-elevated-permissions-requested": "vercel-agent-elevated-permissions-requested",
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
@@ -18456,6 +18528,7 @@ export const listEventTypeReplacedByEnum = {
 	"saml-connection-created": "saml-connection-created",
 	"saml-connection-deleted": "saml-connection-deleted",
 	"saml-idp-material-deleted": "saml-idp-material-deleted",
+	"saml-idp-material-pending-set": "saml-idp-material-pending-set",
 	"saml-idp-material-set": "saml-idp-material-set",
 	"saml-idp-material-system-deleted": "saml-idp-material-system-deleted",
 	"saml-idp-material-system-set": "saml-idp-material-system-set",
@@ -18647,6 +18720,8 @@ export const listEventTypeReplacedByEnum = {
 	"vcr-repository-permissions-cleared": "vcr-repository-permissions-cleared",
 	"vcr-repository-visibility-changed": "vcr-repository-visibility-changed",
 	"vercel-agent-elevated-permissions-approved": "vercel-agent-elevated-permissions-approved",
+	"vercel-agent-elevated-permissions-closed": "vercel-agent-elevated-permissions-closed",
+	"vercel-agent-elevated-permissions-denied": "vercel-agent-elevated-permissions-denied",
 	"vercel-agent-elevated-permissions-requested": "vercel-agent-elevated-permissions-requested",
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
@@ -79120,6 +79195,7 @@ export type CreateMicrofrontendsGroupWithApplicationsBody =
 				projectId: string;
 				/**
 				 * @description The default route for the default app of the new microfrontend group
+				 * @maxLength 256
 				 */
 				defaultRoute?: string | undefined;
 			};
@@ -79133,6 +79209,7 @@ export type CreateMicrofrontendsGroupWithApplicationsBody =
 				projectId: string;
 				/**
 				 * @description The default route for the application in the new microfrontend group
+				 * @maxLength 256
 				 */
 				defaultRoute?: string | undefined;
 			}[];
@@ -125052,6 +125129,7 @@ export type UpdateMicrofrontendsBody =
 			isDefaultApp?: boolean | undefined;
 			/**
 			 * @description The default route used for screenshots and preview links for the project
+			 * @maxLength 256
 			 * @example /home
 			 */
 			defaultRoute?: string | undefined;
@@ -152819,6 +152897,11 @@ export type GetDeploymentsQuery = {
 	 * @example ["prj_123","prj_456"]
 	 */
 	projectIds?: string[] | undefined;
+	/**
+	 * @description Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.
+	 * @example ["dpl_5WJWYSyB7BpgTj3EuwF37WMRBXBtPQ2iTMJHJBJyRfd"]
+	 */
+	ids?: string[] | undefined;
 	/**
 	 * @description Filter deployments based on the environment.
 	 * @example production
