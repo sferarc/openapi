@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Netlify's API documentation 2.65.0 OpenAPI spec; do not edit. 188 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Netlify's API documentation 2.66.0 OpenAPI spec; do not edit. 188 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## site
 
