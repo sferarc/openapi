@@ -67538,22 +67538,45 @@ export type MqR2Producer = {
 
 export type MqProducer = MqWorkerProducer | MqR2Producer
 
+/**
+ * @description Number of seconds to delay delivery of all messages to consumers.
+ * @minimum 0
+ * @maximum 86400
+ */
+export type MqQueueSettingsDeliveryDelay = number
+
+/**
+ * @description Indicates if this queue will attempt delivery of messages to any attached consumers.
+ */
+export type MqQueueSettingsDeliveryPaused = boolean
+
+/**
+ * @description Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
+ * @minimum 60
+ * @maximum 1209600
+ */
+export type MqQueueSettingsMessageRetentionPeriod = number
+
 export type MqQueueSettings = {
   /**
    * @description Number of seconds to delay delivery of all messages to consumers.
+   * @minimum 0
+   * @maximum 86400
    * @example 5
    */
-  delivery_delay?: number | undefined;
+  delivery_delay?: MqQueueSettingsDeliveryDelay | undefined;
   /**
-   * @description Indicates if message delivery to consumers is currently paused.
-   * @example true
+   * @description Indicates if this queue will attempt delivery of messages to any attached consumers.
+   * @example false
    */
-  delivery_paused?: boolean | undefined;
+  delivery_paused?: MqQueueSettingsDeliveryPaused | undefined;
   /**
-   * @description Number of seconds after which an unconsumed message will be delayed.
+   * @description Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
+   * @minimum 60
+   * @maximum 1209600
    * @example 345600
    */
-  message_retention_period?: number | undefined;
+  message_retention_period?: MqQueueSettingsMessageRetentionPeriod | undefined;
 }
 
 export type MqQueue = {
@@ -67572,6 +67595,9 @@ export type MqQueue = {
    * @example example-queue
    */
   queue_name?: MqQueueName | undefined;
+  /**
+   * @description Delivery and message retention settings for the queue.
+   */
   settings?: MqQueueSettings | undefined;
 }
 
@@ -207994,7 +208020,6 @@ export type McpPortalsApiListPortalsStatus200 = {
       id: string;
       /**
        * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-       * @default false
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
@@ -208340,7 +208365,6 @@ export type McpPortalsApiCreatePortalsStatus201 = {
       id: string;
       /**
        * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-       * @default false
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
@@ -208938,7 +208962,6 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
       id: string;
       /**
        * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-       * @default false
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
@@ -209295,7 +209318,6 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
       id: string;
       /**
        * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-       * @default false
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
@@ -209798,7 +209820,6 @@ export type McpPortalsApiListServersStatus200 = {
     id: string;
     /**
      * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-     * @default false
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
@@ -210051,7 +210072,6 @@ export type McpPortalsApiCreateServersStatus201 = {
     id: string;
     /**
      * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-     * @default false
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
@@ -210212,7 +210232,6 @@ export type McpPortalsApiCreateServersBody = {
   id: string;
   /**
    * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-   * @default false
    */
   is_shared_oauth_callback_enabled?: boolean | undefined;
   /**
@@ -210427,7 +210446,6 @@ export type McpPortalsApiDeleteServersStatus200 = {
     id: string;
     /**
      * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-     * @default false
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
@@ -210691,7 +210709,6 @@ export type McpPortalsApiFetchServersStatus200 = {
     id: string;
     /**
      * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-     * @default false
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
@@ -210955,7 +210972,6 @@ export type McpPortalsApiUpdateServersStatus200 = {
     id: string;
     /**
      * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-     * @default false
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
@@ -211102,7 +211118,6 @@ export type McpPortalsApiUpdateServersBody = {
   description?: (string | null) | undefined;
   /**
    * @description When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-   * @default false
    */
   is_shared_oauth_callback_enabled?: boolean | undefined;
   /**
@@ -223807,6 +223822,13 @@ export const aigConfigListGatewayStatus200ResultRetryBackoffEnum = {
 
 export type AigConfigListGatewayStatus200ResultRetryBackoffEnumKey = (typeof aigConfigListGatewayStatus200ResultRetryBackoffEnum)[keyof typeof aigConfigListGatewayStatus200ResultRetryBackoffEnum]
 
+export const aigConfigListGatewayStatus200ResultSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey = (typeof aigConfigListGatewayStatus200ResultSecretNameFormatEnum)[keyof typeof aigConfigListGatewayStatus200ResultSecretNameFormatEnum]
+
 export const aigConfigListGatewayStatus200ResultSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -223981,6 +224003,10 @@ export type AigConfigListGatewayStatus200 = {
      * @maximum 5
      */
     retry_max_attempts?: (number | null) | undefined;
+    /**
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     */
+    secret_name_format: AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey;
     spend_limits?: ({
       /**
        * @default false
@@ -224358,6 +224384,13 @@ export const aigConfigCreateGatewayStatus200ResultRetryBackoffEnum = {
 
 export type AigConfigCreateGatewayStatus200ResultRetryBackoffEnumKey = (typeof aigConfigCreateGatewayStatus200ResultRetryBackoffEnum)[keyof typeof aigConfigCreateGatewayStatus200ResultRetryBackoffEnum]
 
+export const aigConfigCreateGatewayStatus200ResultSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey = (typeof aigConfigCreateGatewayStatus200ResultSecretNameFormatEnum)[keyof typeof aigConfigCreateGatewayStatus200ResultSecretNameFormatEnum]
+
 export const aigConfigCreateGatewayStatus200ResultSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -224532,6 +224565,10 @@ export type AigConfigCreateGatewayStatus200 = {
      * @maximum 5
      */
     retry_max_attempts?: (number | null) | undefined;
+    /**
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     */
+    secret_name_format: AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey;
     spend_limits?: ({
       /**
        * @default false
@@ -231775,6 +231812,13 @@ export const aigConfigDeleteGatewayStatus200ResultRetryBackoffEnum = {
 
 export type AigConfigDeleteGatewayStatus200ResultRetryBackoffEnumKey = (typeof aigConfigDeleteGatewayStatus200ResultRetryBackoffEnum)[keyof typeof aigConfigDeleteGatewayStatus200ResultRetryBackoffEnum]
 
+export const aigConfigDeleteGatewayStatus200ResultSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey = (typeof aigConfigDeleteGatewayStatus200ResultSecretNameFormatEnum)[keyof typeof aigConfigDeleteGatewayStatus200ResultSecretNameFormatEnum]
+
 export const aigConfigDeleteGatewayStatus200ResultSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -231949,6 +231993,10 @@ export type AigConfigDeleteGatewayStatus200 = {
      * @maximum 5
      */
     retry_max_attempts?: (number | null) | undefined;
+    /**
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     */
+    secret_name_format: AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey;
     spend_limits?: ({
       /**
        * @default false
@@ -232349,6 +232397,13 @@ export const aigConfigFetchGatewayStatus200ResultRetryBackoffEnum = {
 
 export type AigConfigFetchGatewayStatus200ResultRetryBackoffEnumKey = (typeof aigConfigFetchGatewayStatus200ResultRetryBackoffEnum)[keyof typeof aigConfigFetchGatewayStatus200ResultRetryBackoffEnum]
 
+export const aigConfigFetchGatewayStatus200ResultSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey = (typeof aigConfigFetchGatewayStatus200ResultSecretNameFormatEnum)[keyof typeof aigConfigFetchGatewayStatus200ResultSecretNameFormatEnum]
+
 export const aigConfigFetchGatewayStatus200ResultSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -232523,6 +232578,10 @@ export type AigConfigFetchGatewayStatus200 = {
      * @maximum 5
      */
     retry_max_attempts?: (number | null) | undefined;
+    /**
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     */
+    secret_name_format: AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey;
     spend_limits?: ({
       /**
        * @default false
@@ -232923,6 +232982,13 @@ export const aigConfigUpdateGatewayStatus200ResultRetryBackoffEnum = {
 
 export type AigConfigUpdateGatewayStatus200ResultRetryBackoffEnumKey = (typeof aigConfigUpdateGatewayStatus200ResultRetryBackoffEnum)[keyof typeof aigConfigUpdateGatewayStatus200ResultRetryBackoffEnum]
 
+export const aigConfigUpdateGatewayStatus200ResultSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey = (typeof aigConfigUpdateGatewayStatus200ResultSecretNameFormatEnum)[keyof typeof aigConfigUpdateGatewayStatus200ResultSecretNameFormatEnum]
+
 export const aigConfigUpdateGatewayStatus200ResultSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -233097,6 +233163,10 @@ export type AigConfigUpdateGatewayStatus200 = {
      * @maximum 5
      */
     retry_max_attempts?: (number | null) | undefined;
+    /**
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     */
+    secret_name_format: AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey;
     spend_limits?: ({
       /**
        * @default false
@@ -354954,14 +355024,19 @@ export type QueuesCreateBody = {
      * @maximum 86400
      * @example 5
      */
-    delivery_delay?: number | undefined;
+    delivery_delay?: MqQueueSettingsDeliveryDelay | undefined;
+    /**
+     * @description Indicates if this queue will attempt delivery of messages to any attached consumers.
+     * @example false
+     */
+    delivery_paused?: MqQueueSettingsDeliveryPaused | undefined;
     /**
      * @description Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
      * @minimum 60
      * @maximum 1209600
-     * @example 3600
+     * @example 345600
      */
-    message_retention_period?: number | undefined;
+    message_retention_period?: MqQueueSettingsMessageRetentionPeriod | undefined;
   } | undefined;
 } | undefined
 
