@@ -2,6 +2,163 @@
 
 import * as z from "zod";
 
+/**
+ * Perimeter identity and version metadata.
+ */
+export const perimeterMetadataSchema = z
+	.object({
+		createdAt: z.string().describe("RFC 3339 timestamp of the current version."),
+		id: z.string().meta({ examples: ["pmtr_a1b2c3d4e5f6g7h8i9j0k1l2m3n4"] }),
+		name: z.string().meta({ examples: ["payments-prod"] }),
+		ownerId: z.string(),
+		version: z
+			.number()
+			.describe("The current version. Every configuration change creates a new version."),
+	})
+	.describe("Perimeter identity and version metadata.");
+
+/**
+ * A Perimeter and its active configuration.
+ */
+export const perimeterSchema = z
+	.object({
+		authorizedWorkloads: z
+			.array(
+				z.object({
+					allProjects: z.union([z.literal(false), z.literal(true)]).optional(),
+					ownerId: z.string(),
+					projectId: z.string().optional(),
+					workloadType: z.enum(["build", "ci", "daemon", "function", "sandbox", "vcr"]),
+				}),
+			)
+			.optional(),
+		defaultRoute: z.union([
+			z.strictObject({
+				directInternet: z.looseObject({}),
+			}),
+			z.strictObject({
+				secureCompute: z.object({
+					networks: z.array(
+						z.object({
+							networkId: z.string(),
+							region: z
+								.string()
+								.describe("The Vercel region of the network, like `iad1`.")
+								.meta({ examples: ["iad1"] }),
+						}),
+					),
+				}),
+			}),
+		]),
+		metadata: perimeterMetadataSchema.describe("Perimeter identity and version metadata."),
+		policy: z
+			.union([
+				z.strictObject({
+					denied: z.looseObject({}),
+				}),
+				z.strictObject({
+					internet: z.object({
+						allowedCidrs: z.array(z.string()).optional(),
+						allowedDomains: z.array(z.string()).optional(),
+						deniedCidrs: z.array(z.string()).optional(),
+					}),
+				}),
+				z.strictObject({
+					user: z.object({
+						allowedCidrs: z.array(z.string()).optional(),
+						allowedDomains: z.record(z.string(), z.looseObject({})).optional(),
+						deniedCidrs: z.array(z.string()).optional(),
+						deniedDomains: z.array(z.string()).optional(),
+					}),
+				}),
+			])
+			.optional(),
+		routes: z
+			.array(
+				z.union([
+					z.strictObject({
+						match: z
+							.object({
+								cidrs: z
+									.array(z.string())
+									.optional()
+									.describe("IPv4 network addresses with a prefix length."),
+								domains: z
+									.array(z.string())
+									.optional()
+									.describe(
+										"Matched against the TLS SNI or HTTP Host. Supports a leading wildcard like `*.example.com`.",
+									),
+							})
+							.describe("Matches traffic on any of its domains or CIDRs."),
+						useDefault: z.looseObject({}),
+					}),
+					z.strictObject({
+						match: z
+							.object({
+								cidrs: z
+									.array(z.string())
+									.optional()
+									.describe("IPv4 network addresses with a prefix length."),
+								domains: z
+									.array(z.string())
+									.optional()
+									.describe(
+										"Matched against the TLS SNI or HTTP Host. Supports a leading wildcard like `*.example.com`.",
+									),
+							})
+							.describe("Matches traffic on any of its domains or CIDRs."),
+						route: z.union([
+							z.strictObject({
+								directInternet: z.looseObject({}),
+							}),
+							z.strictObject({
+								secureCompute: z.object({
+									networks: z.array(
+										z.object({
+											networkId: z.string(),
+											region: z
+												.string()
+												.describe("The Vercel region of the network, like `iad1`.")
+												.meta({ examples: ["iad1"] }),
+										}),
+									),
+								}),
+							}),
+						]),
+					}),
+				]),
+			)
+			.optional()
+			.describe(
+				"Traffic no rule matches uses `defaultRoute`. At most one rule is supported, and at most one of `defaultRoute` or a rule may target Secure Compute.",
+			),
+	})
+	.describe("A Perimeter and its active configuration.");
+
+/**
+ * A committed perimeter version without its configuration.
+ */
+export const perimeterVersionSchema = z
+	.object({
+		createdAt: z.string().describe("RFC 3339 timestamp of the version."),
+		createdBy: z
+			.object({
+				userId: z.string(),
+			})
+			.optional()
+			.describe("Present when a user authored the version."),
+		description: z.string().optional().describe("A description of the change."),
+		name: z.string().describe("The perimeter name at this version."),
+		operation: z.enum(["create", "put", "rename", "rollback"]),
+		sourceVersion: z
+			.number()
+			.optional()
+			.describe("The version whose configuration a rollback restored."),
+		version: z.number(),
+	})
+	.describe("A committed perimeter version without its configuration.");
+
 export const aiGatewayEvaluationFallbackConditionSchema: z.ZodType = z.union([
 	z.strictObject({
 		confidenceBelow: z.number(),
@@ -4303,6 +4460,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							name: z.string(),
 							nsnbSideEffect: z
 								.object({
@@ -4482,6 +4645,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -4632,6 +4801,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -4805,6 +4980,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -4990,6 +5171,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -5124,6 +5311,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -5289,6 +5482,12 @@ export const userEventSchema = z
 									"Since December 2022 All project ids associated to this job. Think monorepo. This job will be for one of these project.",
 								),
 							linkedProjectId: z.string().optional(),
+							manualParentJobId: z
+								.string()
+								.optional()
+								.describe(
+									"Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.",
+								),
 							nsnbSideEffect: z
 								.object({
 									action: z.enum(["auto-approved-member", "auto-approved-pending-invite"]),
@@ -8442,6 +8641,21 @@ export const userEventSchema = z
 						.optional(),
 				}),
 				z.strictObject({
+					autoRouter: z.object({
+						id: z.string(),
+						memberCount: z.number().optional(),
+					}),
+				}),
+				z.strictObject({
+					autoRouter: z.object({
+						id: z.string(),
+						memberCount: z.number().optional(),
+					}),
+					changedFields: z
+						.array(z.enum(["decisionModel", "models", "preference", "tierDescriptions"]))
+						.optional(),
+				}),
+				z.strictObject({
 					budget: z
 						.object({
 							alertThresholds: z.array(z.number()).optional(),
@@ -8564,6 +8778,51 @@ export const userEventSchema = z
 				z.strictObject({
 					privateProvider: z.object({
 						slug: z.string(),
+					}),
+				}),
+				z.strictObject({
+					router: z.object({
+						displayName: z.string().optional(),
+						id: z.string(),
+						memberCount: z.number().optional(),
+					}),
+				}),
+				z.strictObject({
+					changedFields: z
+						.array(
+							z.enum([
+								"allowFallbackFromFast",
+								"baseUrl",
+								"byokCredentialIds",
+								"caching",
+								"description",
+								"disallowPromptTraining",
+								"displayName",
+								"has",
+								"hipaaCompliant",
+								"inferenceRegion",
+								"modelSlug",
+								"models",
+								"observabilityTags",
+								"providerOnly",
+								"providerOptions",
+								"providerOrder",
+								"providerTimeouts",
+								"selector",
+								"selectorOptions",
+								"serviceTier",
+								"sort",
+								"speed",
+								"status",
+								"visibility",
+								"zeroDataRetention",
+							]),
+						)
+						.optional(),
+					router: z.object({
+						displayName: z.string().optional(),
+						id: z.string(),
+						memberCount: z.number().optional(),
 					}),
 				}),
 				z.strictObject({
@@ -10079,11 +10338,81 @@ export const userEventSchema = z
 						),
 					}),
 					organizationId: z.string(),
+					previous: z
+						.object({
+							organizationPermissions: z.array(z.enum(["OrgAdmin"])),
+							teamRoles: z.array(
+								z.enum([
+									"BILLING",
+									"CONTRIBUTOR",
+									"DEVELOPER",
+									"MEMBER",
+									"OWNER",
+									"SECURITY",
+									"VIEWER",
+									"VIEWER_FOR_PLUS",
+								]),
+							),
+							teams: z.record(
+								z.string(),
+								z.object({
+									teamRoles: z.array(
+										z.enum([
+											"BILLING",
+											"CONTRIBUTOR",
+											"DEVELOPER",
+											"MEMBER",
+											"OWNER",
+											"SECURITY",
+											"VIEWER",
+											"VIEWER_FOR_PLUS",
+										]),
+									),
+								}),
+							),
+						})
+						.nullish()
+						.describe("The overwritten assignments; `null` when the upsert created the group."),
 				}),
 				z.strictObject({
 					directoryGroupId: z.string(),
 					directoryId: z.string(),
 					organizationId: z.string(),
+					previous: z
+						.object({
+							organizationPermissions: z.array(z.enum(["OrgAdmin"])),
+							teamRoles: z.array(
+								z.enum([
+									"BILLING",
+									"CONTRIBUTOR",
+									"DEVELOPER",
+									"MEMBER",
+									"OWNER",
+									"SECURITY",
+									"VIEWER",
+									"VIEWER_FOR_PLUS",
+								]),
+							),
+							teams: z.record(
+								z.string(),
+								z.object({
+									teamRoles: z.array(
+										z.enum([
+											"BILLING",
+											"CONTRIBUTOR",
+											"DEVELOPER",
+											"MEMBER",
+											"OWNER",
+											"SECURITY",
+											"VIEWER",
+											"VIEWER_FOR_PLUS",
+										]),
+									),
+								}),
+							),
+						})
+						.optional()
+						.describe("The deleted configuration's assignments — the audit record's before-side."),
 				}),
 				z.strictObject({
 					copiedDomains: z.array(z.string()),
@@ -12538,6 +12867,9 @@ export const userEventSchema = z
 				"ai-gateway-api-key-deleted",
 				"ai-gateway-api-key-quota-updated",
 				"ai-gateway-auto-reload-updated",
+				"ai-gateway-auto-router-created",
+				"ai-gateway-auto-router-deleted",
+				"ai-gateway-auto-router-updated",
 				"ai-gateway-budget-default-updated",
 				"ai-gateway-byok-credential-created",
 				"ai-gateway-byok-credential-deleted",
@@ -12570,6 +12902,11 @@ export const userEventSchema = z
 				"ai-gateway-prompt-training-opt-out-toggled",
 				"ai-gateway-provider-allowlist-providers-updated",
 				"ai-gateway-provider-allowlist-toggled",
+				"ai-gateway-router-archived",
+				"ai-gateway-router-created",
+				"ai-gateway-router-deleted",
+				"ai-gateway-router-restored",
+				"ai-gateway-router-updated",
 				"ai-gateway-rule-created",
 				"ai-gateway-rule-deleted",
 				"ai-gateway-rule-updated",
@@ -13519,6 +13856,9 @@ export const listEventTypeSchema = z
 				"ai-gateway-api-key-deleted",
 				"ai-gateway-api-key-quota-updated",
 				"ai-gateway-auto-reload-updated",
+				"ai-gateway-auto-router-created",
+				"ai-gateway-auto-router-deleted",
+				"ai-gateway-auto-router-updated",
 				"ai-gateway-budget-default-updated",
 				"ai-gateway-byok-credential-created",
 				"ai-gateway-byok-credential-deleted",
@@ -13551,6 +13891,11 @@ export const listEventTypeSchema = z
 				"ai-gateway-prompt-training-opt-out-toggled",
 				"ai-gateway-provider-allowlist-providers-updated",
 				"ai-gateway-provider-allowlist-toggled",
+				"ai-gateway-router-archived",
+				"ai-gateway-router-created",
+				"ai-gateway-router-deleted",
+				"ai-gateway-router-restored",
+				"ai-gateway-router-updated",
 				"ai-gateway-rule-created",
 				"ai-gateway-rule-deleted",
 				"ai-gateway-rule-updated",
@@ -14392,6 +14737,9 @@ export const listEventTypeSchema = z
 					"ai-gateway-api-key-deleted",
 					"ai-gateway-api-key-quota-updated",
 					"ai-gateway-auto-reload-updated",
+					"ai-gateway-auto-router-created",
+					"ai-gateway-auto-router-deleted",
+					"ai-gateway-auto-router-updated",
 					"ai-gateway-budget-default-updated",
 					"ai-gateway-byok-credential-created",
 					"ai-gateway-byok-credential-deleted",
@@ -14424,6 +14772,11 @@ export const listEventTypeSchema = z
 					"ai-gateway-prompt-training-opt-out-toggled",
 					"ai-gateway-provider-allowlist-providers-updated",
 					"ai-gateway-provider-allowlist-toggled",
+					"ai-gateway-router-archived",
+					"ai-gateway-router-created",
+					"ai-gateway-router-deleted",
+					"ai-gateway-router-restored",
+					"ai-gateway-router-updated",
 					"ai-gateway-rule-created",
 					"ai-gateway-rule-deleted",
 					"ai-gateway-rule-updated",
@@ -18854,6 +19207,853 @@ export const vercelRateLimitErrorSchema = z.object({
 		code: z.string(),
 		limit: rateLimitNoticeSchema.optional(),
 	}),
+});
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const createPerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const createPerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const createPerimeterStatus201Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const createPerimeterStatus400Schema = z.unknown();
+
+export const createPerimeterStatus403Schema = z.unknown();
+
+export const createPerimeterStatus404Schema = z.unknown();
+
+export const createPerimeterStatus409Schema = z.unknown();
+
+export const createPerimeterStatus503Schema = z.unknown();
+
+export const createPerimeterResponseSchema = createPerimeterStatus201Schema;
+
+export const createPerimeterErrorSchema = z.union([
+	createPerimeterStatus400Schema,
+	createPerimeterStatus403Schema,
+	createPerimeterStatus404Schema,
+	createPerimeterStatus409Schema,
+	createPerimeterStatus503Schema,
+]);
+
+export const createPerimeterBodySchema = z
+	.strictObject({
+		metadata: z.strictObject({
+			name: z
+				.string()
+				.max(100)
+				.regex(/^[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?$/)
+				.describe("The Perimeter name. Unique within the owner."),
+		}),
+		policy: z.object({}).optional(),
+		authorizedWorkloads: z
+			.array(
+				z
+					.union([
+						z.object({
+							projectId: z.string(),
+						}),
+						z.object({
+							allProjects: z.boolean(),
+						}),
+					])
+					.and(
+						z.strictObject({
+							ownerId: z.string(),
+							projectId: z.string().optional(),
+							allProjects: z.boolean().optional(),
+							workloadType: z.string(),
+						}),
+					),
+			)
+			.optional(),
+		defaultRoute: z.union([
+			z.strictObject({
+				directInternet: z.strictObject({}),
+			}),
+			z.strictObject({
+				secureCompute: z.strictObject({
+					networks: z
+						.array(
+							z.strictObject({
+								networkId: z.string(),
+								region: z.string().describe("The Vercel region of the network, like `iad1`."),
+							}),
+						)
+						.min(1),
+				}),
+			}),
+		]),
+		routes: z
+			.array(
+				z
+					.union([
+						z.object({
+							useDefault: z.strictObject({}),
+						}),
+						z.object({
+							route: z.union([
+								z.strictObject({
+									directInternet: z.strictObject({}),
+								}),
+								z.strictObject({
+									secureCompute: z.strictObject({
+										networks: z
+											.array(
+												z.strictObject({
+													networkId: z.string(),
+													region: z
+														.string()
+														.describe("The Vercel region of the network, like `iad1`."),
+												}),
+											)
+											.min(1),
+									}),
+								}),
+							]),
+						}),
+					])
+					.and(
+						z.strictObject({
+							match: z.strictObject({
+								domains: z.array(z.string().max(253)).max(100).optional(),
+								cidrs: z.array(z.string().max(18)).max(100).optional(),
+							}),
+							useDefault: z.strictObject({}).optional(),
+							route: z
+								.union([
+									z.strictObject({
+										directInternet: z.strictObject({}),
+									}),
+									z.strictObject({
+										secureCompute: z.strictObject({
+											networks: z
+												.array(
+													z.strictObject({
+														networkId: z.string(),
+														region: z
+															.string()
+															.describe("The Vercel region of the network, like `iad1`."),
+													}),
+												)
+												.min(1),
+										}),
+									}),
+								])
+								.optional(),
+						}),
+					),
+			)
+			.max(1)
+			.optional(),
+	})
+	.optional();
+
+export const createPerimeterQuerySchema = z.object({
+	teamId: createPerimeterQueryTeamIdSchema,
+	slug: createPerimeterQuerySlugSchema,
+});
+
+/**
+ * Maximum number of perimeters to return.
+ */
+export const listPerimetersQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(100)
+	.optional()
+	.describe("Maximum number of perimeters to return.");
+
+/**
+ * Continuation cursor for the next page.
+ */
+export const listPerimetersQueryNextSchema = z
+	.string()
+	.max(1024)
+	.regex(/^[A-Za-z0-9_-]+$/)
+	.optional()
+	.describe("Continuation cursor for the next page.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const listPerimetersQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const listPerimetersQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const listPerimetersStatus200Schema = z.object({
+	pagination: z.object({
+		count: z.number(),
+		next: z.string().nullable(),
+	}),
+	perimeters: z.array(
+		z.object({
+			metadata: perimeterMetadataSchema.describe("Perimeter identity and version metadata."),
+		}),
+	),
+});
+
+export const listPerimetersStatus400Schema = z.unknown();
+
+export const listPerimetersStatus403Schema = z.unknown();
+
+export const listPerimetersStatus404Schema = z.unknown();
+
+export const listPerimetersStatus409Schema = z.unknown();
+
+export const listPerimetersStatus503Schema = z.unknown();
+
+export const listPerimetersResponseSchema = listPerimetersStatus200Schema;
+
+export const listPerimetersErrorSchema = z.union([
+	listPerimetersStatus400Schema,
+	listPerimetersStatus403Schema,
+	listPerimetersStatus404Schema,
+	listPerimetersStatus409Schema,
+	listPerimetersStatus503Schema,
+]);
+
+export const listPerimetersQuerySchema = z.object({
+	limit: listPerimetersQueryLimitSchema,
+	next: listPerimetersQueryNextSchema,
+	teamId: listPerimetersQueryTeamIdSchema,
+	slug: listPerimetersQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const rollbackPerimeterPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * The version that must still be current for this mutation.
+ */
+export const rollbackPerimeterQueryPreviousVersionSchema = z
+	.int()
+	.min(1)
+	.max(4294967295)
+	.describe("The version that must still be current for this mutation.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const rollbackPerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const rollbackPerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const rollbackPerimeterStatus200Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const rollbackPerimeterStatus400Schema = z.unknown();
+
+export const rollbackPerimeterStatus403Schema = z.unknown();
+
+export const rollbackPerimeterStatus404Schema = z.unknown();
+
+export const rollbackPerimeterStatus409Schema = z.unknown();
+
+export const rollbackPerimeterStatus503Schema = z.unknown();
+
+export const rollbackPerimeterResponseSchema = rollbackPerimeterStatus200Schema;
+
+export const rollbackPerimeterErrorSchema = z.union([
+	rollbackPerimeterStatus400Schema,
+	rollbackPerimeterStatus403Schema,
+	rollbackPerimeterStatus404Schema,
+	rollbackPerimeterStatus409Schema,
+	rollbackPerimeterStatus503Schema,
+]);
+
+export const rollbackPerimeterBodySchema = z
+	.strictObject({
+		sourceVersion: z.int().min(1).max(4294967295),
+		description: z.string().max(250).optional().describe("A description of the change."),
+	})
+	.optional();
+
+export const rollbackPerimeterPathSchema = z.object({
+	perimeterId: rollbackPerimeterPathPerimeterIdSchema,
+});
+
+export const rollbackPerimeterQuerySchema = z.object({
+	previousVersion: rollbackPerimeterQueryPreviousVersionSchema,
+	teamId: rollbackPerimeterQueryTeamIdSchema,
+	slug: rollbackPerimeterQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const renamePerimeterPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * The version that must still be current for this mutation.
+ */
+export const renamePerimeterQueryPreviousVersionSchema = z
+	.int()
+	.min(1)
+	.max(4294967295)
+	.describe("The version that must still be current for this mutation.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const renamePerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const renamePerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const renamePerimeterStatus200Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const renamePerimeterStatus400Schema = z.unknown();
+
+export const renamePerimeterStatus403Schema = z.unknown();
+
+export const renamePerimeterStatus404Schema = z.unknown();
+
+export const renamePerimeterStatus409Schema = z.unknown();
+
+export const renamePerimeterStatus503Schema = z.unknown();
+
+export const renamePerimeterResponseSchema = renamePerimeterStatus200Schema;
+
+export const renamePerimeterErrorSchema = z.union([
+	renamePerimeterStatus400Schema,
+	renamePerimeterStatus403Schema,
+	renamePerimeterStatus404Schema,
+	renamePerimeterStatus409Schema,
+	renamePerimeterStatus503Schema,
+]);
+
+export const renamePerimeterBodySchema = z
+	.strictObject({
+		name: z
+			.string()
+			.max(100)
+			.regex(/^[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?$/)
+			.describe("The Perimeter name. Unique within the owner."),
+		description: z.string().max(250).optional().describe("A description of the change."),
+	})
+	.optional();
+
+export const renamePerimeterPathSchema = z.object({
+	perimeterId: renamePerimeterPathPerimeterIdSchema,
+});
+
+export const renamePerimeterQuerySchema = z.object({
+	previousVersion: renamePerimeterQueryPreviousVersionSchema,
+	teamId: renamePerimeterQueryTeamIdSchema,
+	slug: renamePerimeterQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID, or a current or former perimeter name. A former name resolves until another perimeter claims it.
+ */
+export const getPerimeterPathPerimeterIdSchema = z
+	.union([
+		z.string().regex(/^pmtr_[a-z0-9]{28}$/),
+		z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?$/),
+	])
+	.describe(
+		"The perimeter ID, or a current or former perimeter name. A former name resolves until another perimeter claims it.",
+	);
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const getPerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const getPerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const getPerimeterStatus200Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const getPerimeterStatus400Schema = z.unknown();
+
+export const getPerimeterStatus403Schema = z.unknown();
+
+export const getPerimeterStatus404Schema = z.unknown();
+
+export const getPerimeterResponseSchema = getPerimeterStatus200Schema;
+
+export const getPerimeterErrorSchema = z.union([
+	getPerimeterStatus400Schema,
+	getPerimeterStatus403Schema,
+	getPerimeterStatus404Schema,
+]);
+
+export const getPerimeterPathSchema = z.object({
+	perimeterId: getPerimeterPathPerimeterIdSchema,
+});
+
+export const getPerimeterQuerySchema = z.object({
+	teamId: getPerimeterQueryTeamIdSchema,
+	slug: getPerimeterQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const putPerimeterPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * The version that must still be current for this mutation.
+ */
+export const putPerimeterQueryPreviousVersionSchema = z
+	.int()
+	.min(1)
+	.max(4294967295)
+	.describe("The version that must still be current for this mutation.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const putPerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const putPerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const putPerimeterStatus200Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const putPerimeterStatus400Schema = z.unknown();
+
+export const putPerimeterStatus403Schema = z.unknown();
+
+export const putPerimeterStatus404Schema = z.unknown();
+
+export const putPerimeterStatus409Schema = z.unknown();
+
+export const putPerimeterStatus503Schema = z.unknown();
+
+export const putPerimeterResponseSchema = putPerimeterStatus200Schema;
+
+export const putPerimeterErrorSchema = z.union([
+	putPerimeterStatus400Schema,
+	putPerimeterStatus403Schema,
+	putPerimeterStatus404Schema,
+	putPerimeterStatus409Schema,
+	putPerimeterStatus503Schema,
+]);
+
+export const putPerimeterBodySchema = z
+	.strictObject({
+		policy: z.object({}).nullable().describe("`null` stores the perimeter without a policy."),
+		authorizedWorkloads: z
+			.array(
+				z
+					.union([
+						z.object({
+							projectId: z.string(),
+						}),
+						z.object({
+							allProjects: z.boolean(),
+						}),
+					])
+					.and(
+						z.strictObject({
+							ownerId: z.string(),
+							projectId: z.string().optional(),
+							allProjects: z.boolean().optional(),
+							workloadType: z.string(),
+						}),
+					),
+			)
+			.describe("An empty array authorizes no workloads."),
+		defaultRoute: z.union([
+			z.strictObject({
+				directInternet: z.strictObject({}),
+			}),
+			z.strictObject({
+				secureCompute: z.strictObject({
+					networks: z
+						.array(
+							z.strictObject({
+								networkId: z.string(),
+								region: z.string().describe("The Vercel region of the network, like `iad1`."),
+							}),
+						)
+						.min(1),
+				}),
+			}),
+		]),
+		routes: z
+			.array(
+				z
+					.union([
+						z.object({
+							useDefault: z.strictObject({}),
+						}),
+						z.object({
+							route: z.union([
+								z.strictObject({
+									directInternet: z.strictObject({}),
+								}),
+								z.strictObject({
+									secureCompute: z.strictObject({
+										networks: z
+											.array(
+												z.strictObject({
+													networkId: z.string(),
+													region: z
+														.string()
+														.describe("The Vercel region of the network, like `iad1`."),
+												}),
+											)
+											.min(1),
+									}),
+								}),
+							]),
+						}),
+					])
+					.and(
+						z.strictObject({
+							match: z.strictObject({
+								domains: z.array(z.string().max(253)).max(100).optional(),
+								cidrs: z.array(z.string().max(18)).max(100).optional(),
+							}),
+							useDefault: z.strictObject({}).optional(),
+							route: z
+								.union([
+									z.strictObject({
+										directInternet: z.strictObject({}),
+									}),
+									z.strictObject({
+										secureCompute: z.strictObject({
+											networks: z
+												.array(
+													z.strictObject({
+														networkId: z.string(),
+														region: z
+															.string()
+															.describe("The Vercel region of the network, like `iad1`."),
+													}),
+												)
+												.min(1),
+										}),
+									}),
+								])
+								.optional(),
+						}),
+					),
+			)
+			.max(1)
+			.optional(),
+		description: z.string().max(250).optional().describe("A description of the change."),
+	})
+	.optional();
+
+export const putPerimeterPathSchema = z.object({
+	perimeterId: putPerimeterPathPerimeterIdSchema,
+});
+
+export const putPerimeterQuerySchema = z.object({
+	previousVersion: putPerimeterQueryPreviousVersionSchema,
+	teamId: putPerimeterQueryTeamIdSchema,
+	slug: putPerimeterQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const deletePerimeterPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * The version that must still be current for this mutation.
+ */
+export const deletePerimeterQueryPreviousVersionSchema = z
+	.int()
+	.min(1)
+	.max(4294967295)
+	.describe("The version that must still be current for this mutation.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const deletePerimeterQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const deletePerimeterQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const deletePerimeterStatus204Schema = z.void();
+
+export const deletePerimeterStatus400Schema = z.unknown();
+
+export const deletePerimeterStatus403Schema = z.unknown();
+
+export const deletePerimeterStatus404Schema = z.unknown();
+
+export const deletePerimeterStatus409Schema = z.unknown();
+
+export const deletePerimeterStatus503Schema = z.unknown();
+
+export const deletePerimeterResponseSchema = deletePerimeterStatus204Schema;
+
+export const deletePerimeterErrorSchema = z.union([
+	deletePerimeterStatus400Schema,
+	deletePerimeterStatus403Schema,
+	deletePerimeterStatus404Schema,
+	deletePerimeterStatus409Schema,
+	deletePerimeterStatus503Schema,
+]);
+
+export const deletePerimeterPathSchema = z.object({
+	perimeterId: deletePerimeterPathPerimeterIdSchema,
+});
+
+export const deletePerimeterQuerySchema = z.object({
+	previousVersion: deletePerimeterQueryPreviousVersionSchema,
+	teamId: deletePerimeterQueryTeamIdSchema,
+	slug: deletePerimeterQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const listPerimeterVersionsPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * Maximum number of versions to return.
+ */
+export const listPerimeterVersionsQueryLimitSchema = z
+	.int()
+	.min(1)
+	.max(100)
+	.optional()
+	.describe("Maximum number of versions to return.");
+
+/**
+ * Continuation cursor for the next page.
+ */
+export const listPerimeterVersionsQueryNextSchema = z
+	.string()
+	.max(1024)
+	.regex(/^[A-Za-z0-9_-]+$/)
+	.optional()
+	.describe("Continuation cursor for the next page.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const listPerimeterVersionsQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const listPerimeterVersionsQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const listPerimeterVersionsStatus200Schema = z.object({
+	pagination: z.object({
+		count: z.number(),
+		next: z.string().nullable(),
+	}),
+	versions: z.array(perimeterVersionSchema),
+});
+
+export const listPerimeterVersionsStatus400Schema = z.unknown();
+
+export const listPerimeterVersionsStatus403Schema = z.unknown();
+
+export const listPerimeterVersionsStatus404Schema = z.unknown();
+
+export const listPerimeterVersionsStatus409Schema = z.unknown();
+
+export const listPerimeterVersionsStatus503Schema = z.unknown();
+
+export const listPerimeterVersionsResponseSchema = listPerimeterVersionsStatus200Schema;
+
+export const listPerimeterVersionsErrorSchema = z.union([
+	listPerimeterVersionsStatus400Schema,
+	listPerimeterVersionsStatus403Schema,
+	listPerimeterVersionsStatus404Schema,
+	listPerimeterVersionsStatus409Schema,
+	listPerimeterVersionsStatus503Schema,
+]);
+
+export const listPerimeterVersionsPathSchema = z.object({
+	perimeterId: listPerimeterVersionsPathPerimeterIdSchema,
+});
+
+export const listPerimeterVersionsQuerySchema = z.object({
+	limit: listPerimeterVersionsQueryLimitSchema,
+	next: listPerimeterVersionsQueryNextSchema,
+	teamId: listPerimeterVersionsQueryTeamIdSchema,
+	slug: listPerimeterVersionsQuerySlugSchema,
+});
+
+/**
+ * The perimeter ID.
+ */
+export const getPerimeterVersionPathPerimeterIdSchema = z
+	.string()
+	.regex(/^pmtr_[a-z0-9]{28}$/)
+	.describe("The perimeter ID.");
+
+/**
+ * The perimeter version.
+ */
+export const getPerimeterVersionPathNumberSchema = z
+	.int()
+	.min(1)
+	.max(4294967295)
+	.describe("The perimeter version.");
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const getPerimeterVersionQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const getPerimeterVersionQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const getPerimeterVersionStatus200Schema = perimeterSchema.describe(
+	"A Perimeter and its active configuration.",
+);
+
+export const getPerimeterVersionStatus400Schema = z.unknown();
+
+export const getPerimeterVersionStatus403Schema = z.unknown();
+
+export const getPerimeterVersionStatus404Schema = z.unknown();
+
+export const getPerimeterVersionStatus409Schema = z.unknown();
+
+export const getPerimeterVersionStatus503Schema = z.unknown();
+
+export const getPerimeterVersionResponseSchema = getPerimeterVersionStatus200Schema;
+
+export const getPerimeterVersionErrorSchema = z.union([
+	getPerimeterVersionStatus400Schema,
+	getPerimeterVersionStatus403Schema,
+	getPerimeterVersionStatus404Schema,
+	getPerimeterVersionStatus409Schema,
+	getPerimeterVersionStatus503Schema,
+]);
+
+export const getPerimeterVersionPathSchema = z.object({
+	perimeterId: getPerimeterVersionPathPerimeterIdSchema,
+	number: getPerimeterVersionPathNumberSchema,
+});
+
+export const getPerimeterVersionQuerySchema = z.object({
+	teamId: getPerimeterVersionQueryTeamIdSchema,
+	slug: getPerimeterVersionQuerySlugSchema,
 });
 
 export const readAccessGroupPathIdOrNameSchema = z.string();
@@ -31165,7 +32365,8 @@ export const getDeploymentStatus200Schema = z.union([
 								}),
 							]),
 						)
-						.optional(),
+						.optional()
+						.describe("Deprecated alias of `triggers`."),
 					functionFailoverRegions: z.array(z.string()).optional(),
 					includeFiles: z.string().optional(),
 					installCommand: z
@@ -31181,6 +32382,80 @@ export const getDeploymentStatus200Schema = z.union([
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+					triggers: z
+						.array(
+							z.discriminatedUnion("type", [
+								z.object({
+									consumer: z
+										.string()
+										.describe("Name of the consumer group for this trigger (REQUIRED)"),
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v1beta"])
+										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+								}),
+								z.object({
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v2beta"])
+										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+								}),
+								z.object({
+									type: z
+										.enum(["schedule/v1beta"])
+										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+								}),
+							]),
+						)
+						.optional(),
 				}),
 			)
 			.nullish(),
@@ -32396,7 +33671,8 @@ export const getDeploymentStatus200Schema = z.union([
 															}),
 														]),
 													)
-													.optional(),
+													.optional()
+													.describe("Deprecated alias of `triggers`."),
 												functionFailoverRegions: z.array(z.string()).optional(),
 												includeFiles: z.string().optional(),
 												installCommand: z
@@ -32413,6 +33689,86 @@ export const getDeploymentStatus200Schema = z.union([
 												runtime: z.string().optional(),
 												supportsCancellation: z
 													.union([z.literal(false), z.literal(true)])
+													.optional(),
+												triggers: z
+													.array(
+														z.discriminatedUnion("type", [
+															z.object({
+																consumer: z
+																	.string()
+																	.describe(
+																		"Name of the consumer group for this trigger (REQUIRED)",
+																	),
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v1beta"])
+																	.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+															}),
+															z.object({
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v2beta"])
+																	.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+															}),
+															z.object({
+																type: z
+																	.enum(["schedule/v1beta"])
+																	.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+															}),
+														]),
+													)
 													.optional(),
 											}),
 										)
@@ -32460,7 +33816,7 @@ export const getDeploymentStatus200Schema = z.union([
 										.union([z.literal(false), z.literal(true)])
 										.optional()
 										.describe(
-											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
@@ -32735,7 +34091,8 @@ export const getDeploymentStatus200Schema = z.union([
 																}),
 															]),
 														)
-														.optional(),
+														.optional()
+														.describe("Deprecated alias of `triggers`."),
 													functionFailoverRegions: z.array(z.string()).optional(),
 													includeFiles: z.string().optional(),
 													installCommand: z
@@ -32752,6 +34109,86 @@ export const getDeploymentStatus200Schema = z.union([
 													runtime: z.string().optional(),
 													supportsCancellation: z
 														.union([z.literal(false), z.literal(true)])
+														.optional(),
+													triggers: z
+														.array(
+															z.discriminatedUnion("type", [
+																z.object({
+																	consumer: z
+																		.string()
+																		.describe(
+																			"Name of the consumer group for this trigger (REQUIRED)",
+																		),
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v1beta"])
+																		.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+																}),
+																z.object({
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v2beta"])
+																		.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+																}),
+																z.object({
+																	type: z
+																		.enum(["schedule/v1beta"])
+																		.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+																}),
+															]),
+														)
 														.optional(),
 												}),
 											)
@@ -32801,7 +34238,7 @@ export const getDeploymentStatus200Schema = z.union([
 											.union([z.literal(false), z.literal(true)])
 											.optional()
 											.describe(
-												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+												"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
@@ -32930,7 +34367,8 @@ export const getDeploymentStatus200Schema = z.union([
 												}),
 											]),
 										)
-										.optional(),
+										.optional()
+										.describe("Deprecated alias of `triggers`."),
 									functionFailoverRegions: z.array(z.string()).optional(),
 									includeFiles: z.string().optional(),
 									installCommand: z
@@ -32946,6 +34384,84 @@ export const getDeploymentStatus200Schema = z.union([
 									regions: z.array(z.string()).optional(),
 									runtime: z.string().optional(),
 									supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+									triggers: z
+										.array(
+											z.discriminatedUnion("type", [
+												z.object({
+													consumer: z
+														.string()
+														.describe("Name of the consumer group for this trigger (REQUIRED)"),
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v1beta"])
+														.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+												}),
+												z.object({
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v2beta"])
+														.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+												}),
+												z.object({
+													type: z
+														.enum(["schedule/v1beta"])
+														.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+												}),
+											]),
+										)
+										.optional(),
 								}),
 							)
 							.optional()
@@ -34838,7 +36354,8 @@ export const createDeploymentStatus200Schema = z.union([
 								}),
 							]),
 						)
-						.optional(),
+						.optional()
+						.describe("Deprecated alias of `triggers`."),
 					functionFailoverRegions: z.array(z.string()).optional(),
 					includeFiles: z.string().optional(),
 					installCommand: z
@@ -34854,6 +36371,80 @@ export const createDeploymentStatus200Schema = z.union([
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+					triggers: z
+						.array(
+							z.discriminatedUnion("type", [
+								z.object({
+									consumer: z
+										.string()
+										.describe("Name of the consumer group for this trigger (REQUIRED)"),
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v1beta"])
+										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+								}),
+								z.object({
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v2beta"])
+										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+								}),
+								z.object({
+									type: z
+										.enum(["schedule/v1beta"])
+										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+								}),
+							]),
+						)
+						.optional(),
 				}),
 			)
 			.nullish(),
@@ -36069,7 +37660,8 @@ export const createDeploymentStatus200Schema = z.union([
 															}),
 														]),
 													)
-													.optional(),
+													.optional()
+													.describe("Deprecated alias of `triggers`."),
 												functionFailoverRegions: z.array(z.string()).optional(),
 												includeFiles: z.string().optional(),
 												installCommand: z
@@ -36086,6 +37678,86 @@ export const createDeploymentStatus200Schema = z.union([
 												runtime: z.string().optional(),
 												supportsCancellation: z
 													.union([z.literal(false), z.literal(true)])
+													.optional(),
+												triggers: z
+													.array(
+														z.discriminatedUnion("type", [
+															z.object({
+																consumer: z
+																	.string()
+																	.describe(
+																		"Name of the consumer group for this trigger (REQUIRED)",
+																	),
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v1beta"])
+																	.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+															}),
+															z.object({
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v2beta"])
+																	.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+															}),
+															z.object({
+																type: z
+																	.enum(["schedule/v1beta"])
+																	.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+															}),
+														]),
+													)
 													.optional(),
 											}),
 										)
@@ -36133,7 +37805,7 @@ export const createDeploymentStatus200Schema = z.union([
 										.union([z.literal(false), z.literal(true)])
 										.optional()
 										.describe(
-											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
@@ -36408,7 +38080,8 @@ export const createDeploymentStatus200Schema = z.union([
 																}),
 															]),
 														)
-														.optional(),
+														.optional()
+														.describe("Deprecated alias of `triggers`."),
 													functionFailoverRegions: z.array(z.string()).optional(),
 													includeFiles: z.string().optional(),
 													installCommand: z
@@ -36425,6 +38098,86 @@ export const createDeploymentStatus200Schema = z.union([
 													runtime: z.string().optional(),
 													supportsCancellation: z
 														.union([z.literal(false), z.literal(true)])
+														.optional(),
+													triggers: z
+														.array(
+															z.discriminatedUnion("type", [
+																z.object({
+																	consumer: z
+																		.string()
+																		.describe(
+																			"Name of the consumer group for this trigger (REQUIRED)",
+																		),
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v1beta"])
+																		.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+																}),
+																z.object({
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v2beta"])
+																		.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+																}),
+																z.object({
+																	type: z
+																		.enum(["schedule/v1beta"])
+																		.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+																}),
+															]),
+														)
 														.optional(),
 												}),
 											)
@@ -36474,7 +38227,7 @@ export const createDeploymentStatus200Schema = z.union([
 											.union([z.literal(false), z.literal(true)])
 											.optional()
 											.describe(
-												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+												"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
@@ -36603,7 +38356,8 @@ export const createDeploymentStatus200Schema = z.union([
 												}),
 											]),
 										)
-										.optional(),
+										.optional()
+										.describe("Deprecated alias of `triggers`."),
 									functionFailoverRegions: z.array(z.string()).optional(),
 									includeFiles: z.string().optional(),
 									installCommand: z
@@ -36619,6 +38373,84 @@ export const createDeploymentStatus200Schema = z.union([
 									regions: z.array(z.string()).optional(),
 									runtime: z.string().optional(),
 									supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+									triggers: z
+										.array(
+											z.discriminatedUnion("type", [
+												z.object({
+													consumer: z
+														.string()
+														.describe("Name of the consumer group for this trigger (REQUIRED)"),
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v1beta"])
+														.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+												}),
+												z.object({
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v2beta"])
+														.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+												}),
+												z.object({
+													type: z
+														.enum(["schedule/v1beta"])
+														.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+												}),
+											]),
+										)
+										.optional(),
 								}),
 							)
 							.optional()
@@ -38318,7 +40150,8 @@ export const cancelDeploymentStatus200Schema = z
 								}),
 							]),
 						)
-						.optional(),
+						.optional()
+						.describe("Deprecated alias of `triggers`."),
 					functionFailoverRegions: z.array(z.string()).optional(),
 					includeFiles: z.string().optional(),
 					installCommand: z
@@ -38334,6 +40167,80 @@ export const cancelDeploymentStatus200Schema = z
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+					triggers: z
+						.array(
+							z.discriminatedUnion("type", [
+								z.object({
+									consumer: z
+										.string()
+										.describe("Name of the consumer group for this trigger (REQUIRED)"),
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v1beta"])
+										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+								}),
+								z.object({
+									initialDelaySeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxConcurrency: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									maxDeliveries: z
+										.number()
+										.optional()
+										.describe(
+											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+										),
+									retryAfterSeconds: z
+										.number()
+										.optional()
+										.describe(
+											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+										),
+									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
+									type: z
+										.enum(["queue/v2beta"])
+										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+								}),
+								z.object({
+									type: z
+										.enum(["schedule/v1beta"])
+										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+								}),
+							]),
+						)
+						.optional(),
 				}),
 			)
 			.nullish(),
@@ -39549,7 +41456,8 @@ export const cancelDeploymentStatus200Schema = z
 															}),
 														]),
 													)
-													.optional(),
+													.optional()
+													.describe("Deprecated alias of `triggers`."),
 												functionFailoverRegions: z.array(z.string()).optional(),
 												includeFiles: z.string().optional(),
 												installCommand: z
@@ -39566,6 +41474,86 @@ export const cancelDeploymentStatus200Schema = z
 												runtime: z.string().optional(),
 												supportsCancellation: z
 													.union([z.literal(false), z.literal(true)])
+													.optional(),
+												triggers: z
+													.array(
+														z.discriminatedUnion("type", [
+															z.object({
+																consumer: z
+																	.string()
+																	.describe(
+																		"Name of the consumer group for this trigger (REQUIRED)",
+																	),
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v1beta"])
+																	.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+															}),
+															z.object({
+																initialDelaySeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxConcurrency: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																maxDeliveries: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																	),
+																retryAfterSeconds: z
+																	.number()
+																	.optional()
+																	.describe(
+																		"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																	),
+																topic: z
+																	.string()
+																	.describe("Name of the queue topic to consume from (REQUIRED)"),
+																type: z
+																	.enum(["queue/v2beta"])
+																	.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+															}),
+															z.object({
+																type: z
+																	.enum(["schedule/v1beta"])
+																	.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+															}),
+														]),
+													)
 													.optional(),
 											}),
 										)
@@ -39613,7 +41601,7 @@ export const cancelDeploymentStatus200Schema = z
 										.union([z.literal(false), z.literal(true)])
 										.optional()
 										.describe(
-											"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+											"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 										),
 									rust: z.string().optional(),
 									schedulesEntrypoint: z
@@ -39888,7 +41876,8 @@ export const cancelDeploymentStatus200Schema = z
 																}),
 															]),
 														)
-														.optional(),
+														.optional()
+														.describe("Deprecated alias of `triggers`."),
 													functionFailoverRegions: z.array(z.string()).optional(),
 													includeFiles: z.string().optional(),
 													installCommand: z
@@ -39905,6 +41894,86 @@ export const cancelDeploymentStatus200Schema = z
 													runtime: z.string().optional(),
 													supportsCancellation: z
 														.union([z.literal(false), z.literal(true)])
+														.optional(),
+													triggers: z
+														.array(
+															z.discriminatedUnion("type", [
+																z.object({
+																	consumer: z
+																		.string()
+																		.describe(
+																			"Name of the consumer group for this trigger (REQUIRED)",
+																		),
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v1beta"])
+																		.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+																}),
+																z.object({
+																	initialDelaySeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxConcurrency: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	maxDeliveries: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+																		),
+																	retryAfterSeconds: z
+																		.number()
+																		.optional()
+																		.describe(
+																			"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+																		),
+																	topic: z
+																		.string()
+																		.describe("Name of the queue topic to consume from (REQUIRED)"),
+																	type: z
+																		.enum(["queue/v2beta"])
+																		.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+																}),
+																z.object({
+																	type: z
+																		.enum(["schedule/v1beta"])
+																		.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+																}),
+															]),
+														)
 														.optional(),
 												}),
 											)
@@ -39954,7 +42023,7 @@ export const cancelDeploymentStatus200Schema = z
 											.union([z.literal(false), z.literal(true)])
 											.optional()
 											.describe(
-												"When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
+												"When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.",
 											),
 										rust: z.string().optional(),
 										schedulesEntrypoint: z
@@ -40083,7 +42152,8 @@ export const cancelDeploymentStatus200Schema = z
 												}),
 											]),
 										)
-										.optional(),
+										.optional()
+										.describe("Deprecated alias of `triggers`."),
 									functionFailoverRegions: z.array(z.string()).optional(),
 									includeFiles: z.string().optional(),
 									installCommand: z
@@ -40099,6 +42169,84 @@ export const cancelDeploymentStatus200Schema = z
 									regions: z.array(z.string()).optional(),
 									runtime: z.string().optional(),
 									supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
+									triggers: z
+										.array(
+											z.discriminatedUnion("type", [
+												z.object({
+													consumer: z
+														.string()
+														.describe("Name of the consumer group for this trigger (REQUIRED)"),
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v1beta"])
+														.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+												}),
+												z.object({
+													initialDelaySeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxConcurrency: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													maxDeliveries: z
+														.number()
+														.optional()
+														.describe(
+															"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
+														),
+													retryAfterSeconds: z
+														.number()
+														.optional()
+														.describe(
+															"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
+														),
+													topic: z
+														.string()
+														.describe("Name of the queue topic to consume from (REQUIRED)"),
+													type: z
+														.enum(["queue/v2beta"])
+														.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+												}),
+												z.object({
+													type: z
+														.enum(["schedule/v1beta"])
+														.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+												}),
+											]),
+										)
+										.optional(),
 								}),
 							)
 							.optional()
@@ -82812,6 +84960,8 @@ export const createProjectStatus429Schema = z.unknown();
 
 export const createProjectStatus500Schema = z.unknown();
 
+export const createProjectStatus502Schema = z.unknown();
+
 export const createProjectResponseSchema = createProjectStatus200Schema;
 
 export const createProjectErrorSchema = z.union([
@@ -82825,6 +84975,7 @@ export const createProjectErrorSchema = z.union([
 	createProjectStatus428Schema,
 	createProjectStatus429Schema,
 	createProjectStatus500Schema,
+	createProjectStatus502Schema,
 ]);
 
 export const createProjectBodySchema = z
@@ -82984,7 +85135,15 @@ export const createProjectBodySchema = z
 					.string()
 					.describe('The name of the git repository. For example: \\"vercel/next.js\\"'),
 				type: z
-					.enum(["bitbucket", "cursor-origin", "github", "github-limited", "gitlab", "vercel"])
+					.enum([
+						"bitbucket",
+						"cursor-origin",
+						"entire",
+						"github",
+						"github-limited",
+						"gitlab",
+						"vercel",
+					])
 					.describe("The Git Provider of the repository"),
 			})
 			.optional()
@@ -125065,6 +127224,7 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 				.object({
 					agentTools: z.union([z.literal(false), z.literal(true)]).optional(),
 					autoSensitive: z.union([z.literal(false), z.literal(true)]).optional(),
+					availableCredentialTypes: z.array(z.enum(["oidc", "static"])).optional(),
 					billable: z.union([z.literal(false), z.literal(true)]).optional(),
 					credentialTypesTransitions: z.array(z.array(z.enum(["oidc", "static"]))).optional(),
 					mcp: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -126170,6 +128330,7 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 				guides: z
 					.array(
 						z.object({
+							credentialTypes: z.array(z.array(z.enum(["oidc", "static"]))).optional(),
 							framework: z.string(),
 							steps: z.array(
 								z.object({
