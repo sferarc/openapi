@@ -28105,6 +28105,20 @@ export type CloudforceOneEventsPirSelections = {
   }) | undefined;
 }
 
+export const cloudforceOneEventsPirDefinitionEventSourceEnum = {
+  operational: 'operational',
+  analytics: 'analytics',
+} as const;
+
+export type CloudforceOneEventsPirDefinitionEventSourceEnumKey = (typeof cloudforceOneEventsPirDefinitionEventSourceEnum)[keyof typeof cloudforceOneEventsPirDefinitionEventSourceEnum]
+
+export const cloudforceOneEventsPirDefinitionEventSourceEnum2 = {
+  operational: 'operational',
+  analytics: 'analytics',
+} as const;
+
+export type CloudforceOneEventsPirDefinitionEventSourceEnum2Key = (typeof cloudforceOneEventsPirDefinitionEventSourceEnum2)[keyof typeof cloudforceOneEventsPirDefinitionEventSourceEnum2]
+
 /**
  * @description Structured PIR answers. `managed` follows a topic from `GET /topics`; `custom` has its own question and criteria. The requirement text and event query are generated from it.
  */
@@ -28126,6 +28140,10 @@ export type CloudforceOneEventsPirDefinition = {
      */
     remove?: string[] | undefined;
   } | undefined;
+  /**
+   * @description The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.
+   */
+  event_source?: CloudforceOneEventsPirDefinitionEventSourceEnumKey | undefined;
   mode: 'managed';
   /**
    * @default {"mode":"inherit"}
@@ -28164,6 +28182,10 @@ export type CloudforceOneEventsPirDefinition = {
    */
   topic_id: string;
 } | {
+  /**
+   * @description The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR.
+   */
+  event_source?: CloudforceOneEventsPirDefinitionEventSourceEnum2Key | undefined;
   mode: 'custom';
   /**
    * @minLength 1
@@ -33218,6 +33240,31 @@ export type CwsResponseWorkload = {
   messages: CwsResponseMessage[] | null;
   result: CwsWorkload;
   success: boolean;
+}
+
+export type CwsTenantNodeUpdateBody = {
+  /**
+   * @description Full replacement display name.
+   * @maxLength 100
+   */
+  name?: string | undefined;
+  /**
+   * @description Cloud-native identifier. Must match the existing immutable value.
+   * @minLength 1
+   * @maxLength 255
+   */
+  native_id: string;
+  /**
+   * @description Position in the tree. Must match the existing immutable value.
+   * @minLength 1
+   * @maxLength 64
+   */
+  node_kind: string;
+  /**
+   * @description Full replacement parent native ID; omit for the root.
+   * @maxLength 255
+   */
+  parent?: string | undefined;
 }
 
 export const cwsUpdateDeploymentInputBodyDefaultModeEnum = {
@@ -112847,27 +112894,6 @@ export type WorkersPreview = {
    */
   observability: {
     /**
-     * @description Agents observability settings for the Preview.
-     */
-    agents?: ({
-      /**
-       * @description Whether Agents observability is enabled for the Preview.
-       * @default false
-       */
-      enabled?: boolean | undefined;
-      /**
-       * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-       * @default 1
-       * @example 1
-       */
-      head_sampling_rate?: number | undefined;
-      /**
-       * @description Whether Agents observability data is persisted for the Preview.
-       * @default true
-       */
-      persist?: boolean | undefined;
-    } | null) | undefined;
-    /**
      * @description Whether observability is enabled for the Preview.
      * @default false
      */
@@ -114921,27 +114947,6 @@ export type WorkersObservabilityTracesPropagationPolicyEnumKey = (typeof workers
  */
 export type WorkersObservability = {
   /**
-   * @description Agents observability settings for the Worker.
-   */
-  agents?: ({
-    /**
-     * @description Whether Agents observability is enabled for the Worker.
-     * @default false
-     */
-    enabled?: boolean | undefined;
-    /**
-     * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-     * @default 1
-     * @example 1
-     */
-    head_sampling_rate?: number | undefined;
-    /**
-     * @description Whether Agents observability data is persisted for the Worker.
-     * @default true
-     */
-    persist?: boolean | undefined;
-  } | null) | undefined;
-  /**
    * @description Whether observability is enabled for the Worker.
    * @default false
    */
@@ -115407,27 +115412,6 @@ export type WorkersWorker = {
    * @description Observability settings for the Worker.
    */
   observability: {
-    /**
-     * @description Agents observability settings for the Worker.
-     */
-    agents?: ({
-      /**
-       * @description Whether Agents observability is enabled for the Worker.
-       * @default false
-       */
-      enabled?: boolean | undefined;
-      /**
-       * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-       * @default 1
-       * @example 1
-       */
-      head_sampling_rate?: number | undefined;
-      /**
-       * @description Whether Agents observability data is persisted for the Worker.
-       * @default true
-       */
-      persist?: boolean | undefined;
-    } | null) | undefined;
     /**
      * @description Whether observability is enabled for the Worker.
      * @default false
@@ -116088,27 +116072,6 @@ export type WorkersObservability2TracesPropagationPolicyEnumKey = (typeof worker
  * @description Observability settings for the Worker.
  */
 export type WorkersObservability2 = {
-  /**
-   * @description Agents observability settings for the Worker.
-   */
-  agents?: ({
-    /**
-     * @description Whether Agents observability is enabled for the Worker.
-     * @example true
-     */
-    enabled?: boolean | undefined;
-    /**
-     * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
-     * @example 0.1
-     */
-    head_sampling_rate?: (number | null) | undefined;
-    /**
-     * @description Whether Agents observability data is persisted for the Worker.
-     * @default true
-     * @example true
-     */
-    persist?: boolean | undefined;
-  } | null) | undefined;
   /**
    * @description Whether observability is enabled for the Worker.
    * @example true
@@ -125705,27 +125668,6 @@ export type WorkersWorkerWritable = {
    */
   observability: {
     /**
-     * @description Agents observability settings for the Worker.
-     */
-    agents?: ({
-      /**
-       * @description Whether Agents observability is enabled for the Worker.
-       * @default false
-       */
-      enabled?: boolean | undefined;
-      /**
-       * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-       * @default 1
-       * @example 1
-       */
-      head_sampling_rate?: number | undefined;
-      /**
-       * @description Whether Agents observability data is persisted for the Worker.
-       * @default true
-       */
-      persist?: boolean | undefined;
-    } | null) | undefined;
-    /**
      * @description Whether observability is enabled for the Worker.
      * @default false
      */
@@ -126022,27 +125964,6 @@ export type WorkersPreviewWritable = {
    * @description Observability settings for the Preview.
    */
   observability: {
-    /**
-     * @description Agents observability settings for the Preview.
-     */
-    agents?: ({
-      /**
-       * @description Whether Agents observability is enabled for the Preview.
-       * @default false
-       */
-      enabled?: boolean | undefined;
-      /**
-       * @description The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-       * @default 1
-       * @example 1
-       */
-      head_sampling_rate?: number | undefined;
-      /**
-       * @description Whether Agents observability data is persisted for the Preview.
-       * @default true
-       */
-      persist?: boolean | undefined;
-    } | null) | undefined;
     /**
      * @description Whether observability is enabled for the Preview.
      * @default false
@@ -234141,6 +234062,24 @@ export type AiSearchListInstancesStatus200 = {
     rewrite_model: string | null;
     rewrite_query: boolean;
     score_threshold: number | null;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     source: string | null;
     source_params: {
       /**
@@ -234603,6 +234542,24 @@ export type AiSearchCreateInstanceStatus201 = {
      * @maximum 1
      */
     score_threshold?: number | undefined;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
@@ -235116,6 +235073,23 @@ export type AiSearchCreateInstanceBody = {
    * @maximum 1
    */
   score_threshold?: number | undefined;
+  /**
+   * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+   */
+  search_for_agents?: ({
+    /**
+     * @description Canonical DNS hostname served by Search for Agents.
+     */
+    hostname: string;
+    /**
+     * @description Zone ID of the hostname.
+     */
+    zone_id: string;
+    /**
+     * @description Name of the zone that owns the hostname.
+     */
+    zone_name: string;
+  } | null) | undefined;
   /**
    * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
    */
@@ -235631,6 +235605,24 @@ export type AiSearchDeleteInstanceStatus200 = {
      * @maximum 1
      */
     score_threshold?: number | undefined;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
@@ -236164,6 +236156,24 @@ export type AiSearchFetchInstanceStatus200 = {
      */
     score_threshold?: number | undefined;
     /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
+    /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
     source?: (string | null) | undefined;
@@ -236687,6 +236697,24 @@ export type AiSearchUpdateInstanceStatus200 = {
      */
     score_threshold?: number | undefined;
     /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
+    /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
     source?: (string | null) | undefined;
@@ -237171,6 +237199,23 @@ export type AiSearchUpdateInstanceBody = {
    * @maximum 1
    */
   score_threshold?: number | undefined;
+  /**
+   * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+   */
+  search_for_agents?: ({
+    /**
+     * @description Canonical DNS hostname served by Search for Agents.
+     */
+    hostname: string;
+    /**
+     * @description Zone ID of the hostname.
+     */
+    zone_id: string;
+    /**
+     * @description Name of the zone that owns the hostname.
+     */
+    zone_name: string;
+  } | null) | undefined;
   /**
    * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
    */
@@ -239301,6 +239346,24 @@ export type AiSearchNamespaceListInstancesStatus200 = {
     rewrite_model: string | null;
     rewrite_query: boolean;
     score_threshold: number | null;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     source: string | null;
     source_params: {
       /**
@@ -239766,6 +239829,24 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
      * @maximum 1
      */
     score_threshold?: number | undefined;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
@@ -240279,6 +240360,23 @@ export type AiSearchNamespaceCreateInstanceBody = {
    * @maximum 1
    */
   score_threshold?: number | undefined;
+  /**
+   * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+   */
+  search_for_agents?: ({
+    /**
+     * @description Canonical DNS hostname served by Search for Agents.
+     */
+    hostname: string;
+    /**
+     * @description Zone ID of the hostname.
+     */
+    zone_id: string;
+    /**
+     * @description Name of the zone that owns the hostname.
+     */
+    zone_name: string;
+  } | null) | undefined;
   /**
    * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
    */
@@ -240797,6 +240895,24 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
      * @maximum 1
      */
     score_threshold?: number | undefined;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
@@ -241332,6 +241448,24 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
      * @maximum 1
      */
     score_threshold?: number | undefined;
+    /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
     /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
@@ -241944,6 +242078,24 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
      */
     score_threshold?: number | undefined;
     /**
+     * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+     */
+    search_for_agents: {
+      /**
+       * @description Hostname served by Search for Agents.
+       */
+      hostname: string;
+      /**
+       * @description Zone ID of the hostname.
+       */
+      zone_id: string;
+      /**
+       * @description Name of the zone that owns the hostname.
+       */
+      zone_name: string;
+      [key: string]: unknown;
+    } | null;
+    /**
      * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
      */
     source?: (string | null) | undefined;
@@ -242428,6 +242580,23 @@ export type AiSearchNamespaceUpdateInstanceBody = {
    * @maximum 1
    */
   score_threshold?: number | undefined;
+  /**
+   * @description Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+   */
+  search_for_agents?: ({
+    /**
+     * @description Canonical DNS hostname served by Search for Agents.
+     */
+    hostname: string;
+    /**
+     * @description Zone ID of the hostname.
+     */
+    zone_id: string;
+    /**
+     * @description Name of the zone that owns the hostname.
+     */
+    zone_name: string;
+  } | null) | undefined;
   /**
    * @description The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
    */
@@ -262649,7 +262818,7 @@ export type BrapiPostAccessibilityTreeBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -263005,7 +263174,7 @@ export type BrapiPostContentBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -263390,7 +263559,7 @@ export type BrapiPostCrawlBody = {
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -265628,7 +265797,7 @@ export type BrapiPostJsonBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -265989,7 +266158,7 @@ export type BrapiPostLinksBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -266345,7 +266514,7 @@ export type BrapiPostMarkdownBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -266749,7 +266918,7 @@ export type BrapiPostPdfBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -267343,7 +267512,7 @@ export type BrapiPostScrapeBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -267685,7 +267854,7 @@ export type BrapiPostScreenshotBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -267959,7 +268128,7 @@ export type BrapiPostScriptRequestLibraryEnumKey = (typeof brapiPostScriptReques
 
 export type BrapiPostScriptBody = {
   /**
-   * @description Function body executed against the selected library's runner.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
    */
   code: string;
   /**
@@ -268168,7 +268337,7 @@ export type BrapiPostScriptSessionExecuteRequestLibraryEnumKey = (typeof brapiPo
 
 export type BrapiPostScriptSessionExecuteBody = {
   /**
-   * @description Function body executed against the selected library's runner.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
    */
   code: string;
   /**
@@ -268767,7 +268936,7 @@ export type BrapiPostSnapshotBody = ({
     visible?: true | undefined;
   } | undefined;
   /**
-   * @description Waits for a specified timeout before continuing.
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
    * @maximum 120000
    */
   waitForTimeout?: number | undefined;
@@ -272445,7 +272614,7 @@ export type GetEventListGetQuery = {
     value: (boolean | 'true' | 'false' | 1 | 0 | '1' | '0')[];
   })[] | undefined;
   /**
-   * @description JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.
+   * @description JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.
    */
   searchBranches?: ({
     field: GetEventListGetSearchBranchesFieldEnumKey;
@@ -273033,7 +273202,7 @@ export type PostEventListBody = {
     value: (boolean | 'true' | 'false' | 1 | 0 | '1' | '0')[];
   })[] | undefined;
   /**
-   * @description OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.
+   * @description OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with `search`: `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on `tags`, and on other datasets `indicator` filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with `cursor`.
    */
   searchBranches?: ({
     field: PostEventListRequestSearchBranchesFieldEnumKey;
@@ -279634,6 +279803,10 @@ export type GetEventQueryListStatus200 = {
    */
   custom_threat_feed_id?: (number | null) | undefined;
   /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset.
+   */
+  display_json?: (string | null) | undefined;
+  /**
    * @description Unique identifier for the saved query
    */
   id: number;
@@ -279732,6 +279905,10 @@ export type PostEventQueryCreateStatus200 = {
    */
   custom_threat_feed_id?: (number | null) | undefined;
   /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset.
+   */
+  display_json?: (string | null) | undefined;
+  /**
    * @description Unique identifier for the saved query
    */
   id: number;
@@ -279791,6 +279968,10 @@ export type PostEventQueryCreateBody = {
    * @default false
    */
   alert_rollup_enabled?: boolean | undefined;
+  /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes).
+   */
+  display_json?: (string | null) | undefined;
   /**
    * @description Unique name for the saved query
    */
@@ -279905,6 +280086,10 @@ export type GetEventQueryReadStatus200 = {
    */
   custom_threat_feed_id?: (number | null) | undefined;
   /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset.
+   */
+  display_json?: (string | null) | undefined;
+  /**
    * @description Unique identifier for the saved query
    */
   id: number;
@@ -280004,6 +280189,10 @@ export type PatchEventQueryUpdateStatus200 = {
    */
   custom_threat_feed_id?: (number | null) | undefined;
   /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset.
+   */
+  display_json?: (string | null) | undefined;
+  /**
    * @description Unique identifier for the saved query
    */
   id: number;
@@ -280072,6 +280261,10 @@ export type PatchEventQueryUpdateBody = {
    * @deprecated
    */
   alert_rollup_enabled?: boolean | undefined;
+  /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it.
+   */
+  display_json?: (string | null) | undefined;
   /**
    * @description Unique name for the saved query
    */
@@ -280145,6 +280338,10 @@ export type PostEventQueryUpdateStatus200 = {
    */
   custom_threat_feed_id?: (number | null) | undefined;
   /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Null when unset.
+   */
+  display_json?: (string | null) | undefined;
+  /**
    * @description Unique identifier for the saved query
    */
   id: number;
@@ -280213,6 +280410,10 @@ export type PostEventQueryUpdateBody = {
    * @deprecated
    */
   alert_rollup_enabled?: boolean | undefined;
+  /**
+   * @description Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: {"version":1,"charts":["top:ATTACKER","time:ATTACKER:APT%2028"]}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it.
+   */
+  display_json?: (string | null) | undefined;
   /**
    * @description Unique name for the saved query
    */
@@ -292106,7 +292307,7 @@ export type PostPirCreateBody = {
     topic_fingerprint: string | null;
   } | undefined;
   /**
-   * @description `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.
+   * @description `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.
    */
   dataset_scope?: ({
     type: 'default';
@@ -293712,7 +293913,7 @@ export type PutPirUpdateBody = {
    */
   confirm_query?: boolean | undefined;
   /**
-   * @description `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.
+   * @description `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched.
    */
   dataset_scope?: ({
     type: 'default';
@@ -305919,7 +306120,7 @@ export type CwsUpdateTenantNodeStatus400 = CwsErrorResponse
 
 export type CwsUpdateTenantNodeStatus500 = CwsErrorResponse
 
-export type CwsUpdateTenantNodeBody = CwsTenantNodeBody
+export type CwsUpdateTenantNodeBody = CwsTenantNodeUpdateBody
 
 export type CwsUpdateTenantNodeOptions = {
   body: CwsUpdateTenantNodeBody;
