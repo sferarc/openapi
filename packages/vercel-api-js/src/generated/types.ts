@@ -3,6 +3,207 @@
  * Do not edit manually.
  */
 
+/**
+ * @description Perimeter identity and version metadata.
+ */
+export type PerimeterMetadata = {
+	/**
+	 * @description RFC 3339 timestamp of the current version.
+	 */
+	createdAt: string;
+	/**
+	 * @example pmtr_a1b2c3d4e5f6g7h8i9j0k1l2m3n4
+	 */
+	id: string;
+	/**
+	 * @example payments-prod
+	 */
+	name: string;
+	ownerId: string;
+	/**
+	 * @description The current version. Every configuration change creates a new version.
+	 */
+	version: number;
+};
+
+export const perimeterAuthorizedWorkloadsWorkloadTypeEnum = {
+	build: "build",
+	ci: "ci",
+	daemon: "daemon",
+	function: "function",
+	sandbox: "sandbox",
+	vcr: "vcr",
+} as const;
+
+export type PerimeterAuthorizedWorkloadsWorkloadTypeEnumKey =
+	(typeof perimeterAuthorizedWorkloadsWorkloadTypeEnum)[keyof typeof perimeterAuthorizedWorkloadsWorkloadTypeEnum];
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type Perimeter = {
+	authorizedWorkloads?:
+		| {
+				allProjects?: (false | true) | undefined;
+				ownerId: string;
+				projectId?: string | undefined;
+				workloadType: PerimeterAuthorizedWorkloadsWorkloadTypeEnumKey;
+		  }[]
+		| undefined;
+	defaultRoute:
+		| {
+				directInternet: {
+					[key: string]: unknown;
+				};
+		  }
+		| {
+				secureCompute: {
+					networks: {
+						networkId: string;
+						/**
+						 * @description The Vercel region of the network, like `iad1`.
+						 * @example iad1
+						 */
+						region: string;
+					}[];
+				};
+		  };
+	/**
+	 * @description Perimeter identity and version metadata.
+	 */
+	metadata: PerimeterMetadata;
+	policy?:
+		| (
+				| {
+						denied: {
+							[key: string]: unknown;
+						};
+				  }
+				| {
+						internet: {
+							allowedCidrs?: string[] | undefined;
+							allowedDomains?: string[] | undefined;
+							deniedCidrs?: string[] | undefined;
+						};
+				  }
+				| {
+						user: {
+							allowedCidrs?: string[] | undefined;
+							allowedDomains?:
+								| {
+										[key: string]: {
+											[key: string]: unknown;
+										};
+								  }
+								| undefined;
+							deniedCidrs?: string[] | undefined;
+							deniedDomains?: string[] | undefined;
+						};
+				  }
+		  )
+		| undefined;
+	/**
+	 * @description Traffic no rule matches uses `defaultRoute`. At most one rule is supported, and at most one of `defaultRoute` or a rule may target Secure Compute.
+	 */
+	routes?:
+		| (
+				| {
+						/**
+						 * @description Matches traffic on any of its domains or CIDRs.
+						 */
+						match: {
+							/**
+							 * @description IPv4 network addresses with a prefix length.
+							 */
+							cidrs?: string[] | undefined;
+							/**
+							 * @description Matched against the TLS SNI or HTTP Host. Supports a leading wildcard like `*.example.com`.
+							 */
+							domains?: string[] | undefined;
+						};
+						useDefault: {
+							[key: string]: unknown;
+						};
+				  }
+				| {
+						/**
+						 * @description Matches traffic on any of its domains or CIDRs.
+						 */
+						match: {
+							/**
+							 * @description IPv4 network addresses with a prefix length.
+							 */
+							cidrs?: string[] | undefined;
+							/**
+							 * @description Matched against the TLS SNI or HTTP Host. Supports a leading wildcard like `*.example.com`.
+							 */
+							domains?: string[] | undefined;
+						};
+						route:
+							| {
+									directInternet: {
+										[key: string]: unknown;
+									};
+							  }
+							| {
+									secureCompute: {
+										networks: {
+											networkId: string;
+											/**
+											 * @description The Vercel region of the network, like `iad1`.
+											 * @example iad1
+											 */
+											region: string;
+										}[];
+									};
+							  };
+				  }
+		  )[]
+		| undefined;
+};
+
+export const perimeterVersionOperationEnum = {
+	create: "create",
+	put: "put",
+	rename: "rename",
+	rollback: "rollback",
+} as const;
+
+export type PerimeterVersionOperationEnumKey =
+	(typeof perimeterVersionOperationEnum)[keyof typeof perimeterVersionOperationEnum];
+
+/**
+ * @description A committed perimeter version without its configuration.
+ */
+export type PerimeterVersion = {
+	/**
+	 * @description RFC 3339 timestamp of the version.
+	 */
+	createdAt: string;
+	/**
+	 * @description Present when a user authored the version.
+	 */
+	createdBy?:
+		| {
+				userId: string;
+		  }
+		| undefined;
+	/**
+	 * @description A description of the change.
+	 */
+	description?: string | undefined;
+	/**
+	 * @description The perimeter name at this version.
+	 */
+	name: string;
+	operation: PerimeterVersionOperationEnumKey;
+	/**
+	 * @description The version whose configuration a rollback restored.
+	 */
+	sourceVersion?: number | undefined;
+	version: number;
+};
+
 export type AiGatewayEvaluationFallbackCondition =
 	| {
 			confidenceBelow: number;
@@ -6047,6 +6248,16 @@ export const userEventPayloadChangeEnum2 = {
 export type UserEventPayloadChangeEnum2Key =
 	(typeof userEventPayloadChangeEnum2)[keyof typeof userEventPayloadChangeEnum2];
 
+export const userEventPayloadChangedFieldsEnum = {
+	decisionModel: "decisionModel",
+	models: "models",
+	preference: "preference",
+	tierDescriptions: "tierDescriptions",
+} as const;
+
+export type UserEventPayloadChangedFieldsEnumKey =
+	(typeof userEventPayloadChangedFieldsEnum)[keyof typeof userEventPayloadChangedFieldsEnum];
+
 export const userEventPayloadBudgetRefreshPeriodEnum3 = {
 	daily: "daily",
 	monthly: "monthly",
@@ -6128,15 +6339,46 @@ export const userEventPayloadModeEnum3 = {
 export type UserEventPayloadModeEnum3Key =
 	(typeof userEventPayloadModeEnum3)[keyof typeof userEventPayloadModeEnum3];
 
-export const userEventPayloadChangedFieldsEnum = {
+export const userEventPayloadChangedFieldsEnum2 = {
+	allowFallbackFromFast: "allowFallbackFromFast",
+	baseUrl: "baseUrl",
+	byokCredentialIds: "byokCredentialIds",
+	caching: "caching",
+	description: "description",
+	disallowPromptTraining: "disallowPromptTraining",
+	displayName: "displayName",
+	has: "has",
+	hipaaCompliant: "hipaaCompliant",
+	inferenceRegion: "inferenceRegion",
+	modelSlug: "modelSlug",
+	models: "models",
+	observabilityTags: "observabilityTags",
+	providerOnly: "providerOnly",
+	providerOptions: "providerOptions",
+	providerOrder: "providerOrder",
+	providerTimeouts: "providerTimeouts",
+	selector: "selector",
+	selectorOptions: "selectorOptions",
+	serviceTier: "serviceTier",
+	sort: "sort",
+	speed: "speed",
+	status: "status",
+	visibility: "visibility",
+	zeroDataRetention: "zeroDataRetention",
+} as const;
+
+export type UserEventPayloadChangedFieldsEnum2Key =
+	(typeof userEventPayloadChangedFieldsEnum2)[keyof typeof userEventPayloadChangedFieldsEnum2];
+
+export const userEventPayloadChangedFieldsEnum3 = {
 	description: "description",
 	enabled: "enabled",
 	reason: "reason",
 	rewriteModel: "rewriteModel",
 } as const;
 
-export type UserEventPayloadChangedFieldsEnumKey =
-	(typeof userEventPayloadChangedFieldsEnum)[keyof typeof userEventPayloadChangedFieldsEnum];
+export type UserEventPayloadChangedFieldsEnum3Key =
+	(typeof userEventPayloadChangedFieldsEnum3)[keyof typeof userEventPayloadChangedFieldsEnum3];
 
 export const userEventPayloadBudgetRefreshPeriodEnum4 = {
 	daily: "daily",
@@ -6194,7 +6436,7 @@ export const userEventPayloadRetentionDefaultModeEnum = {
 export type UserEventPayloadRetentionDefaultModeEnumKey =
 	(typeof userEventPayloadRetentionDefaultModeEnum)[keyof typeof userEventPayloadRetentionDefaultModeEnum];
 
-export const userEventPayloadChangedFieldsEnum2 = {
+export const userEventPayloadChangedFieldsEnum4 = {
 	allowFallbackFromFast: "allowFallbackFromFast",
 	baseUrl: "baseUrl",
 	byokCredentialIds: "byokCredentialIds",
@@ -6222,8 +6464,8 @@ export const userEventPayloadChangedFieldsEnum2 = {
 	zeroDataRetention: "zeroDataRetention",
 } as const;
 
-export type UserEventPayloadChangedFieldsEnum2Key =
-	(typeof userEventPayloadChangedFieldsEnum2)[keyof typeof userEventPayloadChangedFieldsEnum2];
+export type UserEventPayloadChangedFieldsEnum4Key =
+	(typeof userEventPayloadChangedFieldsEnum4)[keyof typeof userEventPayloadChangedFieldsEnum4];
 
 export const actionEnum = {
 	challenge: "challenge",
@@ -6986,6 +7228,34 @@ export const userEventPayloadNextTeamRolesEnum = {
 export type UserEventPayloadNextTeamRolesEnumKey =
 	(typeof userEventPayloadNextTeamRolesEnum)[keyof typeof userEventPayloadNextTeamRolesEnum];
 
+export const userEventPayloadPreviousTeamRolesEnum = {
+	BILLING: "BILLING",
+	CONTRIBUTOR: "CONTRIBUTOR",
+	DEVELOPER: "DEVELOPER",
+	MEMBER: "MEMBER",
+	OWNER: "OWNER",
+	SECURITY: "SECURITY",
+	VIEWER: "VIEWER",
+	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
+} as const;
+
+export type UserEventPayloadPreviousTeamRolesEnumKey =
+	(typeof userEventPayloadPreviousTeamRolesEnum)[keyof typeof userEventPayloadPreviousTeamRolesEnum];
+
+export const userEventPayloadPreviousTeamRolesEnum2 = {
+	BILLING: "BILLING",
+	CONTRIBUTOR: "CONTRIBUTOR",
+	DEVELOPER: "DEVELOPER",
+	MEMBER: "MEMBER",
+	OWNER: "OWNER",
+	SECURITY: "SECURITY",
+	VIEWER: "VIEWER",
+	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
+} as const;
+
+export type UserEventPayloadPreviousTeamRolesEnum2Key =
+	(typeof userEventPayloadPreviousTeamRolesEnum2)[keyof typeof userEventPayloadPreviousTeamRolesEnum2];
+
 export const userEventPayloadTriggerEnum = {
 	directory_sync_updated: "directory_sync_updated",
 	domain_deleted: "domain_deleted",
@@ -7198,7 +7468,7 @@ export const userEventPayloadPreviousTeamPermissionsEnum = {
 export type UserEventPayloadPreviousTeamPermissionsEnumKey =
 	(typeof userEventPayloadPreviousTeamPermissionsEnum)[keyof typeof userEventPayloadPreviousTeamPermissionsEnum];
 
-export const userEventPayloadPreviousTeamRolesEnum = {
+export const userEventPayloadPreviousTeamRolesEnum3 = {
 	BILLING: "BILLING",
 	CONTRIBUTOR: "CONTRIBUTOR",
 	DEVELOPER: "DEVELOPER",
@@ -7209,8 +7479,8 @@ export const userEventPayloadPreviousTeamRolesEnum = {
 	VIEWER_FOR_PLUS: "VIEWER_FOR_PLUS",
 } as const;
 
-export type UserEventPayloadPreviousTeamRolesEnumKey =
-	(typeof userEventPayloadPreviousTeamRolesEnum)[keyof typeof userEventPayloadPreviousTeamRolesEnum];
+export type UserEventPayloadPreviousTeamRolesEnum3Key =
+	(typeof userEventPayloadPreviousTeamRolesEnum3)[keyof typeof userEventPayloadPreviousTeamRolesEnum3];
 
 export const userEventPayloadTeamPermissionsEnum = {
 	AiGatewayBudgetManager: "AiGatewayBudgetManager",
@@ -7378,7 +7648,7 @@ export const userEventPayloadSettlementMethodEnum = {
 export type UserEventPayloadSettlementMethodEnumKey =
 	(typeof userEventPayloadSettlementMethodEnum)[keyof typeof userEventPayloadSettlementMethodEnum];
 
-export const userEventPayloadChangedFieldsEnum3 = {
+export const userEventPayloadChangedFieldsEnum5 = {
 	address: "address",
 	email: "email",
 	language: "language",
@@ -7387,8 +7657,8 @@ export const userEventPayloadChangedFieldsEnum3 = {
 	tax: "tax",
 } as const;
 
-export type UserEventPayloadChangedFieldsEnum3Key =
-	(typeof userEventPayloadChangedFieldsEnum3)[keyof typeof userEventPayloadChangedFieldsEnum3];
+export type UserEventPayloadChangedFieldsEnum5Key =
+	(typeof userEventPayloadChangedFieldsEnum5)[keyof typeof userEventPayloadChangedFieldsEnum5];
 
 export const userEventPayloadDataPlanSlugEnum = {
 	v0_business: "v0_business",
@@ -7956,6 +8226,9 @@ export const userEventTypeEnum = {
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
 	"ai-gateway-auto-reload-updated": "ai-gateway-auto-reload-updated",
+	"ai-gateway-auto-router-created": "ai-gateway-auto-router-created",
+	"ai-gateway-auto-router-deleted": "ai-gateway-auto-router-deleted",
+	"ai-gateway-auto-router-updated": "ai-gateway-auto-router-updated",
 	"ai-gateway-budget-default-updated": "ai-gateway-budget-default-updated",
 	"ai-gateway-byok-credential-created": "ai-gateway-byok-credential-created",
 	"ai-gateway-byok-credential-deleted": "ai-gateway-byok-credential-deleted",
@@ -7993,6 +8266,11 @@ export const userEventTypeEnum = {
 	"ai-gateway-provider-allowlist-providers-updated":
 		"ai-gateway-provider-allowlist-providers-updated",
 	"ai-gateway-provider-allowlist-toggled": "ai-gateway-provider-allowlist-toggled",
+	"ai-gateway-router-archived": "ai-gateway-router-archived",
+	"ai-gateway-router-created": "ai-gateway-router-created",
+	"ai-gateway-router-deleted": "ai-gateway-router-deleted",
+	"ai-gateway-router-restored": "ai-gateway-router-restored",
+	"ai-gateway-router-updated": "ai-gateway-router-updated",
 	"ai-gateway-rule-created": "ai-gateway-rule-created",
 	"ai-gateway-rule-deleted": "ai-gateway-rule-deleted",
 	"ai-gateway-rule-updated": "ai-gateway-rule-updated",
@@ -9476,6 +9754,10 @@ export type UserEvent = {
 									 */
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
 									name: string;
 									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
@@ -9615,6 +9897,10 @@ export type UserEvent = {
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
 									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
+									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
 									nsnbSideEffect?:
@@ -9723,6 +10009,10 @@ export type UserEvent = {
 									 */
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
 									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
@@ -9860,6 +10150,10 @@ export type UserEvent = {
 									 */
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
 									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
@@ -10010,6 +10304,10 @@ export type UserEvent = {
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
 									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
+									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
 									nsnbSideEffect?:
@@ -10119,6 +10417,10 @@ export type UserEvent = {
 									 */
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
 									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
@@ -10259,6 +10561,10 @@ export type UserEvent = {
 									 */
 									jobProjectIds?: string[] | undefined;
 									linkedProjectId?: string | undefined;
+									/**
+									 * @description Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob's deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.
+									 */
+									manualParentJobId?: string | undefined;
 									/**
 									 * @description Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 									 */
@@ -13143,6 +13449,19 @@ export type UserEvent = {
 							| undefined;
 				  }
 				| {
+						autoRouter: {
+							id: string;
+							memberCount?: number | undefined;
+						};
+				  }
+				| {
+						autoRouter: {
+							id: string;
+							memberCount?: number | undefined;
+						};
+						changedFields?: UserEventPayloadChangedFieldsEnumKey[] | undefined;
+				  }
+				| {
 						/**
 						 * @description `api-key` defaults may cover only some key spend attributions.
 						 */
@@ -13278,6 +13597,21 @@ export type UserEvent = {
 						};
 				  }
 				| {
+						router: {
+							displayName?: string | undefined;
+							id: string;
+							memberCount?: number | undefined;
+						};
+				  }
+				| {
+						changedFields?: UserEventPayloadChangedFieldsEnum2Key[] | undefined;
+						router: {
+							displayName?: string | undefined;
+							id: string;
+							memberCount?: number | undefined;
+						};
+				  }
+				| {
 						rule: {
 							id: string;
 							model?: string | undefined;
@@ -13286,7 +13620,7 @@ export type UserEvent = {
 						};
 				  }
 				| {
-						changedFields?: UserEventPayloadChangedFieldsEnumKey[] | undefined;
+						changedFields?: UserEventPayloadChangedFieldsEnum3Key[] | undefined;
 						enabled?: (false | true) | undefined;
 						previousRewriteModel?: string | undefined;
 						rule: {
@@ -13366,7 +13700,7 @@ export type UserEvent = {
 						};
 				  }
 				| {
-						changedFields?: UserEventPayloadChangedFieldsEnum2Key[] | undefined;
+						changedFields?: UserEventPayloadChangedFieldsEnum4Key[] | undefined;
 						virtualModelConfig: {
 							displayName?: string | undefined;
 							id: string;
@@ -14172,11 +14506,57 @@ export type UserEvent = {
 							};
 						};
 						organizationId: string;
+						/**
+						 * @description The overwritten assignments; `null` when the upsert created the group.
+						 */
+						previous?:
+							| ({
+									organizationPermissions: "OrgAdmin"[];
+									teamRoles: UserEventPayloadPreviousTeamRolesEnumKey[];
+									teams: {
+										[key: string]: {
+											teamRoles: (
+												| "BILLING"
+												| "CONTRIBUTOR"
+												| "DEVELOPER"
+												| "MEMBER"
+												| "OWNER"
+												| "SECURITY"
+												| "VIEWER"
+												| "VIEWER_FOR_PLUS"
+											)[];
+										};
+									};
+							  } | null)
+							| undefined;
 				  }
 				| {
 						directoryGroupId: string;
 						directoryId: string;
 						organizationId: string;
+						/**
+						 * @description The deleted configuration's assignments — the audit record's before-side.
+						 */
+						previous?:
+							| {
+									organizationPermissions: "OrgAdmin"[];
+									teamRoles: UserEventPayloadPreviousTeamRolesEnum2Key[];
+									teams: {
+										[key: string]: {
+											teamRoles: (
+												| "BILLING"
+												| "CONTRIBUTOR"
+												| "DEVELOPER"
+												| "MEMBER"
+												| "OWNER"
+												| "SECURITY"
+												| "VIEWER"
+												| "VIEWER_FOR_PLUS"
+											)[];
+										};
+									};
+							  }
+							| undefined;
 				  }
 				| {
 						copiedDomains: string[];
@@ -14551,7 +14931,7 @@ export type UserEvent = {
 						origin?: string | undefined;
 						previousRole: string;
 						previousTeamPermissions?: UserEventPayloadPreviousTeamPermissionsEnumKey[] | undefined;
-						previousTeamRoles?: UserEventPayloadPreviousTeamRolesEnumKey[] | undefined;
+						previousTeamRoles?: UserEventPayloadPreviousTeamRolesEnum3Key[] | undefined;
 						role?: string | undefined;
 						ssoType?: string | undefined;
 						teamPermissions?: UserEventPayloadTeamPermissionsEnumKey[] | undefined;
@@ -14871,7 +15251,7 @@ export type UserEvent = {
 						paymentMethodId: string;
 				  }
 				| {
-						changedFields: UserEventPayloadChangedFieldsEnum3Key[];
+						changedFields: UserEventPayloadChangedFieldsEnum5Key[];
 				  }
 				| {
 						subscriptionId?: string | undefined;
@@ -16549,6 +16929,9 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
 	"ai-gateway-auto-reload-updated": "ai-gateway-auto-reload-updated",
+	"ai-gateway-auto-router-created": "ai-gateway-auto-router-created",
+	"ai-gateway-auto-router-deleted": "ai-gateway-auto-router-deleted",
+	"ai-gateway-auto-router-updated": "ai-gateway-auto-router-updated",
 	"ai-gateway-budget-default-updated": "ai-gateway-budget-default-updated",
 	"ai-gateway-byok-credential-created": "ai-gateway-byok-credential-created",
 	"ai-gateway-byok-credential-deleted": "ai-gateway-byok-credential-deleted",
@@ -16586,6 +16969,11 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-provider-allowlist-providers-updated":
 		"ai-gateway-provider-allowlist-providers-updated",
 	"ai-gateway-provider-allowlist-toggled": "ai-gateway-provider-allowlist-toggled",
+	"ai-gateway-router-archived": "ai-gateway-router-archived",
+	"ai-gateway-router-created": "ai-gateway-router-created",
+	"ai-gateway-router-deleted": "ai-gateway-router-deleted",
+	"ai-gateway-router-restored": "ai-gateway-router-restored",
+	"ai-gateway-router-updated": "ai-gateway-router-updated",
 	"ai-gateway-rule-created": "ai-gateway-rule-created",
 	"ai-gateway-rule-deleted": "ai-gateway-rule-deleted",
 	"ai-gateway-rule-updated": "ai-gateway-rule-updated",
@@ -17442,6 +17830,9 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
 	"ai-gateway-auto-reload-updated": "ai-gateway-auto-reload-updated",
+	"ai-gateway-auto-router-created": "ai-gateway-auto-router-created",
+	"ai-gateway-auto-router-deleted": "ai-gateway-auto-router-deleted",
+	"ai-gateway-auto-router-updated": "ai-gateway-auto-router-updated",
 	"ai-gateway-budget-default-updated": "ai-gateway-budget-default-updated",
 	"ai-gateway-byok-credential-created": "ai-gateway-byok-credential-created",
 	"ai-gateway-byok-credential-deleted": "ai-gateway-byok-credential-deleted",
@@ -17479,6 +17870,11 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-provider-allowlist-providers-updated":
 		"ai-gateway-provider-allowlist-providers-updated",
 	"ai-gateway-provider-allowlist-toggled": "ai-gateway-provider-allowlist-toggled",
+	"ai-gateway-router-archived": "ai-gateway-router-archived",
+	"ai-gateway-router-created": "ai-gateway-router-created",
+	"ai-gateway-router-deleted": "ai-gateway-router-deleted",
+	"ai-gateway-router-restored": "ai-gateway-router-restored",
+	"ai-gateway-router-updated": "ai-gateway-router-updated",
 	"ai-gateway-rule-created": "ai-gateway-rule-created",
 	"ai-gateway-rule-deleted": "ai-gateway-rule-deleted",
 	"ai-gateway-rule-updated": "ai-gateway-rule-updated",
@@ -22543,6 +22939,774 @@ export type VercelRateLimitError = {
 		limit?: RateLimitNotice | undefined;
 	};
 };
+
+export type CreatePerimeterQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type CreatePerimeterStatus201 = Perimeter;
+
+export type CreatePerimeterStatus400 = unknown;
+
+export type CreatePerimeterStatus403 = unknown;
+
+export type CreatePerimeterStatus404 = unknown;
+
+export type CreatePerimeterStatus409 = unknown;
+
+export type CreatePerimeterStatus503 = unknown;
+
+export type CreatePerimeterBody =
+	| {
+			metadata: {
+				/**
+				 * @description The Perimeter name. Unique within the owner.
+				 * @maxLength 100
+				 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?$
+				 */
+				name: string;
+			};
+			policy?: object | undefined;
+			authorizedWorkloads?:
+				| ((
+						| {
+								projectId: string;
+						  }
+						| {
+								allProjects: boolean;
+						  }
+				  ) & {
+						ownerId: string;
+						projectId?: string | undefined;
+						allProjects?: boolean | undefined;
+						workloadType: string;
+				  })[]
+				| undefined;
+			defaultRoute:
+				| {
+						directInternet: object;
+				  }
+				| {
+						secureCompute: {
+							networks: {
+								networkId: string;
+								/**
+								 * @description The Vercel region of the network, like `iad1`.
+								 */
+								region: string;
+							}[];
+						};
+				  };
+			routes?:
+				| ((
+						| {
+								useDefault: object;
+						  }
+						| {
+								route:
+									| {
+											directInternet: object;
+									  }
+									| {
+											secureCompute: {
+												networks: {
+													networkId: string;
+													/**
+													 * @description The Vercel region of the network, like `iad1`.
+													 */
+													region: string;
+												}[];
+											};
+									  };
+						  }
+				  ) & {
+						match: {
+							domains?: string[] | undefined;
+							cidrs?: string[] | undefined;
+						};
+						useDefault?: object | undefined;
+						route?:
+							| (
+									| {
+											directInternet: object;
+									  }
+									| {
+											secureCompute: {
+												networks: {
+													networkId: string;
+													/**
+													 * @description The Vercel region of the network, like `iad1`.
+													 */
+													region: string;
+												}[];
+											};
+									  }
+							  )
+							| undefined;
+				  })[]
+				| undefined;
+	  }
+	| undefined;
+
+export type CreatePerimeterOptions = {
+	body?: CreatePerimeterBody | undefined;
+	path?: never | undefined;
+	query?: CreatePerimeterQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type CreatePerimeterResponses = {
+	"201": CreatePerimeterStatus201;
+	"400": CreatePerimeterStatus400;
+	"403": CreatePerimeterStatus403;
+	"404": CreatePerimeterStatus404;
+	"409": CreatePerimeterStatus409;
+	"503": CreatePerimeterStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreatePerimeterResponse = CreatePerimeterStatus201;
+
+export type ListPerimetersQuery = {
+	/**
+	 * @description Maximum number of perimeters to return.
+	 * @minimum 1
+	 * @maximum 100
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Continuation cursor for the next page.
+	 * @maxLength 1024
+	 * @pattern ^[A-Za-z0-9_-]+$
+	 */
+	next?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListPerimetersStatus200 = {
+	pagination: {
+		count: number;
+		next: string | null;
+	};
+	perimeters: {
+		/**
+		 * @description Perimeter identity and version metadata.
+		 */
+		metadata: PerimeterMetadata;
+	}[];
+};
+
+export type ListPerimetersStatus400 = unknown;
+
+export type ListPerimetersStatus403 = unknown;
+
+export type ListPerimetersStatus404 = unknown;
+
+export type ListPerimetersStatus409 = unknown;
+
+export type ListPerimetersStatus503 = unknown;
+
+export type ListPerimetersOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: ListPerimetersQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListPerimetersResponses = {
+	"200": ListPerimetersStatus200;
+	"400": ListPerimetersStatus400;
+	"403": ListPerimetersStatus403;
+	"404": ListPerimetersStatus404;
+	"409": ListPerimetersStatus409;
+	"503": ListPerimetersStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListPerimetersResponse = ListPerimetersStatus200;
+
+export type RollbackPerimeterPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+};
+
+export type RollbackPerimeterQuery = {
+	/**
+	 * @description The version that must still be current for this mutation.
+	 * @minimum 1
+	 * @maximum 4294967295
+	 */
+	previousVersion: number;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type RollbackPerimeterStatus200 = Perimeter;
+
+export type RollbackPerimeterStatus400 = unknown;
+
+export type RollbackPerimeterStatus403 = unknown;
+
+export type RollbackPerimeterStatus404 = unknown;
+
+export type RollbackPerimeterStatus409 = unknown;
+
+export type RollbackPerimeterStatus503 = unknown;
+
+export type RollbackPerimeterBody =
+	| {
+			/**
+			 * @minimum 1
+			 * @maximum 4294967295
+			 */
+			sourceVersion: number;
+			/**
+			 * @description A description of the change.
+			 * @maxLength 250
+			 */
+			description?: string | undefined;
+	  }
+	| undefined;
+
+export type RollbackPerimeterOptions = {
+	body?: RollbackPerimeterBody | undefined;
+	path: RollbackPerimeterPath;
+	query: RollbackPerimeterQuery;
+	headers?: never | undefined;
+};
+
+export type RollbackPerimeterResponses = {
+	"200": RollbackPerimeterStatus200;
+	"400": RollbackPerimeterStatus400;
+	"403": RollbackPerimeterStatus403;
+	"404": RollbackPerimeterStatus404;
+	"409": RollbackPerimeterStatus409;
+	"503": RollbackPerimeterStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type RollbackPerimeterResponse = RollbackPerimeterStatus200;
+
+export type RenamePerimeterPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+};
+
+export type RenamePerimeterQuery = {
+	/**
+	 * @description The version that must still be current for this mutation.
+	 * @minimum 1
+	 * @maximum 4294967295
+	 */
+	previousVersion: number;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type RenamePerimeterStatus200 = Perimeter;
+
+export type RenamePerimeterStatus400 = unknown;
+
+export type RenamePerimeterStatus403 = unknown;
+
+export type RenamePerimeterStatus404 = unknown;
+
+export type RenamePerimeterStatus409 = unknown;
+
+export type RenamePerimeterStatus503 = unknown;
+
+export type RenamePerimeterBody =
+	| {
+			/**
+			 * @description The Perimeter name. Unique within the owner.
+			 * @maxLength 100
+			 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,98}[a-z0-9])?$
+			 */
+			name: string;
+			/**
+			 * @description A description of the change.
+			 * @maxLength 250
+			 */
+			description?: string | undefined;
+	  }
+	| undefined;
+
+export type RenamePerimeterOptions = {
+	body?: RenamePerimeterBody | undefined;
+	path: RenamePerimeterPath;
+	query: RenamePerimeterQuery;
+	headers?: never | undefined;
+};
+
+export type RenamePerimeterResponses = {
+	"200": RenamePerimeterStatus200;
+	"400": RenamePerimeterStatus400;
+	"403": RenamePerimeterStatus403;
+	"404": RenamePerimeterStatus404;
+	"409": RenamePerimeterStatus409;
+	"503": RenamePerimeterStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type RenamePerimeterResponse = RenamePerimeterStatus200;
+
+export type GetPerimeterPath = {
+	/**
+	 * @description The perimeter ID, or a current or former perimeter name. A former name resolves until another perimeter claims it.
+	 */
+	perimeterId: string | string;
+};
+
+export type GetPerimeterQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type GetPerimeterStatus200 = Perimeter;
+
+export type GetPerimeterStatus400 = unknown;
+
+export type GetPerimeterStatus403 = unknown;
+
+export type GetPerimeterStatus404 = unknown;
+
+export type GetPerimeterOptions = {
+	body?: never | undefined;
+	path: GetPerimeterPath;
+	query?: GetPerimeterQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetPerimeterResponses = {
+	"200": GetPerimeterStatus200;
+	"400": GetPerimeterStatus400;
+	"403": GetPerimeterStatus403;
+	"404": GetPerimeterStatus404;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetPerimeterResponse = GetPerimeterStatus200;
+
+export type PutPerimeterPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+};
+
+export type PutPerimeterQuery = {
+	/**
+	 * @description The version that must still be current for this mutation.
+	 * @minimum 1
+	 * @maximum 4294967295
+	 */
+	previousVersion: number;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type PutPerimeterStatus200 = Perimeter;
+
+export type PutPerimeterStatus400 = unknown;
+
+export type PutPerimeterStatus403 = unknown;
+
+export type PutPerimeterStatus404 = unknown;
+
+export type PutPerimeterStatus409 = unknown;
+
+export type PutPerimeterStatus503 = unknown;
+
+export type PutPerimeterBody =
+	| {
+			/**
+			 * @description `null` stores the perimeter without a policy.
+			 */
+			policy: object | null;
+			/**
+			 * @description An empty array authorizes no workloads.
+			 */
+			authorizedWorkloads: ((
+				| {
+						projectId: string;
+				  }
+				| {
+						allProjects: boolean;
+				  }
+			) & {
+				ownerId: string;
+				projectId?: string | undefined;
+				allProjects?: boolean | undefined;
+				workloadType: string;
+			})[];
+			defaultRoute:
+				| {
+						directInternet: object;
+				  }
+				| {
+						secureCompute: {
+							networks: {
+								networkId: string;
+								/**
+								 * @description The Vercel region of the network, like `iad1`.
+								 */
+								region: string;
+							}[];
+						};
+				  };
+			routes?:
+				| ((
+						| {
+								useDefault: object;
+						  }
+						| {
+								route:
+									| {
+											directInternet: object;
+									  }
+									| {
+											secureCompute: {
+												networks: {
+													networkId: string;
+													/**
+													 * @description The Vercel region of the network, like `iad1`.
+													 */
+													region: string;
+												}[];
+											};
+									  };
+						  }
+				  ) & {
+						match: {
+							domains?: string[] | undefined;
+							cidrs?: string[] | undefined;
+						};
+						useDefault?: object | undefined;
+						route?:
+							| (
+									| {
+											directInternet: object;
+									  }
+									| {
+											secureCompute: {
+												networks: {
+													networkId: string;
+													/**
+													 * @description The Vercel region of the network, like `iad1`.
+													 */
+													region: string;
+												}[];
+											};
+									  }
+							  )
+							| undefined;
+				  })[]
+				| undefined;
+			/**
+			 * @description A description of the change.
+			 * @maxLength 250
+			 */
+			description?: string | undefined;
+	  }
+	| undefined;
+
+export type PutPerimeterOptions = {
+	body?: PutPerimeterBody | undefined;
+	path: PutPerimeterPath;
+	query: PutPerimeterQuery;
+	headers?: never | undefined;
+};
+
+export type PutPerimeterResponses = {
+	"200": PutPerimeterStatus200;
+	"400": PutPerimeterStatus400;
+	"403": PutPerimeterStatus403;
+	"404": PutPerimeterStatus404;
+	"409": PutPerimeterStatus409;
+	"503": PutPerimeterStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutPerimeterResponse = PutPerimeterStatus200;
+
+export type DeletePerimeterPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+};
+
+export type DeletePerimeterQuery = {
+	/**
+	 * @description The version that must still be current for this mutation.
+	 * @minimum 1
+	 * @maximum 4294967295
+	 */
+	previousVersion: number;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type DeletePerimeterStatus204 = void;
+
+export type DeletePerimeterStatus400 = unknown;
+
+export type DeletePerimeterStatus403 = unknown;
+
+export type DeletePerimeterStatus404 = unknown;
+
+export type DeletePerimeterStatus409 = unknown;
+
+export type DeletePerimeterStatus503 = unknown;
+
+export type DeletePerimeterOptions = {
+	body?: never | undefined;
+	path: DeletePerimeterPath;
+	query: DeletePerimeterQuery;
+	headers?: never | undefined;
+};
+
+export type DeletePerimeterResponses = {
+	"204": DeletePerimeterStatus204;
+	"400": DeletePerimeterStatus400;
+	"403": DeletePerimeterStatus403;
+	"404": DeletePerimeterStatus404;
+	"409": DeletePerimeterStatus409;
+	"503": DeletePerimeterStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeletePerimeterResponse = DeletePerimeterStatus204;
+
+export type ListPerimeterVersionsPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+};
+
+export type ListPerimeterVersionsQuery = {
+	/**
+	 * @description Maximum number of versions to return.
+	 * @minimum 1
+	 * @maximum 100
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Continuation cursor for the next page.
+	 * @maxLength 1024
+	 * @pattern ^[A-Za-z0-9_-]+$
+	 */
+	next?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListPerimeterVersionsStatus200 = {
+	pagination: {
+		count: number;
+		next: string | null;
+	};
+	versions: PerimeterVersion[];
+};
+
+export type ListPerimeterVersionsStatus400 = unknown;
+
+export type ListPerimeterVersionsStatus403 = unknown;
+
+export type ListPerimeterVersionsStatus404 = unknown;
+
+export type ListPerimeterVersionsStatus409 = unknown;
+
+export type ListPerimeterVersionsStatus503 = unknown;
+
+export type ListPerimeterVersionsOptions = {
+	body?: never | undefined;
+	path: ListPerimeterVersionsPath;
+	query?: ListPerimeterVersionsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListPerimeterVersionsResponses = {
+	"200": ListPerimeterVersionsStatus200;
+	"400": ListPerimeterVersionsStatus400;
+	"403": ListPerimeterVersionsStatus403;
+	"404": ListPerimeterVersionsStatus404;
+	"409": ListPerimeterVersionsStatus409;
+	"503": ListPerimeterVersionsStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListPerimeterVersionsResponse = ListPerimeterVersionsStatus200;
+
+export type GetPerimeterVersionPath = {
+	/**
+	 * @description The perimeter ID.
+	 * @pattern ^pmtr_[a-z0-9]{28}$
+	 */
+	perimeterId: string;
+	/**
+	 * @description The perimeter version.
+	 * @minimum 1
+	 * @maximum 4294967295
+	 */
+	number: number;
+};
+
+export type GetPerimeterVersionQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A Perimeter and its active configuration.
+ */
+export type GetPerimeterVersionStatus200 = Perimeter;
+
+export type GetPerimeterVersionStatus400 = unknown;
+
+export type GetPerimeterVersionStatus403 = unknown;
+
+export type GetPerimeterVersionStatus404 = unknown;
+
+export type GetPerimeterVersionStatus409 = unknown;
+
+export type GetPerimeterVersionStatus503 = unknown;
+
+export type GetPerimeterVersionOptions = {
+	body?: never | undefined;
+	path: GetPerimeterVersionPath;
+	query?: GetPerimeterVersionQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetPerimeterVersionResponses = {
+	"200": GetPerimeterVersionStatus200;
+	"400": GetPerimeterVersionStatus400;
+	"403": GetPerimeterVersionStatus403;
+	"404": GetPerimeterVersionStatus404;
+	"409": GetPerimeterVersionStatus409;
+	"503": GetPerimeterVersionStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetPerimeterVersionResponse = GetPerimeterVersionStatus200;
 
 export type ReadAccessGroupPath = {
 	/**
@@ -37111,6 +38275,9 @@ export type GetDeploymentStatus200 =
 								| undefined;
 							architecture?: ArchitectureEnumKey | undefined;
 							excludeFiles?: string | undefined;
+							/**
+							 * @description Deprecated alias of `triggers`.
+							 */
 							experimentalTriggers?:
 								| (
 										| {
@@ -37190,6 +38357,72 @@ export type GetDeploymentStatus200 =
 							regions?: string[] | undefined;
 							runtime?: string | undefined;
 							supportsCancellation?: (false | true) | undefined;
+							triggers?:
+								| (
+										| {
+												/**
+												 * @description Name of the consumer group for this trigger (REQUIRED)
+												 */
+												consumer: string;
+												/**
+												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+												 */
+												initialDelaySeconds?: number | undefined;
+												/**
+												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxConcurrency?: number | undefined;
+												/**
+												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxDeliveries?: number | undefined;
+												/**
+												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+												 */
+												retryAfterSeconds?: number | undefined;
+												/**
+												 * @description Name of the queue topic to consume from (REQUIRED)
+												 */
+												topic: string;
+												/**
+												 * @description Event type - must be "queue/v1beta" (REQUIRED)
+												 */
+												type: "queue/v1beta";
+										  }
+										| {
+												/**
+												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+												 */
+												initialDelaySeconds?: number | undefined;
+												/**
+												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxConcurrency?: number | undefined;
+												/**
+												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxDeliveries?: number | undefined;
+												/**
+												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+												 */
+												retryAfterSeconds?: number | undefined;
+												/**
+												 * @description Name of the queue topic to consume from (REQUIRED)
+												 */
+												topic: string;
+												/**
+												 * @description Event type - must be "queue/v2beta" (REQUIRED)
+												 */
+												type: "queue/v2beta";
+										  }
+										| {
+												/**
+												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+												 */
+												type: "schedule/v1beta";
+										  }
+								  )[]
+								| undefined;
 						};
 				  } | null)
 				| undefined;
@@ -38247,6 +39480,9 @@ export type GetDeploymentStatus200 =
 																	| undefined;
 																architecture?: ArchitectureEnum2Key | undefined;
 																excludeFiles?: string | undefined;
+																/**
+																 * @description Deprecated alias of `triggers`.
+																 */
 																experimentalTriggers?:
 																	| (
 																			| {
@@ -38326,6 +39562,72 @@ export type GetDeploymentStatus200 =
 																regions?: string[] | undefined;
 																runtime?: string | undefined;
 																supportsCancellation?: (false | true) | undefined;
+																triggers?:
+																	| (
+																			| {
+																					/**
+																					 * @description Name of the consumer group for this trigger (REQUIRED)
+																					 */
+																					consumer: string;
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																					 */
+																					type: "queue/v1beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																					 */
+																					type: "queue/v2beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																					 */
+																					type: "schedule/v1beta";
+																			  }
+																	  )[]
+																	| undefined;
 															};
 													  }
 													| undefined;
@@ -38371,7 +39673,7 @@ export type GetDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -38578,6 +39880,9 @@ export type GetDeploymentStatus200 =
 																	| undefined;
 																architecture?: ArchitectureEnum3Key | undefined;
 																excludeFiles?: string | undefined;
+																/**
+																 * @description Deprecated alias of `triggers`.
+																 */
 																experimentalTriggers?:
 																	| (
 																			| {
@@ -38657,6 +39962,72 @@ export type GetDeploymentStatus200 =
 																regions?: string[] | undefined;
 																runtime?: string | undefined;
 																supportsCancellation?: (false | true) | undefined;
+																triggers?:
+																	| (
+																			| {
+																					/**
+																					 * @description Name of the consumer group for this trigger (REQUIRED)
+																					 */
+																					consumer: string;
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																					 */
+																					type: "queue/v1beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																					 */
+																					type: "queue/v2beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																					 */
+																					type: "schedule/v1beta";
+																			  }
+																	  )[]
+																	| undefined;
 															};
 													  }
 													| undefined;
@@ -38702,7 +40073,7 @@ export type GetDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -38752,6 +40123,9 @@ export type GetDeploymentStatus200 =
 													| undefined;
 												architecture?: ArchitectureEnum4Key | undefined;
 												excludeFiles?: string | undefined;
+												/**
+												 * @description Deprecated alias of `triggers`.
+												 */
 												experimentalTriggers?:
 													| (
 															| {
@@ -38831,6 +40205,72 @@ export type GetDeploymentStatus200 =
 												regions?: string[] | undefined;
 												runtime?: string | undefined;
 												supportsCancellation?: (false | true) | undefined;
+												triggers?:
+													| (
+															| {
+																	/**
+																	 * @description Name of the consumer group for this trigger (REQUIRED)
+																	 */
+																	consumer: string;
+																	/**
+																	 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	initialDelaySeconds?: number | undefined;
+																	/**
+																	 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxConcurrency?: number | undefined;
+																	/**
+																	 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxDeliveries?: number | undefined;
+																	/**
+																	 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																	 */
+																	retryAfterSeconds?: number | undefined;
+																	/**
+																	 * @description Name of the queue topic to consume from (REQUIRED)
+																	 */
+																	topic: string;
+																	/**
+																	 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																	 */
+																	type: "queue/v1beta";
+															  }
+															| {
+																	/**
+																	 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	initialDelaySeconds?: number | undefined;
+																	/**
+																	 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxConcurrency?: number | undefined;
+																	/**
+																	 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxDeliveries?: number | undefined;
+																	/**
+																	 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																	 */
+																	retryAfterSeconds?: number | undefined;
+																	/**
+																	 * @description Name of the queue topic to consume from (REQUIRED)
+																	 */
+																	topic: string;
+																	/**
+																	 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																	 */
+																	type: "queue/v2beta";
+															  }
+															| {
+																	/**
+																	 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																	 */
+																	type: "schedule/v1beta";
+															  }
+													  )[]
+													| undefined;
 											};
 									  }
 									| undefined;
@@ -41376,6 +42816,9 @@ export type CreateDeploymentStatus200 =
 								| undefined;
 							architecture?: ArchitectureEnum5Key | undefined;
 							excludeFiles?: string | undefined;
+							/**
+							 * @description Deprecated alias of `triggers`.
+							 */
 							experimentalTriggers?:
 								| (
 										| {
@@ -41455,6 +42898,72 @@ export type CreateDeploymentStatus200 =
 							regions?: string[] | undefined;
 							runtime?: string | undefined;
 							supportsCancellation?: (false | true) | undefined;
+							triggers?:
+								| (
+										| {
+												/**
+												 * @description Name of the consumer group for this trigger (REQUIRED)
+												 */
+												consumer: string;
+												/**
+												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+												 */
+												initialDelaySeconds?: number | undefined;
+												/**
+												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxConcurrency?: number | undefined;
+												/**
+												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxDeliveries?: number | undefined;
+												/**
+												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+												 */
+												retryAfterSeconds?: number | undefined;
+												/**
+												 * @description Name of the queue topic to consume from (REQUIRED)
+												 */
+												topic: string;
+												/**
+												 * @description Event type - must be "queue/v1beta" (REQUIRED)
+												 */
+												type: "queue/v1beta";
+										  }
+										| {
+												/**
+												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+												 */
+												initialDelaySeconds?: number | undefined;
+												/**
+												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxConcurrency?: number | undefined;
+												/**
+												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+												 */
+												maxDeliveries?: number | undefined;
+												/**
+												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+												 */
+												retryAfterSeconds?: number | undefined;
+												/**
+												 * @description Name of the queue topic to consume from (REQUIRED)
+												 */
+												topic: string;
+												/**
+												 * @description Event type - must be "queue/v2beta" (REQUIRED)
+												 */
+												type: "queue/v2beta";
+										  }
+										| {
+												/**
+												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+												 */
+												type: "schedule/v1beta";
+										  }
+								  )[]
+								| undefined;
 						};
 				  } | null)
 				| undefined;
@@ -42514,6 +44023,9 @@ export type CreateDeploymentStatus200 =
 																	| undefined;
 																architecture?: ArchitectureEnum6Key | undefined;
 																excludeFiles?: string | undefined;
+																/**
+																 * @description Deprecated alias of `triggers`.
+																 */
 																experimentalTriggers?:
 																	| (
 																			| {
@@ -42593,6 +44105,72 @@ export type CreateDeploymentStatus200 =
 																regions?: string[] | undefined;
 																runtime?: string | undefined;
 																supportsCancellation?: (false | true) | undefined;
+																triggers?:
+																	| (
+																			| {
+																					/**
+																					 * @description Name of the consumer group for this trigger (REQUIRED)
+																					 */
+																					consumer: string;
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																					 */
+																					type: "queue/v1beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																					 */
+																					type: "queue/v2beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																					 */
+																					type: "schedule/v1beta";
+																			  }
+																	  )[]
+																	| undefined;
 															};
 													  }
 													| undefined;
@@ -42638,7 +44216,7 @@ export type CreateDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -42845,6 +44423,9 @@ export type CreateDeploymentStatus200 =
 																	| undefined;
 																architecture?: ArchitectureEnum7Key | undefined;
 																excludeFiles?: string | undefined;
+																/**
+																 * @description Deprecated alias of `triggers`.
+																 */
 																experimentalTriggers?:
 																	| (
 																			| {
@@ -42924,6 +44505,72 @@ export type CreateDeploymentStatus200 =
 																regions?: string[] | undefined;
 																runtime?: string | undefined;
 																supportsCancellation?: (false | true) | undefined;
+																triggers?:
+																	| (
+																			| {
+																					/**
+																					 * @description Name of the consumer group for this trigger (REQUIRED)
+																					 */
+																					consumer: string;
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																					 */
+																					type: "queue/v1beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					initialDelaySeconds?: number | undefined;
+																					/**
+																					 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxConcurrency?: number | undefined;
+																					/**
+																					 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																					 */
+																					maxDeliveries?: number | undefined;
+																					/**
+																					 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																					 */
+																					retryAfterSeconds?: number | undefined;
+																					/**
+																					 * @description Name of the queue topic to consume from (REQUIRED)
+																					 */
+																					topic: string;
+																					/**
+																					 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																					 */
+																					type: "queue/v2beta";
+																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																					 */
+																					type: "schedule/v1beta";
+																			  }
+																	  )[]
+																	| undefined;
 															};
 													  }
 													| undefined;
@@ -42969,7 +44616,7 @@ export type CreateDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -43019,6 +44666,9 @@ export type CreateDeploymentStatus200 =
 													| undefined;
 												architecture?: ArchitectureEnum8Key | undefined;
 												excludeFiles?: string | undefined;
+												/**
+												 * @description Deprecated alias of `triggers`.
+												 */
 												experimentalTriggers?:
 													| (
 															| {
@@ -43098,6 +44748,72 @@ export type CreateDeploymentStatus200 =
 												regions?: string[] | undefined;
 												runtime?: string | undefined;
 												supportsCancellation?: (false | true) | undefined;
+												triggers?:
+													| (
+															| {
+																	/**
+																	 * @description Name of the consumer group for this trigger (REQUIRED)
+																	 */
+																	consumer: string;
+																	/**
+																	 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	initialDelaySeconds?: number | undefined;
+																	/**
+																	 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxConcurrency?: number | undefined;
+																	/**
+																	 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxDeliveries?: number | undefined;
+																	/**
+																	 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																	 */
+																	retryAfterSeconds?: number | undefined;
+																	/**
+																	 * @description Name of the queue topic to consume from (REQUIRED)
+																	 */
+																	topic: string;
+																	/**
+																	 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																	 */
+																	type: "queue/v1beta";
+															  }
+															| {
+																	/**
+																	 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	initialDelaySeconds?: number | undefined;
+																	/**
+																	 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxConcurrency?: number | undefined;
+																	/**
+																	 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																	 */
+																	maxDeliveries?: number | undefined;
+																	/**
+																	 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																	 */
+																	retryAfterSeconds?: number | undefined;
+																	/**
+																	 * @description Name of the queue topic to consume from (REQUIRED)
+																	 */
+																	topic: string;
+																	/**
+																	 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																	 */
+																	type: "queue/v2beta";
+															  }
+															| {
+																	/**
+																	 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																	 */
+																	type: "schedule/v1beta";
+															  }
+													  )[]
+													| undefined;
 											};
 									  }
 									| undefined;
@@ -45464,6 +47180,9 @@ export type CancelDeploymentStatus200 = {
 						| undefined;
 					architecture?: ArchitectureEnum9Key | undefined;
 					excludeFiles?: string | undefined;
+					/**
+					 * @description Deprecated alias of `triggers`.
+					 */
 					experimentalTriggers?:
 						| (
 								| {
@@ -45543,6 +47262,72 @@ export type CancelDeploymentStatus200 = {
 					regions?: string[] | undefined;
 					runtime?: string | undefined;
 					supportsCancellation?: (false | true) | undefined;
+					triggers?:
+						| (
+								| {
+										/**
+										 * @description Name of the consumer group for this trigger (REQUIRED)
+										 */
+										consumer: string;
+										/**
+										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+										 */
+										initialDelaySeconds?: number | undefined;
+										/**
+										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+										 */
+										maxConcurrency?: number | undefined;
+										/**
+										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+										 */
+										maxDeliveries?: number | undefined;
+										/**
+										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+										 */
+										retryAfterSeconds?: number | undefined;
+										/**
+										 * @description Name of the queue topic to consume from (REQUIRED)
+										 */
+										topic: string;
+										/**
+										 * @description Event type - must be "queue/v1beta" (REQUIRED)
+										 */
+										type: "queue/v1beta";
+								  }
+								| {
+										/**
+										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+										 */
+										initialDelaySeconds?: number | undefined;
+										/**
+										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+										 */
+										maxConcurrency?: number | undefined;
+										/**
+										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+										 */
+										maxDeliveries?: number | undefined;
+										/**
+										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+										 */
+										retryAfterSeconds?: number | undefined;
+										/**
+										 * @description Name of the queue topic to consume from (REQUIRED)
+										 */
+										topic: string;
+										/**
+										 * @description Event type - must be "queue/v2beta" (REQUIRED)
+										 */
+										type: "queue/v2beta";
+								  }
+								| {
+										/**
+										 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+										 */
+										type: "schedule/v1beta";
+								  }
+						  )[]
+						| undefined;
 				};
 		  } | null)
 		| undefined;
@@ -46600,6 +48385,9 @@ export type CancelDeploymentStatus200 = {
 															| undefined;
 														architecture?: ArchitectureEnum10Key | undefined;
 														excludeFiles?: string | undefined;
+														/**
+														 * @description Deprecated alias of `triggers`.
+														 */
 														experimentalTriggers?:
 															| (
 																	| {
@@ -46679,6 +48467,72 @@ export type CancelDeploymentStatus200 = {
 														regions?: string[] | undefined;
 														runtime?: string | undefined;
 														supportsCancellation?: (false | true) | undefined;
+														triggers?:
+															| (
+																	| {
+																			/**
+																			 * @description Name of the consumer group for this trigger (REQUIRED)
+																			 */
+																			consumer: string;
+																			/**
+																			 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			initialDelaySeconds?: number | undefined;
+																			/**
+																			 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxConcurrency?: number | undefined;
+																			/**
+																			 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxDeliveries?: number | undefined;
+																			/**
+																			 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																			 */
+																			retryAfterSeconds?: number | undefined;
+																			/**
+																			 * @description Name of the queue topic to consume from (REQUIRED)
+																			 */
+																			topic: string;
+																			/**
+																			 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																			 */
+																			type: "queue/v1beta";
+																	  }
+																	| {
+																			/**
+																			 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			initialDelaySeconds?: number | undefined;
+																			/**
+																			 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxConcurrency?: number | undefined;
+																			/**
+																			 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxDeliveries?: number | undefined;
+																			/**
+																			 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																			 */
+																			retryAfterSeconds?: number | undefined;
+																			/**
+																			 * @description Name of the queue topic to consume from (REQUIRED)
+																			 */
+																			topic: string;
+																			/**
+																			 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																			 */
+																			type: "queue/v2beta";
+																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																			 */
+																			type: "schedule/v1beta";
+																	  }
+															  )[]
+															| undefined;
 													};
 											  }
 											| undefined;
@@ -46724,7 +48578,7 @@ export type CancelDeploymentStatus200 = {
 											  }
 											| undefined;
 										/**
-										 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 										 */
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
@@ -46931,6 +48785,9 @@ export type CancelDeploymentStatus200 = {
 															| undefined;
 														architecture?: ArchitectureEnum11Key | undefined;
 														excludeFiles?: string | undefined;
+														/**
+														 * @description Deprecated alias of `triggers`.
+														 */
 														experimentalTriggers?:
 															| (
 																	| {
@@ -47010,6 +48867,72 @@ export type CancelDeploymentStatus200 = {
 														regions?: string[] | undefined;
 														runtime?: string | undefined;
 														supportsCancellation?: (false | true) | undefined;
+														triggers?:
+															| (
+																	| {
+																			/**
+																			 * @description Name of the consumer group for this trigger (REQUIRED)
+																			 */
+																			consumer: string;
+																			/**
+																			 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			initialDelaySeconds?: number | undefined;
+																			/**
+																			 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxConcurrency?: number | undefined;
+																			/**
+																			 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxDeliveries?: number | undefined;
+																			/**
+																			 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																			 */
+																			retryAfterSeconds?: number | undefined;
+																			/**
+																			 * @description Name of the queue topic to consume from (REQUIRED)
+																			 */
+																			topic: string;
+																			/**
+																			 * @description Event type - must be "queue/v1beta" (REQUIRED)
+																			 */
+																			type: "queue/v1beta";
+																	  }
+																	| {
+																			/**
+																			 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			initialDelaySeconds?: number | undefined;
+																			/**
+																			 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxConcurrency?: number | undefined;
+																			/**
+																			 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+																			 */
+																			maxDeliveries?: number | undefined;
+																			/**
+																			 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+																			 */
+																			retryAfterSeconds?: number | undefined;
+																			/**
+																			 * @description Name of the queue topic to consume from (REQUIRED)
+																			 */
+																			topic: string;
+																			/**
+																			 * @description Event type - must be "queue/v2beta" (REQUIRED)
+																			 */
+																			type: "queue/v2beta";
+																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+																			 */
+																			type: "schedule/v1beta";
+																	  }
+															  )[]
+															| undefined;
 													};
 											  }
 											| undefined;
@@ -47055,7 +48978,7 @@ export type CancelDeploymentStatus200 = {
 											  }
 											| undefined;
 										/**
-										 * @description When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
 										 */
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
@@ -47105,6 +49028,9 @@ export type CancelDeploymentStatus200 = {
 											| undefined;
 										architecture?: ArchitectureEnum12Key | undefined;
 										excludeFiles?: string | undefined;
+										/**
+										 * @description Deprecated alias of `triggers`.
+										 */
 										experimentalTriggers?:
 											| (
 													| {
@@ -47184,6 +49110,72 @@ export type CancelDeploymentStatus200 = {
 										regions?: string[] | undefined;
 										runtime?: string | undefined;
 										supportsCancellation?: (false | true) | undefined;
+										triggers?:
+											| (
+													| {
+															/**
+															 * @description Name of the consumer group for this trigger (REQUIRED)
+															 */
+															consumer: string;
+															/**
+															 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+															 */
+															initialDelaySeconds?: number | undefined;
+															/**
+															 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+															 */
+															maxConcurrency?: number | undefined;
+															/**
+															 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+															 */
+															maxDeliveries?: number | undefined;
+															/**
+															 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+															 */
+															retryAfterSeconds?: number | undefined;
+															/**
+															 * @description Name of the queue topic to consume from (REQUIRED)
+															 */
+															topic: string;
+															/**
+															 * @description Event type - must be "queue/v1beta" (REQUIRED)
+															 */
+															type: "queue/v1beta";
+													  }
+													| {
+															/**
+															 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+															 */
+															initialDelaySeconds?: number | undefined;
+															/**
+															 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+															 */
+															maxConcurrency?: number | undefined;
+															/**
+															 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+															 */
+															maxDeliveries?: number | undefined;
+															/**
+															 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+															 */
+															retryAfterSeconds?: number | undefined;
+															/**
+															 * @description Name of the queue topic to consume from (REQUIRED)
+															 */
+															topic: string;
+															/**
+															 * @description Event type - must be "queue/v2beta" (REQUIRED)
+															 */
+															type: "queue/v2beta";
+													  }
+													| {
+															/**
+															 * @description Event type - must be "schedule/v1beta" (REQUIRED)
+															 */
+															type: "schedule/v1beta";
+													  }
+											  )[]
+											| undefined;
 									};
 							  }
 							| undefined;
@@ -59302,12 +61294,12 @@ export type UpdateSharedEnvVariableStatus404 = unknown;
 
 export type UpdateSharedEnvVariableStatus410 = unknown;
 
-export const typeEnum57 = {
+export const typeEnum93 = {
 	encrypted: "encrypted",
 	sensitive: "sensitive",
 } as const;
 
-export type TypeEnum57Key = (typeof typeEnum57)[keyof typeof typeEnum57];
+export type TypeEnum93Key = (typeof typeEnum93)[keyof typeof typeEnum93];
 
 export type UpdateSharedEnvVariableBody =
 	| {
@@ -59358,7 +61350,7 @@ export type UpdateSharedEnvVariableBody =
 					 * @description The new type of the Shared Environment Variable
 					 * @example encrypted
 					 */
-					type?: TypeEnum57Key | undefined;
+					type?: TypeEnum93Key | undefined;
 					/**
 					 * @description A comment to add context on what this Shared Environment Variable is for
 					 * @maxLength 500
@@ -60211,12 +62203,12 @@ export const cmpEnum2 = {
 
 export type CmpEnum2Key = (typeof cmpEnum2)[keyof typeof cmpEnum2];
 
-export const typeEnum66 = {
+export const typeEnum102 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum66Key = (typeof typeEnum66)[keyof typeof typeEnum66];
+export type TypeEnum102Key = (typeof typeEnum102)[keyof typeof typeEnum102];
 
 export const createFlagStatus201KindEnum = {
 	boolean: "boolean",
@@ -60330,7 +62322,7 @@ export type CreateFlagStatus201 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum66Key;
+										type: TypeEnum102Key;
 								  }
 								| {
 										flags: string;
@@ -61458,12 +63450,12 @@ export const cmpEnum4 = {
 
 export type CmpEnum4Key = (typeof cmpEnum4)[keyof typeof cmpEnum4];
 
-export const typeEnum82 = {
+export const typeEnum118 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum82Key = (typeof typeEnum82)[keyof typeof typeEnum82];
+export type TypeEnum118Key = (typeof typeEnum118)[keyof typeof typeEnum118];
 
 export const updateFlagStatus200KindEnum = {
 	boolean: "boolean",
@@ -61577,7 +63569,7 @@ export type UpdateFlagStatus200 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum82Key;
+										type: TypeEnum118Key;
 								  }
 								| {
 										flags: string;
@@ -61715,12 +63707,12 @@ export const cmpEnum3 = {
 
 export type CmpEnum3Key = (typeof cmpEnum3)[keyof typeof cmpEnum3];
 
-export const typeEnum73 = {
+export const typeEnum109 = {
 	"list/inline": "list/inline",
 	list: "list",
 } as const;
 
-export type TypeEnum73Key = (typeof typeEnum73)[keyof typeof typeEnum73];
+export type TypeEnum109Key = (typeof typeEnum109)[keyof typeof typeEnum109];
 
 export const updateFlagRequestStateEnum = {
 	active: "active",
@@ -61817,7 +63809,7 @@ export type UpdateFlagBody =
 									rhs?:
 										| (
 												| {
-														type: TypeEnum73Key;
+														type: TypeEnum109Key;
 														items: (
 															| {
 																	label?: string | undefined;
@@ -62182,12 +64174,12 @@ export const cmpEnum5 = {
 
 export type CmpEnum5Key = (typeof cmpEnum5)[keyof typeof cmpEnum5];
 
-export const typeEnum97 = {
+export const typeEnum133 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum97Key = (typeof typeEnum97)[keyof typeof typeEnum97];
+export type TypeEnum133Key = (typeof typeEnum133)[keyof typeof typeEnum133];
 
 export const listFlagVersionsStatus200VersionsDataStateEnum = {
 	active: "active",
@@ -62299,7 +64291,7 @@ export type ListFlagVersionsStatus200 = {
 															value: string;
 													  }
 												)[];
-												type: TypeEnum97Key;
+												type: TypeEnum133Key;
 										  }
 										| {
 												flags: string;
@@ -73593,13 +75585,13 @@ export const getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTyp
 export type GetMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum119 = {
+export const typeEnum155 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum119Key = (typeof typeEnum119)[keyof typeof typeEnum119];
+export type TypeEnum155Key = (typeof typeEnum155)[keyof typeof typeEnum155];
 
 export const checksConclusionEnum = {
 	canceled: "canceled",
@@ -76494,7 +78486,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 									/**
 									 * @description The type of matching to perform
 									 */
-									type: TypeEnum119Key;
+									type: TypeEnum155Key;
 							  }
 							| undefined;
 						buildingAt?: number | undefined;
@@ -82184,13 +84176,13 @@ export const getProjectsStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum121 = {
+export const typeEnum157 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum121Key = (typeof typeEnum121)[keyof typeof typeEnum121];
+export type TypeEnum157Key = (typeof typeEnum157)[keyof typeof typeEnum157];
 
 export const checksConclusionEnum2 = {
 	canceled: "canceled",
@@ -82829,13 +84821,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum123 = {
+export const typeEnum159 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum123Key = (typeof typeEnum123)[keyof typeof typeEnum123];
+export type TypeEnum159Key = (typeof typeEnum159)[keyof typeof typeEnum159];
 
 export const checksConclusionEnum3 = {
 	canceled: "canceled",
@@ -83725,13 +85717,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2 = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2Key =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2];
 
-export const typeEnum125 = {
+export const typeEnum161 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum125Key = (typeof typeEnum125)[keyof typeof typeEnum125];
+export type TypeEnum161Key = (typeof typeEnum161)[keyof typeof typeEnum161];
 
 export const checksConclusionEnum4 = {
 	canceled: "canceled",
@@ -85027,7 +87019,7 @@ export type GetProjectsStatus200 =
 												/**
 												 * @description The type of matching to perform
 												 */
-												type: TypeEnum121Key;
+												type: TypeEnum157Key;
 										  }
 										| undefined;
 									buildingAt?: number | undefined;
@@ -86420,7 +88412,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum123Key;
+													type: TypeEnum159Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -89516,7 +91508,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum125Key;
+													type: TypeEnum161Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -90742,13 +92734,13 @@ export const createProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type CreateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof createProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof createProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum127 = {
+export const typeEnum163 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum127Key = (typeof typeEnum127)[keyof typeof typeEnum127];
+export type TypeEnum163Key = (typeof typeEnum163)[keyof typeof typeEnum163];
 
 export const checksConclusionEnum5 = {
 	canceled: "canceled",
@@ -93730,7 +95722,7 @@ export type CreateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum127Key;
+								type: TypeEnum163Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -93990,6 +95982,8 @@ export type CreateProjectStatus429 = unknown;
 
 export type CreateProjectStatus500 = unknown;
 
+export type CreateProjectStatus502 = unknown;
+
 export const createProjectRequestExpirationTimeframeEnum = {
 	"1-day": "1-day",
 	"1-hour": "1-hour",
@@ -94112,6 +96106,7 @@ export type CreateProjectRequestFrameworkEnumKey =
 export const createProjectRequestGitRepositoryTypeEnum = {
 	bitbucket: "bitbucket",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 	github: "github",
 	"github-limited": "github-limited",
 	gitlab: "gitlab",
@@ -94504,6 +96499,7 @@ export type CreateProjectResponses = {
 	"428": CreateProjectStatus428;
 	"429": CreateProjectStatus429;
 	"500": CreateProjectStatus500;
+	"502": CreateProjectStatus502;
 };
 
 /**
@@ -95499,13 +97495,13 @@ export const getProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum129 = {
+export const typeEnum165 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum129Key = (typeof typeEnum129)[keyof typeof typeEnum129];
+export type TypeEnum165Key = (typeof typeEnum165)[keyof typeof typeEnum165];
 
 export const checksConclusionEnum6 = {
 	canceled: "canceled",
@@ -98498,7 +100494,7 @@ export type GetProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum129Key;
+								type: TypeEnum165Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -99612,13 +101608,13 @@ export const updateProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum131 = {
+export const typeEnum167 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum131Key = (typeof typeEnum131)[keyof typeof typeEnum131];
+export type TypeEnum167Key = (typeof typeEnum167)[keyof typeof typeEnum167];
 
 export const checksConclusionEnum7 = {
 	canceled: "canceled",
@@ -102598,7 +104594,7 @@ export type UpdateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum131Key;
+								type: TypeEnum167Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -104695,13 +106691,13 @@ export const uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type UploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum133 = {
+export const typeEnum169 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum133Key = (typeof typeEnum133)[keyof typeof typeEnum133];
+export type TypeEnum169Key = (typeof typeEnum169)[keyof typeof typeEnum169];
 
 export const checksConclusionEnum8 = {
 	canceled: "canceled",
@@ -107698,7 +109694,7 @@ export type UploadProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum133Key;
+								type: TypeEnum169Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -108831,13 +110827,13 @@ export const deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type DeleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum135 = {
+export const typeEnum171 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum135Key = (typeof typeEnum135)[keyof typeof typeEnum135];
+export type TypeEnum171Key = (typeof typeEnum171)[keyof typeof typeEnum171];
 
 export const checksConclusionEnum9 = {
 	canceled: "canceled",
@@ -111834,7 +113830,7 @@ export type DeleteProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum135Key;
+								type: TypeEnum171Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -119780,13 +121776,13 @@ export const updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum137 = {
+export const typeEnum173 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum137Key = (typeof typeEnum137)[keyof typeof typeEnum137];
+export type TypeEnum173Key = (typeof typeEnum173)[keyof typeof typeEnum173];
 
 export const checksConclusionEnum10 = {
 	canceled: "canceled",
@@ -122783,7 +124779,7 @@ export type UpdateMicrofrontendsStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum137Key;
+								type: TypeEnum173Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -138306,6 +140302,14 @@ export const createIntegrationStoreDirectStatus200StoreBillingPlanTypeEnum = {
 export type CreateIntegrationStoreDirectStatus200StoreBillingPlanTypeEnumKey =
 	(typeof createIntegrationStoreDirectStatus200StoreBillingPlanTypeEnum)[keyof typeof createIntegrationStoreDirectStatus200StoreBillingPlanTypeEnum];
 
+export const createIntegrationStoreDirectStatus200StoreCapabilitiesAvailableCredentialTypesEnum = {
+	oidc: "oidc",
+	static: "static",
+} as const;
+
+export type CreateIntegrationStoreDirectStatus200StoreCapabilitiesAvailableCredentialTypesEnumKey =
+	(typeof createIntegrationStoreDirectStatus200StoreCapabilitiesAvailableCredentialTypesEnum)[keyof typeof createIntegrationStoreDirectStatus200StoreCapabilitiesAvailableCredentialTypesEnum];
+
 export const createIntegrationStoreDirectStatus200StoreCapabilitiesCredentialTypesTransitionsEnum =
 	{
 		oidc: "oidc",
@@ -138442,6 +140446,14 @@ export const createIntegrationStoreDirectStatus200StoreProductTagsEnum = {
 
 export type CreateIntegrationStoreDirectStatus200StoreProductTagsEnumKey =
 	(typeof createIntegrationStoreDirectStatus200StoreProductTagsEnum)[keyof typeof createIntegrationStoreDirectStatus200StoreProductTagsEnum];
+
+export const createIntegrationStoreDirectStatus200StoreProductGuidesCredentialTypesEnum = {
+	oidc: "oidc",
+	static: "static",
+} as const;
+
+export type CreateIntegrationStoreDirectStatus200StoreProductGuidesCredentialTypesEnumKey =
+	(typeof createIntegrationStoreDirectStatus200StoreProductGuidesCredentialTypesEnum)[keyof typeof createIntegrationStoreDirectStatus200StoreProductGuidesCredentialTypesEnum];
 
 export const createIntegrationStoreDirectStatus200StoreProductGuidesStepsActionsTypeEnum = {
 	add_drain: "add_drain",
@@ -138606,6 +140618,9 @@ export type CreateIntegrationStoreDirectStatus200 = {
 			| {
 					agentTools?: (false | true) | undefined;
 					autoSensitive?: (false | true) | undefined;
+					availableCredentialTypes?:
+						| CreateIntegrationStoreDirectStatus200StoreCapabilitiesAvailableCredentialTypesEnumKey[]
+						| undefined;
 					billable?: (false | true) | undefined;
 					credentialTypesTransitions?:
 						| CreateIntegrationStoreDirectStatus200StoreCapabilitiesCredentialTypesTransitionsEnumKey[][]
@@ -139606,6 +141621,9 @@ export type CreateIntegrationStoreDirectStatus200 = {
 				| undefined;
 			guides?:
 				| {
+						credentialTypes?:
+							| CreateIntegrationStoreDirectStatus200StoreProductGuidesCredentialTypesEnumKey[][]
+							| undefined;
 						framework: string;
 						steps: {
 							actions?:

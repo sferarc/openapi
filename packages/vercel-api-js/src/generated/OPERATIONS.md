@@ -1,6 +1,20 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 495 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 504 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+
+## perimeters
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.perimeters.createPerimeter` | `POST /v1/perimeters` | Create a perimeter |
+| `client.api.perimeters.listPerimeters` | `GET /v1/perimeters` | List perimeters |
+| `client.api.perimeters.rollbackPerimeter` | `POST /v1/perimeters/{perimeterId}/rollback` | Roll back a perimeter |
+| `client.api.perimeters.renamePerimeter` | `POST /v1/perimeters/{perimeterId}/rename` | Rename a perimeter |
+| `client.api.perimeters.getPerimeter` | `GET /v1/perimeters/{perimeterId}` | Get a perimeter |
+| `client.api.perimeters.putPerimeter` | `PUT /v1/perimeters/{perimeterId}` | Replace a perimeter |
+| `client.api.perimeters.deletePerimeter` | `DELETE /v1/perimeters/{perimeterId}` | Delete a perimeter |
+| `client.api.perimeters.listPerimeterVersions` | `GET /v1/perimeters/{perimeterId}/versions` | List perimeter versions |
+| `client.api.perimeters.getPerimeterVersion` | `GET /v1/perimeters/{perimeterId}/versions/{number}` | Get a perimeter version |
 
 ## accessGroups
 

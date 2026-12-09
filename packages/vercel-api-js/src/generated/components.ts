@@ -608,6 +608,14 @@ import type {
 	CreateOrTransferDomainStatus404,
 	CreateOrTransferDomainStatus409,
 	CreateOrTransferDomainStatus410,
+	CreatePerimeterBody,
+	CreatePerimeterQuery,
+	CreatePerimeterResponse,
+	CreatePerimeterStatus400,
+	CreatePerimeterStatus403,
+	CreatePerimeterStatus404,
+	CreatePerimeterStatus409,
+	CreatePerimeterStatus503,
 	CreatePrivateLinkEndpointBody,
 	CreatePrivateLinkEndpointQuery,
 	CreatePrivateLinkEndpointResponse,
@@ -655,6 +663,7 @@ import type {
 	CreateProjectStatus428,
 	CreateProjectStatus429,
 	CreateProjectStatus500,
+	CreateProjectStatus502,
 	CreateProjectTransferRequestBody,
 	CreateProjectTransferRequestPath,
 	CreateProjectTransferRequestQuery,
@@ -1254,6 +1263,14 @@ import type {
 	DeleteOrganizationDsyncGroupStatus410,
 	DeleteOrganizationDsyncGroupStatus412,
 	DeleteOrganizationDsyncGroupStatus428,
+	DeletePerimeterPath,
+	DeletePerimeterQuery,
+	DeletePerimeterResponse,
+	DeletePerimeterStatus400,
+	DeletePerimeterStatus403,
+	DeletePerimeterStatus404,
+	DeletePerimeterStatus409,
+	DeletePerimeterStatus503,
 	DeletePrivateLinkEndpointPath,
 	DeletePrivateLinkEndpointQuery,
 	DeletePrivateLinkEndpointResponse,
@@ -2303,6 +2320,20 @@ import type {
 	GetOrganizationStatus403,
 	GetOrganizationStatus404,
 	GetOrganizationStatus410,
+	GetPerimeterPath,
+	GetPerimeterQuery,
+	GetPerimeterResponse,
+	GetPerimeterStatus400,
+	GetPerimeterStatus403,
+	GetPerimeterStatus404,
+	GetPerimeterVersionPath,
+	GetPerimeterVersionQuery,
+	GetPerimeterVersionResponse,
+	GetPerimeterVersionStatus400,
+	GetPerimeterVersionStatus403,
+	GetPerimeterVersionStatus404,
+	GetPerimeterVersionStatus409,
+	GetPerimeterVersionStatus503,
 	GetProjectBoxesPath,
 	GetProjectBoxesQuery,
 	GetProjectBoxesResponse,
@@ -3140,6 +3171,21 @@ import type {
 	ListOrganizationTeamsStatus403,
 	ListOrganizationTeamsStatus404,
 	ListOrganizationTeamsStatus410,
+	ListPerimetersQuery,
+	ListPerimetersResponse,
+	ListPerimetersStatus400,
+	ListPerimetersStatus403,
+	ListPerimetersStatus404,
+	ListPerimetersStatus409,
+	ListPerimetersStatus503,
+	ListPerimeterVersionsPath,
+	ListPerimeterVersionsQuery,
+	ListPerimeterVersionsResponse,
+	ListPerimeterVersionsStatus400,
+	ListPerimeterVersionsStatus403,
+	ListPerimeterVersionsStatus404,
+	ListPerimeterVersionsStatus409,
+	ListPerimeterVersionsStatus503,
 	ListPrivateLinkEndpointsQuery,
 	ListPrivateLinkEndpointsResponse,
 	ListPrivateLinkEndpointsStatus400,
@@ -3495,6 +3541,15 @@ import type {
 	PutOrganizationTeamDsyncStatus409,
 	PutOrganizationTeamDsyncStatus410,
 	PutOrganizationTeamDsyncStatus412,
+	PutPerimeterBody,
+	PutPerimeterPath,
+	PutPerimeterQuery,
+	PutPerimeterResponse,
+	PutPerimeterStatus400,
+	PutPerimeterStatus403,
+	PutPerimeterStatus404,
+	PutPerimeterStatus409,
+	PutPerimeterStatus503,
 	PutProjectDaemonInstancesBody,
 	PutProjectDaemonInstancesPath,
 	PutProjectDaemonInstancesQuery,
@@ -3648,6 +3703,15 @@ import type {
 	RemoveTeamMemberStatus409,
 	RemoveTeamMemberStatus410,
 	RemoveTeamMemberStatus503,
+	RenamePerimeterBody,
+	RenamePerimeterPath,
+	RenamePerimeterQuery,
+	RenamePerimeterResponse,
+	RenamePerimeterStatus400,
+	RenamePerimeterStatus403,
+	RenamePerimeterStatus404,
+	RenamePerimeterStatus409,
+	RenamePerimeterStatus503,
 	RenewDomainBody,
 	RenewDomainPath,
 	RenewDomainQuery,
@@ -3826,6 +3890,15 @@ import type {
 	RevokeKmsSigningKeyStatus404,
 	RevokeKmsSigningKeyStatus409,
 	RevokeKmsSigningKeyStatus410,
+	RollbackPerimeterBody,
+	RollbackPerimeterPath,
+	RollbackPerimeterQuery,
+	RollbackPerimeterResponse,
+	RollbackPerimeterStatus400,
+	RollbackPerimeterStatus403,
+	RollbackPerimeterStatus404,
+	RollbackPerimeterStatus409,
+	RollbackPerimeterStatus503,
 	RotateInstallationCredentialBody,
 	RotateInstallationCredentialPath,
 	RotateInstallationCredentialResponse,
@@ -4635,6 +4708,411 @@ import type {
 	WriteSessionFilesStatus422,
 	WriteSessionFilesStatus429,
 } from "./types";
+
+/**
+ * @summary Create a perimeter
+ * @description Creates a perimeter for the authenticated team. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters
+ */
+export async function createPerimeter(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body?: CreatePerimeterBody;
+		queryParams?: Partial<CreatePerimeterQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		CreatePerimeterResponse,
+		ErrorWrapper<
+			| CreatePerimeterStatus400
+			| CreatePerimeterStatus403
+			| CreatePerimeterStatus404
+			| CreatePerimeterStatus409
+			| CreatePerimeterStatus503
+		>,
+		CreatePerimeterBody,
+		Record<string, string>,
+		Partial<CreatePerimeterQuery>,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/perimeters`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List perimeters
+ * @description Lists the perimeters owned by the authenticated team. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters
+ */
+export async function listPerimeters(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<ListPerimetersQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListPerimetersResponse,
+		ErrorWrapper<
+			| ListPerimetersStatus400
+			| ListPerimetersStatus403
+			| ListPerimetersStatus404
+			| ListPerimetersStatus409
+			| ListPerimetersStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListPerimetersQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/perimeters`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Roll back a perimeter
+ * @description Commits a new version with the configuration of an earlier version. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}/rollback
+ */
+export async function rollbackPerimeter(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: RollbackPerimeterPath;
+		body?: RollbackPerimeterBody;
+		queryParams: RollbackPerimeterQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		RollbackPerimeterResponse,
+		ErrorWrapper<
+			| RollbackPerimeterStatus400
+			| RollbackPerimeterStatus403
+			| RollbackPerimeterStatus404
+			| RollbackPerimeterStatus409
+			| RollbackPerimeterStatus503
+		>,
+		RollbackPerimeterBody,
+		Record<string, string>,
+		RollbackPerimeterQuery,
+		RollbackPerimeterPath
+	>({
+		method: "POST",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}/rollback`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Rename a perimeter
+ * @description Commits a new version with a different name and the current configuration. The former name resolves to this perimeter until another perimeter claims it. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}/rename
+ */
+export async function renamePerimeter(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: RenamePerimeterPath;
+		body?: RenamePerimeterBody;
+		queryParams: RenamePerimeterQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		RenamePerimeterResponse,
+		ErrorWrapper<
+			| RenamePerimeterStatus400
+			| RenamePerimeterStatus403
+			| RenamePerimeterStatus404
+			| RenamePerimeterStatus409
+			| RenamePerimeterStatus503
+		>,
+		RenamePerimeterBody,
+		Record<string, string>,
+		RenamePerimeterQuery,
+		RenamePerimeterPath
+	>({
+		method: "POST",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}/rename`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a perimeter
+ * @description Retrieves a perimeter owned by the authenticated team by ID or name. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}
+ */
+export async function getPerimeter(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetPerimeterPath;
+		queryParams?: Partial<GetPerimeterQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		GetPerimeterResponse,
+		ErrorWrapper<GetPerimeterStatus400 | GetPerimeterStatus403 | GetPerimeterStatus404>,
+		null,
+		Record<string, string>,
+		Partial<GetPerimeterQuery>,
+		GetPerimeterPath
+	>({
+		method: "GET",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Replace a perimeter
+ * @description Replaces the whole configuration of a perimeter. The body must include `policy` and `authorizedWorkloads`. Send `policy: null` or an empty `authorizedWorkloads` to store none. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}
+ */
+export async function putPerimeter(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: PutPerimeterPath;
+		body?: PutPerimeterBody;
+		queryParams: PutPerimeterQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		PutPerimeterResponse,
+		ErrorWrapper<
+			| PutPerimeterStatus400
+			| PutPerimeterStatus403
+			| PutPerimeterStatus404
+			| PutPerimeterStatus409
+			| PutPerimeterStatus503
+		>,
+		PutPerimeterBody,
+		Record<string, string>,
+		PutPerimeterQuery,
+		PutPerimeterPath
+	>({
+		method: "PUT",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a perimeter
+ * @description Deletes a perimeter owned by the authenticated team. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}
+ */
+export async function deletePerimeter(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: DeletePerimeterPath;
+		queryParams: DeletePerimeterQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		DeletePerimeterResponse,
+		ErrorWrapper<
+			| DeletePerimeterStatus400
+			| DeletePerimeterStatus403
+			| DeletePerimeterStatus404
+			| DeletePerimeterStatus409
+			| DeletePerimeterStatus503
+		>,
+		null,
+		Record<string, string>,
+		DeletePerimeterQuery,
+		DeletePerimeterPath
+	>({
+		method: "DELETE",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List perimeter versions
+ * @description Lists the versions of a perimeter owned by the authenticated team, newest first. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}/versions
+ */
+export async function listPerimeterVersions(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListPerimeterVersionsPath;
+		queryParams?: Partial<ListPerimeterVersionsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+	const data = await request<
+		ListPerimeterVersionsResponse,
+		ErrorWrapper<
+			| ListPerimeterVersionsStatus400
+			| ListPerimeterVersionsStatus403
+			| ListPerimeterVersionsStatus404
+			| ListPerimeterVersionsStatus409
+			| ListPerimeterVersionsStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListPerimeterVersionsQuery>,
+		ListPerimeterVersionsPath
+	>({
+		method: "GET",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}/versions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a perimeter version
+ * @description Retrieves the configuration of a perimeter at a committed version. This endpoint is in private beta. See the [Egress Firewall documentation](https://vercel.com/docs/vercel-firewall/egress-firewall) to learn more and request access.
+ * @link /v1/perimeters/{perimeterId}/versions/{number}
+ */
+export async function getPerimeterVersion(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetPerimeterVersionPath;
+		queryParams?: Partial<GetPerimeterVersionQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.perimeterId == null || String(pathParams.perimeterId) === "") {
+		throw new Error(`Missing required path parameter: perimeterId`);
+	}
+
+	if (pathParams?.number == null || String(pathParams.number) === "") {
+		throw new Error(`Missing required path parameter: number`);
+	}
+	const data = await request<
+		GetPerimeterVersionResponse,
+		ErrorWrapper<
+			| GetPerimeterVersionStatus400
+			| GetPerimeterVersionStatus403
+			| GetPerimeterVersionStatus404
+			| GetPerimeterVersionStatus409
+			| GetPerimeterVersionStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetPerimeterVersionQuery>,
+		GetPerimeterVersionPath
+	>({
+		method: "GET",
+		url: `/v1/perimeters/${encodeURIComponent(String(pathParams.perimeterId))}/versions/${encodeURIComponent(String(pathParams.number))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
 
 /**
  * @summary Reads an access group
@@ -15489,7 +15967,7 @@ export async function getInvoice(
 
 /**
  * @summary Invoice Actions
- * @description This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api).
+ * @description This endpoint allows the partner to request a refund for an invoice to Vercel. The invoice is created using the [Submit Invoice API](#submit-invoice-api).<br/> <br/> We recommend identifying the invoice by the Vercel invoice ID returned when it was submitted, rather than by your own external invoice ID. The Vercel invoice ID keeps identifying the invoice if the installation changes later, for example when it is transferred to another team, while an external invoice ID can stop resolving.
  * @link /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}/actions
  */
 export async function updateInvoice(
@@ -18804,6 +19282,7 @@ export async function createProject(
 			| CreateProjectStatus428
 			| CreateProjectStatus429
 			| CreateProjectStatus500
+			| CreateProjectStatus502
 		>,
 		CreateProjectBody,
 		Record<string, string>,
@@ -28111,6 +28590,15 @@ export async function deleteDeployment(
 }
 
 export const operationsByPath = {
+	"POST /v1/perimeters": createPerimeter,
+	"GET /v1/perimeters": listPerimeters,
+	"POST /v1/perimeters/{perimeterId}/rollback": rollbackPerimeter,
+	"POST /v1/perimeters/{perimeterId}/rename": renamePerimeter,
+	"GET /v1/perimeters/{perimeterId}": getPerimeter,
+	"PUT /v1/perimeters/{perimeterId}": putPerimeter,
+	"DELETE /v1/perimeters/{perimeterId}": deletePerimeter,
+	"GET /v1/perimeters/{perimeterId}/versions": listPerimeterVersions,
+	"GET /v1/perimeters/{perimeterId}/versions/{number}": getPerimeterVersion,
 	"GET /v1/access-groups/{idOrName}": readAccessGroup,
 	"POST /v1/access-groups/{idOrName}": updateAccessGroup,
 	"DELETE /v1/access-groups/{idOrName}": deleteAccessGroup,
@@ -28663,6 +29151,17 @@ export const operationsByPath = {
 };
 
 export const operationsByTag = {
+	perimeters: {
+		createPerimeter,
+		listPerimeters,
+		rollbackPerimeter,
+		renamePerimeter,
+		getPerimeter,
+		putPerimeter,
+		deletePerimeter,
+		listPerimeterVersions,
+		getPerimeterVersion,
+	},
 	accessGroups: {
 		readAccessGroup,
 		updateAccessGroup,
@@ -29256,6 +29755,12 @@ export const operationsByTag = {
 };
 
 export const tagDictionary = {
+	perimeters: {
+		POST: ["createPerimeter", "rollbackPerimeter", "renamePerimeter"],
+		GET: ["listPerimeters", "getPerimeter", "listPerimeterVersions", "getPerimeterVersion"],
+		PUT: ["putPerimeter"],
+		DELETE: ["deletePerimeter"],
+	},
 	accessGroups: {
 		GET: [
 			"readAccessGroup",
