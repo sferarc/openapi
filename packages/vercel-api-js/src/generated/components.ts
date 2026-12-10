@@ -4494,6 +4494,7 @@ import type {
 	UpdateResourceSecretsByIdStatus404,
 	UpdateResourceSecretsByIdStatus409,
 	UpdateResourceSecretsByIdStatus410,
+	UpdateResourceSecretsByIdStatus499,
 	UpdateResourceSecretsPath,
 	UpdateResourceSecretsResponse,
 	UpdateResourceSecretsStatus400,
@@ -11455,7 +11456,8 @@ export async function getAllLogDrains(
 
 /**
  * @summary Creates a Configurable Log Drain (deprecated)
- * @description Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+ * @description Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+ * @deprecated
  * @link /v1/log-drains
  */
 export async function createConfigurableLogDrain(
@@ -16167,6 +16169,7 @@ export async function updateResourceSecretsById(
 			| UpdateResourceSecretsByIdStatus404
 			| UpdateResourceSecretsByIdStatus409
 			| UpdateResourceSecretsByIdStatus410
+			| UpdateResourceSecretsByIdStatus499
 		>,
 		UpdateResourceSecretsByIdBody,
 		Record<string, string>,
@@ -22183,7 +22186,7 @@ export async function deleteSandbox(
 
 /**
  * @summary List commands
- * @description Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+ * @description Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
  * @link /v2/sandboxes/sessions/{sessionId}/cmd
  */
 export async function listSessionCommands(

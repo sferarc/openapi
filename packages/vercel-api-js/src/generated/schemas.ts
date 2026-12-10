@@ -8059,6 +8059,7 @@ export const userEventSchema = z
 												"AiGatewayTranscriptsManager",
 												"AiGatewayTranscriptsViewer",
 												"AiGatewayUser",
+												"AiTranscriptsFromTeamViewer",
 												"ConnectorManager",
 												"ConnectorProjectDeveloper",
 												"CreateProject",
@@ -8119,6 +8120,7 @@ export const userEventSchema = z
 												"AiGatewayTranscriptsManager",
 												"AiGatewayTranscriptsViewer",
 												"AiGatewayUser",
+												"AiTranscriptsFromTeamViewer",
 												"ConnectorManager",
 												"ConnectorProjectDeveloper",
 												"CreateProject",
@@ -8537,6 +8539,14 @@ export const userEventSchema = z
 						id: z.string(),
 						name: z.string(),
 					}),
+					changes: z
+						.object({
+							addedRestrictions: z.array(z.string()).optional(),
+							descriptionChanged: z.union([z.literal(false), z.literal(true)]).optional(),
+							removedRestrictions: z.array(z.string()).optional(),
+							updatedRestrictions: z.array(z.string()).optional(),
+						})
+						.optional(),
 					parentAccessPolicy: z
 						.object({
 							id: z.string(),
@@ -8560,15 +8570,22 @@ export const userEventSchema = z
 				z.strictObject({
 					accessPolicy: z.object({
 						id: z.string(),
-						name: z.string(),
+						name: z.string().optional(),
 					}),
 					member: z.object({
 						id: z.string(),
-						kind: z.enum(["iam-access-group", "project", "team", "user"]),
+						kind: z.enum(["api-key", "iam-access-group", "project", "team", "user"]),
 						name: z.string().optional(),
 					}),
 				}),
 				z.strictObject({
+					accessPolicy: z
+						.object({
+							id: z.string(),
+							name: z.string().optional(),
+						})
+						.optional()
+						.describe("Access policy bound to the key at creation."),
 					apiKey: z.object({
 						id: z.string(),
 						name: z.string(),
@@ -9417,6 +9434,15 @@ export const userEventSchema = z
 					}),
 				}),
 				z.strictObject({
+					apiKey: z.object({
+						id: z.string(),
+						name: z.string(),
+						purpose: z.string(),
+					}),
+					changedFields: z.array(z.string()),
+					previousName: z.string().optional(),
+				}),
+				z.strictObject({
 					appId: z.string().optional(),
 					appName: z.string(),
 					permissions: z
@@ -9494,6 +9520,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:own-ai-transcripts",
 								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
@@ -9604,6 +9631,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:own-ai-transcripts",
 								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
@@ -9708,6 +9736,7 @@ export const userEventSchema = z
 										"read:kms",
 										"read:messageboard",
 										"read:monitoring",
+										"read:own-ai-transcripts",
 										"read:page-integrity",
 										"read:project",
 										"read:project-env-vars-non-production",
@@ -9824,6 +9853,7 @@ export const userEventSchema = z
 										"read:kms",
 										"read:messageboard",
 										"read:monitoring",
+										"read:own-ai-transcripts",
 										"read:page-integrity",
 										"read:project",
 										"read:project-env-vars-non-production",
@@ -9943,6 +9973,7 @@ export const userEventSchema = z
 								"read:kms",
 								"read:messageboard",
 								"read:monitoring",
+								"read:own-ai-transcripts",
 								"read:page-integrity",
 								"read:project",
 								"read:project-env-vars-non-production",
@@ -10897,6 +10928,7 @@ export const userEventSchema = z
 								"AiGatewayTranscriptsManager",
 								"AiGatewayTranscriptsViewer",
 								"AiGatewayUser",
+								"AiTranscriptsFromTeamViewer",
 								"ConnectorManager",
 								"ConnectorProjectDeveloper",
 								"CreateProject",
@@ -10939,6 +10971,7 @@ export const userEventSchema = z
 								"AiGatewayTranscriptsManager",
 								"AiGatewayTranscriptsViewer",
 								"AiGatewayUser",
+								"AiTranscriptsFromTeamViewer",
 								"ConnectorManager",
 								"ConnectorProjectDeveloper",
 								"CreateProject",
@@ -12210,6 +12243,18 @@ export const userEventSchema = z
 				z.strictObject({
 					next: z
 						.object({
+							repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+						})
+						.describe("Mirrors the `code-review` setting value in `@api/api-settings`."),
+					previous: z
+						.object({
+							repositoryScope: z.enum(["all", "none", "selected"]).optional(),
+						})
+						.describe("Mirrors the `code-review` setting value in `@api/api-settings`."),
+				}),
+				z.strictObject({
+					next: z
+						.object({
 							enabled: z.union([z.literal(false), z.literal(true)]),
 							projectIds: z.array(z.string()).optional(),
 							projectScope: z.enum(["all", "none", "selected"]),
@@ -12988,6 +13033,7 @@ export const userEventSchema = z
 				"ai-agent-usage-billing-consent",
 				"ai-alert-investigation",
 				"ai-code-review",
+				"ai-code-review-scope",
 				"ai-gateway-access-policy-created",
 				"ai-gateway-access-policy-deleted",
 				"ai-gateway-access-policy-member-added",
@@ -13087,6 +13133,7 @@ export const userEventSchema = z
 				"alias-user-scoped-access-requested",
 				"alias-user-scoped-access-revoked",
 				"aliases-assigned",
+				"api-key-updated",
 				"attack-mode-disabled",
 				"attack-mode-enabled",
 				"audit-log-export-downloaded",
@@ -13985,6 +14032,7 @@ export const listEventTypeSchema = z
 				"ai-agent-usage-billing-consent",
 				"ai-alert-investigation",
 				"ai-code-review",
+				"ai-code-review-scope",
 				"ai-gateway-access-policy-created",
 				"ai-gateway-access-policy-deleted",
 				"ai-gateway-access-policy-member-added",
@@ -14084,6 +14132,7 @@ export const listEventTypeSchema = z
 				"alias-user-scoped-access-requested",
 				"alias-user-scoped-access-revoked",
 				"aliases-assigned",
+				"api-key-updated",
 				"attack-mode-disabled",
 				"attack-mode-enabled",
 				"audit-log-export-downloaded",
@@ -14874,6 +14923,7 @@ export const listEventTypeSchema = z
 					"ai-agent-usage-billing-consent",
 					"ai-alert-investigation",
 					"ai-code-review",
+					"ai-code-review-scope",
 					"ai-gateway-access-policy-created",
 					"ai-gateway-access-policy-deleted",
 					"ai-gateway-access-policy-member-added",
@@ -14973,6 +15023,7 @@ export const listEventTypeSchema = z
 					"alias-user-scoped-access-requested",
 					"alias-user-scoped-access-revoked",
 					"aliases-assigned",
+					"api-key-updated",
 					"attack-mode-disabled",
 					"attack-mode-enabled",
 					"audit-log-export-downloaded",
@@ -17112,6 +17163,7 @@ export const invitedTeamMemberSchema = z
 					"AiGatewayTranscriptsManager",
 					"AiGatewayTranscriptsViewer",
 					"AiGatewayUser",
+					"AiTranscriptsFromTeamViewer",
 					"ConnectorManager",
 					"ConnectorProjectDeveloper",
 					"CreateProject",
@@ -17322,6 +17374,7 @@ export const teamSchema = z
 							"AiGatewayTranscriptsManager",
 							"AiGatewayTranscriptsViewer",
 							"AiGatewayUser",
+							"AiTranscriptsFromTeamViewer",
 							"ConnectorManager",
 							"ConnectorProjectDeveloper",
 							"CreateProject",
@@ -17605,6 +17658,7 @@ export const teamSchema = z
 							"AiGatewayTranscriptsManager",
 							"AiGatewayTranscriptsViewer",
 							"AiGatewayUser",
+							"AiTranscriptsFromTeamViewer",
 							"ConnectorManager",
 							"ConnectorProjectDeveloper",
 							"CreateProject",
@@ -17856,6 +17910,7 @@ export const teamSchema = z
 											"AiGatewayTranscriptsManager",
 											"AiGatewayTranscriptsViewer",
 											"AiGatewayUser",
+											"AiTranscriptsFromTeamViewer",
 											"ConnectorManager",
 											"ConnectorProjectDeveloper",
 											"CreateProject",
@@ -18065,6 +18120,7 @@ export const teamLimitedSchema = z
 							"AiGatewayTranscriptsManager",
 							"AiGatewayTranscriptsViewer",
 							"AiGatewayUser",
+							"AiTranscriptsFromTeamViewer",
 							"ConnectorManager",
 							"ConnectorProjectDeveloper",
 							"CreateProject",
@@ -20320,6 +20376,7 @@ export const readAccessGroupStatus200Schema = z.object({
 				"AiGatewayTranscriptsManager",
 				"AiGatewayTranscriptsViewer",
 				"AiGatewayUser",
+				"AiTranscriptsFromTeamViewer",
 				"ConnectorManager",
 				"ConnectorProjectDeveloper",
 				"CreateProject",
@@ -32519,81 +32576,36 @@ export const getDeploymentStatus200Schema = z.union([
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
-					triggers: z
+					experimentalTriggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
-									consumer: z
-										.string()
-										.describe("Name of the consumer group for this trigger (REQUIRED)"),
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v1beta"])
-										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+									consumer: z.string(),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v1beta"]),
 								}),
 								z.object({
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v2beta"])
-										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v2beta"]),
 								}),
 								z.object({
-									type: z
-										.enum(["schedule/v1beta"])
-										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+									type: z.enum(["schedule/v1beta"]),
+								}),
+								z.object({
+									type: z.enum(["queue/v1"]),
 								}),
 							]),
 						)
 						.optional(),
-					experimentalTriggers: z
+					triggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
@@ -36462,81 +36474,36 @@ export const createDeploymentStatus200Schema = z.union([
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
-					triggers: z
+					experimentalTriggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
-									consumer: z
-										.string()
-										.describe("Name of the consumer group for this trigger (REQUIRED)"),
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v1beta"])
-										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+									consumer: z.string(),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v1beta"]),
 								}),
 								z.object({
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v2beta"])
-										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v2beta"]),
 								}),
 								z.object({
-									type: z
-										.enum(["schedule/v1beta"])
-										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+									type: z.enum(["schedule/v1beta"]),
+								}),
+								z.object({
+									type: z.enum(["queue/v1"]),
 								}),
 							]),
 						)
 						.optional(),
-					experimentalTriggers: z
+					triggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
@@ -40212,81 +40179,36 @@ export const cancelDeploymentStatus200Schema = z
 					regions: z.array(z.string()).optional(),
 					runtime: z.string().optional(),
 					supportsCancellation: z.union([z.literal(false), z.literal(true)]).optional(),
-					triggers: z
+					experimentalTriggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
-									consumer: z
-										.string()
-										.describe("Name of the consumer group for this trigger (REQUIRED)"),
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v1beta"])
-										.describe('Event type - must be "queue/v1beta" (REQUIRED)'),
+									consumer: z.string(),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v1beta"]),
 								}),
 								z.object({
-									initialDelaySeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxConcurrency: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									maxDeliveries: z
-										.number()
-										.optional()
-										.describe(
-											"Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.",
-										),
-									retryAfterSeconds: z
-										.number()
-										.optional()
-										.describe(
-											"Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.",
-										),
-									topic: z.string().describe("Name of the queue topic to consume from (REQUIRED)"),
-									type: z
-										.enum(["queue/v2beta"])
-										.describe('Event type - must be "queue/v2beta" (REQUIRED)'),
+									initialDelaySeconds: z.number().optional(),
+									maxConcurrency: z.number().optional(),
+									maxDeliveries: z.number().optional(),
+									retryAfterSeconds: z.number().optional(),
+									topic: z.string(),
+									type: z.enum(["queue/v2beta"]),
 								}),
 								z.object({
-									type: z
-										.enum(["schedule/v1beta"])
-										.describe('Event type - must be "schedule/v1beta" (REQUIRED)'),
+									type: z.enum(["schedule/v1beta"]),
+								}),
+								z.object({
+									type: z.enum(["queue/v1"]),
 								}),
 							]),
 						)
 						.optional(),
-					experimentalTriggers: z
+					triggers: z
 						.array(
 							z.discriminatedUnion("type", [
 								z.object({
@@ -58566,8 +58488,16 @@ export const connectIntegrationResourceToProjectBodySchema = z
 		projectId: z.string(),
 		envVarEnvironments: z
 			.array(z.union([z.enum(["production", "preview", "development"]), z.string()]))
-			.optional(),
-		makeEnvVarsSensitive: z.boolean().optional(),
+			.optional()
+			.describe(
+				"The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.",
+			),
+		makeEnvVarsSensitive: z
+			.boolean()
+			.optional()
+			.describe(
+				"When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`.",
+			),
 	})
 	.optional();
 
@@ -60185,6 +60115,8 @@ export const updateResourceSecretsByIdStatus409Schema = z.unknown();
 
 export const updateResourceSecretsByIdStatus410Schema = z.unknown();
 
+export const updateResourceSecretsByIdStatus499Schema = z.unknown();
+
 export const updateResourceSecretsByIdResponseSchema = updateResourceSecretsByIdStatus201Schema;
 
 export const updateResourceSecretsByIdErrorSchema = z.union([
@@ -60194,6 +60126,7 @@ export const updateResourceSecretsByIdErrorSchema = z.union([
 	updateResourceSecretsByIdStatus404Schema,
 	updateResourceSecretsByIdStatus409Schema,
 	updateResourceSecretsByIdStatus410Schema,
+	updateResourceSecretsByIdStatus499Schema,
 ]);
 
 export const updateResourceSecretsByIdBodySchema = z
@@ -66378,6 +66311,18 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						.describe(
 							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 						),
+					aiTranscriptsFromSelf: z
+						.array(ACLActionSchema)
+						.optional()
+						.describe(
+							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+						),
+					aiTranscriptsFromTeam: z
+						.array(ACLActionSchema)
+						.optional()
+						.describe(
+							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+						),
 					alertRules: z
 						.array(ACLActionSchema)
 						.optional()
@@ -68117,6 +68062,8 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			previewDeploymentSuffix: z.string().nullish(),
 			productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 			protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 			protectionBypass: z
@@ -68435,6 +68382,14 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 					attackModeUpdatedAt: z.number().optional(),
 					botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+					botIdRoutes: z
+						.array(
+							z.object({
+								method: z.string(),
+								path: z.string(),
+							}),
+						)
+						.optional(),
 					firewallBypassIps: z.array(z.string()).optional(),
 					firewallConfigVersion: z.number().optional(),
 					firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -68509,6 +68464,7 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						.optional(),
 				})
 				.optional(),
+			serverlessFunctionRegion: z.string().optional(),
 			serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 			services: z
 				.array(
@@ -74357,6 +74313,14 @@ export const getProjectsStatus200Schema = z.union([
 						attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 						attackModeUpdatedAt: z.number().optional(),
 						botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+						botIdRoutes: z
+							.array(
+								z.object({
+									method: z.string(),
+									path: z.string(),
+								}),
+							)
+							.optional(),
 						firewallBypassIps: z.array(z.string()).optional(),
 						firewallConfigVersion: z.number().optional(),
 						firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -76003,6 +75967,14 @@ export const getProjectsStatus200Schema = z.union([
 							attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 							attackModeUpdatedAt: z.number().optional(),
 							botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+							botIdRoutes: z
+								.array(
+									z.object({
+										method: z.string(),
+										path: z.string(),
+									}),
+								)
+								.optional(),
 							firewallBypassIps: z.array(z.string()).optional(),
 							firewallConfigVersion: z.number().optional(),
 							firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -78127,6 +78099,18 @@ export const getProjectsStatus200Schema = z.union([
 								.describe(
 									"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 								),
+							aiTranscriptsFromSelf: z
+								.array(ACLActionSchema)
+								.optional()
+								.describe(
+									"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+								),
+							aiTranscriptsFromTeam: z
+								.array(ACLActionSchema)
+								.optional()
+								.describe(
+									"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+								),
 							alertRules: z
 								.array(ACLActionSchema)
 								.optional()
@@ -79866,6 +79850,8 @@ export const getProjectsStatus200Schema = z.union([
 						.describe(
 							"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 						),
+					previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+					previewDeploymentSuffix: z.string().nullish(),
 					productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 					protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 					protectionBypass: z
@@ -80190,6 +80176,14 @@ export const getProjectsStatus200Schema = z.union([
 							attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 							attackModeUpdatedAt: z.number().optional(),
 							botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+							botIdRoutes: z
+								.array(
+									z.object({
+										method: z.string(),
+										path: z.string(),
+									}),
+								)
+								.optional(),
 							firewallBypassIps: z.array(z.string()).optional(),
 							firewallConfigVersion: z.number().optional(),
 							firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -80264,6 +80258,7 @@ export const getProjectsStatus200Schema = z.union([
 								.optional(),
 						})
 						.optional(),
+					serverlessFunctionRegion: z.string().optional(),
 					serverlessFunctionZeroConfigFailover: z
 						.union([z.literal(false), z.literal(true)])
 						.optional(),
@@ -82442,6 +82437,18 @@ export const createProjectStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -84181,6 +84188,8 @@ export const createProjectStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -84491,6 +84500,14 @@ export const createProjectStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -84565,6 +84582,7 @@ export const createProjectStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -87160,6 +87178,18 @@ export const getProjectStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -88899,6 +88929,8 @@ export const getProjectStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -89209,6 +89241,14 @@ export const getProjectStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -89283,6 +89323,7 @@ export const getProjectStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -91330,6 +91371,18 @@ export const updateProjectStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -93069,6 +93122,8 @@ export const updateProjectStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -93379,6 +93434,14 @@ export const updateProjectStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -93453,6 +93516,7 @@ export const updateProjectStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -96422,6 +96486,18 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -98161,6 +98237,8 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -98471,6 +98549,14 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -98545,6 +98631,7 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -100601,6 +100688,18 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -102340,6 +102439,8 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -102650,6 +102751,14 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -102724,6 +102833,7 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -109108,6 +109218,11 @@ export const createProjectTransferRequestBodySchema = z
 			.string()
 			.optional()
 			.describe("The secret to use to sign the webhook payload with HMAC-SHA256."),
+		appId: z.string().optional().describe("The ID of the App that initiated the transfer."),
+		clientId: z
+			.string()
+			.optional()
+			.describe('Legacy alias for "appId". When both are provided they must be equal.'),
 	})
 	.optional();
 
@@ -111064,6 +111179,18 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				.describe(
 					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 				),
+			aiTranscriptsFromSelf: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
+			aiTranscriptsFromTeam: z
+				.array(ACLActionSchema)
+				.optional()
+				.describe(
+					"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
+				),
 			alertRules: z
 				.array(ACLActionSchema)
 				.optional()
@@ -112803,6 +112930,8 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 		.describe(
 			"Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.",
 		),
+	previewDeploymentsDisabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	previewDeploymentSuffix: z.string().nullish(),
 	productionDeploymentsFastLane: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectedSourcemaps: z.union([z.literal(false), z.literal(true)]).optional(),
 	protectionBypass: z
@@ -113113,6 +113242,14 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			attackModeEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
 			attackModeUpdatedAt: z.number().optional(),
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						method: z.string(),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			firewallBypassIps: z.array(z.string()).optional(),
 			firewallConfigVersion: z.number().optional(),
 			firewallEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
@@ -113187,6 +113324,7 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				.optional(),
 		})
 		.optional(),
+	serverlessFunctionRegion: z.string().optional(),
 	serverlessFunctionZeroConfigFailover: z.union([z.literal(false), z.literal(true)]).optional(),
 	services: z
 		.array(
@@ -121117,6 +121255,15 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	active: z
 		.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						id: z.string(),
+						method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			changes: z.array(
 				z.object({
 					creator: z
@@ -121687,6 +121834,15 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	draft: z
 		.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						id: z.string(),
+						method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			changes: z.array(
 				z.object({
 					creator: z
@@ -122257,6 +122413,15 @@ export const getSecurityFirewallConfigStatus200Schema = z.object({
 	versions: z.array(
 		z.object({
 			botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+			botIdRoutes: z
+				.array(
+					z.object({
+						id: z.string(),
+						method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+						path: z.string(),
+					}),
+				)
+				.optional(),
 			changes: z.array(
 				z.object({
 					creator: z
@@ -122869,6 +123034,15 @@ export const putFirewallConfigQuerySlugSchema = z
 export const putFirewallConfigStatus200Schema = z.object({
 	active: z.object({
 		botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+		botIdRoutes: z
+			.array(
+				z.object({
+					id: z.string(),
+					method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+					path: z.string(),
+				}),
+			)
+			.optional(),
 		changes: z.array(
 			z.object({
 				creator: z
@@ -124604,6 +124778,27 @@ export const updateFirewallConfigBodySchema = z.union([
 	z.strictObject({
 		action: z.string(),
 		id: z.string().optional(),
+		value: z.strictObject({
+			path: z.string().max(256),
+			method: z.enum(["*", "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]),
+		}),
+	}),
+	z.strictObject({
+		action: z.string(),
+		id: z.string(),
+		value: z.strictObject({
+			path: z.string().max(256),
+			method: z.enum(["*", "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]),
+		}),
+	}),
+	z.strictObject({
+		action: z.string(),
+		id: z.string(),
+		value: z.string().optional(),
+	}),
+	z.strictObject({
+		action: z.string(),
+		id: z.string().optional(),
 		value: z.union([z.string(), z.array(z.string())]),
 	}),
 ]);
@@ -124643,6 +124838,15 @@ export const getFirewallConfigPathConfigVersionSchema = z
 
 export const getFirewallConfigStatus200Schema = z.object({
 	botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	botIdRoutes: z
+		.array(
+			z.object({
+				id: z.string(),
+				method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+				path: z.string(),
+			}),
+		)
+		.optional(),
 	changes: z.array(
 		z.object({
 			creator: z
@@ -125360,6 +125564,15 @@ export const createSecurityFirewallConfigByConfigVersionActivatePathConfigVersio
 
 export const createSecurityFirewallConfigByConfigVersionActivateStatus200Schema = z.object({
 	botIdEnabled: z.union([z.literal(false), z.literal(true)]).optional(),
+	botIdRoutes: z
+		.array(
+			z.object({
+				id: z.string(),
+				method: z.enum(["*", "DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]),
+				path: z.string(),
+			}),
+		)
+		.optional(),
 	changes: z.array(
 		z.object({
 			creator: z
@@ -128902,6 +129115,7 @@ export const getTeamMembersStatus200Schema = z.object({
 							"AiGatewayTranscriptsManager",
 							"AiGatewayTranscriptsViewer",
 							"AiGatewayUser",
+							"AiTranscriptsFromTeamViewer",
 							"ConnectorManager",
 							"ConnectorProjectDeveloper",
 							"CreateProject",
@@ -129613,6 +129827,7 @@ export const updateTeamMemberBodySchema = z.object({
 				"AiGatewayTranscriptsManager",
 				"AiGatewayTranscriptsViewer",
 				"AiGatewayUser",
+				"AiTranscriptsFromTeamViewer",
 				"ConnectorManager",
 				"ConnectorProjectDeveloper",
 				"CreateProject",
@@ -133438,7 +133653,7 @@ export const updateVercelCiRepositorySettingsQuerySchema = z.object({
  * Repository provider (e.g., \"github\").
  */
 export const listVercelCiInvocationsQueryProviderSchema = z
-	.enum(["github", "gitlab", "bitbucket", "vercel", "cursor-origin"])
+	.enum(["github", "gitlab", "bitbucket", "vercel", "cursor-origin", "entire"])
 	.optional()
 	.describe('Repository provider (e.g., \\"github\\").');
 
@@ -137484,6 +137699,7 @@ export const createWebhookStatus200Schema = z.object({
 				"ai-gateway.auto-reload.limit-reached",
 				"ai-gateway.balance-depleted",
 				"ai-gateway.budget.updated",
+				"alert.action_triggered",
 				"alerts.triggered",
 				"botid.anomaly",
 				"budget.reached",
@@ -137658,6 +137874,7 @@ export const createWebhookBodySchema = z.strictObject({
 				"ai-gateway.auto-reload.limit-reached",
 				"ai-gateway.balance-depleted",
 				"ai-gateway.budget.updated",
+				"alert.action_triggered",
 				"alerts.triggered",
 				"botid.anomaly",
 				"comment.created",
@@ -137827,6 +138044,7 @@ export const getWebhooksStatus200Schema = z.union([
 						"ai-gateway.auto-reload.limit-reached",
 						"ai-gateway.balance-depleted",
 						"ai-gateway.budget.updated",
+						"alert.action_triggered",
 						"alerts.triggered",
 						"botid.anomaly",
 						"budget.reached",
@@ -138072,6 +138290,7 @@ export const getWebhooksStatus200Schema = z.union([
 						"ai-gateway.auto-reload.limit-reached",
 						"ai-gateway.balance-depleted",
 						"ai-gateway.budget.updated",
+						"alert.action_triggered",
 						"alerts.triggered",
 						"botid.anomaly",
 						"budget.reached",
@@ -138277,6 +138496,7 @@ export const getWebhookStatus200Schema = z.object({
 				"ai-gateway.auto-reload.limit-reached",
 				"ai-gateway.balance-depleted",
 				"ai-gateway.budget.updated",
+				"alert.action_triggered",
 				"alerts.triggered",
 				"botid.anomaly",
 				"budget.reached",

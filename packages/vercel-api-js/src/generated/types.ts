@@ -6187,6 +6187,7 @@ export type UserEventPayloadVisibilityEnum2Key =
 	(typeof userEventPayloadVisibilityEnum2)[keyof typeof userEventPayloadVisibilityEnum2];
 
 export const userEventPayloadMemberKindEnum = {
+	"api-key": "api-key",
 	"iam-access-group": "iam-access-group",
 	project: "project",
 	team: "team",
@@ -6617,6 +6618,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:own-ai-transcripts": "read:own-ai-transcripts",
 	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
@@ -6728,6 +6730,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:own-ai-transcripts": "read:own-ai-transcripts",
 	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
@@ -6837,6 +6840,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:own-ai-transcripts": "read:own-ai-transcripts",
 	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
@@ -6934,6 +6938,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:own-ai-transcripts": "read:own-ai-transcripts",
 	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
@@ -7031,6 +7036,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read:kms": "read:kms",
 	"read:messageboard": "read:messageboard",
 	"read:monitoring": "read:monitoring",
+	"read:own-ai-transcripts": "read:own-ai-transcripts",
 	"read:page-integrity": "read:page-integrity",
 	"read:project": "read:project",
 	"read:project-env-vars-non-production": "read:project-env-vars-non-production",
@@ -7466,6 +7472,7 @@ export const userEventPayloadPreviousTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -7506,6 +7513,7 @@ export const userEventPayloadTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -7991,15 +7999,6 @@ export const userEventPayloadPreviousScopeEnum = {
 export type UserEventPayloadPreviousScopeEnumKey =
 	(typeof userEventPayloadPreviousScopeEnum)[keyof typeof userEventPayloadPreviousScopeEnum];
 
-export const userEventPayloadNextProjectScopeEnum = {
-	all: "all",
-	none: "none",
-	selected: "selected",
-} as const;
-
-export type UserEventPayloadNextProjectScopeEnumKey =
-	(typeof userEventPayloadNextProjectScopeEnum)[keyof typeof userEventPayloadNextProjectScopeEnum];
-
 export const userEventPayloadNextRepositoryScopeEnum = {
 	all: "all",
 	none: "none",
@@ -8008,15 +8007,6 @@ export const userEventPayloadNextRepositoryScopeEnum = {
 
 export type UserEventPayloadNextRepositoryScopeEnumKey =
 	(typeof userEventPayloadNextRepositoryScopeEnum)[keyof typeof userEventPayloadNextRepositoryScopeEnum];
-
-export const userEventPayloadPreviousProjectScopeEnum = {
-	all: "all",
-	none: "none",
-	selected: "selected",
-} as const;
-
-export type UserEventPayloadPreviousProjectScopeEnumKey =
-	(typeof userEventPayloadPreviousProjectScopeEnum)[keyof typeof userEventPayloadPreviousProjectScopeEnum];
 
 export const userEventPayloadPreviousRepositoryScopeEnum = {
 	all: "all",
@@ -8027,6 +8017,15 @@ export const userEventPayloadPreviousRepositoryScopeEnum = {
 export type UserEventPayloadPreviousRepositoryScopeEnumKey =
 	(typeof userEventPayloadPreviousRepositoryScopeEnum)[keyof typeof userEventPayloadPreviousRepositoryScopeEnum];
 
+export const userEventPayloadNextProjectScopeEnum = {
+	all: "all",
+	none: "none",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadNextProjectScopeEnumKey =
+	(typeof userEventPayloadNextProjectScopeEnum)[keyof typeof userEventPayloadNextProjectScopeEnum];
+
 export const userEventPayloadNextRepositoryScopeEnum2 = {
 	all: "all",
 	none: "none",
@@ -8036,6 +8035,15 @@ export const userEventPayloadNextRepositoryScopeEnum2 = {
 export type UserEventPayloadNextRepositoryScopeEnum2Key =
 	(typeof userEventPayloadNextRepositoryScopeEnum2)[keyof typeof userEventPayloadNextRepositoryScopeEnum2];
 
+export const userEventPayloadPreviousProjectScopeEnum = {
+	all: "all",
+	none: "none",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadPreviousProjectScopeEnumKey =
+	(typeof userEventPayloadPreviousProjectScopeEnum)[keyof typeof userEventPayloadPreviousProjectScopeEnum];
+
 export const userEventPayloadPreviousRepositoryScopeEnum2 = {
 	all: "all",
 	none: "none",
@@ -8044,6 +8052,24 @@ export const userEventPayloadPreviousRepositoryScopeEnum2 = {
 
 export type UserEventPayloadPreviousRepositoryScopeEnum2Key =
 	(typeof userEventPayloadPreviousRepositoryScopeEnum2)[keyof typeof userEventPayloadPreviousRepositoryScopeEnum2];
+
+export const userEventPayloadNextRepositoryScopeEnum3 = {
+	all: "all",
+	none: "none",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadNextRepositoryScopeEnum3Key =
+	(typeof userEventPayloadNextRepositoryScopeEnum3)[keyof typeof userEventPayloadNextRepositoryScopeEnum3];
+
+export const userEventPayloadPreviousRepositoryScopeEnum3 = {
+	all: "all",
+	none: "none",
+	selected: "selected",
+} as const;
+
+export type UserEventPayloadPreviousRepositoryScopeEnum3Key =
+	(typeof userEventPayloadPreviousRepositoryScopeEnum3)[keyof typeof userEventPayloadPreviousRepositoryScopeEnum3];
 
 export const userEventPayloadOutcomeEnum3 = {
 	cancelled: "cancelled",
@@ -8258,6 +8284,7 @@ export const userEventTypeEnum = {
 	"ai-agent-usage-billing-consent": "ai-agent-usage-billing-consent",
 	"ai-alert-investigation": "ai-alert-investigation",
 	"ai-code-review": "ai-code-review",
+	"ai-code-review-scope": "ai-code-review-scope",
 	"ai-gateway-access-policy-created": "ai-gateway-access-policy-created",
 	"ai-gateway-access-policy-deleted": "ai-gateway-access-policy-deleted",
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
@@ -8363,6 +8390,7 @@ export const userEventTypeEnum = {
 	"alias-user-scoped-access-requested": "alias-user-scoped-access-requested",
 	"alias-user-scoped-access-revoked": "alias-user-scoped-access-revoked",
 	"aliases-assigned": "aliases-assigned",
+	"api-key-updated": "api-key-updated",
 	"attack-mode-disabled": "attack-mode-disabled",
 	"attack-mode-enabled": "attack-mode-enabled",
 	"audit-log-export-downloaded": "audit-log-export-downloaded",
@@ -12910,6 +12938,7 @@ export type UserEvent = {
 															| "AiGatewayTranscriptsManager"
 															| "AiGatewayTranscriptsViewer"
 															| "AiGatewayUser"
+															| "AiTranscriptsFromTeamViewer"
 															| "ConnectorManager"
 															| "ConnectorProjectDeveloper"
 															| "CreateProject"
@@ -12964,6 +12993,7 @@ export type UserEvent = {
 															| "AiGatewayTranscriptsManager"
 															| "AiGatewayTranscriptsViewer"
 															| "AiGatewayUser"
+															| "AiTranscriptsFromTeamViewer"
 															| "ConnectorManager"
 															| "ConnectorProjectDeveloper"
 															| "CreateProject"
@@ -13399,6 +13429,14 @@ export type UserEvent = {
 							id: string;
 							name: string;
 						};
+						changes?:
+							| {
+									addedRestrictions?: string[] | undefined;
+									descriptionChanged?: (false | true) | undefined;
+									removedRestrictions?: string[] | undefined;
+									updatedRestrictions?: string[] | undefined;
+							  }
+							| undefined;
 						parentAccessPolicy?:
 							| ({
 									id: string;
@@ -13422,7 +13460,7 @@ export type UserEvent = {
 				| {
 						accessPolicy: {
 							id: string;
-							name: string;
+							name?: string | undefined;
 						};
 						member: {
 							id: string;
@@ -13431,6 +13469,15 @@ export type UserEvent = {
 						};
 				  }
 				| {
+						/**
+						 * @description Access policy bound to the key at creation.
+						 */
+						accessPolicy?:
+							| {
+									id: string;
+									name?: string | undefined;
+							  }
+							| undefined;
 						apiKey: {
 							id: string;
 							name: string;
@@ -14230,6 +14277,15 @@ export type UserEvent = {
 							id: string;
 							username?: string | undefined;
 						};
+				  }
+				| {
+						apiKey: {
+							id: string;
+							name: string;
+							purpose: string;
+						};
+						changedFields: string[];
+						previousName?: string | undefined;
 				  }
 				| {
 						appId?: string | undefined;
@@ -16235,13 +16291,27 @@ export type UserEvent = {
 				  }
 				| {
 						/**
+						 * @description Mirrors the `code-review` setting value in `@api/api-settings`.
+						 */
+						next: {
+							repositoryScope?: UserEventPayloadNextRepositoryScopeEnumKey | undefined;
+						};
+						/**
+						 * @description Mirrors the `code-review` setting value in `@api/api-settings`.
+						 */
+						previous: {
+							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnumKey | undefined;
+						};
+				  }
+				| {
+						/**
 						 * @description Mirrors the `security-review` setting value in `@api/api-settings`.
 						 */
 						next: {
 							enabled: false | true;
 							projectIds?: string[] | undefined;
 							projectScope: UserEventPayloadNextProjectScopeEnumKey;
-							repositoryScope?: UserEventPayloadNextRepositoryScopeEnumKey | undefined;
+							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum2Key | undefined;
 						};
 						/**
 						 * @description Mirrors the `security-review` setting value in `@api/api-settings`.
@@ -16250,18 +16320,18 @@ export type UserEvent = {
 							enabled: false | true;
 							projectIds?: string[] | undefined;
 							projectScope: UserEventPayloadPreviousProjectScopeEnumKey;
-							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnumKey | undefined;
+							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum2Key | undefined;
 						};
 				  }
 				| {
 						next: {
 							enabled: false | true;
-							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum2Key | undefined;
+							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
 						};
 						previous: {
 							enabled: false | true;
-							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum2Key | undefined;
+							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
 						};
 				  }
@@ -17102,6 +17172,7 @@ export const listEventTypeNameEnum = {
 	"ai-agent-usage-billing-consent": "ai-agent-usage-billing-consent",
 	"ai-alert-investigation": "ai-alert-investigation",
 	"ai-code-review": "ai-code-review",
+	"ai-code-review-scope": "ai-code-review-scope",
 	"ai-gateway-access-policy-created": "ai-gateway-access-policy-created",
 	"ai-gateway-access-policy-deleted": "ai-gateway-access-policy-deleted",
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
@@ -17207,6 +17278,7 @@ export const listEventTypeNameEnum = {
 	"alias-user-scoped-access-requested": "alias-user-scoped-access-requested",
 	"alias-user-scoped-access-revoked": "alias-user-scoped-access-revoked",
 	"aliases-assigned": "aliases-assigned",
+	"api-key-updated": "api-key-updated",
 	"attack-mode-disabled": "attack-mode-disabled",
 	"attack-mode-enabled": "attack-mode-enabled",
 	"audit-log-export-downloaded": "audit-log-export-downloaded",
@@ -18014,6 +18086,7 @@ export const listEventTypeReplacedByEnum = {
 	"ai-agent-usage-billing-consent": "ai-agent-usage-billing-consent",
 	"ai-alert-investigation": "ai-alert-investigation",
 	"ai-code-review": "ai-code-review",
+	"ai-code-review-scope": "ai-code-review-scope",
 	"ai-gateway-access-policy-created": "ai-gateway-access-policy-created",
 	"ai-gateway-access-policy-deleted": "ai-gateway-access-policy-deleted",
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
@@ -18119,6 +18192,7 @@ export const listEventTypeReplacedByEnum = {
 	"alias-user-scoped-access-requested": "alias-user-scoped-access-requested",
 	"alias-user-scoped-access-revoked": "alias-user-scoped-access-revoked",
 	"aliases-assigned": "aliases-assigned",
+	"api-key-updated": "api-key-updated",
 	"attack-mode-disabled": "attack-mode-disabled",
 	"attack-mode-enabled": "attack-mode-enabled",
 	"audit-log-export-downloaded": "audit-log-export-downloaded",
@@ -20580,6 +20654,7 @@ export const invitedTeamMemberTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -20682,6 +20757,7 @@ export const teamDefaultRolesTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -20874,6 +20950,7 @@ export const teamMembershipTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -21526,6 +21603,7 @@ export type Team = {
 													| "AiGatewayTranscriptsManager"
 													| "AiGatewayTranscriptsViewer"
 													| "AiGatewayUser"
+													| "AiTranscriptsFromTeamViewer"
 													| "ConnectorManager"
 													| "ConnectorProjectDeveloper"
 													| "CreateProject"
@@ -21691,6 +21769,7 @@ export const teamLimitedMembershipTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -24018,6 +24097,7 @@ export const readAccessGroupStatus200TeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -38574,73 +38654,34 @@ export type GetDeploymentStatus200 =
 							regions?: string[] | undefined;
 							runtime?: string | undefined;
 							supportsCancellation?: (false | true) | undefined;
-							triggers?:
+							experimentalTriggers?:
 								| (
 										| {
-												/**
-												 * @description Name of the consumer group for this trigger (REQUIRED)
-												 */
 												consumer: string;
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
 												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
 												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
 												topic: string;
-												/**
-												 * @description Event type - must be "queue/v1beta" (REQUIRED)
-												 */
 												type: "queue/v1beta";
 										  }
 										| {
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
 												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
 												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
 												topic: string;
-												/**
-												 * @description Event type - must be "queue/v2beta" (REQUIRED)
-												 */
 												type: "queue/v2beta";
 										  }
 										| {
-												/**
-												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-												 */
 												type: "schedule/v1beta";
+										  }
+										| {
+												type: "queue/v1";
 										  }
 								  )[]
 								| undefined;
-							experimentalTriggers?:
+							triggers?:
 								| (
 										| {
 												consumer: string;
@@ -43073,73 +43114,34 @@ export type CreateDeploymentStatus200 =
 							regions?: string[] | undefined;
 							runtime?: string | undefined;
 							supportsCancellation?: (false | true) | undefined;
-							triggers?:
+							experimentalTriggers?:
 								| (
 										| {
-												/**
-												 * @description Name of the consumer group for this trigger (REQUIRED)
-												 */
 												consumer: string;
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
 												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
 												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
 												topic: string;
-												/**
-												 * @description Event type - must be "queue/v1beta" (REQUIRED)
-												 */
 												type: "queue/v1beta";
 										  }
 										| {
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
 												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
 												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
 												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
 												topic: string;
-												/**
-												 * @description Event type - must be "queue/v2beta" (REQUIRED)
-												 */
 												type: "queue/v2beta";
 										  }
 										| {
-												/**
-												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-												 */
 												type: "schedule/v1beta";
+										  }
+										| {
+												type: "queue/v1";
 										  }
 								  )[]
 								| undefined;
-							experimentalTriggers?:
+							triggers?:
 								| (
 										| {
 												consumer: string;
@@ -47395,73 +47397,34 @@ export type CancelDeploymentStatus200 = {
 					regions?: string[] | undefined;
 					runtime?: string | undefined;
 					supportsCancellation?: (false | true) | undefined;
-					triggers?:
+					experimentalTriggers?:
 						| (
 								| {
-										/**
-										 * @description Name of the consumer group for this trigger (REQUIRED)
-										 */
 										consumer: string;
-										/**
-										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-										 */
 										initialDelaySeconds?: number | undefined;
-										/**
-										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
 										maxConcurrency?: number | undefined;
-										/**
-										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
 										maxDeliveries?: number | undefined;
-										/**
-										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-										 */
 										retryAfterSeconds?: number | undefined;
-										/**
-										 * @description Name of the queue topic to consume from (REQUIRED)
-										 */
 										topic: string;
-										/**
-										 * @description Event type - must be "queue/v1beta" (REQUIRED)
-										 */
 										type: "queue/v1beta";
 								  }
 								| {
-										/**
-										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-										 */
 										initialDelaySeconds?: number | undefined;
-										/**
-										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
 										maxConcurrency?: number | undefined;
-										/**
-										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
 										maxDeliveries?: number | undefined;
-										/**
-										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-										 */
 										retryAfterSeconds?: number | undefined;
-										/**
-										 * @description Name of the queue topic to consume from (REQUIRED)
-										 */
 										topic: string;
-										/**
-										 * @description Event type - must be "queue/v2beta" (REQUIRED)
-										 */
 										type: "queue/v2beta";
 								  }
 								| {
-										/**
-										 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-										 */
 										type: "schedule/v1beta";
+								  }
+								| {
+										type: "queue/v1";
 								  }
 						  )[]
 						| undefined;
-					experimentalTriggers?:
+					triggers?:
 						| (
 								| {
 										consumer: string;
@@ -55062,6 +55025,9 @@ export type CreateConfigurableLogDrainBody = {
 	name?: string | undefined;
 };
 
+/**
+ * @deprecated
+ */
 export type CreateConfigurableLogDrainOptions = {
 	body: CreateConfigurableLogDrainBody;
 	path?: never | undefined;
@@ -61454,12 +61420,12 @@ export type UpdateSharedEnvVariableStatus404 = unknown;
 
 export type UpdateSharedEnvVariableStatus410 = unknown;
 
-export const typeEnum96 = {
+export const typeEnum99 = {
 	encrypted: "encrypted",
 	sensitive: "sensitive",
 } as const;
 
-export type TypeEnum96Key = (typeof typeEnum96)[keyof typeof typeEnum96];
+export type TypeEnum99Key = (typeof typeEnum99)[keyof typeof typeEnum99];
 
 export type UpdateSharedEnvVariableBody =
 	| {
@@ -61510,7 +61476,7 @@ export type UpdateSharedEnvVariableBody =
 					 * @description The new type of the Shared Environment Variable
 					 * @example encrypted
 					 */
-					type?: TypeEnum96Key | undefined;
+					type?: TypeEnum99Key | undefined;
 					/**
 					 * @description A comment to add context on what this Shared Environment Variable is for
 					 * @maxLength 500
@@ -62363,12 +62329,12 @@ export const cmpEnum2 = {
 
 export type CmpEnum2Key = (typeof cmpEnum2)[keyof typeof cmpEnum2];
 
-export const typeEnum105 = {
+export const typeEnum108 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum105Key = (typeof typeEnum105)[keyof typeof typeEnum105];
+export type TypeEnum108Key = (typeof typeEnum108)[keyof typeof typeEnum108];
 
 export const createFlagStatus201KindEnum = {
 	boolean: "boolean",
@@ -62482,7 +62448,7 @@ export type CreateFlagStatus201 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum105Key;
+										type: TypeEnum108Key;
 								  }
 								| {
 										flags: string;
@@ -63610,12 +63576,12 @@ export const cmpEnum4 = {
 
 export type CmpEnum4Key = (typeof cmpEnum4)[keyof typeof cmpEnum4];
 
-export const typeEnum121 = {
+export const typeEnum124 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum121Key = (typeof typeEnum121)[keyof typeof typeEnum121];
+export type TypeEnum124Key = (typeof typeEnum124)[keyof typeof typeEnum124];
 
 export const updateFlagStatus200KindEnum = {
 	boolean: "boolean",
@@ -63729,7 +63695,7 @@ export type UpdateFlagStatus200 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum121Key;
+										type: TypeEnum124Key;
 								  }
 								| {
 										flags: string;
@@ -63867,12 +63833,12 @@ export const cmpEnum3 = {
 
 export type CmpEnum3Key = (typeof cmpEnum3)[keyof typeof cmpEnum3];
 
-export const typeEnum112 = {
+export const typeEnum115 = {
 	"list/inline": "list/inline",
 	list: "list",
 } as const;
 
-export type TypeEnum112Key = (typeof typeEnum112)[keyof typeof typeEnum112];
+export type TypeEnum115Key = (typeof typeEnum115)[keyof typeof typeEnum115];
 
 export const updateFlagRequestStateEnum = {
 	active: "active",
@@ -63969,7 +63935,7 @@ export type UpdateFlagBody =
 									rhs?:
 										| (
 												| {
-														type: TypeEnum112Key;
+														type: TypeEnum115Key;
 														items: (
 															| {
 																	label?: string | undefined;
@@ -64334,12 +64300,12 @@ export const cmpEnum5 = {
 
 export type CmpEnum5Key = (typeof cmpEnum5)[keyof typeof cmpEnum5];
 
-export const typeEnum136 = {
+export const typeEnum139 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum136Key = (typeof typeEnum136)[keyof typeof typeEnum136];
+export type TypeEnum139Key = (typeof typeEnum139)[keyof typeof typeEnum139];
 
 export const listFlagVersionsStatus200VersionsDataStateEnum = {
 	active: "active",
@@ -64451,7 +64417,7 @@ export type ListFlagVersionsStatus200 = {
 															value: string;
 													  }
 												)[];
-												type: TypeEnum136Key;
+												type: TypeEnum139Key;
 										  }
 										| {
 												flags: string;
@@ -67337,9 +67303,15 @@ export type ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsKey =
 export type ConnectIntegrationResourceToProjectBody =
 	| {
 			projectId: string;
+			/**
+			 * @description The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.
+			 */
 			envVarEnvironments?:
 				| (ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsKey | (string & {}))[]
 				| undefined;
+			/**
+			 * @description When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`.
+			 */
 			makeEnvVarsSensitive?: boolean | undefined;
 	  }
 	| undefined;
@@ -69472,6 +69444,8 @@ export type UpdateResourceSecretsByIdStatus409 = unknown;
 
 export type UpdateResourceSecretsByIdStatus410 = unknown;
 
+export type UpdateResourceSecretsByIdStatus499 = unknown;
+
 export type UpdateResourceSecretsByIdBody =
 	| {
 			secrets: {
@@ -69524,6 +69498,7 @@ export type UpdateResourceSecretsByIdResponses = {
 	"404": UpdateResourceSecretsByIdStatus404;
 	"409": UpdateResourceSecretsByIdStatus409;
 	"410": UpdateResourceSecretsByIdStatus410;
+	"499": UpdateResourceSecretsByIdStatus499;
 };
 
 /**
@@ -75745,13 +75720,13 @@ export const getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTyp
 export type GetMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum158 = {
+export const typeEnum161 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum158Key = (typeof typeEnum158)[keyof typeof typeEnum158];
+export type TypeEnum161Key = (typeof typeEnum161)[keyof typeof typeEnum161];
 
 export const checksConclusionEnum = {
 	canceled: "canceled",
@@ -77083,6 +77058,14 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					alertRules?: ACLActionKey[] | undefined;
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -78238,6 +78221,8 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					workflowRunData?: ACLActionKey[] | undefined;
 			  }
 			| undefined;
+		previewDeploymentsDisabled?: (false | true) | undefined;
+		previewDeploymentSuffix?: (string | null) | undefined;
 		productionDeploymentsFastLane?: (false | true) | undefined;
 		protectedSourcemaps?: (false | true) | undefined;
 		protectionBypass?:
@@ -78491,6 +78476,12 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					attackModeEnabled?: (false | true) | undefined;
 					attackModeUpdatedAt?: number | undefined;
 					botIdEnabled?: (false | true) | undefined;
+					botIdRoutes?:
+						| {
+								method: string;
+								path: string;
+						  }[]
+						| undefined;
 					firewallBypassIps?: string[] | undefined;
 					firewallConfigVersion?: number | undefined;
 					firewallEnabled?: (false | true) | undefined;
@@ -78564,6 +78555,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 						| undefined;
 			  }
 			| undefined;
+		serverlessFunctionRegion?: string | undefined;
 		serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 		services?:
 			| {
@@ -78646,7 +78638,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 									/**
 									 * @description The type of matching to perform
 									 */
-									type: TypeEnum158Key;
+									type: TypeEnum161Key;
 							  }
 							| undefined;
 						buildingAt?: number | undefined;
@@ -84342,13 +84334,13 @@ export const getProjectsStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum160 = {
+export const typeEnum163 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum160Key = (typeof typeEnum160)[keyof typeof typeEnum160];
+export type TypeEnum163Key = (typeof typeEnum163)[keyof typeof typeEnum163];
 
 export const checksConclusionEnum2 = {
 	canceled: "canceled",
@@ -84987,13 +84979,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum162 = {
+export const typeEnum165 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum162Key = (typeof typeEnum162)[keyof typeof typeEnum162];
+export type TypeEnum165Key = (typeof typeEnum165)[keyof typeof typeEnum165];
 
 export const checksConclusionEnum3 = {
 	canceled: "canceled",
@@ -85883,13 +85875,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2 = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2Key =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2];
 
-export const typeEnum164 = {
+export const typeEnum167 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum164Key = (typeof typeEnum164)[keyof typeof typeEnum164];
+export type TypeEnum167Key = (typeof typeEnum167)[keyof typeof typeEnum167];
 
 export const checksConclusionEnum4 = {
 	canceled: "canceled",
@@ -86907,6 +86899,12 @@ export type GetProjectsStatus200 =
 								attackModeEnabled?: (false | true) | undefined;
 								attackModeUpdatedAt?: number | undefined;
 								botIdEnabled?: (false | true) | undefined;
+								botIdRoutes?:
+									| {
+											method: string;
+											path: string;
+									  }[]
+									| undefined;
 								firewallBypassIps?: string[] | undefined;
 								firewallConfigVersion?: number | undefined;
 								firewallEnabled?: (false | true) | undefined;
@@ -87185,7 +87183,7 @@ export type GetProjectsStatus200 =
 												/**
 												 * @description The type of matching to perform
 												 */
-												type: TypeEnum160Key;
+												type: TypeEnum163Key;
 										  }
 										| undefined;
 									buildingAt?: number | undefined;
@@ -88298,6 +88296,12 @@ export type GetProjectsStatus200 =
 									attackModeEnabled?: (false | true) | undefined;
 									attackModeUpdatedAt?: number | undefined;
 									botIdEnabled?: (false | true) | undefined;
+									botIdRoutes?:
+										| {
+												method: string;
+												path: string;
+										  }[]
+										| undefined;
 									firewallBypassIps?: string[] | undefined;
 									firewallConfigVersion?: number | undefined;
 									firewallEnabled?: (false | true) | undefined;
@@ -88578,7 +88582,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum162Key;
+													type: TypeEnum165Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -90113,6 +90117,14 @@ export type GetProjectsStatus200 =
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
+									aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
+									aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
 									alertRules?: ACLActionKey[] | undefined;
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -91268,6 +91280,8 @@ export type GetProjectsStatus200 =
 									workflowRunData?: ACLActionKey[] | undefined;
 							  }
 							| undefined;
+						previewDeploymentsDisabled?: (false | true) | undefined;
+						previewDeploymentSuffix?: (string | null) | undefined;
 						productionDeploymentsFastLane?: (false | true) | undefined;
 						protectedSourcemaps?: (false | true) | undefined;
 						protectionBypass?:
@@ -91521,6 +91535,12 @@ export type GetProjectsStatus200 =
 									attackModeEnabled?: (false | true) | undefined;
 									attackModeUpdatedAt?: number | undefined;
 									botIdEnabled?: (false | true) | undefined;
+									botIdRoutes?:
+										| {
+												method: string;
+												path: string;
+										  }[]
+										| undefined;
 									firewallBypassIps?: string[] | undefined;
 									firewallConfigVersion?: number | undefined;
 									firewallEnabled?: (false | true) | undefined;
@@ -91594,6 +91614,7 @@ export type GetProjectsStatus200 =
 										| undefined;
 							  }
 							| undefined;
+						serverlessFunctionRegion?: string | undefined;
 						serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 						services?:
 							| {
@@ -91674,7 +91695,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum164Key;
+													type: TypeEnum167Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -92900,13 +92921,13 @@ export const createProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type CreateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof createProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof createProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum166 = {
+export const typeEnum169 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum166Key = (typeof typeEnum166)[keyof typeof typeEnum166];
+export type TypeEnum169Key = (typeof typeEnum169)[keyof typeof typeEnum169];
 
 export const checksConclusionEnum5 = {
 	canceled: "canceled",
@@ -94335,6 +94356,14 @@ export type CreateProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -95490,6 +95519,8 @@ export type CreateProjectStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -95739,6 +95770,12 @@ export type CreateProjectStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -95808,6 +95845,7 @@ export type CreateProjectStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -95888,7 +95926,7 @@ export type CreateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum166Key;
+								type: TypeEnum169Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -97661,13 +97699,13 @@ export const getProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum168 = {
+export const typeEnum171 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum168Key = (typeof typeEnum168)[keyof typeof typeEnum168];
+export type TypeEnum171Key = (typeof typeEnum171)[keyof typeof typeEnum171];
 
 export const checksConclusionEnum6 = {
 	canceled: "canceled",
@@ -99109,6 +99147,14 @@ export type GetProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -100264,6 +100310,8 @@ export type GetProjectStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -100513,6 +100561,12 @@ export type GetProjectStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -100580,6 +100634,7 @@ export type GetProjectStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -100660,7 +100715,7 @@ export type GetProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum168Key;
+								type: TypeEnum171Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -101774,13 +101829,13 @@ export const updateProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum170 = {
+export const typeEnum173 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum170Key = (typeof typeEnum170)[keyof typeof typeEnum170];
+export type TypeEnum173Key = (typeof typeEnum173)[keyof typeof typeEnum173];
 
 export const checksConclusionEnum7 = {
 	canceled: "canceled",
@@ -103207,6 +103262,14 @@ export type UpdateProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -104362,6 +104425,8 @@ export type UpdateProjectStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -104611,6 +104676,12 @@ export type UpdateProjectStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -104680,6 +104751,7 @@ export type UpdateProjectStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -104760,7 +104832,7 @@ export type UpdateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum170Key;
+								type: TypeEnum173Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -106857,13 +106929,13 @@ export const uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type UploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum172 = {
+export const typeEnum175 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum172Key = (typeof typeEnum172)[keyof typeof typeEnum172];
+export type TypeEnum175Key = (typeof typeEnum175)[keyof typeof typeEnum175];
 
 export const checksConclusionEnum8 = {
 	canceled: "canceled",
@@ -108301,6 +108373,14 @@ export type UploadProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -109456,6 +109536,8 @@ export type UploadProjectAvatarStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -109707,6 +109789,12 @@ export type UploadProjectAvatarStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -109780,6 +109868,7 @@ export type UploadProjectAvatarStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -109860,7 +109949,7 @@ export type UploadProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum172Key;
+								type: TypeEnum175Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -110993,13 +111082,13 @@ export const deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type DeleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum174 = {
+export const typeEnum177 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum174Key = (typeof typeEnum174)[keyof typeof typeEnum174];
+export type TypeEnum177Key = (typeof typeEnum177)[keyof typeof typeEnum177];
 
 export const checksConclusionEnum9 = {
 	canceled: "canceled",
@@ -112437,6 +112526,14 @@ export type DeleteProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -113592,6 +113689,8 @@ export type DeleteProjectAvatarStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -113843,6 +113942,12 @@ export type DeleteProjectAvatarStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -113916,6 +114021,7 @@ export type DeleteProjectAvatarStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -113996,7 +114102,7 @@ export type DeleteProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum174Key;
+								type: TypeEnum177Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -120678,6 +120784,15 @@ export type CreateProjectTransferRequestBody =
 			 * @description The secret to use to sign the webhook payload with HMAC-SHA256.
 			 */
 			callbackSecret?: string | undefined;
+			/**
+			 * @description The ID of the App that initiated the transfer.
+			 */
+			appId?: string | undefined;
+			/**
+			 * @description Legacy alias for "appId". When both are provided they must be equal.
+			 * @deprecated
+			 */
+			clientId?: string | undefined;
 	  }
 	| undefined;
 
@@ -121942,13 +122057,13 @@ export const updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum176 = {
+export const typeEnum179 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum176Key = (typeof typeEnum176)[keyof typeof typeEnum176];
+export type TypeEnum179Key = (typeof typeEnum179)[keyof typeof typeEnum179];
 
 export const checksConclusionEnum10 = {
 	canceled: "canceled",
@@ -123386,6 +123501,14 @@ export type UpdateMicrofrontendsStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiTranscriptsFromSelf?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				aiTranscriptsFromTeam?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				alertRules?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -124541,6 +124664,8 @@ export type UpdateMicrofrontendsStatus200 = {
 				workflowRunData?: ACLActionKey[] | undefined;
 		  }
 		| undefined;
+	previewDeploymentsDisabled?: (false | true) | undefined;
+	previewDeploymentSuffix?: (string | null) | undefined;
 	productionDeploymentsFastLane?: (false | true) | undefined;
 	protectedSourcemaps?: (false | true) | undefined;
 	protectionBypass?:
@@ -124792,6 +124917,12 @@ export type UpdateMicrofrontendsStatus200 = {
 				attackModeEnabled?: (false | true) | undefined;
 				attackModeUpdatedAt?: number | undefined;
 				botIdEnabled?: (false | true) | undefined;
+				botIdRoutes?:
+					| {
+							method: string;
+							path: string;
+					  }[]
+					| undefined;
 				firewallBypassIps?: string[] | undefined;
 				firewallConfigVersion?: number | undefined;
 				firewallEnabled?: (false | true) | undefined;
@@ -124865,6 +124996,7 @@ export type UpdateMicrofrontendsStatus200 = {
 					| undefined;
 		  }
 		| undefined;
+	serverlessFunctionRegion?: string | undefined;
 	serverlessFunctionZeroConfigFailover?: (false | true) | undefined;
 	services?:
 		| {
@@ -124945,7 +125077,7 @@ export type UpdateMicrofrontendsStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum176Key;
+								type: TypeEnum179Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -132207,6 +132339,20 @@ export type UpdateAttackChallengeModeResponses = {
  */
 export type UpdateAttackChallengeModeResponse = UpdateAttackChallengeModeStatus200;
 
+export const getSecurityFirewallConfigStatus200ActiveBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey =
+	(typeof getSecurityFirewallConfigStatus200ActiveBotIdRoutesMethodEnum)[keyof typeof getSecurityFirewallConfigStatus200ActiveBotIdRoutesMethodEnum];
+
 export const getSecurityFirewallConfigStatus200ActiveChangesCreatorTypeEnum = {
 	app: "app",
 	integration: "integration",
@@ -132730,6 +132876,20 @@ export const algoEnum11 = {
 
 export type AlgoEnum11Key = (typeof algoEnum11)[keyof typeof algoEnum11];
 
+export const getSecurityFirewallConfigStatus200DraftBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200DraftBotIdRoutesMethodEnumKey =
+	(typeof getSecurityFirewallConfigStatus200DraftBotIdRoutesMethodEnum)[keyof typeof getSecurityFirewallConfigStatus200DraftBotIdRoutesMethodEnum];
+
 export const getSecurityFirewallConfigStatus200DraftChangesCreatorTypeEnum = {
 	app: "app",
 	integration: "integration",
@@ -133252,6 +133412,20 @@ export const algoEnum12 = {
 } as const;
 
 export type AlgoEnum12Key = (typeof algoEnum12)[keyof typeof algoEnum12];
+
+export const getSecurityFirewallConfigStatus200VersionsBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type GetSecurityFirewallConfigStatus200VersionsBotIdRoutesMethodEnumKey =
+	(typeof getSecurityFirewallConfigStatus200VersionsBotIdRoutesMethodEnum)[keyof typeof getSecurityFirewallConfigStatus200VersionsBotIdRoutesMethodEnum];
 
 export const getSecurityFirewallConfigStatus200VersionsChangesCreatorTypeEnum = {
 	app: "app",
@@ -133780,6 +133954,13 @@ export type AlgoEnum13Key = (typeof algoEnum13)[keyof typeof algoEnum13];
 export type GetSecurityFirewallConfigStatus200 = {
 	active: {
 		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: GetSecurityFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
 		changes: {
 			/**
 			 * @description Who made the change. Unset on changes recorded without a creator.
@@ -134100,6 +134281,13 @@ export type GetSecurityFirewallConfigStatus200 = {
 	} | null;
 	draft: {
 		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: GetSecurityFirewallConfigStatus200DraftBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
 		changes: {
 			/**
 			 * @description Who made the change. Unset on changes recorded without a creator.
@@ -134420,6 +134608,13 @@ export type GetSecurityFirewallConfigStatus200 = {
 	} | null;
 	versions: {
 		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: GetSecurityFirewallConfigStatus200VersionsBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
 		changes: {
 			/**
 			 * @description Who made the change. Unset on changes recorded without a creator.
@@ -134784,6 +134979,20 @@ export type PutFirewallConfigQuery = {
 	 */
 	slug?: string | undefined;
 };
+
+export const putFirewallConfigStatus200ActiveBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type PutFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey =
+	(typeof putFirewallConfigStatus200ActiveBotIdRoutesMethodEnum)[keyof typeof putFirewallConfigStatus200ActiveBotIdRoutesMethodEnum];
 
 export const putFirewallConfigStatus200ActiveChangesCreatorTypeEnum = {
 	app: "app",
@@ -135311,6 +135520,13 @@ export type AlgoEnum14Key = (typeof algoEnum14)[keyof typeof algoEnum14];
 export type PutFirewallConfigStatus200 = {
 	active: {
 		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: PutFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
 		changes: {
 			/**
 			 * @description Who made the change. Unset on changes recorded without a creator.
@@ -136776,6 +136992,34 @@ export const actionEnum31 = {
 
 export type ActionEnum31Key = (typeof actionEnum31)[keyof typeof actionEnum31];
 
+export const updateFirewallConfigRequestValueMethodEnum = {
+	"*": "*",
+	GET: "GET",
+	HEAD: "HEAD",
+	POST: "POST",
+	PUT: "PUT",
+	PATCH: "PATCH",
+	DELETE: "DELETE",
+	OPTIONS: "OPTIONS",
+} as const;
+
+export type UpdateFirewallConfigRequestValueMethodEnumKey =
+	(typeof updateFirewallConfigRequestValueMethodEnum)[keyof typeof updateFirewallConfigRequestValueMethodEnum];
+
+export const updateFirewallConfigRequestValueMethodEnum2 = {
+	"*": "*",
+	GET: "GET",
+	HEAD: "HEAD",
+	POST: "POST",
+	PUT: "PUT",
+	PATCH: "PATCH",
+	DELETE: "DELETE",
+	OPTIONS: "OPTIONS",
+} as const;
+
+export type UpdateFirewallConfigRequestValueMethodEnum2Key =
+	(typeof updateFirewallConfigRequestValueMethodEnum2)[keyof typeof updateFirewallConfigRequestValueMethodEnum2];
+
 export type UpdateFirewallConfigBody =
 	| {
 			action: "firewallEnabled";
@@ -137135,6 +137379,33 @@ export type UpdateFirewallConfigBody =
 	| {
 			action: string;
 			id?: string | undefined;
+			value: {
+				/**
+				 * @maxLength 256
+				 */
+				path: string;
+				method: UpdateFirewallConfigRequestValueMethodEnumKey;
+			};
+	  }
+	| {
+			action: string;
+			id: string;
+			value: {
+				/**
+				 * @maxLength 256
+				 */
+				path: string;
+				method: UpdateFirewallConfigRequestValueMethodEnum2Key;
+			};
+	  }
+	| {
+			action: string;
+			id: string;
+			value?: string | undefined;
+	  }
+	| {
+			action: string;
+			id?: string | undefined;
 			value: string | string[];
 	  };
 
@@ -137181,6 +137452,20 @@ export type GetFirewallConfigQuery = {
 	 */
 	slug?: string | undefined;
 };
+
+export const getFirewallConfigStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type GetFirewallConfigStatus200BotIdRoutesMethodEnumKey =
+	(typeof getFirewallConfigStatus200BotIdRoutesMethodEnum)[keyof typeof getFirewallConfigStatus200BotIdRoutesMethodEnum];
 
 export const getFirewallConfigStatus200ChangesCreatorTypeEnum = {
 	app: "app",
@@ -137707,6 +137992,13 @@ export type AlgoEnum15Key = (typeof algoEnum15)[keyof typeof algoEnum15];
 
 export type GetFirewallConfigStatus200 = {
 	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: GetFirewallConfigStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
 	changes: {
 		/**
 		 * @description Who made the change. Unset on changes recorded without a creator.
@@ -138161,6 +138453,20 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateQuery = {
 	 */
 	slug?: string | undefined;
 };
+
+export const createSecurityFirewallConfigByConfigVersionActivateStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200BotIdRoutesMethodEnumKey =
+	(typeof createSecurityFirewallConfigByConfigVersionActivateStatus200BotIdRoutesMethodEnum)[keyof typeof createSecurityFirewallConfigByConfigVersionActivateStatus200BotIdRoutesMethodEnum];
 
 export const createSecurityFirewallConfigByConfigVersionActivateStatus200ChangesCreatorTypeEnum = {
 	app: "app",
@@ -138709,6 +139015,13 @@ export type AlgoEnum16Key = (typeof algoEnum16)[keyof typeof algoEnum16];
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200 = {
 	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: CreateSecurityFirewallConfigByConfigVersionActivateStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
 	changes: {
 		/**
 		 * @description Who made the change. Unset on changes recorded without a creator.
@@ -142170,6 +142483,7 @@ export const getTeamMembersStatus200EmailInviteCodesTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -142967,6 +143281,7 @@ export const updateTeamMemberRequestTeamPermissionsEnum = {
 	AiGatewayTranscriptsManager: "AiGatewayTranscriptsManager",
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
+	AiTranscriptsFromTeamViewer: "AiTranscriptsFromTeamViewer",
 	ConnectorManager: "ConnectorManager",
 	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
@@ -146863,6 +147178,7 @@ export const listVercelCiInvocationsProviderEnum = {
 	bitbucket: "bitbucket",
 	vercel: "vercel",
 	"cursor-origin": "cursor-origin",
+	entire: "entire",
 } as const;
 
 export type ListVercelCiInvocationsProviderEnumKey =
@@ -150509,6 +150825,7 @@ export const createWebhookStatus200EventsEnum = {
 	"ai-gateway.auto-reload.limit-reached": "ai-gateway.auto-reload.limit-reached",
 	"ai-gateway.balance-depleted": "ai-gateway.balance-depleted",
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
+	"alert.action_triggered": "alert.action_triggered",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
 	"budget.reached": "budget.reached",
@@ -150691,6 +151008,7 @@ export const createWebhookRequestEventsEnum = {
 	"ai-gateway.auto-reload.limit-reached": "ai-gateway.auto-reload.limit-reached",
 	"ai-gateway.balance-depleted": "ai-gateway.balance-depleted",
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
+	"alert.action_triggered": "alert.action_triggered",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
 	"comment.created": "comment.created",
@@ -150867,6 +151185,7 @@ export const getWebhooksStatus200EventsEnum = {
 	"ai-gateway.auto-reload.limit-reached": "ai-gateway.auto-reload.limit-reached",
 	"ai-gateway.balance-depleted": "ai-gateway.balance-depleted",
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
+	"alert.action_triggered": "alert.action_triggered",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
 	"budget.reached": "budget.reached",
@@ -151076,6 +151395,7 @@ export const getWebhooksStatus200EventsEnum2 = {
 	"ai-gateway.auto-reload.limit-reached": "ai-gateway.auto-reload.limit-reached",
 	"ai-gateway.balance-depleted": "ai-gateway.balance-depleted",
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
+	"alert.action_triggered": "alert.action_triggered",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
 	"budget.reached": "budget.reached",
@@ -151339,6 +151659,7 @@ export const getWebhookStatus200EventsEnum = {
 	"ai-gateway.auto-reload.limit-reached": "ai-gateway.auto-reload.limit-reached",
 	"ai-gateway.balance-depleted": "ai-gateway.balance-depleted",
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
+	"alert.action_triggered": "alert.action_triggered",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
 	"budget.reached": "budget.reached",
