@@ -14893,6 +14893,13 @@ import type {
 	WaitingRoomWaitingRoomDetailsPath,
 	WaitingRoomWaitingRoomDetailsResponse,
 	WaitingRoomWaitingRoomDetailsStatus400,
+	WalletsCreateActivationBody,
+	WalletsCreateActivationPath,
+	WalletsCreateActivationResponse,
+	WalletsCreateActivationStatus400,
+	WalletsCreateActivationStatus403,
+	WalletsCreateActivationStatus500,
+	WalletsCreateActivationStatus503,
 	Web3HostnameCreateIpfsUniversalPathGatewayContentListEntryBody,
 	Web3HostnameCreateIpfsUniversalPathGatewayContentListEntryPath,
 	Web3HostnameCreateIpfsUniversalPathGatewayContentListEntryResponse,
@@ -30963,8 +30970,44 @@ export async function accessCustomPagesUpdateACustomPage(
 }
 
 /**
- * @summary List SSH Certificate Authorities (CA)
- * @description Lists SSH Certificate Authorities (CA).
+ * @summary Delete the SSH Certificate Authority (CA)
+ * @description Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty `id`, if the account has none.
+ * @link /accounts/{accountId}/access/gateway_ca
+ */
+export async function accessGatewayCaDeleteAnSSHCa(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AccessGatewayCaDeleteAnSSHCaPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		AccessGatewayCaDeleteAnSSHCaResponse,
+		ErrorWrapper<AccessGatewayCaDeleteAnSSHCaStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AccessGatewayCaDeleteAnSSHCaPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/gateway_ca`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get the SSH Certificate Authority (CA)
+ * @description Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.
  * @link /accounts/{accountId}/access/gateway_ca
  */
 export async function accessGatewayCaListSSHCa(
@@ -31000,7 +31043,7 @@ export async function accessGatewayCaListSSHCa(
 
 /**
  * @summary Add a new SSH Certificate Authority (CA)
- * @description Adds a new SSH Certificate Authority (CA).
+ * @description Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.
  * @link /accounts/{accountId}/access/gateway_ca
  */
 export async function accessGatewayCaAddAnSSHCa(
@@ -31027,46 +31070,6 @@ export async function accessGatewayCaAddAnSSHCa(
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/gateway_ca`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Delete an SSH Certificate Authority (CA)
- * @description Deletes an SSH Certificate Authority.
- * @link /accounts/{accountId}/access/gateway_ca/{certificateId}
- */
-export async function accessGatewayCaDeleteAnSSHCa(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: AccessGatewayCaDeleteAnSSHCaPath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.certificateId == null || String(pathParams.certificateId) === "") {
-		throw new Error(`Missing required path parameter: certificateId`);
-	}
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-	const data = await request<
-		AccessGatewayCaDeleteAnSSHCaResponse,
-		ErrorWrapper<AccessGatewayCaDeleteAnSSHCaStatus400>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		AccessGatewayCaDeleteAnSSHCaPath
-	>({
-		method: "DELETE",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/gateway_ca/${encodeURIComponent(String(pathParams.certificateId))}`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -121749,7 +121752,8 @@ export async function accountRequestTracerRequestTrace(
  * relevance and uses the same filters, fields, and pagination as listing.
  * `lookup` cannot be combined with `search`.
  * Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value
- * returns `400`.
+ * returns `400`, and so does a query string that does not parse, such as an
+ * unencoded `;` or a `%` not followed by two hex digits.
  * The authenticated principal must have access to the account identified by
  * `account_id`.
  * @link /accounts/{accountId}/resource-library/applications
@@ -121847,7 +121851,8 @@ export async function createResourceLibraryApplication(
  * passed as query parameters. Results are not paged: `offset`, `cursor`, `order_by`,
  * `search`, and `lookup` query parameters return `400`. Unknown request body properties also
  * return `400`. Invalid UTF-8 or a NUL character (U+0000) in any query parameter
- * name or value returns `400`.
+ * name or value returns `400`, and so does a query string that does not parse, such
+ * as an unencoded `;` or a `%` not followed by two hex digits.
  * The authenticated principal must have access to the account identified by
  * `account_id`.
  * @link /accounts/{accountId}/resource-library/applications/lookup
@@ -135342,6 +135347,50 @@ export async function waitingRoomListWaitingRoomsAccount(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/waiting_rooms`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Activate account wallets
+ * @description Records acceptance of the wallets terms of service and enables wallets for the account. Only accounts approved for Monetization Gateway can activate wallets; any other account is forbidden.
+ * @link /accounts/{accountId}/wallets/activation
+ */
+export async function walletsCreateActivation(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: WalletsCreateActivationPath;
+		body: WalletsCreateActivationBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		WalletsCreateActivationResponse,
+		ErrorWrapper<
+			| WalletsCreateActivationStatus400
+			| WalletsCreateActivationStatus403
+			| WalletsCreateActivationStatus500
+			| WalletsCreateActivationStatus503
+		>,
+		WalletsCreateActivationBody,
+		Record<string, string>,
+		Record<string, string>,
+		WalletsCreateActivationPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/wallets/activation`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -183619,9 +183668,9 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/access/custom_pages/{customPageId}": accessCustomPagesGetACustomPage,
 	"PUT /accounts/{accountId}/access/custom_pages/{customPageId}":
 		accessCustomPagesUpdateACustomPage,
+	"DELETE /accounts/{accountId}/access/gateway_ca": accessGatewayCaDeleteAnSSHCa,
 	"GET /accounts/{accountId}/access/gateway_ca": accessGatewayCaListSSHCa,
 	"POST /accounts/{accountId}/access/gateway_ca": accessGatewayCaAddAnSSHCa,
-	"DELETE /accounts/{accountId}/access/gateway_ca/{certificateId}": accessGatewayCaDeleteAnSSHCa,
 	"GET /accounts/{accountId}/access/groups": accessGroupsListAccessGroups,
 	"POST /accounts/{accountId}/access/groups": accessGroupsCreateAnAccessGroup,
 	"DELETE /accounts/{accountId}/access/groups/{groupId}": accessGroupsDeleteAnAccessGroup,
@@ -187113,6 +187162,7 @@ export const operationsByPath = {
 	"PUT /accounts/{accountId}/vuln_scanner/target_environments/{targetEnvironmentId}":
 		updateTargetEnvironment,
 	"GET /accounts/{accountId}/waiting_rooms": waitingRoomListWaitingRoomsAccount,
+	"POST /accounts/{accountId}/wallets/activation": walletsCreateActivation,
 	"GET /accounts/{accountId}/warp/{tunnelId}/hostnames": cloudflareTunnelWarpDeviceHostnameList,
 	"POST /accounts/{accountId}/warp/{tunnelId}/hostnames": cloudflareTunnelWarpDeviceHostnameCreate,
 	"DELETE /accounts/{accountId}/warp/{tunnelId}/hostnames/{hostnameId}":
@@ -189500,9 +189550,9 @@ export const operationsByTag = {
 		accessCustomPagesUpdateACustomPage,
 	},
 	gatewayCa: {
+		accessGatewayCaDeleteAnSSHCa,
 		accessGatewayCaListSSHCa,
 		accessGatewayCaAddAnSSHCa,
-		accessGatewayCaDeleteAnSSHCa,
 	},
 	accessGroups: {
 		accessGroupsListAccessGroups,
@@ -192870,6 +192920,9 @@ export const operationsByTag = {
 		waitingRoomGetWaitingRoomStatus,
 		generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms,
 	},
+	wallets: {
+		walletsCreateActivation,
+	},
 	cloudflareTunnelHostname: {
 		cloudflareTunnelWarpDeviceHostnameList,
 		cloudflareTunnelWarpDeviceHostnameCreate,
@@ -194831,9 +194884,9 @@ export const tagDictionary = {
 		PUT: ["accessCustomPagesUpdateACustomPage"],
 	},
 	gatewayCa: {
+		DELETE: ["accessGatewayCaDeleteAnSSHCa"],
 		GET: ["accessGatewayCaListSSHCa"],
 		POST: ["accessGatewayCaAddAnSSHCa"],
-		DELETE: ["accessGatewayCaDeleteAnSSHCa"],
 	},
 	accessGroups: {
 		GET: [
@@ -198426,6 +198479,9 @@ export const tagDictionary = {
 			"waitingRoomDeleteEvent",
 			"waitingRoomDeleteWaitingRoomRule",
 		],
+	},
+	wallets: {
+		POST: ["walletsCreateActivation"],
 	},
 	cloudflareTunnelHostname: {
 		GET: [
