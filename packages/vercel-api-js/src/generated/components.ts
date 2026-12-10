@@ -1062,6 +1062,7 @@ import type {
 	DeleteConnectorProjectConnectionStatus422,
 	DeleteConnectorProjectConnectionStatus500,
 	DeleteConnectorProjectConnectionStatus501,
+	DeleteConnectorProjectConnectionStatus503,
 	DeleteConnectorProjectConnectionStatus504,
 	DeleteConnectorQuery,
 	DeleteConnectorResponse,
@@ -1362,6 +1363,7 @@ import type {
 	DeleteSandboxStatus410,
 	DeleteSandboxStatus422,
 	DeleteSandboxStatus429,
+	DeleteSandboxStatus504,
 	DeleteSdkKeyPath,
 	DeleteSdkKeyQuery,
 	DeleteSdkKeyResponse,
@@ -9145,6 +9147,7 @@ export async function deleteConnectorProjectConnection(
 			| DeleteConnectorProjectConnectionStatus422
 			| DeleteConnectorProjectConnectionStatus500
 			| DeleteConnectorProjectConnectionStatus501
+			| DeleteConnectorProjectConnectionStatus503
 			| DeleteConnectorProjectConnectionStatus504
 		>,
 		null,
@@ -21012,7 +21015,7 @@ export async function createProjectTransferRequest(
 
 /**
  * @summary Accept project transfer request
- * @description Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+ * @description Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
  * @link /projects/transfer-request/{code}
  */
 export async function acceptProjectTransferRequest(
@@ -22132,7 +22135,7 @@ export async function updateSandbox(
 
 /**
  * @summary Delete a sandbox
- * @description Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
+ * @description Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
  * @link /v2/sandboxes/{name}
  */
 export async function deleteSandbox(
@@ -22161,6 +22164,7 @@ export async function deleteSandbox(
 			| DeleteSandboxStatus410
 			| DeleteSandboxStatus422
 			| DeleteSandboxStatus429
+			| DeleteSandboxStatus504
 		>,
 		null,
 		Record<string, string>,
