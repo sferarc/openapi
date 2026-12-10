@@ -19607,12 +19607,6 @@ export type BotManagementAiAgents = {
   openai_agent?: BotManagementAiAgentActionKey | undefined;
 }
 
-/**
- * @description Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
- * @default false
- */
-export type BotManagementAiBotsMigrationOptOut = boolean
-
 export const botManagementAiBotsProtection = {
   block: 'block',
   disabled: 'disabled',
@@ -19751,12 +19745,6 @@ export type BotManagementBaseConfig = {
    * @description Configure blocking behavior for supported personal AI agents.
    */
   ai_agents?: BotManagementAiAgents | undefined;
-  /**
-   * @description Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
-   * @default false
-   * @example false
-   */
-  ai_bots_migration_opt_out?: BotManagementAiBotsMigrationOptOut | undefined;
   /**
    * @description Enable rule to block AI Scrapers and Crawlers.
    * @example block
@@ -24729,6 +24717,55 @@ export type CcContainerInstanceConfiguration = {
 export type CcContainerInstanceID = string
 
 /**
+ * @description The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable.
+ */
+export type CcContainerInstanceTermination = {
+  /**
+   * @description The reported process exit code. Omitted when unknown.
+   */
+  exit_code?: number | undefined;
+  /**
+   * @description The last successful caller signal request. This does not establish that the signal caused termination.
+   */
+  last_signal?: {
+    /**
+     * @description UTC timestamp string in ISO 8601 format.
+     * @example 2021-04-01T12:32:41.488Z
+     */
+    requested_at: CcISO8601Timestamp;
+    /**
+     * @minimum 1
+     * @maximum 64
+     */
+    signal: number;
+  } | undefined;
+  placement_id: string;
+  /**
+   * @description The runtime stop reason requested by the host, before compatibility mapping.
+   */
+  requested_stop_reason?: string | undefined;
+  /**
+   * @description The runtime's reported stop reason, when available.
+   */
+  runtime_reason?: string | undefined;
+  /**
+   * @description The signal received by the launcher when shutdown_trigger is launcher_signal.
+   * @minimum 1
+   * @maximum 64
+   */
+  shutdown_signal?: number | undefined;
+  /**
+   * @description The observed request that initiated runtime shutdown, when known.
+   */
+  shutdown_trigger?: string | undefined;
+  /**
+   * @description UTC timestamp string in ISO 8601 format.
+   * @example 2021-04-01T12:32:41.488Z
+   */
+  stopped_at: CcISO8601Timestamp;
+}
+
+/**
  * @description Unique location code used to identify locations on a logical level.
  */
 export type CcLocationID = string
@@ -24805,6 +24842,10 @@ export type CcContainerInstanceBase = {
    *
    */
   image?: CcImage | undefined;
+  /**
+   * @description The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable.
+   */
+  last_termination?: CcContainerInstanceTermination | undefined;
   /**
    * @description The location of the instance's current container placement.
    */
@@ -51468,8 +51509,7 @@ export type IamCreateAccount = {
    */
   standalone?: true | undefined;
   /**
-   * @description the type of account being created. For self-serve customers, use standard. for enterprise customers, use enterprise.
-   * @deprecated
+   * @description The type of Account to create. Use `enterprise` only with a `unit` in an Organization that is entitled to create Enterprise Accounts; otherwise the request is rejected. Standalone Accounts must be `standard`. The type cannot be changed after the Account is created.
    * @default 'standard'
    * @example standard
    */
@@ -70120,6 +70160,12 @@ export type OrganizationsAccount = {
   enterprise_provisioning_status?: OrganizationsAccountEnterpriseProvisioningStatusEnumKey | undefined;
   id: string;
   name: string | null;
+  /**
+   * @description ID of the organization the account is directly attached to. Not included in the
+   * LegacyAccount representation.
+   * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
+   */
+  parent_organization_id?: string | undefined;
   provisioning_mode?: 'assisted' | undefined;
   settings: {
     abuse_contact_email: string | null;
@@ -70416,7 +70462,7 @@ export type OrganizationsMember = {
     [key: string]: object;
   };
   /**
-   * @description Direct policies of the membership. Present only for DSR members enrolled in Organization Roles.
+   * @description Direct policies of the membership. Omitted when Organization Roles are unavailable for this member.
    */
   policies?: OrganizationsMemberPolicy[] | undefined;
   status: OrganizationsMemberStatusEnumKey;
@@ -70426,6 +70472,29 @@ export type OrganizationsMember = {
    */
   update_time: string;
   user: OrganizationsMemberSubjectUser;
+}
+
+export type OrganizationsMemberCreateErrorSource = {
+  pointer: string;
+}
+
+export type OrganizationsMemberCreateError = {
+  code: number;
+  message: string;
+  reason?: string | undefined;
+  source?: OrganizationsMemberCreateErrorSource | undefined;
+}
+
+export type OrganizationsV4Message = {
+  code: number;
+  message: string;
+}
+
+export type OrganizationsMemberCreateErrorResponse = {
+  errors: OrganizationsMemberCreateError[];
+  messages: OrganizationsV4Message[];
+  result?: (object | null) | undefined;
+  success: false;
 }
 
 export type OrganizationsModifyOrganizationRequest = {
@@ -70580,11 +70649,6 @@ export type OrganizationsPageTokenResultInfo = {
    * @description Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.
    */
   total_size?: number | undefined;
-}
-
-export type OrganizationsV4Message = {
-  code: number;
-  message: string;
 }
 
 export type OrganizationsProfileResponse = {
@@ -105353,6 +105417,10 @@ export type TunnelMeshConfigurationRequestBody = {
    * @example aws
    */
   ha_mode: TunnelMeshHaModeKey;
+  /**
+   * @description Whether source NAT is enabled. If omitted, the existing value is left unchanged.
+   */
+  nat_mode?: boolean | undefined;
 }
 
 /**
@@ -105382,6 +105450,10 @@ export type TunnelMeshConfigurationResponse = {
    * @example aws
    */
   ha_mode: TunnelMeshHaModeKey;
+  /**
+   * @description Whether source NAT is enabled.
+   */
+  nat_mode: boolean;
   /**
    * @description UUID of the tunnel.
    *
@@ -112148,7 +112220,7 @@ export type WorkersObservabilityQueryRun = {
    */
   dry: boolean;
   /**
-   * @description Number of time-series buckets used for the query. Higher values produce more detailed series data.
+   * @description Time-series bucket size in milliseconds used for the query.
    */
   granularity: number;
   /**
@@ -229149,6 +229221,39 @@ export type AigConfigListProvidersQuery = {
 export type AigConfigListProvidersStatus200 = {
   result: {
     alias: string;
+    /**
+     * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+     */
+    aws_role?: {
+      /**
+       * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+       */
+      oidc_audience: string;
+      /**
+       * @description Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+       */
+      oidc_issuer: string;
+      /**
+       * @description AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+       */
+      oidc_subject: string;
+      /**
+       * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+       * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+       * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+       */
+      role_arn: string;
+      /**
+       * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+       */
+      role_session_name: string;
+      /**
+       * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+       * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+       * @example us-east-1
+       */
+      sts_region: string;
+    } | undefined;
     default_config: boolean;
     /**
      * @description Unique identifier of the AI Gateway within the account.
@@ -229228,6 +229333,39 @@ export type AigConfigCreateProvidersPath = {
 export type AigConfigCreateProvidersStatus200 = {
   result: {
     alias: string;
+    /**
+     * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+     */
+    aws_role?: {
+      /**
+       * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+       */
+      oidc_audience: string;
+      /**
+       * @description Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+       */
+      oidc_issuer: string;
+      /**
+       * @description AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+       */
+      oidc_subject: string;
+      /**
+       * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+       * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+       * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+       */
+      role_arn: string;
+      /**
+       * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+       */
+      role_session_name: string;
+      /**
+       * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+       * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+       * @example us-east-1
+       */
+      sts_region: string;
+    } | undefined;
     default_config: boolean;
     /**
      * @description Unique identifier of the AI Gateway within the account.
@@ -229276,7 +229414,33 @@ export type AigConfigCreateProvidersStatus400 = {
   success: boolean;
 }
 
-export type AigConfigCreateProvidersBody = {
+export type AigConfigCreateProvidersBody = ({
+  alias: string;
+  /**
+   * @description An IAM role in your AWS account for AI Gateway to assume, in place of a key.
+   */
+  aws_role: {
+    /**
+     * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+     * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+     * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+     */
+    role_arn: string;
+    /**
+     * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+     * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+     * @example us-east-1
+     */
+    sts_region: string;
+  };
+  default_config: boolean;
+  provider_slug: 'aws-bedrock';
+  rate_limit?: number | undefined;
+  /**
+   * @default 60
+   */
+  rate_limit_period?: number | undefined;
+} | {
   alias: string;
   default_config: boolean;
   provider_slug: string;
@@ -229290,7 +229454,7 @@ export type AigConfigCreateProvidersBody = {
    */
   secret?: string | undefined;
   secret_id?: string | undefined;
-} | undefined
+}) | undefined
 
 export type AigConfigCreateProvidersOptions = {
   body?: AigConfigCreateProvidersBody | undefined;
@@ -229328,6 +229492,39 @@ export type AigConfigDeleteProvidersPath = {
 export type AigConfigDeleteProvidersStatus200 = {
   result: {
     alias: string;
+    /**
+     * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+     */
+    aws_role?: {
+      /**
+       * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+       */
+      oidc_audience: string;
+      /**
+       * @description Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+       */
+      oidc_issuer: string;
+      /**
+       * @description AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+       */
+      oidc_subject: string;
+      /**
+       * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+       * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+       * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+       */
+      role_arn: string;
+      /**
+       * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+       */
+      role_session_name: string;
+      /**
+       * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+       * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+       * @example us-east-1
+       */
+      sts_region: string;
+    } | undefined;
     default_config: boolean;
     /**
      * @description Unique identifier of the AI Gateway within the account.
@@ -229411,6 +229608,39 @@ export type AigConfigFetchProvidersPath = {
 export type AigConfigFetchProvidersStatus200 = {
   result: {
     alias: string;
+    /**
+     * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+     */
+    aws_role?: {
+      /**
+       * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+       */
+      oidc_audience: string;
+      /**
+       * @description Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+       */
+      oidc_issuer: string;
+      /**
+       * @description AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+       */
+      oidc_subject: string;
+      /**
+       * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+       * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+       * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+       */
+      role_arn: string;
+      /**
+       * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+       */
+      role_session_name: string;
+      /**
+       * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+       * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+       * @example us-east-1
+       */
+      sts_region: string;
+    } | undefined;
     default_config: boolean;
     /**
      * @description Unique identifier of the AI Gateway within the account.
@@ -229494,6 +229724,39 @@ export type AigConfigUpdateProvidersPath = {
 export type AigConfigUpdateProvidersStatus200 = {
   result: {
     alias: string;
+    /**
+     * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+     */
+    aws_role?: {
+      /**
+       * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+       */
+      oidc_audience: string;
+      /**
+       * @description Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+       */
+      oidc_issuer: string;
+      /**
+       * @description AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+       */
+      oidc_subject: string;
+      /**
+       * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+       * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
+       * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
+       */
+      role_arn: string;
+      /**
+       * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+       */
+      role_session_name: string;
+      /**
+       * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+       * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
+       * @example us-east-1
+       */
+      sts_region: string;
+    } | undefined;
     default_config: boolean;
     /**
      * @description Unique identifier of the AI Gateway within the account.
@@ -251121,6 +251384,43 @@ export type ArtifactsNamespacesCreateStatus409 = {
   success: false;
 }
 
+export type ArtifactsNamespacesCreateStatus429 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
 export type ArtifactsNamespacesCreateStatus500 = {
   errors: {
     /**
@@ -251158,6 +251458,13 @@ export type ArtifactsNamespacesCreateStatus500 = {
   success: false;
 }
 
+export type ArtifactsNamespacesCreateStatus429Headers = {
+  /**
+   * @description Seconds until the daily UTC quota window resets.
+   */
+  'Retry-After'?: string | undefined;
+}
+
 export const artifactsNamespacesCreateRequestJurisdictionEnum = {
   unrestricted: 'unrestricted',
   us: 'us',
@@ -251193,6 +251500,7 @@ export type ArtifactsNamespacesCreateResponses = {
   '401': ArtifactsNamespacesCreateStatus401;
   '403': ArtifactsNamespacesCreateStatus403;
   '409': ArtifactsNamespacesCreateStatus409;
+  '429': ArtifactsNamespacesCreateStatus429;
   '500': ArtifactsNamespacesCreateStatus500;
 }
 
@@ -252348,6 +252656,43 @@ export type ArtifactsReposCreateStatus409 = {
   success: false;
 }
 
+export type ArtifactsReposCreateStatus429 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
 export type ArtifactsReposCreateStatus500 = {
   errors: {
     /**
@@ -252385,6 +252730,13 @@ export type ArtifactsReposCreateStatus500 = {
   success: false;
 }
 
+export type ArtifactsReposCreateStatus429Headers = {
+  /**
+   * @description Seconds until the daily UTC quota window resets.
+   */
+  'Retry-After'?: string | undefined;
+}
+
 export type ArtifactsReposCreateBody = {
   /**
    * @description Git branch name. Must match /^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/, must not contain '..', and must not end with '/' or '.'.
@@ -252418,6 +252770,7 @@ export type ArtifactsReposCreateResponses = {
   '401': ArtifactsReposCreateStatus401;
   '403': ArtifactsReposCreateStatus403;
   '409': ArtifactsReposCreateStatus409;
+  '429': ArtifactsReposCreateStatus429;
   '500': ArtifactsReposCreateStatus500;
 }
 
@@ -254291,6 +254644,43 @@ export type ArtifactsReposForkStatus409 = {
   success: false;
 }
 
+export type ArtifactsReposForkStatus429 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
 export type ArtifactsReposForkStatus500 = {
   errors: {
     /**
@@ -254365,6 +254755,13 @@ export type ArtifactsReposForkStatus503 = {
   success: false;
 }
 
+export type ArtifactsReposForkStatus429Headers = {
+  /**
+   * @description Seconds until the daily UTC quota window resets.
+   */
+  'Retry-After'?: string | undefined;
+}
+
 export type ArtifactsReposForkBody = {
   default_branch_only?: boolean | undefined;
   /**
@@ -254393,6 +254790,7 @@ export type ArtifactsReposForkResponses = {
   '403': ArtifactsReposForkStatus403;
   '404': ArtifactsReposForkStatus404;
   '409': ArtifactsReposForkStatus409;
+  '429': ArtifactsReposForkStatus429;
   '500': ArtifactsReposForkStatus500;
   '503': ArtifactsReposForkStatus503;
 }
@@ -254763,6 +255161,43 @@ export type ArtifactsReposImportStatus422 = {
   success: false;
 }
 
+export type ArtifactsReposImportStatus429 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
 export type ArtifactsReposImportStatus500 = {
   errors: {
     /**
@@ -254911,6 +255346,13 @@ export type ArtifactsReposImportStatus504 = {
   success: false;
 }
 
+export type ArtifactsReposImportStatus429Headers = {
+  /**
+   * @description Seconds until the daily UTC quota window resets.
+   */
+  'Retry-After'?: string | undefined;
+}
+
 export type ArtifactsReposImportBody = {
   /**
    * @description Git branch name. Must match /^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/, must not contain '..', and must not end with '/' or '.'.
@@ -254948,6 +255390,7 @@ export type ArtifactsReposImportResponses = {
   '409': ArtifactsReposImportStatus409;
   '413': ArtifactsReposImportStatus413;
   '422': ArtifactsReposImportStatus422;
+  '429': ArtifactsReposImportStatus429;
   '500': ArtifactsReposImportStatus500;
   '502': ArtifactsReposImportStatus502;
   '503': ArtifactsReposImportStatus503;
@@ -256641,6 +257084,43 @@ export type ArtifactsTokensCreateStatus409 = {
   success: false;
 }
 
+export type ArtifactsTokensCreateStatus429 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
 export type ArtifactsTokensCreateStatus500 = {
   errors: {
     /**
@@ -256678,6 +257158,13 @@ export type ArtifactsTokensCreateStatus500 = {
   success: false;
 }
 
+export type ArtifactsTokensCreateStatus429Headers = {
+  /**
+   * @description Seconds until the daily UTC quota window resets.
+   */
+  'Retry-After'?: string | undefined;
+}
+
 export const artifactsTokensCreateRequestScopeEnum = {
   read: 'read',
   write: 'write',
@@ -256712,6 +257199,7 @@ export type ArtifactsTokensCreateResponses = {
   '403': ArtifactsTokensCreateStatus403;
   '404': ArtifactsTokensCreateStatus404;
   '409': ArtifactsTokensCreateStatus409;
+  '429': ArtifactsTokensCreateStatus429;
   '500': ArtifactsTokensCreateStatus500;
 }
 
@@ -376363,6 +376851,16 @@ export type TagsGetStatus400 = ResourceTaggingApiResponseCommonFailure
 
 export type TagsGetStatus500 = ResourceTaggingApiResponseCommonFailure
 
+export type TagsGetStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
+
 export type TagsGetOptions = {
   body?: never | undefined;
   path: TagsGetPath;
@@ -376404,6 +376902,16 @@ export type TagsSetStatus400 = ResourceTaggingApiResponseCommonFailure
 export type TagsSetStatus412 = ResourceTaggingApiResponseCommonFailure
 
 export type TagsSetStatus500 = ResourceTaggingApiResponseCommonFailure
+
+export type TagsSetStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
 
 /**
  * @description Request body schema for setting tags on account-level resources.
@@ -392615,7 +393123,7 @@ export type SharedQueryPostBody = {
    */
   dry?: boolean | undefined;
   /**
-   * @description Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity.
+   * @description Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).
    */
   granularity?: number | undefined;
   /**
@@ -393574,7 +394082,7 @@ export type TelemetryQueryBody = {
    */
   dry?: boolean | undefined;
   /**
-   * @description Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity.
+   * @description Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).
    */
   granularity?: number | undefined;
   /**
@@ -403542,6 +404050,18 @@ export type OrganizationsGetAccountsQuery = {
    */
   include_total?: boolean | undefined;
   /**
+   * @description When true, returns the accounts attached to the organization and to every
+   * sub-organization below it, at any depth. Use `parent_organization_id` on each
+   * account to see where it is attached. Only active sub-organizations contribute
+   * accounts: the accounts attached directly to a deleted sub-organization are omitted,
+   * even with `status=deleted`, but active sub-organizations below it are still
+   * included. Page tokens from a subtree listing (`true`) cannot be used in a direct
+   * listing (`false` or omitted), or the reverse. Does not apply to
+   * `GET /tenants/{tenant_id}/accounts`. Defaults to false.
+   * @default false
+   */
+  include_descendants?: boolean | undefined;
+  /**
    * @description An opaque token returned from the last list response that when
    * provided will retrieve the next page.
    *
@@ -404192,7 +404712,7 @@ export type MembersCreateStatus200 = {
   success: true;
 }
 
-export type MembersCreateStatus400 = OrganizationsV4ErrorResponse
+export type MembersCreateStatus400 = OrganizationsMemberCreateErrorResponse
 
 export type MembersCreateStatus500 = OrganizationsV4ErrorResponse
 
@@ -404317,7 +404837,7 @@ export type MembersBatchCreateStatus200 = {
   success: true;
 }
 
-export type MembersBatchCreateStatus400 = OrganizationsV4ErrorResponse
+export type MembersBatchCreateStatus400 = OrganizationsMemberCreateErrorResponse
 
 export type MembersBatchCreateStatus500 = OrganizationsV4ErrorResponse
 
@@ -443072,6 +443592,16 @@ export type TagsZoneGetStatus400 = ResourceTaggingApiResponseCommonFailure
 
 export type TagsZoneGetStatus500 = ResourceTaggingApiResponseCommonFailure
 
+export type TagsZoneGetStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
+
 export type TagsZoneGetOptions = {
   body?: never | undefined;
   path: TagsZoneGetPath;
@@ -443116,6 +443646,16 @@ export type TagsZoneSetStatus400 = ResourceTaggingApiResponseCommonFailure
 export type TagsZoneSetStatus412 = ResourceTaggingApiResponseCommonFailure
 
 export type TagsZoneSetStatus500 = ResourceTaggingApiResponseCommonFailure
+
+export type TagsZoneSetStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
 
 /**
  * @description Request body schema for setting tags on zone-level resources.
@@ -453881,6 +454421,16 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdTagsStatus400 = ResourceTagg
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdTagsStatus500 = ResourceTaggingApiResponseCommonFailure
 
+export type GeneratedGetAccountOrZoneAccountOrZoneIdTagsStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
+
 export type GeneratedGetAccountOrZoneAccountOrZoneIdTagsOptions = {
   body?: never | undefined;
   path: GeneratedGetAccountOrZoneAccountOrZoneIdTagsPath;
@@ -453936,6 +454486,16 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdTagsStatus400 = ResourceTagg
 export type GeneratedPutAccountOrZoneAccountOrZoneIdTagsStatus412 = ResourceTaggingApiResponseCommonFailure
 
 export type GeneratedPutAccountOrZoneAccountOrZoneIdTagsStatus500 = ResourceTaggingApiResponseCommonFailure
+
+export type GeneratedPutAccountOrZoneAccountOrZoneIdTagsStatus200Headers = {
+  /**
+   * @description Quoted entity tag for the resource's current tags, equal to the `etag`
+   * field in the result wrapped in double quotes (for example `"v1:abc123"`).
+   * Send it unchanged in `If-Match` on a later write.
+   *
+   */
+  ETag?: string | undefined;
+}
 
 /**
  * @description Request body schema for setting tags on account-level resources.
