@@ -6323,6 +6323,22 @@ export const userEventPayloadModeEnum2 = {
 export type UserEventPayloadModeEnum2Key =
 	(typeof userEventPayloadModeEnum2)[keyof typeof userEventPayloadModeEnum2];
 
+export const userEventPayloadKindEnum3 = {
+	custom: "custom",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadKindEnum3Key =
+	(typeof userEventPayloadKindEnum3)[keyof typeof userEventPayloadKindEnum3];
+
+export const userEventPayloadPreviousKindEnum = {
+	custom: "custom",
+	vercel: "vercel",
+} as const;
+
+export type UserEventPayloadPreviousKindEnumKey =
+	(typeof userEventPayloadPreviousKindEnum)[keyof typeof userEventPayloadPreviousKindEnum];
+
 export const userEventPayloadFailureModeEnum = {
 	closed: "closed",
 	open: "open",
@@ -7451,6 +7467,7 @@ export const userEventPayloadPreviousTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -7490,6 +7507,7 @@ export const userEventPayloadTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -7604,6 +7622,14 @@ export const userEventPayloadQueryTypeEnum = {
 
 export type UserEventPayloadQueryTypeEnumKey =
 	(typeof userEventPayloadQueryTypeEnum)[keyof typeof userEventPayloadQueryTypeEnum];
+
+export const userEventPayloadActivationEnum = {
+	automatic: "automatic",
+	manual: "manual",
+} as const;
+
+export type UserEventPayloadActivationEnumKey =
+	(typeof userEventPayloadActivationEnum)[keyof typeof userEventPayloadActivationEnum];
 
 export const userEventPayloadStoreTypeEnum2 = {
 	blob: "blob",
@@ -8256,6 +8282,7 @@ export const userEventTypeEnum = {
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
+	"ai-gateway-inference-hooks-option-changed": "ai-gateway-inference-hooks-option-changed",
 	"ai-gateway-inference-hooks-previous-signing-secret-retired":
 		"ai-gateway-inference-hooks-previous-signing-secret-retired",
 	"ai-gateway-inference-hooks-removed": "ai-gateway-inference-hooks-removed",
@@ -8271,6 +8298,7 @@ export const userEventTypeEnum = {
 	"ai-gateway-model-allowlist-toggled": "ai-gateway-model-allowlist-toggled",
 	"ai-gateway-model-catalog-alert-settings-updated":
 		"ai-gateway-model-catalog-alert-settings-updated",
+	"ai-gateway-policy-override-updated": "ai-gateway-policy-override-updated",
 	"ai-gateway-private-model-created": "ai-gateway-private-model-created",
 	"ai-gateway-private-model-deleted": "ai-gateway-private-model-deleted",
 	"ai-gateway-private-model-updated": "ai-gateway-private-model-updated",
@@ -8567,6 +8595,12 @@ export const userEventTypeEnum = {
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
 	"integration-resource-token-minted": "integration-resource-token-minted",
+	"integration-resource-token-rotation-policy-updated":
+		"integration-resource-token-rotation-policy-updated",
+	"integration-resource-token-signing-key-activated":
+		"integration-resource-token-signing-key-activated",
+	"integration-resource-token-signing-key-rotated":
+		"integration-resource-token-signing-key-rotated",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -10557,6 +10591,7 @@ export type UserEvent = {
 									gitHashtagVercel?: UserEventPayloadJobGitHashtagVercelEnum7Key[] | undefined;
 									headInfo: {
 										owner: string;
+										ownerId?: string | undefined;
 										ref: string;
 										repo: string;
 										repoId: string;
@@ -10615,6 +10650,41 @@ export type UserEvent = {
 									skippedJobPairs?: string[][] | undefined;
 									target?: (string | null) | undefined;
 									type: "entire-push";
+							  }
+							| {
+									createdAt?: number | undefined;
+									customEnvId?: unknown | undefined;
+									eventful?: (false | true) | undefined;
+									gitComments?:
+										| {
+												onCommit: false | true;
+												onPullRequest: false | true;
+										  }
+										| undefined;
+									headInfo: {
+										owner: string;
+										ownerId: string;
+										ref: string;
+										repo: string;
+										repoId: string;
+										sha: string;
+									};
+									/**
+									 * @description Entire plugin installation id (`ins_…`) used to resolve the credential.
+									 */
+									installationId: string;
+									linkedProjectId?: string | undefined;
+									owner: string;
+									/**
+									 * @description Entire project id that owns the installation.
+									 */
+									ownerId: string;
+									prId: number;
+									projectId: unknown;
+									provider: "entire";
+									repo: string;
+									repoId: string;
+									type: "entire-now-comment";
 							  };
 				  }
 				| {
@@ -12841,6 +12911,7 @@ export type UserEvent = {
 															| "AiGatewayTranscriptsViewer"
 															| "AiGatewayUser"
 															| "ConnectorManager"
+															| "ConnectorProjectDeveloper"
 															| "CreateProject"
 															| "EnvVariableManager"
 															| "EnvironmentManager"
@@ -12894,6 +12965,7 @@ export type UserEvent = {
 															| "AiGatewayTranscriptsViewer"
 															| "AiGatewayUser"
 															| "ConnectorManager"
+															| "ConnectorProjectDeveloper"
 															| "CreateProject"
 															| "EnvVariableManager"
 															| "EnvironmentManager"
@@ -13577,6 +13649,13 @@ export type UserEvent = {
 						mode: UserEventPayloadModeEnum2Key;
 				  }
 				| {
+						kind: UserEventPayloadKindEnum3Key;
+						/**
+						 * @description `null` when there was no config before: a set-up, not a switch.
+						 */
+						previousKind: UserEventPayloadPreviousKindEnumKey | null;
+				  }
+				| {
 						endpointOrigin: string;
 				  }
 				| {
@@ -13597,6 +13676,15 @@ export type UserEvent = {
 				| {
 						added: string[];
 						removed: string[];
+				  }
+				| {
+						actorName?: string | undefined;
+						/**
+						 * @description Set on AI Gateway console changes, whose principal is the system.
+						 */
+						actorType?: "admin" | undefined;
+						locked: string[];
+						unlocked: string[];
 				  }
 				| {
 						privateModel: {
@@ -15202,6 +15290,31 @@ export type UserEvent = {
 						readonly: false | true;
 						resourceId: string;
 						rolledBack: false | true;
+				  }
+				| {
+						activation: UserEventPayloadActivationEnumKey;
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						revokePreviousAfterHours?: number | undefined;
+				  }
+				| {
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						keyId: string;
+						revokePreviousAfterHours: number;
+				  }
+				| {
+						integrationId: string;
+						integrationName: string;
+						integrationSlug: string;
+						rotationPolicy: {
+							activationDelayHours: number;
+							intervalHours: number;
+							revokePreviousAfterHours: number;
+							startAt?: string | undefined;
+						} | null;
 				  }
 				| {
 						integrationId: string;
@@ -17013,6 +17126,7 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
+	"ai-gateway-inference-hooks-option-changed": "ai-gateway-inference-hooks-option-changed",
 	"ai-gateway-inference-hooks-previous-signing-secret-retired":
 		"ai-gateway-inference-hooks-previous-signing-secret-retired",
 	"ai-gateway-inference-hooks-removed": "ai-gateway-inference-hooks-removed",
@@ -17028,6 +17142,7 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-model-allowlist-toggled": "ai-gateway-model-allowlist-toggled",
 	"ai-gateway-model-catalog-alert-settings-updated":
 		"ai-gateway-model-catalog-alert-settings-updated",
+	"ai-gateway-policy-override-updated": "ai-gateway-policy-override-updated",
 	"ai-gateway-private-model-created": "ai-gateway-private-model-created",
 	"ai-gateway-private-model-deleted": "ai-gateway-private-model-deleted",
 	"ai-gateway-private-model-updated": "ai-gateway-private-model-updated",
@@ -17324,6 +17439,12 @@ export const listEventTypeNameEnum = {
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
 	"integration-resource-token-minted": "integration-resource-token-minted",
+	"integration-resource-token-rotation-policy-updated":
+		"integration-resource-token-rotation-policy-updated",
+	"integration-resource-token-signing-key-activated":
+		"integration-resource-token-signing-key-activated",
+	"integration-resource-token-signing-key-rotated":
+		"integration-resource-token-signing-key-rotated",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -17917,6 +18038,7 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
+	"ai-gateway-inference-hooks-option-changed": "ai-gateway-inference-hooks-option-changed",
 	"ai-gateway-inference-hooks-previous-signing-secret-retired":
 		"ai-gateway-inference-hooks-previous-signing-secret-retired",
 	"ai-gateway-inference-hooks-removed": "ai-gateway-inference-hooks-removed",
@@ -17932,6 +18054,7 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-model-allowlist-toggled": "ai-gateway-model-allowlist-toggled",
 	"ai-gateway-model-catalog-alert-settings-updated":
 		"ai-gateway-model-catalog-alert-settings-updated",
+	"ai-gateway-policy-override-updated": "ai-gateway-policy-override-updated",
 	"ai-gateway-private-model-created": "ai-gateway-private-model-created",
 	"ai-gateway-private-model-deleted": "ai-gateway-private-model-deleted",
 	"ai-gateway-private-model-updated": "ai-gateway-private-model-updated",
@@ -18228,6 +18351,12 @@ export const listEventTypeReplacedByEnum = {
 	"integration-resource-redis-command-executed": "integration-resource-redis-command-executed",
 	"integration-resource-sql-query-executed": "integration-resource-sql-query-executed",
 	"integration-resource-token-minted": "integration-resource-token-minted",
+	"integration-resource-token-rotation-policy-updated":
+		"integration-resource-token-rotation-policy-updated",
+	"integration-resource-token-signing-key-activated":
+		"integration-resource-token-signing-key-activated",
+	"integration-resource-token-signing-key-rotated":
+		"integration-resource-token-signing-key-rotated",
 	"integration-scope-changed": "integration-scope-changed",
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
@@ -19485,6 +19614,14 @@ export const organizationTeamListItemDsyncModeEnum = {
 export type OrganizationTeamListItemDsyncModeEnumKey =
 	(typeof organizationTeamListItemDsyncModeEnum)[keyof typeof organizationTeamListItemDsyncModeEnum];
 
+export const organizationTeamListItemSamlDirectorySyncStateEnum = {
+	ACTIVE: "ACTIVE",
+	SETUP: "SETUP",
+} as const;
+
+export type OrganizationTeamListItemSamlDirectorySyncStateEnumKey =
+	(typeof organizationTeamListItemSamlDirectorySyncStateEnum)[keyof typeof organizationTeamListItemSamlDirectorySyncStateEnum];
+
 export const organizationTeamListItemSsoModeEnum = {
 	organization: "organization",
 	team: "team",
@@ -19525,6 +19662,55 @@ export type OrganizationTeamListItem = {
 	 * @description The ID of the organization the team belongs to.
 	 */
 	organizationId: string;
+	/**
+	 * @description Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known.
+	 */
+	requiresAuthentication?: (false | true) | undefined;
+	/**
+	 * @description The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`.
+	 */
+	saml?:
+		| {
+				/**
+				 * @description The team's own Single Sign-On connection, if it has one.
+				 */
+				connection?:
+					| {
+							/**
+							 * @description Current state of the connection, for example `active`.
+							 */
+							state: string;
+							/**
+							 * @description The Identity Provider type, for example `OktaSAML`.
+							 */
+							type: string;
+					  }
+					| undefined;
+				/**
+				 * @description The team's own Directory Sync directory, if it has one.
+				 */
+				directory?:
+					| {
+							/**
+							 * @description Current state of the directory, for example `active`.
+							 */
+							state: string;
+							/**
+							 * @description Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+							 */
+							syncState?: OrganizationTeamListItemSamlDirectorySyncStateEnumKey | undefined;
+							/**
+							 * @description The directory provider type, for example `okta scim v2.0`.
+							 */
+							type: string;
+					  }
+					| undefined;
+				/**
+				 * @description Whether the team's own configuration requires members to sign in with SAML.
+				 */
+				enforced: false | true;
+		  }
+		| undefined;
 	/**
 	 * @description The Team's slug, unique across Vercel.
 	 */
@@ -19727,6 +19913,22 @@ export type NamedSandbox = {
 	 * @example 1750344501629
 	 */
 	createdAt: number;
+	/**
+	 * @description The Vercel managed credentials the sandbox has configured. Absent when it has none.
+	 * @example {"npm":true}
+	 */
+	credentials?:
+		| {
+				/**
+				 * @description The sandbox can call AI Gateway models.
+				 */
+				aiGateway?: true | undefined;
+				/**
+				 * @description The sandbox can install the team's private npm packages.
+				 */
+				npm?: true | undefined;
+		  }
+		| undefined;
 	/**
 	 * @description Current session ID the sandbox is pointing to.
 	 */
@@ -20379,6 +20581,7 @@ export const invitedTeamMemberTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -20480,6 +20683,7 @@ export const teamDefaultRolesTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -20671,6 +20875,7 @@ export const teamMembershipTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -21322,6 +21527,7 @@ export type Team = {
 													| "AiGatewayTranscriptsViewer"
 													| "AiGatewayUser"
 													| "ConnectorManager"
+													| "ConnectorProjectDeveloper"
 													| "CreateProject"
 													| "EnvVariableManager"
 													| "EnvironmentManager"
@@ -21486,6 +21692,7 @@ export const teamLimitedMembershipTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -23812,6 +24019,7 @@ export const readAccessGroupStatus200TeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -35224,6 +35432,8 @@ export type DeleteConnectorProjectConnectionStatus500 = ConnectError;
 
 export type DeleteConnectorProjectConnectionStatus501 = unknown;
 
+export type DeleteConnectorProjectConnectionStatus503 = unknown;
+
 export type DeleteConnectorProjectConnectionStatus504 = unknown;
 
 export type DeleteConnectorProjectConnectionOptions = {
@@ -35244,6 +35454,7 @@ export type DeleteConnectorProjectConnectionResponses = {
 	"422": DeleteConnectorProjectConnectionStatus422;
 	"500": DeleteConnectorProjectConnectionStatus500;
 	"501": DeleteConnectorProjectConnectionStatus501;
+	"503": DeleteConnectorProjectConnectionStatus503;
 	"504": DeleteConnectorProjectConnectionStatus504;
 };
 
@@ -38350,75 +38561,6 @@ export type GetDeploymentStatus200 =
 								| undefined;
 							architecture?: ArchitectureEnumKey | undefined;
 							excludeFiles?: string | undefined;
-							/**
-							 * @description Deprecated alias of `triggers`.
-							 */
-							experimentalTriggers?:
-								| (
-										| {
-												/**
-												 * @description Name of the consumer group for this trigger (REQUIRED)
-												 */
-												consumer: string;
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
-												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
-												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
-												topic: string;
-												/**
-												 * @description Event type - must be "queue/v1beta" (REQUIRED)
-												 */
-												type: "queue/v1beta";
-										  }
-										| {
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
-												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
-												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
-												topic: string;
-												/**
-												 * @description Event type - must be "queue/v2beta" (REQUIRED)
-												 */
-												type: "queue/v2beta";
-										  }
-										| {
-												/**
-												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-												 */
-												type: "schedule/v1beta";
-										  }
-								  )[]
-								| undefined;
 							functionFailoverRegions?: string[] | undefined;
 							includeFiles?: string | undefined;
 							/**
@@ -38495,6 +38637,33 @@ export type GetDeploymentStatus200 =
 												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 												 */
 												type: "schedule/v1beta";
+										  }
+								  )[]
+								| undefined;
+							experimentalTriggers?:
+								| (
+										| {
+												consumer: string;
+												initialDelaySeconds?: number | undefined;
+												maxConcurrency?: number | undefined;
+												maxDeliveries?: number | undefined;
+												retryAfterSeconds?: number | undefined;
+												topic: string;
+												type: "queue/v1beta";
+										  }
+										| {
+												initialDelaySeconds?: number | undefined;
+												maxConcurrency?: number | undefined;
+												maxDeliveries?: number | undefined;
+												retryAfterSeconds?: number | undefined;
+												topic: string;
+												type: "queue/v2beta";
+										  }
+										| {
+												type: "schedule/v1beta";
+										  }
+										| {
+												type: "queue/v1";
 										  }
 								  )[]
 								| undefined;
@@ -42891,75 +43060,6 @@ export type CreateDeploymentStatus200 =
 								| undefined;
 							architecture?: ArchitectureEnum5Key | undefined;
 							excludeFiles?: string | undefined;
-							/**
-							 * @description Deprecated alias of `triggers`.
-							 */
-							experimentalTriggers?:
-								| (
-										| {
-												/**
-												 * @description Name of the consumer group for this trigger (REQUIRED)
-												 */
-												consumer: string;
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
-												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
-												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
-												topic: string;
-												/**
-												 * @description Event type - must be "queue/v1beta" (REQUIRED)
-												 */
-												type: "queue/v1beta";
-										  }
-										| {
-												/**
-												 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-												 */
-												initialDelaySeconds?: number | undefined;
-												/**
-												 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxConcurrency?: number | undefined;
-												/**
-												 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-												 */
-												maxDeliveries?: number | undefined;
-												/**
-												 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-												 */
-												retryAfterSeconds?: number | undefined;
-												/**
-												 * @description Name of the queue topic to consume from (REQUIRED)
-												 */
-												topic: string;
-												/**
-												 * @description Event type - must be "queue/v2beta" (REQUIRED)
-												 */
-												type: "queue/v2beta";
-										  }
-										| {
-												/**
-												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-												 */
-												type: "schedule/v1beta";
-										  }
-								  )[]
-								| undefined;
 							functionFailoverRegions?: string[] | undefined;
 							includeFiles?: string | undefined;
 							/**
@@ -43036,6 +43136,33 @@ export type CreateDeploymentStatus200 =
 												 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 												 */
 												type: "schedule/v1beta";
+										  }
+								  )[]
+								| undefined;
+							experimentalTriggers?:
+								| (
+										| {
+												consumer: string;
+												initialDelaySeconds?: number | undefined;
+												maxConcurrency?: number | undefined;
+												maxDeliveries?: number | undefined;
+												retryAfterSeconds?: number | undefined;
+												topic: string;
+												type: "queue/v1beta";
+										  }
+										| {
+												initialDelaySeconds?: number | undefined;
+												maxConcurrency?: number | undefined;
+												maxDeliveries?: number | undefined;
+												retryAfterSeconds?: number | undefined;
+												topic: string;
+												type: "queue/v2beta";
+										  }
+										| {
+												type: "schedule/v1beta";
+										  }
+										| {
+												type: "queue/v1";
 										  }
 								  )[]
 								| undefined;
@@ -47255,75 +47382,6 @@ export type CancelDeploymentStatus200 = {
 						| undefined;
 					architecture?: ArchitectureEnum9Key | undefined;
 					excludeFiles?: string | undefined;
-					/**
-					 * @description Deprecated alias of `triggers`.
-					 */
-					experimentalTriggers?:
-						| (
-								| {
-										/**
-										 * @description Name of the consumer group for this trigger (REQUIRED)
-										 */
-										consumer: string;
-										/**
-										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-										 */
-										initialDelaySeconds?: number | undefined;
-										/**
-										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
-										maxConcurrency?: number | undefined;
-										/**
-										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
-										maxDeliveries?: number | undefined;
-										/**
-										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-										 */
-										retryAfterSeconds?: number | undefined;
-										/**
-										 * @description Name of the queue topic to consume from (REQUIRED)
-										 */
-										topic: string;
-										/**
-										 * @description Event type - must be "queue/v1beta" (REQUIRED)
-										 */
-										type: "queue/v1beta";
-								  }
-								| {
-										/**
-										 * @description Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-										 */
-										initialDelaySeconds?: number | undefined;
-										/**
-										 * @description Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
-										maxConcurrency?: number | undefined;
-										/**
-										 * @description Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-										 */
-										maxDeliveries?: number | undefined;
-										/**
-										 * @description Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-										 */
-										retryAfterSeconds?: number | undefined;
-										/**
-										 * @description Name of the queue topic to consume from (REQUIRED)
-										 */
-										topic: string;
-										/**
-										 * @description Event type - must be "queue/v2beta" (REQUIRED)
-										 */
-										type: "queue/v2beta";
-								  }
-								| {
-										/**
-										 * @description Event type - must be "schedule/v1beta" (REQUIRED)
-										 */
-										type: "schedule/v1beta";
-								  }
-						  )[]
-						| undefined;
 					functionFailoverRegions?: string[] | undefined;
 					includeFiles?: string | undefined;
 					/**
@@ -47400,6 +47458,33 @@ export type CancelDeploymentStatus200 = {
 										 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 										 */
 										type: "schedule/v1beta";
+								  }
+						  )[]
+						| undefined;
+					experimentalTriggers?:
+						| (
+								| {
+										consumer: string;
+										initialDelaySeconds?: number | undefined;
+										maxConcurrency?: number | undefined;
+										maxDeliveries?: number | undefined;
+										retryAfterSeconds?: number | undefined;
+										topic: string;
+										type: "queue/v1beta";
+								  }
+								| {
+										initialDelaySeconds?: number | undefined;
+										maxConcurrency?: number | undefined;
+										maxDeliveries?: number | undefined;
+										retryAfterSeconds?: number | undefined;
+										topic: string;
+										type: "queue/v2beta";
+								  }
+								| {
+										type: "schedule/v1beta";
+								  }
+								| {
+										type: "queue/v1";
 								  }
 						  )[]
 						| undefined;
@@ -61369,12 +61454,12 @@ export type UpdateSharedEnvVariableStatus404 = unknown;
 
 export type UpdateSharedEnvVariableStatus410 = unknown;
 
-export const typeEnum93 = {
+export const typeEnum96 = {
 	encrypted: "encrypted",
 	sensitive: "sensitive",
 } as const;
 
-export type TypeEnum93Key = (typeof typeEnum93)[keyof typeof typeEnum93];
+export type TypeEnum96Key = (typeof typeEnum96)[keyof typeof typeEnum96];
 
 export type UpdateSharedEnvVariableBody =
 	| {
@@ -61425,7 +61510,7 @@ export type UpdateSharedEnvVariableBody =
 					 * @description The new type of the Shared Environment Variable
 					 * @example encrypted
 					 */
-					type?: TypeEnum93Key | undefined;
+					type?: TypeEnum96Key | undefined;
 					/**
 					 * @description A comment to add context on what this Shared Environment Variable is for
 					 * @maxLength 500
@@ -62278,12 +62363,12 @@ export const cmpEnum2 = {
 
 export type CmpEnum2Key = (typeof cmpEnum2)[keyof typeof cmpEnum2];
 
-export const typeEnum102 = {
+export const typeEnum105 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum102Key = (typeof typeEnum102)[keyof typeof typeEnum102];
+export type TypeEnum105Key = (typeof typeEnum105)[keyof typeof typeEnum105];
 
 export const createFlagStatus201KindEnum = {
 	boolean: "boolean",
@@ -62397,7 +62482,7 @@ export type CreateFlagStatus201 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum102Key;
+										type: TypeEnum105Key;
 								  }
 								| {
 										flags: string;
@@ -63525,12 +63610,12 @@ export const cmpEnum4 = {
 
 export type CmpEnum4Key = (typeof cmpEnum4)[keyof typeof cmpEnum4];
 
-export const typeEnum118 = {
+export const typeEnum121 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum118Key = (typeof typeEnum118)[keyof typeof typeEnum118];
+export type TypeEnum121Key = (typeof typeEnum121)[keyof typeof typeEnum121];
 
 export const updateFlagStatus200KindEnum = {
 	boolean: "boolean",
@@ -63644,7 +63729,7 @@ export type UpdateFlagStatus200 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum118Key;
+										type: TypeEnum121Key;
 								  }
 								| {
 										flags: string;
@@ -63782,12 +63867,12 @@ export const cmpEnum3 = {
 
 export type CmpEnum3Key = (typeof cmpEnum3)[keyof typeof cmpEnum3];
 
-export const typeEnum109 = {
+export const typeEnum112 = {
 	"list/inline": "list/inline",
 	list: "list",
 } as const;
 
-export type TypeEnum109Key = (typeof typeEnum109)[keyof typeof typeEnum109];
+export type TypeEnum112Key = (typeof typeEnum112)[keyof typeof typeEnum112];
 
 export const updateFlagRequestStateEnum = {
 	active: "active",
@@ -63884,7 +63969,7 @@ export type UpdateFlagBody =
 									rhs?:
 										| (
 												| {
-														type: TypeEnum109Key;
+														type: TypeEnum112Key;
 														items: (
 															| {
 																	label?: string | undefined;
@@ -64249,12 +64334,12 @@ export const cmpEnum5 = {
 
 export type CmpEnum5Key = (typeof cmpEnum5)[keyof typeof cmpEnum5];
 
-export const typeEnum133 = {
+export const typeEnum136 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum133Key = (typeof typeEnum133)[keyof typeof typeEnum133];
+export type TypeEnum136Key = (typeof typeEnum136)[keyof typeof typeEnum136];
 
 export const listFlagVersionsStatus200VersionsDataStateEnum = {
 	active: "active",
@@ -64366,7 +64451,7 @@ export type ListFlagVersionsStatus200 = {
 															value: string;
 													  }
 												)[];
-												type: TypeEnum133Key;
+												type: TypeEnum136Key;
 										  }
 										| {
 												flags: string;
@@ -75660,13 +75745,13 @@ export const getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTyp
 export type GetMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum155 = {
+export const typeEnum158 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum155Key = (typeof typeEnum155)[keyof typeof typeEnum155];
+export type TypeEnum158Key = (typeof typeEnum158)[keyof typeof typeEnum158];
 
 export const checksConclusionEnum = {
 	canceled: "canceled",
@@ -78561,7 +78646,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 									/**
 									 * @description The type of matching to perform
 									 */
-									type: TypeEnum155Key;
+									type: TypeEnum158Key;
 							  }
 							| undefined;
 						buildingAt?: number | undefined;
@@ -79817,6 +79902,10 @@ export type ListOrganizationTeamsQuery = {
 	 * @description When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency.
 	 */
 	includeMemberCount?: boolean | undefined;
+	/**
+	 * @description When true, includes the requesting OrgAdmin's authentication status for each child team where it can be determined.
+	 */
+	includeAuthenticationStatus?: boolean | undefined;
 };
 
 export type ListOrganizationTeamsStatus200 = {
@@ -84253,13 +84342,13 @@ export const getProjectsStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum157 = {
+export const typeEnum160 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum157Key = (typeof typeEnum157)[keyof typeof typeEnum157];
+export type TypeEnum160Key = (typeof typeEnum160)[keyof typeof typeEnum160];
 
 export const checksConclusionEnum2 = {
 	canceled: "canceled",
@@ -84898,13 +84987,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum159 = {
+export const typeEnum162 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum159Key = (typeof typeEnum159)[keyof typeof typeEnum159];
+export type TypeEnum162Key = (typeof typeEnum162)[keyof typeof typeEnum162];
 
 export const checksConclusionEnum3 = {
 	canceled: "canceled",
@@ -85794,13 +85883,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2 = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2Key =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2];
 
-export const typeEnum161 = {
+export const typeEnum164 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum161Key = (typeof typeEnum161)[keyof typeof typeEnum161];
+export type TypeEnum164Key = (typeof typeEnum164)[keyof typeof typeEnum164];
 
 export const checksConclusionEnum4 = {
 	canceled: "canceled",
@@ -87096,7 +87185,7 @@ export type GetProjectsStatus200 =
 												/**
 												 * @description The type of matching to perform
 												 */
-												type: TypeEnum157Key;
+												type: TypeEnum160Key;
 										  }
 										| undefined;
 									buildingAt?: number | undefined;
@@ -88489,7 +88578,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum159Key;
+													type: TypeEnum162Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -91585,7 +91674,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum161Key;
+													type: TypeEnum164Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -92811,13 +92900,13 @@ export const createProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type CreateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof createProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof createProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum163 = {
+export const typeEnum166 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum163Key = (typeof typeEnum163)[keyof typeof typeEnum163];
+export type TypeEnum166Key = (typeof typeEnum166)[keyof typeof typeEnum166];
 
 export const checksConclusionEnum5 = {
 	canceled: "canceled",
@@ -95799,7 +95888,7 @@ export type CreateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum163Key;
+								type: TypeEnum166Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -97572,13 +97661,13 @@ export const getProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum165 = {
+export const typeEnum168 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum165Key = (typeof typeEnum165)[keyof typeof typeEnum165];
+export type TypeEnum168Key = (typeof typeEnum168)[keyof typeof typeEnum168];
 
 export const checksConclusionEnum6 = {
 	canceled: "canceled",
@@ -100571,7 +100660,7 @@ export type GetProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum165Key;
+								type: TypeEnum168Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -101685,13 +101774,13 @@ export const updateProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum167 = {
+export const typeEnum170 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum167Key = (typeof typeEnum167)[keyof typeof typeEnum167];
+export type TypeEnum170Key = (typeof typeEnum170)[keyof typeof typeEnum170];
 
 export const checksConclusionEnum7 = {
 	canceled: "canceled",
@@ -104671,7 +104760,7 @@ export type UpdateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum167Key;
+								type: TypeEnum170Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -106768,13 +106857,13 @@ export const uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type UploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum169 = {
+export const typeEnum172 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum169Key = (typeof typeEnum169)[keyof typeof typeEnum169];
+export type TypeEnum172Key = (typeof typeEnum172)[keyof typeof typeEnum172];
 
 export const checksConclusionEnum8 = {
 	canceled: "canceled",
@@ -109771,7 +109860,7 @@ export type UploadProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum169Key;
+								type: TypeEnum172Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -110904,13 +110993,13 @@ export const deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type DeleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum171 = {
+export const typeEnum174 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum171Key = (typeof typeEnum171)[keyof typeof typeEnum171];
+export type TypeEnum174Key = (typeof typeEnum174)[keyof typeof typeEnum174];
 
 export const checksConclusionEnum9 = {
 	canceled: "canceled",
@@ -113907,7 +113996,7 @@ export type DeleteProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum171Key;
+								type: TypeEnum174Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -121853,13 +121942,13 @@ export const updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum173 = {
+export const typeEnum176 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum173Key = (typeof typeEnum173)[keyof typeof typeEnum173];
+export type TypeEnum176Key = (typeof typeEnum176)[keyof typeof typeEnum176];
 
 export const checksConclusionEnum10 = {
 	canceled: "canceled",
@@ -124856,7 +124945,7 @@ export type UpdateMicrofrontendsStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum173Key;
+								type: TypeEnum176Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -126101,6 +126190,21 @@ export type CreateSandboxesV2Body =
 								snapshotId: string;
 						  }
 				  )
+				| undefined;
+			/**
+			 * @description Managed credentials to provision for the sandbox.
+			 */
+			credentials?:
+				| {
+						/**
+						 * @description The sandbox can install the team's private npm packages.
+						 */
+						npm?: unknown | undefined;
+						/**
+						 * @description The sandbox can call AI Gateway models.
+						 */
+						aiGateway?: unknown | undefined;
+				  }
 				| undefined;
 			/**
 			 * @description The target project slug or ID in which the sandbox will be assigned to.
@@ -127932,6 +128036,8 @@ export type DeleteSandboxStatus422 = unknown;
 
 export type DeleteSandboxStatus429 = unknown;
 
+export type DeleteSandboxStatus504 = unknown;
+
 export type DeleteSandboxOptions = {
 	body?: never | undefined;
 	path: DeleteSandboxPath;
@@ -127948,6 +128054,7 @@ export type DeleteSandboxResponses = {
 	"410": DeleteSandboxStatus410;
 	"422": DeleteSandboxStatus422;
 	"429": DeleteSandboxStatus429;
+	"504": DeleteSandboxStatus504;
 };
 
 /**
@@ -130481,6 +130588,21 @@ export type CreateSandboxesV3Body =
 				  )
 				| undefined;
 			/**
+			 * @description Managed credentials to provision for the sandbox.
+			 */
+			credentials?:
+				| {
+						/**
+						 * @description The sandbox can install the team's private npm packages.
+						 */
+						npm?: unknown | undefined;
+						/**
+						 * @description The sandbox can call AI Gateway models.
+						 */
+						aiGateway?: unknown | undefined;
+				  }
+				| undefined;
+			/**
 			 * @description The target project slug or ID in which the sandbox will be assigned to.
 			 * @example prj_abc123
 			 */
@@ -131849,6 +131971,21 @@ export type CreateSandboxesV4Body =
 								snapshotId: string;
 						  }
 				  )
+				| undefined;
+			/**
+			 * @description Managed credentials to provision for the sandbox.
+			 */
+			credentials?:
+				| {
+						/**
+						 * @description The sandbox can install the team's private npm packages.
+						 */
+						npm?: unknown | undefined;
+						/**
+						 * @description The sandbox can call AI Gateway models.
+						 */
+						aiGateway?: unknown | undefined;
+				  }
 				| undefined;
 			/**
 			 * @description The target project slug or ID in which the sandbox will be assigned to.
@@ -142034,6 +142171,7 @@ export const getTeamMembersStatus200EmailInviteCodesTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -142830,6 +142968,7 @@ export const updateTeamMemberRequestTeamPermissionsEnum = {
 	AiGatewayTranscriptsViewer: "AiGatewayTranscriptsViewer",
 	AiGatewayUser: "AiGatewayUser",
 	ConnectorManager: "ConnectorManager",
+	ConnectorProjectDeveloper: "ConnectorProjectDeveloper",
 	CreateProject: "CreateProject",
 	EnvVariableManager: "EnvVariableManager",
 	EnvironmentManager: "EnvironmentManager",
@@ -150554,7 +150693,6 @@ export const createWebhookRequestEventsEnum = {
 	"ai-gateway.budget.updated": "ai-gateway.budget.updated",
 	"alerts.triggered": "alerts.triggered",
 	"botid.anomaly": "botid.anomaly",
-	"budget.reached": "budget.reached",
 	"comment.created": "comment.created",
 	"comment.deleted": "comment.deleted",
 	"comment.mentioned": "comment.mentioned",
