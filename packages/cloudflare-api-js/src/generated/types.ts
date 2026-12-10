@@ -1827,7 +1827,19 @@ export type AbuseReportsAbuseReport = {
   urls?: string[] | undefined;
 }
 
+export const abuseReportsAppealType = {
+  counter_notice: 'counter_notice',
+  content_removed: 'content_removed',
+  misclassified: 'misclassified',
+} as const;
+
+export type AbuseReportsAppealTypeKey = (typeof abuseReportsAppealType)[keyof typeof abuseReportsAppealType]
+
 export type AbuseReportsAppealEligibility = {
+  /**
+   * @description Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type.
+   */
+  allowed_types: AbuseReportsAppealTypeKey[];
   /**
    * @description Number of appeals submitted against the report so far.
    */
@@ -1867,14 +1879,6 @@ export const abuseReportsAppealReason = {
 } as const;
 
 export type AbuseReportsAppealReasonKey = (typeof abuseReportsAppealReason)[keyof typeof abuseReportsAppealReason]
-
-export const abuseReportsAppealType = {
-  counter_notice: 'counter_notice',
-  content_removed: 'content_removed',
-  misclassified: 'misclassified',
-} as const;
-
-export type AbuseReportsAppealTypeKey = (typeof abuseReportsAppealType)[keyof typeof abuseReportsAppealType]
 
 /**
  * @description The Abuse Reports API returns this HTTP 401 authorization error after credentials pass authentication but fail the required Trust and Safety permission check or, for report submission, the account entitlement check. Submission entitlement failures return "Not entitled to use feature: Abuse Report API". Enterprise accounts have the entitlement by default; other accounts must request access.
@@ -2404,7 +2408,7 @@ export type AbuseReportsMitigationAppeal = {
 }
 
 /**
- * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports.
+ * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on DMCA and Trademark reports, or on a report that was a DMCA report, and "counter_notice" is accepted only on DMCA and Trademark reports. `allowed_types` on the eligibility response lists the types the report accepts.
  */
 export type AbuseReportsMitigationAppealRequest = ({
   /**
@@ -8185,7 +8189,7 @@ export const accessServiceTokenInactivityActionEnum = {
 export type AccessServiceTokenInactivityActionEnumKey = (typeof accessServiceTokenInactivityActionEnum)[keyof typeof accessServiceTokenInactivityActionEnum]
 
 /**
- * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+ * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
  */
 export type AccessServiceTokenInactivity = {
   /**
@@ -8300,7 +8304,7 @@ export type AccessOrganizations = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -9852,34 +9856,15 @@ export type AccessResponseCollection = AccessApiResponseCollection & {
   result?: (AccessAzureAD | AccessCentrify | AccessFacebook | AccessGithub | AccessGoogle | AccessGoogleApps | AccessLinkedin | AccessOidc | AccessDuo | AccessOkta | AccessOnelogin | AccessPingone | AccessSaml | AccessYandex | AccessOnetimepin | AccessCloudflare | AccessPasskeys)[] | undefined;
 }
 
-export type AccessReusablePolicyResp = AccessPolicyResp & {
-  /**
-   * @description Identifier.
-   * @maxLength 32
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  account_id?: AccessIdentifier | undefined;
-  /**
-   * @description Number of access applications currently using this policy.
-   * @example 2
-   */
-  app_count?: AccessAppCount | undefined;
-  reusable?: true | undefined;
-}
-
 export type AccessResponseCollection10 = AccessApiResponseCollection & {
-  result?: AccessReusablePolicyResp[] | undefined;
-}
-
-export type AccessResponseCollection11 = AccessApiResponseCollection & {
   result?: AccessCustomPageWithoutHtml[] | undefined;
 }
 
-export type AccessResponseCollection12 = AccessApiResponseCommon & {
+export type AccessResponseCollection11 = AccessApiResponseCommon & {
   result?: AccessAccessRequests[] | undefined;
 }
 
-export type AccessResponseCollection13 = AccessApiResponseCollection & {
+export type AccessResponseCollection12 = AccessApiResponseCollection & {
   result?: AccessJitRequestLog[] | undefined;
 }
 
@@ -9920,11 +9905,11 @@ export type AccessSeats = {
   updated_at?: AccessTimestamp | undefined;
 }
 
-export type AccessResponseCollection14 = AccessApiResponseCollection & {
+export type AccessResponseCollection13 = AccessApiResponseCollection & {
   result?: AccessSeats[] | undefined;
 }
 
-export type AccessResponseCollection15 = AccessApiResponseCollection & {
+export type AccessResponseCollection14 = AccessApiResponseCollection & {
   result?: AccessBookmarks[] | undefined;
 }
 
@@ -9946,27 +9931,23 @@ export type AccessTag = {
   updated_at?: AccessUpdatedAt | undefined;
 }
 
-export type AccessResponseCollection16 = AccessApiResponseCollection & {
+export type AccessResponseCollection15 = AccessApiResponseCollection & {
   result?: AccessTag[] | undefined;
 }
 
-export type AccessResponseCollection17 = AccessApiResponseCollection & {
+export type AccessResponseCollection16 = AccessApiResponseCollection & {
   /**
    * @example [{"aaguid":"2fc0579f-8113-47ea-b116-bb5a8db9202a","name":"YubiKey 5 NFC"},{"aaguid":"fcb1bcb4-f370-078c-6993-bc24d0ae3fbe","name":"Ledger Nano X FIDO2 Authenticator"}]
    */
   result?: AccessAuthenticatorDeviceAaguid[] | undefined;
 }
 
-export type AccessResponseCollection18 = AccessApiResponseCollection & {
+export type AccessResponseCollection17 = AccessApiResponseCollection & {
   result?: (AccessAzureAD2 | AccessCentrify2 | AccessFacebook2 | AccessGithub2 | AccessGoogle2 | AccessGoogleApps2 | AccessLinkedin2 | AccessOidc2 | AccessDuo2 | AccessOkta2 | AccessOnelogin2 | AccessPingone2 | AccessSaml2 | AccessYandex2 | AccessOnetimepin2 | AccessCloudflare2)[] | undefined;
 }
 
-export type AccessResponseCollection19 = AccessApiResponseCollection & {
+export type AccessResponseCollection18 = AccessApiResponseCollection & {
   result?: AccessGroups3[] | undefined;
-}
-
-export type AccessResponseCollection2 = AccessApiResponseCollection & {
-  result?: AccessGroups2[] | undefined;
 }
 
 export type AccessServiceTokens2 = {
@@ -10041,23 +10022,27 @@ export type AccessServiceTokens2 = {
   updated_at?: AccessTimestamp | undefined;
 }
 
-export type AccessResponseCollection20 = AccessApiResponseCollection & {
+export type AccessResponseCollection19 = AccessApiResponseCollection & {
   result?: AccessServiceTokens2[] | undefined;
 }
 
-export type AccessResponseCollection21 = AccessApiResponseCollection & {
+export type AccessResponseCollection2 = AccessApiResponseCollection & {
+  result?: AccessGroups2[] | undefined;
+}
+
+export type AccessResponseCollection20 = AccessApiResponseCollection & {
   result?: AccessCa2[] | undefined;
 }
 
-export type AccessResponseCollection22 = AccessApiResponseCollection & {
+export type AccessResponseCollection21 = AccessApiResponseCollection & {
   result?: AccessCertificates3[] | undefined;
 }
 
-export type AccessResponseCollection23 = AccessApiResponseCollection & {
+export type AccessResponseCollection22 = AccessApiResponseCollection & {
   result?: AccessApps[] | undefined;
 }
 
-export type AccessResponseCollection24 = AccessApiResponseCollection & {
+export type AccessResponseCollection23 = AccessApiResponseCollection & {
   result?: AccessPolicies[] | undefined;
 }
 
@@ -10134,7 +10119,7 @@ export type AccessUsers2 = {
   updated_at?: AccessTimestamp | undefined;
 }
 
-export type AccessResponseCollection25 = AccessApiResponseCollection & {
+export type AccessResponseCollection24 = AccessApiResponseCollection & {
   result_info?: {
     /**
      * @example 1
@@ -10259,15 +10244,30 @@ export type AccessResponseCollection6 = AccessApiResponseCollection & {
 }
 
 export type AccessResponseCollection7 = AccessApiResponseCollection & {
-  result?: AccessCertificates2[] | undefined;
-}
-
-export type AccessResponseCollection8 = AccessApiResponseCollection & {
   result?: AccessAppResponse[] | undefined;
 }
 
-export type AccessResponseCollection9 = AccessApiResponseCollection & {
+export type AccessResponseCollection8 = AccessApiResponseCollection & {
   result?: AccessAppPolicyResult[] | undefined;
+}
+
+export type AccessReusablePolicyResp = AccessPolicyResp & {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  account_id?: AccessIdentifier | undefined;
+  /**
+   * @description Number of access applications currently using this policy.
+   * @example 2
+   */
+  app_count?: AccessAppCount | undefined;
+  reusable?: true | undefined;
+}
+
+export type AccessResponseCollection9 = AccessApiResponseCollection & {
+  result?: AccessReusablePolicyResp[] | undefined;
 }
 
 export type AccessSettings = {
@@ -66907,6 +66907,22 @@ export type MonetizationMonetizationZoneEligibilityCheckResponse = MonetizationA
   };
 }
 
+export type MonetizationWalletsActivationInput = {
+  /**
+   * @description Confirms acceptance of the wallets terms of service.
+   */
+  accepted_terms_of_service: true;
+}
+
+export type MonetizationWalletsActivationResponse = MonetizationApiResponseCommon & {
+  result: {
+    /**
+     * @description Wallets are enabled for the account.
+     */
+    enabled: true;
+  };
+}
+
 /**
  * @description The unique ID of the zone.
  * @pattern ^[0-9a-f]{32}$
@@ -69975,6 +69991,10 @@ export type OneSetupFlowStep = {
    */
   is_used_in_update: boolean;
   /**
+   * @description Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product).
+   */
+  is_used_in_use_case_update: boolean;
+  /**
    * @description Component parameters (for component type).
    */
   parameters?: ({
@@ -70020,7 +70040,7 @@ export type OneSetupFlow = {
    */
   name: string;
   /**
-   * @description Ordered list of setup steps. Each step/field is flagged `is_used_in_create`/`is_used_in_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both.
+   * @description Ordered list of setup steps. Each step is flagged `is_used_in_create`/`is_used_in_update`/`is_used_in_use_case_update` for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags.
    */
   steps: OneSetupFlowStep[];
   /**
@@ -87783,6 +87803,42 @@ export type RulesetsRuleSchema = {
   readonly version: string;
 }
 
+export type RulesetsResponseHeader = ({
+  /**
+   * @description The literal value of the response header.
+   * @minLength 1
+   * @maxLength 4096
+   * @example request-blocked
+   */
+  value: string;
+} | {
+  /**
+   * @description An expression that returns a string to use as the response header value.
+   * @minLength 1
+   */
+  expression: string;
+}) & {
+  /**
+   * @description An expression that returns a string to use as the response header value.
+   * @minLength 1
+   */
+  expression?: string | undefined;
+  /**
+   * @description The name of the response header.
+   * @minLength 1
+   * @maxLength 128
+   * @example X-Error-Id
+   */
+  name: string;
+  /**
+   * @description The literal value of the response header.
+   * @minLength 1
+   * @maxLength 4096
+   * @example request-blocked
+   */
+  value?: string | undefined;
+}
+
 export type RulesetsBlockRule = RulesetsRuleSchema & {
   action?: 'block' | undefined;
   action_parameters?: {
@@ -87805,6 +87861,10 @@ export type RulesetsBlockRule = RulesetsRuleSchema & {
        * @example application/json
        */
       content_type: string;
+      /**
+       * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
+       */
+      headers?: RulesetsResponseHeader[] | undefined;
       /**
        * @description The status code to return.
        * @minimum 400
@@ -88462,6 +88522,10 @@ export type RulesetsServeErrorRule = RulesetsRuleSchema & {
      * @example application/json
      */
     content_type: RulesetsServeErrorContentTypeKey;
+    /**
+     * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
+     */
+    headers?: RulesetsResponseHeader[] | undefined;
     /**
      * @description The status code to use for the error.
      * @minimum 400
@@ -89727,6 +89791,10 @@ export type RulesetsBlockRuleWritable = RulesetsRuleWritable & {
        */
       content_type: string;
       /**
+       * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
+       */
+      headers?: RulesetsResponseHeader[] | undefined;
+      /**
        * @description The status code to return.
        * @minimum 400
        * @maximum 499
@@ -89949,6 +90017,10 @@ export type RulesetsServeErrorRuleWritable = RulesetsRuleWritable & {
      * @example application/json
      */
     content_type: RulesetsServeErrorContentTypeKey;
+    /**
+     * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
+     */
+    headers?: RulesetsResponseHeader[] | undefined;
     /**
      * @description The status code to use for the error.
      * @minimum 400
@@ -97348,7 +97420,26 @@ export type TeamsDevicesAlwaysIncludeRequest = {
 
 export type TeamsDevicesAntivirusInputRequest = {
   /**
-   * @description Number of days that the antivirus should be updated within.
+   * @description System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the `mac` platform.
+   * @example [{"bundle_id":"com.sentinelone.network-monitoring","team_id":"4AYE5J54KN"}]
+   */
+  system_extensions?: {
+    /**
+     * @description The bundle identifier of the system extension.
+     * @minLength 1
+     * @maxLength 255
+     * @example com.sentinelone.network-monitoring
+     */
+    bundle_id: string;
+    /**
+     * @description The Apple Developer Team ID that signed the system extension.
+     * @pattern ^[A-Z0-9]{10}$
+     * @example 4AYE5J54KN
+     */
+    team_id: string;
+  }[] | undefined;
+  /**
+   * @description Number of days that the antivirus should be updated within. Windows only.
    * @example 7
    */
   update_window_days?: number | undefined;
@@ -108216,6 +108307,282 @@ export type VulnScannerUpdateTargetEnvironmentRequest = {
   target: VulnScannerTargetType;
 }
 
+export type WadPublicMessages = {
+  /**
+   * @minimum 1000
+   */
+  code: number;
+  message: string;
+}[]
+
+export type WadPublicApiResponseCommon = {
+  /**
+   * @example []
+   */
+  errors: WadPublicMessages;
+  /**
+   * @example []
+   */
+  messages: WadPublicMessages;
+  result: object | object[] | string;
+  /**
+   * @description Defines whether the API call was successful.
+   * @example true
+   */
+  success: true;
+}
+
+export type WadPublicApiResponseCollection = WadPublicApiResponseCommon & {
+  result?: (object[] | null) | undefined;
+}
+
+export type WadPublicApiResponseCommon2 = {
+  /**
+   * @example []
+   */
+  errors: WadPublicMessages;
+  /**
+   * @example []
+   */
+  messages: WadPublicMessages;
+  result: object | object[] | (string | null);
+  /**
+   * @description Whether the API call was successful.
+   * @example true
+   */
+  success: true;
+}
+
+export type WadPublicApiResponseCollection2 = WadPublicApiResponseCommon2 & {
+  result?: (object[] | null) | undefined;
+}
+
+export type WadPublicApiResponseCommonFailure = {
+  /**
+   * @example [{"code":10100,"message":"Unknown error occured, please try again"}]
+   */
+  errors: WadPublicMessages;
+  /**
+   * @example []
+   */
+  messages: WadPublicMessages;
+  result: null;
+  /**
+   * @description Defines whether the API call was successful.
+   * @example false
+   */
+  success: false;
+}
+
+export type WadPublicApiResponseCommonFailure2 = {
+  /**
+   * @example [{"code":10000,"message":"Authentication error"}]
+   */
+  errors: WadPublicMessages;
+  /**
+   * @example []
+   */
+  messages: WadPublicMessages;
+  result: null;
+  /**
+   * @description Whether the API call was successful.
+   * @example false
+   */
+  success: false;
+}
+
+export type WadPublicApiResponseCommonFailure3 = {
+  /**
+   * @example [{"code":13900,"message":"internal server error"}]
+   */
+  errors: WadPublicMessages;
+  /**
+   * @example []
+   */
+  messages: WadPublicMessages;
+  result: null;
+  /**
+   * @description Defines whether the API call was successful.
+   * @example false
+   */
+  success: false;
+}
+
+export type WadPublicApiResponseSingle = WadPublicApiResponseCommon & {
+  result?: ((object | null) | (string | null)) | undefined;
+}
+
+export type WadPublicApiResponseSingle2 = WadPublicApiResponseCommon2 & {
+  result?: ((object | null) | (string | null)) | undefined;
+}
+
+/**
+ * @description Defines an identifier.
+ * @maxLength 32
+ */
+export type WadPublicIdentifier = string
+
+/**
+ * @description Defines the unique ID for this custom detection.
+ * @maxLength 32
+ */
+export type WadPublicDetectionId = WadPublicIdentifier
+
+/**
+ * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
+ */
+export type WadPublicCustomDetection = {
+  /**
+   * @description Defines the unique ID for this custom detection.
+   * @example 18a14bafaa8eb1df04ce683ec18c765e
+   */
+  id?: WadPublicDetectionId | undefined;
+  /**
+   * @description Defines ehe ruleset expression to use in matching the password in a request.
+   * @example lookup_json_string(http.request.body.raw, "secret")
+   */
+  password?: string | undefined;
+  /**
+   * @description Defines the ruleset expression to use in matching the username in a request.
+   * @example lookup_json_string(http.request.body.raw, "user")
+   */
+  username?: string | undefined;
+}
+
+/**
+ * @description Defines the unique ID for this Content Scanning custom expression.
+ * @maxLength 32
+ */
+export type WadPublicCustomScanId = WadPublicIdentifier
+
+/**
+ * @description Defines the custom content extraction expression used to reach content objects in the request.
+ */
+export type WadPublicCustomScanPayload = string
+
+/**
+ * @description Defines a Content Scanning custom expression.
+ */
+export type WadPublicCustomScan = {
+  /**
+   * @description Defines the unique ID for this Content Scanning custom expression.
+   * @example a350a054caa840c9becd89c3b4f0195b
+   */
+  id?: WadPublicCustomScanId | undefined;
+  /**
+   * @description Defines the custom content extraction expression used to reach content objects in the request.
+   * @example lookup_json_string(http.request.body.raw, "file")
+   */
+  payload?: WadPublicCustomScanPayload | undefined;
+}
+
+export type WadPublicCustomTopic = {
+  /**
+   * @description Unique label identifier. Must contain only lowercase letters (a–z), digits (0–9), and hyphens.
+   * @minLength 2
+   * @maxLength 20
+   * @pattern ^[a-z0-9-]+$
+   * @example credit-cards
+   */
+  label: string;
+  /**
+   * @description Description of the topic category. Must contain 2–50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed.
+   * @example credit card numbers
+   */
+  topic: string;
+}
+
+export type WadPublicCustomTopics = {
+  /**
+   * @description Custom topic categories for AI Security for Apps content detection.
+   */
+  topics?: WadPublicCustomTopic[] | undefined;
+}
+
+export type WadPublicResponseCustomDetection = WadPublicApiResponseSingle & {
+  /**
+   * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
+   */
+  result?: WadPublicCustomDetection | undefined;
+}
+
+export type WadPublicResponseCustomDetectionCollection = WadPublicApiResponseCollection & {
+  result?: WadPublicCustomDetection[] | undefined;
+}
+
+export type WadPublicResponseCustomScanCollection = WadPublicApiResponseCollection2 & {
+  result?: WadPublicCustomScan[] | undefined;
+}
+
+export type WadPublicResponseCustomTopics = WadPublicApiResponseSingle & {
+  result?: WadPublicCustomTopics | undefined;
+}
+
+/**
+ * @description AI Security for Apps enablement status for a zone.
+ */
+export type WadPublicSettings = {
+  /**
+   * @description Whether AI Security for Apps is enabled on the zone.
+   * @example true
+   */
+  enabled?: boolean | undefined;
+}
+
+export type WadPublicResponseSettings = WadPublicApiResponseSingle & {
+  /**
+   * @description AI Security for Apps enablement status for a zone.
+   */
+  result?: WadPublicSettings | undefined;
+}
+
+/**
+ * @description Defines the overall status for Leaked Credential Checks.
+ */
+export type WadPublicStatus = {
+  /**
+   * @description Determines whether or not Leaked Credential Checks are enabled.
+   * @example true
+   */
+  enabled?: boolean | undefined;
+}
+
+export type WadPublicResponseStatus = WadPublicApiResponseSingle & {
+  /**
+   * @description Defines the overall status for Leaked Credential Checks.
+   */
+  result?: WadPublicStatus | undefined;
+}
+
+/**
+ * @description Defines the status for Content Scanning.
+ */
+export type WadPublicStatus2 = {
+  /**
+   * @description Defines the last modification date (ISO 8601) of the Content Scanning status.
+   * @example 2024-12-02T09:57:23.150259Z
+   */
+  modified?: string | undefined;
+  /**
+   * @description Defines the status of Content Scanning.
+   * @example enabled
+   */
+  value?: string | undefined;
+}
+
+export type WadPublicResponseStatus2 = WadPublicApiResponseSingle2 & {
+  /**
+   * @description Defines the status for Content Scanning.
+   */
+  result?: WadPublicStatus2 | undefined;
+}
+
+/**
+ * @description Defines the zone.
+ * @maxLength 32
+ */
+export type WadPublicZoneId = string
+
 export const wafManagedRulesMode = {
   on: 'on',
   off: 'off',
@@ -108724,282 +109091,6 @@ export type WafManagedRulesRuleResponseSingle = WafManagedRulesApiResponseSingle
  * @maxLength 32
  */
 export type WafManagedRulesSchemasIdentifier = string
-
-export type WafProductApiBundleMessages = {
-  /**
-   * @minimum 1000
-   */
-  code: number;
-  message: string;
-}[]
-
-export type WafProductApiBundleApiResponseCommon = {
-  /**
-   * @example []
-   */
-  errors: WafProductApiBundleMessages;
-  /**
-   * @example []
-   */
-  messages: WafProductApiBundleMessages;
-  result: object | object[] | string;
-  /**
-   * @description Defines whether the API call was successful.
-   * @example true
-   */
-  success: true;
-}
-
-export type WafProductApiBundleApiResponseCollection = WafProductApiBundleApiResponseCommon & {
-  result?: (object[] | null) | undefined;
-}
-
-export type WafProductApiBundleApiResponseCommon2 = {
-  /**
-   * @example []
-   */
-  errors: WafProductApiBundleMessages;
-  /**
-   * @example []
-   */
-  messages: WafProductApiBundleMessages;
-  result: object | object[] | (string | null);
-  /**
-   * @description Whether the API call was successful.
-   * @example true
-   */
-  success: true;
-}
-
-export type WafProductApiBundleApiResponseCollection2 = WafProductApiBundleApiResponseCommon2 & {
-  result?: (object[] | null) | undefined;
-}
-
-export type WafProductApiBundleApiResponseCommonFailure = {
-  /**
-   * @example [{"code":10100,"message":"Unknown error occured, please try again"}]
-   */
-  errors: WafProductApiBundleMessages;
-  /**
-   * @example []
-   */
-  messages: WafProductApiBundleMessages;
-  result: null;
-  /**
-   * @description Defines whether the API call was successful.
-   * @example false
-   */
-  success: false;
-}
-
-export type WafProductApiBundleApiResponseCommonFailure2 = {
-  /**
-   * @example [{"code":10000,"message":"Authentication error"}]
-   */
-  errors: WafProductApiBundleMessages;
-  /**
-   * @example []
-   */
-  messages: WafProductApiBundleMessages;
-  result: null;
-  /**
-   * @description Whether the API call was successful.
-   * @example false
-   */
-  success: false;
-}
-
-export type WafProductApiBundleApiResponseCommonFailure3 = {
-  /**
-   * @example [{"code":13900,"message":"internal server error"}]
-   */
-  errors: WafProductApiBundleMessages;
-  /**
-   * @example []
-   */
-  messages: WafProductApiBundleMessages;
-  result: null;
-  /**
-   * @description Defines whether the API call was successful.
-   * @example false
-   */
-  success: false;
-}
-
-export type WafProductApiBundleApiResponseSingle = WafProductApiBundleApiResponseCommon & {
-  result?: ((object | null) | (string | null)) | undefined;
-}
-
-export type WafProductApiBundleApiResponseSingle2 = WafProductApiBundleApiResponseCommon2 & {
-  result?: ((object | null) | (string | null)) | undefined;
-}
-
-/**
- * @description Defines an identifier.
- * @maxLength 32
- */
-export type WafProductApiBundleIdentifier = string
-
-/**
- * @description Defines the unique ID for this custom detection.
- * @maxLength 32
- */
-export type WafProductApiBundleDetectionId = WafProductApiBundleIdentifier
-
-/**
- * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
- */
-export type WafProductApiBundleCustomDetection = {
-  /**
-   * @description Defines the unique ID for this custom detection.
-   * @example 18a14bafaa8eb1df04ce683ec18c765e
-   */
-  id?: WafProductApiBundleDetectionId | undefined;
-  /**
-   * @description Defines ehe ruleset expression to use in matching the password in a request.
-   * @example lookup_json_string(http.request.body.raw, "secret")
-   */
-  password?: string | undefined;
-  /**
-   * @description Defines the ruleset expression to use in matching the username in a request.
-   * @example lookup_json_string(http.request.body.raw, "user")
-   */
-  username?: string | undefined;
-}
-
-/**
- * @description Defines the unique ID for this Content Scanning custom expression.
- * @maxLength 32
- */
-export type WafProductApiBundleCustomScanId = WafProductApiBundleIdentifier
-
-/**
- * @description Defines the custom content extraction expression used to reach content objects in the request.
- */
-export type WafProductApiBundleCustomScanPayload = string
-
-/**
- * @description Defines a Content Scanning custom expression.
- */
-export type WafProductApiBundleCustomScan = {
-  /**
-   * @description Defines the unique ID for this Content Scanning custom expression.
-   * @example a350a054caa840c9becd89c3b4f0195b
-   */
-  id?: WafProductApiBundleCustomScanId | undefined;
-  /**
-   * @description Defines the custom content extraction expression used to reach content objects in the request.
-   * @example lookup_json_string(http.request.body.raw, "file")
-   */
-  payload?: WafProductApiBundleCustomScanPayload | undefined;
-}
-
-export type WafProductApiBundleCustomTopic = {
-  /**
-   * @description Unique label identifier. Must contain only lowercase letters (a–z), digits (0–9), and hyphens.
-   * @minLength 2
-   * @maxLength 20
-   * @pattern ^[a-z0-9-]+$
-   * @example credit-cards
-   */
-  label: string;
-  /**
-   * @description Description of the topic category. Must contain 2–50 UTF-8 bytes. Text in any language is supported, including spaces, numbers, punctuation, and symbols. Tabs, line breaks, invalid text, and invisible formatting characters are not allowed.
-   * @example credit card numbers
-   */
-  topic: string;
-}
-
-export type WafProductApiBundleCustomTopics = {
-  /**
-   * @description Custom topic categories for AI Security for Apps content detection.
-   */
-  topics?: WafProductApiBundleCustomTopic[] | undefined;
-}
-
-export type WafProductApiBundleResponseCustomDetection = WafProductApiBundleApiResponseSingle & {
-  /**
-   * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
-   */
-  result?: WafProductApiBundleCustomDetection | undefined;
-}
-
-export type WafProductApiBundleResponseCustomDetectionCollection = WafProductApiBundleApiResponseCollection & {
-  result?: WafProductApiBundleCustomDetection[] | undefined;
-}
-
-export type WafProductApiBundleResponseCustomScanCollection = WafProductApiBundleApiResponseCollection2 & {
-  result?: WafProductApiBundleCustomScan[] | undefined;
-}
-
-export type WafProductApiBundleResponseCustomTopics = WafProductApiBundleApiResponseSingle & {
-  result?: WafProductApiBundleCustomTopics | undefined;
-}
-
-/**
- * @description AI Security for Apps enablement status for a zone.
- */
-export type WafProductApiBundleSettings = {
-  /**
-   * @description Whether AI Security for Apps is enabled on the zone.
-   * @example true
-   */
-  enabled?: boolean | undefined;
-}
-
-export type WafProductApiBundleResponseSettings = WafProductApiBundleApiResponseSingle & {
-  /**
-   * @description AI Security for Apps enablement status for a zone.
-   */
-  result?: WafProductApiBundleSettings | undefined;
-}
-
-/**
- * @description Defines the overall status for Leaked Credential Checks.
- */
-export type WafProductApiBundleStatus = {
-  /**
-   * @description Determines whether or not Leaked Credential Checks are enabled.
-   * @example true
-   */
-  enabled?: boolean | undefined;
-}
-
-export type WafProductApiBundleResponseStatus = WafProductApiBundleApiResponseSingle & {
-  /**
-   * @description Defines the overall status for Leaked Credential Checks.
-   */
-  result?: WafProductApiBundleStatus | undefined;
-}
-
-/**
- * @description Defines the status for Content Scanning.
- */
-export type WafProductApiBundleStatus2 = {
-  /**
-   * @description Defines the last modification date (ISO 8601) of the Content Scanning status.
-   * @example 2024-12-02T09:57:23.150259Z
-   */
-  modified?: string | undefined;
-  /**
-   * @description Defines the status of Content Scanning.
-   * @example enabled
-   */
-  value?: string | undefined;
-}
-
-export type WafProductApiBundleResponseStatus2 = WafProductApiBundleApiResponseSingle2 & {
-  /**
-   * @description Defines the status for Content Scanning.
-   */
-  result?: WafProductApiBundleStatus2 | undefined;
-}
-
-/**
- * @description Defines the zone.
- * @maxLength 32
- */
-export type WafProductApiBundleZoneId = string
 
 /**
  * @description Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms.
@@ -207285,7 +207376,7 @@ export type RequestReviewStatus500 = {
 }
 
 /**
- * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on a report that is or was a DMCA report, or on a Trademark report with no recorded original type, and "counter_notice" is accepted only on DMCA and Trademark reports.
+ * @description Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period (`has_pending_notice` on the eligibility response). Reports that allow a single appeal (`max_appeals` of 1) never have a notice period and accept it whenever `appealable` is true. Other report types accept "content_removed" whenever `appealable` is true. "misclassified" is not accepted on DMCA and Trademark reports, or on a report that was a DMCA report, and "counter_notice" is accepted only on DMCA and Trademark reports. `allowed_types` on the eligibility response lists the types the report accepts.
  */
 export type RequestReviewBody = AbuseReportsMitigationAppealRequest
 
@@ -211326,7 +211417,7 @@ export type AccessApplicationsListAccessApplicationsQuery = {
   per_page?: number | undefined;
 }
 
-export type AccessApplicationsListAccessApplicationsStatus200 = AccessResponseCollection8
+export type AccessApplicationsListAccessApplicationsStatus200 = AccessResponseCollection7
 
 export type AccessApplicationsListAccessApplicationsStatus400 = AccessApiResponseCommonFailure
 
@@ -211661,7 +211752,7 @@ export type AccessPoliciesListAccessAppPoliciesQuery = {
   per_page?: number | undefined;
 }
 
-export type AccessPoliciesListAccessAppPoliciesStatus200 = AccessResponseCollection9
+export type AccessPoliciesListAccessAppPoliciesStatus200 = AccessResponseCollection8
 
 export type AccessPoliciesListAccessAppPoliciesStatus400 = AccessApiResponseCommonFailure
 
@@ -211869,7 +211960,7 @@ export type AccessPoliciesConvertReusablePath = {
   accountId: AccessIdentifier;
 }
 
-export type AccessPoliciesConvertReusableStatus200 = AccessResponseCollection9
+export type AccessPoliciesConvertReusableStatus200 = AccessResponseCollection8
 
 export type AccessPoliciesConvertReusableStatus400 = AccessApiResponseCommonFailure
 
@@ -212027,7 +212118,7 @@ export type AccessAuthenticatorDeviceAaguidsListPath = {
   accountId: AccessIdentifier;
 }
 
-export type AccessAuthenticatorDeviceAaguidsListStatus200 = AccessResponseCollection17
+export type AccessAuthenticatorDeviceAaguidsListStatus200 = AccessResponseCollection16
 
 export type AccessAuthenticatorDeviceAaguidsListStatus400 = AccessApiResponseCommonFailure
 
@@ -212055,7 +212146,7 @@ export type AccessBookmarkApplicationsDeprecatedListBookmarkApplicationsPath = {
   accountId: AccessIdentifier3;
 }
 
-export type AccessBookmarkApplicationsDeprecatedListBookmarkApplicationsStatus200 = AccessResponseCollection15
+export type AccessBookmarkApplicationsDeprecatedListBookmarkApplicationsStatus200 = AccessResponseCollection14
 
 export type AccessBookmarkApplicationsDeprecatedListBookmarkApplicationsStatus400 = AccessApiResponseCommonFailure
 
@@ -212530,7 +212621,7 @@ export type AccessCustomPagesListCustomPagesQuery = {
   per_page?: number | undefined;
 }
 
-export type AccessCustomPagesListCustomPagesStatus200 = AccessResponseCollection11
+export type AccessCustomPagesListCustomPagesStatus200 = AccessResponseCollection10
 
 export type AccessCustomPagesListCustomPagesStatus400 = AccessApiResponseCommonFailure
 
@@ -212734,6 +212825,36 @@ export type AccessCustomPagesUpdateACustomPageResponses = {
  */
 export type AccessCustomPagesUpdateACustomPageResponse = AccessCustomPagesUpdateACustomPageStatus200
 
+export type AccessGatewayCaDeleteAnSSHCaPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: AccessIdentifier;
+}
+
+export type AccessGatewayCaDeleteAnSSHCaStatus202 = AccessIdResponse
+
+export type AccessGatewayCaDeleteAnSSHCaStatus400 = AccessApiResponseCommonFailure
+
+export type AccessGatewayCaDeleteAnSSHCaOptions = {
+  body?: never | undefined;
+  path: AccessGatewayCaDeleteAnSSHCaPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AccessGatewayCaDeleteAnSSHCaResponses = {
+  '202': AccessGatewayCaDeleteAnSSHCaStatus202;
+  '400': AccessGatewayCaDeleteAnSSHCaStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AccessGatewayCaDeleteAnSSHCaResponse = AccessGatewayCaDeleteAnSSHCaStatus202
+
 export type AccessGatewayCaListSSHCaPath = {
   /**
    * @description Identifier.
@@ -212743,7 +212864,7 @@ export type AccessGatewayCaListSSHCaPath = {
   accountId: AccessIdentifier;
 }
 
-export type AccessGatewayCaListSSHCaStatus200 = AccessResponseCollection7
+export type AccessGatewayCaListSSHCaStatus200 = AccessSingleResponse8
 
 export type AccessGatewayCaListSSHCaStatus400 = AccessApiResponseCommonFailure
 
@@ -212793,42 +212914,6 @@ export type AccessGatewayCaAddAnSSHCaResponses = {
  * @description Union of all possible responses
  */
 export type AccessGatewayCaAddAnSSHCaResponse = AccessGatewayCaAddAnSSHCaStatus201
-
-export type AccessGatewayCaDeleteAnSSHCaPath = {
-  /**
-   * @description UUID.
-   * @maxLength 36
-   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
-   */
-  certificateId: AccessUuid;
-  /**
-   * @description Identifier.
-   * @maxLength 32
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  accountId: AccessIdentifier;
-}
-
-export type AccessGatewayCaDeleteAnSSHCaStatus200 = AccessIdResponse
-
-export type AccessGatewayCaDeleteAnSSHCaStatus400 = AccessApiResponseCommonFailure
-
-export type AccessGatewayCaDeleteAnSSHCaOptions = {
-  body?: never | undefined;
-  path: AccessGatewayCaDeleteAnSSHCaPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type AccessGatewayCaDeleteAnSSHCaResponses = {
-  '200': AccessGatewayCaDeleteAnSSHCaStatus200;
-  '400': AccessGatewayCaDeleteAnSSHCaStatus400;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type AccessGatewayCaDeleteAnSSHCaResponse = AccessGatewayCaDeleteAnSSHCaStatus200
 
 export type AccessGroupsListAccessGroupsPath = {
   /**
@@ -214078,7 +214163,7 @@ export type AccessAuthenticationLogsGetAccessAuthenticationLogsQuery = {
   fields?: string | undefined;
 }
 
-export type AccessAuthenticationLogsGetAccessAuthenticationLogsStatus200 = AccessResponseCollection12
+export type AccessAuthenticationLogsGetAccessAuthenticationLogsStatus200 = AccessResponseCollection11
 
 export type AccessAuthenticationLogsGetAccessAuthenticationLogsStatus400 = AccessApiResponseCommonFailure
 
@@ -214143,7 +214228,7 @@ export type AccessJitRequestLogsListQuery = {
   until?: string | undefined;
 }
 
-export type AccessJitRequestLogsListStatus200 = AccessResponseCollection13
+export type AccessJitRequestLogsListStatus200 = AccessResponseCollection12
 
 export type AccessJitRequestLogsListStatus400 = AccessApiResponseCommonFailure
 
@@ -214429,7 +214514,7 @@ export type ZeroTrustOrganizationPatchYourZeroTrustOrganizationBody = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -214555,7 +214640,7 @@ export type ZeroTrustOrganizationCreateYourZeroTrustOrganizationBody = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -214682,7 +214767,7 @@ export type ZeroTrustOrganizationUpdateYourZeroTrustOrganizationBody = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -215047,7 +215132,7 @@ export type AccessPoliciesListAccessReusablePoliciesQuery = {
   per_page?: number | undefined;
 }
 
-export type AccessPoliciesListAccessReusablePoliciesStatus200 = AccessResponseCollection10
+export type AccessPoliciesListAccessReusablePoliciesStatus200 = AccessResponseCollection9
 
 export type AccessPoliciesListAccessReusablePoliciesStatus400 = AccessApiResponseCommonFailure
 
@@ -215520,7 +215605,7 @@ export type ZeroTrustSeatsUpdateAUserSeatPath = {
   accountId: AccessIdentifier2;
 }
 
-export type ZeroTrustSeatsUpdateAUserSeatStatus200 = AccessResponseCollection14
+export type ZeroTrustSeatsUpdateAUserSeatStatus200 = AccessResponseCollection13
 
 export type ZeroTrustSeatsUpdateAUserSeatStatus400 = AccessApiResponseCommonFailure
 
@@ -215910,7 +215995,7 @@ export type AccessTagsListTagsQuery = {
   per_page?: number | undefined;
 }
 
-export type AccessTagsListTagsStatus200 = AccessResponseCollection16
+export type AccessTagsListTagsStatus200 = AccessResponseCollection15
 
 export type AccessTagsListTagsStatus400 = AccessApiResponseCommonFailure
 
@@ -216583,7 +216668,7 @@ export type ZeroTrustUsersGetUsersQuery = {
   per_page?: number | undefined;
 }
 
-export type ZeroTrustUsersGetUsersStatus200 = AccessResponseCollection25
+export type ZeroTrustUsersGetUsersStatus200 = AccessResponseCollection24
 
 export type ZeroTrustUsersGetUsersStatus400 = AccessApiResponseCommonFailure
 
@@ -223954,6 +224039,7 @@ export type AigConfigListGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -223997,9 +224083,13 @@ export type AigConfigListGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey;
+    /**
+     * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
+     */
+    readonly secret_name_prefix?: string | undefined;
     spend_limits?: ({
       /**
        * @default false
@@ -224516,6 +224606,7 @@ export type AigConfigCreateGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -224559,9 +224650,13 @@ export type AigConfigCreateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey;
+    /**
+     * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
+     */
+    readonly secret_name_prefix?: string | undefined;
     spend_limits?: ({
       /**
        * @default false
@@ -224901,6 +224996,13 @@ export const aigConfigCreateGatewayRequestRetryBackoffEnum = {
 
 export type AigConfigCreateGatewayRequestRetryBackoffEnumKey = (typeof aigConfigCreateGatewayRequestRetryBackoffEnum)[keyof typeof aigConfigCreateGatewayRequestRetryBackoffEnum]
 
+export const aigConfigCreateGatewayRequestSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigCreateGatewayRequestSecretNameFormatEnumKey = (typeof aigConfigCreateGatewayRequestSecretNameFormatEnum)[keyof typeof aigConfigCreateGatewayRequestSecretNameFormatEnum]
+
 export const aigConfigCreateGatewayRequestSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -225007,6 +225109,7 @@ export type AigConfigCreateGatewayBody = {
   multiprovider_enabled?: boolean | undefined;
   otel?: ({
     /**
+     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
      * @maxLength 256
      */
     authorization?: string | undefined;
@@ -225049,6 +225152,10 @@ export type AigConfigCreateGatewayBody = {
    * @maximum 5
    */
   retry_max_attempts?: (number | null) | undefined;
+  /**
+   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+   */
+  secret_name_format?: AigConfigCreateGatewayRequestSecretNameFormatEnumKey | undefined;
   spend_limits?: ({
     /**
      * @default false
@@ -229275,6 +229382,9 @@ export type AigConfigListProvidersStatus200 = {
      * Format: `date-time`
      */
     modified_at: string;
+    /**
+     * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+     */
     provider_slug: string;
     rate_limit?: number | undefined;
     /**
@@ -229282,6 +229392,10 @@ export type AigConfigListProvidersStatus200 = {
      */
     rate_limit_period?: number | undefined;
     secret_id: string;
+    /**
+     * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+     */
+    readonly secret_name?: string | undefined;
     secret_preview: string;
   }[];
   success: boolean;
@@ -229387,6 +229501,9 @@ export type AigConfigCreateProvidersStatus200 = {
      * Format: `date-time`
      */
     modified_at: string;
+    /**
+     * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+     */
     provider_slug: string;
     rate_limit?: number | undefined;
     /**
@@ -229394,6 +229511,10 @@ export type AigConfigCreateProvidersStatus200 = {
      */
     rate_limit_period?: number | undefined;
     secret_id: string;
+    /**
+     * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+     */
+    readonly secret_name?: string | undefined;
     secret_preview: string;
   };
   success: boolean;
@@ -229443,6 +229564,9 @@ export type AigConfigCreateProvidersBody = ({
 } | {
   alias: string;
   default_config: boolean;
+  /**
+   * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+   */
   provider_slug: string;
   rate_limit?: number | undefined;
   /**
@@ -229450,7 +229574,7 @@ export type AigConfigCreateProvidersBody = ({
    */
   rate_limit_period?: number | undefined;
   /**
-   * @description Provider API key to store in the Secrets Store configured on the gateway.
+   * @description Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.
    */
   secret?: string | undefined;
   secret_id?: string | undefined;
@@ -229546,6 +229670,9 @@ export type AigConfigDeleteProvidersStatus200 = {
      * Format: `date-time`
      */
     modified_at: string;
+    /**
+     * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+     */
     provider_slug: string;
     rate_limit?: number | undefined;
     /**
@@ -229553,6 +229680,10 @@ export type AigConfigDeleteProvidersStatus200 = {
      */
     rate_limit_period?: number | undefined;
     secret_id: string;
+    /**
+     * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+     */
+    readonly secret_name?: string | undefined;
     secret_preview: string;
   };
   success: boolean;
@@ -229662,6 +229793,9 @@ export type AigConfigFetchProvidersStatus200 = {
      * Format: `date-time`
      */
     modified_at: string;
+    /**
+     * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+     */
     provider_slug: string;
     rate_limit?: number | undefined;
     /**
@@ -229669,6 +229803,10 @@ export type AigConfigFetchProvidersStatus200 = {
      */
     rate_limit_period?: number | undefined;
     secret_id: string;
+    /**
+     * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+     */
+    readonly secret_name?: string | undefined;
     secret_preview: string;
   };
   success: boolean;
@@ -229778,6 +229916,9 @@ export type AigConfigUpdateProvidersStatus200 = {
      * Format: `date-time`
      */
     modified_at: string;
+    /**
+     * @description The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+     */
     provider_slug: string;
     rate_limit?: number | undefined;
     /**
@@ -229785,6 +229926,10 @@ export type AigConfigUpdateProvidersStatus200 = {
      */
     rate_limit_period?: number | undefined;
     secret_id: string;
+    /**
+     * @description The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+     */
+    readonly secret_name?: string | undefined;
     secret_preview: string;
   };
   success: boolean;
@@ -232135,6 +232280,7 @@ export type AigConfigDeleteGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -232178,9 +232324,13 @@ export type AigConfigDeleteGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey;
+    /**
+     * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
+     */
+    readonly secret_name_prefix?: string | undefined;
     spend_limits?: ({
       /**
        * @default false
@@ -232720,6 +232870,7 @@ export type AigConfigFetchGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -232763,9 +232914,13 @@ export type AigConfigFetchGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey;
+    /**
+     * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
+     */
+    readonly secret_name_prefix?: string | undefined;
     spend_limits?: ({
       /**
        * @default false
@@ -233305,6 +233460,7 @@ export type AigConfigUpdateGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -233348,9 +233504,13 @@ export type AigConfigUpdateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey;
+    /**
+     * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
+     */
+    readonly secret_name_prefix?: string | undefined;
     spend_limits?: ({
       /**
        * @default false
@@ -233802,6 +233962,7 @@ export type AigConfigUpdateGatewayBody = {
   multiprovider_enabled?: boolean | undefined;
   otel?: ({
     /**
+     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
      * @maxLength 256
      */
     authorization?: string | undefined;
@@ -247651,6 +247812,7 @@ export type WorkersAiGetModelSchemaStatus200 = {
 
 export type WorkersAiGetModelSchemaStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -247993,6 +248155,7 @@ export type WorkersAiPostRunModelStatus200 = {
 
 export type WorkersAiPostRunModelStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248627,6 +248790,7 @@ export type WorkersAiPostToMarkdownStatus200 = {
 
 export type WorkersAiPostToMarkdownStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248679,6 +248843,7 @@ export type WorkersAiGetToMarkdownSupportedStatus200 = {
 
 export type WorkersAiGetToMarkdownSupportedStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248752,6 +248917,7 @@ export type WorkersAiPostOpenaiChatStatus200 = {
 
 export type WorkersAiPostOpenaiChatStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248829,6 +248995,7 @@ export type WorkersAiPostOpenaiEmbeddingsStatus200 = {
 
 export type WorkersAiPostOpenaiEmbeddingsStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248889,6 +249056,7 @@ export type WorkersAiPostAnthropicMessagesStatus200 = {
 
 export type WorkersAiPostAnthropicMessagesStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -248951,6 +249119,7 @@ export type WorkersAiPostOpenaiResponseStatus200 = {
 
 export type WorkersAiPostOpenaiResponseStatus400 = {
   errors: {
+    code?: number | undefined;
     message: string;
   }[];
   result: object;
@@ -289015,6 +289184,35 @@ export const getDomainMatchListStatus200MatchesQualityEnum = {
 export type GetDomainMatchListStatus200MatchesQualityEnumKey = (typeof getDomainMatchListStatus200MatchesQualityEnum)[keyof typeof getDomainMatchListStatus200MatchesQualityEnum]
 
 export type GetDomainMatchListStatus200 = {
+  /**
+   * @description The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited.
+   */
+  daily_limit: {
+    /**
+     * @description New matches this account can store per UTC day.
+     */
+    limit: number;
+    /**
+     * @description True once today's limit is reached; new matches are not stored until `resets_at`.
+     */
+    reached: boolean;
+    /**
+     * @description New matches the account can still store today.
+     * @minimum 0
+     */
+    remaining: number;
+    /**
+     * @description Next 00:00 UTC, when the daily count resets.
+     *
+     * Format: `date-time`
+     */
+    resets_at: string;
+    /**
+     * @description New matches stored so far today (UTC).
+     * @minimum 0
+     */
+    used: number;
+  } | null;
   matches: {
     ai_verdict: GetDomainMatchListStatus200MatchesAiVerdictEnumKey | null;
     /**
@@ -355627,6 +355825,10 @@ export type QueuesListQuery = {
    * @default 100
    */
   per_page?: number | undefined;
+  /**
+   * @description Filter queues by exact name. Repeat this parameter to match any of the supplied names.
+   */
+  name?: string[] | undefined;
 }
 
 export type QueuesListStatus200 = MqApiV4Success & {
@@ -366239,7 +366441,7 @@ export type GetResourceLibraryApplicationsQuery = {
    * - `category_name`: category name (for example, `category_name:HR`).
    * - `supported`: supported Cloudflare product. Values: `GATEWAY`, `ACCESS`, `CASB`.
    * - `review_status`: account-specific Gateway review status. Values: `approved`, `unapproved`, `in_review`, `unreviewed`.
-   * - `tag`: a tag the account set on the application. `tag:vc` matches the key-only tag `vc`, and `tag:env=prod` matches the key `env` with exactly the value `prod`. The key ends at the first `=`, and matching is case-sensitive. Repeat `tag` to require several tags: an application must carry all of them. At most 25 `tag` filters. Available only to accounts with application tags enabled; for other accounts `tag` is an unknown key.
+   * - `tag`: a tag the account set on the application. `tag:vc` matches the key-only tag `vc`, and `tag:env=prod` matches the key `env` with exactly the value `prod`. The key ends at the first `=`, and matching is case-sensitive. Repeat `tag` to require several tags: an application must carry all of them. At most 25 `tag` filters. Available only to accounts with application tags enabled; for other accounts `tag` is an unknown key. The API gateway refuses a request URL longer than about 25 KB with `431`, so many long `tag` filters may not fit in one request.
    *
    * @example name:HR
    */
@@ -385890,6 +386092,54 @@ export type WaitingRoomListWaitingRoomsAccountResponses = {
  * @description Union of all possible responses
  */
 export type WaitingRoomListWaitingRoomsAccountResponse = WaitingRoomListWaitingRoomsAccountStatus200
+
+export type WalletsCreateActivationPath = {
+  /**
+   * @description The unique ID of the account.
+   * @pattern ^[0-9a-f]{32}$
+   * @example abf9b32d38c5f572afde3336ec0ce302
+   */
+  accountId: MonetizationAccountIdentifier;
+}
+
+export type WalletsCreateActivationStatus200 = MonetizationWalletsActivationResponse
+
+export type WalletsCreateActivationStatus400 = MonetizationApiResponseCommonFailure
+
+export type WalletsCreateActivationStatus403 = MonetizationApiResponseCommonFailure
+
+export type WalletsCreateActivationStatus500 = MonetizationApiResponseCommonFailure
+
+export type WalletsCreateActivationStatus503 = MonetizationApiResponseCommonFailure
+
+export type WalletsCreateActivationStatus503Headers = {
+  /**
+   * @description Seconds to wait before retrying.
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type WalletsCreateActivationBody = MonetizationWalletsActivationInput
+
+export type WalletsCreateActivationOptions = {
+  body: WalletsCreateActivationBody;
+  path: WalletsCreateActivationPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type WalletsCreateActivationResponses = {
+  '200': WalletsCreateActivationStatus200;
+  '400': WalletsCreateActivationStatus400;
+  '403': WalletsCreateActivationStatus403;
+  '500': WalletsCreateActivationStatus500;
+  '503': WalletsCreateActivationStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type WalletsCreateActivationResponse = WalletsCreateActivationStatus200
 
 export type CloudflareTunnelWarpDeviceHostnameListPath = {
   /**
@@ -414537,7 +414787,7 @@ export type ZoneLevelAccessApplicationsListAccessApplicationsPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessApplicationsListAccessApplicationsStatus200 = AccessResponseCollection23
+export type ZoneLevelAccessApplicationsListAccessApplicationsStatus200 = AccessResponseCollection22
 
 export type ZoneLevelAccessApplicationsListAccessApplicationsStatus400 = AccessApiResponseCommonFailure
 
@@ -414601,7 +414851,7 @@ export type ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsP
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsStatus200 = AccessResponseCollection21
+export type ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsStatus200 = AccessResponseCollection20
 
 export type ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAsStatus400 = AccessApiResponseCommonFailure
 
@@ -414842,7 +415092,7 @@ export type ZoneLevelAccessPoliciesListAccessPoliciesPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessPoliciesListAccessPoliciesStatus200 = AccessResponseCollection24
+export type ZoneLevelAccessPoliciesListAccessPoliciesStatus200 = AccessResponseCollection23
 
 export type ZoneLevelAccessPoliciesListAccessPoliciesStatus400 = AccessApiResponseCommonFailure
 
@@ -415276,7 +415526,7 @@ export type ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesStatus200 = AccessResponseCollection22
+export type ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesStatus200 = AccessResponseCollection21
 
 export type ZoneLevelAccessMtlsAuthenticationListMtlsCertificatesStatus400 = AccessApiResponseCommonFailure
 
@@ -415540,7 +415790,7 @@ export type ZoneLevelAccessGroupsListAccessGroupsPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessGroupsListAccessGroupsStatus200 = AccessResponseCollection19
+export type ZoneLevelAccessGroupsListAccessGroupsStatus200 = AccessResponseCollection18
 
 export type ZoneLevelAccessGroupsListAccessGroupsStatus400 = AccessApiResponseCommonFailure
 
@@ -415748,7 +415998,7 @@ export type ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersStatus200 = AccessResponseCollection18
+export type ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersStatus200 = AccessResponseCollection17
 
 export type ZoneLevelAccessIdentityProvidersListAccessIdentityProvidersStatus400 = AccessApiResponseCommonFailure
 
@@ -416108,7 +416358,7 @@ export type ZoneLevelAccessServiceTokensListServiceTokensPath = {
   zoneId: AccessIdentifier;
 }
 
-export type ZoneLevelAccessServiceTokensListServiceTokensStatus200 = AccessResponseCollection20
+export type ZoneLevelAccessServiceTokensListServiceTokensStatus200 = AccessResponseCollection19
 
 export type ZoneLevelAccessServiceTokensListServiceTokensStatus400 = AccessApiResponseCommonFailure
 
@@ -416935,12 +417185,12 @@ export type AiSecurityCustomTopicsGetPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  zoneId: WafProductApiBundleZoneId;
+  zoneId: WadPublicZoneId;
 }
 
-export type AiSecurityCustomTopicsGetStatus200 = WafProductApiBundleResponseCustomTopics
+export type AiSecurityCustomTopicsGetStatus200 = WadPublicResponseCustomTopics
 
-export type AiSecurityCustomTopicsGetStatus400 = WafProductApiBundleResponseCustomTopics & WafProductApiBundleApiResponseCommonFailure3
+export type AiSecurityCustomTopicsGetStatus400 = WadPublicResponseCustomTopics & WadPublicApiResponseCommonFailure3
 
 export type AiSecurityCustomTopicsGetOptions = {
   body?: never | undefined;
@@ -416965,14 +417215,14 @@ export type AiSecurityCustomTopicsPutPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  zoneId: WafProductApiBundleZoneId;
+  zoneId: WadPublicZoneId;
 }
 
-export type AiSecurityCustomTopicsPutStatus200 = WafProductApiBundleResponseCustomTopics
+export type AiSecurityCustomTopicsPutStatus200 = WadPublicResponseCustomTopics
 
-export type AiSecurityCustomTopicsPutStatus400 = WafProductApiBundleResponseCustomTopics & WafProductApiBundleApiResponseCommonFailure3
+export type AiSecurityCustomTopicsPutStatus400 = WadPublicResponseCustomTopics & WadPublicApiResponseCommonFailure3
 
-export type AiSecurityCustomTopicsPutBody = WafProductApiBundleCustomTopics
+export type AiSecurityCustomTopicsPutBody = WadPublicCustomTopics
 
 export type AiSecurityCustomTopicsPutOptions = {
   body: AiSecurityCustomTopicsPutBody;
@@ -416997,12 +417247,12 @@ export type AiSecuritySettingsGetPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  zoneId: WafProductApiBundleZoneId;
+  zoneId: WadPublicZoneId;
 }
 
-export type AiSecuritySettingsGetStatus200 = WafProductApiBundleResponseSettings
+export type AiSecuritySettingsGetStatus200 = WadPublicResponseSettings
 
-export type AiSecuritySettingsGetStatus400 = WafProductApiBundleResponseSettings & WafProductApiBundleApiResponseCommonFailure3
+export type AiSecuritySettingsGetStatus400 = WadPublicResponseSettings & WadPublicApiResponseCommonFailure3
 
 export type AiSecuritySettingsGetOptions = {
   body?: never | undefined;
@@ -417027,17 +417277,17 @@ export type AiSecuritySettingsPutPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  zoneId: WafProductApiBundleZoneId;
+  zoneId: WadPublicZoneId;
 }
 
-export type AiSecuritySettingsPutStatus200 = WafProductApiBundleResponseSettings
+export type AiSecuritySettingsPutStatus200 = WadPublicResponseSettings
 
-export type AiSecuritySettingsPutStatus400 = WafProductApiBundleResponseSettings & WafProductApiBundleApiResponseCommonFailure3
+export type AiSecuritySettingsPutStatus400 = WadPublicResponseSettings & WadPublicApiResponseCommonFailure3
 
 /**
  * @description AI Security for Apps enablement status for a zone.
  */
-export type AiSecuritySettingsPutBody = WafProductApiBundleSettings
+export type AiSecuritySettingsPutBody = WadPublicSettings
 
 export type AiSecuritySettingsPutOptions = {
   body: AiSecuritySettingsPutBody;
@@ -420612,12 +420862,12 @@ export type WafContentScanningDisablePath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningDisableStatus200 = WafProductApiBundleApiResponseCommon2
+export type WafContentScanningDisableStatus200 = WadPublicApiResponseCommon2
 
-export type WafContentScanningDisableStatus400 = WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningDisableStatus400 = WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningDisableOptions = {
   body?: never | undefined;
@@ -420642,12 +420892,12 @@ export type WafContentScanningEnablePath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningEnableStatus200 = WafProductApiBundleApiResponseCommon2
+export type WafContentScanningEnableStatus200 = WadPublicApiResponseCommon2
 
-export type WafContentScanningEnableStatus400 = WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningEnableStatus400 = WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningEnableOptions = {
   body?: never | undefined;
@@ -420672,12 +420922,12 @@ export type WafContentScanningListCustomScanExpressionsPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningListCustomScanExpressionsStatus200 = WafProductApiBundleResponseCustomScanCollection
+export type WafContentScanningListCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningListCustomScanExpressionsStatus400 = WafProductApiBundleResponseCustomScanCollection & WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningListCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningListCustomScanExpressionsOptions = {
   body?: never | undefined;
@@ -420702,12 +420952,12 @@ export type WafContentScanningAddCustomScanExpressionsPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningAddCustomScanExpressionsStatus200 = WafProductApiBundleResponseCustomScanCollection
+export type WafContentScanningAddCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningAddCustomScanExpressionsStatus400 = WafProductApiBundleResponseCustomScanCollection & WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningAddCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
 
 /**
  * @description Array of Content Scanning custom expressions to create.
@@ -420717,7 +420967,7 @@ export type WafContentScanningAddCustomScanExpressionsBody = {
    * @description Defines the custom content extraction expression used to reach content objects in the request.
    * @example lookup_json_string(http.request.body.raw, "file")
    */
-  payload: WafProductApiBundleCustomScanPayload;
+  payload: WadPublicCustomScanPayload;
 }[]
 
 export type WafContentScanningAddCustomScanExpressionsOptions = {
@@ -420743,17 +420993,17 @@ export type WafContentScanningDeleteCustomScanExpressionsPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
   /**
    * @description Defines the unique ID for this Content Scanning custom expression.
    * @example a350a054caa840c9becd89c3b4f0195b
    */
-  expressionId: WafProductApiBundleCustomScanId;
+  expressionId: WadPublicCustomScanId;
 }
 
-export type WafContentScanningDeleteCustomScanExpressionsStatus200 = WafProductApiBundleResponseCustomScanCollection
+export type WafContentScanningDeleteCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningDeleteCustomScanExpressionsStatus400 = WafProductApiBundleResponseCustomScanCollection & WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningDeleteCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningDeleteCustomScanExpressionsOptions = {
   body?: never | undefined;
@@ -420778,17 +421028,17 @@ export type WafContentScanningUpdateCustomScanExpressionPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
   /**
    * @description Defines the unique ID for this Content Scanning custom expression.
    * @example a350a054caa840c9becd89c3b4f0195b
    */
-  expressionId: WafProductApiBundleCustomScanId;
+  expressionId: WadPublicCustomScanId;
 }
 
-export type WafContentScanningUpdateCustomScanExpressionStatus200 = WafProductApiBundleResponseCustomScanCollection
+export type WafContentScanningUpdateCustomScanExpressionStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningUpdateCustomScanExpressionStatus400 = WafProductApiBundleResponseCustomScanCollection & WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningUpdateCustomScanExpressionStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
 
 /**
  * @description Content Scanning custom expression to update.
@@ -420798,7 +421048,7 @@ export type WafContentScanningUpdateCustomScanExpressionBody = {
    * @description Defines the custom content extraction expression used to reach content objects in the request.
    * @example lookup_json_string(http.request.body.raw, "file")
    */
-  payload: WafProductApiBundleCustomScanPayload;
+  payload: WadPublicCustomScanPayload;
 }
 
 export type WafContentScanningUpdateCustomScanExpressionOptions = {
@@ -420824,12 +421074,12 @@ export type WafContentScanningGetStatusPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningGetStatusStatus200 = WafProductApiBundleResponseStatus2
+export type WafContentScanningGetStatusStatus200 = WadPublicResponseStatus2
 
-export type WafContentScanningGetStatusStatus400 = WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningGetStatusStatus400 = WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningGetStatusOptions = {
   body?: never | undefined;
@@ -420854,12 +421104,12 @@ export type WafContentScanningUpdateSettingsPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningUpdateSettingsStatus200 = WafProductApiBundleResponseStatus2
+export type WafContentScanningUpdateSettingsStatus200 = WadPublicResponseStatus2
 
-export type WafContentScanningUpdateSettingsStatus400 = WafProductApiBundleApiResponseCommonFailure2
+export type WafContentScanningUpdateSettingsStatus400 = WadPublicApiResponseCommonFailure2
 
 export const wafContentScanningUpdateSettingsRequestValueEnum = {
   enabled: 'enabled',
@@ -429469,12 +429719,12 @@ export type WafProductApiLeakedCredentialsGetStatusPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafProductApiLeakedCredentialsGetStatusStatus200 = WafProductApiBundleResponseStatus
+export type WafProductApiLeakedCredentialsGetStatusStatus200 = WadPublicResponseStatus
 
-export type WafProductApiLeakedCredentialsGetStatusStatus400 = WafProductApiBundleResponseStatus & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsGetStatusStatus400 = WadPublicResponseStatus & WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsGetStatusOptions = {
   body?: never | undefined;
@@ -429499,17 +429749,17 @@ export type WafProductApiLeakedCredentialsSetStatusPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafProductApiLeakedCredentialsSetStatusStatus200 = WafProductApiBundleResponseStatus
+export type WafProductApiLeakedCredentialsSetStatusStatus200 = WadPublicResponseStatus
 
-export type WafProductApiLeakedCredentialsSetStatusStatus400 = WafProductApiBundleResponseStatus & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsSetStatusStatus400 = WadPublicResponseStatus & WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines the overall status for Leaked Credential Checks.
  */
-export type WafProductApiLeakedCredentialsSetStatusBody = WafProductApiBundleStatus
+export type WafProductApiLeakedCredentialsSetStatusBody = WadPublicStatus
 
 export type WafProductApiLeakedCredentialsSetStatusOptions = {
   body: WafProductApiLeakedCredentialsSetStatusBody;
@@ -429534,12 +429784,12 @@ export type WafProductApiLeakedCredentialsListDetectionsPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafProductApiLeakedCredentialsListDetectionsStatus200 = WafProductApiBundleResponseCustomDetectionCollection
+export type WafProductApiLeakedCredentialsListDetectionsStatus200 = WadPublicResponseCustomDetectionCollection
 
-export type WafProductApiLeakedCredentialsListDetectionsStatus400 = WafProductApiBundleResponseCustomDetectionCollection & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsListDetectionsStatus400 = WadPublicResponseCustomDetectionCollection & WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsListDetectionsOptions = {
   body?: never | undefined;
@@ -429564,17 +429814,17 @@ export type WafProductApiLeakedCredentialsCreateDetectionPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafProductApiLeakedCredentialsCreateDetectionStatus200 = WafProductApiBundleResponseCustomDetection
+export type WafProductApiLeakedCredentialsCreateDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsCreateDetectionStatus400 = WafProductApiBundleResponseCustomDetection & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsCreateDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
  */
-export type WafProductApiLeakedCredentialsCreateDetectionBody = WafProductApiBundleCustomDetection
+export type WafProductApiLeakedCredentialsCreateDetectionBody = WadPublicCustomDetection
 
 export type WafProductApiLeakedCredentialsCreateDetectionOptions = {
   body: WafProductApiLeakedCredentialsCreateDetectionBody;
@@ -429599,17 +429849,17 @@ export type WafProductApiLeakedCredentialsDeleteDetectionPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
   /**
    * @description Defines the unique ID for this custom detection.
    * @example 18a14bafaa8eb1df04ce683ec18c765e
    */
-  detectionId: WafProductApiBundleDetectionId;
+  detectionId: WadPublicDetectionId;
 }
 
-export type WafProductApiLeakedCredentialsDeleteDetectionStatus200 = WafProductApiBundleApiResponseCommon
+export type WafProductApiLeakedCredentialsDeleteDetectionStatus200 = WadPublicApiResponseCommon
 
-export type WafProductApiLeakedCredentialsDeleteDetectionStatus400 = WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsDeleteDetectionStatus400 = WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsDeleteDetectionOptions = {
   body?: never | undefined;
@@ -429634,17 +429884,17 @@ export type WafProductApiLeakedCredentialsGetDetectionPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
   /**
    * @description Defines the unique ID for this custom detection.
    * @example 18a14bafaa8eb1df04ce683ec18c765e
    */
-  detectionId: WafProductApiBundleDetectionId;
+  detectionId: WadPublicDetectionId;
 }
 
-export type WafProductApiLeakedCredentialsGetDetectionStatus200 = WafProductApiBundleResponseCustomDetection
+export type WafProductApiLeakedCredentialsGetDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsGetDetectionStatus400 = WafProductApiBundleResponseCustomDetection & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsGetDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsGetDetectionOptions = {
   body?: never | undefined;
@@ -429669,22 +429919,22 @@ export type WafProductApiLeakedCredentialsUpdateDetectionPath = {
    * @maxLength 32
    * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
-  readonly zoneId: WafProductApiBundleIdentifier;
+  readonly zoneId: WadPublicIdentifier;
   /**
    * @description Defines the unique ID for this custom detection.
    * @example 18a14bafaa8eb1df04ce683ec18c765e
    */
-  detectionId: WafProductApiBundleDetectionId;
+  detectionId: WadPublicDetectionId;
 }
 
-export type WafProductApiLeakedCredentialsUpdateDetectionStatus200 = WafProductApiBundleResponseCustomDetection
+export type WafProductApiLeakedCredentialsUpdateDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsUpdateDetectionStatus400 = WafProductApiBundleResponseCustomDetection & WafProductApiBundleApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsUpdateDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
  */
-export type WafProductApiLeakedCredentialsUpdateDetectionBody = WafProductApiBundleCustomDetection
+export type WafProductApiLeakedCredentialsUpdateDetectionBody = WadPublicCustomDetection
 
 export type WafProductApiLeakedCredentialsUpdateDetectionOptions = {
   body: WafProductApiLeakedCredentialsUpdateDetectionBody;
@@ -446093,7 +446343,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsQuery = {
   per_page?: number | undefined;
 }
 
-export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsStatus200 = AccessResponseCollection8
+export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsStatus200 = AccessResponseCollection7
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsStatus400 = AccessApiResponseCommonFailure
 
@@ -446527,7 +446777,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesQuery
   per_page?: number | undefined;
 }
 
-export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesStatus200 = AccessResponseCollection9
+export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesStatus200 = AccessResponseCollection8
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdAccessAppsAppIdPoliciesStatus400 = AccessApiResponseCommonFailure
 
@@ -447953,7 +448203,7 @@ export type GeneratedPatchAccountOrZoneAccountOrZoneIdAccessOrganizationsBody = 
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -448090,7 +448340,7 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdAccessOrganizationsBody = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**
@@ -448228,7 +448478,7 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdAccessOrganizationsBody = {
    */
   name?: AccessName | undefined;
   /**
-   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account.
+   * @description Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted.
    */
   service_token_inactivity?: AccessServiceTokenInactivity | undefined;
   /**

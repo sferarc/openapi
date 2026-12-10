@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3998 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1020,9 +1020,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.gatewayCa.accessGatewayCaListSSHCa` | `GET /accounts/{accountId}/access/gateway_ca` | List SSH Certificate Authorities (CA) |
+| `client.api.gatewayCa.accessGatewayCaDeleteAnSSHCa` | `DELETE /accounts/{accountId}/access/gateway_ca` | Delete the SSH Certificate Authority (CA) |
+| `client.api.gatewayCa.accessGatewayCaListSSHCa` | `GET /accounts/{accountId}/access/gateway_ca` | Get the SSH Certificate Authority (CA) |
 | `client.api.gatewayCa.accessGatewayCaAddAnSSHCa` | `POST /accounts/{accountId}/access/gateway_ca` | Add a new SSH Certificate Authority (CA) |
-| `client.api.gatewayCa.accessGatewayCaDeleteAnSSHCa` | `DELETE /accounts/{accountId}/access/gateway_ca/{certificateId}` | Delete an SSH Certificate Authority (CA) |
 
 ## accessGroups
 
@@ -5523,6 +5523,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operatio
 | `client.api.waitingRoom.waitingRoomPatchWaitingRoomRule` | `PATCH /zones/{zoneId}/waiting_rooms/{waitingRoomId}/rules/{ruleId}` | Patch Waiting Room Rule |
 | `client.api.waitingRoom.waitingRoomGetWaitingRoomStatus` | `GET /zones/{zoneId}/waiting_rooms/{waitingRoomId}/status` | Get waiting room status |
 | `client.api.waitingRoom.generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms` | `GET /{accountOrZone}/{accountOrZoneId}/waiting_rooms` | List waiting rooms for account or zone |
+
+## wallets
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.wallets.walletsCreateActivation` | `POST /accounts/{accountId}/wallets/activation` | Activate account wallets |
 
 ## cloudflareTunnelHostname
 
