@@ -2069,8 +2069,8 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3997 operatio
 | `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationDeleteConfiguration` | `DELETE /accounts/{accountId}/cfd_tunnel/{tunnelId}/configurations` | Reset Tunnel configuration |
 | `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationGetConfiguration` | `GET /accounts/{accountId}/cfd_tunnel/{tunnelId}/configurations` | Get Tunnel configuration |
 | `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationPutConfiguration` | `PUT /accounts/{accountId}/cfd_tunnel/{tunnelId}/configurations` | Update Tunnel configuration |
-| `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationGetWarpConnectorConfiguration` | `GET /accounts/{accountId}/warp_connector/{tunnelId}/configurations` | Get Mesh node HA configuration |
-| `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationUpdateWarpConnectorConfiguration` | `PUT /accounts/{accountId}/warp_connector/{tunnelId}/configurations` | Update Mesh node HA configuration |
+| `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationGetWarpConnectorConfiguration` | `GET /accounts/{accountId}/warp_connector/{tunnelId}/configurations` | Get Mesh node configuration |
+| `client.api.cloudflareTunnelConfiguration.cloudflareTunnelConfigurationUpdateWarpConnectorConfiguration` | `PUT /accounts/{accountId}/warp_connector/{tunnelId}/configurations` | Update Mesh node configuration |
 
 ## turnstile
 

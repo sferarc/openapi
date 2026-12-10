@@ -1934,6 +1934,7 @@ import type {
 	ArtifactsNamespacesCreateStatus401,
 	ArtifactsNamespacesCreateStatus403,
 	ArtifactsNamespacesCreateStatus409,
+	ArtifactsNamespacesCreateStatus429,
 	ArtifactsNamespacesCreateStatus500,
 	ArtifactsNamespacesDeletePath,
 	ArtifactsNamespacesDeleteResponse,
@@ -1979,6 +1980,7 @@ import type {
 	ArtifactsReposCreateStatus401,
 	ArtifactsReposCreateStatus403,
 	ArtifactsReposCreateStatus409,
+	ArtifactsReposCreateStatus429,
 	ArtifactsReposCreateStatus500,
 	ArtifactsReposDeletePath,
 	ArtifactsReposDeleteResponse,
@@ -2004,6 +2006,7 @@ import type {
 	ArtifactsReposForkStatus403,
 	ArtifactsReposForkStatus404,
 	ArtifactsReposForkStatus409,
+	ArtifactsReposForkStatus429,
 	ArtifactsReposForkStatus500,
 	ArtifactsReposForkStatus503,
 	ArtifactsReposGetPath,
@@ -2024,6 +2027,7 @@ import type {
 	ArtifactsReposImportStatus409,
 	ArtifactsReposImportStatus413,
 	ArtifactsReposImportStatus422,
+	ArtifactsReposImportStatus429,
 	ArtifactsReposImportStatus500,
 	ArtifactsReposImportStatus502,
 	ArtifactsReposImportStatus503,
@@ -2076,6 +2080,7 @@ import type {
 	ArtifactsTokensCreateStatus403,
 	ArtifactsTokensCreateStatus404,
 	ArtifactsTokensCreateStatus409,
+	ArtifactsTokensCreateStatus429,
 	ArtifactsTokensCreateStatus500,
 	ArtifactsTokensRevokePath,
 	ArtifactsTokensRevokeResponse,
@@ -32484,7 +32489,7 @@ export async function zeroTrustOrganizationRevokeAllAccessTokensForAUser(
 
 /**
  * @summary Delete Zero Trust organization trust settings
- * @description Resets the trust settings for your Zero Trust organization.
+ * @description Resets the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  * @link /accounts/{accountId}/access/organizations/trust_settings
  */
 export async function zeroTrustOrganizationDeleteTrustSettings(
@@ -32520,7 +32525,7 @@ export async function zeroTrustOrganizationDeleteTrustSettings(
 
 /**
  * @summary Get Zero Trust organization trust settings
- * @description Returns the trust settings for your Zero Trust organization.
+ * @description Returns the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  * @link /accounts/{accountId}/access/organizations/trust_settings
  */
 export async function zeroTrustOrganizationGetTrustSettings(
@@ -32556,7 +32561,7 @@ export async function zeroTrustOrganizationGetTrustSettings(
 
 /**
  * @summary Update Zero Trust organization trust settings
- * @description Updates the trust settings for your Zero Trust organization.
+ * @description Updates the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  * @link /accounts/{accountId}/access/organizations/trust_settings
  */
 export async function zeroTrustOrganizationUpdateTrustSettings(
@@ -32595,7 +32600,7 @@ export async function zeroTrustOrganizationUpdateTrustSettings(
 
 /**
  * @summary Replace Zero Trust organization trust settings
- * @description Replaces the trust settings for your Zero Trust organization.
+ * @description Replaces the trust settings for your Zero Trust organization. Requires the `tenant.unit.update` permission.
  * @link /accounts/{accountId}/access/organizations/trust_settings
  */
 export async function zeroTrustOrganizationReplaceTrustSettings(
@@ -39449,7 +39454,7 @@ export async function aigConfigListProviders(
 
 /**
  * @summary Store a provider key
- * @description Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret.
+ * @description Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs
  */
 export async function aigConfigCreateProviders(
@@ -45117,6 +45122,7 @@ export async function artifactsNamespacesCreate(
 			| ArtifactsNamespacesCreateStatus401
 			| ArtifactsNamespacesCreateStatus403
 			| ArtifactsNamespacesCreateStatus409
+			| ArtifactsNamespacesCreateStatus429
 			| ArtifactsNamespacesCreateStatus500
 		>,
 		ArtifactsNamespacesCreateBody,
@@ -45307,6 +45313,7 @@ export async function artifactsReposCreate(
 			| ArtifactsReposCreateStatus401
 			| ArtifactsReposCreateStatus403
 			| ArtifactsReposCreateStatus409
+			| ArtifactsReposCreateStatus429
 			| ArtifactsReposCreateStatus500
 		>,
 		ArtifactsReposCreateBody,
@@ -45625,6 +45632,7 @@ export async function artifactsReposFork(
 			| ArtifactsReposForkStatus403
 			| ArtifactsReposForkStatus404
 			| ArtifactsReposForkStatus409
+			| ArtifactsReposForkStatus429
 			| ArtifactsReposForkStatus500
 			| ArtifactsReposForkStatus503
 		>,
@@ -45682,6 +45690,7 @@ export async function artifactsReposImport(
 			| ArtifactsReposImportStatus409
 			| ArtifactsReposImportStatus413
 			| ArtifactsReposImportStatus422
+			| ArtifactsReposImportStatus429
 			| ArtifactsReposImportStatus500
 			| ArtifactsReposImportStatus502
 			| ArtifactsReposImportStatus503
@@ -45956,6 +45965,7 @@ export async function artifactsTokensCreate(
 			| ArtifactsTokensCreateStatus403
 			| ArtifactsTokensCreateStatus404
 			| ArtifactsTokensCreateStatus409
+			| ArtifactsTokensCreateStatus429
 			| ArtifactsTokensCreateStatus500
 		>,
 		ArtifactsTokensCreateBody,
@@ -135762,8 +135772,8 @@ export async function cloudflareTunnelUpdateAWarpConnectorTunnel(
 }
 
 /**
- * @summary Get Mesh node HA configuration
- * @description Gets the high-availability configuration for a Mesh node.
+ * @summary Get Mesh node configuration
+ * @description Gets the configuration for a Mesh node.
  * @link /accounts/{accountId}/warp_connector/{tunnelId}/configurations
  */
 export async function cloudflareTunnelConfigurationGetWarpConnectorConfiguration(
@@ -135802,8 +135812,8 @@ export async function cloudflareTunnelConfigurationGetWarpConnectorConfiguration
 }
 
 /**
- * @summary Update Mesh node HA configuration
- * @description Adds or updates the high-availability configuration for a Mesh node.
+ * @summary Update Mesh node configuration
+ * @description Adds or updates the configuration for a Mesh node.
  * @link /accounts/{accountId}/warp_connector/{tunnelId}/configurations
  */
 export async function cloudflareTunnelConfigurationUpdateWarpConnectorConfiguration(
@@ -145887,8 +145897,11 @@ export async function organizationsModify(
 
 /**
  * @summary List organization accounts
- * @description Retrieve the accounts immediately attached to a specific organization. Accounts
- * attached to sub-organizations are not included. Use `page_token` and `page_size` for cursor
+ * @description Retrieve the accounts attached to a specific organization. By default only accounts
+ * immediately attached to the organization are returned and accounts attached to
+ * sub-organizations are not included. Set `include_descendants=true` to also return the
+ * accounts attached to every sub-organization below it, at any depth. Each account
+ * carries `parent_organization_id`. Use `page_token` and `page_size` for cursor
  * pagination. The default response uses Account fields;
  * `Accept: application/json; legacy=true` requests the LegacyAccount representation.
  * @link /organizations/{organizationId}/accounts
@@ -146169,6 +146182,30 @@ export async function membersList(
 /**
  * @summary Create organization member
  * @description Create a membership that grants access to a specific Organization.
+ * On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:
+ * - `EMAIL_REQUIRED`: supply an email.
+ * - `EMAIL_INVALID`: correct the email address.
+ * - `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.
+ * - `SELF_INVITE`: remove the inviter's own address.
+ * - `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.
+ * `EMAIL_DUPLICATED_IN_REQUEST` applies only to batch creation. When present,
+ * `errors[].source.pointer` identifies the affected request field. For this operation, `/user/email`
+ * is relative to the `member` object. Callers must tolerate absent and unfamiliar reasons and use the
+ * human-readable `message` for guidance.
+ * Example response for an invalid email:
+ * ```json
+ * {
+ *   "success": false,
+ *   "errors": [{
+ *     "code": 1425,
+ *     "message": "Invalid member creation request: Email is not valid: not an email address",
+ *     "reason": "EMAIL_INVALID",
+ *     "source": {"pointer": "/user/email"}
+ *   }],
+ *   "messages": [],
+ *   "result": null
+ * }
+ * ```
  * @link /organizations/{organizationId}/members
  */
 export async function membersCreate(
@@ -146287,7 +146324,41 @@ export async function membersRetrieve(
 
 /**
  * @summary Batch create organization members
- * @description Batch create multiple memberships that grant access to a specific Organization.
+ * @description Create multiple memberships in one organization.
+ * On HTTP 400, an error with code `1425` can include an optional `errors[].reason` for programmatic handling:
+ * - `EMAIL_REQUIRED`: supply an email.
+ * - `EMAIL_INVALID`: correct the email address.
+ * - `EMAIL_DUPLICATED_IN_REQUEST`: the same email string appears more than once (case-sensitive); remove the repeated entry.
+ * - `NO_ACTIVE_USER_FOR_EMAIL`: check the address or use one associated with an active Cloudflare user.
+ * - `SELF_INVITE`: remove the inviter's own address.
+ * - `RECIPIENT_NOT_ELIGIBLE`: remove the recipient, or contact Cloudflare Support for help with eligibility.
+ * When present, `errors[].source.pointer` identifies the affected request field.
+ * `/members/1/user/email`, for example, identifies the second submitted email address. Indices are
+ * zero-based. Callers must tolerate absent and unfamiliar reasons and use the human-readable `message`
+ * for guidance.
+ * If any entry fails validation, no invitations are sent. Correct or remove the indicated entries, then
+ * resubmit the batch to invite the remaining users. One rejection can report multiple validation errors:
+ * ```json
+ * {
+ *   "success": false,
+ *   "errors": [
+ *     {
+ *       "code": 1425,
+ *       "message": "Invalid member creation request: Cannot invite self to organizations",
+ *       "reason": "SELF_INVITE",
+ *       "source": {"pointer": "/members/0/user/email"}
+ *     },
+ *     {
+ *       "code": 1425,
+ *       "message": "Invalid member creation request: No active user with email address of \"nobody@example.com\"",
+ *       "reason": "NO_ACTIVE_USER_FOR_EMAIL",
+ *       "source": {"pointer": "/members/1/user/email"}
+ *     }
+ *   ],
+ *   "messages": [],
+ *   "result": null
+ * }
+ * ```
  * @link /organizations/{organizationId}/members:batchCreate
  */
 export async function membersBatchCreate(
@@ -147669,8 +147740,10 @@ export async function postK2SubscriptionsBySubscriptionIdConsume(
 /**
  * @summary List tenant accounts
  * @description Lists all Cloudflare accounts across this tenant's hierarchy using the legacy Account
- * response shape. Use `GET /organizations/{organization_id}/accounts` to list only accounts
- * immediately attached to a specific Organization using the modern Account response shape.
+ * response shape. Use `GET /organizations/{organization_id}/accounts` to list accounts
+ * immediately attached to a specific Organization (or, with `include_descendants=true`,
+ * attached anywhere in its subtree) using the modern Account response shape.
+ * `include_descendants` does not apply to this endpoint.
  * Use `page_token` and `page_size` for cursor pagination.
  * @link /tenants/{tenantId}/accounts
  */
