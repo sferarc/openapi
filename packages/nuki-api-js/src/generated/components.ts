@@ -213,7 +213,6 @@ import type {
 	PostAccountsResourceResponse,
 	PostAccountsResourceStatus400,
 	PostAccountsResourceStatus401,
-	PostAccountsResourceStatus409,
 	PostAccountUserResourceBody,
 	PostAccountUserResourcePath,
 	PostAccountUserResourceResponse,
@@ -476,6 +475,7 @@ export async function getAccountsResource(
 
 /**
  * @summary Update an account
+ * @description The email address cannot be changed with this endpoint. An email address that is different from the current one gives 400. Use POST /account/email/change to change the email address.
  * @link /account
  */
 export async function postAccountsResource(
@@ -493,9 +493,7 @@ export async function postAccountsResource(
 
 	const data = await request<
 		PostAccountsResourceResponse,
-		ErrorWrapper<
-			PostAccountsResourceStatus400 | PostAccountsResourceStatus401 | PostAccountsResourceStatus409
-		>,
+		ErrorWrapper<PostAccountsResourceStatus400 | PostAccountsResourceStatus401>,
 		PostAccountsResourceBody,
 		Record<string, string>,
 		Partial<PostAccountsResourceQuery>,

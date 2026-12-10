@@ -110,6 +110,10 @@ export const accountIntegrationSchema = z.object({
 		.optional()
 		.describe("If this is from a legacy integration this is set to true"),
 	tokenId: z.string().optional().describe("The tokenId if this a manual generated api token"),
+	purpose: z
+		.enum(["PERSONAL", "THIRD_PARTY"])
+		.optional()
+		.describe("The purpose of a manual api token, or null"),
 	advancedType: z
 		.string()
 		.optional()
@@ -337,8 +341,8 @@ export const addressReservationSchema = z.object({
 	isCurrentlyIssuingAuth: z.boolean(),
 	isCurrentlyRevokingAuth: z.boolean(),
 	hasCustomAccessTimes: z.boolean(),
-	currentlyRevokingAuth: z.boolean().optional(),
 	currentlyIssuingAuth: z.boolean().optional(),
+	currentlyRevokingAuth: z.boolean().optional(),
 });
 
 export const addressTokenSchema = z.object({
@@ -587,12 +591,14 @@ export const apiKeyTokenSchema = z.object({
 	description: z.string().optional().describe("The description"),
 	accessToken: z.string().optional().describe("The access token"),
 	scopes: z.array(z.string()).describe("The list of scopes"),
+	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional().describe("The purpose of the token"),
 	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
 });
 
 export const apiKeyTokenCreateSchema = z.object({
 	description: z.string().optional().describe("The description"),
 	scopes: z.array(z.string()).optional().describe("The list of scopes"),
+	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional().describe("The purpose"),
 });
 
 export const apiKeyTokenUpdateSchema = z.object({
@@ -877,8 +883,8 @@ export const metadataServiceSchema = z.object({
 	get defaultMediaType(): z.ZodOptional<typeof mediaTypeSchema> {
 		return mediaTypeSchema.optional();
 	},
-	allCharacterSetExtensionNames: z.array(z.string()).optional(),
 	allEncodingExtensionNames: z.array(z.string()).optional(),
+	allCharacterSetExtensionNames: z.array(z.string()).optional(),
 	allExtensionNames: z.array(z.string()).optional(),
 	allLanguageExtensionNames: z.array(z.string()).optional(),
 	allMediaTypeExtensionNames: z.array(z.string()).optional(),
@@ -2664,14 +2670,11 @@ export const postAccountsResourceStatus400Schema = z.unknown();
 
 export const postAccountsResourceStatus401Schema = z.unknown();
 
-export const postAccountsResourceStatus409Schema = z.unknown();
-
 export const postAccountsResourceResponseSchema = postAccountsResourceStatus204Schema;
 
 export const postAccountsResourceErrorSchema = z.union([
 	postAccountsResourceStatus400Schema,
 	postAccountsResourceStatus401Schema,
-	postAccountsResourceStatus409Schema,
 ]);
 
 export const postAccountsResourceBodySchema = accountUpdateSchema.describe(

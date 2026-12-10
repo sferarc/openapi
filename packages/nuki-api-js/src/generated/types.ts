@@ -186,6 +186,14 @@ export const accountIntegrationVersionEnum = {
 export type AccountIntegrationVersionEnumKey =
 	(typeof accountIntegrationVersionEnum)[keyof typeof accountIntegrationVersionEnum];
 
+export const accountIntegrationPurposeEnum = {
+	PERSONAL: "PERSONAL",
+	THIRD_PARTY: "THIRD_PARTY",
+} as const;
+
+export type AccountIntegrationPurposeEnumKey =
+	(typeof accountIntegrationPurposeEnum)[keyof typeof accountIntegrationPurposeEnum];
+
 export type AccountIntegration = {
 	/**
 	 * @description If the integration/device is an legacy or from the new oauth implementation
@@ -241,6 +249,10 @@ export type AccountIntegration = {
 	 * @description The tokenId if this a manual generated api token
 	 */
 	tokenId?: string | undefined;
+	/**
+	 * @description The purpose of a manual api token, or null
+	 */
+	purpose?: AccountIntegrationPurposeEnumKey | undefined;
 	/**
 	 * @description The enum advanced type (HEALTHCARE e.g.) if this integration is a advanced one
 	 */
@@ -744,8 +756,8 @@ export type AddressReservation = {
 	isCurrentlyIssuingAuth: boolean;
 	isCurrentlyRevokingAuth: boolean;
 	hasCustomAccessTimes: boolean;
-	currentlyRevokingAuth?: boolean | undefined;
 	currentlyIssuingAuth?: boolean | undefined;
+	currentlyRevokingAuth?: boolean | undefined;
 };
 
 export const addressTokenRedeemResultEnum = {
@@ -1260,6 +1272,14 @@ export type ApiKeyService = {
 	byActiveWebhook?: CompletableFutureListApiKey | undefined;
 };
 
+export const apiKeyTokenPurposeEnum = {
+	PERSONAL: "PERSONAL",
+	THIRD_PARTY: "THIRD_PARTY",
+} as const;
+
+export type ApiKeyTokenPurposeEnumKey =
+	(typeof apiKeyTokenPurposeEnum)[keyof typeof apiKeyTokenPurposeEnum];
+
 export type ApiKeyToken = {
 	/**
 	 * @description The id
@@ -1284,12 +1304,24 @@ export type ApiKeyToken = {
 	 */
 	scopes: string[];
 	/**
+	 * @description The purpose of the token
+	 */
+	purpose?: ApiKeyTokenPurposeEnumKey | undefined;
+	/**
 	 * @description The creation date
 	 *
 	 * Format: `date-time`
 	 */
 	creationDate: string;
 };
+
+export const apiKeyTokenCreatePurposeEnum = {
+	PERSONAL: "PERSONAL",
+	THIRD_PARTY: "THIRD_PARTY",
+} as const;
+
+export type ApiKeyTokenCreatePurposeEnumKey =
+	(typeof apiKeyTokenCreatePurposeEnum)[keyof typeof apiKeyTokenCreatePurposeEnum];
 
 export type ApiKeyTokenCreate = {
 	/**
@@ -1300,6 +1332,10 @@ export type ApiKeyTokenCreate = {
 	 * @description The list of scopes
 	 */
 	scopes?: string[] | undefined;
+	/**
+	 * @description The purpose
+	 */
+	purpose?: ApiKeyTokenCreatePurposeEnumKey | undefined;
 };
 
 export type ApiKeyTokenUpdate = {
@@ -1545,8 +1581,8 @@ export type MetadataService = {
 	defaultEncoding?: Encoding | undefined;
 	defaultLanguage?: Language | undefined;
 	defaultMediaType?: MediaType | undefined;
-	allCharacterSetExtensionNames?: string[] | undefined;
 	allEncodingExtensionNames?: string[] | undefined;
+	allCharacterSetExtensionNames?: string[] | undefined;
 	allExtensionNames?: string[] | undefined;
 	allLanguageExtensionNames?: string[] | undefined;
 	allMediaTypeExtensionNames?: string[] | undefined;
@@ -4176,8 +4212,6 @@ export type PostAccountsResourceStatus400 = unknown;
 
 export type PostAccountsResourceStatus401 = unknown;
 
-export type PostAccountsResourceStatus409 = unknown;
-
 /**
  * @description Account update representation
  */
@@ -4194,7 +4228,6 @@ export type PostAccountsResourceResponses = {
 	"204": PostAccountsResourceStatus204;
 	"400": PostAccountsResourceStatus400;
 	"401": PostAccountsResourceStatus401;
-	"409": PostAccountsResourceStatus409;
 };
 
 /**
