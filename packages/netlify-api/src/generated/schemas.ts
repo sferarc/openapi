@@ -1220,6 +1220,12 @@ export const deployFilesSchema = z
 					.describe(
 						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
 					),
+				generator: z
+					.string()
+					.optional()
+					.describe(
+						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
+					),
 				scale: z
 					.object({
 						min: z
@@ -5309,6 +5315,12 @@ export const createSiteDeployBodySchema = z
 					.describe(
 						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
 					),
+				generator: z
+					.string()
+					.optional()
+					.describe(
+						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
+					),
 				scale: z
 					.object({
 						min: z
@@ -5697,6 +5709,12 @@ export const updateSiteDeployBodySchema = z
 					.optional()
 					.describe(
 						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
+					),
+				generator: z
+					.string()
+					.optional()
+					.describe(
+						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
 					),
 				scale: z
 					.object({
