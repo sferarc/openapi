@@ -228619,6 +228619,192 @@ export type AigConfigCreatePolicyResponses = {
  */
 export type AigConfigCreatePolicyResponse = AigConfigCreatePolicyStatus200
 
+export type AigConfigSimulatePoliciesPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export const aigConfigSimulatePoliciesStatus200ResultReasonEnum = {
+  blocked: 'blocked',
+  limit_exceeded: 'limit_exceeded',
+} as const;
+
+export type AigConfigSimulatePoliciesStatus200ResultReasonEnumKey = (typeof aigConfigSimulatePoliciesStatus200ResultReasonEnum)[keyof typeof aigConfigSimulatePoliciesStatus200ResultReasonEnum]
+
+export type AigConfigSimulatePoliciesStatus200 = {
+  /**
+   * @description The decision for the test request.
+   */
+  result: {
+    /**
+     * @description Whether the gateway would let the request through.
+     */
+    allowed: boolean;
+    /**
+     * @description Each budget the request draws on. The request must be under the cap in all of them.
+     */
+    budgets: {
+      /**
+       * @description Who the spend belongs to: each field of the actor with its value, such as `metadata.team:"eng"`.
+       */
+      actor: string;
+      /**
+       * @description Whether this budget refuses the request.
+       */
+      exceeded: boolean;
+      /**
+       * @description The spend cap, in USD.
+       */
+      limit: number;
+      /**
+       * @description The policy whose spend cap the budget uses.
+       */
+      policy_name: string;
+      /**
+       * @description The spend this test assumes, in USD.
+       */
+      spent: number;
+    }[];
+    /**
+     * @description Why the request would be refused, when it would be. `blocked` is a block policy that matches, a block policy whose condition needs identity the request lacks, or no policy matching the request.
+     */
+    reason?: AigConfigSimulatePoliciesStatus200ResultReasonEnumKey | undefined;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigSimulatePoliciesStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigSimulatePoliciesStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigSimulatePoliciesBody = {
+  /**
+   * @description Drafts to apply over the live policies, as committing them would. Leave out to test only the live policies.
+   */
+  draft_ids?: string[] | undefined;
+  /**
+   * @description Who sends the test request. Leave out what a real request would not carry.
+   */
+  identity: {
+    /**
+     * @description Identity that Cloudflare sets, read as `cf`.
+     */
+    cf?: {
+      /**
+       * @description The common name of an Access service token, read as `cf.common_name`.
+       */
+      common_name?: string | undefined;
+      /**
+       * @description The two-letter country code of the request, read as `cf.country`.
+       */
+      country?: string | undefined;
+      /**
+       * @description Custom claims of the Access JWT, read as `cf.custom`. Values are strings, numbers, booleans or lists of strings.
+       */
+      custom?: {
+        [key: string]: string | number | boolean | string[];
+      } | undefined;
+      /**
+       * @description The Worker that called the AI binding, read as `cf.script_name`. Set only for requests from a Worker.
+       */
+      script_name?: string | undefined;
+      /**
+       * @description The Cloudflare Access user, read as `cf.user`.
+       */
+      user?: {
+        /**
+         * @description The user's email. Empty for a service token, and by default.
+         * @default ''
+         */
+        email?: string | undefined;
+        /**
+         * @description The user's identity provider groups. The gateway lists both each group's name and its ID, so pass the ones your policies name.
+         * @default []
+         */
+        groups?: string[] | undefined;
+        /**
+         * @description The Access user ID, the `sub` claim of the Access JWT.
+         */
+        id: string;
+      } | undefined;
+    } | undefined;
+    /**
+     * @description The `cf-aig-metadata` header of the request, read as `metadata`. Values are strings, numbers or booleans. As at the gateway, keys that start with `cf.` are ignored, and only the first 10 keys count.
+     */
+    metadata?: {
+      [key: string]: string | number | boolean;
+    } | undefined;
+  };
+  /**
+   * @description The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`.
+   */
+  model: string;
+  /**
+   * @description The provider the test request goes to, such as `openai`.
+   */
+  provider: string;
+  /**
+   * @description Spend so far in USD, keyed by policy name, for each spend cap's budget. Budgets left out have spent nothing. Give policies unique names to set their spend apart.
+   */
+  spent?: {
+    [key: string]: number;
+  } | undefined;
+} | undefined
+
+export type AigConfigSimulatePoliciesOptions = {
+  body?: AigConfigSimulatePoliciesBody | undefined;
+  path: AigConfigSimulatePoliciesPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigSimulatePoliciesResponses = {
+  '200': AigConfigSimulatePoliciesStatus200;
+  '400': AigConfigSimulatePoliciesStatus400;
+  '404': AigConfigSimulatePoliciesStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigSimulatePoliciesResponse = AigConfigSimulatePoliciesStatus200
+
 export type AigConfigDeletePolicyPath = {
   /**
    * @description The account ID.
@@ -229294,6 +229480,1356 @@ export type AigConfigGetPolicyUsageResponses = {
  * @description Union of all possible responses
  */
 export type AigConfigGetPolicyUsageResponse = AigConfigGetPolicyUsageStatus200
+
+export type AigConfigDeletePolicyDraftsPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export type AigConfigDeletePolicyDraftsStatus200 = {
+  result: {
+    /**
+     * @description How many drafts were discarded.
+     */
+    count: number;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigDeletePolicyDraftsStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigDeletePolicyDraftsOptions = {
+  body?: never | undefined;
+  path: AigConfigDeletePolicyDraftsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigDeletePolicyDraftsResponses = {
+  '200': AigConfigDeletePolicyDraftsStatus200;
+  '404': AigConfigDeletePolicyDraftsStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigDeletePolicyDraftsResponse = AigConfigDeletePolicyDraftsStatus200
+
+export type AigConfigListPolicyDraftsPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export type AigConfigListPolicyDraftsQuery = {
+  /**
+   * @description The page to return, from 1.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description How many drafts to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
+
+export const aigConfigListPolicyDraftsStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigListPolicyDraftsStatus200ResultActionPeriodEnumKey = (typeof aigConfigListPolicyDraftsStatus200ResultActionPeriodEnum)[keyof typeof aigConfigListPolicyDraftsStatus200ResultActionPeriodEnum]
+
+export const aigConfigListPolicyDraftsStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigListPolicyDraftsStatus200ResultActionTechniqueEnumKey = (typeof aigConfigListPolicyDraftsStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigListPolicyDraftsStatus200ResultActionTechniqueEnum]
+
+export type AigConfigListPolicyDraftsStatus200 = {
+  /**
+   * @description The drafts.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigListPolicyDraftsStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigListPolicyDraftsStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  }[];
+  /**
+   * @description Pagination details.
+   */
+  result_info: {
+    /**
+     * @description How many drafts this page has.
+     */
+    count: number;
+    /**
+     * @description The current page.
+     */
+    page: number;
+    /**
+     * @description The most drafts a page can hold.
+     */
+    per_page: number;
+    /**
+     * @description How many drafts the gateway has.
+     */
+    total_count: number;
+    /**
+     * @description How many pages there are.
+     */
+    total_pages: number;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigListPolicyDraftsStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigListPolicyDraftsStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigListPolicyDraftsOptions = {
+  body?: never | undefined;
+  path: AigConfigListPolicyDraftsPath;
+  query?: AigConfigListPolicyDraftsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigListPolicyDraftsResponses = {
+  '200': AigConfigListPolicyDraftsStatus200;
+  '400': AigConfigListPolicyDraftsStatus400;
+  '404': AigConfigListPolicyDraftsStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigListPolicyDraftsResponse = AigConfigListPolicyDraftsStatus200
+
+export type AigConfigCreatePolicyDraftPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export const aigConfigCreatePolicyDraftStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigCreatePolicyDraftStatus200ResultActionPeriodEnumKey = (typeof aigConfigCreatePolicyDraftStatus200ResultActionPeriodEnum)[keyof typeof aigConfigCreatePolicyDraftStatus200ResultActionPeriodEnum]
+
+export const aigConfigCreatePolicyDraftStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigCreatePolicyDraftStatus200ResultActionTechniqueEnumKey = (typeof aigConfigCreatePolicyDraftStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigCreatePolicyDraftStatus200ResultActionTechniqueEnum]
+
+export type AigConfigCreatePolicyDraftStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigCreatePolicyDraftStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigCreatePolicyDraftStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigCreatePolicyDraftStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCreatePolicyDraftStatus403 = {
+  errors: {
+    /**
+     * @example 7029
+     */
+    code: number;
+    /**
+     * @example Maximum of 100 policy drafts per gateway reached
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCreatePolicyDraftStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export const aigConfigCreatePolicyDraftRequestActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigCreatePolicyDraftRequestActionPeriodEnumKey = (typeof aigConfigCreatePolicyDraftRequestActionPeriodEnum)[keyof typeof aigConfigCreatePolicyDraftRequestActionPeriodEnum]
+
+export const aigConfigCreatePolicyDraftRequestActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigCreatePolicyDraftRequestActionTechniqueEnumKey = (typeof aigConfigCreatePolicyDraftRequestActionTechniqueEnum)[keyof typeof aigConfigCreatePolicyDraftRequestActionTechniqueEnum]
+
+export type AigConfigCreatePolicyDraftBody = {
+  /**
+   * @description What the policy does to matching requests.
+   */
+  action: {
+    /**
+     * @description Allow matching requests with no limit.
+     */
+    type: 'no-limit';
+  } | {
+    /**
+     * @description When true, block requests that do not match `resource` instead.
+     */
+    except?: boolean | undefined;
+    /**
+     * @description Block matching requests.
+     */
+    type: 'block';
+  } | {
+    /**
+     * @description Up to 5 alerts. Only for `named-interval`.
+     */
+    alerts?: {
+      /**
+       * @description The share of the limit, in whole percent, at which to alert.
+       * @minimum 1
+       * @maximum 100
+       */
+      percentage: number;
+    }[] | undefined;
+    /**
+     * @description The spend limit in USD.
+     */
+    amount: number;
+    /**
+     * @description A UTC calendar period. Required for `named-interval`, and only for it.
+     */
+    period?: AigConfigCreatePolicyDraftRequestActionPeriodEnumKey | undefined;
+    /**
+     * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+     */
+    technique: AigConfigCreatePolicyDraftRequestActionTechniqueEnumKey;
+    /**
+     * @description Limit spend over a time window or a calendar period.
+     */
+    type: 'limit';
+    /**
+     * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+     */
+    window?: number | undefined;
+  };
+  /**
+   * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+   */
+  actor: string;
+  /**
+   * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+   */
+  condition: string;
+  /**
+   * @description Whether the policy applies to requests. Defaults to true.
+   * @default true
+   */
+  enabled?: boolean | undefined;
+  /**
+   * @description A label for the policy.
+   */
+  name: string;
+  /**
+   * @description The requests the policy applies to. Omit both fields to match every request.
+   */
+  resource: {
+    /**
+     * @description The models to match. Omit to match every model.
+     */
+    models?: string[] | undefined;
+    /**
+     * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+     */
+    providers?: string[] | undefined;
+  };
+} | undefined
+
+export type AigConfigCreatePolicyDraftOptions = {
+  body?: AigConfigCreatePolicyDraftBody | undefined;
+  path: AigConfigCreatePolicyDraftPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigCreatePolicyDraftResponses = {
+  '200': AigConfigCreatePolicyDraftStatus200;
+  '400': AigConfigCreatePolicyDraftStatus400;
+  '403': AigConfigCreatePolicyDraftStatus403;
+  '404': AigConfigCreatePolicyDraftStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigCreatePolicyDraftResponse = AigConfigCreatePolicyDraftStatus200
+
+export type AigConfigCommitPolicyDraftsPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+}
+
+export const aigConfigCommitPolicyDraftsStatus200ResultCommittedActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigCommitPolicyDraftsStatus200ResultCommittedActionPeriodEnumKey = (typeof aigConfigCommitPolicyDraftsStatus200ResultCommittedActionPeriodEnum)[keyof typeof aigConfigCommitPolicyDraftsStatus200ResultCommittedActionPeriodEnum]
+
+export const aigConfigCommitPolicyDraftsStatus200ResultCommittedActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigCommitPolicyDraftsStatus200ResultCommittedActionTechniqueEnumKey = (typeof aigConfigCommitPolicyDraftsStatus200ResultCommittedActionTechniqueEnum)[keyof typeof aigConfigCommitPolicyDraftsStatus200ResultCommittedActionTechniqueEnum]
+
+export type AigConfigCommitPolicyDraftsStatus200 = {
+  result: {
+    /**
+     * @description The policies that went live.
+     */
+    committed: {
+      /**
+       * @description What the policy does to matching requests.
+       */
+      action: {
+        /**
+         * @description Allow matching requests with no limit.
+         */
+        type: 'no-limit';
+      } | {
+        /**
+         * @description When true, block requests that do not match `resource` instead.
+         */
+        except?: boolean | undefined;
+        /**
+         * @description Block matching requests.
+         */
+        type: 'block';
+      } | {
+        /**
+         * @description Up to 5 alerts. Only for `named-interval`.
+         */
+        alerts?: {
+          /**
+           * @description The share of the limit, in whole percent, at which to alert.
+           * @minimum 1
+           * @maximum 100
+           */
+          percentage: number;
+        }[] | undefined;
+        /**
+         * @description The spend limit in USD.
+         */
+        amount: number;
+        /**
+         * @description A UTC calendar period. Required for `named-interval`, and only for it.
+         */
+        period?: AigConfigCommitPolicyDraftsStatus200ResultCommittedActionPeriodEnumKey | undefined;
+        /**
+         * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+         */
+        technique: AigConfigCommitPolicyDraftsStatus200ResultCommittedActionTechniqueEnumKey;
+        /**
+         * @description Limit spend over a time window or a calendar period.
+         */
+        type: 'limit';
+        /**
+         * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+         */
+        window?: number | undefined;
+      };
+      /**
+       * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+       */
+      actor: string;
+      /**
+       * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+       */
+      condition: string;
+      /**
+       * @description When the policy was created.
+       *
+       * Format: `date-time`
+       */
+      readonly created_at: string;
+      /**
+       * @description Whether the policy applies to requests.
+       */
+      enabled: boolean;
+      /**
+       * @description The policy ID.
+       *
+       * Format: `uuid`
+       */
+      id: string;
+      /**
+       * @description When the policy was last changed.
+       *
+       * Format: `date-time`
+       */
+      readonly modified_at: string;
+      /**
+       * @description A label for the policy.
+       */
+      name: string;
+      /**
+       * @description The requests the policy applies to. Omit both fields to match every request.
+       */
+      resource: {
+        /**
+         * @description The models to match. Omit to match every model.
+         */
+        models?: string[] | undefined;
+        /**
+         * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+         */
+        providers?: string[] | undefined;
+      };
+    }[];
+    /**
+     * @description The drafts that failed, which are still drafts.
+     */
+    failed: {
+      /**
+       * @description The ID of the draft.
+       */
+      id: string;
+      /**
+       * @description Why it failed.
+       */
+      message: string;
+    }[];
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigCommitPolicyDraftsStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCommitPolicyDraftsStatus403 = {
+  errors: {
+    /**
+     * @example 7025
+     */
+    code: number;
+    /**
+     * @example Maximum of 100 policies per gateway reached
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCommitPolicyDraftsStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigCommitPolicyDraftsBody = {
+  /**
+   * @description The drafts to commit. Leave out to commit every draft.
+   */
+  ids?: string[] | undefined;
+} | undefined
+
+export type AigConfigCommitPolicyDraftsOptions = {
+  body?: AigConfigCommitPolicyDraftsBody | undefined;
+  path: AigConfigCommitPolicyDraftsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigCommitPolicyDraftsResponses = {
+  '200': AigConfigCommitPolicyDraftsStatus200;
+  '400': AigConfigCommitPolicyDraftsStatus400;
+  '403': AigConfigCommitPolicyDraftsStatus403;
+  '404': AigConfigCommitPolicyDraftsStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigCommitPolicyDraftsResponse = AigConfigCommitPolicyDraftsStatus200
+
+export type AigConfigDeletePolicyDraftPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export type AigConfigDeletePolicyDraftStatus200 = {
+  result: {
+    /**
+     * @description The ID of the discarded draft.
+     */
+    id: string;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigDeletePolicyDraftStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigDeletePolicyDraftOptions = {
+  body?: never | undefined;
+  path: AigConfigDeletePolicyDraftPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigDeletePolicyDraftResponses = {
+  '200': AigConfigDeletePolicyDraftStatus200;
+  '404': AigConfigDeletePolicyDraftStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigDeletePolicyDraftResponse = AigConfigDeletePolicyDraftStatus200
+
+export type AigConfigGetPolicyDraftPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export const aigConfigGetPolicyDraftStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigGetPolicyDraftStatus200ResultActionPeriodEnumKey = (typeof aigConfigGetPolicyDraftStatus200ResultActionPeriodEnum)[keyof typeof aigConfigGetPolicyDraftStatus200ResultActionPeriodEnum]
+
+export const aigConfigGetPolicyDraftStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigGetPolicyDraftStatus200ResultActionTechniqueEnumKey = (typeof aigConfigGetPolicyDraftStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigGetPolicyDraftStatus200ResultActionTechniqueEnum]
+
+export type AigConfigGetPolicyDraftStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigGetPolicyDraftStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigGetPolicyDraftStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigGetPolicyDraftStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigGetPolicyDraftOptions = {
+  body?: never | undefined;
+  path: AigConfigGetPolicyDraftPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigGetPolicyDraftResponses = {
+  '200': AigConfigGetPolicyDraftStatus200;
+  '404': AigConfigGetPolicyDraftStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigGetPolicyDraftResponse = AigConfigGetPolicyDraftStatus200
+
+export type AigConfigUpdatePolicyDraftPath = {
+  /**
+   * @description The account ID.
+   * @example 3ebbcb006d4d46d7bb6a8c7f14676cb0
+   */
+  accountId: string;
+  /**
+   * @description The gateway ID.
+   * @example my-gateway
+   */
+  gatewayId: string;
+  /**
+   * @description The policy ID.
+   * @example c8c1b6f0-2f4a-4a3e-9f1a-3d6f1e2b7c90
+   */
+  id: string;
+}
+
+export const aigConfigUpdatePolicyDraftStatus200ResultActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigUpdatePolicyDraftStatus200ResultActionPeriodEnumKey = (typeof aigConfigUpdatePolicyDraftStatus200ResultActionPeriodEnum)[keyof typeof aigConfigUpdatePolicyDraftStatus200ResultActionPeriodEnum]
+
+export const aigConfigUpdatePolicyDraftStatus200ResultActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigUpdatePolicyDraftStatus200ResultActionTechniqueEnumKey = (typeof aigConfigUpdatePolicyDraftStatus200ResultActionTechniqueEnum)[keyof typeof aigConfigUpdatePolicyDraftStatus200ResultActionTechniqueEnum]
+
+export type AigConfigUpdatePolicyDraftStatus200 = {
+  /**
+   * @description The policy.
+   */
+  result: {
+    /**
+     * @description What the policy does to matching requests.
+     */
+    action: {
+      /**
+       * @description Allow matching requests with no limit.
+       */
+      type: 'no-limit';
+    } | {
+      /**
+       * @description When true, block requests that do not match `resource` instead.
+       */
+      except?: boolean | undefined;
+      /**
+       * @description Block matching requests.
+       */
+      type: 'block';
+    } | {
+      /**
+       * @description Up to 5 alerts. Only for `named-interval`.
+       */
+      alerts?: {
+        /**
+         * @description The share of the limit, in whole percent, at which to alert.
+         * @minimum 1
+         * @maximum 100
+         */
+        percentage: number;
+      }[] | undefined;
+      /**
+       * @description The spend limit in USD.
+       */
+      amount: number;
+      /**
+       * @description A UTC calendar period. Required for `named-interval`, and only for it.
+       */
+      period?: AigConfigUpdatePolicyDraftStatus200ResultActionPeriodEnumKey | undefined;
+      /**
+       * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+       */
+      technique: AigConfigUpdatePolicyDraftStatus200ResultActionTechniqueEnumKey;
+      /**
+       * @description Limit spend over a time window or a calendar period.
+       */
+      type: 'limit';
+      /**
+       * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+       */
+      window?: number | undefined;
+    };
+    /**
+     * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+     */
+    actor: string;
+    /**
+     * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+     */
+    condition: string;
+    /**
+     * @description When the policy was created.
+     *
+     * Format: `date-time`
+     */
+    readonly created_at: string;
+    /**
+     * @description Whether the policy applies to requests.
+     */
+    enabled: boolean;
+    /**
+     * @description The policy ID.
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description When the policy was last changed.
+     *
+     * Format: `date-time`
+     */
+    readonly modified_at: string;
+    /**
+     * @description A label for the policy.
+     */
+    name: string;
+    /**
+     * @description The requests the policy applies to. Omit both fields to match every request.
+     */
+    resource: {
+      /**
+       * @description The models to match. Omit to match every model.
+       */
+      models?: string[] | undefined;
+      /**
+       * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+       */
+      providers?: string[] | undefined;
+    };
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: true;
+}
+
+export type AigConfigUpdatePolicyDraftStatus400 = {
+  errors: {
+    /**
+     * @example 7001
+     */
+    code: number;
+    /**
+     * @example Input Validation Error
+     */
+    message: string;
+    path: string[];
+  }[];
+  success: boolean;
+}
+
+export type AigConfigUpdatePolicyDraftStatus403 = {
+  errors: {
+    /**
+     * @example 7029
+     */
+    code: number;
+    /**
+     * @example Maximum of 100 policy drafts per gateway reached
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export type AigConfigUpdatePolicyDraftStatus404 = {
+  errors: {
+    /**
+     * @example 7002
+     */
+    code: number;
+    /**
+     * @example Not Found
+     */
+    message: string;
+  }[];
+  success: boolean;
+}
+
+export const aigConfigUpdatePolicyDraftRequestActionPeriodEnum = {
+  monthly: 'monthly',
+  weekly: 'weekly',
+  daily: 'daily',
+  hourly: 'hourly',
+} as const;
+
+export type AigConfigUpdatePolicyDraftRequestActionPeriodEnumKey = (typeof aigConfigUpdatePolicyDraftRequestActionPeriodEnum)[keyof typeof aigConfigUpdatePolicyDraftRequestActionPeriodEnum]
+
+export const aigConfigUpdatePolicyDraftRequestActionTechniqueEnum = {
+  fixed: 'fixed',
+  sliding: 'sliding',
+  'named-interval': 'named-interval',
+} as const;
+
+export type AigConfigUpdatePolicyDraftRequestActionTechniqueEnumKey = (typeof aigConfigUpdatePolicyDraftRequestActionTechniqueEnum)[keyof typeof aigConfigUpdatePolicyDraftRequestActionTechniqueEnum]
+
+export type AigConfigUpdatePolicyDraftBody = {
+  /**
+   * @description What the policy does to matching requests.
+   */
+  action: {
+    /**
+     * @description Allow matching requests with no limit.
+     */
+    type: 'no-limit';
+  } | {
+    /**
+     * @description When true, block requests that do not match `resource` instead.
+     */
+    except?: boolean | undefined;
+    /**
+     * @description Block matching requests.
+     */
+    type: 'block';
+  } | {
+    /**
+     * @description Up to 5 alerts. Only for `named-interval`.
+     */
+    alerts?: {
+      /**
+       * @description The share of the limit, in whole percent, at which to alert.
+       * @minimum 1
+       * @maximum 100
+       */
+      percentage: number;
+    }[] | undefined;
+    /**
+     * @description The spend limit in USD.
+     */
+    amount: number;
+    /**
+     * @description A UTC calendar period. Required for `named-interval`, and only for it.
+     */
+    period?: AigConfigUpdatePolicyDraftRequestActionPeriodEnumKey | undefined;
+    /**
+     * @description How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`.
+     */
+    technique: AigConfigUpdatePolicyDraftRequestActionTechniqueEnumKey;
+    /**
+     * @description Limit spend over a time window or a calendar period.
+     */
+    type: 'limit';
+    /**
+     * @description The window length in seconds. Required for `fixed` and `sliding`, and only for them.
+     */
+    window?: number | undefined;
+  };
+  /**
+   * @description Who the policy applies to: a template whose `{…}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit.
+   */
+  actor: string;
+  /**
+   * @description A CEL expression over `cf` and `metadata`; the policy applies when it is true.
+   */
+  condition: string;
+  /**
+   * @description Whether the policy applies to requests.
+   */
+  enabled: boolean;
+  /**
+   * @description A label for the policy.
+   */
+  name: string;
+  /**
+   * @description The requests the policy applies to. Omit both fields to match every request.
+   */
+  resource: {
+    /**
+     * @description The models to match. Omit to match every model.
+     */
+    models?: string[] | undefined;
+    /**
+     * @description The providers to match. Omit to match every provider. With `models`, list exactly one.
+     */
+    providers?: string[] | undefined;
+  };
+} | undefined
+
+export type AigConfigUpdatePolicyDraftOptions = {
+  body?: AigConfigUpdatePolicyDraftBody | undefined;
+  path: AigConfigUpdatePolicyDraftPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AigConfigUpdatePolicyDraftResponses = {
+  '200': AigConfigUpdatePolicyDraftStatus200;
+  '400': AigConfigUpdatePolicyDraftStatus400;
+  '403': AigConfigUpdatePolicyDraftStatus403;
+  '404': AigConfigUpdatePolicyDraftStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AigConfigUpdatePolicyDraftResponse = AigConfigUpdatePolicyDraftStatus200
 
 export type AigConfigListProvidersPath = {
   /**
