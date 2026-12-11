@@ -1753,6 +1753,12 @@ export type DeployFiles = {
 				 */
 				runtime_version?: string | undefined;
 				/**
+				 * @description The tool that generated the server, such as a framework adapter and its
+				 * version.
+				 *
+				 */
+				generator?: string | undefined;
+				/**
 				 * @description How many instances of the server run.
 				 */
 				scale?:
@@ -7304,6 +7310,12 @@ export type CreateSiteDeployBody = {
 				 */
 				runtime_version?: string | undefined;
 				/**
+				 * @description The tool that generated the server, such as a framework adapter and its
+				 * version.
+				 *
+				 */
+				generator?: string | undefined;
+				/**
 				 * @description How many instances of the server run.
 				 */
 				scale?:
@@ -7789,6 +7801,12 @@ export type UpdateSiteDeployBody = {
 				 *
 				 */
 				runtime_version?: string | undefined;
+				/**
+				 * @description The tool that generated the server, such as a framework adapter and its
+				 * version.
+				 *
+				 */
+				generator?: string | undefined;
 				/**
 				 * @description How many instances of the server run.
 				 */
