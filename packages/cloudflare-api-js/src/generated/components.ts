@@ -1141,6 +1141,12 @@ import type {
 	AigBillingTopupEligibilityStatus400,
 	AigBillingTopupEligibilityStatus403,
 	AigBillingTopupEligibilityStatus404,
+	AigConfigCommitPolicyDraftsBody,
+	AigConfigCommitPolicyDraftsPath,
+	AigConfigCommitPolicyDraftsResponse,
+	AigConfigCommitPolicyDraftsStatus400,
+	AigConfigCommitPolicyDraftsStatus403,
+	AigConfigCommitPolicyDraftsStatus404,
 	AigConfigCreateAccountProviderBody,
 	AigConfigCreateAccountProviderCostBody,
 	AigConfigCreateAccountProviderCostPath,
@@ -1170,6 +1176,12 @@ import type {
 	AigConfigCreateModelAliasResponse,
 	AigConfigCreateModelAliasStatus400,
 	AigConfigCreatePolicyBody,
+	AigConfigCreatePolicyDraftBody,
+	AigConfigCreatePolicyDraftPath,
+	AigConfigCreatePolicyDraftResponse,
+	AigConfigCreatePolicyDraftStatus400,
+	AigConfigCreatePolicyDraftStatus403,
+	AigConfigCreatePolicyDraftStatus404,
 	AigConfigCreatePolicyPath,
 	AigConfigCreatePolicyResponse,
 	AigConfigCreatePolicyStatus400,
@@ -1208,6 +1220,12 @@ import type {
 	AigConfigDeleteModelAliasPath,
 	AigConfigDeleteModelAliasResponse,
 	AigConfigDeleteModelAliasStatus400,
+	AigConfigDeletePolicyDraftPath,
+	AigConfigDeletePolicyDraftResponse,
+	AigConfigDeletePolicyDraftStatus404,
+	AigConfigDeletePolicyDraftsPath,
+	AigConfigDeletePolicyDraftsResponse,
+	AigConfigDeletePolicyDraftsStatus404,
 	AigConfigDeletePolicyPath,
 	AigConfigDeletePolicyResponse,
 	AigConfigDeletePolicyStatus404,
@@ -1266,6 +1284,9 @@ import type {
 	AigConfigGetModelAliasPath,
 	AigConfigGetModelAliasResponse,
 	AigConfigGetModelAliasStatus400,
+	AigConfigGetPolicyDraftPath,
+	AigConfigGetPolicyDraftResponse,
+	AigConfigGetPolicyDraftStatus404,
 	AigConfigGetPolicyPath,
 	AigConfigGetPolicyResponse,
 	AigConfigGetPolicyStatus404,
@@ -1328,6 +1349,11 @@ import type {
 	AigConfigListPoliciesResponse,
 	AigConfigListPoliciesStatus400,
 	AigConfigListPoliciesStatus404,
+	AigConfigListPolicyDraftsPath,
+	AigConfigListPolicyDraftsQuery,
+	AigConfigListPolicyDraftsResponse,
+	AigConfigListPolicyDraftsStatus400,
+	AigConfigListPolicyDraftsStatus404,
 	AigConfigListProvidersPath,
 	AigConfigListProvidersQuery,
 	AigConfigListProvidersResponse,
@@ -1352,6 +1378,11 @@ import type {
 	AigConfigPostGatewayDynamicRouteVersionPath,
 	AigConfigPostGatewayDynamicRouteVersionResponse,
 	AigConfigPostGatewayDynamicRouteVersionStatus400,
+	AigConfigSimulatePoliciesBody,
+	AigConfigSimulatePoliciesPath,
+	AigConfigSimulatePoliciesResponse,
+	AigConfigSimulatePoliciesStatus400,
+	AigConfigSimulatePoliciesStatus404,
 	AigConfigTestProvidersBody,
 	AigConfigTestProvidersPath,
 	AigConfigTestProvidersResponse,
@@ -1386,6 +1417,12 @@ import type {
 	AigConfigUpdateModelAliasPath,
 	AigConfigUpdateModelAliasResponse,
 	AigConfigUpdateModelAliasStatus400,
+	AigConfigUpdatePolicyDraftBody,
+	AigConfigUpdatePolicyDraftPath,
+	AigConfigUpdatePolicyDraftResponse,
+	AigConfigUpdatePolicyDraftStatus400,
+	AigConfigUpdatePolicyDraftStatus403,
+	AigConfigUpdatePolicyDraftStatus404,
 	AigConfigUpdateProvidersBody,
 	AigConfigUpdateProvidersPath,
 	AigConfigUpdateProvidersResponse,
@@ -39181,7 +39218,7 @@ export async function aigConfigListPolicies(
 
 /**
  * @summary Create a policy
- * @description Creates a policy on a gateway. It applies to requests as soon as it's created. A gateway can have up to 100 policies.
+ * @description Creates a policy on a gateway. It applies to requests within 15 minutes. A gateway can have up to 100 policies.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies
  */
 export async function aigConfigCreatePolicy(
@@ -39227,8 +39264,51 @@ export async function aigConfigCreatePolicy(
 }
 
 /**
+ * @summary Simulate a request
+ * @description Shows what the gateway's policies would decide for a test request, without sending it or recording spend. Pass `draft_ids` to apply drafts over the live policies first: the result is what committing those drafts would decide.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/simulate
+ */
+export async function aigConfigSimulatePolicies(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigSimulatePoliciesPath;
+		body?: AigConfigSimulatePoliciesBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigSimulatePoliciesResponse,
+		ErrorWrapper<AigConfigSimulatePoliciesStatus400 | AigConfigSimulatePoliciesStatus404>,
+		AigConfigSimulatePoliciesBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigSimulatePoliciesPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/simulate`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Delete a policy
- * @description Deletes a policy from a gateway.
+ * @description Deletes a policy from a gateway. It also discards the policy's draft, if any.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}
  */
 export async function aigConfigDeletePolicy(
@@ -39316,7 +39396,7 @@ export async function aigConfigGetPolicy(
 
 /**
  * @summary Edit a policy
- * @description Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values.
+ * @description Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values. The change applies to requests within 15 minutes. It also discards the policy's draft, if any.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}
  */
 export async function aigConfigEditPolicy(
@@ -39405,6 +39485,322 @@ export async function aigConfigGetPolicyUsage(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policies/${encodeURIComponent(String(pathParams.id))}/usage`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Discard all policy drafts
+ * @description Discards every draft on a gateway, including drafts saved in the dashboard. Live policies are unchanged.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts
+ */
+export async function aigConfigDeletePolicyDrafts(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AigConfigDeletePolicyDraftsPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigDeletePolicyDraftsResponse,
+		ErrorWrapper<AigConfigDeletePolicyDraftsStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigDeletePolicyDraftsPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List policy drafts
+ * @description Lists the drafts on a gateway, oldest first. The dashboard and the API share them.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts
+ */
+export async function aigConfigListPolicyDrafts(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AigConfigListPolicyDraftsPath;
+		queryParams?: Partial<AigConfigListPolicyDraftsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigListPolicyDraftsResponse,
+		ErrorWrapper<AigConfigListPolicyDraftsStatus400 | AigConfigListPolicyDraftsStatus404>,
+		null,
+		Record<string, string>,
+		Partial<AigConfigListPolicyDraftsQuery>,
+		AigConfigListPolicyDraftsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Draft a new policy
+ * @description Saves a draft of a new policy. It applies to no requests until committed. A gateway can have up to 100 drafts.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts
+ */
+export async function aigConfigCreatePolicyDraft(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigCreatePolicyDraftPath;
+		body?: AigConfigCreatePolicyDraftBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigCreatePolicyDraftResponse,
+		ErrorWrapper<
+			| AigConfigCreatePolicyDraftStatus400
+			| AigConfigCreatePolicyDraftStatus403
+			| AigConfigCreatePolicyDraftStatus404
+		>,
+		AigConfigCreatePolicyDraftBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigCreatePolicyDraftPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Commit policy drafts
+ * @description Makes drafts live, oldest first: the drafts in `ids`, or every draft on the gateway, including drafts saved in the dashboard, when `ids` is left out. A draft that fails stays a draft and is listed in `failed`; the rest still commit. Committed changes apply to requests within 15 minutes. Refuses, committing nothing, when the gateway would have more than 100 policies.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/commit
+ */
+export async function aigConfigCommitPolicyDrafts(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigCommitPolicyDraftsPath;
+		body?: AigConfigCommitPolicyDraftsBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+	const data = await request<
+		AigConfigCommitPolicyDraftsResponse,
+		ErrorWrapper<
+			| AigConfigCommitPolicyDraftsStatus400
+			| AigConfigCommitPolicyDraftsStatus403
+			| AigConfigCommitPolicyDraftsStatus404
+		>,
+		AigConfigCommitPolicyDraftsBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigCommitPolicyDraftsPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts/commit`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Discard a policy draft
+ * @description Discards a draft. The live policy, if any, is unchanged.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}
+ */
+export async function aigConfigDeletePolicyDraft(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AigConfigDeletePolicyDraftPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigDeletePolicyDraftResponse,
+		ErrorWrapper<AigConfigDeletePolicyDraftStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigDeletePolicyDraftPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts/${encodeURIComponent(String(pathParams.id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a policy draft
+ * @description Retrieves a draft on a gateway.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}
+ */
+export async function aigConfigGetPolicyDraft(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AigConfigGetPolicyDraftPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigGetPolicyDraftResponse,
+		ErrorWrapper<AigConfigGetPolicyDraftStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigGetPolicyDraftPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts/${encodeURIComponent(String(pathParams.id))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Draft changes to a policy
+ * @description Saves a draft of a live policy, or replaces an existing draft. Every field is required.
+ * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}
+ */
+export async function aigConfigUpdatePolicyDraft(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: AigConfigUpdatePolicyDraftPath;
+		body?: AigConfigUpdatePolicyDraftBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.gatewayId == null || String(pathParams.gatewayId) === "") {
+		throw new Error(`Missing required path parameter: gatewayId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		AigConfigUpdatePolicyDraftResponse,
+		ErrorWrapper<
+			| AigConfigUpdatePolicyDraftStatus400
+			| AigConfigUpdatePolicyDraftStatus403
+			| AigConfigUpdatePolicyDraftStatus404
+		>,
+		AigConfigUpdatePolicyDraftBody,
+		Record<string, string>,
+		Record<string, string>,
+		AigConfigUpdatePolicyDraftPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai-gateway/gateways/${encodeURIComponent(String(pathParams.gatewayId))}/policy_drafts/${encodeURIComponent(String(pathParams.id))}`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -183984,12 +184380,28 @@ export const operationsByPath = {
 		aigConfigUpdateModelAlias,
 	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies": aigConfigListPolicies,
 	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies": aigConfigCreatePolicy,
+	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/simulate":
+		aigConfigSimulatePolicies,
 	"DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}":
 		aigConfigDeletePolicy,
 	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}": aigConfigGetPolicy,
 	"PATCH /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}": aigConfigEditPolicy,
 	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}/usage":
 		aigConfigGetPolicyUsage,
+	"DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts":
+		aigConfigDeletePolicyDrafts,
+	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts":
+		aigConfigListPolicyDrafts,
+	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts":
+		aigConfigCreatePolicyDraft,
+	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/commit":
+		aigConfigCommitPolicyDrafts,
+	"DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}":
+		aigConfigDeletePolicyDraft,
+	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}":
+		aigConfigGetPolicyDraft,
+	"PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}":
+		aigConfigUpdatePolicyDraft,
 	"GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs":
 		aigConfigListProviders,
 	"POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs":
@@ -189852,10 +190264,20 @@ export const operationsByTag = {
 	aiGatewayPolicies: {
 		aigConfigListPolicies,
 		aigConfigCreatePolicy,
+		aigConfigSimulatePolicies,
 		aigConfigDeletePolicy,
 		aigConfigGetPolicy,
 		aigConfigEditPolicy,
 		aigConfigGetPolicyUsage,
+	},
+	aiGatewayPolicyDrafts: {
+		aigConfigDeletePolicyDrafts,
+		aigConfigListPolicyDrafts,
+		aigConfigCreatePolicyDraft,
+		aigConfigCommitPolicyDrafts,
+		aigConfigDeletePolicyDraft,
+		aigConfigGetPolicyDraft,
+		aigConfigUpdatePolicyDraft,
 	},
 	aiGatewayProviderConfigs: {
 		aigConfigListProviders,
@@ -195222,9 +195644,15 @@ export const tagDictionary = {
 	},
 	aiGatewayPolicies: {
 		GET: ["aigConfigListPolicies", "aigConfigGetPolicy", "aigConfigGetPolicyUsage"],
-		POST: ["aigConfigCreatePolicy"],
+		POST: ["aigConfigCreatePolicy", "aigConfigSimulatePolicies"],
 		DELETE: ["aigConfigDeletePolicy"],
 		PATCH: ["aigConfigEditPolicy"],
+	},
+	aiGatewayPolicyDrafts: {
+		DELETE: ["aigConfigDeletePolicyDrafts", "aigConfigDeletePolicyDraft"],
+		GET: ["aigConfigListPolicyDrafts", "aigConfigGetPolicyDraft"],
+		POST: ["aigConfigCreatePolicyDraft", "aigConfigCommitPolicyDrafts"],
+		PUT: ["aigConfigUpdatePolicyDraft"],
 	},
 	aiGatewayProviderConfigs: {
 		GET: ["aigConfigListProviders", "aigConfigFetchProviders"],

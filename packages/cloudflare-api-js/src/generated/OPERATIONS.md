@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3998 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4006 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1433,10 +1433,23 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 3998 operatio
 | --- | --- | --- |
 | `client.api.aiGatewayPolicies.aigConfigListPolicies` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies` | List policies |
 | `client.api.aiGatewayPolicies.aigConfigCreatePolicy` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies` | Create a policy |
+| `client.api.aiGatewayPolicies.aigConfigSimulatePolicies` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/simulate` | Simulate a request |
 | `client.api.aiGatewayPolicies.aigConfigDeletePolicy` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Delete a policy |
 | `client.api.aiGatewayPolicies.aigConfigGetPolicy` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Get a policy |
 | `client.api.aiGatewayPolicies.aigConfigEditPolicy` | `PATCH /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}` | Edit a policy |
 | `client.api.aiGatewayPolicies.aigConfigGetPolicyUsage` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policies/{id}/usage` | Get policy usage |
+
+## aiGatewayPolicyDrafts
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.aiGatewayPolicyDrafts.aigConfigDeletePolicyDrafts` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts` | Discard all policy drafts |
+| `client.api.aiGatewayPolicyDrafts.aigConfigListPolicyDrafts` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts` | List policy drafts |
+| `client.api.aiGatewayPolicyDrafts.aigConfigCreatePolicyDraft` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts` | Draft a new policy |
+| `client.api.aiGatewayPolicyDrafts.aigConfigCommitPolicyDrafts` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/commit` | Commit policy drafts |
+| `client.api.aiGatewayPolicyDrafts.aigConfigDeletePolicyDraft` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}` | Discard a policy draft |
+| `client.api.aiGatewayPolicyDrafts.aigConfigGetPolicyDraft` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}` | Get a policy draft |
+| `client.api.aiGatewayPolicyDrafts.aigConfigUpdatePolicyDraft` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/policy_drafts/{id}` | Draft changes to a policy |
 
 ## aiGatewayProviderConfigs
 
