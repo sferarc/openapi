@@ -54540,6 +54540,34 @@ export type GetAllLogDrainsStatus200 =
 						createdAt: number;
 						delivery:
 							| {
+									auth?:
+										| (
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														mode: "jwt_bearer";
+														type: "oidc";
+												  }
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														/**
+														 * @description RFC 9396 authorization details, as a JSON object or array string.
+														 */
+														authorizationDetails?: string | undefined;
+														clientId?: string | undefined;
+														mode: "token_exchange";
+														resource?: string | undefined;
+														scope?: string | undefined;
+														tokenUrl: string;
+														type: "oidc";
+												  }
+										  )
+										| undefined;
 									compression?:
 										| GetAllLogDrainsStatus200DrainsDeliveryCompressionEnumKey
 										| undefined;
@@ -54559,6 +54587,34 @@ export type GetAllLogDrainsStatus200 =
 									type: "http";
 							  }
 							| {
+									auth?:
+										| (
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														mode: "jwt_bearer";
+														type: "oidc";
+												  }
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														/**
+														 * @description RFC 9396 authorization details, as a JSON object or array string.
+														 */
+														authorizationDetails?: string | undefined;
+														clientId?: string | undefined;
+														mode: "token_exchange";
+														resource?: string | undefined;
+														scope?: string | undefined;
+														tokenUrl: string;
+														type: "oidc";
+												  }
+										  )
+										| undefined;
 									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum2Key;
 									endpoint: {
 										traces: string;
@@ -54705,6 +54761,10 @@ export type GetAllLogDrainsStatus200 =
 										| {
 												text: string;
 												type: "odata";
+										  }
+										| {
+												text: string;
+												type: "kql";
 										  };
 									version: "v2";
 							  }
@@ -54714,6 +54774,34 @@ export type GetAllLogDrainsStatus200 =
 						createdAt: number;
 						delivery:
 							| {
+									auth?:
+										| (
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														mode: "jwt_bearer";
+														type: "oidc";
+												  }
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														/**
+														 * @description RFC 9396 authorization details, as a JSON object or array string.
+														 */
+														authorizationDetails?: string | undefined;
+														clientId?: string | undefined;
+														mode: "token_exchange";
+														resource?: string | undefined;
+														scope?: string | undefined;
+														tokenUrl: string;
+														type: "oidc";
+												  }
+										  )
+										| undefined;
 									compression?:
 										| GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum3Key
 										| undefined;
@@ -54733,6 +54821,34 @@ export type GetAllLogDrainsStatus200 =
 									type: "http";
 							  }
 							| {
+									auth?:
+										| (
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														mode: "jwt_bearer";
+														type: "oidc";
+												  }
+												| {
+														/**
+														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+														 */
+														audience?: string | undefined;
+														/**
+														 * @description RFC 9396 authorization details, as a JSON object or array string.
+														 */
+														authorizationDetails?: string | undefined;
+														clientId?: string | undefined;
+														mode: "token_exchange";
+														resource?: string | undefined;
+														scope?: string | undefined;
+														tokenUrl: string;
+														type: "oidc";
+												  }
+										  )
+										| undefined;
 									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum5Key;
 									endpoint: {
 										traces: string;
@@ -54879,6 +54995,10 @@ export type GetAllLogDrainsStatus200 =
 										| {
 												text: string;
 												type: "odata";
+										  }
+										| {
+												text: string;
+												type: "kql";
 										  };
 									version: "v2";
 							  }
@@ -55341,6 +55461,34 @@ export type CreateDrainStatus200 =
 			createdAt: number;
 			delivery:
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						compression?: CreateDrainStatus200DeliveryCompressionEnumKey | undefined;
 						encoding: CreateDrainStatus200DeliveryEncodingEnumKey;
 						endpoint: string;
@@ -55358,6 +55506,34 @@ export type CreateDrainStatus200 =
 						type: "http";
 				  }
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						encoding: CreateDrainStatus200DeliveryEncodingEnum2Key;
 						endpoint: {
 							traces: string;
@@ -55502,6 +55678,10 @@ export type CreateDrainStatus200 =
 							| {
 									text: string;
 									type: "odata";
+							  }
+							| {
+									text: string;
+									type: "kql";
 							  };
 						version: "v2";
 				  }
@@ -55511,6 +55691,34 @@ export type CreateDrainStatus200 =
 			createdAt: number;
 			delivery:
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						compression?: CreateDrainStatus200DeliveryCompressionEnum3Key | undefined;
 						encoding: CreateDrainStatus200DeliveryEncodingEnum4Key;
 						endpoint: string;
@@ -55528,6 +55736,34 @@ export type CreateDrainStatus200 =
 						type: "http";
 				  }
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						encoding: CreateDrainStatus200DeliveryEncodingEnum5Key;
 						endpoint: {
 							traces: string;
@@ -55674,6 +55910,10 @@ export type CreateDrainStatus200 =
 							| {
 									text: string;
 									type: "odata";
+							  }
+							| {
+									text: string;
+									type: "kql";
 							  };
 						version: "v2";
 				  }
@@ -55854,6 +56094,25 @@ export type CreateDrainBody =
 									[key: string]: string;
 								};
 								secret?: string | undefined;
+								auth?:
+									| (
+											| {
+													type: string;
+													mode: string;
+													audience?: string | undefined;
+											  }
+											| {
+													type: string;
+													mode: string;
+													tokenUrl: string;
+													audience?: string | undefined;
+													clientId?: string | undefined;
+													scope?: string | undefined;
+													resource?: string | undefined;
+													authorizationDetails?: string | undefined;
+											  }
+									  )
+									| undefined;
 						  }
 						| {
 								type: string;
@@ -55865,6 +56124,25 @@ export type CreateDrainBody =
 									[key: string]: string;
 								};
 								secret?: string | undefined;
+								auth?:
+									| (
+											| {
+													type: string;
+													mode: string;
+													audience?: string | undefined;
+											  }
+											| {
+													type: string;
+													mode: string;
+													tokenUrl: string;
+													audience?: string | undefined;
+													clientId?: string | undefined;
+													scope?: string | undefined;
+													resource?: string | undefined;
+													authorizationDetails?: string | undefined;
+											  }
+									  )
+									| undefined;
 						  }
 						| {
 								type: string;
@@ -56273,6 +56551,34 @@ export type GetDrainsStatus200 = {
 				createdAt: number;
 				delivery:
 					| {
+							auth?:
+								| (
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												mode: "jwt_bearer";
+												type: "oidc";
+										  }
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												/**
+												 * @description RFC 9396 authorization details, as a JSON object or array string.
+												 */
+												authorizationDetails?: string | undefined;
+												clientId?: string | undefined;
+												mode: "token_exchange";
+												resource?: string | undefined;
+												scope?: string | undefined;
+												tokenUrl: string;
+												type: "oidc";
+										  }
+								  )
+								| undefined;
 							compression?: GetDrainsStatus200DrainsDeliveryCompressionEnumKey | undefined;
 							encoding: GetDrainsStatus200DrainsDeliveryEncodingEnumKey;
 							endpoint: string;
@@ -56290,6 +56596,34 @@ export type GetDrainsStatus200 = {
 							type: "http";
 					  }
 					| {
+							auth?:
+								| (
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												mode: "jwt_bearer";
+												type: "oidc";
+										  }
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												/**
+												 * @description RFC 9396 authorization details, as a JSON object or array string.
+												 */
+												authorizationDetails?: string | undefined;
+												clientId?: string | undefined;
+												mode: "token_exchange";
+												resource?: string | undefined;
+												scope?: string | undefined;
+												tokenUrl: string;
+												type: "oidc";
+										  }
+								  )
+								| undefined;
 							encoding: GetDrainsStatus200DrainsDeliveryEncodingEnum2Key;
 							endpoint: {
 								traces: string;
@@ -56436,6 +56770,10 @@ export type GetDrainsStatus200 = {
 								| {
 										text: string;
 										type: "odata";
+								  }
+								| {
+										text: string;
+										type: "kql";
 								  };
 							version: "v2";
 					  }
@@ -56445,6 +56783,34 @@ export type GetDrainsStatus200 = {
 				createdAt: number;
 				delivery:
 					| {
+							auth?:
+								| (
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												mode: "jwt_bearer";
+												type: "oidc";
+										  }
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												/**
+												 * @description RFC 9396 authorization details, as a JSON object or array string.
+												 */
+												authorizationDetails?: string | undefined;
+												clientId?: string | undefined;
+												mode: "token_exchange";
+												resource?: string | undefined;
+												scope?: string | undefined;
+												tokenUrl: string;
+												type: "oidc";
+										  }
+								  )
+								| undefined;
 							compression?: GetDrainsStatus200DrainsDeliveryCompressionEnum3Key | undefined;
 							encoding: GetDrainsStatus200DrainsDeliveryEncodingEnum4Key;
 							endpoint: string;
@@ -56462,6 +56828,34 @@ export type GetDrainsStatus200 = {
 							type: "http";
 					  }
 					| {
+							auth?:
+								| (
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												mode: "jwt_bearer";
+												type: "oidc";
+										  }
+										| {
+												/**
+												 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+												 */
+												audience?: string | undefined;
+												/**
+												 * @description RFC 9396 authorization details, as a JSON object or array string.
+												 */
+												authorizationDetails?: string | undefined;
+												clientId?: string | undefined;
+												mode: "token_exchange";
+												resource?: string | undefined;
+												scope?: string | undefined;
+												tokenUrl: string;
+												type: "oidc";
+										  }
+								  )
+								| undefined;
 							encoding: GetDrainsStatus200DrainsDeliveryEncodingEnum5Key;
 							endpoint: {
 								traces: string;
@@ -56608,6 +57002,10 @@ export type GetDrainsStatus200 = {
 								| {
 										text: string;
 										type: "odata";
+								  }
+								| {
+										text: string;
+										type: "kql";
 								  };
 							version: "v2";
 					  }
@@ -56874,6 +57272,34 @@ export type GetDrainStatus200 = {
 	createdAt: number;
 	delivery:
 		| {
+				auth?:
+					| (
+							| {
+									/**
+									 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+									 */
+									audience?: string | undefined;
+									mode: "jwt_bearer";
+									type: "oidc";
+							  }
+							| {
+									/**
+									 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+									 */
+									audience?: string | undefined;
+									/**
+									 * @description RFC 9396 authorization details, as a JSON object or array string.
+									 */
+									authorizationDetails?: string | undefined;
+									clientId?: string | undefined;
+									mode: "token_exchange";
+									resource?: string | undefined;
+									scope?: string | undefined;
+									tokenUrl: string;
+									type: "oidc";
+							  }
+					  )
+					| undefined;
 				compression?: GetDrainStatus200DeliveryCompressionEnumKey | undefined;
 				encoding: GetDrainStatus200DeliveryEncodingEnumKey;
 				endpoint: string;
@@ -56891,6 +57317,34 @@ export type GetDrainStatus200 = {
 				type: "http";
 		  }
 		| {
+				auth?:
+					| (
+							| {
+									/**
+									 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+									 */
+									audience?: string | undefined;
+									mode: "jwt_bearer";
+									type: "oidc";
+							  }
+							| {
+									/**
+									 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+									 */
+									audience?: string | undefined;
+									/**
+									 * @description RFC 9396 authorization details, as a JSON object or array string.
+									 */
+									authorizationDetails?: string | undefined;
+									clientId?: string | undefined;
+									mode: "token_exchange";
+									resource?: string | undefined;
+									scope?: string | undefined;
+									tokenUrl: string;
+									type: "oidc";
+							  }
+					  )
+					| undefined;
 				encoding: GetDrainStatus200DeliveryEncodingEnum2Key;
 				endpoint: {
 					traces: string;
@@ -57033,6 +57487,10 @@ export type GetDrainStatus200 = {
 					| {
 							text: string;
 							type: "odata";
+					  }
+					| {
+							text: string;
+							type: "kql";
 					  };
 				version: "v2";
 		  }
@@ -57369,6 +57827,34 @@ export type UpdateDrainStatus200 =
 			createdAt: number;
 			delivery:
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						compression?: UpdateDrainStatus200DeliveryCompressionEnumKey | undefined;
 						encoding: UpdateDrainStatus200DeliveryEncodingEnumKey;
 						endpoint: string;
@@ -57386,6 +57872,34 @@ export type UpdateDrainStatus200 =
 						type: "http";
 				  }
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						encoding: UpdateDrainStatus200DeliveryEncodingEnum2Key;
 						endpoint: {
 							traces: string;
@@ -57530,6 +58044,10 @@ export type UpdateDrainStatus200 =
 							| {
 									text: string;
 									type: "odata";
+							  }
+							| {
+									text: string;
+									type: "kql";
 							  };
 						version: "v2";
 				  }
@@ -57539,6 +58057,34 @@ export type UpdateDrainStatus200 =
 			createdAt: number;
 			delivery:
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						compression?: UpdateDrainStatus200DeliveryCompressionEnum3Key | undefined;
 						encoding: UpdateDrainStatus200DeliveryEncodingEnum4Key;
 						endpoint: string;
@@ -57556,6 +58102,34 @@ export type UpdateDrainStatus200 =
 						type: "http";
 				  }
 				| {
+						auth?:
+							| (
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											mode: "jwt_bearer";
+											type: "oidc";
+									  }
+									| {
+											/**
+											 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
+											 */
+											audience?: string | undefined;
+											/**
+											 * @description RFC 9396 authorization details, as a JSON object or array string.
+											 */
+											authorizationDetails?: string | undefined;
+											clientId?: string | undefined;
+											mode: "token_exchange";
+											resource?: string | undefined;
+											scope?: string | undefined;
+											tokenUrl: string;
+											type: "oidc";
+									  }
+							  )
+							| undefined;
 						encoding: UpdateDrainStatus200DeliveryEncodingEnum5Key;
 						endpoint: {
 							traces: string;
@@ -57702,6 +58276,10 @@ export type UpdateDrainStatus200 =
 							| {
 									text: string;
 									type: "odata";
+							  }
+							| {
+									text: string;
+									type: "kql";
 							  };
 						version: "v2";
 				  }
@@ -57895,6 +58473,25 @@ export type UpdateDrainBody =
 									[key: string]: string;
 								};
 								secret?: string | undefined;
+								auth?:
+									| (
+											| {
+													type: string;
+													mode: string;
+													audience?: string | undefined;
+											  }
+											| {
+													type: string;
+													mode: string;
+													tokenUrl: string;
+													audience?: string | undefined;
+													clientId?: string | undefined;
+													scope?: string | undefined;
+													resource?: string | undefined;
+													authorizationDetails?: string | undefined;
+											  }
+									  )
+									| undefined;
 						  }
 						| {
 								type: string;
@@ -57906,6 +58503,25 @@ export type UpdateDrainBody =
 									[key: string]: string;
 								};
 								secret?: string | undefined;
+								auth?:
+									| (
+											| {
+													type: string;
+													mode: string;
+													audience?: string | undefined;
+											  }
+											| {
+													type: string;
+													mode: string;
+													tokenUrl: string;
+													audience?: string | undefined;
+													clientId?: string | undefined;
+													scope?: string | undefined;
+													resource?: string | undefined;
+													authorizationDetails?: string | undefined;
+											  }
+									  )
+									| undefined;
 						  }
 						| {
 								type: string;
@@ -58126,6 +58742,25 @@ export type TestDrainBody =
 							[key: string]: string;
 						};
 						secret?: string | undefined;
+						auth?:
+							| (
+									| {
+											type: string;
+											mode: string;
+											audience?: string | undefined;
+									  }
+									| {
+											type: string;
+											mode: string;
+											tokenUrl: string;
+											audience?: string | undefined;
+											clientId?: string | undefined;
+											scope?: string | undefined;
+											resource?: string | undefined;
+											authorizationDetails?: string | undefined;
+									  }
+							  )
+							| undefined;
 				  }
 				| {
 						type: string;
@@ -58137,6 +58772,25 @@ export type TestDrainBody =
 							[key: string]: string;
 						};
 						secret?: string | undefined;
+						auth?:
+							| (
+									| {
+											type: string;
+											mode: string;
+											audience?: string | undefined;
+									  }
+									| {
+											type: string;
+											mode: string;
+											tokenUrl: string;
+											audience?: string | undefined;
+											clientId?: string | undefined;
+											scope?: string | undefined;
+											resource?: string | undefined;
+											authorizationDetails?: string | undefined;
+									  }
+							  )
+							| undefined;
 				  }
 				| {
 						type: string;
@@ -79762,7 +80416,7 @@ export type ListOrganizationsResponse = ListOrganizationsStatus200;
 
 export type GetOrganizationPath = {
 	/**
-	 * @description The ID or slug of the organization to retrieve.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 };
@@ -79815,7 +80469,7 @@ export type GetOrganizationResponse = GetOrganizationStatus200;
 
 export type UpdateOrganizationPath = {
 	/**
-	 * @description The ID of the organization to update.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 };
@@ -79880,16 +80534,28 @@ export type UpdateOrganizationResponse = UpdateOrganizationStatus200;
 
 export type ListOrganizationTeamsPath = {
 	/**
-	 * @description The ID of the organization.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 };
+
+export const listOrganizationTeamsBillingPlanEnum = {
+	enterprise: "enterprise",
+	platform: "platform",
+} as const;
+
+export type ListOrganizationTeamsBillingPlanEnumKey =
+	(typeof listOrganizationTeamsBillingPlanEnum)[keyof typeof listOrganizationTeamsBillingPlanEnum];
 
 export type ListOrganizationTeamsQuery = {
 	/**
 	 * @description Pagination cursor.
 	 */
 	cursor?: string | undefined;
+	/**
+	 * @description Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.
+	 */
+	billingPlan?: ListOrganizationTeamsBillingPlanEnumKey | undefined;
 	/**
 	 * @description When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency.
 	 */
@@ -79938,7 +80604,7 @@ export type ListOrganizationTeamsResponse = ListOrganizationTeamsStatus200;
 
 export type AddOrganizationTeamPath = {
 	/**
-	 * @description The ID of the organization to create or add a team under.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 };
@@ -80075,7 +80741,7 @@ export type AddOrganizationTeamResponse = AddOrganizationTeamStatus200;
 
 export type RemoveOrganizationTeamPath = {
 	/**
-	 * @description The ID of the organization.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 	/**
@@ -80127,6 +80793,9 @@ export type RemoveOrganizationTeamResponses = {
 export type RemoveOrganizationTeamResponse = RemoveOrganizationTeamStatus200;
 
 export type PutOrganizationTeamDsyncPath = {
+	/**
+	 * @description The ID or slug of the organization.
+	 */
 	organizationId: string;
 	targetTeamId: string;
 };
@@ -80217,7 +80886,7 @@ export type PutOrganizationTeamDsyncResponse = PutOrganizationTeamDsyncStatus200
 
 export type ListOrganizationDsyncGroupsPath = {
 	/**
-	 * @description The ID of the organization.
+	 * @description The ID or slug of the organization.
 	 */
 	organizationId: string;
 };
@@ -80282,6 +80951,9 @@ export type ListOrganizationDsyncGroupsResponses = {
 export type ListOrganizationDsyncGroupsResponse = ListOrganizationDsyncGroupsStatus200;
 
 export type PutOrganizationDsyncGroupPath = {
+	/**
+	 * @description The ID or slug of the organization.
+	 */
 	organizationId: string;
 	groupId: string;
 };
@@ -80399,6 +81071,9 @@ export type PutOrganizationDsyncGroupResponses = {
 export type PutOrganizationDsyncGroupResponse = PutOrganizationDsyncGroupStatus200;
 
 export type DeleteOrganizationDsyncGroupPath = {
+	/**
+	 * @description The ID or slug of the organization.
+	 */
 	organizationId: string;
 	groupId: string;
 };
@@ -80470,6 +81145,9 @@ export type DeleteOrganizationDsyncGroupResponses = {
 export type DeleteOrganizationDsyncGroupResponse = DeleteOrganizationDsyncGroupStatus204;
 
 export type GetOrganizationDsyncGroupPath = {
+	/**
+	 * @description The ID or slug of the organization.
+	 */
 	organizationId: string;
 	groupId: string;
 };

@@ -46631,6 +46631,36 @@ export const getAllLogDrainsStatus200Schema = z.union([
 					createdAt: z.number(),
 					delivery: z.discriminatedUnion("type", [
 						z.object({
+							auth: z
+								.discriminatedUnion("mode", [
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										mode: z.enum(["jwt_bearer"]),
+										type: z.enum(["oidc"]),
+									}),
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										authorizationDetails: z
+											.string()
+											.optional()
+											.describe(
+												"RFC 9396 authorization details, as a JSON object or array string.",
+											),
+										clientId: z.string().optional(),
+										mode: z.enum(["token_exchange"]),
+										resource: z.string().optional(),
+										scope: z.string().optional(),
+										tokenUrl: z.string(),
+										type: z.enum(["oidc"]),
+									}),
+								])
+								.optional(),
 							compression: z.enum(["gzip", "none"]).optional(),
 							encoding: z.enum(["json", "ndjson"]),
 							endpoint: z.string(),
@@ -46646,6 +46676,36 @@ export const getAllLogDrainsStatus200Schema = z.union([
 							type: z.enum(["http"]),
 						}),
 						z.object({
+							auth: z
+								.discriminatedUnion("mode", [
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										mode: z.enum(["jwt_bearer"]),
+										type: z.enum(["oidc"]),
+									}),
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										authorizationDetails: z
+											.string()
+											.optional()
+											.describe(
+												"RFC 9396 authorization details, as a JSON object or array string.",
+											),
+										clientId: z.string().optional(),
+										mode: z.enum(["token_exchange"]),
+										resource: z.string().optional(),
+										scope: z.string().optional(),
+										tokenUrl: z.string(),
+										type: z.enum(["oidc"]),
+									}),
+								])
+								.optional(),
 							encoding: z.enum(["json", "proto"]),
 							endpoint: z.object({
 								traces: z.string(),
@@ -46822,6 +46882,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 								z.object({
 									text: z.string(),
 									type: z.enum(["odata"]),
+								}),
+								z.object({
+									text: z.string(),
+									type: z.enum(["kql"]),
 								}),
 							]),
 							version: z.enum(["v2"]),
@@ -46834,6 +46898,36 @@ export const getAllLogDrainsStatus200Schema = z.union([
 					createdAt: z.number(),
 					delivery: z.discriminatedUnion("type", [
 						z.object({
+							auth: z
+								.discriminatedUnion("mode", [
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										mode: z.enum(["jwt_bearer"]),
+										type: z.enum(["oidc"]),
+									}),
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										authorizationDetails: z
+											.string()
+											.optional()
+											.describe(
+												"RFC 9396 authorization details, as a JSON object or array string.",
+											),
+										clientId: z.string().optional(),
+										mode: z.enum(["token_exchange"]),
+										resource: z.string().optional(),
+										scope: z.string().optional(),
+										tokenUrl: z.string(),
+										type: z.enum(["oidc"]),
+									}),
+								])
+								.optional(),
 							compression: z.enum(["gzip", "none"]).optional(),
 							encoding: z.enum(["json", "ndjson"]),
 							endpoint: z.string(),
@@ -46849,6 +46943,36 @@ export const getAllLogDrainsStatus200Schema = z.union([
 							type: z.enum(["http"]),
 						}),
 						z.object({
+							auth: z
+								.discriminatedUnion("mode", [
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										mode: z.enum(["jwt_bearer"]),
+										type: z.enum(["oidc"]),
+									}),
+									z.object({
+										audience: z
+											.string()
+											.optional()
+											.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+										authorizationDetails: z
+											.string()
+											.optional()
+											.describe(
+												"RFC 9396 authorization details, as a JSON object or array string.",
+											),
+										clientId: z.string().optional(),
+										mode: z.enum(["token_exchange"]),
+										resource: z.string().optional(),
+										scope: z.string().optional(),
+										tokenUrl: z.string(),
+										type: z.enum(["oidc"]),
+									}),
+								])
+								.optional(),
 							encoding: z.enum(["json", "proto"]),
 							endpoint: z.object({
 								traces: z.string(),
@@ -47025,6 +47149,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 								z.object({
 									text: z.string(),
 									type: z.enum(["odata"]),
+								}),
+								z.object({
+									text: z.string(),
+									type: z.enum(["kql"]),
 								}),
 							]),
 							version: z.enum(["v2"]),
@@ -47190,6 +47318,34 @@ export const createDrainStatus200Schema = z.union([
 		createdAt: z.number(),
 		delivery: z.discriminatedUnion("type", [
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				compression: z.enum(["gzip", "none"]).optional(),
 				encoding: z.enum(["json", "ndjson"]),
 				endpoint: z.string(),
@@ -47205,6 +47361,34 @@ export const createDrainStatus200Schema = z.union([
 				type: z.enum(["http"]),
 			}),
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				encoding: z.enum(["json", "proto"]),
 				endpoint: z.object({
 					traces: z.string(),
@@ -47379,6 +47563,10 @@ export const createDrainStatus200Schema = z.union([
 					z.object({
 						text: z.string(),
 						type: z.enum(["odata"]),
+					}),
+					z.object({
+						text: z.string(),
+						type: z.enum(["kql"]),
 					}),
 				]),
 				version: z.enum(["v2"]),
@@ -47389,6 +47577,34 @@ export const createDrainStatus200Schema = z.union([
 		createdAt: z.number(),
 		delivery: z.discriminatedUnion("type", [
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				compression: z.enum(["gzip", "none"]).optional(),
 				encoding: z.enum(["json", "ndjson"]),
 				endpoint: z.string(),
@@ -47404,6 +47620,34 @@ export const createDrainStatus200Schema = z.union([
 				type: z.enum(["http"]),
 			}),
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				encoding: z.enum(["json", "proto"]),
 				endpoint: z.object({
 					traces: z.string(),
@@ -47578,6 +47822,10 @@ export const createDrainStatus200Schema = z.union([
 					z.object({
 						text: z.string(),
 						type: z.enum(["odata"]),
+					}),
+					z.object({
+						text: z.string(),
+						type: z.enum(["kql"]),
 					}),
 				]),
 				version: z.enum(["v2"]),
@@ -47686,6 +47934,25 @@ export const createDrainBodySchema = z
 					encoding: z.enum(["json", "ndjson"]),
 					headers: z.record(z.string(), z.string()),
 					secret: z.string().optional(),
+					auth: z
+						.union([
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								audience: z.string().optional(),
+							}),
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								tokenUrl: z.string(),
+								audience: z.string().optional(),
+								clientId: z.string().optional(),
+								scope: z.string().optional(),
+								resource: z.string().optional(),
+								authorizationDetails: z.string().optional(),
+							}),
+						])
+						.optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -47695,6 +47962,25 @@ export const createDrainBodySchema = z
 					encoding: z.enum(["proto", "json"]),
 					headers: z.record(z.string(), z.string()),
 					secret: z.string().optional(),
+					auth: z
+						.union([
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								audience: z.string().optional(),
+							}),
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								tokenUrl: z.string(),
+								audience: z.string().optional(),
+								clientId: z.string().optional(),
+								scope: z.string().optional(),
+								resource: z.string().optional(),
+								authorizationDetails: z.string().optional(),
+							}),
+						])
+						.optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -47813,6 +48099,34 @@ export const getDrainsStatus200Schema = z.object({
 				createdAt: z.number(),
 				delivery: z.discriminatedUnion("type", [
 					z.object({
+						auth: z
+							.discriminatedUnion("mode", [
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									mode: z.enum(["jwt_bearer"]),
+									type: z.enum(["oidc"]),
+								}),
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									authorizationDetails: z
+										.string()
+										.optional()
+										.describe("RFC 9396 authorization details, as a JSON object or array string."),
+									clientId: z.string().optional(),
+									mode: z.enum(["token_exchange"]),
+									resource: z.string().optional(),
+									scope: z.string().optional(),
+									tokenUrl: z.string(),
+									type: z.enum(["oidc"]),
+								}),
+							])
+							.optional(),
 						compression: z.enum(["gzip", "none"]).optional(),
 						encoding: z.enum(["json", "ndjson"]),
 						endpoint: z.string(),
@@ -47828,6 +48142,34 @@ export const getDrainsStatus200Schema = z.object({
 						type: z.enum(["http"]),
 					}),
 					z.object({
+						auth: z
+							.discriminatedUnion("mode", [
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									mode: z.enum(["jwt_bearer"]),
+									type: z.enum(["oidc"]),
+								}),
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									authorizationDetails: z
+										.string()
+										.optional()
+										.describe("RFC 9396 authorization details, as a JSON object or array string."),
+									clientId: z.string().optional(),
+									mode: z.enum(["token_exchange"]),
+									resource: z.string().optional(),
+									scope: z.string().optional(),
+									tokenUrl: z.string(),
+									type: z.enum(["oidc"]),
+								}),
+							])
+							.optional(),
 						encoding: z.enum(["json", "proto"]),
 						endpoint: z.object({
 							traces: z.string(),
@@ -48004,6 +48346,10 @@ export const getDrainsStatus200Schema = z.object({
 							z.object({
 								text: z.string(),
 								type: z.enum(["odata"]),
+							}),
+							z.object({
+								text: z.string(),
+								type: z.enum(["kql"]),
 							}),
 						]),
 						version: z.enum(["v2"]),
@@ -48016,6 +48362,34 @@ export const getDrainsStatus200Schema = z.object({
 				createdAt: z.number(),
 				delivery: z.discriminatedUnion("type", [
 					z.object({
+						auth: z
+							.discriminatedUnion("mode", [
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									mode: z.enum(["jwt_bearer"]),
+									type: z.enum(["oidc"]),
+								}),
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									authorizationDetails: z
+										.string()
+										.optional()
+										.describe("RFC 9396 authorization details, as a JSON object or array string."),
+									clientId: z.string().optional(),
+									mode: z.enum(["token_exchange"]),
+									resource: z.string().optional(),
+									scope: z.string().optional(),
+									tokenUrl: z.string(),
+									type: z.enum(["oidc"]),
+								}),
+							])
+							.optional(),
 						compression: z.enum(["gzip", "none"]).optional(),
 						encoding: z.enum(["json", "ndjson"]),
 						endpoint: z.string(),
@@ -48031,6 +48405,34 @@ export const getDrainsStatus200Schema = z.object({
 						type: z.enum(["http"]),
 					}),
 					z.object({
+						auth: z
+							.discriminatedUnion("mode", [
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									mode: z.enum(["jwt_bearer"]),
+									type: z.enum(["oidc"]),
+								}),
+								z.object({
+									audience: z
+										.string()
+										.optional()
+										.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+									authorizationDetails: z
+										.string()
+										.optional()
+										.describe("RFC 9396 authorization details, as a JSON object or array string."),
+									clientId: z.string().optional(),
+									mode: z.enum(["token_exchange"]),
+									resource: z.string().optional(),
+									scope: z.string().optional(),
+									tokenUrl: z.string(),
+									type: z.enum(["oidc"]),
+								}),
+							])
+							.optional(),
 						encoding: z.enum(["json", "proto"]),
 						endpoint: z.object({
 							traces: z.string(),
@@ -48207,6 +48609,10 @@ export const getDrainsStatus200Schema = z.object({
 							z.object({
 								text: z.string(),
 								type: z.enum(["odata"]),
+							}),
+							z.object({
+								text: z.string(),
+								type: z.enum(["kql"]),
 							}),
 						]),
 						version: z.enum(["v2"]),
@@ -48352,6 +48758,34 @@ export const getDrainStatus200Schema = z.object({
 	createdAt: z.number(),
 	delivery: z.discriminatedUnion("type", [
 		z.object({
+			auth: z
+				.discriminatedUnion("mode", [
+					z.object({
+						audience: z
+							.string()
+							.optional()
+							.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+						mode: z.enum(["jwt_bearer"]),
+						type: z.enum(["oidc"]),
+					}),
+					z.object({
+						audience: z
+							.string()
+							.optional()
+							.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+						authorizationDetails: z
+							.string()
+							.optional()
+							.describe("RFC 9396 authorization details, as a JSON object or array string."),
+						clientId: z.string().optional(),
+						mode: z.enum(["token_exchange"]),
+						resource: z.string().optional(),
+						scope: z.string().optional(),
+						tokenUrl: z.string(),
+						type: z.enum(["oidc"]),
+					}),
+				])
+				.optional(),
 			compression: z.enum(["gzip", "none"]).optional(),
 			encoding: z.enum(["json", "ndjson"]),
 			endpoint: z.string(),
@@ -48367,6 +48801,34 @@ export const getDrainStatus200Schema = z.object({
 			type: z.enum(["http"]),
 		}),
 		z.object({
+			auth: z
+				.discriminatedUnion("mode", [
+					z.object({
+						audience: z
+							.string()
+							.optional()
+							.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+						mode: z.enum(["jwt_bearer"]),
+						type: z.enum(["oidc"]),
+					}),
+					z.object({
+						audience: z
+							.string()
+							.optional()
+							.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+						authorizationDetails: z
+							.string()
+							.optional()
+							.describe("RFC 9396 authorization details, as a JSON object or array string."),
+						clientId: z.string().optional(),
+						mode: z.enum(["token_exchange"]),
+						resource: z.string().optional(),
+						scope: z.string().optional(),
+						tokenUrl: z.string(),
+						type: z.enum(["oidc"]),
+					}),
+				])
+				.optional(),
 			encoding: z.enum(["json", "proto"]),
 			endpoint: z.object({
 				traces: z.string(),
@@ -48534,6 +48996,10 @@ export const getDrainStatus200Schema = z.object({
 					text: z.string(),
 					type: z.enum(["odata"]),
 				}),
+				z.object({
+					text: z.string(),
+					type: z.enum(["kql"]),
+				}),
 			]),
 			version: z.enum(["v2"]),
 		})
@@ -48599,6 +49065,34 @@ export const updateDrainStatus200Schema = z.union([
 		createdAt: z.number(),
 		delivery: z.discriminatedUnion("type", [
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				compression: z.enum(["gzip", "none"]).optional(),
 				encoding: z.enum(["json", "ndjson"]),
 				endpoint: z.string(),
@@ -48614,6 +49108,34 @@ export const updateDrainStatus200Schema = z.union([
 				type: z.enum(["http"]),
 			}),
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				encoding: z.enum(["json", "proto"]),
 				endpoint: z.object({
 					traces: z.string(),
@@ -48788,6 +49310,10 @@ export const updateDrainStatus200Schema = z.union([
 					z.object({
 						text: z.string(),
 						type: z.enum(["odata"]),
+					}),
+					z.object({
+						text: z.string(),
+						type: z.enum(["kql"]),
 					}),
 				]),
 				version: z.enum(["v2"]),
@@ -48798,6 +49324,34 @@ export const updateDrainStatus200Schema = z.union([
 		createdAt: z.number(),
 		delivery: z.discriminatedUnion("type", [
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				compression: z.enum(["gzip", "none"]).optional(),
 				encoding: z.enum(["json", "ndjson"]),
 				endpoint: z.string(),
@@ -48813,6 +49367,34 @@ export const updateDrainStatus200Schema = z.union([
 				type: z.enum(["http"]),
 			}),
 			z.object({
+				auth: z
+					.discriminatedUnion("mode", [
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							mode: z.enum(["jwt_bearer"]),
+							type: z.enum(["oidc"]),
+						}),
+						z.object({
+							audience: z
+								.string()
+								.optional()
+								.describe("Defaults to `https://vercel.com/<ownerSlug>` at delivery time."),
+							authorizationDetails: z
+								.string()
+								.optional()
+								.describe("RFC 9396 authorization details, as a JSON object or array string."),
+							clientId: z.string().optional(),
+							mode: z.enum(["token_exchange"]),
+							resource: z.string().optional(),
+							scope: z.string().optional(),
+							tokenUrl: z.string(),
+							type: z.enum(["oidc"]),
+						}),
+					])
+					.optional(),
 				encoding: z.enum(["json", "proto"]),
 				endpoint: z.object({
 					traces: z.string(),
@@ -48987,6 +49569,10 @@ export const updateDrainStatus200Schema = z.union([
 					z.object({
 						text: z.string(),
 						type: z.enum(["odata"]),
+					}),
+					z.object({
+						text: z.string(),
+						type: z.enum(["kql"]),
 					}),
 				]),
 				version: z.enum(["v2"]),
@@ -49100,6 +49686,25 @@ export const updateDrainBodySchema = z
 					encoding: z.enum(["json", "ndjson"]),
 					headers: z.record(z.string(), z.string()),
 					secret: z.string().optional(),
+					auth: z
+						.union([
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								audience: z.string().optional(),
+							}),
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								tokenUrl: z.string(),
+								audience: z.string().optional(),
+								clientId: z.string().optional(),
+								scope: z.string().optional(),
+								resource: z.string().optional(),
+								authorizationDetails: z.string().optional(),
+							}),
+						])
+						.optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -49109,6 +49714,25 @@ export const updateDrainBodySchema = z
 					encoding: z.enum(["proto", "json"]),
 					headers: z.record(z.string(), z.string()),
 					secret: z.string().optional(),
+					auth: z
+						.union([
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								audience: z.string().optional(),
+							}),
+							z.strictObject({
+								type: z.string(),
+								mode: z.string(),
+								tokenUrl: z.string(),
+								audience: z.string().optional(),
+								clientId: z.string().optional(),
+								scope: z.string().optional(),
+								resource: z.string().optional(),
+								authorizationDetails: z.string().optional(),
+							}),
+						])
+						.optional(),
 				}),
 				z.strictObject({
 					type: z.string(),
@@ -49258,6 +49882,25 @@ export const testDrainBodySchema = z
 				encoding: z.enum(["json", "ndjson"]),
 				headers: z.record(z.string(), z.string()),
 				secret: z.string().optional(),
+				auth: z
+					.union([
+						z.strictObject({
+							type: z.string(),
+							mode: z.string(),
+							audience: z.string().optional(),
+						}),
+						z.strictObject({
+							type: z.string(),
+							mode: z.string(),
+							tokenUrl: z.string(),
+							audience: z.string().optional(),
+							clientId: z.string().optional(),
+							scope: z.string().optional(),
+							resource: z.string().optional(),
+							authorizationDetails: z.string().optional(),
+						}),
+					])
+					.optional(),
 			}),
 			z.strictObject({
 				type: z.string(),
@@ -49267,6 +49910,25 @@ export const testDrainBodySchema = z
 				encoding: z.enum(["proto", "json"]),
 				headers: z.record(z.string(), z.string()),
 				secret: z.string().optional(),
+				auth: z
+					.union([
+						z.strictObject({
+							type: z.string(),
+							mode: z.string(),
+							audience: z.string().optional(),
+						}),
+						z.strictObject({
+							type: z.string(),
+							mode: z.string(),
+							tokenUrl: z.string(),
+							audience: z.string().optional(),
+							clientId: z.string().optional(),
+							scope: z.string().optional(),
+							resource: z.string().optional(),
+							authorizationDetails: z.string().optional(),
+						}),
+					])
+					.optional(),
 			}),
 			z.strictObject({
 				type: z.string(),
@@ -69795,11 +70457,11 @@ export const listOrganizationsErrorSchema = z.union([
 ]);
 
 /**
- * The ID or slug of the organization to retrieve.
+ * The ID or slug of the organization.
  */
 export const getOrganizationPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID or slug of the organization to retrieve.");
+	.describe("The ID or slug of the organization.");
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -69851,11 +70513,11 @@ export const getOrganizationQuerySchema = z.object({
 });
 
 /**
- * The ID of the organization to update.
+ * The ID or slug of the organization.
  */
 export const updateOrganizationPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID of the organization to update.");
+	.describe("The ID or slug of the organization.");
 
 export const updateOrganizationStatus200Schema = organizationSchema;
 
@@ -69921,11 +70583,11 @@ export const updateOrganizationPathSchema = z.object({
 });
 
 /**
- * The ID of the organization.
+ * The ID or slug of the organization.
  */
 export const listOrganizationTeamsPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID of the organization.");
+	.describe("The ID or slug of the organization.");
 
 /**
  * Pagination cursor.
@@ -69934,6 +70596,16 @@ export const listOrganizationTeamsQueryCursorSchema = z
 	.string()
 	.optional()
 	.describe("Pagination cursor.");
+
+/**
+ * Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.
+ */
+export const listOrganizationTeamsQueryBillingPlanSchema = z
+	.enum(["enterprise", "platform"])
+	.optional()
+	.describe(
+		"Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.",
+	);
 
 /**
  * When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency.
@@ -69986,16 +70658,17 @@ export const listOrganizationTeamsPathSchema = z.object({
 
 export const listOrganizationTeamsQuerySchema = z.object({
 	cursor: listOrganizationTeamsQueryCursorSchema,
+	billingPlan: listOrganizationTeamsQueryBillingPlanSchema,
 	includeMemberCount: listOrganizationTeamsQueryIncludeMemberCountSchema,
 	includeAuthenticationStatus: listOrganizationTeamsQueryIncludeAuthenticationStatusSchema,
 });
 
 /**
- * The ID of the organization to create or add a team under.
+ * The ID or slug of the organization.
  */
 export const addOrganizationTeamPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID of the organization to create or add a team under.");
+	.describe("The ID or slug of the organization.");
 
 export const addOrganizationTeamStatus200Schema = organizationTeamSchema;
 
@@ -70116,11 +70789,11 @@ export const addOrganizationTeamPathSchema = z.object({
 });
 
 /**
- * The ID of the organization.
+ * The ID or slug of the organization.
  */
 export const removeOrganizationTeamPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID of the organization.");
+	.describe("The ID or slug of the organization.");
 
 /**
  * The ID of the team to delete.
@@ -70165,7 +70838,12 @@ export const removeOrganizationTeamPathSchema = z.object({
 	targetTeamId: removeOrganizationTeamPathTargetTeamIdSchema,
 });
 
-export const putOrganizationTeamDsyncPathOrganizationIdSchema = z.string();
+/**
+ * The ID or slug of the organization.
+ */
+export const putOrganizationTeamDsyncPathOrganizationIdSchema = z
+	.string()
+	.describe("The ID or slug of the organization.");
 
 export const putOrganizationTeamDsyncPathTargetTeamIdSchema = z.string();
 
@@ -70242,11 +70920,11 @@ export const putOrganizationTeamDsyncQuerySchema = z.object({
 });
 
 /**
- * The ID of the organization.
+ * The ID or slug of the organization.
  */
 export const listOrganizationDsyncGroupsPathOrganizationIdSchema = z
 	.string()
-	.describe("The ID of the organization.");
+	.describe("The ID or slug of the organization.");
 
 /**
  * Pagination cursor.
@@ -70327,7 +71005,12 @@ export const putOrganizationDsyncGroupHeaderIfMatchSchema = z
 
 export const putOrganizationDsyncGroupHeaderIfNoneMatchSchema = z.enum(["*"]).optional();
 
-export const putOrganizationDsyncGroupPathOrganizationIdSchema = z.string();
+/**
+ * The ID or slug of the organization.
+ */
+export const putOrganizationDsyncGroupPathOrganizationIdSchema = z
+	.string()
+	.describe("The ID or slug of the organization.");
 
 export const putOrganizationDsyncGroupPathGroupIdSchema = z.string();
 
@@ -70467,7 +71150,12 @@ export const deleteOrganizationDsyncGroupHeaderIfMatchSchema = z
 	.regex(/^"\d+"$/)
 	.optional();
 
-export const deleteOrganizationDsyncGroupPathOrganizationIdSchema = z.string();
+/**
+ * The ID or slug of the organization.
+ */
+export const deleteOrganizationDsyncGroupPathOrganizationIdSchema = z
+	.string()
+	.describe("The ID or slug of the organization.");
 
 export const deleteOrganizationDsyncGroupPathGroupIdSchema = z.string();
 
@@ -70546,7 +71234,12 @@ export const deleteOrganizationDsyncGroupHeadersSchema = z.object({
 	"If-Match": deleteOrganizationDsyncGroupHeaderIfMatchSchema,
 });
 
-export const getOrganizationDsyncGroupPathOrganizationIdSchema = z.string();
+/**
+ * The ID or slug of the organization.
+ */
+export const getOrganizationDsyncGroupPathOrganizationIdSchema = z
+	.string()
+	.describe("The ID or slug of the organization.");
 
 export const getOrganizationDsyncGroupPathGroupIdSchema = z.string();
 
