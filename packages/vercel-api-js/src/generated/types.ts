@@ -271,6 +271,7 @@ export type AiGatewayVirtualModelConfigInferenceRegionScopeEnumKey =
 export const aiGatewayVirtualModelConfigModelsEffortEnum = {
 	high: "high",
 	low: "low",
+	max: "max",
 	medium: "medium",
 	minimal: "minimal",
 	none: "none",

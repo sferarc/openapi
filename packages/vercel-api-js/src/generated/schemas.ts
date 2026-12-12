@@ -288,7 +288,9 @@ export const aiGatewayVirtualModelConfigSchema = z
 					z.union([
 						z.string(),
 						z.strictObject({
-							effort: z.enum(["high", "low", "medium", "minimal", "none", "xhigh"]).optional(),
+							effort: z
+								.enum(["high", "low", "max", "medium", "minimal", "none", "xhigh"])
+								.optional(),
 							intelligence: z
 								.number()
 								.optional()
