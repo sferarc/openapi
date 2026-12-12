@@ -2867,7 +2867,7 @@ export type ChatsCreateBody = {
 	 * @description Controls how the response is delivered.
 	 *
 	 * - `"sync"`: The response is returned immediately with the HTTP request.
-	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
+	 * - `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
 	 */
@@ -2877,7 +2877,7 @@ export type ChatsCreateBody = {
 	 */
 	designSystemId?: (string | null) | undefined;
 	/**
-	 * @description Array of MCP server IDs to enable for this chat. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.
+	 * @description Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.
 	 */
 	mcpServerIds?: string[] | undefined;
 	/**
@@ -3923,13 +3923,13 @@ export type ChatsSendMessageBody = {
 	 * @description Controls how the response is delivered.
 	 *
 	 * - `"sync"`: The response is returned immediately with the HTTP request.
-	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
+	 * - `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
 	 */
 	responseMode?: ChatsSendMessageRequestResponseModeEnumKey | undefined;
 	/**
-	 * @description Array of MCP server IDs to enable for this message. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.
+	 * @description Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.
 	 */
 	mcpServerIds?: string[] | undefined;
 	/**
@@ -4574,6 +4574,14 @@ export type ChatsResolveTaskStatus429 = TooManyRequestsError;
 
 export type ChatsResolveTaskStatus500 = InternalServerError;
 
+export type ChatsResolveTaskStatus503 = {
+	error: {
+		code: "service_unavailable";
+		type: "service_unavailable";
+		message: string;
+	};
+};
+
 export const chatsResolveTaskRequestTaskConnectedMcpPresetNamesEnum = {
 	Linear: "Linear",
 	Notion: "Notion",
@@ -4762,7 +4770,7 @@ export type ChatsResolveTaskBody = {
 	 * @description Controls how the response is delivered.
 	 *
 	 * - `"sync"`: The response is returned immediately with the HTTP request.
-	 * - `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.
+	 * - `"async"`: Returns message placeholders after validation and any required MCP approval checks, without waiting for the agent to finish. Use getById to poll for completion status and final output.
 	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
 	 * @default 'sync'
 	 */
@@ -4812,6 +4820,7 @@ export type ChatsResolveTaskResponses = {
 	"422": ChatsResolveTaskStatus422;
 	"429": ChatsResolveTaskStatus429;
 	"500": ChatsResolveTaskStatus500;
+	"503": ChatsResolveTaskStatus503;
 };
 
 /**

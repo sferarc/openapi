@@ -154,6 +154,7 @@ import type {
 	ChatsResolveTaskStatus422,
 	ChatsResolveTaskStatus429,
 	ChatsResolveTaskStatus500,
+	ChatsResolveTaskStatus503,
 	ChatsRestorePath,
 	ChatsRestoreResponse,
 	ChatsRestoreStatus401,
@@ -1555,6 +1556,7 @@ export async function chatsResolveTask(
 			| ChatsResolveTaskStatus422
 			| ChatsResolveTaskStatus429
 			| ChatsResolveTaskStatus500
+			| ChatsResolveTaskStatus503
 		>,
 		ChatsResolveTaskBody,
 		Record<string, string>,
