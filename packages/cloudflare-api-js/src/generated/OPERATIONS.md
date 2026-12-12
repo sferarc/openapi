@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4006 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4013 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -858,6 +858,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4006 operatio
 | `client.api.api.getProviderConfiguration` | `GET /v2/provconf/{provider}/{service}/{account}` | Serve a provider configuration |
 | `client.api.api.getDomainSettings` | `GET /v2/{domain}/settings` | Provide settings if domain is served by Cloudflare |
 
+## apiVersioning
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.apiVersioning.apiVersioningReleaseCalendar` | `GET /versions/calendar` | List API release calendar |
+
 ## zone
 
 | Call | Request | Summary |
@@ -1710,6 +1716,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4006 operatio
 | `client.api.artifacts.artifactsReposImport` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/import` | Import a repository |
 | `client.api.artifacts.artifactsReposLogGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/log` | Read commit history |
 | `client.api.artifacts.artifactsReposRawGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}` | Read a raw file with content type |
+| `client.api.artifacts.artifactsReposShallowFork` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork` | Shallow fork a repository |
 | `client.api.artifacts.artifactsRepoTokensList` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tokens` | List repository tokens |
 | `client.api.artifacts.artifactsReposTreeGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}` | Read a Git tree |
 | `client.api.artifacts.artifactsTokensCreate` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/tokens` | Create a repository token |
@@ -1892,6 +1899,16 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4006 operatio
 | --- | --- | --- |
 | `client.api.browserExtensionInventories.accountsBrowserExtensionInventoriesList` | `GET /accounts/{accountId}/browser-extension/config/inventories` | List browser extension inventories |
 | `client.api.browserExtensionInventories.accountsBrowserExtensionInventoriesGet` | `GET /accounts/{accountId}/browser-extension/config/inventories/{registrationId}` | Get a single browser extension inventory |
+
+## watermarks
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.watermarks.listWatermarks` | `GET /accounts/{accountId}/browser-isolation/watermarks` | List all watermarks for an account |
+| `client.api.watermarks.createWatermark` | `POST /accounts/{accountId}/browser-isolation/watermarks` | Create a new watermark |
+| `client.api.watermarks.deleteWatermark` | `DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Delete a watermark |
+| `client.api.watermarks.getWatermark` | `GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Get a specific watermark |
+| `client.api.watermarks.updateWatermark` | `PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Update a watermark |
 
 ## brapi
 

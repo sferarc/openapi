@@ -16572,6 +16572,81 @@ export type ApiShieldSingleOperationResponse = ApiShieldApiResponseCommon & {
   };
 }
 
+export type ApiVersioningMessages = {
+  /**
+   * @description Numeric code identifying the error or message.
+   * @minimum 1000
+   */
+  code: number;
+  /**
+   * @description Human-readable description of the error or message.
+   */
+  message: string;
+}[]
+
+export type ApiVersioningApiResponseCommon = {
+  /**
+   * @description Errors encountered while processing the request. Empty on success.
+   * @example []
+   */
+  errors: ApiVersioningMessages;
+  /**
+   * @description Informational messages about the request.
+   * @example []
+   */
+  messages: ApiVersioningMessages;
+  /**
+   * @description Whether the API call was successful.
+   * @example true
+   */
+  success: true;
+}
+
+export type ApiVersioningApiResponseCommonFailure = {
+  /**
+   * @description Errors that caused the request to fail. Contains at least one entry.
+   * @example [{"code":7003,"message":"No route for the URI"}]
+   */
+  errors: ApiVersioningMessages;
+  /**
+   * @description Informational messages about the request.
+   * @example []
+   */
+  messages: ApiVersioningMessages;
+  /**
+   * @description Always `null` on failure.
+   */
+  result: null;
+  /**
+   * @description Whether the API call was successful.
+   * @example false
+   */
+  success: false;
+}
+
+/**
+ * @description A single release in the API versioning calendar.
+ */
+export type ApiVersioningReleaseCalendarEntry = {
+  /**
+   * @description The train name for this release. New trains occur roughly every six months but may happen more frequently when a specific need arises. Unversioned requests fall back to the earliest release on the calendar.
+   * @example epoch
+   */
+  train: string;
+  /**
+   * @description The composite version tag (`YYYY-MM-DD.train`) used in the `api-version` request header.
+   * @example 2026-10-01.epoch
+   */
+  version: string;
+  /**
+   * @description The release date in `YYYY-MM-DD` format. All releases land on the first day of the month.
+   *
+   * Format: `date`
+   * @example 2026-10-01
+   */
+  version_date: string;
+}
+
 export type ArgoAnalyticsMessages = {
   /**
    * @minimum 1000
@@ -18960,6 +19035,24 @@ export type BillableUsageApiV2AccountBillableMetricsResponse = {
 }
 
 /**
+ * @description Values accepted for one usage dimension key.
+ */
+export type BillableUsageApiV2DimensionFilter = {
+  /**
+   * @description Case-sensitive usage dimension key. `account_id` and `zone_id` are not supported, nor are keys starting with `tag#`; use `Tags` to filter by resource tags.
+   * @minLength 1
+   * @maxLength 256
+   * @example region
+   */
+  Key: string;
+  /**
+   * @description Dimension values to match. Values are combined with OR and must be unique.
+   * @example ["WNAM"]
+   */
+  Values: string[];
+}
+
+/**
  * @description Values accepted for one resource-tag key.
  */
 export type BillableUsageApiV2TagFilter = {
@@ -18986,6 +19079,10 @@ export type BillableUsageApiV2FilterBy = {
    * @example ["workers_standard_requests","http_transferred_bytes"]
    */
   BillableMetricIds?: string[] | undefined;
+  /**
+   * @description Restrict results by usage dimensions (e.g. `region`). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with `Metric` `cost`.
+   */
+  Dimensions?: BillableUsageApiV2DimensionFilter[] | undefined;
   /**
    * @description Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.
    * @example ["3f1b9c1e-0000-4000-8000-000000000000"]
@@ -87862,7 +87959,7 @@ export type RulesetsBlockRule = RulesetsRuleSchema & {
        */
       content_type: string;
       /**
-       * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
+       * @description Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
        */
       headers?: RulesetsResponseHeader[] | undefined;
       /**
@@ -88523,7 +88620,7 @@ export type RulesetsServeErrorRule = RulesetsRuleSchema & {
      */
     content_type: RulesetsServeErrorContentTypeKey;
     /**
-     * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
+     * @description Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
      */
     headers?: RulesetsResponseHeader[] | undefined;
     /**
@@ -89791,7 +89888,7 @@ export type RulesetsBlockRuleWritable = RulesetsRuleWritable & {
        */
       content_type: string;
       /**
-       * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
+       * @description Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field.
        */
       headers?: RulesetsResponseHeader[] | undefined;
       /**
@@ -90018,7 +90115,7 @@ export type RulesetsServeErrorRuleWritable = RulesetsRuleWritable & {
      */
     content_type: RulesetsServeErrorContentTypeKey;
     /**
-     * @description Response headers to add in order. Requires the unstable features entitlement. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
+     * @description Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, and Content-Encoding are reserved. Set Content-Type using the content_type field.
      */
     headers?: RulesetsResponseHeader[] | undefined;
     /**
@@ -111999,6 +112096,9 @@ export const workersObservabilityTelemetryEventworkersEventTypeEnum = {
   jsrpc: 'jsrpc',
   websocket: 'websocket',
   workflow: 'workflow',
+  connect: 'connect',
+  custom: 'custom',
+  hibernate: 'hibernate',
   unknown: 'unknown',
 } as const;
 
@@ -112023,6 +112123,9 @@ export const workersObservabilityTelemetryEventworkersEventTypeEnum2 = {
   jsrpc: 'jsrpc',
   websocket: 'websocket',
   workflow: 'workflow',
+  connect: 'connect',
+  custom: 'custom',
+  hibernate: 'hibernate',
   unknown: 'unknown',
 } as const;
 
@@ -118800,6 +118903,19 @@ export type ZeroTrustGatewayCertificateSettings = {
  */
 export type ZeroTrustGatewayUuid = string
 
+export const zeroTrustGatewayKeyType = {
+  rsa: 'rsa',
+  ecdsa: 'ecdsa',
+  mldsa: 'mldsa',
+} as const;
+
+export type ZeroTrustGatewayKeyTypeKey = (typeof zeroTrustGatewayKeyType)[keyof typeof zeroTrustGatewayKeyType]
+
+/**
+ * @description Indicate the read-only public key algorithm of the certificate authority. Omitted for certificates without recorded key metadata.
+ */
+export type ZeroTrustGatewayReadOnlyKeyType = ZeroTrustGatewayKeyTypeKey
+
 /**
  * @description Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
  */
@@ -118859,6 +118975,10 @@ export type ZeroTrustGatewayCertificates = {
    * @example O=Example Inc.,L=California,ST=San Francisco,C=US
    */
   readonly issuer_raw?: string | undefined;
+  /**
+   * @description Indicate the read-only public key algorithm of the certificate authority. Omitted for certificates without recorded key metadata.
+   */
+  readonly key_type?: ZeroTrustGatewayReadOnlyKeyType | undefined;
   /**
    * @description Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`). Omitted for certificates that were created without a region.
    * @example wnam
@@ -206468,6 +206588,43 @@ export type GetDomainSettingsResponses = {
  */
 export type GetDomainSettingsResponse = GetDomainSettingsStatus200
 
+export type ApiVersioningReleaseCalendarStatus200 = ApiVersioningApiResponseCommon & {
+  /**
+   * @description Released versions in ascending date order, followed by one `rolling` entry dated at the newest release.
+   */
+  result: ApiVersioningReleaseCalendarEntry[];
+}
+
+export type ApiVersioningReleaseCalendarStatus400 = ApiVersioningApiResponseCommonFailure
+
+export type ApiVersioningReleaseCalendarStatus500 = ApiVersioningApiResponseCommonFailure
+
+export type ApiVersioningReleaseCalendarStatus200Headers = {
+  /**
+   * @description Caching directive for the response.
+   * @example public, max-age=300
+   */
+  'cache-control'?: string | undefined;
+}
+
+export type ApiVersioningReleaseCalendarOptions = {
+  body?: never | undefined;
+  path?: never | undefined;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ApiVersioningReleaseCalendarResponses = {
+  '200': ApiVersioningReleaseCalendarStatus200;
+  '400': ApiVersioningReleaseCalendarStatus400;
+  '500': ApiVersioningReleaseCalendarStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ApiVersioningReleaseCalendarResponse = ApiVersioningReleaseCalendarStatus200
+
 export const zonesGetStatusEnum = {
   initializing: 'initializing',
   pending: 'pending',
@@ -257737,6 +257894,612 @@ export type ArtifactsReposRawGetResponses = {
  */
 export type ArtifactsReposRawGetResponse = ArtifactsReposRawGetStatus200
 
+export type ArtifactsReposShallowForkPath = {
+  /**
+   * @description Cloudflare account ID.
+   */
+  accountId: string;
+  /**
+   * @description Artifacts namespace name.
+   * @minLength 2
+   * @maxLength 63
+   * @pattern ^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$
+   */
+  namespace: string;
+  /**
+   * @description Repository name.
+   * @pattern ^[a-zA-Z0-9][a-zA-Z0-9._-]*$
+   */
+  name: string;
+}
+
+export type ArtifactsReposShallowForkStatus200 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: {
+    /**
+     * @description 40-character hexadecimal SHA-1 of the new head commit.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    head: string;
+    /**
+     * @description Number of Git objects stored in the target repository.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    objects: number;
+    /**
+     * @description 40-character lowercase hexadecimal SHA-1 of the source commit.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    source_commit: string;
+    /**
+     * @description 40-character hexadecimal SHA-1 of the copied root tree.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    tree: string;
+  };
+  result_info?: ({
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    cursor: string;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+  } | {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    page: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    total_count: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    total_pages: number;
+  }) | undefined;
+  success: true;
+}
+
+export type ArtifactsReposShallowForkStatus201 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: {
+    /**
+     * @description 40-character hexadecimal SHA-1 of the new head commit.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    head: string;
+    /**
+     * @description Number of Git objects stored in the target repository.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    objects: number;
+    /**
+     * @description 40-character lowercase hexadecimal SHA-1 of the source commit.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    source_commit: string;
+    /**
+     * @description 40-character hexadecimal SHA-1 of the copied root tree.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    tree: string;
+  };
+  result_info?: ({
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    cursor: string;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+  } | {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    page: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    total_count: number;
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    total_pages: number;
+  }) | undefined;
+  success: true;
+}
+
+export type ArtifactsReposShallowForkStatus400 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus401 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus403 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus404 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus409 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus413 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus422 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus500 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkStatus503 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * @description
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposShallowForkBody = {
+  /**
+   * @description 40-character hexadecimal Git commit hash.
+   * @pattern ^[0-9a-fA-F]{40}$
+   */
+  commit: string;
+  /**
+   * @description Optional commit message for the parentless commit. Must not contain NUL bytes.
+   * @minLength 1
+   * @maxLength 65536
+   */
+  message?: string | undefined;
+  /**
+   * @description Source repository to copy the commit tree from.
+   */
+  source: {
+    /**
+     * @description Source repository name.
+     * @maxLength 256
+     * @pattern ^[a-zA-Z0-9][a-zA-Z0-9._-]*$
+     */
+    name: string;
+    /**
+     * @description Source Artifacts namespace name.
+     * @minLength 2
+     * @maxLength 63
+     * @pattern ^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$
+     */
+    namespace: string;
+  };
+}
+
+export type ArtifactsReposShallowForkOptions = {
+  body: ArtifactsReposShallowForkBody;
+  path: ArtifactsReposShallowForkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ArtifactsReposShallowForkResponses = {
+  '200': ArtifactsReposShallowForkStatus200;
+  '201': ArtifactsReposShallowForkStatus201;
+  '400': ArtifactsReposShallowForkStatus400;
+  '401': ArtifactsReposShallowForkStatus401;
+  '403': ArtifactsReposShallowForkStatus403;
+  '404': ArtifactsReposShallowForkStatus404;
+  '409': ArtifactsReposShallowForkStatus409;
+  '413': ArtifactsReposShallowForkStatus413;
+  '422': ArtifactsReposShallowForkStatus422;
+  '500': ArtifactsReposShallowForkStatus500;
+  '503': ArtifactsReposShallowForkStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ArtifactsReposShallowForkResponse = ArtifactsReposShallowForkStatus200 | ArtifactsReposShallowForkStatus201
+
 export type ArtifactsRepoTokensListPath = {
   /**
    * @description Cloudflare account ID.
@@ -264680,6 +265443,848 @@ export type AccountsBrowserExtensionConfigExtensionEventsTimeseriesResponses = {
  * @description Union of all possible responses
  */
 export type AccountsBrowserExtensionConfigExtensionEventsTimeseriesResponse = AccountsBrowserExtensionConfigExtensionEventsTimeseriesStatus200
+
+export type ListWatermarksPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+}
+
+export const listWatermarksIncludeLogoEnum = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type ListWatermarksIncludeLogoEnumKey = (typeof listWatermarksIncludeLogoEnum)[keyof typeof listWatermarksIncludeLogoEnum]
+
+export type ListWatermarksQuery = {
+  /**
+   * @description Include base64-encoded logo in response (default: false)
+   * @default 'false'
+   */
+  include_logo?: ListWatermarksIncludeLogoEnumKey | undefined;
+}
+
+export type ListWatermarksStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  }[];
+  success: true;
+}
+
+export type ListWatermarksStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksOptions = {
+  body?: never | undefined;
+  path: ListWatermarksPath;
+  query?: ListWatermarksQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ListWatermarksResponses = {
+  '200': ListWatermarksStatus200;
+  '400': ListWatermarksStatus400;
+  '401': ListWatermarksStatus401;
+  '403': ListWatermarksStatus403;
+  '422': ListWatermarksStatus422;
+  '500': ListWatermarksStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListWatermarksResponse = ListWatermarksStatus200
+
+export type CreateWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+}
+
+export type CreateWatermarkStatus201 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type CreateWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkBody = {
+  /**
+   * @description Optional PNG logo file
+   * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
+   */
+  logo?: Blob | undefined;
+  /**
+   * @description Watermark fields, sent as a JSON-encoded part
+   */
+  metadata: {
+    /**
+     * @description Display name for the watermark
+     * @minLength 1
+     * @maxLength 100
+     */
+    name: string;
+    /**
+     * @description Opacity percentage (1-100)
+     * @minimum 1
+     * @maximum 100
+     */
+    opacity: number;
+    /**
+     * @description Rotation angle (0-45)
+     * @minimum 0
+     * @maximum 45
+     */
+    rotation: number;
+    /**
+     * @description Optional text template with placeholders
+     * @maxLength 150
+     */
+    text?: string | undefined;
+  };
+} | undefined
+
+export type CreateWatermarkOptions = {
+  body?: CreateWatermarkBody | undefined;
+  path: CreateWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CreateWatermarkResponses = {
+  '201': CreateWatermarkStatus201;
+  '400': CreateWatermarkStatus400;
+  '401': CreateWatermarkStatus401;
+  '403': CreateWatermarkStatus403;
+  '422': CreateWatermarkStatus422;
+  '500': CreateWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateWatermarkResponse = CreateWatermarkStatus201
+
+export type DeleteWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export type DeleteWatermarkStatus200 = {
+  result: {
+    deleted: boolean;
+    /**
+     * @description
+     * Format: `uuid`
+     */
+    id: string;
+  };
+  success: true;
+}
+
+export type DeleteWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus409 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus503 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus503Headers = {
+  /**
+   * @description Seconds to wait before retrying
+   */
+  'Retry-After': string;
+}
+
+export type DeleteWatermarkOptions = {
+  body?: never | undefined;
+  path: DeleteWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type DeleteWatermarkResponses = {
+  '200': DeleteWatermarkStatus200;
+  '400': DeleteWatermarkStatus400;
+  '401': DeleteWatermarkStatus401;
+  '403': DeleteWatermarkStatus403;
+  '404': DeleteWatermarkStatus404;
+  '409': DeleteWatermarkStatus409;
+  '422': DeleteWatermarkStatus422;
+  '500': DeleteWatermarkStatus500;
+  '503': DeleteWatermarkStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteWatermarkResponse = DeleteWatermarkStatus200
+
+export type GetWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export const getWatermarkIncludeLogoEnum = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type GetWatermarkIncludeLogoEnumKey = (typeof getWatermarkIncludeLogoEnum)[keyof typeof getWatermarkIncludeLogoEnum]
+
+export type GetWatermarkQuery = {
+  /**
+   * @description Include base64-encoded logo in response (default: false)
+   * @default 'false'
+   */
+  include_logo?: GetWatermarkIncludeLogoEnumKey | undefined;
+}
+
+export type GetWatermarkStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type GetWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkOptions = {
+  body?: never | undefined;
+  path: GetWatermarkPath;
+  query?: GetWatermarkQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type GetWatermarkResponses = {
+  '200': GetWatermarkStatus200;
+  '400': GetWatermarkStatus400;
+  '401': GetWatermarkStatus401;
+  '403': GetWatermarkStatus403;
+  '404': GetWatermarkStatus404;
+  '422': GetWatermarkStatus422;
+  '500': GetWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetWatermarkResponse = GetWatermarkStatus200
+
+export type UpdateWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export type UpdateWatermarkStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type UpdateWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus412 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus428 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkBody = {
+  /**
+   * @description Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo.
+   * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
+   */
+  logo?: Blob | undefined;
+  /**
+   * @description Watermark fields, sent as a JSON-encoded part
+   */
+  metadata: {
+    /**
+     * @description Display name for the watermark
+     * @minLength 1
+     * @maxLength 100
+     */
+    name: string;
+    /**
+     * @description Opacity percentage (1-100)
+     * @minimum 1
+     * @maximum 100
+     */
+    opacity: number;
+    /**
+     * @description Rotation angle (0-45)
+     * @minimum 0
+     * @maximum 45
+     */
+    rotation: number;
+    /**
+     * @description Optional text template with placeholders
+     * @maxLength 150
+     */
+    text?: string | undefined;
+  };
+} | undefined
+
+export type UpdateWatermarkOptions = {
+  body?: UpdateWatermarkBody | undefined;
+  path: UpdateWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type UpdateWatermarkResponses = {
+  '200': UpdateWatermarkStatus200;
+  '400': UpdateWatermarkStatus400;
+  '401': UpdateWatermarkStatus401;
+  '403': UpdateWatermarkStatus403;
+  '404': UpdateWatermarkStatus404;
+  '412': UpdateWatermarkStatus412;
+  '422': UpdateWatermarkStatus422;
+  '428': UpdateWatermarkStatus428;
+  '500': UpdateWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateWatermarkResponse = UpdateWatermarkStatus200
 
 export type BrapiPostAccessibilityTreePath = {
   /**
@@ -323449,7 +325054,7 @@ export type DnsViewsForAnAccountListInternalDnsViewsQuery = {
   per_page?: DnsSettingsPerPage | undefined;
   /**
    * @description Field to order DNS views by.
-   * @default 'type'
+   * @default 'name'
    */
   order?: DnsSettingsOrderKey | undefined;
   /**
@@ -331860,7 +333465,7 @@ export type ZeroTrustAccountsGetZeroTrustAccountInformationPath = {
 
 export type ZeroTrustAccountsGetZeroTrustAccountInformationStatus200 = ZeroTrustGatewayGatewayAccount
 
-export type ZeroTrustAccountsGetZeroTrustAccountInformationStatus400 = object & ZeroTrustGatewayGatewayAccount & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsGetZeroTrustAccountInformationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsGetZeroTrustAccountInformationOptions = {
   body?: never | undefined;
@@ -331889,7 +333494,7 @@ export type ZeroTrustAccountsCreateZeroTrustAccountPath = {
 
 export type ZeroTrustAccountsCreateZeroTrustAccountStatus200 = ZeroTrustGatewayGatewayAccount
 
-export type ZeroTrustAccountsCreateZeroTrustAccountStatus400 = object & ZeroTrustGatewayGatewayAccount & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsCreateZeroTrustAccountStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsCreateZeroTrustAccountOptions = {
   body?: never | undefined;
@@ -331919,7 +333524,7 @@ export type ZeroTrustGatewayApplicationAndApplicationTypeMappingsListApplication
 
 export type ZeroTrustGatewayApplicationAndApplicationTypeMappingsListApplicationAndApplicationTypeMappingsStatus200 = ZeroTrustGatewayResponseCollection7
 
-export type ZeroTrustGatewayApplicationAndApplicationTypeMappingsListApplicationAndApplicationTypeMappingsStatus400 = ZeroTrustGatewayResponseCollection7 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayApplicationAndApplicationTypeMappingsListApplicationAndApplicationTypeMappingsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayApplicationAndApplicationTypeMappingsListApplicationAndApplicationTypeMappingsOptions = {
   body?: never | undefined;
@@ -331949,7 +333554,7 @@ export type ZeroTrustApplicationsReviewStatusListPath = {
 
 export type ZeroTrustApplicationsReviewStatusListStatus200 = ZeroTrustGatewayApplicationsReviewStatusResponse
 
-export type ZeroTrustApplicationsReviewStatusListStatus400 = ZeroTrustGatewayApplicationsReviewStatusResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustApplicationsReviewStatusListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustApplicationsReviewStatusListOptions = {
   body?: never | undefined;
@@ -331979,7 +333584,7 @@ export type ZeroTrustApplicationsReviewStatusUpdatePath = {
 
 export type ZeroTrustApplicationsReviewStatusUpdateStatus200 = ZeroTrustGatewayApplicationsReviewStatusResponse
 
-export type ZeroTrustApplicationsReviewStatusUpdateStatus400 = ZeroTrustGatewayApplicationsReviewStatusResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustApplicationsReviewStatusUpdateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustApplicationsReviewStatusUpdateBody = {
   /**
@@ -332023,7 +333628,7 @@ export type ZeroTrustGetAuditSshSettingsPath = {
 
 export type ZeroTrustGetAuditSshSettingsStatus200 = ZeroTrustGatewaySingleResponse6
 
-export type ZeroTrustGetAuditSshSettingsStatus400 = ZeroTrustGatewaySingleResponse6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGetAuditSshSettingsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGetAuditSshSettingsOptions = {
   body?: never | undefined;
@@ -332052,7 +333657,7 @@ export type ZeroTrustUpdateAuditSshSettingsPath = {
 
 export type ZeroTrustUpdateAuditSshSettingsStatus200 = ZeroTrustGatewaySingleResponse6
 
-export type ZeroTrustUpdateAuditSshSettingsStatus400 = ZeroTrustGatewaySingleResponse6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustUpdateAuditSshSettingsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustUpdateAuditSshSettingsBody = {
   /**
@@ -332089,7 +333694,7 @@ export type ZeroTrustRotateSshAccountSeedPath = {
 
 export type ZeroTrustRotateSshAccountSeedStatus200 = ZeroTrustGatewaySingleResponse6
 
-export type ZeroTrustRotateSshAccountSeedStatus400 = ZeroTrustGatewaySingleResponse6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustRotateSshAccountSeedStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustRotateSshAccountSeedOptions = {
   body?: never | undefined;
@@ -332119,7 +333724,7 @@ export type ZeroTrustGatewayCategoriesListCategoriesPath = {
 
 export type ZeroTrustGatewayCategoriesListCategoriesStatus200 = ZeroTrustGatewayResponseCollection8
 
-export type ZeroTrustGatewayCategoriesListCategoriesStatus400 = ZeroTrustGatewayResponseCollection8 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayCategoriesListCategoriesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayCategoriesListCategoriesOptions = {
   body?: never | undefined;
@@ -332146,14 +333751,27 @@ export type ZeroTrustCertificatesListZeroTrustCertificatesPath = {
   accountId: ZeroTrustGatewayIdentifier2;
 }
 
+export type ZeroTrustCertificatesListZeroTrustCertificatesQuery = {
+  /**
+   * @description Return only certificates whose `key_type` matches this value. Certificates without a key type never match.
+   * @example rsa
+   */
+  key_type?: ZeroTrustGatewayKeyTypeKey | undefined;
+  /**
+   * @description Return only certificates whose `key_type` does not match this value. Certificates without a key type are included.
+   * @example rsa
+   */
+  key_type_ne?: ZeroTrustGatewayKeyTypeKey | undefined;
+}
+
 export type ZeroTrustCertificatesListZeroTrustCertificatesStatus200 = ZeroTrustGatewayResponseCollection
 
-export type ZeroTrustCertificatesListZeroTrustCertificatesStatus400 = ZeroTrustGatewayResponseCollection & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesListZeroTrustCertificatesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesListZeroTrustCertificatesOptions = {
   body?: never | undefined;
   path: ZeroTrustCertificatesListZeroTrustCertificatesPath;
-  query?: never | undefined;
+  query?: ZeroTrustCertificatesListZeroTrustCertificatesQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -332177,7 +333795,7 @@ export type ZeroTrustCertificatesCreateZeroTrustCertificatePath = {
 
 export type ZeroTrustCertificatesCreateZeroTrustCertificateStatus200 = ZeroTrustGatewaySingleResponse
 
-export type ZeroTrustCertificatesCreateZeroTrustCertificateStatus400 = ZeroTrustGatewaySingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesCreateZeroTrustCertificateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesCreateZeroTrustCertificateBody = ZeroTrustGatewayGenerateCertRequest | undefined
 
@@ -332214,7 +333832,7 @@ export type ZeroTrustCertificatesDeleteZeroTrustCertificatePath = {
 
 export type ZeroTrustCertificatesDeleteZeroTrustCertificateStatus200 = ZeroTrustGatewaySingleResponse
 
-export type ZeroTrustCertificatesDeleteZeroTrustCertificateStatus400 = ZeroTrustGatewaySingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesDeleteZeroTrustCertificateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesDeleteZeroTrustCertificateOptions = {
   body?: never | undefined;
@@ -332249,7 +333867,7 @@ export type ZeroTrustCertificatesZeroTrustCertificateDetailsPath = {
 
 export type ZeroTrustCertificatesZeroTrustCertificateDetailsStatus200 = ZeroTrustGatewaySingleResponse
 
-export type ZeroTrustCertificatesZeroTrustCertificateDetailsStatus400 = ZeroTrustGatewaySingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesZeroTrustCertificateDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesZeroTrustCertificateDetailsOptions = {
   body?: never | undefined;
@@ -332284,7 +333902,7 @@ export type ZeroTrustCertificatesActivateZeroTrustCertificatePath = {
 
 export type ZeroTrustCertificatesActivateZeroTrustCertificateStatus202 = ZeroTrustGatewaySingleResponse
 
-export type ZeroTrustCertificatesActivateZeroTrustCertificateStatus400 = ZeroTrustGatewaySingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesActivateZeroTrustCertificateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesActivateZeroTrustCertificateOptions = {
   body?: never | undefined;
@@ -332319,7 +333937,7 @@ export type ZeroTrustCertificatesDeactivateZeroTrustCertificatePath = {
 
 export type ZeroTrustCertificatesDeactivateZeroTrustCertificateStatus201 = ZeroTrustGatewaySingleResponse
 
-export type ZeroTrustCertificatesDeactivateZeroTrustCertificateStatus400 = ZeroTrustGatewaySingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustCertificatesDeactivateZeroTrustCertificateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustCertificatesDeactivateZeroTrustCertificateOptions = {
   body?: never | undefined;
@@ -332348,7 +333966,7 @@ export type ZeroTrustAccountsGetZeroTrustAccountConfigurationPath = {
 
 export type ZeroTrustAccountsGetZeroTrustAccountConfigurationStatus200 = ZeroTrustGatewayGatewayAccountConfig
 
-export type ZeroTrustAccountsGetZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayGatewayAccountConfig & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsGetZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsGetZeroTrustAccountConfigurationOptions = {
   body?: never | undefined;
@@ -332377,7 +333995,7 @@ export type ZeroTrustAccountsPatchZeroTrustAccountConfigurationPath = {
 
 export type ZeroTrustAccountsPatchZeroTrustAccountConfigurationStatus200 = ZeroTrustGatewayGatewayAccountConfig
 
-export type ZeroTrustAccountsPatchZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayGatewayAccountConfig & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsPatchZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 /**
  * @description Specify account settings.
@@ -332411,7 +334029,7 @@ export type ZeroTrustAccountsUpdateZeroTrustAccountConfigurationPath = {
 
 export type ZeroTrustAccountsUpdateZeroTrustAccountConfigurationStatus200 = ZeroTrustGatewayGatewayAccountConfig
 
-export type ZeroTrustAccountsUpdateZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayGatewayAccountConfig & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsUpdateZeroTrustAccountConfigurationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 /**
  * @description Specify account settings.
@@ -332449,7 +334067,7 @@ export type ZeroTrustAccountsGetZeroTrustCertificateConfigurationPath = {
  */
 export type ZeroTrustAccountsGetZeroTrustCertificateConfigurationStatus200 = ZeroTrustGatewayCustomCertificateSettings | null
 
-export type ZeroTrustAccountsGetZeroTrustCertificateConfigurationStatus400 = ZeroTrustGatewayCustomCertificateSettings & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsGetZeroTrustCertificateConfigurationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 /**
  * @deprecated
@@ -332481,7 +334099,7 @@ export type ZeroTrustDnsDestinationIpsListDnsDestinationIpsPath = {
 
 export type ZeroTrustDnsDestinationIpsListDnsDestinationIpsStatus200 = ZeroTrustGatewayResponseCollection2
 
-export type ZeroTrustDnsDestinationIpsListDnsDestinationIpsStatus400 = ZeroTrustGatewayResponseCollection2 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustDnsDestinationIpsListDnsDestinationIpsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustDnsDestinationIpsListDnsDestinationIpsOptions = {
   body?: never | undefined;
@@ -332510,7 +334128,7 @@ export type ZeroTrustAccountsGetEgressCidrPairsPath = {
 
 export type ZeroTrustAccountsGetEgressCidrPairsStatus200 = ZeroTrustGatewayGatewayAccountEgressCidrPairListResponse
 
-export type ZeroTrustAccountsGetEgressCidrPairsStatus400 = ZeroTrustGatewayGatewayAccountEgressCidrPairListResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsGetEgressCidrPairsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsGetEgressCidrPairsOptions = {
   body?: never | undefined;
@@ -332609,7 +334227,7 @@ export type ZeroTrustListsListZeroTrustListsQuery = {
 
 export type ZeroTrustListsListZeroTrustListsStatus200 = ZeroTrustGatewayResponseCollection3
 
-export type ZeroTrustListsListZeroTrustListsStatus400 = ZeroTrustGatewayResponseCollection3 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsListZeroTrustListsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsListZeroTrustListsOptions = {
   body?: never | undefined;
@@ -332638,7 +334256,7 @@ export type ZeroTrustListsCreateZeroTrustListPath = {
 
 export type ZeroTrustListsCreateZeroTrustListStatus200 = ZeroTrustGatewaySingleResponseWithListItems
 
-export type ZeroTrustListsCreateZeroTrustListStatus400 = ZeroTrustGatewaySingleResponseWithListItems & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsCreateZeroTrustListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsCreateZeroTrustListBody = {
   /**
@@ -332689,7 +334307,7 @@ export type ZeroTrustListsCreateZeroTrustListFromCsvPath = {
 
 export type ZeroTrustListsCreateZeroTrustListFromCsvStatus200 = ZeroTrustGatewayCsvOperationSingleResponse
 
-export type ZeroTrustListsCreateZeroTrustListFromCsvStatus400 = ZeroTrustGatewayCsvOperationSingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsCreateZeroTrustListFromCsvStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsCreateZeroTrustListFromCsvBody = {
   /**
@@ -332732,7 +334350,7 @@ export type ZeroTrustListsDeleteZeroTrustListPath = {
 
 export type ZeroTrustListsDeleteZeroTrustListStatus200 = ZeroTrustGatewayEmptyResponse
 
-export type ZeroTrustListsDeleteZeroTrustListStatus400 = ZeroTrustGatewayEmptyResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsDeleteZeroTrustListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsDeleteZeroTrustListOptions = {
   body?: never | undefined;
@@ -332767,7 +334385,7 @@ export type ZeroTrustListsZeroTrustListDetailsPath = {
 
 export type ZeroTrustListsZeroTrustListDetailsStatus200 = ZeroTrustGatewayListSingleResponse
 
-export type ZeroTrustListsZeroTrustListDetailsStatus400 = ZeroTrustGatewayListSingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsZeroTrustListDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsZeroTrustListDetailsOptions = {
   body?: never | undefined;
@@ -332802,7 +334420,7 @@ export type ZeroTrustListsPatchZeroTrustListPath = {
 
 export type ZeroTrustListsPatchZeroTrustListStatus200 = ZeroTrustGatewayListSingleResponse
 
-export type ZeroTrustListsPatchZeroTrustListStatus400 = ZeroTrustGatewayListSingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsPatchZeroTrustListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsPatchZeroTrustListBody = {
   /**
@@ -332848,7 +334466,7 @@ export type ZeroTrustListsUpdateZeroTrustListPath = {
 
 export type ZeroTrustListsUpdateZeroTrustListStatus200 = ZeroTrustGatewayListSingleResponse
 
-export type ZeroTrustListsUpdateZeroTrustListStatus400 = ZeroTrustGatewayListSingleResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsUpdateZeroTrustListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsUpdateZeroTrustListBody = {
   /**
@@ -332916,7 +334534,7 @@ export type ZeroTrustListsZeroTrustListItemsQuery = {
 
 export type ZeroTrustListsZeroTrustListItemsStatus200 = ZeroTrustGatewayListItemResponseCollection
 
-export type ZeroTrustListsZeroTrustListItemsStatus400 = ZeroTrustGatewayListItemResponseCollection & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustListsZeroTrustListItemsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustListsZeroTrustListItemsOptions = {
   body?: never | undefined;
@@ -333003,7 +334621,7 @@ export type ZeroTrustGatewayLocationsListZeroTrustGatewayLocationsQuery = {
 
 export type ZeroTrustGatewayLocationsListZeroTrustGatewayLocationsStatus200 = ZeroTrustGatewayResponseCollection5
 
-export type ZeroTrustGatewayLocationsListZeroTrustGatewayLocationsStatus400 = ZeroTrustGatewayResponseCollection5 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayLocationsListZeroTrustGatewayLocationsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayLocationsListZeroTrustGatewayLocationsOptions = {
   body?: never | undefined;
@@ -333032,7 +334650,7 @@ export type ZeroTrustGatewayLocationsCreateZeroTrustGatewayLocationPath = {
 
 export type ZeroTrustGatewayLocationsCreateZeroTrustGatewayLocationStatus200 = ZeroTrustGatewaySingleResponse3
 
-export type ZeroTrustGatewayLocationsCreateZeroTrustGatewayLocationStatus400 = ZeroTrustGatewaySingleResponse3 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayLocationsCreateZeroTrustGatewayLocationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayLocationsCreateZeroTrustGatewayLocationBody = {
   /**
@@ -333109,7 +334727,7 @@ export type ZeroTrustGatewayLocationsDeleteZeroTrustGatewayLocationPath = {
 
 export type ZeroTrustGatewayLocationsDeleteZeroTrustGatewayLocationStatus200 = ZeroTrustGatewayEmptyResponse
 
-export type ZeroTrustGatewayLocationsDeleteZeroTrustGatewayLocationStatus400 = ZeroTrustGatewayEmptyResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayLocationsDeleteZeroTrustGatewayLocationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayLocationsDeleteZeroTrustGatewayLocationOptions = {
   body?: never | undefined;
@@ -333142,7 +334760,7 @@ export type ZeroTrustGatewayLocationsZeroTrustGatewayLocationDetailsPath = {
 
 export type ZeroTrustGatewayLocationsZeroTrustGatewayLocationDetailsStatus200 = ZeroTrustGatewaySingleResponse3
 
-export type ZeroTrustGatewayLocationsZeroTrustGatewayLocationDetailsStatus400 = ZeroTrustGatewaySingleResponse3 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayLocationsZeroTrustGatewayLocationDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayLocationsZeroTrustGatewayLocationDetailsOptions = {
   body?: never | undefined;
@@ -333175,7 +334793,7 @@ export type ZeroTrustGatewayLocationsUpdateZeroTrustGatewayLocationPath = {
 
 export type ZeroTrustGatewayLocationsUpdateZeroTrustGatewayLocationStatus200 = ZeroTrustGatewaySingleResponse3
 
-export type ZeroTrustGatewayLocationsUpdateZeroTrustGatewayLocationStatus400 = ZeroTrustGatewaySingleResponse3 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayLocationsUpdateZeroTrustGatewayLocationStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayLocationsUpdateZeroTrustGatewayLocationBody = {
   /**
@@ -333248,7 +334866,7 @@ export type ZeroTrustAccountsGetLoggingSettingsForTheZeroTrustAccountPath = {
 
 export type ZeroTrustAccountsGetLoggingSettingsForTheZeroTrustAccountStatus200 = ZeroTrustGatewayGatewayAccountLoggingSettingsResponse
 
-export type ZeroTrustAccountsGetLoggingSettingsForTheZeroTrustAccountStatus400 = ZeroTrustGatewayGatewayAccountLoggingSettingsResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsGetLoggingSettingsForTheZeroTrustAccountStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsGetLoggingSettingsForTheZeroTrustAccountOptions = {
   body?: never | undefined;
@@ -333277,7 +334895,7 @@ export type ZeroTrustAccountsUpdateLoggingSettingsForTheZeroTrustAccountPath = {
 
 export type ZeroTrustAccountsUpdateLoggingSettingsForTheZeroTrustAccountStatus200 = ZeroTrustGatewayGatewayAccountLoggingSettingsResponse
 
-export type ZeroTrustAccountsUpdateLoggingSettingsForTheZeroTrustAccountStatus400 = ZeroTrustGatewayGatewayAccountLoggingSettingsResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustAccountsUpdateLoggingSettingsForTheZeroTrustAccountStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustAccountsUpdateLoggingSettingsForTheZeroTrustAccountBody = ZeroTrustGatewayGatewayAccountLoggingSettings
 
@@ -333309,7 +334927,7 @@ export type ZeroTrustGatewayOperationsListZeroTrustGatewayOperationsPath = {
 
 export type ZeroTrustGatewayOperationsListZeroTrustGatewayOperationsStatus200 = ZeroTrustGatewayResponseCollection4
 
-export type ZeroTrustGatewayOperationsListZeroTrustGatewayOperationsStatus400 = ZeroTrustGatewayResponseCollection4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayOperationsListZeroTrustGatewayOperationsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayOperationsListZeroTrustGatewayOperationsOptions = {
   body?: never | undefined;
@@ -333345,7 +334963,7 @@ export type ZeroTrustGatewayOperationsZeroTrustGatewayOperationDetailsPath = {
 
 export type ZeroTrustGatewayOperationsZeroTrustGatewayOperationDetailsStatus200 = ZeroTrustGatewaySingleResponse2
 
-export type ZeroTrustGatewayOperationsZeroTrustGatewayOperationDetailsStatus400 = ZeroTrustGatewaySingleResponse2 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayOperationsZeroTrustGatewayOperationDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayOperationsZeroTrustGatewayOperationDetailsOptions = {
   body?: never | undefined;
@@ -333390,7 +335008,7 @@ export type ZeroTrustGatewayPacfilesListQuery = {
 
 export type ZeroTrustGatewayPacfilesListStatus200 = ZeroTrustGatewayResponseCollection10
 
-export type ZeroTrustGatewayPacfilesListStatus400 = ZeroTrustGatewayResponseCollection10 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayPacfilesListStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayPacfilesListOptions = {
   body?: never | undefined;
@@ -333419,7 +335037,7 @@ export type ZeroTrustGatewayPacfilesCreatePacfilePath = {
 
 export type ZeroTrustGatewayPacfilesCreatePacfileStatus200 = ZeroTrustGatewaySingleResponse7
 
-export type ZeroTrustGatewayPacfilesCreatePacfileStatus400 = ZeroTrustGatewaySingleResponse7 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayPacfilesCreatePacfileStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayPacfilesCreatePacfileBody = {
   /**
@@ -333475,7 +335093,7 @@ export type ZeroTrustGatewayPacfilesDeletePath = {
 
 export type ZeroTrustGatewayPacfilesDeleteStatus200 = ZeroTrustGatewayEmptyResponse
 
-export type ZeroTrustGatewayPacfilesDeleteStatus400 = ZeroTrustGatewayEmptyResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayPacfilesDeleteStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayPacfilesDeleteOptions = {
   body?: never | undefined;
@@ -333508,7 +335126,7 @@ export type ZeroTrustGatewayPacfilesDetailsPath = {
 
 export type ZeroTrustGatewayPacfilesDetailsStatus200 = ZeroTrustGatewaySingleResponse7
 
-export type ZeroTrustGatewayPacfilesDetailsStatus400 = ZeroTrustGatewaySingleResponse7 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayPacfilesDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayPacfilesDetailsOptions = {
   body?: never | undefined;
@@ -333541,7 +335159,7 @@ export type ZeroTrustGatewayPacfilesUpdatePath = {
 
 export type ZeroTrustGatewayPacfilesUpdateStatus200 = ZeroTrustGatewaySingleResponse7
 
-export type ZeroTrustGatewayPacfilesUpdateStatus400 = ZeroTrustGatewaySingleResponse7 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayPacfilesUpdateStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayPacfilesUpdateBody = {
   /**
@@ -333911,7 +335529,7 @@ export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsQuery = {
 
 export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsStatus200 = ZeroTrustGatewayResponseCollection9
 
-export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsStatus400 = ZeroTrustGatewayResponseCollection9 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayProxyEndpointsListProxyEndpointsOptions = {
   body?: never | undefined;
@@ -333940,7 +335558,7 @@ export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointPath = {
 
 export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointStatus200 = ZeroTrustGatewaySingleResponse5
 
-export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointStatus400 = ZeroTrustGatewaySingleResponse5 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export const zeroTrustGatewayProxyEndpointsCreateProxyEndpointRequestKindEnum = {
   ip: 'ip',
@@ -333992,7 +335610,7 @@ export type ZeroTrustGatewayProxyEndpointsDeleteProxyEndpointPath = {
 
 export type ZeroTrustGatewayProxyEndpointsDeleteProxyEndpointStatus200 = ZeroTrustGatewayEmptyResponse
 
-export type ZeroTrustGatewayProxyEndpointsDeleteProxyEndpointStatus400 = object & ZeroTrustGatewayEmptyResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayProxyEndpointsDeleteProxyEndpointStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayProxyEndpointsDeleteProxyEndpointOptions = {
   body?: never | undefined;
@@ -334025,7 +335643,7 @@ export type ZeroTrustGatewayProxyEndpointsProxyEndpointDetailsPath = {
 
 export type ZeroTrustGatewayProxyEndpointsProxyEndpointDetailsStatus200 = ZeroTrustGatewaySingleResponse5
 
-export type ZeroTrustGatewayProxyEndpointsProxyEndpointDetailsStatus400 = object & ZeroTrustGatewaySingleResponse5 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayProxyEndpointsProxyEndpointDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayProxyEndpointsProxyEndpointDetailsOptions = {
   body?: never | undefined;
@@ -334058,7 +335676,7 @@ export type ZeroTrustGatewayProxyEndpointsUpdateProxyEndpointPath = {
 
 export type ZeroTrustGatewayProxyEndpointsUpdateProxyEndpointStatus200 = ZeroTrustGatewaySingleResponse5
 
-export type ZeroTrustGatewayProxyEndpointsUpdateProxyEndpointStatus400 = ZeroTrustGatewaySingleResponse5 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayProxyEndpointsUpdateProxyEndpointStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayProxyEndpointsUpdateProxyEndpointBody = {
   /**
@@ -334145,7 +335763,7 @@ export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesQuery = {
 
 export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesStatus200 = ZeroTrustGatewayResponseCollection6
 
-export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesStatus400 = object & ZeroTrustGatewayResponseCollection6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesOptions = {
   body?: never | undefined;
@@ -334174,7 +335792,7 @@ export type ZeroTrustGatewayRulesPatchMultipleZeroTrustGatewayRulesPath = {
 
 export type ZeroTrustGatewayRulesPatchMultipleZeroTrustGatewayRulesStatus200 = ZeroTrustGatewayResponseCollection6
 
-export type ZeroTrustGatewayRulesPatchMultipleZeroTrustGatewayRulesStatus400 = ZeroTrustGatewayResponseCollection6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesPatchMultipleZeroTrustGatewayRulesStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesPatchMultipleZeroTrustGatewayRulesBody = {
   /**
@@ -334234,7 +335852,7 @@ export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRulePath = {
 
 export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleStatus200 = ZeroTrustGatewaySingleResponse4
 
-export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleStatus400 = object & ZeroTrustGatewaySingleResponse4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesCreateZeroTrustGatewayRuleBody = {
   /**
@@ -334327,7 +335945,7 @@ export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesTenantPath = {
 
 export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesTenantStatus200 = ZeroTrustGatewayResponseCollection6
 
-export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesTenantStatus400 = object & ZeroTrustGatewayResponseCollection6 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesTenantStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesListZeroTrustGatewayRulesTenantOptions = {
   body?: never | undefined;
@@ -334364,7 +335982,7 @@ export type ZeroTrustGatewayRulesDeleteZeroTrustGatewayRulePath = {
 
 export type ZeroTrustGatewayRulesDeleteZeroTrustGatewayRuleStatus200 = ZeroTrustGatewayEmptyResponse
 
-export type ZeroTrustGatewayRulesDeleteZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayEmptyResponse & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesDeleteZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesDeleteZeroTrustGatewayRuleOptions = {
   body?: never | undefined;
@@ -334401,7 +336019,7 @@ export type ZeroTrustGatewayRulesZeroTrustGatewayRuleDetailsPath = {
 
 export type ZeroTrustGatewayRulesZeroTrustGatewayRuleDetailsStatus200 = ZeroTrustGatewaySingleResponse4
 
-export type ZeroTrustGatewayRulesZeroTrustGatewayRuleDetailsStatus400 = object & ZeroTrustGatewaySingleResponse4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesZeroTrustGatewayRuleDetailsStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesZeroTrustGatewayRuleDetailsOptions = {
   body?: never | undefined;
@@ -334438,7 +336056,7 @@ export type ZeroTrustGatewayRulesPatchZeroTrustGatewayRulePath = {
 
 export type ZeroTrustGatewayRulesPatchZeroTrustGatewayRuleStatus200 = ZeroTrustGatewaySingleResponse4
 
-export type ZeroTrustGatewayRulesPatchZeroTrustGatewayRuleStatus400 = ZeroTrustGatewaySingleResponse4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesPatchZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesPatchZeroTrustGatewayRuleBody = {
   /**
@@ -334498,7 +336116,7 @@ export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRulePath = {
 
 export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleStatus200 = ZeroTrustGatewaySingleResponse4
 
-export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleStatus400 = object & ZeroTrustGatewaySingleResponse4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesUpdateZeroTrustGatewayRuleBody = {
   /**
@@ -334599,7 +336217,7 @@ export type ZeroTrustGatewayRulesResetExpirationZeroTrustGatewayRulePath = {
 
 export type ZeroTrustGatewayRulesResetExpirationZeroTrustGatewayRuleStatus200 = ZeroTrustGatewaySingleResponse4
 
-export type ZeroTrustGatewayRulesResetExpirationZeroTrustGatewayRuleStatus400 = ZeroTrustGatewaySingleResponse4 & ZeroTrustGatewayApiResponseCommonFailure
+export type ZeroTrustGatewayRulesResetExpirationZeroTrustGatewayRuleStatus400 = ZeroTrustGatewayApiResponseCommonFailure
 
 export type ZeroTrustGatewayRulesResetExpirationZeroTrustGatewayRuleOptions = {
   body?: never | undefined;
@@ -338345,7 +339963,7 @@ export type CustomIndicatorFeedsGetIndicatorFeedsPath = {
 
 export type CustomIndicatorFeedsGetIndicatorFeedsStatus200 = CustomIndicatorFeedsIndicatorFeedResponse
 
-export type CustomIndicatorFeedsGetIndicatorFeedsStatus400 = CustomIndicatorFeedsIndicatorFeedResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsGetIndicatorFeedsStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsGetIndicatorFeedsOptions = {
   body?: never | undefined;
@@ -338375,7 +339993,7 @@ export type CustomIndicatorFeedsCreateIndicatorFeedsPath = {
 
 export type CustomIndicatorFeedsCreateIndicatorFeedsStatus200 = CustomIndicatorFeedsCreateFeedResponse
 
-export type CustomIndicatorFeedsCreateIndicatorFeedsStatus400 = CustomIndicatorFeedsCreateFeedResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsCreateIndicatorFeedsStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsCreateIndicatorFeedsBody = CustomIndicatorFeedsCreateFeed
 
@@ -338407,7 +340025,7 @@ export type CustomIndicatorFeedsAddPermissionPath = {
 
 export type CustomIndicatorFeedsAddPermissionStatus200 = CustomIndicatorFeedsPermissionsResponse
 
-export type CustomIndicatorFeedsAddPermissionStatus400 = CustomIndicatorFeedsPermissionsResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsAddPermissionStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsAddPermissionBody = CustomIndicatorFeedsPermissionsRequest
 
@@ -338439,7 +340057,7 @@ export type CustomIndicatorFeedsCreateProviderPath = {
 
 export type CustomIndicatorFeedsCreateProviderStatus200 = CustomIndicatorFeedsCreateProviderResponse
 
-export type CustomIndicatorFeedsCreateProviderStatus400 = CustomIndicatorFeedsCreateProviderResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsCreateProviderStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsCreateProviderBody = CustomIndicatorFeedsCreateProviderRequest
 
@@ -338471,7 +340089,7 @@ export type CustomIndicatorFeedsRemovePermissionPath = {
 
 export type CustomIndicatorFeedsRemovePermissionStatus200 = CustomIndicatorFeedsPermissionsResponse
 
-export type CustomIndicatorFeedsRemovePermissionStatus400 = CustomIndicatorFeedsPermissionsResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsRemovePermissionStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsRemovePermissionBody = CustomIndicatorFeedsPermissionsRequest
 
@@ -338503,7 +340121,7 @@ export type CustomIndicatorFeedsViewPermissionsPath = {
 
 export type CustomIndicatorFeedsViewPermissionsStatus200 = CustomIndicatorFeedsPermissionListItemResponse
 
-export type CustomIndicatorFeedsViewPermissionsStatus400 = CustomIndicatorFeedsPermissionListItemResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsViewPermissionsStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsViewPermissionsOptions = {
   body?: never | undefined;
@@ -338538,7 +340156,7 @@ export type CustomIndicatorFeedsGetIndicatorFeedMetadataPath = {
 
 export type CustomIndicatorFeedsGetIndicatorFeedMetadataStatus200 = CustomIndicatorFeedsIndicatorFeedMetadataResponse
 
-export type CustomIndicatorFeedsGetIndicatorFeedMetadataStatus400 = CustomIndicatorFeedsIndicatorFeedMetadataResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsGetIndicatorFeedMetadataStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsGetIndicatorFeedMetadataOptions = {
   body?: never | undefined;
@@ -338573,7 +340191,7 @@ export type CustomIndicatorFeedsUpdateIndicatorFeedMetadataPath = {
 
 export type CustomIndicatorFeedsUpdateIndicatorFeedMetadataStatus200 = CustomIndicatorFeedsUpdatePublicFieldResponse
 
-export type CustomIndicatorFeedsUpdateIndicatorFeedMetadataStatus400 = CustomIndicatorFeedsUpdatePublicFieldResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsUpdateIndicatorFeedMetadataStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsUpdateIndicatorFeedMetadataBody = CustomIndicatorFeedsUpdatePublicFieldRequest
 
@@ -338747,7 +340365,7 @@ export type CustomIndicatorFeedsGetUploadStatusPath = {
 
 export type CustomIndicatorFeedsGetUploadStatusStatus200 = CustomIndicatorFeedsUploadStatusResponse
 
-export type CustomIndicatorFeedsGetUploadStatusStatus400 = CustomIndicatorFeedsUploadStatusResponse & CustomIndicatorFeedsApiResponseCommonFailure
+export type CustomIndicatorFeedsGetUploadStatusStatus400 = CustomIndicatorFeedsApiResponseCommonFailure
 
 export type CustomIndicatorFeedsGetUploadStatusOptions = {
   body?: never | undefined;
@@ -390364,9 +391982,7 @@ export type DurableObjectsNamespaceListNamespacesStatus200 = WorkersApiResponseC
   result?: WorkersNamespace[] | undefined;
 }
 
-export type DurableObjectsNamespaceListNamespacesStatus400 = (WorkersApiResponseCollection & {
-  result?: WorkersNamespace[] | undefined;
-}) & WorkersApiResponseCommonFailure
+export type DurableObjectsNamespaceListNamespacesStatus400 = WorkersApiResponseCommonFailure
 
 export type DurableObjectsNamespaceListNamespacesOptions = {
   body?: never | undefined;
@@ -390493,21 +392109,7 @@ export type DurableObjectsNamespaceListObjectsStatus200 = WorkersApiResponseColl
   } | undefined;
 }
 
-export type DurableObjectsNamespaceListObjectsStatus400 = (WorkersApiResponseCollection & {
-  result?: WorkersObject[] | undefined;
-  result_info?: {
-    /**
-     * @description Total results returned based on your list parameters.
-     * @example 1
-     */
-    count?: number | undefined;
-    /**
-     * @description Opaque token indicating the position from which to continue when requesting the next set of records. A valid value for the cursor can be obtained from the cursors object in the result_info structure.
-     * @example AAAAANuhDN7SjacTnSVsDu3WW1Lvst6dxJGTjRY5BhxPXdf6L6uTcpd_NVtjhn11OUYRsVEykxoUwF-JQU4dn6QylZSKTOJuG0indrdn_MlHpMRtsxgXjs-RPdHYIVm3odE_uvEQ_dTQGFm8oikZMohns34DLBgrQpc
-     */
-    cursor?: WorkersCursor | undefined;
-  } | undefined;
-}) & WorkersApiResponseCommonFailure
+export type DurableObjectsNamespaceListObjectsStatus400 = WorkersApiResponseCommonFailure
 
 export type DurableObjectsNamespaceListObjectsOptions = {
   body?: never | undefined;
@@ -396787,7 +398389,7 @@ export type WorkerScriptUpdateCreateAssetsUploadSessionPath = {
 
 export type WorkerScriptUpdateCreateAssetsUploadSessionStatus200 = WorkersCreateAssetsUploadSessionResponse
 
-export type WorkerScriptUpdateCreateAssetsUploadSessionStatus400 = WorkersCreateAssetsUploadSessionResponse & WorkersApiResponseCommonFailure
+export type WorkerScriptUpdateCreateAssetsUploadSessionStatus400 = WorkersApiResponseCommonFailure
 
 export type WorkerScriptUpdateCreateAssetsUploadSessionBody = WorkersCreateAssetsUploadSessionObject
 
@@ -397961,7 +399563,7 @@ export type WorkerVersionsListVersionsQuery = {
 
 export type WorkerVersionsListVersionsStatus200 = WorkersVersionsListResponse
 
-export type WorkerVersionsListVersionsStatus400 = WorkersVersionsListResponse & WorkersApiResponseCommonFailure
+export type WorkerVersionsListVersionsStatus400 = WorkersApiResponseCommonFailure
 
 export type WorkerVersionsListVersionsOptions = {
   body?: never | undefined;
@@ -398004,7 +399606,7 @@ export type WorkerVersionsUploadVersionQuery = {
 
 export type WorkerVersionsUploadVersionStatus200 = WorkersVersionsUploadResponse
 
-export type WorkerVersionsUploadVersionStatus400 = WorkersVersionsUploadResponse & WorkersApiResponseCommonFailure | WorkersExportsReconciliationErrorResponse
+export type WorkerVersionsUploadVersionStatus400 = WorkersApiResponseCommonFailure | WorkersExportsReconciliationErrorResponse
 
 export type WorkerVersionsUploadVersionBody = {
   /**
@@ -398177,7 +399779,7 @@ export type WorkerVersionsGetVersionDetailPath = {
 
 export type WorkerVersionsGetVersionDetailStatus200 = WorkersVersionsSingleResponse
 
-export type WorkerVersionsGetVersionDetailStatus400 = WorkersVersionsSingleResponse & WorkersApiResponseCommonFailure
+export type WorkerVersionsGetVersionDetailStatus400 = WorkersApiResponseCommonFailure
 
 export type WorkerVersionsGetVersionDetailOptions = {
   body?: never | undefined;
@@ -432089,7 +433691,7 @@ export type GetZonesZoneIdLogpushEdgeJobsPath = {
 
 export type GetZonesZoneIdLogpushEdgeJobsStatus200 = LogpushInstantLogsJobResponseCollection
 
-export type GetZonesZoneIdLogpushEdgeJobsStatus400 = LogpushInstantLogsJobResponseCollection & LogpushApiResponseCommonFailure
+export type GetZonesZoneIdLogpushEdgeJobsStatus400 = LogpushApiResponseCommonFailure
 
 export type GetZonesZoneIdLogpushEdgeJobsOptions = {
   body?: never | undefined;
@@ -432119,7 +433721,7 @@ export type PostZonesZoneIdLogpushEdgeJobsPath = {
 
 export type PostZonesZoneIdLogpushEdgeJobsStatus200 = LogpushInstantLogsJobResponseSingle
 
-export type PostZonesZoneIdLogpushEdgeJobsStatus400 = LogpushInstantLogsJobResponseSingle & LogpushApiResponseCommonFailure
+export type PostZonesZoneIdLogpushEdgeJobsStatus400 = LogpushApiResponseCommonFailure
 
 export type PostZonesZoneIdLogpushEdgeJobsBody = {
   /**

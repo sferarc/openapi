@@ -1909,6 +1909,9 @@ import type {
 	ApiShieldSettingsSetConfigurationPropertiesQuery,
 	ApiShieldSettingsSetConfigurationPropertiesResponse,
 	ApiShieldSettingsSetConfigurationPropertiesStatus400,
+	ApiVersioningReleaseCalendarResponse,
+	ApiVersioningReleaseCalendarStatus400,
+	ApiVersioningReleaseCalendarStatus500,
 	ArchiveFindingInstanceBody,
 	ArchiveFindingInstancePath,
 	ArchiveFindingInstanceResponse,
@@ -2092,6 +2095,18 @@ import type {
 	ArtifactsReposRawGetStatus404,
 	ArtifactsReposRawGetStatus413,
 	ArtifactsReposRawGetStatus500,
+	ArtifactsReposShallowForkBody,
+	ArtifactsReposShallowForkPath,
+	ArtifactsReposShallowForkResponse,
+	ArtifactsReposShallowForkStatus400,
+	ArtifactsReposShallowForkStatus401,
+	ArtifactsReposShallowForkStatus403,
+	ArtifactsReposShallowForkStatus404,
+	ArtifactsReposShallowForkStatus409,
+	ArtifactsReposShallowForkStatus413,
+	ArtifactsReposShallowForkStatus422,
+	ArtifactsReposShallowForkStatus500,
+	ArtifactsReposShallowForkStatus503,
 	ArtifactsReposTreeGetPath,
 	ArtifactsReposTreeGetResponse,
 	ArtifactsReposTreeGetStatus400,
@@ -3413,6 +3428,14 @@ import type {
 	CreateTriggerPath,
 	CreateTriggerResponse,
 	CreateTriggerStatus401,
+	CreateWatermarkBody,
+	CreateWatermarkPath,
+	CreateWatermarkResponse,
+	CreateWatermarkStatus400,
+	CreateWatermarkStatus401,
+	CreateWatermarkStatus403,
+	CreateWatermarkStatus422,
+	CreateWatermarkStatus500,
 	CreateWebhookBody,
 	CreateWebhookJobsBody,
 	CreateWebhookJobsPath,
@@ -4454,6 +4477,16 @@ import type {
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdPath,
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdResponse,
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus400,
+	DeleteWatermarkPath,
+	DeleteWatermarkResponse,
+	DeleteWatermarkStatus400,
+	DeleteWatermarkStatus401,
+	DeleteWatermarkStatus403,
+	DeleteWatermarkStatus404,
+	DeleteWatermarkStatus409,
+	DeleteWatermarkStatus422,
+	DeleteWatermarkStatus500,
+	DeleteWatermarkStatus503,
 	DeleteWebhookPath,
 	DeleteWebhookResponse,
 	DeleteWebhookStatus400,
@@ -7846,6 +7879,15 @@ import type {
 	GetV4AccountsByAccountIdPipelinesV1StreamsQuery,
 	GetV4AccountsByAccountIdPipelinesV1StreamsResponse,
 	GetV4AccountsByAccountIdPipelinesV1StreamsStatus400,
+	GetWatermarkPath,
+	GetWatermarkQuery,
+	GetWatermarkResponse,
+	GetWatermarkStatus400,
+	GetWatermarkStatus401,
+	GetWatermarkStatus403,
+	GetWatermarkStatus404,
+	GetWatermarkStatus422,
+	GetWatermarkStatus500,
 	GetWebhookConfigByIDPath,
 	GetWebhookConfigByIDResponse,
 	GetWebhookConfigByIDStatus400,
@@ -8752,6 +8794,14 @@ import type {
 	ListWarpChangeEventsQuery,
 	ListWarpChangeEventsResponse,
 	ListWarpChangeEventsStatus400,
+	ListWatermarksPath,
+	ListWatermarksQuery,
+	ListWatermarksResponse,
+	ListWatermarksStatus400,
+	ListWatermarksStatus401,
+	ListWatermarksStatus403,
+	ListWatermarksStatus422,
+	ListWatermarksStatus500,
 	ListWebhooksPath,
 	ListWebhooksResponse,
 	ListWebhooksStatus401,
@@ -14350,6 +14400,17 @@ import type {
 	UpdateUrlNormalizationPath,
 	UpdateUrlNormalizationResponse,
 	UpdateUrlNormalizationStatus400,
+	UpdateWatermarkBody,
+	UpdateWatermarkPath,
+	UpdateWatermarkResponse,
+	UpdateWatermarkStatus400,
+	UpdateWatermarkStatus401,
+	UpdateWatermarkStatus403,
+	UpdateWatermarkStatus404,
+	UpdateWatermarkStatus412,
+	UpdateWatermarkStatus422,
+	UpdateWatermarkStatus428,
+	UpdateWatermarkStatus500,
 	UpdateWebhookBody,
 	UpdateWebhookPath,
 	UpdateWebhookResponse,
@@ -15642,6 +15703,7 @@ import type {
 	ZeroTrustCertificatesDeleteZeroTrustCertificateResponse,
 	ZeroTrustCertificatesDeleteZeroTrustCertificateStatus400,
 	ZeroTrustCertificatesListZeroTrustCertificatesPath,
+	ZeroTrustCertificatesListZeroTrustCertificatesQuery,
 	ZeroTrustCertificatesListZeroTrustCertificatesResponse,
 	ZeroTrustCertificatesListZeroTrustCertificatesStatus400,
 	ZeroTrustCertificatesZeroTrustCertificateDetailsPath,
@@ -16658,7 +16720,7 @@ export async function sqlApiQueryPost(
 
 /**
  * @summary List available analytics datasets
- * @description Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
+ * @description Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account, except that datasets not available in the region serving the account (its region pin or a cluster cutover) are omitted. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
  * The catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.
  * Workers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them.
  * Log Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them.
@@ -28177,6 +28239,33 @@ export async function getDomainSettings(
 	>({
 		method: "GET",
 		url: `/v2/${encodeURIComponent(String(pathParams.domain))}/settings`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List API release calendar
+ * @description Returns the release calendar for the Cloudflare API versioning system. Each entry contains a date, train name, and composite version tag that clients use in the `api-version` request header. Releases are grouped into named trains; new trains occur roughly every six months but may happen more frequently when a specific need arises. A release is listed from its release date (UTC); future releases are not advertised. Requests that omit the `api-version` header fall back to the earliest release on the calendar. The list grows by one entry with each release (roughly monthly), and the `rolling` entry moves to the newest release.
+ * @link /versions/calendar
+ */
+export async function apiVersioningReleaseCalendar(
+	{ config }: { config?: Partial<FetcherConfig> & { client?: typeof defaultClient } } = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ApiVersioningReleaseCalendarResponse,
+		ErrorWrapper<ApiVersioningReleaseCalendarStatus400 | ApiVersioningReleaseCalendarStatus500>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/versions/calendar`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -46223,6 +46312,63 @@ export async function artifactsReposRawGet(
 }
 
 /**
+ * @summary Shallow fork a repository
+ * @description Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
+ * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork
+ */
+export async function artifactsReposShallowFork(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ArtifactsReposShallowForkPath;
+		body: ArtifactsReposShallowForkBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.namespace == null || String(pathParams.namespace) === "") {
+		throw new Error(`Missing required path parameter: namespace`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ArtifactsReposShallowForkResponse,
+		ErrorWrapper<
+			| ArtifactsReposShallowForkStatus400
+			| ArtifactsReposShallowForkStatus401
+			| ArtifactsReposShallowForkStatus403
+			| ArtifactsReposShallowForkStatus404
+			| ArtifactsReposShallowForkStatus409
+			| ArtifactsReposShallowForkStatus413
+			| ArtifactsReposShallowForkStatus422
+			| ArtifactsReposShallowForkStatus500
+			| ArtifactsReposShallowForkStatus503
+		>,
+		ArtifactsReposShallowForkBody,
+		Record<string, string>,
+		Record<string, string>,
+		ArtifactsReposShallowForkPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/artifacts/namespaces/${encodeURIComponent(String(pathParams.namespace))}/repos/${encodeURIComponent(String(pathParams.name))}/shallow-fork`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List repository tokens
  * @description Lists tokens for a repository.
  * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tokens
@@ -50873,6 +51019,283 @@ export async function accountsBrowserExtensionConfigExtensionEventsTimeseries(
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List all watermarks for an account
+ * @description Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.
+ * @link /accounts/{accountId}/browser-isolation/watermarks
+ */
+export async function listWatermarks(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListWatermarksPath;
+		queryParams?: Partial<ListWatermarksQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ListWatermarksResponse,
+		ErrorWrapper<
+			| ListWatermarksStatus400
+			| ListWatermarksStatus401
+			| ListWatermarksStatus403
+			| ListWatermarksStatus422
+			| ListWatermarksStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListWatermarksQuery>,
+		ListWatermarksPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a new watermark
+ * @description Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.
+ * @link /accounts/{accountId}/browser-isolation/watermarks
+ */
+export async function createWatermark(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CreateWatermarkPath;
+		body?: CreateWatermarkBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const formData = new FormData();
+	if (body) {
+		for (const [key, value] of Object.entries(body as Record<string, unknown>)) {
+			for (const item of Array.isArray(value) ? value : [value]) {
+				if (typeof item === "string" || item instanceof Blob) {
+					formData.append(key, item);
+				} else if (
+					typeof item === "number" ||
+					typeof item === "boolean" ||
+					typeof item === "bigint"
+				) {
+					formData.append(key, String(item));
+				} else if (item != null) {
+					formData.append(key, JSON.stringify(item));
+				}
+			}
+		}
+	}
+	const data = await request<
+		CreateWatermarkResponse,
+		ErrorWrapper<
+			| CreateWatermarkStatus400
+			| CreateWatermarkStatus401
+			| CreateWatermarkStatus403
+			| CreateWatermarkStatus422
+			| CreateWatermarkStatus500
+		>,
+		FormData,
+		Record<string, string>,
+		Record<string, string>,
+		CreateWatermarkPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks`,
+		body: formData,
+		...requestConfig,
+		headers: { "Content-Type": "multipart/form-data", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a watermark
+ * @description Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.
+ * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
+ */
+export async function deleteWatermark(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: DeleteWatermarkPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const data = await request<
+		DeleteWatermarkResponse,
+		ErrorWrapper<
+			| DeleteWatermarkStatus400
+			| DeleteWatermarkStatus401
+			| DeleteWatermarkStatus403
+			| DeleteWatermarkStatus404
+			| DeleteWatermarkStatus409
+			| DeleteWatermarkStatus422
+			| DeleteWatermarkStatus500
+			| DeleteWatermarkStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		DeleteWatermarkPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a specific watermark
+ * @description Returns details for a specific watermark including the base64-encoded logo.
+ * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
+ */
+export async function getWatermark(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetWatermarkPath;
+		queryParams?: Partial<GetWatermarkQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const data = await request<
+		GetWatermarkResponse,
+		ErrorWrapper<
+			| GetWatermarkStatus400
+			| GetWatermarkStatus401
+			| GetWatermarkStatus403
+			| GetWatermarkStatus404
+			| GetWatermarkStatus422
+			| GetWatermarkStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetWatermarkQuery>,
+		GetWatermarkPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a watermark
+ * @description Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.
+ * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
+ */
+export async function updateWatermark(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: UpdateWatermarkPath;
+		body?: UpdateWatermarkBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const formData = new FormData();
+	if (body) {
+		for (const [key, value] of Object.entries(body as Record<string, unknown>)) {
+			for (const item of Array.isArray(value) ? value : [value]) {
+				if (typeof item === "string" || item instanceof Blob) {
+					formData.append(key, item);
+				} else if (
+					typeof item === "number" ||
+					typeof item === "boolean" ||
+					typeof item === "bigint"
+				) {
+					formData.append(key, String(item));
+				} else if (item != null) {
+					formData.append(key, JSON.stringify(item));
+				}
+			}
+		}
+	}
+	const data = await request<
+		UpdateWatermarkResponse,
+		ErrorWrapper<
+			| UpdateWatermarkStatus400
+			| UpdateWatermarkStatus401
+			| UpdateWatermarkStatus403
+			| UpdateWatermarkStatus404
+			| UpdateWatermarkStatus412
+			| UpdateWatermarkStatus422
+			| UpdateWatermarkStatus428
+			| UpdateWatermarkStatus500
+		>,
+		FormData,
+		Record<string, string>,
+		Record<string, string>,
+		UpdateWatermarkPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		body: formData,
+		...requestConfig,
+		headers: { "Content-Type": "multipart/form-data", ...requestConfig.headers },
 	});
 
 	return data;
@@ -91085,9 +91508,11 @@ export async function zeroTrustGatewayCategoriesListCategories(
 export async function zeroTrustCertificatesListZeroTrustCertificates(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: ZeroTrustCertificatesListZeroTrustCertificatesPath;
+		queryParams?: Partial<ZeroTrustCertificatesListZeroTrustCertificatesQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -91101,11 +91526,12 @@ export async function zeroTrustCertificatesListZeroTrustCertificates(
 		ErrorWrapper<ZeroTrustCertificatesListZeroTrustCertificatesStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<ZeroTrustCertificatesListZeroTrustCertificatesQuery>,
 		ZeroTrustCertificatesListZeroTrustCertificatesPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/gateway/certificates`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -183965,6 +184391,7 @@ export const operationsByPath = {
 	"GET /v2/domainTemplates/providers/{provider}/services/{service}": getProviderTemplate,
 	"GET /v2/provconf/{provider}/{service}/{account}": getProviderConfiguration,
 	"GET /v2/{domain}/settings": getDomainSettings,
+	"GET /versions/calendar": apiVersioningReleaseCalendar,
 	"GET /zones": zonesGet,
 	"POST /zones": zonesPost,
 	"DELETE /accounts/{accountId}": accountDeletion,
@@ -184620,6 +185047,8 @@ export const operationsByPath = {
 		artifactsReposLogGet,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}":
 		artifactsReposRawGet,
+	"POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork":
+		artifactsReposShallowFork,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tokens":
 		artifactsRepoTokensList,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}":
@@ -184767,6 +185196,11 @@ export const operationsByPath = {
 		accountsBrowserExtensionConfigExtensionEventsSearch,
 	"POST /accounts/{accountId}/browser-extension/config/logs/extension-events/timeseries":
 		accountsBrowserExtensionConfigExtensionEventsTimeseries,
+	"GET /accounts/{accountId}/browser-isolation/watermarks": listWatermarks,
+	"POST /accounts/{accountId}/browser-isolation/watermarks": createWatermark,
+	"DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": deleteWatermark,
+	"GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": getWatermark,
+	"PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": updateWatermark,
 	"POST /accounts/{accountId}/browser-rendering/accessibilityTree": brapiPostAccessibilityTree,
 	"POST /accounts/{accountId}/browser-rendering/content": brapiPostContent,
 	"POST /accounts/{accountId}/browser-rendering/crawl": brapiPostCrawl,
@@ -189839,6 +190273,9 @@ export const operationsByTag = {
 		getProviderConfiguration,
 		getDomainSettings,
 	},
+	apiVersioning: {
+		apiVersioningReleaseCalendar,
+	},
 	zone: {
 		zonesGet,
 		zonesPost,
@@ -190463,6 +190900,7 @@ export const operationsByTag = {
 		artifactsReposImport,
 		artifactsReposLogGet,
 		artifactsReposRawGet,
+		artifactsReposShallowFork,
 		artifactsRepoTokensList,
 		artifactsReposTreeGet,
 		artifactsTokensCreate,
@@ -190588,6 +191026,13 @@ export const operationsByTag = {
 	browserExtensionInventories: {
 		accountsBrowserExtensionInventoriesList,
 		accountsBrowserExtensionInventoriesGet,
+	},
+	watermarks: {
+		listWatermarks,
+		createWatermark,
+		deleteWatermark,
+		getWatermark,
+		updateWatermark,
 	},
 	brapi: {
 		brapiPostAccessibilityTree,
@@ -195147,6 +195592,9 @@ export const tagDictionary = {
 		POST: ["postVerify"],
 		GET: ["getProviderTemplate", "getProviderConfiguration", "getDomainSettings"],
 	},
+	apiVersioning: {
+		GET: ["apiVersioningReleaseCalendar"],
+	},
 	zone: {
 		GET: ["zonesGet", "zones0Get"],
 		POST: [
@@ -195846,6 +196294,7 @@ export const tagDictionary = {
 			"artifactsReposCreate",
 			"artifactsReposFork",
 			"artifactsReposImport",
+			"artifactsReposShallowFork",
 			"artifactsTokensCreate",
 		],
 		DELETE: ["artifactsNamespacesDelete", "artifactsReposDelete", "artifactsTokensRevoke"],
@@ -195972,6 +196421,12 @@ export const tagDictionary = {
 	},
 	browserExtensionInventories: {
 		GET: ["accountsBrowserExtensionInventoriesList", "accountsBrowserExtensionInventoriesGet"],
+	},
+	watermarks: {
+		GET: ["listWatermarks", "getWatermark"],
+		POST: ["createWatermark"],
+		DELETE: ["deleteWatermark"],
+		PUT: ["updateWatermark"],
 	},
 	brapi: {
 		POST: [
