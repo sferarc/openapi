@@ -1810,7 +1810,7 @@ export const chatsCreateBodySchema = z.strictObject({
 		.optional()
 		.default("sync")
 		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
+			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
 		),
 	designSystemId: z
 		.string()
@@ -1822,7 +1822,7 @@ export const chatsCreateBodySchema = z.strictObject({
 		.array(z.string())
 		.optional()
 		.describe(
-			"Array of MCP server IDs to enable for this chat. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.",
+			"Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.",
 		),
 	attachedSkillIds: z
 		.array(z.string())
@@ -2706,13 +2706,13 @@ export const chatsSendMessageBodySchema = z.strictObject({
 		.optional()
 		.default("sync")
 		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
+			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
 		),
 	mcpServerIds: z
 		.array(z.string())
 		.optional()
 		.describe(
-			"Array of MCP server IDs to enable for this message. When provided, only the specified servers will be used. When omitted, falls back to the user's enabled MCP servers.",
+			"Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.",
 		),
 	attachedSkillIds: z
 		.array(z.string())
@@ -3317,6 +3317,14 @@ export const chatsResolveTaskStatus429Schema = tooManyRequestsErrorSchema;
 
 export const chatsResolveTaskStatus500Schema = internalServerErrorSchema;
 
+export const chatsResolveTaskStatus503Schema = z.strictObject({
+	error: z.strictObject({
+		code: z.enum(["service_unavailable"]),
+		type: z.enum(["service_unavailable"]),
+		message: z.string(),
+	}),
+});
+
 export const chatsResolveTaskResponseSchema = chatsResolveTaskStatus200Schema;
 
 export const chatsResolveTaskErrorSchema = z.union([
@@ -3328,6 +3336,7 @@ export const chatsResolveTaskErrorSchema = z.union([
 	chatsResolveTaskStatus422Schema,
 	chatsResolveTaskStatus429Schema,
 	chatsResolveTaskStatus500Schema,
+	chatsResolveTaskStatus503Schema,
 ]);
 
 export const chatsResolveTaskBodySchema = z.strictObject({
@@ -3473,7 +3482,7 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 		.optional()
 		.default("sync")
 		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder immediately; use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
+			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns message placeholders after validation and any required MCP approval checks, without waiting for the agent to finish. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
 		),
 	modelConfiguration: z
 		.strictObject({
