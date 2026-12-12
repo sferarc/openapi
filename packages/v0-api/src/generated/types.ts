@@ -4728,6 +4728,11 @@ export type ChatsResolveTaskBody = {
 				permissions: {
 					type: "ALLOW_DYNAMIC_TOOL_STRICT";
 					/**
+					 * @description The pending tool call ID. Pass it back unchanged when provided.
+					 * @minLength 1
+					 */
+					toolCallId?: string | undefined;
+					/**
 					 * @description The name of the tool being permitted.
 					 * @minLength 1
 					 */

@@ -3431,6 +3431,11 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 					.array(
 						z.strictObject({
 							type: z.enum(["ALLOW_DYNAMIC_TOOL_STRICT"]),
+							toolCallId: z
+								.string()
+								.min(1)
+								.optional()
+								.describe("The pending tool call ID. Pass it back unchanged when provided."),
 							toolName: z.string().min(1).describe("The name of the tool being permitted."),
 							input: z
 								.unknown()
