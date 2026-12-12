@@ -60,6 +60,7 @@ import type {
 	AddProjectDomainStatus409,
 	AddProjectDomainStatus410,
 	AddProjectDomainStatus429,
+	AddProjectDomainStatus503,
 	AddProjectMemberBody,
 	AddProjectMemberPath,
 	AddProjectMemberQuery,
@@ -608,6 +609,7 @@ import type {
 	CreateOrTransferDomainStatus404,
 	CreateOrTransferDomainStatus409,
 	CreateOrTransferDomainStatus410,
+	CreateOrTransferDomainStatus503,
 	CreatePerimeterBody,
 	CreatePerimeterQuery,
 	CreatePerimeterResponse,
@@ -11210,6 +11212,7 @@ export async function createOrTransferDomain(
 			| CreateOrTransferDomainStatus404
 			| CreateOrTransferDomainStatus409
 			| CreateOrTransferDomainStatus410
+			| CreateOrTransferDomainStatus503
 		>,
 		CreateOrTransferDomainBody,
 		Record<string, string>,
@@ -20174,6 +20177,7 @@ export async function addProjectDomain(
 			| AddProjectDomainStatus409
 			| AddProjectDomainStatus410
 			| AddProjectDomainStatus429
+			| AddProjectDomainStatus503
 		>,
 		AddProjectDomainBody,
 		Record<string, string>,

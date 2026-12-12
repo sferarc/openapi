@@ -8306,6 +8306,7 @@ export const userEventTypeEnum = {
 	"ai-gateway-guardrails-updated": "ai-gateway-guardrails-updated",
 	"ai-gateway-headquarters-updated": "ai-gateway-headquarters-updated",
 	"ai-gateway-hipaa-compliance-toggled": "ai-gateway-hipaa-compliance-toggled",
+	"ai-gateway-inference-hooks-consent-given": "ai-gateway-inference-hooks-consent-given",
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
@@ -8480,6 +8481,7 @@ export const userEventTypeEnum = {
 	"deployment-undeleted": "deployment-undeleted",
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
+	"disconnect-entire": "disconnect-entire",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -13706,6 +13708,10 @@ export type UserEvent = {
 						endpointOrigin: string;
 				  }
 				| {
+						endpointOrigin: string;
+						host: string;
+				  }
+				| {
 						failureMode?: UserEventPayloadFailureModeEnumKey | undefined;
 						mode?: UserEventPayloadModeEnum3Key | undefined;
 						rolloutPercent?: number | undefined;
@@ -16310,7 +16316,7 @@ export type UserEvent = {
 						next: {
 							enabled: false | true;
 							projectIds?: string[] | undefined;
-							projectScope: UserEventPayloadNextProjectScopeEnumKey;
+							projectScope?: UserEventPayloadNextProjectScopeEnumKey | undefined;
 							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum2Key | undefined;
 						};
 						/**
@@ -16319,7 +16325,7 @@ export type UserEvent = {
 						previous: {
 							enabled: false | true;
 							projectIds?: string[] | undefined;
-							projectScope: UserEventPayloadPreviousProjectScopeEnumKey;
+							projectScope?: UserEventPayloadPreviousProjectScopeEnumKey | undefined;
 							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum2Key | undefined;
 						};
 				  }
@@ -17194,6 +17200,7 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-guardrails-updated": "ai-gateway-guardrails-updated",
 	"ai-gateway-headquarters-updated": "ai-gateway-headquarters-updated",
 	"ai-gateway-hipaa-compliance-toggled": "ai-gateway-hipaa-compliance-toggled",
+	"ai-gateway-inference-hooks-consent-given": "ai-gateway-inference-hooks-consent-given",
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
@@ -17368,6 +17375,7 @@ export const listEventTypeNameEnum = {
 	"deployment-undeleted": "deployment-undeleted",
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
+	"disconnect-entire": "disconnect-entire",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -18108,6 +18116,7 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-guardrails-updated": "ai-gateway-guardrails-updated",
 	"ai-gateway-headquarters-updated": "ai-gateway-headquarters-updated",
 	"ai-gateway-hipaa-compliance-toggled": "ai-gateway-hipaa-compliance-toggled",
+	"ai-gateway-inference-hooks-consent-given": "ai-gateway-inference-hooks-consent-given",
 	"ai-gateway-inference-hooks-endpoint-updated": "ai-gateway-inference-hooks-endpoint-updated",
 	"ai-gateway-inference-hooks-headers-cleared": "ai-gateway-inference-hooks-headers-cleared",
 	"ai-gateway-inference-hooks-headers-updated": "ai-gateway-inference-hooks-headers-updated",
@@ -18282,6 +18291,7 @@ export const listEventTypeReplacedByEnum = {
 	"deployment-undeleted": "deployment-undeleted",
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
+	"disconnect-entire": "disconnect-entire",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -25291,7 +25301,7 @@ export type ListAiGatewayByokCredentialsQuery = {
 	 */
 	providerSlug?: string | undefined;
 	/**
-	 * @description Whether to include soft-deleted credentials
+	 * @description Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
 	 * @default 'false'
 	 */
 	includeDeleted?: ListAiGatewayByokCredentialsIncludeDeletedEnumKey | undefined;
@@ -53675,6 +53685,8 @@ export type CreateOrTransferDomainStatus409 = unknown;
 
 export type CreateOrTransferDomainStatus410 = unknown;
 
+export type CreateOrTransferDomainStatus503 = unknown;
+
 export type CreateOrTransferDomainBody =
 	| ((
 			| {
@@ -53740,6 +53752,7 @@ export type CreateOrTransferDomainResponses = {
 	"404": CreateOrTransferDomainStatus404;
 	"409": CreateOrTransferDomainStatus409;
 	"410": CreateOrTransferDomainStatus410;
+	"503": CreateOrTransferDomainStatus503;
 };
 
 /**
@@ -67958,7 +67971,7 @@ export type ConnectIntegrationResourceToProjectBody =
 	| {
 			projectId: string;
 			/**
-			 * @description The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.
+			 * @description The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.
 			 */
 			envVarEnvironments?:
 				| (ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsKey | (string & {}))[]
@@ -75510,7 +75523,532 @@ export type GetMicrofrontendsGroupsQuery = {
 	slug?: string | undefined;
 };
 
-export type GetMicrofrontendsGroupsStatus200 = object;
+export const getMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnum = {
+	"actix-web": "actix-web",
+	angular: "angular",
+	ash: "ash",
+	astro: "astro",
+	axum: "axum",
+	blitzjs: "blitzjs",
+	brunch: "brunch",
+	bun: "bun",
+	container: "container",
+	"create-react-app": "create-react-app",
+	django: "django",
+	docusaurus: "docusaurus",
+	"docusaurus-2": "docusaurus-2",
+	dojo: "dojo",
+	eleventy: "eleventy",
+	elysia: "elysia",
+	ember: "ember",
+	eve: "eve",
+	express: "express",
+	"factory-eve": "factory-eve",
+	fastapi: "fastapi",
+	fasthtml: "fasthtml",
+	fastify: "fastify",
+	flask: "flask",
+	gatsby: "gatsby",
+	go: "go",
+	gridsome: "gridsome",
+	h3: "h3",
+	hexo: "hexo",
+	hono: "hono",
+	hugo: "hugo",
+	hydrogen: "hydrogen",
+	"ionic-angular": "ionic-angular",
+	"ionic-react": "ionic-react",
+	jekyll: "jekyll",
+	koa: "koa",
+	mastra: "mastra",
+	middleman: "middleman",
+	nestjs: "nestjs",
+	nextjs: "nextjs",
+	nitro: "nitro",
+	node: "node",
+	nuxtjs: "nuxtjs",
+	parcel: "parcel",
+	polymer: "polymer",
+	preact: "preact",
+	python: "python",
+	"react-router": "react-router",
+	redwoodjs: "redwoodjs",
+	remix: "remix",
+	ruby: "ruby",
+	rust: "rust",
+	saber: "saber",
+	sanity: "sanity",
+	"sanity-v2": "sanity-v2",
+	sapper: "sapper",
+	scully: "scully",
+	services: "services",
+	solidstart: "solidstart",
+	"solidstart-1": "solidstart-1",
+	stencil: "stencil",
+	storybook: "storybook",
+	svelte: "svelte",
+	sveltekit: "sveltekit",
+	"sveltekit-1": "sveltekit-1",
+	"tanstack-start": "tanstack-start",
+	"tanstack-start-lovable": "tanstack-start-lovable",
+	umijs: "umijs",
+	vite: "vite",
+	vitepress: "vitepress",
+	vue: "vue",
+	vuepress: "vuepress",
+	xmcp: "xmcp",
+	zola: "zola",
+} as const;
+
+export type GetMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnumKey =
+	(typeof getMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnum)[keyof typeof getMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnum];
+
+export const getMicrofrontendsGroupsStatus200GroupsProjectsTierEnum = {
+	critical: "critical",
+	priority: "priority",
+} as const;
+
+export type GetMicrofrontendsGroupsStatus200GroupsProjectsTierEnumKey =
+	(typeof getMicrofrontendsGroupsStatus200GroupsProjectsTierEnum)[keyof typeof getMicrofrontendsGroupsStatus200GroupsProjectsTierEnum];
+
+export type GetMicrofrontendsGroupsStatus200 = {
+	groups: {
+		/**
+		 * @description The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+		 */
+		config?:
+			| {
+					/**
+					 * @description See https://openapi.vercel.sh/microfrontends.json.
+					 */
+					$schema?: string | undefined;
+					/**
+					 * @description Mapping of Vercel project names to their microfrontend configurations.
+					 */
+					applications: {
+						[key: string]:
+							| {
+									/**
+									 * @description Development configuration for the default application.
+									 */
+									development: {
+										/**
+										 * @description Fallback for local development, could point to any environment. This is required for the default app. This value is used as the fallback for child apps as well if they do not have a fallback. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.
+										 */
+										fallback: string;
+										local?: (string | number) | undefined;
+										/**
+										 * @description The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.
+										 */
+										task?: string | undefined;
+									};
+									/**
+									 * @description The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.
+									 */
+									packageName?: string | undefined;
+							  }
+							| {
+									/**
+									 * @description The name of the asset prefix to use instead of the auto-generated name. The asset prefix is used to prefix all paths to static assets, such as JS, CSS, or images that are served by a specific application. It is necessary to ensure there are no conflicts with other applications on the same domain. An auto-generated asset prefix of the form `vc-ap-<hash>` is used when this field is not provided. When this field is provided, `/${assetPrefix}/:path*` must also be added to the list of paths in the `routing` field. Changing the asset prefix after a microfrontend application has already been deployed is not a forwards and backwards compatible change, and the asset prefix should be added to the `routing` field and deployed before setting the `assetPrefix` field. The default value is the auto-generated asset prefix of the form `vc-ap-<hash>`. See https://vercel.com/docs/microfrontends/path-routing#asset-prefix.
+									 */
+									assetPrefix?: string | undefined;
+									/**
+									 * @description Development configuration for the child application.
+									 */
+									development?:
+										| {
+												/**
+												 * @description Fallback for local development, could point to any environment. If not provided for child apps, the fallback of the default app will be used. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.
+												 */
+												fallback?: string | undefined;
+												local?: (string | number) | undefined;
+												/**
+												 * @description The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.
+												 */
+												task?: string | undefined;
+										  }
+										| undefined;
+									/**
+									 * @description The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.
+									 */
+									packageName?: string | undefined;
+									/**
+									 * @description Groups of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing.
+									 */
+									routing: {
+										/**
+										 * @description The name of the feature flag that controls routing for this group of paths. See https://vercel.com/docs/microfrontends/path-routing#routing-changes-safely-with-flags.
+										 */
+										flag?: string | undefined;
+										/**
+										 * @description Group name for the paths.
+										 */
+										group?: string | undefined;
+										/**
+										 * @description A list of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing#supported-path-expressions.
+										 */
+										paths: string[];
+									}[];
+							  };
+					};
+					/**
+					 * @description Optional configuration options for the microfrontend.
+					 */
+					options?:
+						| {
+								/**
+								 * @description If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
+								 */
+								disableOverrides?: (false | true) | undefined;
+								/**
+								 * @description The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.
+								 */
+								localProxyPort?: number | undefined;
+						  }
+						| undefined;
+					/**
+					 * @description The version of the microfrontends config schema.
+					 */
+					version?: "1" | undefined;
+			  }
+			| undefined;
+		configDeploymentId?: string | undefined;
+		group: {
+			/**
+			 * @description Timestamp (ms since epoch) for when the microfrontends group was created.
+			 */
+			createdAt?: number | undefined;
+			/**
+			 * @description Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.
+			 */
+			enablePolyrepoBranchRouting?: (false | true) | undefined;
+			/**
+			 * @description Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.
+			 */
+			fallbackEnvironment: string;
+			/**
+			 * @description A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
+			 */
+			id: string;
+			/**
+			 * @description A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.
+			 */
+			name: string;
+			/**
+			 * @description A slugified version of {@link MicrofrontendsGroup.name}.
+			 */
+			slug: string;
+			/**
+			 * @description Timestamp (ms since epoch) for when the microfrontends group was last updated.
+			 */
+			updatedAt?: number | undefined;
+		};
+		projects: {
+			/**
+			 * @description The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.
+			 */
+			avatar?: (string | null) | undefined;
+			avatarDarkMode?: (string | null) | undefined;
+			framework?:
+				| (GetMicrofrontendsGroupsStatus200GroupsProjectsFrameworkEnumKey | null)
+				| undefined;
+			id: string;
+			link?:
+				| (
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								org: string;
+								productionBranch: string;
+								repo?: string | undefined;
+								repoId?: number | undefined;
+								/**
+								 * @description A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+								 */
+								repoOwnerId?: number | undefined;
+								sourceless?: (false | true) | undefined;
+								type: "github";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								org: string;
+								productionBranch: string;
+								repo?: string | undefined;
+								repoId?: number | undefined;
+								/**
+								 * @description A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+								 */
+								repoOwnerId?: number | undefined;
+								sourceless?: (false | true) | undefined;
+								type: "github-limited";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								host: string;
+								org: string;
+								productionBranch: string;
+								repo?: string | undefined;
+								repoId?: number | undefined;
+								/**
+								 * @description A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+								 */
+								repoOwnerId?: number | undefined;
+								sourceless?: (false | true) | undefined;
+								type: "github-custom-host";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								productionBranch: string;
+								projectId: string;
+								projectName: string;
+								projectNamespace: string;
+								projectNameWithNamespace: string;
+								/**
+								 * @description A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
+								 */
+								projectOwnerId?: number | undefined;
+								projectUrl: string;
+								sourceless?: (false | true) | undefined;
+								type: "gitlab";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								name: string;
+								owner: string;
+								productionBranch: string;
+								slug: string;
+								sourceless?: (false | true) | undefined;
+								type: "bitbucket";
+								updatedAt?: number | undefined;
+								uuid: string;
+								workspaceUuid: string;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								org: string;
+								productionBranch: string;
+								repo: string;
+								repoId: string;
+								sourceless?: (false | true) | undefined;
+								type: "vercel";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								org: string;
+								productionBranch: string;
+								repo: string;
+								repoId: string;
+								sourceless?: (false | true) | undefined;
+								type: "v0";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								gitCredentialId: string;
+								/**
+								 * @description Owner (namespace) slug, e.g. `acme`.
+								 */
+								owner: string;
+								/**
+								 * @description Origin namespace id (`ns_…`) of the owner.
+								 */
+								ownerId: string;
+								productionBranch: string;
+								repo: string;
+								/**
+								 * @description Origin repository id.
+								 */
+								repoId: string;
+								sourceless?: (false | true) | undefined;
+								type: "cursor-origin";
+								updatedAt?: number | undefined;
+						  }
+						| {
+								/**
+								 * @description Entire processing-primary repository API base URL.
+								 */
+								apiBaseUrl?: string | undefined;
+								/**
+								 * @description HTTPS clone URL for Build Container.
+								 */
+								cloneUrl?: string | undefined;
+								createdAt?: number | undefined;
+								deployHooks?:
+									| {
+											createdAt: number;
+											id: string;
+											name: string;
+											ref: string;
+									  }[]
+									| undefined;
+								/**
+								 * @description Entire clone URL used by `git-remote-entire`.
+								 */
+								entireCloneUrl?: string | undefined;
+								gitCredentialId: string;
+								owner: string;
+								/**
+								 * @description Entire project id that owns the installation.
+								 */
+								ownerId: string;
+								/**
+								 * @description Entire web/repository path, e.g. `/et/acme/api`.
+								 */
+								path?: string | undefined;
+								productionBranch: string;
+								repo: string;
+								repoId: string;
+								sourceless?: (false | true) | undefined;
+								type: "entire";
+								updatedAt?: number | undefined;
+						  }
+				  )
+				| undefined;
+			microfrontends:
+				| {
+						/**
+						 * @description A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+						 */
+						defaultRoute?: string | undefined;
+						/**
+						 * @description Whether microfrontends are enabled for this project.
+						 */
+						enabled: true;
+						/**
+						 * @description Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+						 */
+						freeProjectForLegacyLimits?: (false | true) | undefined;
+						/**
+						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+						 */
+						groupIds: string[];
+						isDefaultApp: true;
+						/**
+						 * @description Timestamp when the microfrontends settings were last updated.
+						 */
+						updatedAt: number;
+				  }
+				| {
+						/**
+						 * @description A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+						 */
+						defaultRoute?: string | undefined;
+						/**
+						 * @description Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+						 */
+						doNotInheritDefaultAppManagedRules?: (false | true) | undefined;
+						/**
+						 * @description Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+						 */
+						doNotRouteWithMicrofrontendsRouting?: (false | true) | undefined;
+						/**
+						 * @description Whether microfrontends are enabled for this project.
+						 */
+						enabled: true;
+						/**
+						 * @description Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+						 */
+						freeProjectForLegacyLimits?: (false | true) | undefined;
+						/**
+						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+						 */
+						groupIds: string[];
+						isDefaultApp?: false | undefined;
+						/**
+						 * @description Whether observability data should be routed to this microfrontend project or a root project.
+						 */
+						routeObservabilityToThisProject?: (false | true) | undefined;
+						/**
+						 * @description Timestamp when the microfrontends settings were last updated.
+						 */
+						updatedAt: number;
+				  };
+			name: string;
+			rootDirectory?: (string | null) | undefined;
+			/**
+			 * @description package tier for the project. Undefined when no package applies.
+			 */
+			tier?: GetMicrofrontendsGroupsStatus200GroupsProjectsTierEnumKey | undefined;
+		}[];
+	}[];
+	maxMicrofrontendsGroupsPerTeam: number;
+	maxMicrofrontendsPerGroup: number;
+};
 
 export type GetMicrofrontendsGroupsStatus400 = unknown;
 
@@ -106620,7 +107158,7 @@ export type UpdateProjectBody = {
 	 */
 	connectConfigurations?:
 		| (
-				| (object & {
+				| {
 						/**
 						 * @description The ID of the environment
 						 */
@@ -106637,7 +107175,7 @@ export type UpdateProjectBody = {
 						 * @description Flag saying if project builds should use Secure Compute
 						 */
 						buildsEnabled: boolean;
-				  })[]
+				  }[]
 				| null
 		  )
 		| undefined;
@@ -116689,6 +117227,8 @@ export type AddProjectDomainStatus410 = unknown;
 
 export type AddProjectDomainStatus429 = unknown;
 
+export type AddProjectDomainStatus503 = unknown;
+
 export const addProjectDomainRequestRedirectStatusCodeEnum = {
 	"301": 301,
 	"302": 302,
@@ -116744,6 +117284,7 @@ export type AddProjectDomainResponses = {
 	"409": AddProjectDomainStatus409;
 	"410": AddProjectDomainStatus410;
 	"429": AddProjectDomainStatus429;
+	"503": AddProjectDomainStatus503;
 };
 
 /**
@@ -117268,7 +117809,7 @@ export type FilterProjectEnvsStatus200 =
 			 * @description User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
 			 */
 			visibility?: FilterProjectEnvsStatus200VisibilityEnumKey | undefined;
-	  }
+	  }[]
 	| {
 			envs: {
 				comment?: string | undefined;
@@ -142920,6 +143461,15 @@ export type CreateIntegrationStoreDirectStatus200 = {
 			  }
 			| undefined;
 		/**
+		 * @description Metadata about the OIDC resource tokens Vercel can mint for this resource.
+		 */
+		resourceTokenMetadata?:
+			| {
+					defaultRole?: string | undefined;
+					roles?: string[] | undefined;
+			  }
+			| undefined;
+		/**
 		 * @description The timestamp when secret rotation was completed.
 		 */
 		secretRotationCompletedAt?: number | undefined;
@@ -148070,6 +148620,13 @@ export type ListVercelCiInvocationsStatus200 = {
 		[key: string]: {
 			owner: string;
 			name: string;
+			projectCount?: number | undefined;
+			projects?:
+				| {
+						id: string;
+						name: string;
+				  }[]
+				| undefined;
 		};
 	};
 	pagination: {
@@ -148743,6 +149300,13 @@ export type ListVercelCiInvocationAttemptsStatus200 = {
 		[key: string]: {
 			owner: string;
 			name: string;
+			projectCount?: number | undefined;
+			projects?:
+				| {
+						id: string;
+						name: string;
+				  }[]
+				| undefined;
 		};
 	};
 };
@@ -148966,6 +149530,13 @@ export type GetVercelCiInvocationTreeStatus200 = {
 		[key: string]: {
 			owner: string;
 			name: string;
+			projectCount?: number | undefined;
+			projects?:
+				| {
+						id: string;
+						name: string;
+				  }[]
+				| undefined;
 		};
 	};
 	jobs: {
@@ -149282,6 +149853,13 @@ export type GetVercelCiInvocationStatus200 = {
 		[key: string]: {
 			owner: string;
 			name: string;
+			projectCount?: number | undefined;
+			projects?:
+				| {
+						id: string;
+						name: string;
+				  }[]
+				| undefined;
 		};
 	};
 };
