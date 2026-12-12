@@ -8806,6 +8806,10 @@ export const userEventSchema = z
 					endpointOrigin: z.string(),
 				}),
 				z.strictObject({
+					endpointOrigin: z.string(),
+					host: z.string(),
+				}),
+				z.strictObject({
 					failureMode: z.enum(["closed", "open"]).optional(),
 					mode: z.enum(["enforce", "shadow"]).optional(),
 					rolloutPercent: z.number().optional(),
@@ -12257,7 +12261,7 @@ export const userEventSchema = z
 						.object({
 							enabled: z.union([z.literal(false), z.literal(true)]),
 							projectIds: z.array(z.string()).optional(),
-							projectScope: z.enum(["all", "none", "selected"]),
+							projectScope: z.enum(["all", "none", "selected"]).optional(),
 							repositoryScope: z.enum(["all", "none", "selected"]).optional(),
 						})
 						.describe("Mirrors the `security-review` setting value in `@api/api-settings`."),
@@ -12265,7 +12269,7 @@ export const userEventSchema = z
 						.object({
 							enabled: z.union([z.literal(false), z.literal(true)]),
 							projectIds: z.array(z.string()).optional(),
-							projectScope: z.enum(["all", "none", "selected"]),
+							projectScope: z.enum(["all", "none", "selected"]).optional(),
 							repositoryScope: z.enum(["all", "none", "selected"]).optional(),
 						})
 						.describe("Mirrors the `security-review` setting value in `@api/api-settings`."),
@@ -13055,6 +13059,7 @@ export const userEventSchema = z
 				"ai-gateway-guardrails-updated",
 				"ai-gateway-headquarters-updated",
 				"ai-gateway-hipaa-compliance-toggled",
+				"ai-gateway-inference-hooks-consent-given",
 				"ai-gateway-inference-hooks-endpoint-updated",
 				"ai-gateway-inference-hooks-headers-cleared",
 				"ai-gateway-inference-hooks-headers-updated",
@@ -13223,6 +13228,7 @@ export const userEventSchema = z
 				"deployment-undeleted",
 				"disabled-integration-installation-removed",
 				"disconnect-bitbucket-app",
+				"disconnect-entire",
 				"disconnect-github",
 				"disconnect-github-custom-host",
 				"disconnect-github-limited",
@@ -14054,6 +14060,7 @@ export const listEventTypeSchema = z
 				"ai-gateway-guardrails-updated",
 				"ai-gateway-headquarters-updated",
 				"ai-gateway-hipaa-compliance-toggled",
+				"ai-gateway-inference-hooks-consent-given",
 				"ai-gateway-inference-hooks-endpoint-updated",
 				"ai-gateway-inference-hooks-headers-cleared",
 				"ai-gateway-inference-hooks-headers-updated",
@@ -14222,6 +14229,7 @@ export const listEventTypeSchema = z
 				"deployment-undeleted",
 				"disabled-integration-installation-removed",
 				"disconnect-bitbucket-app",
+				"disconnect-entire",
 				"disconnect-github",
 				"disconnect-github-custom-host",
 				"disconnect-github-limited",
@@ -14945,6 +14953,7 @@ export const listEventTypeSchema = z
 					"ai-gateway-guardrails-updated",
 					"ai-gateway-headquarters-updated",
 					"ai-gateway-hipaa-compliance-toggled",
+					"ai-gateway-inference-hooks-consent-given",
 					"ai-gateway-inference-hooks-endpoint-updated",
 					"ai-gateway-inference-hooks-headers-cleared",
 					"ai-gateway-inference-hooks-headers-updated",
@@ -15113,6 +15122,7 @@ export const listEventTypeSchema = z
 					"deployment-undeleted",
 					"disabled-integration-installation-removed",
 					"disconnect-bitbucket-app",
+					"disconnect-entire",
 					"disconnect-github",
 					"disconnect-github-custom-host",
 					"disconnect-github-limited",
@@ -21476,13 +21486,15 @@ export const listAiGatewayByokCredentialsQueryProviderSlugSchema = z
 	.describe("Optional provider slug to filter credentials by");
 
 /**
- * Whether to include soft-deleted credentials
+ * Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.
  */
 export const listAiGatewayByokCredentialsQueryIncludeDeletedSchema = z
 	.enum(["true", "false"])
 	.optional()
 	.default("false")
-	.describe("Whether to include soft-deleted credentials");
+	.describe(
+		"Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.",
+	);
 
 /**
  * Not supported. Credential values are never returned.
@@ -46045,6 +46057,8 @@ export const createOrTransferDomainStatus409Schema = z.unknown();
 
 export const createOrTransferDomainStatus410Schema = z.unknown();
 
+export const createOrTransferDomainStatus503Schema = z.unknown();
+
 export const createOrTransferDomainResponseSchema = createOrTransferDomainStatus200Schema;
 
 export const createOrTransferDomainErrorSchema = z.union([
@@ -46055,6 +46069,7 @@ export const createOrTransferDomainErrorSchema = z.union([
 	createOrTransferDomainStatus404Schema,
 	createOrTransferDomainStatus409Schema,
 	createOrTransferDomainStatus410Schema,
+	createOrTransferDomainStatus503Schema,
 ]);
 
 export const createOrTransferDomainBodySchema = z
@@ -59152,7 +59167,7 @@ export const connectIntegrationResourceToProjectBodySchema = z
 			.array(z.union([z.enum(["production", "preview", "development"]), z.string()]))
 			.optional()
 			.describe(
-				"The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.",
+				"The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default.",
 			),
 		makeEnvVarsSensitive: z
 			.boolean()
@@ -65509,7 +65524,571 @@ export const getMicrofrontendsGroupsQuerySlugSchema = z
 	.describe("The Team slug to perform the request on behalf of.")
 	.meta({ examples: ["my-team-url-slug"] });
 
-export const getMicrofrontendsGroupsStatus200Schema = z.object({});
+export const getMicrofrontendsGroupsStatus200Schema = z.object({
+	groups: z.array(
+		z.object({
+			config: z
+				.object({
+					$schema: z
+						.string()
+						.optional()
+						.describe("See https://openapi.vercel.sh/microfrontends.json."),
+					applications: z
+						.record(
+							z.string(),
+							z.union([
+								z.strictObject({
+									development: z
+										.object({
+											fallback: z
+												.string()
+												.describe(
+													"Fallback for local development, could point to any environment. This is required for the default app. This value is used as the fallback for child apps as well if they do not have a fallback. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.",
+												),
+											local: z.union([z.string(), z.number()]).optional(),
+											task: z
+												.string()
+												.optional()
+												.describe(
+													'The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.',
+												),
+										})
+										.describe("Development configuration for the default application."),
+									packageName: z
+										.string()
+										.optional()
+										.describe(
+											"The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.",
+										),
+								}),
+								z.strictObject({
+									assetPrefix: z
+										.string()
+										.optional()
+										.describe(
+											"The name of the asset prefix to use instead of the auto-generated name. The asset prefix is used to prefix all paths to static assets, such as JS, CSS, or images that are served by a specific application. It is necessary to ensure there are no conflicts with other applications on the same domain. An auto-generated asset prefix of the form `vc-ap-<hash>` is used when this field is not provided. When this field is provided, `/${assetPrefix}/:path*` must also be added to the list of paths in the `routing` field. Changing the asset prefix after a microfrontend application has already been deployed is not a forwards and backwards compatible change, and the asset prefix should be added to the `routing` field and deployed before setting the `assetPrefix` field. The default value is the auto-generated asset prefix of the form `vc-ap-<hash>`. See https://vercel.com/docs/microfrontends/path-routing#asset-prefix.",
+										),
+									development: z
+										.object({
+											fallback: z
+												.string()
+												.optional()
+												.describe(
+													"Fallback for local development, could point to any environment. If not provided for child apps, the fallback of the default app will be used. If passing a string, include the protocol (optional), host (required) and port (optional). For example: `https://this.ismyhost:8080`. If omitted, the protocol defaults to HTTPS. If omitted, the port defaults to `80` for HTTP and `443` for HTTPS. See https://vercel.com/docs/microfrontends/local-development.",
+												),
+											local: z.union([z.string(), z.number()]).optional(),
+											task: z
+												.string()
+												.optional()
+												.describe(
+													'The task to run when starting the development server. Should reference a script in the package.json of the application. The default value is "dev". See https://vercel.com/docs/microfrontends/local-development.',
+												),
+										})
+										.optional()
+										.describe("Development configuration for the child application."),
+									packageName: z
+										.string()
+										.optional()
+										.describe(
+											"The name used to run the application, e.g. the `name` field in the `package.json`. This is used by the local proxy to map the application config to the locally running app. This is only necessary when the application name does not match the `name` used in `package.json`. See https://vercel.com/docs/microfrontends/configuration#application-naming.",
+										),
+									routing: z
+										.array(
+											z.object({
+												flag: z
+													.string()
+													.optional()
+													.describe(
+														"The name of the feature flag that controls routing for this group of paths. See https://vercel.com/docs/microfrontends/path-routing#routing-changes-safely-with-flags.",
+													),
+												group: z.string().optional().describe("Group name for the paths."),
+												paths: z
+													.array(z.string())
+													.describe(
+														"A list of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing#supported-path-expressions.",
+													),
+											}),
+										)
+										.describe(
+											"Groups of path expressions that are routed to this application. See https://vercel.com/docs/microfrontends/path-routing.",
+										),
+								}),
+							]),
+						)
+						.describe("Mapping of Vercel project names to their microfrontend configurations."),
+					options: z
+						.object({
+							disableOverrides: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.",
+								),
+							localProxyPort: z
+								.number()
+								.optional()
+								.describe(
+									"The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.",
+								),
+						})
+						.optional()
+						.describe("Optional configuration options for the microfrontend."),
+					version: z
+						.enum(["1"])
+						.optional()
+						.describe("The version of the microfrontends config schema."),
+				})
+				.optional()
+				.describe(
+					"The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.",
+				),
+			configDeploymentId: z.string().optional(),
+			group: z.object({
+				createdAt: z
+					.number()
+					.optional()
+					.describe("Timestamp (ms since epoch) for when the microfrontends group was created."),
+				enablePolyrepoBranchRouting: z
+					.union([z.literal(false), z.literal(true)])
+					.optional()
+					.describe(
+						"Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.",
+					),
+				fallbackEnvironment: z
+					.string()
+					.describe(
+						"Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.",
+					),
+				id: z
+					.string()
+					.describe(
+						"A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB",
+					),
+				name: z
+					.string()
+					.describe(
+						"A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.",
+					),
+				slug: z.string().describe("A slugified version of {@link MicrofrontendsGroup.name}."),
+				updatedAt: z
+					.number()
+					.optional()
+					.describe(
+						"Timestamp (ms since epoch) for when the microfrontends group was last updated.",
+					),
+			}),
+			projects: z.array(
+				z.object({
+					avatar: z
+						.string()
+						.nullish()
+						.describe(
+							"The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.",
+						),
+					avatarDarkMode: z.string().nullish(),
+					framework: z
+						.enum([
+							"actix-web",
+							"angular",
+							"ash",
+							"astro",
+							"axum",
+							"blitzjs",
+							"brunch",
+							"bun",
+							"container",
+							"create-react-app",
+							"django",
+							"docusaurus",
+							"docusaurus-2",
+							"dojo",
+							"eleventy",
+							"elysia",
+							"ember",
+							"eve",
+							"express",
+							"factory-eve",
+							"fastapi",
+							"fasthtml",
+							"fastify",
+							"flask",
+							"gatsby",
+							"go",
+							"gridsome",
+							"h3",
+							"hexo",
+							"hono",
+							"hugo",
+							"hydrogen",
+							"ionic-angular",
+							"ionic-react",
+							"jekyll",
+							"koa",
+							"mastra",
+							"middleman",
+							"nestjs",
+							"nextjs",
+							"nitro",
+							"node",
+							"nuxtjs",
+							"parcel",
+							"polymer",
+							"preact",
+							"python",
+							"react-router",
+							"redwoodjs",
+							"remix",
+							"ruby",
+							"rust",
+							"saber",
+							"sanity",
+							"sanity-v2",
+							"sapper",
+							"scully",
+							"services",
+							"solidstart",
+							"solidstart-1",
+							"stencil",
+							"storybook",
+							"svelte",
+							"sveltekit",
+							"sveltekit-1",
+							"tanstack-start",
+							"tanstack-start-lovable",
+							"umijs",
+							"vite",
+							"vitepress",
+							"vue",
+							"vuepress",
+							"xmcp",
+							"zola",
+						])
+						.nullish(),
+					id: z.string(),
+					link: z
+						.discriminatedUnion("type", [
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								org: z.string(),
+								productionBranch: z.string(),
+								repo: z.string().optional(),
+								repoId: z.number().optional(),
+								repoOwnerId: z
+									.number()
+									.optional()
+									.describe(
+										"A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.",
+									),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["github"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								org: z.string(),
+								productionBranch: z.string(),
+								repo: z.string().optional(),
+								repoId: z.number().optional(),
+								repoOwnerId: z
+									.number()
+									.optional()
+									.describe(
+										"A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.",
+									),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["github-limited"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								host: z.string(),
+								org: z.string(),
+								productionBranch: z.string(),
+								repo: z.string().optional(),
+								repoId: z.number().optional(),
+								repoOwnerId: z
+									.number()
+									.optional()
+									.describe(
+										"A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.",
+									),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["github-custom-host"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								productionBranch: z.string(),
+								projectId: z.string(),
+								projectName: z.string(),
+								projectNamespace: z.string(),
+								projectNameWithNamespace: z.string(),
+								projectOwnerId: z
+									.number()
+									.optional()
+									.describe(
+										"A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).",
+									),
+								projectUrl: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["gitlab"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								name: z.string(),
+								owner: z.string(),
+								productionBranch: z.string(),
+								slug: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["bitbucket"]),
+								updatedAt: z.number().optional(),
+								uuid: z.string(),
+								workspaceUuid: z.string(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								org: z.string(),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["vercel"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								org: z.string(),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["v0"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								gitCredentialId: z.string(),
+								owner: z.string().describe("Owner (namespace) slug, e.g. `acme`."),
+								ownerId: z.string().describe("Origin namespace id (`ns_…`) of the owner."),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string().describe("Origin repository id."),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["cursor-origin"]),
+								updatedAt: z.number().optional(),
+							}),
+							z.object({
+								apiBaseUrl: z
+									.string()
+									.optional()
+									.describe("Entire processing-primary repository API base URL."),
+								cloneUrl: z.string().optional().describe("HTTPS clone URL for Build Container."),
+								createdAt: z.number().optional(),
+								deployHooks: z
+									.array(
+										z.object({
+											createdAt: z.number(),
+											id: z.string(),
+											name: z.string(),
+											ref: z.string(),
+										}),
+									)
+									.optional(),
+								entireCloneUrl: z
+									.string()
+									.optional()
+									.describe("Entire clone URL used by `git-remote-entire`."),
+								gitCredentialId: z.string(),
+								owner: z.string(),
+								ownerId: z.string().describe("Entire project id that owns the installation."),
+								path: z
+									.string()
+									.optional()
+									.describe("Entire web/repository path, e.g. `/et/acme/api`."),
+								productionBranch: z.string(),
+								repo: z.string(),
+								repoId: z.string(),
+								sourceless: z.union([z.literal(false), z.literal(true)]).optional(),
+								type: z.enum(["entire"]),
+								updatedAt: z.number().optional(),
+							}),
+						])
+						.optional(),
+					microfrontends: z.discriminatedUnion("isDefaultApp", [
+						z.object({
+							defaultRoute: z
+								.string()
+								.optional()
+								.describe(
+									"A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`",
+								),
+							enabled: z
+								.literal(true)
+								.describe("Whether microfrontends are enabled for this project."),
+							freeProjectForLegacyLimits: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.",
+								),
+							groupIds: z
+								.array(z.string())
+								.min(1)
+								.describe(
+									"The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.",
+								),
+							isDefaultApp: z.literal(true),
+							updatedAt: z
+								.number()
+								.describe("Timestamp when the microfrontends settings were last updated."),
+						}),
+						z.object({
+							defaultRoute: z
+								.string()
+								.optional()
+								.describe(
+									"A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`",
+								),
+							doNotInheritDefaultAppManagedRules: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.",
+								),
+							doNotRouteWithMicrofrontendsRouting: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.",
+								),
+							enabled: z
+								.literal(true)
+								.describe("Whether microfrontends are enabled for this project."),
+							freeProjectForLegacyLimits: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.",
+								),
+							groupIds: z
+								.array(z.string())
+								.min(1)
+								.describe(
+									"The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.",
+								),
+							isDefaultApp: z.literal(false).optional(),
+							routeObservabilityToThisProject: z
+								.union([z.literal(false), z.literal(true)])
+								.optional()
+								.describe(
+									"Whether observability data should be routed to this microfrontend project or a root project.",
+								),
+							updatedAt: z
+								.number()
+								.describe("Timestamp when the microfrontends settings were last updated."),
+						}),
+					]),
+					name: z.string(),
+					rootDirectory: z.string().nullish(),
+					tier: z
+						.enum(["critical", "priority"])
+						.optional()
+						.describe("package tier for the project. Undefined when no package applies."),
+				}),
+			),
+		}),
+	),
+	maxMicrofrontendsGroupsPerTeam: z.number(),
+	maxMicrofrontendsPerGroup: z.number(),
+});
 
 export const getMicrofrontendsGroupsStatus400Schema = z.unknown();
 
@@ -95502,20 +96081,18 @@ export const updateProjectBodySchema = z.strictObject({
 		),
 	connectConfigurations: z
 		.array(
-			z.object({}).and(
-				z.strictObject({
-					envId: z.string().describe("The ID of the environment"),
-					connectConfigurationId: z.string().describe("The ID of the Secure Compute network"),
-					passive: z
-						.boolean()
-						.describe(
-							"Whether the configuration should be passive, meaning builds will not run there and only passive Serverless Functions will be deployed",
-						),
-					buildsEnabled: z
-						.boolean()
-						.describe("Flag saying if project builds should use Secure Compute"),
-				}),
-			),
+			z.strictObject({
+				envId: z.string().describe("The ID of the environment"),
+				connectConfigurationId: z.string().describe("The ID of the Secure Compute network"),
+				passive: z
+					.boolean()
+					.describe(
+						"Whether the configuration should be passive, meaning builds will not run there and only passive Serverless Functions will be deployed",
+					),
+				buildsEnabled: z
+					.boolean()
+					.describe("Flag saying if project builds should use Secure Compute"),
+			}),
 		)
 		.min(1)
 		.nullish()
@@ -105458,6 +106035,8 @@ export const addProjectDomainStatus410Schema = z.unknown();
 
 export const addProjectDomainStatus429Schema = z.unknown();
 
+export const addProjectDomainStatus503Schema = z.unknown();
+
 export const addProjectDomainResponseSchema = addProjectDomainStatus200Schema;
 
 export const addProjectDomainErrorSchema = z.union([
@@ -105469,6 +106048,7 @@ export const addProjectDomainErrorSchema = z.union([
 	addProjectDomainStatus409Schema,
 	addProjectDomainStatus410Schema,
 	addProjectDomainStatus429Schema,
+	addProjectDomainStatus503Schema,
 ]);
 
 export const addProjectDomainBodySchema = z.object({
@@ -105792,121 +106372,123 @@ export const filterProjectEnvsQuerySlugSchema = z
 	.meta({ examples: ["my-team-url-slug"] });
 
 export const filterProjectEnvsStatus200Schema = z.union([
-	z.strictObject({
-		comment: z.string().optional(),
-		configurationId: z.string().nullish(),
-		contentHint: z
-			.union([
-				z.discriminatedUnion("type", [
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-read-only-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-read-write-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-store-id"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-webhook-public-key"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url-non-pooling"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-prisma-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-user"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-host"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-password"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-database"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url-no-ssl"]),
-					}),
-					z.object({
-						integrationConfigurationId: z.string(),
-						integrationId: z.string(),
-						integrationProductId: z.string(),
-						storeId: z.string(),
-						type: z.enum(["integration-store-secret"]),
-					}),
-					z.object({
-						projectId: z.string(),
-						type: z.enum(["flags-connection-string"]),
-					}),
-				]),
-				z.null().nullable(),
-			])
-			.optional(),
-		createdAt: z.number().optional(),
-		createdBy: z.string().nullish(),
-		customEnvironmentIds: z.array(z.string()).optional(),
-		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
-		edgeConfigId: z.string().nullish(),
-		edgeConfigTokenId: z.string().nullish(),
-		gitBranch: z.string().optional(),
-		id: z.string().optional(),
-		key: z.string(),
-		securityIssues: z.array(z.enum(["flags-secret-needs-split", "readable-secret"])),
-		sunsetSecretId: z
-			.string()
-			.optional()
-			.describe(
-				"This is used to identify variables that have been migrated from type secret to sensitive.",
-			),
-		system: z.union([z.literal(false), z.literal(true)]).optional(),
-		target: z
-			.union([
-				z.array(z.enum(["development", "preview", "production"])),
-				z.enum(["development", "preview", "production"]),
-			])
-			.optional(),
-		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
-		updatedAt: z.number().optional(),
-		updatedBy: z.string().nullish(),
-		value: z.string(),
-		visibility: z
-			.enum(["config", "secret"])
-			.optional()
-			.describe(
-				"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
-			),
-	}),
+	z.array(
+		z.object({
+			comment: z.string().optional(),
+			configurationId: z.string().nullish(),
+			contentHint: z
+				.union([
+					z.discriminatedUnion("type", [
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["redis-rest-api-read-only-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-read-write-token"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-store-id"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["blob-webhook-public-key"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url-non-pooling"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-prisma-url"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-user"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-host"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-password"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-database"]),
+						}),
+						z.object({
+							storeId: z.string(),
+							type: z.enum(["postgres-url-no-ssl"]),
+						}),
+						z.object({
+							integrationConfigurationId: z.string(),
+							integrationId: z.string(),
+							integrationProductId: z.string(),
+							storeId: z.string(),
+							type: z.enum(["integration-store-secret"]),
+						}),
+						z.object({
+							projectId: z.string(),
+							type: z.enum(["flags-connection-string"]),
+						}),
+					]),
+					z.null().nullable(),
+				])
+				.optional(),
+			createdAt: z.number().optional(),
+			createdBy: z.string().nullish(),
+			customEnvironmentIds: z.array(z.string()).optional(),
+			decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
+			edgeConfigId: z.string().nullish(),
+			edgeConfigTokenId: z.string().nullish(),
+			gitBranch: z.string().optional(),
+			id: z.string().optional(),
+			key: z.string(),
+			securityIssues: z.array(z.enum(["flags-secret-needs-split", "readable-secret"])),
+			sunsetSecretId: z
+				.string()
+				.optional()
+				.describe(
+					"This is used to identify variables that have been migrated from type secret to sensitive.",
+				),
+			system: z.union([z.literal(false), z.literal(true)]).optional(),
+			target: z
+				.union([
+					z.array(z.enum(["development", "preview", "production"])),
+					z.enum(["development", "preview", "production"]),
+				])
+				.optional(),
+			type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
+			updatedAt: z.number().optional(),
+			updatedBy: z.string().nullish(),
+			value: z.string(),
+			visibility: z
+				.enum(["config", "secret"])
+				.optional()
+				.describe(
+					"User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.",
+				),
+		}),
+	),
 	z.strictObject({
 		envs: z.array(
 			z.object({
@@ -129524,6 +130106,13 @@ export const createIntegrationStoreDirectStatus200Schema = z.object({
 						.optional(),
 				})
 				.optional(),
+			resourceTokenMetadata: z
+				.object({
+					defaultRole: z.string().optional(),
+					roles: z.array(z.string()).optional(),
+				})
+				.optional()
+				.describe("Metadata about the OIDC resource tokens Vercel can mint for this resource."),
 			secretRotationCompletedAt: z
 				.number()
 				.optional()
@@ -134601,6 +135190,15 @@ export const listVercelCiInvocationsStatus200Schema = z.object({
 		z.object({
 			owner: z.string(),
 			name: z.string(),
+			projectCount: z.number().optional(),
+			projects: z
+				.array(
+					z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				)
+				.optional(),
 		}),
 	),
 	pagination: z.object({
@@ -135312,6 +135910,15 @@ export const listVercelCiInvocationAttemptsStatus200Schema = z.object({
 		z.object({
 			owner: z.string(),
 			name: z.string(),
+			projectCount: z.number().optional(),
+			projects: z
+				.array(
+					z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				)
+				.optional(),
 		}),
 	),
 });
@@ -135563,6 +136170,15 @@ export const getVercelCiInvocationTreeStatus200Schema = z.object({
 		z.object({
 			owner: z.string(),
 			name: z.string(),
+			projectCount: z.number().optional(),
+			projects: z
+				.array(
+					z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				)
+				.optional(),
 		}),
 	),
 	jobs: z.array(
@@ -135916,6 +136532,15 @@ export const getVercelCiInvocationStatus200Schema = z.object({
 		z.object({
 			owner: z.string(),
 			name: z.string(),
+			projectCount: z.number().optional(),
+			projects: z
+				.array(
+					z.object({
+						id: z.string(),
+						name: z.string(),
+					}),
+				)
+				.optional(),
 		}),
 	),
 });
