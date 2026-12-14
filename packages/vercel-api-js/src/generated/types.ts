@@ -8372,6 +8372,7 @@ export const userEventTypeEnum = {
 	"alert-group-unacknowledged": "alert-group-unacknowledged",
 	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
+	"alert-investigation-severity-scope-updated": "alert-investigation-severity-scope-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
 	"alert-rule-deleted": "alert-rule-deleted",
@@ -15953,6 +15954,10 @@ export type UserEvent = {
 						ruleName: string;
 				  }
 				| {
+						isDefault: false | true;
+						minimumSeverity: string;
+				  }
+				| {
 						nextProjectCount: number | null;
 						previousProjectCount: number | null;
 				  }
@@ -17266,6 +17271,7 @@ export const listEventTypeNameEnum = {
 	"alert-group-unacknowledged": "alert-group-unacknowledged",
 	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
+	"alert-investigation-severity-scope-updated": "alert-investigation-severity-scope-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
 	"alert-rule-deleted": "alert-rule-deleted",
@@ -18182,6 +18188,7 @@ export const listEventTypeReplacedByEnum = {
 	"alert-group-unacknowledged": "alert-group-unacknowledged",
 	"alert-group-unmuted": "alert-group-unmuted",
 	"alert-investigation-project-allowlist-updated": "alert-investigation-project-allowlist-updated",
+	"alert-investigation-severity-scope-updated": "alert-investigation-severity-scope-updated",
 	"alert-resolved": "alert-resolved",
 	"alert-rule-created": "alert-rule-created",
 	"alert-rule-deleted": "alert-rule-deleted",
