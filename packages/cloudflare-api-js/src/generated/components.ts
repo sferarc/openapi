@@ -6123,7 +6123,9 @@ import type {
 	FlagshipGetAppStatus500,
 	FlagshipGetDefinitionsHeaders,
 	FlagshipGetDefinitionsPath,
+	FlagshipGetDefinitionsQuery,
 	FlagshipGetDefinitionsResponse,
+	FlagshipGetDefinitionsStatus400,
 	FlagshipGetDefinitionsStatus401,
 	FlagshipGetDefinitionsStatus403,
 	FlagshipGetDefinitionsStatus404,
@@ -6170,16 +6172,19 @@ import type {
 	FlagshipOfrepEvaluateFlagStatus401,
 	FlagshipOfrepEvaluateFlagStatus403,
 	FlagshipOfrepEvaluateFlagStatus404,
+	FlagshipOfrepEvaluateFlagStatus413,
 	FlagshipOfrepEvaluateFlagStatus500,
 	FlagshipOfrepEvaluateFlagStatus503,
 	FlagshipOfrepEvaluateFlagsBody,
 	FlagshipOfrepEvaluateFlagsHeaders,
 	FlagshipOfrepEvaluateFlagsPath,
+	FlagshipOfrepEvaluateFlagsQuery,
 	FlagshipOfrepEvaluateFlagsResponse,
 	FlagshipOfrepEvaluateFlagsStatus400,
 	FlagshipOfrepEvaluateFlagsStatus401,
 	FlagshipOfrepEvaluateFlagsStatus403,
 	FlagshipOfrepEvaluateFlagsStatus404,
+	FlagshipOfrepEvaluateFlagsStatus413,
 	FlagshipOfrepEvaluateFlagsStatus500,
 	FlagshipOfrepEvaluateFlagsStatus503,
 	FlagshipPatchFlagBody,
@@ -7525,11 +7530,6 @@ import type {
 	GetProtectionStatusPath,
 	GetProtectionStatusResponse,
 	GetProtectionStatusStatus400,
-	GetProviderConfigurationPath,
-	GetProviderConfigurationResponse,
-	GetProviderConfigurationStatus400,
-	GetProviderConfigurationStatus403,
-	GetProviderConfigurationStatus404,
 	GetProviderTemplatePath,
 	GetProviderTemplateQuery,
 	GetProviderTemplateResponse,
@@ -11210,13 +11210,6 @@ import type {
 	PostV4AccountsByAccountIdPipelinesV1ValidateSqlResponse,
 	PostV4AccountsByAccountIdPipelinesV1ValidateSqlStatus400,
 	PostV4AccountsByAccountIdPipelinesV1ValidateSqlStatus422,
-	PostVerifyBody,
-	PostVerifyResponse,
-	PostVerifyStatus400,
-	PostVerifyStatus403,
-	PostVerifyStatus404,
-	PostVerifyStatus417,
-	PostVerifyStatus502,
 	PostZonesZoneIdentifierZarazPublishBody,
 	PostZonesZoneIdentifierZarazPublishPath,
 	PostZonesZoneIdentifierZarazPublishResponse,
@@ -12716,6 +12709,40 @@ import type {
 	RateLimitsForAZoneUpdateARateLimitPath,
 	RateLimitsForAZoneUpdateARateLimitResponse,
 	RateLimitsForAZoneUpdateARateLimitStatus410,
+	RealtimeSfuAppsCreateBody,
+	RealtimeSfuAppsCreatePath,
+	RealtimeSfuAppsCreateResponse,
+	RealtimeSfuAppsCreateStatus400,
+	RealtimeSfuAppsDeletePath,
+	RealtimeSfuAppsDeleteResponse,
+	RealtimeSfuAppsDeleteStatus400,
+	RealtimeSfuAppsGetPath,
+	RealtimeSfuAppsGetResponse,
+	RealtimeSfuAppsGetStatus400,
+	RealtimeSfuAppsListPath,
+	RealtimeSfuAppsListResponse,
+	RealtimeSfuAppsListStatus400,
+	RealtimeSfuAppsUpdateBody,
+	RealtimeSfuAppsUpdatePath,
+	RealtimeSfuAppsUpdateResponse,
+	RealtimeSfuAppsUpdateStatus400,
+	RealtimeTurnKeysCreateBody,
+	RealtimeTurnKeysCreatePath,
+	RealtimeTurnKeysCreateResponse,
+	RealtimeTurnKeysCreateStatus400,
+	RealtimeTurnKeysDeletePath,
+	RealtimeTurnKeysDeleteResponse,
+	RealtimeTurnKeysDeleteStatus400,
+	RealtimeTurnKeysGetPath,
+	RealtimeTurnKeysGetResponse,
+	RealtimeTurnKeysGetStatus400,
+	RealtimeTurnKeysListPath,
+	RealtimeTurnKeysListResponse,
+	RealtimeTurnKeysListStatus400,
+	RealtimeTurnKeysUpdateBody,
+	RealtimeTurnKeysUpdatePath,
+	RealtimeTurnKeysUpdateResponse,
+	RealtimeTurnKeysUpdateStatus400,
 	RegenerateTokenBody,
 	RegenerateTokenPath,
 	RegenerateTokenResponse,
@@ -16991,6 +17018,85 @@ export async function cwsGetFilterSchema(
 	>({
 		method: "GET",
 		url: `/cws/filter-schema`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Serve a provider template
+ * @description Providers are the external parties that are configured to interact with Cloudflare.
+ * @link /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}
+ */
+export async function getProviderTemplate(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetProviderTemplatePath;
+		queryParams?: Partial<GetProviderTemplateQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.provider == null || String(pathParams.provider) === "") {
+		throw new Error(`Missing required path parameter: provider`);
+	}
+
+	if (pathParams?.service == null || String(pathParams.service) === "") {
+		throw new Error(`Missing required path parameter: service`);
+	}
+	const data = await request<
+		GetProviderTemplateResponse,
+		ErrorWrapper<GetProviderTemplateStatus404>,
+		null,
+		Record<string, string>,
+		Partial<GetProviderTemplateQuery>,
+		GetProviderTemplatePath
+	>({
+		method: "GET",
+		url: `/dns/domainconnect/v2/domainTemplates/providers/${encodeURIComponent(String(pathParams.provider))}/services/${encodeURIComponent(String(pathParams.service))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Provide settings if domain is served by Cloudflare
+ * @description Checks whether a domain is in Quicksilver and returns its settings.
+ * @link /dns/domainconnect/v2/{domain}/settings
+ */
+export async function getDomainSettings(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetDomainSettingsPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.domain == null || String(pathParams.domain) === "") {
+		throw new Error(`Missing required path parameter: domain`);
+	}
+	const data = await request<
+		GetDomainSettingsResponse,
+		ErrorWrapper<GetDomainSettingsStatus404 | GetDomainSettingsStatus500>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetDomainSettingsPath
+	>({
+		method: "GET",
+		url: `/dns/domainconnect/v2/${encodeURIComponent(String(pathParams.domain))}/settings`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -28078,173 +28184,6 @@ export async function userApiTokensVerifyToken(
 	>({
 		method: "GET",
 		url: `/user/tokens/verify`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Request domain connect validation
- * @description Validates a Domain Connect signed request using DNS TXT public keys.
- * @link /v1/verify
- */
-export async function postVerify(
-	{
-		body,
-		config,
-	}: {
-		body: PostVerifyBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	const data = await request<
-		PostVerifyResponse,
-		ErrorWrapper<
-			| PostVerifyStatus400
-			| PostVerifyStatus403
-			| PostVerifyStatus404
-			| PostVerifyStatus417
-			| PostVerifyStatus502
-		>,
-		PostVerifyBody,
-		Record<string, string>,
-		Record<string, string>,
-		Record<string, string>
-	>({
-		method: "POST",
-		url: `/v1/verify`,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Serve a provider template
- * @description Providers are the external parties that are configured to interact with Cloudflare.
- * @link /v2/domainTemplates/providers/{provider}/services/{service}
- */
-export async function getProviderTemplate(
-	{
-		pathParams,
-		queryParams,
-		config,
-	}: {
-		pathParams: GetProviderTemplatePath;
-		queryParams?: Partial<GetProviderTemplateQuery>;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.provider == null || String(pathParams.provider) === "") {
-		throw new Error(`Missing required path parameter: provider`);
-	}
-
-	if (pathParams?.service == null || String(pathParams.service) === "") {
-		throw new Error(`Missing required path parameter: service`);
-	}
-	const data = await request<
-		GetProviderTemplateResponse,
-		ErrorWrapper<GetProviderTemplateStatus404>,
-		null,
-		Record<string, string>,
-		Partial<GetProviderTemplateQuery>,
-		GetProviderTemplatePath
-	>({
-		method: "GET",
-		url: `/v2/domainTemplates/providers/${encodeURIComponent(String(pathParams.provider))}/services/${encodeURIComponent(String(pathParams.service))}`,
-		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Serve a provider configuration
- * @description Provides Stratus with extra information about domain connect provider(s).
- * @link /v2/provconf/{provider}/{service}/{account}
- */
-export async function getProviderConfiguration(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: GetProviderConfigurationPath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.provider == null || String(pathParams.provider) === "") {
-		throw new Error(`Missing required path parameter: provider`);
-	}
-
-	if (pathParams?.service == null || String(pathParams.service) === "") {
-		throw new Error(`Missing required path parameter: service`);
-	}
-
-	if (pathParams?.account == null || String(pathParams.account) === "") {
-		throw new Error(`Missing required path parameter: account`);
-	}
-	const data = await request<
-		GetProviderConfigurationResponse,
-		ErrorWrapper<
-			| GetProviderConfigurationStatus400
-			| GetProviderConfigurationStatus403
-			| GetProviderConfigurationStatus404
-		>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		GetProviderConfigurationPath
-	>({
-		method: "GET",
-		url: `/v2/provconf/${encodeURIComponent(String(pathParams.provider))}/${encodeURIComponent(String(pathParams.service))}/${encodeURIComponent(String(pathParams.account))}`,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Provide settings if domain is served by Cloudflare
- * @description Checks whether a domain is in Quicksilver and returns its settings.
- * @link /v2/{domain}/settings
- */
-export async function getDomainSettings(
-	{
-		pathParams,
-		config,
-	}: {
-		pathParams: GetDomainSettingsPath;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.domain == null || String(pathParams.domain) === "") {
-		throw new Error(`Missing required path parameter: domain`);
-	}
-	const data = await request<
-		GetDomainSettingsResponse,
-		ErrorWrapper<GetDomainSettingsStatus404 | GetDomainSettingsStatus500>,
-		null,
-		Record<string, string>,
-		Record<string, string>,
-		GetDomainSettingsPath
-	>({
-		method: "GET",
-		url: `/v2/${encodeURIComponent(String(pathParams.domain))}/settings`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -54435,8 +54374,9 @@ export async function accountSubscriptionsBulkCreateSubscription(
 }
 
 /**
- * @summary List apps
- * @description Lists all apps in the Cloudflare account
+ * @summary List apps (deprecated endpoint)
+ * @description Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/apps
  */
 export async function callsAppsList(
@@ -54471,8 +54411,9 @@ export async function callsAppsList(
 }
 
 /**
- * @summary Create an SFU app
- * @description Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks.
+ * @summary Create an SFU app (deprecated endpoint)
+ * @description Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/apps
  */
 export async function callsAppsCreateANewApp(
@@ -54510,8 +54451,9 @@ export async function callsAppsCreateANewApp(
 }
 
 /**
- * @summary Delete an SFU app
- * @description Deletes a Realtime SFU app.
+ * @summary Delete an SFU app (deprecated endpoint)
+ * @description Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
 export async function callsAppsDeleteApp(
@@ -54550,8 +54492,9 @@ export async function callsAppsDeleteApp(
 }
 
 /**
- * @summary Retrieve SFU app details
- * @description Fetches details for a single Realtime SFU app.
+ * @summary Retrieve SFU app details (deprecated endpoint)
+ * @description Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
 export async function callsAppsRetrieveAppDetails(
@@ -54590,8 +54533,9 @@ export async function callsAppsRetrieveAppDetails(
 }
 
 /**
- * @summary Update SFU app details
- * @description Updates details for a single Realtime SFU app.
+ * @summary Update SFU app details (deprecated endpoint)
+ * @description Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
 export async function callsAppsUpdateAppDetails(
@@ -54633,8 +54577,9 @@ export async function callsAppsUpdateAppDetails(
 }
 
 /**
- * @summary List TURN keys
- * @description Lists all TURN keys in the Cloudflare account.
+ * @summary List TURN keys (deprecated endpoint)
+ * @description Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys
  */
 export async function callsTurnKeyList(
@@ -54669,8 +54614,9 @@ export async function callsTurnKeyList(
 }
 
 /**
- * @summary Create a TURN key
- * @description Creates a new Realtime TURN key.
+ * @summary Create a TURN key (deprecated endpoint)
+ * @description Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys
  */
 export async function callsTurnKeyCreate(
@@ -54708,8 +54654,9 @@ export async function callsTurnKeyCreate(
 }
 
 /**
- * @summary Delete TURN key
- * @description Deletes a Realtime TURN key.
+ * @summary Delete TURN key (deprecated endpoint)
+ * @description Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
 export async function callsDeleteTurnKey(
@@ -54748,8 +54695,9 @@ export async function callsDeleteTurnKey(
 }
 
 /**
- * @summary Retrieve TURN key details
- * @description Fetches details for a single TURN key.
+ * @summary Retrieve TURN key details (deprecated endpoint)
+ * @description Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
 export async function callsRetrieveTurnKeyDetails(
@@ -54788,8 +54736,9 @@ export async function callsRetrieveTurnKeyDetails(
 }
 
 /**
- * @summary Update TURN key details
- * @description Updates details for a single TURN key.
+ * @summary Update TURN key details (deprecated endpoint)
+ * @description Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
 export async function callsUpdateTurnKey(
@@ -90603,16 +90552,18 @@ export async function flagshipUpdateApp(
 
 /**
  * @summary Get flag definitions
- * @description Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.
+ * @description Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
  * @link /accounts/{accountId}/flagship/apps/{appId}/definitions
  */
 export async function flagshipGetDefinitions(
 	{
 		pathParams,
+		queryParams,
 		headers,
 		config,
 	}: {
 		pathParams: FlagshipGetDefinitionsPath;
+		queryParams?: Partial<FlagshipGetDefinitionsQuery>;
 		headers?: Partial<FlagshipGetDefinitionsHeaders>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
@@ -90629,6 +90580,7 @@ export async function flagshipGetDefinitions(
 	const data = await request<
 		FlagshipGetDefinitionsResponse,
 		ErrorWrapper<
+			| FlagshipGetDefinitionsStatus400
 			| FlagshipGetDefinitionsStatus401
 			| FlagshipGetDefinitionsStatus403
 			| FlagshipGetDefinitionsStatus404
@@ -90637,11 +90589,12 @@ export async function flagshipGetDefinitions(
 		>,
 		null,
 		Partial<FlagshipGetDefinitionsHeaders>,
-		Record<string, string>,
+		Partial<FlagshipGetDefinitionsQuery>,
 		FlagshipGetDefinitionsPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/flagship/apps/${encodeURIComponent(String(pathParams.appId))}/definitions`,
+		queryParams,
 		...requestConfig,
 		headers: {
 			...requestConfig.headers,
@@ -90806,7 +90759,7 @@ export async function flagshipListFlags(
 
 /**
  * @summary Create flag
- * @description Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.
+ * @description Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.
  * @link /accounts/{accountId}/flagship/apps/{appId}/flags
  */
 export async function flagshipCreateFlag(
@@ -90958,7 +90911,7 @@ export async function flagshipGetFlag(
 
 /**
  * @summary Partially update flag
- * @description Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
+ * @description Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
  * @link /accounts/{accountId}/flagship/apps/{appId}/flags/{flagKey}
  */
 export async function flagshipPatchFlag(
@@ -91120,18 +91073,20 @@ export async function flagshipGetFlagChangelog(
 
 /**
  * @summary Evaluate all flags (OFREP)
- * @description Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
+ * @description Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
  * @link /accounts/{accountId}/flagship/apps/{appId}/ofrep/v1/evaluate/flags
  */
 export async function flagshipOfrepEvaluateFlags(
 	{
 		pathParams,
 		body,
+		queryParams,
 		headers,
 		config,
 	}: {
 		pathParams: FlagshipOfrepEvaluateFlagsPath;
 		body: FlagshipOfrepEvaluateFlagsBody;
+		queryParams?: Partial<FlagshipOfrepEvaluateFlagsQuery>;
 		headers?: Partial<FlagshipOfrepEvaluateFlagsHeaders>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
@@ -91152,16 +91107,18 @@ export async function flagshipOfrepEvaluateFlags(
 			| FlagshipOfrepEvaluateFlagsStatus401
 			| FlagshipOfrepEvaluateFlagsStatus403
 			| FlagshipOfrepEvaluateFlagsStatus404
+			| FlagshipOfrepEvaluateFlagsStatus413
 			| FlagshipOfrepEvaluateFlagsStatus500
 			| FlagshipOfrepEvaluateFlagsStatus503
 		>,
 		FlagshipOfrepEvaluateFlagsBody,
 		Partial<FlagshipOfrepEvaluateFlagsHeaders>,
-		Record<string, string>,
+		Partial<FlagshipOfrepEvaluateFlagsQuery>,
 		FlagshipOfrepEvaluateFlagsPath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/flagship/apps/${encodeURIComponent(String(pathParams.appId))}/ofrep/v1/evaluate/flags`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: {
@@ -91211,6 +91168,7 @@ export async function flagshipOfrepEvaluateFlag(
 			| FlagshipOfrepEvaluateFlagStatus401
 			| FlagshipOfrepEvaluateFlagStatus403
 			| FlagshipOfrepEvaluateFlagStatus404
+			| FlagshipOfrepEvaluateFlagStatus413
 			| FlagshipOfrepEvaluateFlagStatus500
 			| FlagshipOfrepEvaluateFlagStatus503
 		>,
@@ -120936,6 +120894,402 @@ export async function replaceWebhook(
 	>({
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/kit/${encodeURIComponent(String(pathParams.appId))}/webhooks/${encodeURIComponent(String(pathParams.webhookId))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List apps
+ * @description Lists all apps in the Cloudflare account
+ * @link /accounts/{accountId}/realtime/sfu_apps
+ */
+export async function realtimeSfuAppsList(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsListPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsListResponse,
+		ErrorWrapper<RealtimeSfuAppsListStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create an SFU app
+ * @description Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks.
+ * @link /accounts/{accountId}/realtime/sfu_apps
+ */
+export async function realtimeSfuAppsCreate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsCreatePath;
+		body: RealtimeSfuAppsCreateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsCreateResponse,
+		ErrorWrapper<RealtimeSfuAppsCreateStatus400>,
+		RealtimeSfuAppsCreateBody,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsCreatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete an SFU app
+ * @description Deletes a Realtime SFU app.
+ * @link /accounts/{accountId}/realtime/sfu_apps/{appId}
+ */
+export async function realtimeSfuAppsDelete(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsDeletePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsDeleteResponse,
+		ErrorWrapper<RealtimeSfuAppsDeleteStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsDeletePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps/${encodeURIComponent(String(pathParams.appId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Retrieve SFU app details
+ * @description Fetches details for a single Realtime SFU app.
+ * @link /accounts/{accountId}/realtime/sfu_apps/{appId}
+ */
+export async function realtimeSfuAppsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsGetResponse,
+		ErrorWrapper<RealtimeSfuAppsGetStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps/${encodeURIComponent(String(pathParams.appId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update SFU app details
+ * @description Updates details for a single Realtime SFU app.
+ * @link /accounts/{accountId}/realtime/sfu_apps/{appId}
+ */
+export async function realtimeSfuAppsUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsUpdatePath;
+		body: RealtimeSfuAppsUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsUpdateResponse,
+		ErrorWrapper<RealtimeSfuAppsUpdateStatus400>,
+		RealtimeSfuAppsUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsUpdatePath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps/${encodeURIComponent(String(pathParams.appId))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List TURN keys
+ * @description Lists all TURN keys in the Cloudflare account.
+ * @link /accounts/{accountId}/realtime/turn_keys
+ */
+export async function realtimeTurnKeysList(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeTurnKeysListPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeTurnKeysListResponse,
+		ErrorWrapper<RealtimeTurnKeysListStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeTurnKeysListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/turn_keys`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a TURN key
+ * @description Creates a new Realtime TURN key.
+ * @link /accounts/{accountId}/realtime/turn_keys
+ */
+export async function realtimeTurnKeysCreate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: RealtimeTurnKeysCreatePath;
+		body: RealtimeTurnKeysCreateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeTurnKeysCreateResponse,
+		ErrorWrapper<RealtimeTurnKeysCreateStatus400>,
+		RealtimeTurnKeysCreateBody,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeTurnKeysCreatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/turn_keys`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete TURN key
+ * @description Deletes a Realtime TURN key.
+ * @link /accounts/{accountId}/realtime/turn_keys/{keyId}
+ */
+export async function realtimeTurnKeysDelete(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeTurnKeysDeletePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.keyId == null || String(pathParams.keyId) === "") {
+		throw new Error(`Missing required path parameter: keyId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeTurnKeysDeleteResponse,
+		ErrorWrapper<RealtimeTurnKeysDeleteStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeTurnKeysDeletePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/turn_keys/${encodeURIComponent(String(pathParams.keyId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Retrieve TURN key details
+ * @description Fetches details for a single TURN key.
+ * @link /accounts/{accountId}/realtime/turn_keys/{keyId}
+ */
+export async function realtimeTurnKeysGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeTurnKeysGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.keyId == null || String(pathParams.keyId) === "") {
+		throw new Error(`Missing required path parameter: keyId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeTurnKeysGetResponse,
+		ErrorWrapper<RealtimeTurnKeysGetStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeTurnKeysGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/turn_keys/${encodeURIComponent(String(pathParams.keyId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update TURN key details
+ * @description Updates details for a single TURN key.
+ * @link /accounts/{accountId}/realtime/turn_keys/{keyId}
+ */
+export async function realtimeTurnKeysUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: RealtimeTurnKeysUpdatePath;
+		body: RealtimeTurnKeysUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.keyId == null || String(pathParams.keyId) === "") {
+		throw new Error(`Missing required path parameter: keyId`);
+	}
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		RealtimeTurnKeysUpdateResponse,
+		ErrorWrapper<RealtimeTurnKeysUpdateStatus400>,
+		RealtimeTurnKeysUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeTurnKeysUpdatePath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/turn_keys/${encodeURIComponent(String(pathParams.keyId))}`,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -157939,7 +158293,7 @@ export async function dnsAnalyticsByTime(
 
 /**
  * @summary List DNS Records
- * @description List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length.
+ * @description List, search, sort, and filter a zone's DNS records. Requests with `cursor` or `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset pagination. To start cursor pagination, set `cursor` to an empty value, then pass `result_info.cursor` from the previous response to request the next page. Repeat the same filters and sort settings on each continuation request. Cursor-paginated responses do not include `page`, `total_count`, or `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back unchanged and do not assume a fixed length.
  * @link /zones/{zoneId}/dns_records
  */
 export async function dnsRecordsForAZoneListDnsRecords(
@@ -184101,6 +184455,9 @@ export const operationsByPath = {
 	"GET /cws/categories/applications": cwsListCategoryApplications,
 	"GET /cws/categories/operations": cwsListCategoryOperations,
 	"GET /cws/filter-schema": cwsGetFilterSchema,
+	"GET /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}":
+		getProviderTemplate,
+	"GET /dns/domainconnect/v2/{domain}/settings": getDomainSettings,
 	"GET /feedback/diagnosis": feedbackDiagnosis,
 	"POST /feedback/send": feedbackSend,
 	"POST /internal/submit": postInternalSubmit,
@@ -184446,10 +184803,6 @@ export const operationsByPath = {
 	"POST /user/tokens": userApiTokensCreateToken,
 	"GET /user/tokens/permission_groups": permissionGroupsListPermissionGroups,
 	"GET /user/tokens/verify": userApiTokensVerifyToken,
-	"POST /v1/verify": postVerify,
-	"GET /v2/domainTemplates/providers/{provider}/services/{service}": getProviderTemplate,
-	"GET /v2/provconf/{provider}/{service}/{account}": getProviderConfiguration,
-	"GET /v2/{domain}/settings": getDomainSettings,
 	"GET /versions/calendar": apiVersioningReleaseCalendar,
 	"GET /zones": zonesGet,
 	"POST /zones": zonesPost,
@@ -187600,6 +187953,16 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/realtime/kit/{appId}/webhooks/{webhookId}": getWebhook,
 	"PATCH /accounts/{accountId}/realtime/kit/{appId}/webhooks/{webhookId}": editWebhook,
 	"PUT /accounts/{accountId}/realtime/kit/{appId}/webhooks/{webhookId}": replaceWebhook,
+	"GET /accounts/{accountId}/realtime/sfu_apps": realtimeSfuAppsList,
+	"POST /accounts/{accountId}/realtime/sfu_apps": realtimeSfuAppsCreate,
+	"DELETE /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsDelete,
+	"GET /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsGet,
+	"PUT /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsUpdate,
+	"GET /accounts/{accountId}/realtime/turn_keys": realtimeTurnKeysList,
+	"POST /accounts/{accountId}/realtime/turn_keys": realtimeTurnKeysCreate,
+	"DELETE /accounts/{accountId}/realtime/turn_keys/{keyId}": realtimeTurnKeysDelete,
+	"GET /accounts/{accountId}/realtime/turn_keys/{keyId}": realtimeTurnKeysGet,
+	"PUT /accounts/{accountId}/realtime/turn_keys/{keyId}": realtimeTurnKeysUpdate,
 	"GET /accounts/{accountId}/receipts/{receiptId}/pdf": accountBillingGetReceiptPdf,
 	"POST /accounts/{accountId}/registrar-sandbox/domain-check": sandboxRegistrarDomainDiscoveryCheck,
 	"GET /accounts/{accountId}/registrar-sandbox/domain-search":
@@ -189732,6 +190095,10 @@ export const operationsByTag = {
 	cwsFilterSchema: {
 		cwsGetFilterSchema,
 	},
+	api: {
+		getProviderTemplate,
+		getDomainSettings,
+	},
 	feedback: {
 		feedbackDiagnosis,
 		feedbackSend,
@@ -190327,12 +190694,6 @@ export const operationsByTag = {
 		userApiTokensTokenDetails,
 		userApiTokensUpdateToken,
 		userApiTokensRollToken,
-	},
-	api: {
-		postVerify,
-		getProviderTemplate,
-		getProviderConfiguration,
-		getDomainSettings,
 	},
 	apiVersioning: {
 		apiVersioningReleaseCalendar,
@@ -191209,6 +191570,11 @@ export const operationsByTag = {
 		callsAppsDeleteApp,
 		callsAppsRetrieveAppDetails,
 		callsAppsUpdateAppDetails,
+		realtimeSfuAppsList,
+		realtimeSfuAppsCreate,
+		realtimeSfuAppsDelete,
+		realtimeSfuAppsGet,
+		realtimeSfuAppsUpdate,
 	},
 	realtimeTurnKeys: {
 		callsTurnKeyList,
@@ -191216,6 +191582,11 @@ export const operationsByTag = {
 		callsDeleteTurnKey,
 		callsRetrieveTurnKeyDetails,
 		callsUpdateTurnKey,
+		realtimeTurnKeysList,
+		realtimeTurnKeysCreate,
+		realtimeTurnKeysDelete,
+		realtimeTurnKeysGet,
+		realtimeTurnKeysUpdate,
 	},
 	cloudflareTunnel: {
 		cloudflareTunnelListCloudflareTunnels,
@@ -194989,6 +195360,9 @@ export const tagDictionary = {
 	cwsFilterSchema: {
 		GET: ["cwsGetFilterSchema"],
 	},
+	api: {
+		GET: ["getProviderTemplate", "getDomainSettings"],
+	},
 	feedback: {
 		GET: ["feedbackDiagnosis", "botManagementZoneFeedbackList"],
 		POST: ["feedbackSend", "botManagementZoneFeedbackCreate"],
@@ -195649,10 +196023,6 @@ export const tagDictionary = {
 		POST: ["userApiTokensCreateToken"],
 		DELETE: ["userApiTokensDeleteToken"],
 		PUT: ["userApiTokensUpdateToken", "userApiTokensRollToken"],
-	},
-	api: {
-		POST: ["postVerify"],
-		GET: ["getProviderTemplate", "getProviderConfiguration", "getDomainSettings"],
 	},
 	apiVersioning: {
 		GET: ["apiVersioningReleaseCalendar"],
@@ -196600,16 +196970,26 @@ export const tagDictionary = {
 		PUT: ["accountSubscriptionsUpdateSubscription"],
 	},
 	realtimeSfuApps: {
-		GET: ["callsAppsList", "callsAppsRetrieveAppDetails"],
-		POST: ["callsAppsCreateANewApp"],
-		DELETE: ["callsAppsDeleteApp"],
-		PUT: ["callsAppsUpdateAppDetails"],
+		GET: [
+			"callsAppsList",
+			"callsAppsRetrieveAppDetails",
+			"realtimeSfuAppsList",
+			"realtimeSfuAppsGet",
+		],
+		POST: ["callsAppsCreateANewApp", "realtimeSfuAppsCreate"],
+		DELETE: ["callsAppsDeleteApp", "realtimeSfuAppsDelete"],
+		PUT: ["callsAppsUpdateAppDetails", "realtimeSfuAppsUpdate"],
 	},
 	realtimeTurnKeys: {
-		GET: ["callsTurnKeyList", "callsRetrieveTurnKeyDetails"],
-		POST: ["callsTurnKeyCreate"],
-		DELETE: ["callsDeleteTurnKey"],
-		PUT: ["callsUpdateTurnKey"],
+		GET: [
+			"callsTurnKeyList",
+			"callsRetrieveTurnKeyDetails",
+			"realtimeTurnKeysList",
+			"realtimeTurnKeysGet",
+		],
+		POST: ["callsTurnKeyCreate", "realtimeTurnKeysCreate"],
+		DELETE: ["callsDeleteTurnKey", "realtimeTurnKeysDelete"],
+		PUT: ["callsUpdateTurnKey", "realtimeTurnKeysUpdate"],
 	},
 	cloudflareTunnel: {
 		GET: [

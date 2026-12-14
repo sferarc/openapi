@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4014 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4022 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -66,6 +66,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4014 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.cwsFilterSchema.cwsGetFilterSchema` | `GET /cws/filter-schema` | Get filter fields |
+
+## api
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.api.getProviderTemplate` | `GET /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}` | Serve a provider template |
+| `client.api.api.getDomainSettings` | `GET /dns/domainconnect/v2/{domain}/settings` | Provide settings if domain is served by Cloudflare |
 
 ## feedback
 
@@ -848,15 +855,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4014 operatio
 | `client.api.userApiTokens.userApiTokensTokenDetails` | `GET /user/tokens/{tokenId}` | Token Details |
 | `client.api.userApiTokens.userApiTokensUpdateToken` | `PUT /user/tokens/{tokenId}` | Update Token |
 | `client.api.userApiTokens.userApiTokensRollToken` | `PUT /user/tokens/{tokenId}/value` | Roll Token |
-
-## api
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.api.postVerify` | `POST /v1/verify` | Request domain connect validation |
-| `client.api.api.getProviderTemplate` | `GET /v2/domainTemplates/providers/{provider}/services/{service}` | Serve a provider template |
-| `client.api.api.getProviderConfiguration` | `GET /v2/provconf/{provider}/{service}/{account}` | Serve a provider configuration |
-| `client.api.api.getDomainSettings` | `GET /v2/{domain}/settings` | Provide settings if domain is served by Cloudflare |
 
 ## apiVersioning
 
@@ -2052,21 +2050,31 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4014 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.realtimeSfuApps.callsAppsList` | `GET /accounts/{accountId}/calls/apps` | List apps |
-| `client.api.realtimeSfuApps.callsAppsCreateANewApp` | `POST /accounts/{accountId}/calls/apps` | Create an SFU app |
-| `client.api.realtimeSfuApps.callsAppsDeleteApp` | `DELETE /accounts/{accountId}/calls/apps/{appId}` | Delete an SFU app |
-| `client.api.realtimeSfuApps.callsAppsRetrieveAppDetails` | `GET /accounts/{accountId}/calls/apps/{appId}` | Retrieve SFU app details |
-| `client.api.realtimeSfuApps.callsAppsUpdateAppDetails` | `PUT /accounts/{accountId}/calls/apps/{appId}` | Update SFU app details |
+| `client.api.realtimeSfuApps.callsAppsList` | `GET /accounts/{accountId}/calls/apps` | List apps (deprecated endpoint) |
+| `client.api.realtimeSfuApps.callsAppsCreateANewApp` | `POST /accounts/{accountId}/calls/apps` | Create an SFU app (deprecated endpoint) |
+| `client.api.realtimeSfuApps.callsAppsDeleteApp` | `DELETE /accounts/{accountId}/calls/apps/{appId}` | Delete an SFU app (deprecated endpoint) |
+| `client.api.realtimeSfuApps.callsAppsRetrieveAppDetails` | `GET /accounts/{accountId}/calls/apps/{appId}` | Retrieve SFU app details (deprecated endpoint) |
+| `client.api.realtimeSfuApps.callsAppsUpdateAppDetails` | `PUT /accounts/{accountId}/calls/apps/{appId}` | Update SFU app details (deprecated endpoint) |
+| `client.api.realtimeSfuApps.realtimeSfuAppsList` | `GET /accounts/{accountId}/realtime/sfu_apps` | List apps |
+| `client.api.realtimeSfuApps.realtimeSfuAppsCreate` | `POST /accounts/{accountId}/realtime/sfu_apps` | Create an SFU app |
+| `client.api.realtimeSfuApps.realtimeSfuAppsDelete` | `DELETE /accounts/{accountId}/realtime/sfu_apps/{appId}` | Delete an SFU app |
+| `client.api.realtimeSfuApps.realtimeSfuAppsGet` | `GET /accounts/{accountId}/realtime/sfu_apps/{appId}` | Retrieve SFU app details |
+| `client.api.realtimeSfuApps.realtimeSfuAppsUpdate` | `PUT /accounts/{accountId}/realtime/sfu_apps/{appId}` | Update SFU app details |
 
 ## realtimeTurnKeys
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.realtimeTurnKeys.callsTurnKeyList` | `GET /accounts/{accountId}/calls/turn_keys` | List TURN keys |
-| `client.api.realtimeTurnKeys.callsTurnKeyCreate` | `POST /accounts/{accountId}/calls/turn_keys` | Create a TURN key |
-| `client.api.realtimeTurnKeys.callsDeleteTurnKey` | `DELETE /accounts/{accountId}/calls/turn_keys/{keyId}` | Delete TURN key |
-| `client.api.realtimeTurnKeys.callsRetrieveTurnKeyDetails` | `GET /accounts/{accountId}/calls/turn_keys/{keyId}` | Retrieve TURN key details |
-| `client.api.realtimeTurnKeys.callsUpdateTurnKey` | `PUT /accounts/{accountId}/calls/turn_keys/{keyId}` | Update TURN key details |
+| `client.api.realtimeTurnKeys.callsTurnKeyList` | `GET /accounts/{accountId}/calls/turn_keys` | List TURN keys (deprecated endpoint) |
+| `client.api.realtimeTurnKeys.callsTurnKeyCreate` | `POST /accounts/{accountId}/calls/turn_keys` | Create a TURN key (deprecated endpoint) |
+| `client.api.realtimeTurnKeys.callsDeleteTurnKey` | `DELETE /accounts/{accountId}/calls/turn_keys/{keyId}` | Delete TURN key (deprecated endpoint) |
+| `client.api.realtimeTurnKeys.callsRetrieveTurnKeyDetails` | `GET /accounts/{accountId}/calls/turn_keys/{keyId}` | Retrieve TURN key details (deprecated endpoint) |
+| `client.api.realtimeTurnKeys.callsUpdateTurnKey` | `PUT /accounts/{accountId}/calls/turn_keys/{keyId}` | Update TURN key details (deprecated endpoint) |
+| `client.api.realtimeTurnKeys.realtimeTurnKeysList` | `GET /accounts/{accountId}/realtime/turn_keys` | List TURN keys |
+| `client.api.realtimeTurnKeys.realtimeTurnKeysCreate` | `POST /accounts/{accountId}/realtime/turn_keys` | Create a TURN key |
+| `client.api.realtimeTurnKeys.realtimeTurnKeysDelete` | `DELETE /accounts/{accountId}/realtime/turn_keys/{keyId}` | Delete TURN key |
+| `client.api.realtimeTurnKeys.realtimeTurnKeysGet` | `GET /accounts/{accountId}/realtime/turn_keys/{keyId}` | Retrieve TURN key details |
+| `client.api.realtimeTurnKeys.realtimeTurnKeysUpdate` | `PUT /accounts/{accountId}/realtime/turn_keys/{keyId}` | Update TURN key details |
 
 ## cloudflareTunnel
 
