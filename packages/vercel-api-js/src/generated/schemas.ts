@@ -711,6 +711,95 @@ export const privateLinkEndpointSchema = z
 	);
 
 /**
+ * A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.
+ */
+export const privateLinkNetworkEndpointSchema = z
+	.object({
+		awsDnsEntries: z
+			.array(z.string())
+			.optional()
+			.describe("The DNS names AWS assigned to the endpoint, such as its regional and zonal names.")
+			.meta({
+				examples: [
+					[
+						"vpce-0123456789abcdef0-a1b2c3d4.vpce-svc-0123456789abcdef0.us-east-1.vpce.amazonaws.com",
+					],
+				],
+			}),
+		awsServiceName: z
+			.string()
+			.describe("The AWS VPC endpoint service the endpoint connects to.")
+			.meta({ examples: ["com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0"] }),
+		createdAt: z
+			.number()
+			.describe("Timestamp in milliseconds since the UNIX epoch for when the endpoint was created.")
+			.meta({ examples: [1610963878358] }),
+		endpointId: z
+			.string()
+			.describe("The unique identifier of the PrivateLink endpoint.")
+			.meta({ examples: ["plne_a1b2c3d4e5f6g7h8"] }),
+		name: z
+			.string()
+			.describe("The name of the PrivateLink endpoint, shown in the Vercel dashboard.")
+			.meta({ examples: ["payments-db"] }),
+		networkId: z
+			.string()
+			.describe("The identifier of the Secure Compute network the endpoint belongs to.")
+			.meta({ examples: ["uzrmorq7bn05z-fz"] }),
+		privateDnsNames: z
+			.array(z.string())
+			.optional()
+			.describe(
+				"The private DNS names of the endpoint service while private DNS is enabled. Absent or empty when it is disabled. AWS starts resolving them once the endpoint is `available`.",
+			)
+			.meta({ examples: [["payments.internal.example.com"]] }),
+		status: z
+			.enum([
+				"available",
+				"creating",
+				"deleting",
+				"failed",
+				"pending-acceptance",
+				"provisioning",
+				"rejected",
+			])
+			.describe(
+				"The current state of the endpoint. - `creating`: the endpoint is being created. - `pending-acceptance`: waiting for the endpoint service owner to accept the connection. - `provisioning`: the connection was accepted and AWS is finishing setup. - `available`: the endpoint is fully provisioned and ready to use. - `rejected`: the endpoint service owner rejected the connection. - `failed`: the endpoint could not be provisioned. - `deleting`: the endpoint is being deleted.",
+			)
+			.meta({ examples: ["available"] }),
+		statusMessage: z
+			.string()
+			.optional()
+			.describe(
+				"A human-readable explanation of why the endpoint could not be provisioned. Only set when `status` is `failed`.",
+			),
+		teamId: z
+			.string()
+			.describe("The identifier of the team that owns the PrivateLink endpoint.")
+			.meta({ examples: ["team_a1b2c3d4e5f6g7h8"] }),
+		updatedAt: z
+			.number()
+			.describe(
+				"Timestamp in milliseconds since the UNIX epoch for when the endpoint was last updated.",
+			)
+			.meta({ examples: [1610963878358] }),
+		vercelRegion: z
+			.string()
+			.describe("The Vercel region of the Secure Compute network.")
+			.meta({ examples: ["iad1"] }),
+		vpcEndpointId: z
+			.string()
+			.optional()
+			.describe(
+				"The identifier of the underlying AWS VPC endpoint. Absent until AWS has created the endpoint.",
+			)
+			.meta({ examples: ["vpce-0123456789abcdef0"] }),
+	})
+	.describe(
+		"A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.",
+	);
+
+/**
  * Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/{connector}/trigger-destinations`. Computed routing environments are stored internally, not returned here.
  */
 export const connectTriggerDestinationSchema = z
@@ -12063,6 +12152,16 @@ export const userEventSchema = z
 					repositoryName: z.string(),
 				}),
 				z.strictObject({
+					digest: z.string(),
+					projectId: z.string().optional(),
+					projectName: z.string(),
+					pullingTeamId: z.string(),
+					reference: z.string(),
+					repositoryName: z.string(),
+					repositoryOwnerTeamId: z.string(),
+					repositoryProjectId: z.string().optional(),
+				}),
+				z.strictObject({
 					projectId: z.string(),
 					projectName: z.string(),
 					reference: z.string(),
@@ -13852,6 +13951,7 @@ export const userEventSchema = z
 				"v0-shared-pool-credit-limit-default-updated",
 				"v0-shared-pool-credit-limit-updated",
 				"vcr-image-deleted",
+				"vcr-image-pulled",
 				"vcr-image-pushed",
 				"vcr-repository-created",
 				"vcr-repository-deleted",
@@ -14854,6 +14954,7 @@ export const listEventTypeSchema = z
 				"v0-shared-pool-credit-limit-default-updated",
 				"v0-shared-pool-credit-limit-updated",
 				"vcr-image-deleted",
+				"vcr-image-pulled",
 				"vcr-image-pushed",
 				"vcr-repository-created",
 				"vcr-repository-deleted",
@@ -15748,6 +15849,7 @@ export const listEventTypeSchema = z
 					"v0-shared-pool-credit-limit-default-updated",
 					"v0-shared-pool-credit-limit-updated",
 					"vcr-image-deleted",
+					"vcr-image-pulled",
 					"vcr-image-pushed",
 					"vcr-repository-created",
 					"vcr-repository-deleted",
@@ -29396,6 +29498,405 @@ export const updatePrivateLinkEndpointQuerySchema = z.object({
 	projectId: updatePrivateLinkEndpointQueryProjectIdSchema,
 	teamId: updatePrivateLinkEndpointQueryTeamIdSchema,
 	slug: updatePrivateLinkEndpointQuerySlugSchema,
+});
+
+/**
+ * The unique identifier of the Secure Compute network.
+ */
+export const createPrivateLinkNetworkEndpointPathNetworkIdSchema = z
+	.string()
+	.describe("The unique identifier of the Secure Compute network.")
+	.meta({ examples: ["uzrmorq7bn05z-fz"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const createPrivateLinkNetworkEndpointQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const createPrivateLinkNetworkEndpointQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const createPrivateLinkNetworkEndpointStatus201Schema =
+	privateLinkNetworkEndpointSchema.describe(
+		"A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.",
+	);
+
+export const createPrivateLinkNetworkEndpointStatus400Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus401Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus402Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus403Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus404Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus409Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus410Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus500Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointStatus503Schema = z.unknown();
+
+export const createPrivateLinkNetworkEndpointResponseSchema =
+	createPrivateLinkNetworkEndpointStatus201Schema;
+
+export const createPrivateLinkNetworkEndpointErrorSchema = z.union([
+	createPrivateLinkNetworkEndpointStatus400Schema,
+	createPrivateLinkNetworkEndpointStatus401Schema,
+	createPrivateLinkNetworkEndpointStatus402Schema,
+	createPrivateLinkNetworkEndpointStatus403Schema,
+	createPrivateLinkNetworkEndpointStatus404Schema,
+	createPrivateLinkNetworkEndpointStatus409Schema,
+	createPrivateLinkNetworkEndpointStatus410Schema,
+	createPrivateLinkNetworkEndpointStatus500Schema,
+	createPrivateLinkNetworkEndpointStatus503Schema,
+]);
+
+export const createPrivateLinkNetworkEndpointBodySchema = z
+	.strictObject({
+		name: z
+			.string()
+			.max(255)
+			.describe("The name of the PrivateLink endpoint, used as its label in the Vercel dashboard.")
+			.meta({ examples: ["payments-db"] }),
+		awsServiceName: z
+			.string()
+			.describe(
+				"The name of the AWS VPC endpoint service to connect to. When its AWS region differs from the network region, the service must allow cross-region access.",
+			)
+			.meta({ examples: ["com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0"] }),
+		enablePrivateDns: z
+			.boolean()
+			.optional()
+			.describe(
+				"Whether to resolve the endpoint service through its private DNS names once the endpoint is available. Defaults to `false`.",
+			)
+			.meta({ examples: [false] }),
+	})
+	.optional();
+
+export const createPrivateLinkNetworkEndpointPathSchema = z.object({
+	networkId: createPrivateLinkNetworkEndpointPathNetworkIdSchema,
+});
+
+export const createPrivateLinkNetworkEndpointQuerySchema = z.object({
+	teamId: createPrivateLinkNetworkEndpointQueryTeamIdSchema,
+	slug: createPrivateLinkNetworkEndpointQuerySlugSchema,
+});
+
+/**
+ * The unique identifier of the Secure Compute network.
+ */
+export const listPrivateLinkNetworkEndpointsPathNetworkIdSchema = z
+	.string()
+	.describe("The unique identifier of the Secure Compute network.")
+	.meta({ examples: ["uzrmorq7bn05z-fz"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const listPrivateLinkNetworkEndpointsQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const listPrivateLinkNetworkEndpointsQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const listPrivateLinkNetworkEndpointsStatus200Schema = z.array(
+	privateLinkNetworkEndpointSchema,
+);
+
+export const listPrivateLinkNetworkEndpointsStatus400Schema = z.unknown();
+
+export const listPrivateLinkNetworkEndpointsStatus401Schema = z.unknown();
+
+export const listPrivateLinkNetworkEndpointsStatus403Schema = z.unknown();
+
+export const listPrivateLinkNetworkEndpointsStatus404Schema = z.unknown();
+
+export const listPrivateLinkNetworkEndpointsStatus410Schema = z.unknown();
+
+export const listPrivateLinkNetworkEndpointsResponseSchema =
+	listPrivateLinkNetworkEndpointsStatus200Schema;
+
+export const listPrivateLinkNetworkEndpointsErrorSchema = z.union([
+	listPrivateLinkNetworkEndpointsStatus400Schema,
+	listPrivateLinkNetworkEndpointsStatus401Schema,
+	listPrivateLinkNetworkEndpointsStatus403Schema,
+	listPrivateLinkNetworkEndpointsStatus404Schema,
+	listPrivateLinkNetworkEndpointsStatus410Schema,
+]);
+
+export const listPrivateLinkNetworkEndpointsPathSchema = z.object({
+	networkId: listPrivateLinkNetworkEndpointsPathNetworkIdSchema,
+});
+
+export const listPrivateLinkNetworkEndpointsQuerySchema = z.object({
+	teamId: listPrivateLinkNetworkEndpointsQueryTeamIdSchema,
+	slug: listPrivateLinkNetworkEndpointsQuerySlugSchema,
+});
+
+/**
+ * The unique identifier of the Secure Compute network.
+ */
+export const readPrivateLinkNetworkEndpointPathNetworkIdSchema = z
+	.string()
+	.describe("The unique identifier of the Secure Compute network.")
+	.meta({ examples: ["uzrmorq7bn05z-fz"] });
+
+/**
+ * The unique identifier of the PrivateLink endpoint.
+ */
+export const readPrivateLinkNetworkEndpointPathEndpointIdSchema = z
+	.string()
+	.describe("The unique identifier of the PrivateLink endpoint.")
+	.meta({ examples: ["plne_a1b2c3d4e5f6g7h8"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const readPrivateLinkNetworkEndpointQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const readPrivateLinkNetworkEndpointQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const readPrivateLinkNetworkEndpointStatus200Schema =
+	privateLinkNetworkEndpointSchema.describe(
+		"A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.",
+	);
+
+export const readPrivateLinkNetworkEndpointStatus400Schema = z.unknown();
+
+export const readPrivateLinkNetworkEndpointStatus401Schema = z.unknown();
+
+export const readPrivateLinkNetworkEndpointStatus403Schema = z.unknown();
+
+export const readPrivateLinkNetworkEndpointStatus404Schema = z.unknown();
+
+export const readPrivateLinkNetworkEndpointStatus410Schema = z.unknown();
+
+export const readPrivateLinkNetworkEndpointResponseSchema =
+	readPrivateLinkNetworkEndpointStatus200Schema;
+
+export const readPrivateLinkNetworkEndpointErrorSchema = z.union([
+	readPrivateLinkNetworkEndpointStatus400Schema,
+	readPrivateLinkNetworkEndpointStatus401Schema,
+	readPrivateLinkNetworkEndpointStatus403Schema,
+	readPrivateLinkNetworkEndpointStatus404Schema,
+	readPrivateLinkNetworkEndpointStatus410Schema,
+]);
+
+export const readPrivateLinkNetworkEndpointPathSchema = z.object({
+	networkId: readPrivateLinkNetworkEndpointPathNetworkIdSchema,
+	endpointId: readPrivateLinkNetworkEndpointPathEndpointIdSchema,
+});
+
+export const readPrivateLinkNetworkEndpointQuerySchema = z.object({
+	teamId: readPrivateLinkNetworkEndpointQueryTeamIdSchema,
+	slug: readPrivateLinkNetworkEndpointQuerySlugSchema,
+});
+
+/**
+ * The unique identifier of the Secure Compute network.
+ */
+export const updatePrivateLinkNetworkEndpointPathNetworkIdSchema = z
+	.string()
+	.describe("The unique identifier of the Secure Compute network.")
+	.meta({ examples: ["uzrmorq7bn05z-fz"] });
+
+/**
+ * The unique identifier of the PrivateLink endpoint.
+ */
+export const updatePrivateLinkNetworkEndpointPathEndpointIdSchema = z
+	.string()
+	.describe("The unique identifier of the PrivateLink endpoint.")
+	.meta({ examples: ["plne_a1b2c3d4e5f6g7h8"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const updatePrivateLinkNetworkEndpointQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const updatePrivateLinkNetworkEndpointQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const updatePrivateLinkNetworkEndpointStatus200Schema =
+	privateLinkNetworkEndpointSchema.describe(
+		"A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.",
+	);
+
+export const updatePrivateLinkNetworkEndpointStatus400Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus401Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus403Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus404Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus409Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus410Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus500Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointStatus503Schema = z.unknown();
+
+export const updatePrivateLinkNetworkEndpointResponseSchema =
+	updatePrivateLinkNetworkEndpointStatus200Schema;
+
+export const updatePrivateLinkNetworkEndpointErrorSchema = z.union([
+	updatePrivateLinkNetworkEndpointStatus400Schema,
+	updatePrivateLinkNetworkEndpointStatus401Schema,
+	updatePrivateLinkNetworkEndpointStatus403Schema,
+	updatePrivateLinkNetworkEndpointStatus404Schema,
+	updatePrivateLinkNetworkEndpointStatus409Schema,
+	updatePrivateLinkNetworkEndpointStatus410Schema,
+	updatePrivateLinkNetworkEndpointStatus500Schema,
+	updatePrivateLinkNetworkEndpointStatus503Schema,
+]);
+
+export const updatePrivateLinkNetworkEndpointBodySchema = z
+	.strictObject({
+		name: z
+			.string()
+			.max(255)
+			.optional()
+			.describe("A new name for the PrivateLink endpoint. When omitted, the current name is kept.")
+			.meta({ examples: ["payments-db"] }),
+		enablePrivateDns: z
+			.boolean()
+			.optional()
+			.describe(
+				"When `true`, resolves the endpoint service through its private DNS names. When `false`, disables them. Only allowed while the endpoint is `available`. At least one of `name` or `enablePrivateDns` must be provided.",
+			)
+			.meta({ examples: [false] }),
+	})
+	.optional();
+
+export const updatePrivateLinkNetworkEndpointPathSchema = z.object({
+	networkId: updatePrivateLinkNetworkEndpointPathNetworkIdSchema,
+	endpointId: updatePrivateLinkNetworkEndpointPathEndpointIdSchema,
+});
+
+export const updatePrivateLinkNetworkEndpointQuerySchema = z.object({
+	teamId: updatePrivateLinkNetworkEndpointQueryTeamIdSchema,
+	slug: updatePrivateLinkNetworkEndpointQuerySlugSchema,
+});
+
+/**
+ * The unique identifier of the Secure Compute network.
+ */
+export const deletePrivateLinkNetworkEndpointPathNetworkIdSchema = z
+	.string()
+	.describe("The unique identifier of the Secure Compute network.")
+	.meta({ examples: ["uzrmorq7bn05z-fz"] });
+
+/**
+ * The unique identifier of the PrivateLink endpoint.
+ */
+export const deletePrivateLinkNetworkEndpointPathEndpointIdSchema = z
+	.string()
+	.describe("The unique identifier of the PrivateLink endpoint.")
+	.meta({ examples: ["plne_a1b2c3d4e5f6g7h8"] });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ */
+export const deletePrivateLinkNetworkEndpointQueryTeamIdSchema = z
+	.string()
+	.optional()
+	.describe("The Team identifier to perform the request on behalf of.")
+	.meta({ examples: ["team_1a2b3c4d5e6f7g8h9i0j1k2l"] });
+
+/**
+ * The Team slug to perform the request on behalf of.
+ */
+export const deletePrivateLinkNetworkEndpointQuerySlugSchema = z
+	.string()
+	.optional()
+	.describe("The Team slug to perform the request on behalf of.")
+	.meta({ examples: ["my-team-url-slug"] });
+
+export const deletePrivateLinkNetworkEndpointStatus204Schema = z.void();
+
+export const deletePrivateLinkNetworkEndpointStatus400Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus401Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus403Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus404Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus409Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus410Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus500Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointStatus503Schema = z.unknown();
+
+export const deletePrivateLinkNetworkEndpointResponseSchema =
+	deletePrivateLinkNetworkEndpointStatus204Schema;
+
+export const deletePrivateLinkNetworkEndpointErrorSchema = z.union([
+	deletePrivateLinkNetworkEndpointStatus400Schema,
+	deletePrivateLinkNetworkEndpointStatus401Schema,
+	deletePrivateLinkNetworkEndpointStatus403Schema,
+	deletePrivateLinkNetworkEndpointStatus404Schema,
+	deletePrivateLinkNetworkEndpointStatus409Schema,
+	deletePrivateLinkNetworkEndpointStatus410Schema,
+	deletePrivateLinkNetworkEndpointStatus500Schema,
+	deletePrivateLinkNetworkEndpointStatus503Schema,
+]);
+
+export const deletePrivateLinkNetworkEndpointPathSchema = z.object({
+	networkId: deletePrivateLinkNetworkEndpointPathNetworkIdSchema,
+	endpointId: deletePrivateLinkNetworkEndpointPathEndpointIdSchema,
+});
+
+export const deletePrivateLinkNetworkEndpointQuerySchema = z.object({
+	teamId: deletePrivateLinkNetworkEndpointQueryTeamIdSchema,
+	slug: deletePrivateLinkNetworkEndpointQuerySlugSchema,
 });
 
 /**
@@ -133615,8 +134116,8 @@ export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathTeamSlu
  */
 export const headByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -133688,8 +134189,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathTeamSlug
  */
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -133761,8 +134262,8 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathTeamS
  */
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -133842,8 +134343,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathTea
  */
 export const getByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -133924,8 +134425,8 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath
 export const deleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134007,8 +134508,8 @@ export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath
 export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134101,8 +134602,8 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPat
 export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134212,8 +134713,8 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPathTeamSl
  */
 export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -134244,7 +134745,7 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsQueryFromS
 	.string()
 	.max(255)
 	.regex(
-		/^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\\/[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/,
+		/^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\\/(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*\\\/[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/,
 	)
 	.optional()
 	.describe("Source repository to mount the blob from.");
@@ -134303,8 +134804,8 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceP
 export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134398,8 +134899,8 @@ export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath
 export const headByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134480,8 +134981,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathT
  */
 export const getByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
@@ -134560,8 +135061,8 @@ export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePa
 export const deleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePathProjectSlugSchema =
 	z
 		.string()
-		.max(255)
-		.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+		.max(100)
+		.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 		.describe("Single Docker repository project slug component.")
 		.meta({ examples: ["project-slug"] });
 
@@ -134650,8 +135151,8 @@ export const getByTeamSlugByProjectSlugByRepositoryNameTagsListPathTeamSlugSchem
  */
 export const getByTeamSlugByProjectSlugByRepositoryNameTagsListPathProjectSlugSchema = z
 	.string()
-	.max(255)
-	.regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/)
+	.max(100)
+	.regex(/^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$/)
 	.describe("Single Docker repository project slug component.")
 	.meta({ examples: ["project-slug"] });
 
