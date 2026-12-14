@@ -4607,6 +4607,28 @@ export type AccessAppPolicyResponse = AccessPolicyResp & {
 }
 
 /**
+ * @description Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+ */
+export type AccessSshCapabilities = {
+  /**
+   * @description Allows remote command execution, including rsync and legacy scp.
+   */
+  exec?: boolean | undefined;
+  /**
+   * @description Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings.
+   */
+  local_port_forwarding?: boolean | undefined;
+  /**
+   * @description Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`.
+   */
+  sftp?: boolean | undefined;
+  /**
+   * @description Allows an interactive shell.
+   */
+  shell?: boolean | undefined;
+} | null
+
+/**
  * @description Contains the Unix usernames that may be used when connecting over SSH.
  */
 export type AccessUsernames = string[]
@@ -4619,6 +4641,11 @@ export type AccessConnectionRulesSsh = {
    * @description Enables using Identity Provider email alias as SSH username.
    */
   allow_email_alias?: AccessAllowEmailAlias | undefined;
+  /**
+   * @description Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+   * @example {"exec":true,"local_port_forwarding":false,"sftp":false,"shell":true}
+   */
+  capabilities?: (AccessSshCapabilities | null) | undefined;
   /**
    * @description Contains the Unix usernames that may be used when connecting over SSH.
    * @example ["root","ubuntu"]
@@ -28538,6 +28565,13 @@ export const cloudforceOneEventsPirTopicProfileContextEnum = {
 
 export type CloudforceOneEventsPirTopicProfileContextEnumKey = (typeof cloudforceOneEventsPirTopicProfileContextEnum)[keyof typeof cloudforceOneEventsPirTopicProfileContextEnum]
 
+export const cloudforceOneEventsPirTopicRecommendedEventSourceEnum = {
+  operational: 'operational',
+  analytics: 'analytics',
+} as const;
+
+export type CloudforceOneEventsPirTopicRecommendedEventSourceEnumKey = (typeof cloudforceOneEventsPirTopicRecommendedEventSourceEnum)[keyof typeof cloudforceOneEventsPirTopicRecommendedEventSourceEnum]
+
 export const cloudforceOneEventsPirTopicRecommendedSectorsEnum = {
   aerospace: 'aerospace',
   agriculture: 'agriculture',
@@ -28607,6 +28641,10 @@ export type CloudforceOneEventsPirTopic = {
    * @description English question; only `{targets}` and `{regions}` are substituted.
    */
   question_template: string;
+  /**
+   * @description The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.
+   */
+  recommended_event_source: CloudforceOneEventsPirTopicRecommendedEventSourceEnumKey;
   recommended_sectors: CloudforceOneEventsPirTopicRecommendedSectorsEnumKey[];
   relevance_criteria: {
     band: CloudforceOneEventsPirTopicRelevanceCriteriaBandEnumKey;
@@ -42168,36 +42206,11 @@ export type DnssecDnssecZskResponseCollection = DnssecApiResponseSingle & {
  */
 export type DnssecIdentifier = string
 
-export type DomainConnectPostData = {
-  domain?: string | undefined;
-  hash?: string | undefined;
-  sig?: string | undefined;
-}
-
 export type DomainConnectHttpError = {
   /**
    * @example Error message
    */
   error?: string | undefined;
-}
-
-export type DomainConnectHttpStatus = {
-  /**
-   * @example verified
-   */
-  status?: string | undefined;
-}
-
-export type DomainConnectTemplateSpec = {
-  accountTags?: string[] | undefined;
-  proxied?: boolean | undefined;
-  status?: number | undefined;
-}
-
-export type DomainConnectNeededByStratus = {
-  logo?: string | undefined;
-  template?: object | undefined;
-  template_spec?: DomainConnectTemplateSpec | undefined;
 }
 
 /**
@@ -48859,6 +48872,10 @@ export type FlagshipFlag = {
     [key: string]: boolean | string | number;
   } | undefined;
   /**
+   * @description Whether the flag can be evaluated without credentials.
+   */
+  public: boolean;
+  /**
    * @description Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
    */
   rules: FlagshipRule[];
@@ -48991,6 +49008,19 @@ export type FlagshipEvaluationRule = {
 }
 
 export type FlagshipFlagDefinitions = {
+  /**
+   * @description Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.
+   */
+  eventStreams?: {
+    inactivityDelaySec: number;
+    type: 'sse';
+    /**
+     * @description Single-use, ticket-authenticated SSE URL.
+     *
+     * Format: `uri`
+     */
+    url: string;
+  }[] | undefined;
   flags: {
     [key: string]: {
       /**
@@ -49015,6 +49045,10 @@ export type FlagshipFlagDefinitions = {
       metadata?: {
         [key: string]: boolean | string | number;
       } | undefined;
+      /**
+       * @description Present only on flags that can be evaluated without credentials.
+       */
+      public?: true | undefined;
       rules: FlagshipEvaluationRule[];
       /**
        * @description Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
@@ -49023,6 +49057,13 @@ export type FlagshipFlagDefinitions = {
         [key: string]: FlagshipJsonValue;
       };
     };
+  };
+  metadata: {
+    /**
+     * @description Hash of the configuration used for this response.
+     * @pattern ^[0-9a-f]{64}$
+     */
+    version: string;
   };
 }
 
@@ -49089,9 +49130,29 @@ export type FlagshipOfrepEvaluationFailure = {
 
 export type FlagshipOfrepBulkEvaluationResponse = {
   /**
+   * @description Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.
+   */
+  eventStreams?: {
+    inactivityDelaySec: number;
+    type: 'sse';
+    /**
+     * @description Single-use, ticket-authenticated SSE URL.
+     *
+     * Format: `uri`
+     */
+    url: string;
+  }[] | undefined;
+  /**
    * @description One entry per flag in the app. A flag with an invalid config is reported as a failure entry.
    */
   flags: (FlagshipOfrepEvaluationSuccess | FlagshipOfrepEvaluationFailure)[];
+  metadata: {
+    /**
+     * @description Hash of the configuration used for this response.
+     * @pattern ^[0-9a-f]{64}$
+     */
+    version: string;
+  };
 }
 
 export type FlagshipOfrepEvaluationRequest = {
@@ -128544,6 +128605,80 @@ export type CwsGetFilterSchemaResponses = {
  */
 export type CwsGetFilterSchemaResponse = CwsGetFilterSchemaStatus200
 
+export type GetProviderTemplatePath = {
+  /**
+   * @description Provider name.
+   */
+  provider: string;
+  /**
+   * @description Service name.
+   */
+  service: string;
+}
+
+export type GetProviderTemplateQuery = {
+  /**
+   * @description Dump raw template.
+   */
+  dump?: string | undefined;
+}
+
+export type GetProviderTemplateStatus200 = {
+  [key: string]: unknown;
+}
+
+export type GetProviderTemplateStatus404 = DomainConnectHttpError
+
+export type GetProviderTemplateOptions = {
+  body?: never | undefined;
+  path: GetProviderTemplatePath;
+  query?: GetProviderTemplateQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type GetProviderTemplateResponses = {
+  '200': GetProviderTemplateStatus200;
+  '404': GetProviderTemplateStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetProviderTemplateResponse = GetProviderTemplateStatus200
+
+export type GetDomainSettingsPath = {
+  /**
+   * @description Domain name.
+   */
+  domain: string;
+}
+
+export type GetDomainSettingsStatus200 = {
+  [key: string]: unknown;
+}
+
+export type GetDomainSettingsStatus404 = DomainConnectHttpError
+
+export type GetDomainSettingsStatus500 = DomainConnectHttpError
+
+export type GetDomainSettingsOptions = {
+  body?: never | undefined;
+  path: GetDomainSettingsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type GetDomainSettingsResponses = {
+  '200': GetDomainSettingsStatus200;
+  '404': GetDomainSettingsStatus404;
+  '500': GetDomainSettingsStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetDomainSettingsResponse = GetDomainSettingsStatus200
+
 export type FeedbackDiagnosisStatus200 = FeedbackApiResponseCommon & {
   result?: FeedbackFeedbackDiagnosis | undefined;
 }
@@ -206437,157 +206572,6 @@ export type UserApiTokensVerifyTokenResponses = {
  */
 export type UserApiTokensVerifyTokenResponse = UserApiTokensVerifyTokenStatus200
 
-export type PostVerifyStatus200 = DomainConnectHttpStatus
-
-export type PostVerifyStatus400 = unknown
-
-export type PostVerifyStatus403 = unknown
-
-export type PostVerifyStatus404 = unknown
-
-export type PostVerifyStatus417 = unknown
-
-export type PostVerifyStatus502 = unknown
-
-export type PostVerifyBody = DomainConnectPostData
-
-export type PostVerifyOptions = {
-  body: PostVerifyBody;
-  path?: never | undefined;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PostVerifyResponses = {
-  '200': PostVerifyStatus200;
-  '400': PostVerifyStatus400;
-  '403': PostVerifyStatus403;
-  '404': PostVerifyStatus404;
-  '417': PostVerifyStatus417;
-  '502': PostVerifyStatus502;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PostVerifyResponse = PostVerifyStatus200
-
-export type GetProviderTemplatePath = {
-  /**
-   * @description Provider name.
-   */
-  provider: string;
-  /**
-   * @description Service name.
-   */
-  service: string;
-}
-
-export type GetProviderTemplateQuery = {
-  /**
-   * @description Dump raw template.
-   */
-  dump?: string | undefined;
-}
-
-export type GetProviderTemplateStatus200 = {
-  [key: string]: unknown;
-}
-
-export type GetProviderTemplateStatus404 = DomainConnectHttpError
-
-export type GetProviderTemplateOptions = {
-  body?: never | undefined;
-  path: GetProviderTemplatePath;
-  query?: GetProviderTemplateQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type GetProviderTemplateResponses = {
-  '200': GetProviderTemplateStatus200;
-  '404': GetProviderTemplateStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type GetProviderTemplateResponse = GetProviderTemplateStatus200
-
-export type GetProviderConfigurationPath = {
-  /**
-   * @description Provider ID.
-   */
-  provider: string;
-  /**
-   * @description Service ID.
-   */
-  service: string;
-  /**
-   * @description Account ID.
-   */
-  account: string;
-}
-
-export type GetProviderConfigurationStatus200 = DomainConnectNeededByStratus
-
-export type GetProviderConfigurationStatus400 = DomainConnectHttpError
-
-export type GetProviderConfigurationStatus403 = DomainConnectHttpError
-
-export type GetProviderConfigurationStatus404 = DomainConnectHttpError
-
-export type GetProviderConfigurationOptions = {
-  body?: never | undefined;
-  path: GetProviderConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type GetProviderConfigurationResponses = {
-  '200': GetProviderConfigurationStatus200;
-  '400': GetProviderConfigurationStatus400;
-  '403': GetProviderConfigurationStatus403;
-  '404': GetProviderConfigurationStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type GetProviderConfigurationResponse = GetProviderConfigurationStatus200
-
-export type GetDomainSettingsPath = {
-  /**
-   * @description Domain name.
-   */
-  domain: string;
-}
-
-export type GetDomainSettingsStatus200 = {
-  [key: string]: unknown;
-}
-
-export type GetDomainSettingsStatus404 = DomainConnectHttpError
-
-export type GetDomainSettingsStatus500 = DomainConnectHttpError
-
-export type GetDomainSettingsOptions = {
-  body?: never | undefined;
-  path: GetDomainSettingsPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type GetDomainSettingsResponses = {
-  '200': GetDomainSettingsStatus200;
-  '404': GetDomainSettingsStatus404;
-  '500': GetDomainSettingsStatus500;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type GetDomainSettingsResponse = GetDomainSettingsStatus200
-
 export type ApiVersioningReleaseCalendarStatus200 = ApiVersioningApiResponseCommon & {
   /**
    * @description Released versions in ascending date order, followed by one `rolling` entry dated at the newest release.
@@ -274710,6 +274694,9 @@ export type CallsAppsListStatus200 = CallsAppResponseCollection
 
 export type CallsAppsListStatus400 = CallsApiResponseCommonFailure
 
+/**
+ * @deprecated
+ */
 export type CallsAppsListOptions = {
   body?: never | undefined;
   path: CallsAppsListPath;
@@ -274742,6 +274729,9 @@ export type CallsAppsCreateANewAppStatus400 = CallsApiResponseCommonFailure
 
 export type CallsAppsCreateANewAppBody = CallsAppEditableFields
 
+/**
+ * @deprecated
+ */
 export type CallsAppsCreateANewAppOptions = {
   body: CallsAppsCreateANewAppBody;
   path: CallsAppsCreateANewAppPath;
@@ -274779,6 +274769,9 @@ export type CallsAppsDeleteAppStatus200 = CallsAppResponseSingle
 
 export type CallsAppsDeleteAppStatus400 = unknown
 
+/**
+ * @deprecated
+ */
 export type CallsAppsDeleteAppOptions = {
   body?: never | undefined;
   path: CallsAppsDeleteAppPath;
@@ -274816,6 +274809,9 @@ export type CallsAppsRetrieveAppDetailsStatus200 = CallsAppResponseSingle
 
 export type CallsAppsRetrieveAppDetailsStatus400 = CallsApiResponseCommonFailure
 
+/**
+ * @deprecated
+ */
 export type CallsAppsRetrieveAppDetailsOptions = {
   body?: never | undefined;
   path: CallsAppsRetrieveAppDetailsPath;
@@ -274855,6 +274851,9 @@ export type CallsAppsUpdateAppDetailsStatus400 = CallsApiResponseCommonFailure
 
 export type CallsAppsUpdateAppDetailsBody = CallsAppEditableFields
 
+/**
+ * @deprecated
+ */
 export type CallsAppsUpdateAppDetailsOptions = {
   body: CallsAppsUpdateAppDetailsBody;
   path: CallsAppsUpdateAppDetailsPath;
@@ -274885,6 +274884,9 @@ export type CallsTurnKeyListStatus200 = CallsTurnKeyCollection
 
 export type CallsTurnKeyListStatus400 = CallsApiResponseCommonFailure
 
+/**
+ * @deprecated
+ */
 export type CallsTurnKeyListOptions = {
   body?: never | undefined;
   path: CallsTurnKeyListPath;
@@ -274917,6 +274919,9 @@ export type CallsTurnKeyCreateStatus400 = CallsApiResponseCommonFailure
 
 export type CallsTurnKeyCreateBody = CallsTurnKeyEditableFields
 
+/**
+ * @deprecated
+ */
 export type CallsTurnKeyCreateOptions = {
   body: CallsTurnKeyCreateBody;
   path: CallsTurnKeyCreatePath;
@@ -274954,6 +274959,9 @@ export type CallsDeleteTurnKeyStatus200 = CallsTurnKeyResponseSingle
 
 export type CallsDeleteTurnKeyStatus400 = unknown
 
+/**
+ * @deprecated
+ */
 export type CallsDeleteTurnKeyOptions = {
   body?: never | undefined;
   path: CallsDeleteTurnKeyPath;
@@ -274991,6 +274999,9 @@ export type CallsRetrieveTurnKeyDetailsStatus200 = CallsTurnKeyResponseSingle
 
 export type CallsRetrieveTurnKeyDetailsStatus400 = CallsApiResponseCommonFailure
 
+/**
+ * @deprecated
+ */
 export type CallsRetrieveTurnKeyDetailsOptions = {
   body?: never | undefined;
   path: CallsRetrieveTurnKeyDetailsPath;
@@ -275030,6 +275041,9 @@ export type CallsUpdateTurnKeyStatus400 = CallsApiResponseCommonFailure
 
 export type CallsUpdateTurnKeyBody = CallsTurnKeyEditableFields
 
+/**
+ * @deprecated
+ */
 export type CallsUpdateTurnKeyOptions = {
   body: CallsUpdateTurnKeyBody;
   path: CallsUpdateTurnKeyPath;
@@ -278105,6 +278119,13 @@ export type PostEventCreateBody = {
    */
   category: string;
   /**
+   * @description Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.
+   * @example {"attack_steps":["discovery","mapping"],"user_agents":["Mozilla/5.0 (compatible; ExampleScanner/1.0)"]}
+   */
+  datasetAttributes?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
    * @example durableObjectName
    */
   datasetId?: string | undefined;
@@ -278302,6 +278323,13 @@ export type PostEventCreateBulkBody = {
      * @example Domain Resolution
      */
     category: string;
+    /**
+     * @description Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.
+     * @example {"attack_steps":["discovery","mapping"],"user_agents":["Mozilla/5.0 (compatible; ExampleScanner/1.0)"]}
+     */
+    datasetAttributes?: {
+      [key: string]: unknown;
+    } | undefined;
     /**
      * @example durableObjectName
      */
@@ -279909,6 +279937,9 @@ export type PostIndicatorCreateBulkBody = {
    * @description Global flag to automatically create indicator types if they don't exist. Individual indicators can override this with their own autoCreateType flag. When false, a non-analytics dataset still accepts pre-approved types (the same list event create accepts, such as BITCOIN or ERC-20) and registers them on first use. Analytics datasets do not check registered types.
    */
   autoCreateType?: boolean | undefined;
+  /**
+   * @description Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.
+   */
   indicators: {
     /**
      * @description If true, automatically create the indicator type if it doesn't exist. If false (default), reject an indicator type the dataset has not registered, unless the type is pre-approved (the same list event create accepts, such as BITCOIN or ERC-20), in which case it is registered on first use. Direct create applies this check to analytics datasets too. Bulk create skips it for analytics datasets.
@@ -332687,16 +332718,33 @@ export type FlagshipGetDefinitionsPath = {
   appId: string;
 }
 
+export type FlagshipGetDefinitionsQuery = {
+  /**
+   * @description Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.
+   * @pattern ^[0-9a-f]{64}$
+   */
+  flagConfigEtag?: string | undefined;
+}
+
 export type FlagshipGetDefinitionsHeaders = {
   /**
    * @description Previously returned ETag, or `*`.
    */
   'If-None-Match'?: string | undefined;
+  /**
+   * @description Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.
+   */
+  'Flagship-Event-Stream'?: 'sse' | undefined;
 }
 
 export type FlagshipGetDefinitionsStatus200 = FlagshipFlagDefinitions
 
 export type FlagshipGetDefinitionsStatus304 = unknown
+
+export type FlagshipGetDefinitionsStatus400 = {
+  error: string;
+  success: false;
+}
 
 export type FlagshipGetDefinitionsStatus401 = {
   error: string;
@@ -332735,13 +332783,14 @@ export type FlagshipGetDefinitionsStatus304Headers = FlagshipGetDefinitionsStatu
 export type FlagshipGetDefinitionsOptions = {
   body?: never | undefined;
   path: FlagshipGetDefinitionsPath;
-  query?: never | undefined;
+  query?: FlagshipGetDefinitionsQuery | undefined;
   headers?: FlagshipGetDefinitionsHeaders | undefined;
 }
 
 export type FlagshipGetDefinitionsResponses = {
   '200': FlagshipGetDefinitionsStatus200;
   '304': FlagshipGetDefinitionsStatus304;
+  '400': FlagshipGetDefinitionsStatus400;
   '401': FlagshipGetDefinitionsStatus401;
   '403': FlagshipGetDefinitionsStatus403;
   '404': FlagshipGetDefinitionsStatus404;
@@ -333018,6 +333067,10 @@ export type FlagshipCreateFlagBody = {
     [key: string]: boolean | string | number;
   } | null) | undefined;
   /**
+   * @description When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).
+   */
+  public?: boolean | undefined;
+  /**
    * @description Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
    */
   rules: FlagshipRule[];
@@ -333235,6 +333288,10 @@ export type FlagshipPatchFlagBody = {
   metadata?: ({
     [key: string]: boolean | string | number;
   } | null) | undefined;
+  /**
+   * @description When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).
+   */
+  public?: boolean | undefined;
 }
 
 export type FlagshipPatchFlagOptions = {
@@ -333334,6 +333391,10 @@ export type FlagshipUpdateFlagBody = {
   metadata?: ({
     [key: string]: boolean | string | number;
   } | null) | undefined;
+  /**
+   * @description When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).
+   */
+  public?: boolean | undefined;
   /**
    * @description Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
    */
@@ -333458,11 +333519,23 @@ export type FlagshipOfrepEvaluateFlagsPath = {
   appId: string;
 }
 
+export type FlagshipOfrepEvaluateFlagsQuery = {
+  /**
+   * @description Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.
+   * @pattern ^[0-9a-f]{64}$
+   */
+  flagConfigEtag?: string | undefined;
+}
+
 export type FlagshipOfrepEvaluateFlagsHeaders = {
   /**
    * @description Previously returned ETag, or `*`.
    */
   'If-None-Match'?: string | undefined;
+  /**
+   * @description Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.
+   */
+  'Flagship-Event-Stream'?: 'sse' | undefined;
 }
 
 export type FlagshipOfrepEvaluateFlagsStatus200 = FlagshipOfrepBulkEvaluationResponse
@@ -333483,6 +333556,8 @@ export type FlagshipOfrepEvaluateFlagsStatus403 = {
 
 export type FlagshipOfrepEvaluateFlagsStatus404 = FlagshipOfrepEvaluationFailure
 
+export type FlagshipOfrepEvaluateFlagsStatus413 = FlagshipOfrepEvaluationFailure
+
 export type FlagshipOfrepEvaluateFlagsStatus500 = FlagshipOfrepEvaluationFailure
 
 export type FlagshipOfrepEvaluateFlagsStatus503 = FlagshipOfrepEvaluationFailure
@@ -333501,7 +333576,7 @@ export type FlagshipOfrepEvaluateFlagsBody = FlagshipOfrepEvaluationRequest
 export type FlagshipOfrepEvaluateFlagsOptions = {
   body: FlagshipOfrepEvaluateFlagsBody;
   path: FlagshipOfrepEvaluateFlagsPath;
-  query?: never | undefined;
+  query?: FlagshipOfrepEvaluateFlagsQuery | undefined;
   headers?: FlagshipOfrepEvaluateFlagsHeaders | undefined;
 }
 
@@ -333512,6 +333587,7 @@ export type FlagshipOfrepEvaluateFlagsResponses = {
   '401': FlagshipOfrepEvaluateFlagsStatus401;
   '403': FlagshipOfrepEvaluateFlagsStatus403;
   '404': FlagshipOfrepEvaluateFlagsStatus404;
+  '413': FlagshipOfrepEvaluateFlagsStatus413;
   '500': FlagshipOfrepEvaluateFlagsStatus500;
   '503': FlagshipOfrepEvaluateFlagsStatus503;
 }
@@ -333552,6 +333628,8 @@ export type FlagshipOfrepEvaluateFlagStatus403 = {
 
 export type FlagshipOfrepEvaluateFlagStatus404 = FlagshipOfrepEvaluationFailure
 
+export type FlagshipOfrepEvaluateFlagStatus413 = FlagshipOfrepEvaluationFailure
+
 export type FlagshipOfrepEvaluateFlagStatus500 = FlagshipOfrepEvaluationFailure
 
 export type FlagshipOfrepEvaluateFlagStatus503 = FlagshipOfrepEvaluationFailure
@@ -333571,6 +333649,7 @@ export type FlagshipOfrepEvaluateFlagResponses = {
   '401': FlagshipOfrepEvaluateFlagStatus401;
   '403': FlagshipOfrepEvaluateFlagStatus403;
   '404': FlagshipOfrepEvaluateFlagStatus404;
+  '413': FlagshipOfrepEvaluateFlagStatus413;
   '500': FlagshipOfrepEvaluateFlagStatus500;
   '503': FlagshipOfrepEvaluateFlagStatus503;
 }
@@ -368047,6 +368126,356 @@ export type ReplaceWebhookResponses = {
  * @description Union of all possible responses
  */
 export type ReplaceWebhookResponse = ReplaceWebhookStatus200
+
+export type RealtimeSfuAppsListPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeSfuAppsListStatus200 = CallsAppResponseCollection
+
+export type RealtimeSfuAppsListStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsListOptions = {
+  body?: never | undefined;
+  path: RealtimeSfuAppsListPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsListResponses = {
+  '200': RealtimeSfuAppsListStatus200;
+  '400': RealtimeSfuAppsListStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsListResponse = RealtimeSfuAppsListStatus200
+
+export type RealtimeSfuAppsCreatePath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeSfuAppsCreateStatus201 = CallsAppResponseSingleWithSecret
+
+export type RealtimeSfuAppsCreateStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsCreateBody = CallsAppEditableFields
+
+export type RealtimeSfuAppsCreateOptions = {
+  body: RealtimeSfuAppsCreateBody;
+  path: RealtimeSfuAppsCreatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsCreateResponses = {
+  '201': RealtimeSfuAppsCreateStatus201;
+  '400': RealtimeSfuAppsCreateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsCreateResponse = RealtimeSfuAppsCreateStatus201
+
+export type RealtimeSfuAppsDeletePath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  appId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeSfuAppsDeleteStatus200 = CallsAppResponseSingle
+
+export type RealtimeSfuAppsDeleteStatus400 = unknown
+
+export type RealtimeSfuAppsDeleteOptions = {
+  body?: never | undefined;
+  path: RealtimeSfuAppsDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsDeleteResponses = {
+  '200': RealtimeSfuAppsDeleteStatus200;
+  '400': RealtimeSfuAppsDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsDeleteResponse = RealtimeSfuAppsDeleteStatus200
+
+export type RealtimeSfuAppsGetPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  appId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeSfuAppsGetStatus200 = CallsAppResponseSingle
+
+export type RealtimeSfuAppsGetStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsGetOptions = {
+  body?: never | undefined;
+  path: RealtimeSfuAppsGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsGetResponses = {
+  '200': RealtimeSfuAppsGetStatus200;
+  '400': RealtimeSfuAppsGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsGetResponse = RealtimeSfuAppsGetStatus200
+
+export type RealtimeSfuAppsUpdatePath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  appId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeSfuAppsUpdateStatus200 = CallsAppResponseSingle
+
+export type RealtimeSfuAppsUpdateStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsUpdateBody = CallsAppEditableFields
+
+export type RealtimeSfuAppsUpdateOptions = {
+  body: RealtimeSfuAppsUpdateBody;
+  path: RealtimeSfuAppsUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsUpdateResponses = {
+  '200': RealtimeSfuAppsUpdateStatus200;
+  '400': RealtimeSfuAppsUpdateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsUpdateResponse = RealtimeSfuAppsUpdateStatus200
+
+export type RealtimeTurnKeysListPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeTurnKeysListStatus200 = CallsTurnKeyCollection
+
+export type RealtimeTurnKeysListStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeTurnKeysListOptions = {
+  body?: never | undefined;
+  path: RealtimeTurnKeysListPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeTurnKeysListResponses = {
+  '200': RealtimeTurnKeysListStatus200;
+  '400': RealtimeTurnKeysListStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeTurnKeysListResponse = RealtimeTurnKeysListStatus200
+
+export type RealtimeTurnKeysCreatePath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeTurnKeysCreateStatus201 = CallsTurnKeySingleWithSecret
+
+export type RealtimeTurnKeysCreateStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeTurnKeysCreateBody = CallsTurnKeyEditableFields
+
+export type RealtimeTurnKeysCreateOptions = {
+  body: RealtimeTurnKeysCreateBody;
+  path: RealtimeTurnKeysCreatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeTurnKeysCreateResponses = {
+  '201': RealtimeTurnKeysCreateStatus201;
+  '400': RealtimeTurnKeysCreateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeTurnKeysCreateResponse = RealtimeTurnKeysCreateStatus201
+
+export type RealtimeTurnKeysDeletePath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  keyId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeTurnKeysDeleteStatus200 = CallsTurnKeyResponseSingle
+
+export type RealtimeTurnKeysDeleteStatus400 = unknown
+
+export type RealtimeTurnKeysDeleteOptions = {
+  body?: never | undefined;
+  path: RealtimeTurnKeysDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeTurnKeysDeleteResponses = {
+  '200': RealtimeTurnKeysDeleteStatus200;
+  '400': RealtimeTurnKeysDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeTurnKeysDeleteResponse = RealtimeTurnKeysDeleteStatus200
+
+export type RealtimeTurnKeysGetPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  keyId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeTurnKeysGetStatus200 = CallsTurnKeyResponseSingle
+
+export type RealtimeTurnKeysGetStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeTurnKeysGetOptions = {
+  body?: never | undefined;
+  path: RealtimeTurnKeysGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeTurnKeysGetResponses = {
+  '200': RealtimeTurnKeysGetStatus200;
+  '400': RealtimeTurnKeysGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeTurnKeysGetResponse = RealtimeTurnKeysGetStatus200
+
+export type RealtimeTurnKeysUpdatePath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  keyId: CallsIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+}
+
+export type RealtimeTurnKeysUpdateStatus200 = CallsTurnKeyResponseSingle
+
+export type RealtimeTurnKeysUpdateStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeTurnKeysUpdateBody = CallsTurnKeyEditableFields
+
+export type RealtimeTurnKeysUpdateOptions = {
+  body: RealtimeTurnKeysUpdateBody;
+  path: RealtimeTurnKeysUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeTurnKeysUpdateResponses = {
+  '200': RealtimeTurnKeysUpdateStatus200;
+  '400': RealtimeTurnKeysUpdateStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeTurnKeysUpdateResponse = RealtimeTurnKeysUpdateStatus200
 
 export type AccountBillingGetReceiptPdfPath = {
   /**
@@ -420453,7 +420882,7 @@ export type AiSecurityCustomTopicsGetPath = {
 
 export type AiSecurityCustomTopicsGetStatus200 = WadPublicResponseCustomTopics
 
-export type AiSecurityCustomTopicsGetStatus400 = WadPublicResponseCustomTopics & WadPublicApiResponseCommonFailure3
+export type AiSecurityCustomTopicsGetStatus400 = WadPublicApiResponseCommonFailure3
 
 export type AiSecurityCustomTopicsGetOptions = {
   body?: never | undefined;
@@ -420483,7 +420912,7 @@ export type AiSecurityCustomTopicsPutPath = {
 
 export type AiSecurityCustomTopicsPutStatus200 = WadPublicResponseCustomTopics
 
-export type AiSecurityCustomTopicsPutStatus400 = WadPublicResponseCustomTopics & WadPublicApiResponseCommonFailure3
+export type AiSecurityCustomTopicsPutStatus400 = WadPublicApiResponseCommonFailure3
 
 export type AiSecurityCustomTopicsPutBody = WadPublicCustomTopics
 
@@ -420515,7 +420944,7 @@ export type AiSecuritySettingsGetPath = {
 
 export type AiSecuritySettingsGetStatus200 = WadPublicResponseSettings
 
-export type AiSecuritySettingsGetStatus400 = WadPublicResponseSettings & WadPublicApiResponseCommonFailure3
+export type AiSecuritySettingsGetStatus400 = WadPublicApiResponseCommonFailure3
 
 export type AiSecuritySettingsGetOptions = {
   body?: never | undefined;
@@ -420545,7 +420974,7 @@ export type AiSecuritySettingsPutPath = {
 
 export type AiSecuritySettingsPutStatus200 = WadPublicResponseSettings
 
-export type AiSecuritySettingsPutStatus400 = WadPublicResponseSettings & WadPublicApiResponseCommonFailure3
+export type AiSecuritySettingsPutStatus400 = WadPublicApiResponseCommonFailure3
 
 /**
  * @description AI Security for Apps enablement status for a zone.
@@ -420829,7 +421258,7 @@ export type ApiShieldApiDiscoveryRetrieveDiscoveredOperationsOnAZoneAsOpenapiPat
 
 export type ApiShieldApiDiscoveryRetrieveDiscoveredOperationsOnAZoneAsOpenapiStatus200 = ApiShieldSchemaResponseDiscovery
 
-export type ApiShieldApiDiscoveryRetrieveDiscoveredOperationsOnAZoneAsOpenapiStatus400 = ApiShieldSchemaResponseDiscovery & ApiShieldApiResponseCommonFailure
+export type ApiShieldApiDiscoveryRetrieveDiscoveredOperationsOnAZoneAsOpenapiStatus400 = ApiShieldApiResponseCommonFailure
 
 export type ApiShieldApiDiscoveryRetrieveDiscoveredOperationsOnAZoneAsOpenapiOptions = {
   body?: never | undefined;
@@ -424190,7 +424619,7 @@ export type WafContentScanningListCustomScanExpressionsPath = {
 
 export type WafContentScanningListCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningListCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
+export type WafContentScanningListCustomScanExpressionsStatus400 = WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningListCustomScanExpressionsOptions = {
   body?: never | undefined;
@@ -424220,7 +424649,7 @@ export type WafContentScanningAddCustomScanExpressionsPath = {
 
 export type WafContentScanningAddCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningAddCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
+export type WafContentScanningAddCustomScanExpressionsStatus400 = WadPublicApiResponseCommonFailure2
 
 /**
  * @description Array of Content Scanning custom expressions to create.
@@ -424266,7 +424695,7 @@ export type WafContentScanningDeleteCustomScanExpressionsPath = {
 
 export type WafContentScanningDeleteCustomScanExpressionsStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningDeleteCustomScanExpressionsStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
+export type WafContentScanningDeleteCustomScanExpressionsStatus400 = WadPublicApiResponseCommonFailure2
 
 export type WafContentScanningDeleteCustomScanExpressionsOptions = {
   body?: never | undefined;
@@ -424301,7 +424730,7 @@ export type WafContentScanningUpdateCustomScanExpressionPath = {
 
 export type WafContentScanningUpdateCustomScanExpressionStatus200 = WadPublicResponseCustomScanCollection
 
-export type WafContentScanningUpdateCustomScanExpressionStatus400 = WadPublicResponseCustomScanCollection & WadPublicApiResponseCommonFailure2
+export type WafContentScanningUpdateCustomScanExpressionStatus400 = WadPublicApiResponseCommonFailure2
 
 /**
  * @description Content Scanning custom expression to update.
@@ -432987,7 +433416,7 @@ export type WafProductApiLeakedCredentialsGetStatusPath = {
 
 export type WafProductApiLeakedCredentialsGetStatusStatus200 = WadPublicResponseStatus
 
-export type WafProductApiLeakedCredentialsGetStatusStatus400 = WadPublicResponseStatus & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsGetStatusStatus400 = WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsGetStatusOptions = {
   body?: never | undefined;
@@ -433017,7 +433446,7 @@ export type WafProductApiLeakedCredentialsSetStatusPath = {
 
 export type WafProductApiLeakedCredentialsSetStatusStatus200 = WadPublicResponseStatus
 
-export type WafProductApiLeakedCredentialsSetStatusStatus400 = WadPublicResponseStatus & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsSetStatusStatus400 = WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines the overall status for Leaked Credential Checks.
@@ -433052,7 +433481,7 @@ export type WafProductApiLeakedCredentialsListDetectionsPath = {
 
 export type WafProductApiLeakedCredentialsListDetectionsStatus200 = WadPublicResponseCustomDetectionCollection
 
-export type WafProductApiLeakedCredentialsListDetectionsStatus400 = WadPublicResponseCustomDetectionCollection & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsListDetectionsStatus400 = WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsListDetectionsOptions = {
   body?: never | undefined;
@@ -433082,7 +433511,7 @@ export type WafProductApiLeakedCredentialsCreateDetectionPath = {
 
 export type WafProductApiLeakedCredentialsCreateDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsCreateDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsCreateDetectionStatus400 = WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
@@ -433157,7 +433586,7 @@ export type WafProductApiLeakedCredentialsGetDetectionPath = {
 
 export type WafProductApiLeakedCredentialsGetDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsGetDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsGetDetectionStatus400 = WadPublicApiResponseCommonFailure
 
 export type WafProductApiLeakedCredentialsGetDetectionOptions = {
   body?: never | undefined;
@@ -433192,7 +433621,7 @@ export type WafProductApiLeakedCredentialsUpdateDetectionPath = {
 
 export type WafProductApiLeakedCredentialsUpdateDetectionStatus200 = WadPublicResponseCustomDetection
 
-export type WafProductApiLeakedCredentialsUpdateDetectionStatus400 = WadPublicResponseCustomDetection & WadPublicApiResponseCommonFailure
+export type WafProductApiLeakedCredentialsUpdateDetectionStatus400 = WadPublicApiResponseCommonFailure
 
 /**
  * @description Defines a custom set of username/password expressions to match Leaked Credential Checks on.
