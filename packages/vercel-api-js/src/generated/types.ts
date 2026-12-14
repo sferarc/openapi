@@ -942,6 +942,89 @@ export type PrivateLinkEndpoint = {
 	vpcEndpointId?: string | undefined;
 };
 
+export const privateLinkNetworkEndpointStatusEnum = {
+	available: "available",
+	creating: "creating",
+	deleting: "deleting",
+	failed: "failed",
+	"pending-acceptance": "pending-acceptance",
+	provisioning: "provisioning",
+	rejected: "rejected",
+} as const;
+
+export type PrivateLinkNetworkEndpointStatusEnumKey =
+	(typeof privateLinkNetworkEndpointStatusEnum)[keyof typeof privateLinkNetworkEndpointStatusEnum];
+
+/**
+ * @description A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.
+ */
+export type PrivateLinkNetworkEndpoint = {
+	/**
+	 * @description The DNS names AWS assigned to the endpoint, such as its regional and zonal names.
+	 * @example ["vpce-0123456789abcdef0-a1b2c3d4.vpce-svc-0123456789abcdef0.us-east-1.vpce.amazonaws.com"]
+	 */
+	awsDnsEntries?: string[] | undefined;
+	/**
+	 * @description The AWS VPC endpoint service the endpoint connects to.
+	 * @example com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0
+	 */
+	awsServiceName: string;
+	/**
+	 * @description Timestamp in milliseconds since the UNIX epoch for when the endpoint was created.
+	 * @example 1610963878358
+	 */
+	createdAt: number;
+	/**
+	 * @description The unique identifier of the PrivateLink endpoint.
+	 * @example plne_a1b2c3d4e5f6g7h8
+	 */
+	endpointId: string;
+	/**
+	 * @description The name of the PrivateLink endpoint, shown in the Vercel dashboard.
+	 * @example payments-db
+	 */
+	name: string;
+	/**
+	 * @description The identifier of the Secure Compute network the endpoint belongs to.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+	/**
+	 * @description The private DNS names of the endpoint service while private DNS is enabled. Absent or empty when it is disabled. AWS starts resolving them once the endpoint is `available`.
+	 * @example ["payments.internal.example.com"]
+	 */
+	privateDnsNames?: string[] | undefined;
+	/**
+	 * @description The current state of the endpoint. - `creating`: the endpoint is being created. - `pending-acceptance`: waiting for the endpoint service owner to accept the connection. - `provisioning`: the connection was accepted and AWS is finishing setup. - `available`: the endpoint is fully provisioned and ready to use. - `rejected`: the endpoint service owner rejected the connection. - `failed`: the endpoint could not be provisioned. - `deleting`: the endpoint is being deleted.
+	 * @example available
+	 */
+	status: PrivateLinkNetworkEndpointStatusEnumKey;
+	/**
+	 * @description A human-readable explanation of why the endpoint could not be provisioned. Only set when `status` is `failed`.
+	 */
+	statusMessage?: string | undefined;
+	/**
+	 * @description The identifier of the team that owns the PrivateLink endpoint.
+	 * @example team_a1b2c3d4e5f6g7h8
+	 */
+	teamId: string;
+	/**
+	 * @description Timestamp in milliseconds since the UNIX epoch for when the endpoint was last updated.
+	 * @example 1610963878358
+	 */
+	updatedAt: number;
+	/**
+	 * @description The Vercel region of the Secure Compute network.
+	 * @example iad1
+	 */
+	vercelRegion: string;
+	/**
+	 * @description The identifier of the underlying AWS VPC endpoint. Absent until AWS has created the endpoint.
+	 * @example vpce-0123456789abcdef0
+	 */
+	vpcEndpointId?: string | undefined;
+};
+
 /**
  * @description Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/{connector}/trigger-destinations`. Computed routing environments are stored internally, not returned here.
  */
@@ -9117,6 +9200,7 @@ export const userEventTypeEnum = {
 	"v0-shared-pool-credit-limit-default-updated": "v0-shared-pool-credit-limit-default-updated",
 	"v0-shared-pool-credit-limit-updated": "v0-shared-pool-credit-limit-updated",
 	"vcr-image-deleted": "vcr-image-deleted",
+	"vcr-image-pulled": "vcr-image-pulled",
 	"vcr-image-pushed": "vcr-image-pushed",
 	"vcr-repository-created": "vcr-repository-created",
 	"vcr-repository-deleted": "vcr-repository-deleted",
@@ -16115,6 +16199,16 @@ export type UserEvent = {
 						repositoryName: string;
 				  }
 				| {
+						digest: string;
+						projectId?: string | undefined;
+						projectName: string;
+						pullingTeamId: string;
+						reference: string;
+						repositoryName: string;
+						repositoryOwnerTeamId: string;
+						repositoryProjectId?: string | undefined;
+				  }
+				| {
 						projectId: string;
 						projectName: string;
 						reference: string;
@@ -18016,6 +18110,7 @@ export const listEventTypeNameEnum = {
 	"v0-shared-pool-credit-limit-default-updated": "v0-shared-pool-credit-limit-default-updated",
 	"v0-shared-pool-credit-limit-updated": "v0-shared-pool-credit-limit-updated",
 	"vcr-image-deleted": "vcr-image-deleted",
+	"vcr-image-pulled": "vcr-image-pulled",
 	"vcr-image-pushed": "vcr-image-pushed",
 	"vcr-repository-created": "vcr-repository-created",
 	"vcr-repository-deleted": "vcr-repository-deleted",
@@ -18933,6 +19028,7 @@ export const listEventTypeReplacedByEnum = {
 	"v0-shared-pool-credit-limit-default-updated": "v0-shared-pool-credit-limit-default-updated",
 	"v0-shared-pool-credit-limit-updated": "v0-shared-pool-credit-limit-updated",
 	"vcr-image-deleted": "vcr-image-deleted",
+	"vcr-image-pulled": "vcr-image-pulled",
 	"vcr-image-pushed": "vcr-image-pushed",
 	"vcr-repository-created": "vcr-repository-created",
 	"vcr-repository-deleted": "vcr-repository-deleted",
@@ -34473,6 +34569,367 @@ export type UpdatePrivateLinkEndpointResponses = {
  * @description Union of all possible responses
  */
 export type UpdatePrivateLinkEndpointResponse = UpdatePrivateLinkEndpointStatus200;
+
+export type CreatePrivateLinkNetworkEndpointPath = {
+	/**
+	 * @description The unique identifier of the Secure Compute network.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+};
+
+export type CreatePrivateLinkNetworkEndpointQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.
+ */
+export type CreatePrivateLinkNetworkEndpointStatus201 = PrivateLinkNetworkEndpoint;
+
+export type CreatePrivateLinkNetworkEndpointStatus400 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus401 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus402 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus403 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus404 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus409 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus410 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus500 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointStatus503 = unknown;
+
+export type CreatePrivateLinkNetworkEndpointBody =
+	| {
+			/**
+			 * @description The name of the PrivateLink endpoint, used as its label in the Vercel dashboard.
+			 * @maxLength 255
+			 * @example payments-db
+			 */
+			name: string;
+			/**
+			 * @description The name of the AWS VPC endpoint service to connect to. When its AWS region differs from the network region, the service must allow cross-region access.
+			 * @example com.amazonaws.vpce.us-east-1.vpce-svc-0123456789abcdef0
+			 */
+			awsServiceName: string;
+			/**
+			 * @description Whether to resolve the endpoint service through its private DNS names once the endpoint is available. Defaults to `false`.
+			 * @example false
+			 */
+			enablePrivateDns?: boolean | undefined;
+	  }
+	| undefined;
+
+export type CreatePrivateLinkNetworkEndpointOptions = {
+	body?: CreatePrivateLinkNetworkEndpointBody | undefined;
+	path: CreatePrivateLinkNetworkEndpointPath;
+	query?: CreatePrivateLinkNetworkEndpointQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type CreatePrivateLinkNetworkEndpointResponses = {
+	"201": CreatePrivateLinkNetworkEndpointStatus201;
+	"400": CreatePrivateLinkNetworkEndpointStatus400;
+	"401": CreatePrivateLinkNetworkEndpointStatus401;
+	"402": CreatePrivateLinkNetworkEndpointStatus402;
+	"403": CreatePrivateLinkNetworkEndpointStatus403;
+	"404": CreatePrivateLinkNetworkEndpointStatus404;
+	"409": CreatePrivateLinkNetworkEndpointStatus409;
+	"410": CreatePrivateLinkNetworkEndpointStatus410;
+	"500": CreatePrivateLinkNetworkEndpointStatus500;
+	"503": CreatePrivateLinkNetworkEndpointStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreatePrivateLinkNetworkEndpointResponse = CreatePrivateLinkNetworkEndpointStatus201;
+
+export type ListPrivateLinkNetworkEndpointsPath = {
+	/**
+	 * @description The unique identifier of the Secure Compute network.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+};
+
+export type ListPrivateLinkNetworkEndpointsQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListPrivateLinkNetworkEndpointsStatus200 = PrivateLinkNetworkEndpoint[];
+
+export type ListPrivateLinkNetworkEndpointsStatus400 = unknown;
+
+export type ListPrivateLinkNetworkEndpointsStatus401 = unknown;
+
+export type ListPrivateLinkNetworkEndpointsStatus403 = unknown;
+
+export type ListPrivateLinkNetworkEndpointsStatus404 = unknown;
+
+export type ListPrivateLinkNetworkEndpointsStatus410 = unknown;
+
+export type ListPrivateLinkNetworkEndpointsOptions = {
+	body?: never | undefined;
+	path: ListPrivateLinkNetworkEndpointsPath;
+	query?: ListPrivateLinkNetworkEndpointsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListPrivateLinkNetworkEndpointsResponses = {
+	"200": ListPrivateLinkNetworkEndpointsStatus200;
+	"400": ListPrivateLinkNetworkEndpointsStatus400;
+	"401": ListPrivateLinkNetworkEndpointsStatus401;
+	"403": ListPrivateLinkNetworkEndpointsStatus403;
+	"404": ListPrivateLinkNetworkEndpointsStatus404;
+	"410": ListPrivateLinkNetworkEndpointsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListPrivateLinkNetworkEndpointsResponse = ListPrivateLinkNetworkEndpointsStatus200;
+
+export type ReadPrivateLinkNetworkEndpointPath = {
+	/**
+	 * @description The unique identifier of the Secure Compute network.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+	/**
+	 * @description The unique identifier of the PrivateLink endpoint.
+	 * @example plne_a1b2c3d4e5f6g7h8
+	 */
+	endpointId: string;
+};
+
+export type ReadPrivateLinkNetworkEndpointQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.
+ */
+export type ReadPrivateLinkNetworkEndpointStatus200 = PrivateLinkNetworkEndpoint;
+
+export type ReadPrivateLinkNetworkEndpointStatus400 = unknown;
+
+export type ReadPrivateLinkNetworkEndpointStatus401 = unknown;
+
+export type ReadPrivateLinkNetworkEndpointStatus403 = unknown;
+
+export type ReadPrivateLinkNetworkEndpointStatus404 = unknown;
+
+export type ReadPrivateLinkNetworkEndpointStatus410 = unknown;
+
+export type ReadPrivateLinkNetworkEndpointOptions = {
+	body?: never | undefined;
+	path: ReadPrivateLinkNetworkEndpointPath;
+	query?: ReadPrivateLinkNetworkEndpointQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ReadPrivateLinkNetworkEndpointResponses = {
+	"200": ReadPrivateLinkNetworkEndpointStatus200;
+	"400": ReadPrivateLinkNetworkEndpointStatus400;
+	"401": ReadPrivateLinkNetworkEndpointStatus401;
+	"403": ReadPrivateLinkNetworkEndpointStatus403;
+	"404": ReadPrivateLinkNetworkEndpointStatus404;
+	"410": ReadPrivateLinkNetworkEndpointStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ReadPrivateLinkNetworkEndpointResponse = ReadPrivateLinkNetworkEndpointStatus200;
+
+export type UpdatePrivateLinkNetworkEndpointPath = {
+	/**
+	 * @description The unique identifier of the Secure Compute network.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+	/**
+	 * @description The unique identifier of the PrivateLink endpoint.
+	 * @example plne_a1b2c3d4e5f6g7h8
+	 */
+	endpointId: string;
+};
+
+export type UpdatePrivateLinkNetworkEndpointQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+/**
+ * @description A PrivateLink endpoint on a dedicated Secure Compute network. It is shared by every project linked to the network.
+ */
+export type UpdatePrivateLinkNetworkEndpointStatus200 = PrivateLinkNetworkEndpoint;
+
+export type UpdatePrivateLinkNetworkEndpointStatus400 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus401 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus403 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus404 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus409 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus410 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus500 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointStatus503 = unknown;
+
+export type UpdatePrivateLinkNetworkEndpointBody =
+	| {
+			/**
+			 * @description A new name for the PrivateLink endpoint. When omitted, the current name is kept.
+			 * @maxLength 255
+			 * @example payments-db
+			 */
+			name?: string | undefined;
+			/**
+			 * @description When `true`, resolves the endpoint service through its private DNS names. When `false`, disables them. Only allowed while the endpoint is `available`. At least one of `name` or `enablePrivateDns` must be provided.
+			 * @example false
+			 */
+			enablePrivateDns?: boolean | undefined;
+	  }
+	| undefined;
+
+export type UpdatePrivateLinkNetworkEndpointOptions = {
+	body?: UpdatePrivateLinkNetworkEndpointBody | undefined;
+	path: UpdatePrivateLinkNetworkEndpointPath;
+	query?: UpdatePrivateLinkNetworkEndpointQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type UpdatePrivateLinkNetworkEndpointResponses = {
+	"200": UpdatePrivateLinkNetworkEndpointStatus200;
+	"400": UpdatePrivateLinkNetworkEndpointStatus400;
+	"401": UpdatePrivateLinkNetworkEndpointStatus401;
+	"403": UpdatePrivateLinkNetworkEndpointStatus403;
+	"404": UpdatePrivateLinkNetworkEndpointStatus404;
+	"409": UpdatePrivateLinkNetworkEndpointStatus409;
+	"410": UpdatePrivateLinkNetworkEndpointStatus410;
+	"500": UpdatePrivateLinkNetworkEndpointStatus500;
+	"503": UpdatePrivateLinkNetworkEndpointStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdatePrivateLinkNetworkEndpointResponse = UpdatePrivateLinkNetworkEndpointStatus200;
+
+export type DeletePrivateLinkNetworkEndpointPath = {
+	/**
+	 * @description The unique identifier of the Secure Compute network.
+	 * @example uzrmorq7bn05z-fz
+	 */
+	networkId: string;
+	/**
+	 * @description The unique identifier of the PrivateLink endpoint.
+	 * @example plne_a1b2c3d4e5f6g7h8
+	 */
+	endpointId: string;
+};
+
+export type DeletePrivateLinkNetworkEndpointQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type DeletePrivateLinkNetworkEndpointStatus204 = void;
+
+export type DeletePrivateLinkNetworkEndpointStatus400 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus401 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus403 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus404 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus409 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus410 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus500 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointStatus503 = unknown;
+
+export type DeletePrivateLinkNetworkEndpointOptions = {
+	body?: never | undefined;
+	path: DeletePrivateLinkNetworkEndpointPath;
+	query?: DeletePrivateLinkNetworkEndpointQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type DeletePrivateLinkNetworkEndpointResponses = {
+	"204": DeletePrivateLinkNetworkEndpointStatus204;
+	"400": DeletePrivateLinkNetworkEndpointStatus400;
+	"401": DeletePrivateLinkNetworkEndpointStatus401;
+	"403": DeletePrivateLinkNetworkEndpointStatus403;
+	"404": DeletePrivateLinkNetworkEndpointStatus404;
+	"409": DeletePrivateLinkNetworkEndpointStatus409;
+	"410": DeletePrivateLinkNetworkEndpointStatus410;
+	"500": DeletePrivateLinkNetworkEndpointStatus500;
+	"503": DeletePrivateLinkNetworkEndpointStatus503;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeletePrivateLinkNetworkEndpointResponse = DeletePrivateLinkNetworkEndpointStatus204;
 
 export const listConnectorsSortEnum = {
 	name: "name",
@@ -147266,8 +147723,8 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147334,8 +147791,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147408,8 +147865,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147482,8 +147939,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147550,8 +148007,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath 
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147618,8 +148075,8 @@ export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath 
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147694,8 +148151,8 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147780,8 +148237,8 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147804,7 +148261,7 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsQuery = {
 	/**
 	 * @description Source repository to mount the blob from.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\/[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?\\/[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\/(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*\\/[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 */
 	from?: string | undefined;
 };
@@ -147856,8 +148313,8 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePa
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147931,8 +148388,8 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath 
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -147999,8 +148456,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath =
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -148069,8 +148526,8 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePat
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
@@ -148137,8 +148594,8 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListPath = {
 	teamSlug: string;
 	/**
 	 * @description Single Docker repository project slug component.
-	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$
+	 * @maxLength 100
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;

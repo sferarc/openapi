@@ -629,6 +629,19 @@ import type {
 	CreatePrivateLinkEndpointStatus410,
 	CreatePrivateLinkEndpointStatus500,
 	CreatePrivateLinkEndpointStatus503,
+	CreatePrivateLinkNetworkEndpointBody,
+	CreatePrivateLinkNetworkEndpointPath,
+	CreatePrivateLinkNetworkEndpointQuery,
+	CreatePrivateLinkNetworkEndpointResponse,
+	CreatePrivateLinkNetworkEndpointStatus400,
+	CreatePrivateLinkNetworkEndpointStatus401,
+	CreatePrivateLinkNetworkEndpointStatus402,
+	CreatePrivateLinkNetworkEndpointStatus403,
+	CreatePrivateLinkNetworkEndpointStatus404,
+	CreatePrivateLinkNetworkEndpointStatus409,
+	CreatePrivateLinkNetworkEndpointStatus410,
+	CreatePrivateLinkNetworkEndpointStatus500,
+	CreatePrivateLinkNetworkEndpointStatus503,
 	CreateProjectBody,
 	CreateProjectCheckBody,
 	CreateProjectCheckPath,
@@ -1285,6 +1298,17 @@ import type {
 	DeletePrivateLinkEndpointStatus410,
 	DeletePrivateLinkEndpointStatus500,
 	DeletePrivateLinkEndpointStatus503,
+	DeletePrivateLinkNetworkEndpointPath,
+	DeletePrivateLinkNetworkEndpointQuery,
+	DeletePrivateLinkNetworkEndpointResponse,
+	DeletePrivateLinkNetworkEndpointStatus400,
+	DeletePrivateLinkNetworkEndpointStatus401,
+	DeletePrivateLinkNetworkEndpointStatus403,
+	DeletePrivateLinkNetworkEndpointStatus404,
+	DeletePrivateLinkNetworkEndpointStatus409,
+	DeletePrivateLinkNetworkEndpointStatus410,
+	DeletePrivateLinkNetworkEndpointStatus500,
+	DeletePrivateLinkNetworkEndpointStatus503,
 	DeleteProjectAvatarPath,
 	DeleteProjectAvatarQuery,
 	DeleteProjectAvatarResponse,
@@ -3197,6 +3221,14 @@ import type {
 	ListPrivateLinkEndpointsStatus403,
 	ListPrivateLinkEndpointsStatus404,
 	ListPrivateLinkEndpointsStatus410,
+	ListPrivateLinkNetworkEndpointsPath,
+	ListPrivateLinkNetworkEndpointsQuery,
+	ListPrivateLinkNetworkEndpointsResponse,
+	ListPrivateLinkNetworkEndpointsStatus400,
+	ListPrivateLinkNetworkEndpointsStatus401,
+	ListPrivateLinkNetworkEndpointsStatus403,
+	ListPrivateLinkNetworkEndpointsStatus404,
+	ListPrivateLinkNetworkEndpointsStatus410,
 	ListProjectChecksPath,
 	ListProjectChecksQuery,
 	ListProjectChecksResponse,
@@ -3596,6 +3628,14 @@ import type {
 	ReadPrivateLinkEndpointStatus403,
 	ReadPrivateLinkEndpointStatus404,
 	ReadPrivateLinkEndpointStatus410,
+	ReadPrivateLinkNetworkEndpointPath,
+	ReadPrivateLinkNetworkEndpointQuery,
+	ReadPrivateLinkNetworkEndpointResponse,
+	ReadPrivateLinkNetworkEndpointStatus400,
+	ReadPrivateLinkNetworkEndpointStatus401,
+	ReadPrivateLinkNetworkEndpointStatus403,
+	ReadPrivateLinkNetworkEndpointStatus404,
+	ReadPrivateLinkNetworkEndpointStatus410,
 	ReadSessionFileBody,
 	ReadSessionFilePath,
 	ReadSessionFileQuery,
@@ -4417,6 +4457,18 @@ import type {
 	UpdatePrivateLinkEndpointStatus410,
 	UpdatePrivateLinkEndpointStatus500,
 	UpdatePrivateLinkEndpointStatus503,
+	UpdatePrivateLinkNetworkEndpointBody,
+	UpdatePrivateLinkNetworkEndpointPath,
+	UpdatePrivateLinkNetworkEndpointQuery,
+	UpdatePrivateLinkNetworkEndpointResponse,
+	UpdatePrivateLinkNetworkEndpointStatus400,
+	UpdatePrivateLinkNetworkEndpointStatus401,
+	UpdatePrivateLinkNetworkEndpointStatus403,
+	UpdatePrivateLinkNetworkEndpointStatus404,
+	UpdatePrivateLinkNetworkEndpointStatus409,
+	UpdatePrivateLinkNetworkEndpointStatus410,
+	UpdatePrivateLinkNetworkEndpointStatus500,
+	UpdatePrivateLinkNetworkEndpointStatus503,
 	UpdateProjectBody,
 	UpdateProjectCheckBody,
 	UpdateProjectCheckPath,
@@ -8595,6 +8647,259 @@ export async function updatePrivateLinkEndpoint(
 		url: `/v1/networking/privatelink/endpoints/${encodeURIComponent(String(pathParams.endpointId))}`,
 		queryParams,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a Secure Compute network PrivateLink endpoint
+ * @description Creates a PrivateLink endpoint on a dedicated Secure Compute network. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+ * @link /v1/networking/networks/{networkId}/privatelink/endpoints
+ */
+export async function createPrivateLinkNetworkEndpoint(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: CreatePrivateLinkNetworkEndpointPath;
+		body?: CreatePrivateLinkNetworkEndpointBody;
+		queryParams?: Partial<CreatePrivateLinkNetworkEndpointQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.networkId == null || String(pathParams.networkId) === "") {
+		throw new Error(`Missing required path parameter: networkId`);
+	}
+	const data = await request<
+		CreatePrivateLinkNetworkEndpointResponse,
+		ErrorWrapper<
+			| CreatePrivateLinkNetworkEndpointStatus400
+			| CreatePrivateLinkNetworkEndpointStatus401
+			| CreatePrivateLinkNetworkEndpointStatus402
+			| CreatePrivateLinkNetworkEndpointStatus403
+			| CreatePrivateLinkNetworkEndpointStatus404
+			| CreatePrivateLinkNetworkEndpointStatus409
+			| CreatePrivateLinkNetworkEndpointStatus410
+			| CreatePrivateLinkNetworkEndpointStatus500
+			| CreatePrivateLinkNetworkEndpointStatus503
+		>,
+		CreatePrivateLinkNetworkEndpointBody,
+		Record<string, string>,
+		Partial<CreatePrivateLinkNetworkEndpointQuery>,
+		CreatePrivateLinkNetworkEndpointPath
+	>({
+		method: "POST",
+		url: `/v1/networking/networks/${encodeURIComponent(String(pathParams.networkId))}/privatelink/endpoints`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Secure Compute network PrivateLink endpoints
+ * @description Lists the PrivateLink endpoints of a dedicated Secure Compute network.
+ * @link /v1/networking/networks/{networkId}/privatelink/endpoints
+ */
+export async function listPrivateLinkNetworkEndpoints(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListPrivateLinkNetworkEndpointsPath;
+		queryParams?: Partial<ListPrivateLinkNetworkEndpointsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.networkId == null || String(pathParams.networkId) === "") {
+		throw new Error(`Missing required path parameter: networkId`);
+	}
+	const data = await request<
+		ListPrivateLinkNetworkEndpointsResponse,
+		ErrorWrapper<
+			| ListPrivateLinkNetworkEndpointsStatus400
+			| ListPrivateLinkNetworkEndpointsStatus401
+			| ListPrivateLinkNetworkEndpointsStatus403
+			| ListPrivateLinkNetworkEndpointsStatus404
+			| ListPrivateLinkNetworkEndpointsStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListPrivateLinkNetworkEndpointsQuery>,
+		ListPrivateLinkNetworkEndpointsPath
+	>({
+		method: "GET",
+		url: `/v1/networking/networks/${encodeURIComponent(String(pathParams.networkId))}/privatelink/endpoints`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read a Secure Compute network PrivateLink endpoint
+ * @description Reads a PrivateLink endpoint of a dedicated Secure Compute network.
+ * @link /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}
+ */
+export async function readPrivateLinkNetworkEndpoint(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ReadPrivateLinkNetworkEndpointPath;
+		queryParams?: Partial<ReadPrivateLinkNetworkEndpointQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.networkId == null || String(pathParams.networkId) === "") {
+		throw new Error(`Missing required path parameter: networkId`);
+	}
+
+	if (pathParams?.endpointId == null || String(pathParams.endpointId) === "") {
+		throw new Error(`Missing required path parameter: endpointId`);
+	}
+	const data = await request<
+		ReadPrivateLinkNetworkEndpointResponse,
+		ErrorWrapper<
+			| ReadPrivateLinkNetworkEndpointStatus400
+			| ReadPrivateLinkNetworkEndpointStatus401
+			| ReadPrivateLinkNetworkEndpointStatus403
+			| ReadPrivateLinkNetworkEndpointStatus404
+			| ReadPrivateLinkNetworkEndpointStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<ReadPrivateLinkNetworkEndpointQuery>,
+		ReadPrivateLinkNetworkEndpointPath
+	>({
+		method: "GET",
+		url: `/v1/networking/networks/${encodeURIComponent(String(pathParams.networkId))}/privatelink/endpoints/${encodeURIComponent(String(pathParams.endpointId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a Secure Compute network PrivateLink endpoint
+ * @description Updates a PrivateLink endpoint of a dedicated Secure Compute network. The name can only be changed while the endpoint is `pending-acceptance`, `available` or `rejected`, and private DNS only while it is `available`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+ * @link /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}
+ */
+export async function updatePrivateLinkNetworkEndpoint(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: UpdatePrivateLinkNetworkEndpointPath;
+		body?: UpdatePrivateLinkNetworkEndpointBody;
+		queryParams?: Partial<UpdatePrivateLinkNetworkEndpointQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.networkId == null || String(pathParams.networkId) === "") {
+		throw new Error(`Missing required path parameter: networkId`);
+	}
+
+	if (pathParams?.endpointId == null || String(pathParams.endpointId) === "") {
+		throw new Error(`Missing required path parameter: endpointId`);
+	}
+	const data = await request<
+		UpdatePrivateLinkNetworkEndpointResponse,
+		ErrorWrapper<
+			| UpdatePrivateLinkNetworkEndpointStatus400
+			| UpdatePrivateLinkNetworkEndpointStatus401
+			| UpdatePrivateLinkNetworkEndpointStatus403
+			| UpdatePrivateLinkNetworkEndpointStatus404
+			| UpdatePrivateLinkNetworkEndpointStatus409
+			| UpdatePrivateLinkNetworkEndpointStatus410
+			| UpdatePrivateLinkNetworkEndpointStatus500
+			| UpdatePrivateLinkNetworkEndpointStatus503
+		>,
+		UpdatePrivateLinkNetworkEndpointBody,
+		Record<string, string>,
+		Partial<UpdatePrivateLinkNetworkEndpointQuery>,
+		UpdatePrivateLinkNetworkEndpointPath
+	>({
+		method: "PATCH",
+		url: `/v1/networking/networks/${encodeURIComponent(String(pathParams.networkId))}/privatelink/endpoints/${encodeURIComponent(String(pathParams.endpointId))}`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a Secure Compute network PrivateLink endpoint
+ * @description Deletes a PrivateLink endpoint of a dedicated Secure Compute network. The endpoint is removed asynchronously. Repeating the request for an endpoint that is already being deleted retries its cleanup and also returns `204`. Changes to endpoints of the same network are serialized. If another change holds them for too long, the request fails with `503 service_unavailable` and can be retried. If the change may have completed but the outcome is unknown, it fails with `409 uncertain_outcome`; read the endpoint before retrying.
+ * @link /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}
+ */
+export async function deletePrivateLinkNetworkEndpoint(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: DeletePrivateLinkNetworkEndpointPath;
+		queryParams?: Partial<DeletePrivateLinkNetworkEndpointQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.networkId == null || String(pathParams.networkId) === "") {
+		throw new Error(`Missing required path parameter: networkId`);
+	}
+
+	if (pathParams?.endpointId == null || String(pathParams.endpointId) === "") {
+		throw new Error(`Missing required path parameter: endpointId`);
+	}
+	const data = await request<
+		DeletePrivateLinkNetworkEndpointResponse,
+		ErrorWrapper<
+			| DeletePrivateLinkNetworkEndpointStatus400
+			| DeletePrivateLinkNetworkEndpointStatus401
+			| DeletePrivateLinkNetworkEndpointStatus403
+			| DeletePrivateLinkNetworkEndpointStatus404
+			| DeletePrivateLinkNetworkEndpointStatus409
+			| DeletePrivateLinkNetworkEndpointStatus410
+			| DeletePrivateLinkNetworkEndpointStatus500
+			| DeletePrivateLinkNetworkEndpointStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<DeletePrivateLinkNetworkEndpointQuery>,
+		DeletePrivateLinkNetworkEndpointPath
+	>({
+		method: "DELETE",
+		url: `/v1/networking/networks/${encodeURIComponent(String(pathParams.networkId))}/privatelink/endpoints/${encodeURIComponent(String(pathParams.endpointId))}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -28686,6 +28991,15 @@ export const operationsByPath = {
 	"GET /v1/networking/privatelink/endpoints/{endpointId}": readPrivateLinkEndpoint,
 	"DELETE /v1/networking/privatelink/endpoints/{endpointId}": deletePrivateLinkEndpoint,
 	"PATCH /v1/networking/privatelink/endpoints/{endpointId}": updatePrivateLinkEndpoint,
+	"POST /v1/networking/networks/{networkId}/privatelink/endpoints":
+		createPrivateLinkNetworkEndpoint,
+	"GET /v1/networking/networks/{networkId}/privatelink/endpoints": listPrivateLinkNetworkEndpoints,
+	"GET /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}":
+		readPrivateLinkNetworkEndpoint,
+	"PATCH /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}":
+		updatePrivateLinkNetworkEndpoint,
+	"DELETE /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}":
+		deletePrivateLinkNetworkEndpoint,
 	"GET /v2/connect/connectors": listConnectors,
 	"GET /v1/connect/connectors/{connector}": getConnector,
 	"DELETE /v1/connect/connectors/{connector}": deleteConnector,
@@ -29265,6 +29579,11 @@ export const operationsByTag = {
 		readPrivateLinkEndpoint,
 		deletePrivateLinkEndpoint,
 		updatePrivateLinkEndpoint,
+		createPrivateLinkNetworkEndpoint,
+		listPrivateLinkNetworkEndpoints,
+		readPrivateLinkNetworkEndpoint,
+		updatePrivateLinkNetworkEndpoint,
+		deletePrivateLinkNetworkEndpoint,
 		updateStaticIps,
 	},
 	connect: {
@@ -29854,10 +30173,22 @@ export const tagDictionary = {
 		PATCH: ["updateCheck"],
 	},
 	networking: {
-		GET: ["listNetworks", "readNetwork", "listPrivateLinkEndpoints", "readPrivateLinkEndpoint"],
-		POST: ["createNetwork", "createPrivateLinkEndpoint"],
-		DELETE: ["deleteNetwork", "deletePrivateLinkEndpoint"],
-		PATCH: ["updateNetwork", "updatePrivateLinkEndpoint", "updateStaticIps"],
+		GET: [
+			"listNetworks",
+			"readNetwork",
+			"listPrivateLinkEndpoints",
+			"readPrivateLinkEndpoint",
+			"listPrivateLinkNetworkEndpoints",
+			"readPrivateLinkNetworkEndpoint",
+		],
+		POST: ["createNetwork", "createPrivateLinkEndpoint", "createPrivateLinkNetworkEndpoint"],
+		DELETE: ["deleteNetwork", "deletePrivateLinkEndpoint", "deletePrivateLinkNetworkEndpoint"],
+		PATCH: [
+			"updateNetwork",
+			"updatePrivateLinkEndpoint",
+			"updatePrivateLinkNetworkEndpoint",
+			"updateStaticIps",
+		],
 	},
 	connect: {
 		GET: [

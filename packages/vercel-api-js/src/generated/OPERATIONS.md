@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 504 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 509 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -132,6 +132,11 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 504 operations. C
 | `client.api.networking.readPrivateLinkEndpoint` | `GET /v1/networking/privatelink/endpoints/{endpointId}` | Read a PrivateLink endpoint |
 | `client.api.networking.deletePrivateLinkEndpoint` | `DELETE /v1/networking/privatelink/endpoints/{endpointId}` | Delete a PrivateLink endpoint |
 | `client.api.networking.updatePrivateLinkEndpoint` | `PATCH /v1/networking/privatelink/endpoints/{endpointId}` | Update a PrivateLink endpoint |
+| `client.api.networking.createPrivateLinkNetworkEndpoint` | `POST /v1/networking/networks/{networkId}/privatelink/endpoints` | Create a Secure Compute network PrivateLink endpoint |
+| `client.api.networking.listPrivateLinkNetworkEndpoints` | `GET /v1/networking/networks/{networkId}/privatelink/endpoints` | List Secure Compute network PrivateLink endpoints |
+| `client.api.networking.readPrivateLinkNetworkEndpoint` | `GET /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}` | Read a Secure Compute network PrivateLink endpoint |
+| `client.api.networking.updatePrivateLinkNetworkEndpoint` | `PATCH /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}` | Update a Secure Compute network PrivateLink endpoint |
+| `client.api.networking.deletePrivateLinkNetworkEndpoint` | `DELETE /v1/networking/networks/{networkId}/privatelink/endpoints/{endpointId}` | Delete a Secure Compute network PrivateLink endpoint |
 | `client.api.networking.updateStaticIps` | `PATCH /v1/projects/{idOrName}/shared-connect-links` | Configures Static IPs for a project |
 
 ## connect
