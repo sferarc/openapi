@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4013 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4014 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1919,6 +1919,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4013 operatio
 | `client.api.brapi.brapiPostCrawl` | `POST /accounts/{accountId}/browser-rendering/crawl` | Crawl websites. |
 | `client.api.brapi.brapiDeleteCancelCrawl` | `DELETE /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Cancel a crawl job. |
 | `client.api.brapi.brapiGetCrawlResult` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Get crawl result. |
+| `client.api.brapi.brapiGetCrawlRecordAsset` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}` | Get crawl record asset. |
 | `client.api.brapi.brapiPostDevtoolsAcquire` | `POST /accounts/{accountId}/browser-rendering/devtools/browser` | Get a browser session ID. |
 | `client.api.brapi.brapiDeleteDevtoolsBrowserDelete` | `DELETE /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}` | Close browser session. |
 | `client.api.brapi.brapiGetDevtoolsJson` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json` | List targets. |

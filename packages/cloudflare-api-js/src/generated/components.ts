@@ -2401,6 +2401,12 @@ import type {
 	BrapiDeleteDevtoolsBrowserDeletePath,
 	BrapiDeleteDevtoolsBrowserDeleteResponse,
 	BrapiDeleteDevtoolsBrowserDeleteStatus404,
+	BrapiGetCrawlRecordAssetPath,
+	BrapiGetCrawlRecordAssetResponse,
+	BrapiGetCrawlRecordAssetStatus400,
+	BrapiGetCrawlRecordAssetStatus404,
+	BrapiGetCrawlRecordAssetStatus500,
+	BrapiGetCrawlRecordAssetStatus503,
 	BrapiGetCrawlResultPath,
 	BrapiGetCrawlResultQuery,
 	BrapiGetCrawlResultResponse,
@@ -51526,6 +51532,59 @@ export async function brapiGetCrawlResult(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-rendering/crawl/${encodeURIComponent(String(pathParams.jobId))}`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get crawl record asset.
+ * @description Streams the raw stored output for a single format of a crawl record.
+ * @link /accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}
+ */
+export async function brapiGetCrawlRecordAsset(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: BrapiGetCrawlRecordAssetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.jobId == null || String(pathParams.jobId) === "") {
+		throw new Error(`Missing required path parameter: jobId`);
+	}
+
+	if (pathParams?.recordId == null || String(pathParams.recordId) === "") {
+		throw new Error(`Missing required path parameter: recordId`);
+	}
+
+	if (pathParams?.format == null || String(pathParams.format) === "") {
+		throw new Error(`Missing required path parameter: format`);
+	}
+	const data = await request<
+		BrapiGetCrawlRecordAssetResponse,
+		ErrorWrapper<
+			| BrapiGetCrawlRecordAssetStatus400
+			| BrapiGetCrawlRecordAssetStatus404
+			| BrapiGetCrawlRecordAssetStatus500
+			| BrapiGetCrawlRecordAssetStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		BrapiGetCrawlRecordAssetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-rendering/crawl/${encodeURIComponent(String(pathParams.jobId))}/records/${encodeURIComponent(String(pathParams.recordId))}/${encodeURIComponent(String(pathParams.format))}`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -185206,6 +185265,8 @@ export const operationsByPath = {
 	"POST /accounts/{accountId}/browser-rendering/crawl": brapiPostCrawl,
 	"DELETE /accounts/{accountId}/browser-rendering/crawl/{jobId}": brapiDeleteCancelCrawl,
 	"GET /accounts/{accountId}/browser-rendering/crawl/{jobId}": brapiGetCrawlResult,
+	"GET /accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}":
+		brapiGetCrawlRecordAsset,
 	"POST /accounts/{accountId}/browser-rendering/devtools/browser": brapiPostDevtoolsAcquire,
 	"DELETE /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}":
 		brapiDeleteDevtoolsBrowserDelete,
@@ -191040,6 +191101,7 @@ export const operationsByTag = {
 		brapiPostCrawl,
 		brapiDeleteCancelCrawl,
 		brapiGetCrawlResult,
+		brapiGetCrawlRecordAsset,
 		brapiPostDevtoolsAcquire,
 		brapiDeleteDevtoolsBrowserDelete,
 		brapiGetDevtoolsJson,
@@ -196448,6 +196510,7 @@ export const tagDictionary = {
 		DELETE: ["brapiDeleteCancelCrawl", "brapiDeleteDevtoolsBrowserDelete"],
 		GET: [
 			"brapiGetCrawlResult",
+			"brapiGetCrawlRecordAsset",
 			"brapiGetDevtoolsJson",
 			"brapiGetDevtoolsJsonActivate",
 			"brapiGetDevtoolsJsonClose",

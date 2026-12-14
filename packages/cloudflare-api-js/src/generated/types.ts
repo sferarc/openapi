@@ -267715,17 +267715,21 @@ export type BrapiGetCrawlResultStatus200 = {
      */
     records: {
       /**
-       * @description HTML content of the crawled URL. Null if unreadable.
+       * @description HTML content of the crawled URL. Null if unreadable or too large to inline.
        */
       html?: (string | null) | undefined;
       /**
-       * @description JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable.
+       * @description Record ID within the crawl job.
+       */
+      id: number;
+      /**
+       * @description JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.
        */
       json?: (({
         [key: string]: BrapiCrawlJsonValue;
       } | null) | (BrapiCrawlJsonValue[] | null) | (string | null)) | undefined;
       /**
-       * @description Markdown of the content of the crawled URL. Null if unreadable.
+       * @description Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
        */
       markdown?: (string | null) | undefined;
       /**
@@ -267887,6 +267891,127 @@ export type BrapiGetCrawlResultResponses = {
  * @description Union of all possible responses
  */
 export type BrapiGetCrawlResultResponse = BrapiGetCrawlResultStatus200
+
+export const brapiGetCrawlRecordAssetFormatEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+} as const;
+
+export type BrapiGetCrawlRecordAssetFormatEnumKey = (typeof brapiGetCrawlRecordAssetFormatEnum)[keyof typeof brapiGetCrawlRecordAssetFormatEnum]
+
+export type BrapiGetCrawlRecordAssetPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Crawl job ID.
+   * @minLength 1
+   */
+  jobId: string;
+  /**
+   * @description Crawl record ID.
+   */
+  recordId: number;
+  /**
+   * @description Crawl output format to download.
+   */
+  format: BrapiGetCrawlRecordAssetFormatEnumKey;
+}
+
+/**
+ * @description JSON content.
+ */
+export type BrapiGetCrawlRecordAssetStatus200 = string
+
+export type BrapiGetCrawlRecordAssetStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetStatus503 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetOptions = {
+  body?: never | undefined;
+  path: BrapiGetCrawlRecordAssetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetCrawlRecordAssetResponses = {
+  '200': BrapiGetCrawlRecordAssetStatus200;
+  '400': BrapiGetCrawlRecordAssetStatus400;
+  '404': BrapiGetCrawlRecordAssetStatus404;
+  '500': BrapiGetCrawlRecordAssetStatus500;
+  '503': BrapiGetCrawlRecordAssetStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetCrawlRecordAssetResponse = BrapiGetCrawlRecordAssetStatus200
 
 export type BrapiPostDevtoolsAcquirePath = {
   /**
