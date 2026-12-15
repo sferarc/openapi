@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4022 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4023 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1714,8 +1714,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4022 operatio
 | `client.api.artifacts.artifactsReposImport` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/import` | Import a repository |
 | `client.api.artifacts.artifactsReposLogGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/log` | Read commit history |
 | `client.api.artifacts.artifactsReposRawGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}` | Read a raw file with content type |
+| `client.api.artifacts.artifactsReposRefsList` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/refs` | List repository refs |
 | `client.api.artifacts.artifactsReposShallowFork` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork` | Shallow fork a repository |
 | `client.api.artifacts.artifactsRepoTokensList` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tokens` | List repository tokens |
+| `client.api.artifacts.artifactsReposTreeList` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree` | List a Git tree by ref and path |
 | `client.api.artifacts.artifactsReposTreeGet` | `GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}` | Read a Git tree |
 | `client.api.artifacts.artifactsTokensCreate` | `POST /accounts/{accountId}/artifacts/namespaces/{namespace}/tokens` | Create a repository token |
 | `client.api.artifacts.artifactsTokensRevoke` | `DELETE /accounts/{accountId}/artifacts/namespaces/{namespace}/tokens/{id}` | Revoke a token |
@@ -2629,7 +2631,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4022 operatio
 | `client.api.applications.getResourceLibraryApplicationById` | `GET /accounts/{accountId}/resource-library/applications/{id}` | Get application |
 | `client.api.applications.updateResourceLibraryApplication` | `PATCH /accounts/{accountId}/resource-library/applications/{id}` | Update application |
 | `client.api.applications.getResourceLibraryApplicationReferences` | `GET /accounts/{accountId}/resource-library/applications/{id}/references` | Get application references |
-| `client.api.applications.setResourceLibraryApplicationTags` | `PUT /accounts/{accountId}/resource-library/applications/{id}/tags` | Set application tags |
 
 ## containerInstances
 

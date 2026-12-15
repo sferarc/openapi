@@ -2095,6 +2095,15 @@ import type {
 	ArtifactsReposRawGetStatus404,
 	ArtifactsReposRawGetStatus413,
 	ArtifactsReposRawGetStatus500,
+	ArtifactsReposRefsListPath,
+	ArtifactsReposRefsListQuery,
+	ArtifactsReposRefsListResponse,
+	ArtifactsReposRefsListStatus400,
+	ArtifactsReposRefsListStatus401,
+	ArtifactsReposRefsListStatus403,
+	ArtifactsReposRefsListStatus404,
+	ArtifactsReposRefsListStatus500,
+	ArtifactsReposRefsListStatus503,
 	ArtifactsReposShallowForkBody,
 	ArtifactsReposShallowForkPath,
 	ArtifactsReposShallowForkResponse,
@@ -2115,6 +2124,15 @@ import type {
 	ArtifactsReposTreeGetStatus404,
 	ArtifactsReposTreeGetStatus422,
 	ArtifactsReposTreeGetStatus500,
+	ArtifactsReposTreeListPath,
+	ArtifactsReposTreeListQuery,
+	ArtifactsReposTreeListResponse,
+	ArtifactsReposTreeListStatus400,
+	ArtifactsReposTreeListStatus401,
+	ArtifactsReposTreeListStatus403,
+	ArtifactsReposTreeListStatus404,
+	ArtifactsReposTreeListStatus500,
+	ArtifactsReposTreeListStatus503,
 	ArtifactsRepoTokensListPath,
 	ArtifactsRepoTokensListQuery,
 	ArtifactsRepoTokensListResponse,
@@ -5462,6 +5480,7 @@ import type {
 	DurableObjectsNamespaceExportQuery,
 	DurableObjectsNamespaceExportResponse,
 	DurableObjectsNamespaceExportStatus400,
+	DurableObjectsNamespaceExportStatus409,
 	DurableObjectsNamespaceExportStatus503,
 	DurableObjectsNamespaceListNamespacesPath,
 	DurableObjectsNamespaceListNamespacesQuery,
@@ -13303,14 +13322,6 @@ import type {
 	SecretsStoreSecretsListQuery,
 	SecretsStoreSecretsListResponse,
 	SecretsStoreSecretsListStatus400,
-	SetResourceLibraryApplicationTagsBody,
-	SetResourceLibraryApplicationTagsPath,
-	SetResourceLibraryApplicationTagsResponse,
-	SetResourceLibraryApplicationTagsStatus400,
-	SetResourceLibraryApplicationTagsStatus403,
-	SetResourceLibraryApplicationTagsStatus404,
-	SetResourceLibraryApplicationTagsStatus422,
-	SetResourceLibraryApplicationTagsStatus502,
 	ShareCreateBody,
 	ShareCreatePath,
 	ShareCreateResponse,
@@ -46257,6 +46268,60 @@ export async function artifactsReposRawGet(
 }
 
 /**
+ * @summary List repository refs
+ * @description Returns HEAD target metadata and a cursor-paginated list of repository refs (branches, tags, and other refs). `peeled_hash` is populated when an annotated tag peels to a commit within peel limits; omitting `peeled_hash` does not imply a tag is lightweight (tags targeting trees/blobs or exceeding peel limits omit it).
+ * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/refs
+ */
+export async function artifactsReposRefsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ArtifactsReposRefsListPath;
+		queryParams?: Partial<ArtifactsReposRefsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.namespace == null || String(pathParams.namespace) === "") {
+		throw new Error(`Missing required path parameter: namespace`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ArtifactsReposRefsListResponse,
+		ErrorWrapper<
+			| ArtifactsReposRefsListStatus400
+			| ArtifactsReposRefsListStatus401
+			| ArtifactsReposRefsListStatus403
+			| ArtifactsReposRefsListStatus404
+			| ArtifactsReposRefsListStatus500
+			| ArtifactsReposRefsListStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<ArtifactsReposRefsListQuery>,
+		ArtifactsReposRefsListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/artifacts/namespaces/${encodeURIComponent(String(pathParams.namespace))}/repos/${encodeURIComponent(String(pathParams.name))}/refs`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Shallow fork a repository
  * @description Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
  * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork
@@ -46359,6 +46424,60 @@ export async function artifactsRepoTokensList(
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/artifacts/namespaces/${encodeURIComponent(String(pathParams.namespace))}/repos/${encodeURIComponent(String(pathParams.name))}/tokens`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List a Git tree by ref and path
+ * @description Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion (`?recursive=true`) and cursor pagination (capped at 1000 entries per page, depth 64).
+ * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree
+ */
+export async function artifactsReposTreeList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ArtifactsReposTreeListPath;
+		queryParams?: Partial<ArtifactsReposTreeListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.namespace == null || String(pathParams.namespace) === "") {
+		throw new Error(`Missing required path parameter: namespace`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ArtifactsReposTreeListResponse,
+		ErrorWrapper<
+			| ArtifactsReposTreeListStatus400
+			| ArtifactsReposTreeListStatus401
+			| ArtifactsReposTreeListStatus403
+			| ArtifactsReposTreeListStatus404
+			| ArtifactsReposTreeListStatus500
+			| ArtifactsReposTreeListStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<ArtifactsReposTreeListQuery>,
+		ArtifactsReposTreeListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/artifacts/namespaces/${encodeURIComponent(String(pathParams.namespace))}/repos/${encodeURIComponent(String(pathParams.name))}/tree`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -123314,58 +123433,6 @@ export async function getResourceLibraryApplicationReferences(
 }
 
 /**
- * @summary Set application tags
- * @description Replace the account's tags on an application. The request holds the full tag set: keys that are left out are removed, and an empty `tags` object removes every tag. An empty value makes a key-only tag.
- * Any application available to the account can be tagged, including global applications. Tags belong to the account, so other accounts do not see them.
- * Tagging an application needs the same permission as editing it. Tag-based rules match tags exactly, by key and value, and are case-sensitive.
- * When two requests for the same application overlap, the one that finishes last decides the tags, and the other may fail.
- * @link /accounts/{accountId}/resource-library/applications/{id}/tags
- */
-export async function setResourceLibraryApplicationTags(
-	{
-		pathParams,
-		body,
-		config,
-	}: {
-		pathParams: SetResourceLibraryApplicationTagsPath;
-		body: SetResourceLibraryApplicationTagsBody;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.id == null || String(pathParams.id) === "") {
-		throw new Error(`Missing required path parameter: id`);
-	}
-	const data = await request<
-		SetResourceLibraryApplicationTagsResponse,
-		ErrorWrapper<
-			| SetResourceLibraryApplicationTagsStatus400
-			| SetResourceLibraryApplicationTagsStatus403
-			| SetResourceLibraryApplicationTagsStatus404
-			| SetResourceLibraryApplicationTagsStatus422
-			| SetResourceLibraryApplicationTagsStatus502
-		>,
-		SetResourceLibraryApplicationTagsBody,
-		Record<string, string>,
-		Record<string, string>,
-		SetResourceLibraryApplicationTagsPath
-	>({
-		method: "PUT",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/resource-library/applications/${encodeURIComponent(String(pathParams.id))}/tags`,
-		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
  * @summary List application categories
  * @description List the categories available for classifying applications, ordered by name, ignoring the case of the letters A to Z.
  * Results are paginated by `offset` or `cursor`.
@@ -139183,7 +139250,7 @@ export async function durableObjectsNamespaceListNamespaces(
 
 /**
  * @summary Export a Durable Object's SQLite database
- * @description Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
+ * @description Downloads a SQLite-backed Durable Object's database as a zip of main.sqlite and main.sqlite-wal, as of its last write to durable storage, or as of a bookmark or a time. If the export could not read all of the object's history, it holds the last state it could read and an INCOMPLETE.txt. Select the object by ID, or by name and jurisdiction.
  * @link /accounts/{accountId}/workers/durable_objects/namespaces/{id}/export
  */
 export async function durableObjectsNamespaceExport(
@@ -139208,7 +139275,11 @@ export async function durableObjectsNamespaceExport(
 	}
 	const data = await request<
 		DurableObjectsNamespaceExportResponse,
-		ErrorWrapper<DurableObjectsNamespaceExportStatus400 | DurableObjectsNamespaceExportStatus503>,
+		ErrorWrapper<
+			| DurableObjectsNamespaceExportStatus400
+			| DurableObjectsNamespaceExportStatus409
+			| DurableObjectsNamespaceExportStatus503
+		>,
 		null,
 		Record<string, string>,
 		Partial<DurableObjectsNamespaceExportQuery>,
@@ -185459,10 +185530,14 @@ export const operationsByPath = {
 		artifactsReposLogGet,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}":
 		artifactsReposRawGet,
+	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/refs":
+		artifactsReposRefsList,
 	"POST /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork":
 		artifactsReposShallowFork,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tokens":
 		artifactsRepoTokensList,
+	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree":
+		artifactsReposTreeList,
 	"GET /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}":
 		artifactsReposTreeGet,
 	"POST /accounts/{accountId}/artifacts/namespaces/{namespace}/tokens": artifactsTokensCreate,
@@ -188019,8 +188094,6 @@ export const operationsByPath = {
 		updateResourceLibraryApplication,
 	"GET /accounts/{accountId}/resource-library/applications/{id}/references":
 		getResourceLibraryApplicationReferences,
-	"PUT /accounts/{accountId}/resource-library/applications/{id}/tags":
-		setResourceLibraryApplicationTags,
 	"GET /accounts/{accountId}/resource-library/categories": getResourceLibraryCategories,
 	"GET /accounts/{accountId}/resource-library/categories/{id}": getResourceLibraryCategoryById,
 	"GET /accounts/{accountId}/roles": accountRolesListRoles,
@@ -191322,8 +191395,10 @@ export const operationsByTag = {
 		artifactsReposImport,
 		artifactsReposLogGet,
 		artifactsReposRawGet,
+		artifactsReposRefsList,
 		artifactsReposShallowFork,
 		artifactsRepoTokensList,
+		artifactsReposTreeList,
 		artifactsReposTreeGet,
 		artifactsTokensCreate,
 		artifactsTokensRevoke,
@@ -192015,7 +192090,6 @@ export const operationsByTag = {
 		getResourceLibraryApplicationById,
 		updateResourceLibraryApplication,
 		getResourceLibraryApplicationReferences,
-		setResourceLibraryApplicationTags,
 	},
 	containerInstances: {
 		listContainerInstances,
@@ -196718,7 +196792,9 @@ export const tagDictionary = {
 			"artifactsReposFileGet",
 			"artifactsReposLogGet",
 			"artifactsReposRawGet",
+			"artifactsReposRefsList",
 			"artifactsRepoTokensList",
+			"artifactsReposTreeList",
 			"artifactsReposTreeGet",
 		],
 		POST: [
@@ -197420,7 +197496,6 @@ export const tagDictionary = {
 		],
 		DELETE: ["deleteApplication", "deleteResourceLibraryApplication"],
 		PATCH: ["modifyApplication", "updateResourceLibraryApplication"],
-		PUT: ["setResourceLibraryApplicationTags"],
 	},
 	containerInstances: {
 		GET: ["listContainerInstances", "listContainerInstancesV2", "getContainerInstance"],
