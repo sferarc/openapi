@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 509 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -559,6 +559,8 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 509 operations. C
 | `client.api.rollingRelease.getRollingReleaseConfig` | `GET /v1/projects/{idOrName}/rolling-release/config` | Get rolling release configuration |
 | `client.api.rollingRelease.deleteRollingReleaseConfig` | `DELETE /v1/projects/{idOrName}/rolling-release/config` | Delete rolling release configuration |
 | `client.api.rollingRelease.updateRollingReleaseConfig` | `PATCH /v1/projects/{idOrName}/rolling-release/config` | Update the rolling release settings for the project |
+| `client.api.rollingRelease.getRollingReleaseV2` | `GET /v2/projects/{idOrName}/rolling-release` | Get the rolling release for a project |
+| `client.api.rollingRelease.getRollingReleaseHealthChecks` | `GET /v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks` | List the health checks of a rolling release stage |
 | `client.api.rollingRelease.getRollingRelease` | `GET /v1/projects/{idOrName}/rolling-release` | Get the active rolling release information for a project |
 | `client.api.rollingRelease.approveRollingReleaseStage` | `POST /v1/projects/{idOrName}/rolling-release/approve-stage` | Update the active rolling release to the next stage for a project |
 | `client.api.rollingRelease.startRollingRelease` | `POST /v1/projects/{idOrName}/rolling-release/start` | Start a rolling release for the project |
@@ -612,6 +614,14 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 509 operations. C
 | `client.api.security.updateFirewallConfig` | `PATCH /v1/security/firewall/config` | Update Firewall Configuration |
 | `client.api.security.getFirewallConfig` | `GET /v1/security/firewall/config/{configVersion}` | Read Firewall Configuration |
 | `client.api.security.deleteSecurityFirewallConfigByConfigVersion` | `DELETE /v1/security/firewall/config/{configVersion}` | Returns activated WAF config |
+| `client.api.security.listTeamFirewallConfigs` | `GET /v1/security/firewall/team-config` | Read Team Firewall Configuration |
+| `client.api.security.putTeamFirewallConfig` | `PUT /v1/security/firewall/team-config` | Put Team Firewall Configuration |
+| `client.api.security.updateTeamFirewallConfig` | `PATCH /v1/security/firewall/team-config` | Update Team Firewall Configuration |
+| `client.api.security.getTeamFirewallConfigProjects` | `GET /v1/security/firewall/team-config/projects` | Read Project Firewall Configurations for a Team |
+| `client.api.security.getTeamFirewallConfig` | `GET /v1/security/firewall/team-config/{configVersion}` | Read Team Firewall Configuration Version |
+| `client.api.security.modifyTeamFirewallConfigDraft` | `PATCH /v1/security/firewall/team-config/{configVersion}` | Modify Team Firewall Draft Configuration |
+| `client.api.security.deleteTeamFirewallConfig` | `DELETE /v1/security/firewall/team-config/{configVersion}` | Delete Team Firewall Configuration Version |
+| `client.api.security.activateTeamFirewallConfig` | `POST /v1/security/firewall/team-config/{configVersion}/activate` | Activate Team Firewall Configuration |
 | `client.api.security.createSecurityFirewallConfigByConfigVersionActivate` | `POST /v1/security/firewall/config/{configVersion}/activate` | Returns activated WAF config |
 | `client.api.security.getActiveAttackStatus` | `GET /v1/security/firewall/attack-status` | Read active attack data |
 | `client.api.security.getBypassIp` | `GET /v1/security/firewall/bypass` | Read System Bypass |
@@ -620,6 +630,19 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 509 operations. C
 | `client.api.security.getSecurityFirewallEvents` | `GET /v1/security/firewall/events` | Read Firewall Actions by Project |
 | `client.api.security.getSecurityFirewallEventsSummary` | `GET /v1/security/firewall/events/summary` | Read Firewall Actions Summary by Project |
 | `client.api.security.generateFirewallRule` | `POST /v1/security/firewall/config/generate-rule` | Generate a firewall rule from natural language |
+| `client.api.security.getPageIntegrityConfig` | `GET /v1/security/page-integrity/config` | Read Page Integrity Config |
+| `client.api.security.putPageIntegrityConfig` | `PUT /v1/security/page-integrity/config` | Update Page Integrity Config |
+| `client.api.security.getPageIntegrityScriptSrcPreview` | `GET /v1/security/page-integrity/config/script-src-preview` | Preview Page Integrity Enforced CSP |
+| `client.api.security.clearPageIntegrityInventory` | `POST /v1/security/page-integrity/inventory/clear` | Clear Page Integrity Inventory |
+| `client.api.security.deletePageIntegrityResource` | `DELETE /v1/security/page-integrity/inventory` | Delete Page Integrity Resource |
+| `client.api.security.listPageIntegrityItems` | `GET /v1/security/page-integrity/resources` | List Page Integrity Inventory Items |
+| `client.api.security.listSuggestedConnectSrcPatterns` | `GET /v1/security/page-integrity/resources/connect-src/pattern-suggestions` | List Suggested Connect-Src Patterns |
+| `client.api.security.listSuggestedScriptApprovalPatterns` | `GET /v1/security/page-integrity/resources/script-src/pattern-suggestions` | List Suggested Script Approval Patterns |
+| `client.api.security.approvePageIntegrityItem` | `POST /v1/security/page-integrity/resources/approve` | Approve Page Integrity Inventory Item |
+| `client.api.security.rejectPageIntegrityItem` | `POST /v1/security/page-integrity/resources/reject` | Reject Page Integrity Inventory Item |
+| `client.api.security.batchApprovePageIntegrityItems` | `POST /v1/security/page-integrity/resources/approve/batch` | Batch Approve Page Integrity Inventory Items |
+| `client.api.security.batchRejectPageIntegrityItems` | `POST /v1/security/page-integrity/resources/reject/batch` | Batch Reject Page Integrity Inventory Items |
+| `client.api.security.batchDeletePageIntegrityItems` | `POST /v1/security/page-integrity/resources/delete/batch` | Batch Delete Page Integrity Inventory Items |
 
 ## storage
 

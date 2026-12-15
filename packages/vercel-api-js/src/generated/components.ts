@@ -28,6 +28,16 @@ import type {
 	ActivateKmsSigningKeyStatus404,
 	ActivateKmsSigningKeyStatus409,
 	ActivateKmsSigningKeyStatus410,
+	ActivateTeamFirewallConfigPath,
+	ActivateTeamFirewallConfigQuery,
+	ActivateTeamFirewallConfigResponse,
+	ActivateTeamFirewallConfigStatus400,
+	ActivateTeamFirewallConfigStatus401,
+	ActivateTeamFirewallConfigStatus402,
+	ActivateTeamFirewallConfigStatus403,
+	ActivateTeamFirewallConfigStatus404,
+	ActivateTeamFirewallConfigStatus410,
+	ActivateTeamFirewallConfigStatus500,
 	AddBypassIpBody,
 	AddBypassIpQuery,
 	AddBypassIpResponse,
@@ -60,6 +70,7 @@ import type {
 	AddProjectDomainStatus409,
 	AddProjectDomainStatus410,
 	AddProjectDomainStatus429,
+	AddProjectDomainStatus502,
 	AddProjectDomainStatus503,
 	AddProjectMemberBody,
 	AddProjectMemberPath,
@@ -109,6 +120,15 @@ import type {
 	AggregatePageviewsStatus404,
 	AggregatePageviewsStatus410,
 	AggregatePageviewsStatus503,
+	ApprovePageIntegrityItemBody,
+	ApprovePageIntegrityItemQuery,
+	ApprovePageIntegrityItemResponse,
+	ApprovePageIntegrityItemStatus400,
+	ApprovePageIntegrityItemStatus401,
+	ApprovePageIntegrityItemStatus402,
+	ApprovePageIntegrityItemStatus403,
+	ApprovePageIntegrityItemStatus404,
+	ApprovePageIntegrityItemStatus410,
 	ApproveRollingReleaseStageBody,
 	ApproveRollingReleaseStagePath,
 	ApproveRollingReleaseStageQuery,
@@ -164,6 +184,35 @@ import type {
 	AssignAliasStatus404,
 	AssignAliasStatus409,
 	AssignAliasStatus410,
+	BatchApprovePageIntegrityItemsBody,
+	BatchApprovePageIntegrityItemsQuery,
+	BatchApprovePageIntegrityItemsResponse,
+	BatchApprovePageIntegrityItemsStatus400,
+	BatchApprovePageIntegrityItemsStatus401,
+	BatchApprovePageIntegrityItemsStatus402,
+	BatchApprovePageIntegrityItemsStatus403,
+	BatchApprovePageIntegrityItemsStatus404,
+	BatchApprovePageIntegrityItemsStatus410,
+	BatchDeletePageIntegrityItemsBody,
+	BatchDeletePageIntegrityItemsQuery,
+	BatchDeletePageIntegrityItemsResponse,
+	BatchDeletePageIntegrityItemsStatus400,
+	BatchDeletePageIntegrityItemsStatus401,
+	BatchDeletePageIntegrityItemsStatus402,
+	BatchDeletePageIntegrityItemsStatus403,
+	BatchDeletePageIntegrityItemsStatus404,
+	BatchDeletePageIntegrityItemsStatus409,
+	BatchDeletePageIntegrityItemsStatus410,
+	BatchRejectPageIntegrityItemsBody,
+	BatchRejectPageIntegrityItemsQuery,
+	BatchRejectPageIntegrityItemsResponse,
+	BatchRejectPageIntegrityItemsStatus400,
+	BatchRejectPageIntegrityItemsStatus401,
+	BatchRejectPageIntegrityItemsStatus402,
+	BatchRejectPageIntegrityItemsStatus403,
+	BatchRejectPageIntegrityItemsStatus404,
+	BatchRejectPageIntegrityItemsStatus409,
+	BatchRejectPageIntegrityItemsStatus410,
 	BatchRemoveProjectEnvBody,
 	BatchRemoveProjectEnvPath,
 	BatchRemoveProjectEnvQuery,
@@ -219,6 +268,14 @@ import type {
 	ClaimDomainOwnershipStatus404,
 	ClaimDomainOwnershipStatus409,
 	ClaimDomainOwnershipStatus410,
+	ClearPageIntegrityInventoryQuery,
+	ClearPageIntegrityInventoryResponse,
+	ClearPageIntegrityInventoryStatus400,
+	ClearPageIntegrityInventoryStatus401,
+	ClearPageIntegrityInventoryStatus402,
+	ClearPageIntegrityInventoryStatus403,
+	ClearPageIntegrityInventoryStatus404,
+	ClearPageIntegrityInventoryStatus410,
 	ClearRepositoryPermissionsPath,
 	ClearRepositoryPermissionsQuery,
 	ClearRepositoryPermissionsResponse,
@@ -417,6 +474,7 @@ import type {
 	CreateDeploymentStatus426,
 	CreateDeploymentStatus429,
 	CreateDeploymentStatus500,
+	CreateDeploymentStatus502,
 	CreateDeploymentStatus503,
 	CreateDrainBody,
 	CreateDrainQuery,
@@ -720,13 +778,10 @@ import type {
 	CreateSandboxesByNameForkV2Status402,
 	CreateSandboxesByNameForkV2Status403,
 	CreateSandboxesByNameForkV2Status404,
-	CreateSandboxesByNameForkV2Status409,
 	CreateSandboxesByNameForkV2Status410,
 	CreateSandboxesByNameForkV2Status422,
 	CreateSandboxesByNameForkV2Status429,
 	CreateSandboxesByNameForkV2Status500,
-	CreateSandboxesByNameForkV2Status502,
-	CreateSandboxesByNameForkV2Status503,
 	CreateSandboxesByNameForkV3Body,
 	CreateSandboxesByNameForkV3Path,
 	CreateSandboxesByNameForkV3Query,
@@ -736,13 +791,10 @@ import type {
 	CreateSandboxesByNameForkV3Status402,
 	CreateSandboxesByNameForkV3Status403,
 	CreateSandboxesByNameForkV3Status404,
-	CreateSandboxesByNameForkV3Status409,
 	CreateSandboxesByNameForkV3Status410,
 	CreateSandboxesByNameForkV3Status422,
 	CreateSandboxesByNameForkV3Status429,
 	CreateSandboxesByNameForkV3Status500,
-	CreateSandboxesByNameForkV3Status502,
-	CreateSandboxesByNameForkV3Status503,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Body,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Path,
 	CreateSandboxesSessionsBySessionIdSnapshotV2Query,
@@ -779,13 +831,10 @@ import type {
 	CreateSandboxesV2Status402,
 	CreateSandboxesV2Status403,
 	CreateSandboxesV2Status404,
-	CreateSandboxesV2Status409,
 	CreateSandboxesV2Status410,
 	CreateSandboxesV2Status422,
 	CreateSandboxesV2Status429,
 	CreateSandboxesV2Status500,
-	CreateSandboxesV2Status502,
-	CreateSandboxesV2Status503,
 	CreateSandboxesV3Body,
 	CreateSandboxesV3Query,
 	CreateSandboxesV3Response,
@@ -794,13 +843,10 @@ import type {
 	CreateSandboxesV3Status402,
 	CreateSandboxesV3Status403,
 	CreateSandboxesV3Status404,
-	CreateSandboxesV3Status409,
 	CreateSandboxesV3Status410,
 	CreateSandboxesV3Status422,
 	CreateSandboxesV3Status429,
 	CreateSandboxesV3Status500,
-	CreateSandboxesV3Status502,
-	CreateSandboxesV3Status503,
 	CreateSandboxesV4Body,
 	CreateSandboxesV4Query,
 	CreateSandboxesV4Response,
@@ -809,13 +855,10 @@ import type {
 	CreateSandboxesV4Status402,
 	CreateSandboxesV4Status403,
 	CreateSandboxesV4Status404,
-	CreateSandboxesV4Status409,
 	CreateSandboxesV4Status410,
 	CreateSandboxesV4Status422,
 	CreateSandboxesV4Status429,
 	CreateSandboxesV4Status500,
-	CreateSandboxesV4Status502,
-	CreateSandboxesV4Status503,
 	CreateSdkKeyBody,
 	CreateSdkKeyPath,
 	CreateSdkKeyQuery,
@@ -1279,6 +1322,16 @@ import type {
 	DeleteOrganizationDsyncGroupStatus410,
 	DeleteOrganizationDsyncGroupStatus412,
 	DeleteOrganizationDsyncGroupStatus428,
+	DeletePageIntegrityResourceBody,
+	DeletePageIntegrityResourceQuery,
+	DeletePageIntegrityResourceResponse,
+	DeletePageIntegrityResourceStatus400,
+	DeletePageIntegrityResourceStatus401,
+	DeletePageIntegrityResourceStatus402,
+	DeletePageIntegrityResourceStatus403,
+	DeletePageIntegrityResourceStatus404,
+	DeletePageIntegrityResourceStatus409,
+	DeletePageIntegrityResourceStatus410,
 	DeletePerimeterPath,
 	DeletePerimeterQuery,
 	DeletePerimeterResponse,
@@ -1437,6 +1490,16 @@ import type {
 	DeleteStorageStoresBlobByIdStatus409,
 	DeleteStorageStoresBlobByIdStatus410,
 	DeleteTeamBody,
+	DeleteTeamFirewallConfigPath,
+	DeleteTeamFirewallConfigQuery,
+	DeleteTeamFirewallConfigResponse,
+	DeleteTeamFirewallConfigStatus400,
+	DeleteTeamFirewallConfigStatus401,
+	DeleteTeamFirewallConfigStatus402,
+	DeleteTeamFirewallConfigStatus403,
+	DeleteTeamFirewallConfigStatus404,
+	DeleteTeamFirewallConfigStatus410,
+	DeleteTeamFirewallConfigStatus500,
 	DeleteTeamInviteCodePath,
 	DeleteTeamInviteCodeResponse,
 	DeleteTeamInviteCodeStatus400,
@@ -1916,6 +1979,7 @@ import type {
 	GetDeploymentStatus404,
 	GetDeploymentStatus410,
 	GetDeploymentStatus429,
+	GetDeploymentStatus502,
 	GetDeploymentsQuery,
 	GetDeploymentsResponse,
 	GetDeploymentsStatus400,
@@ -2348,6 +2412,21 @@ import type {
 	GetOrganizationStatus403,
 	GetOrganizationStatus404,
 	GetOrganizationStatus410,
+	GetPageIntegrityConfigQuery,
+	GetPageIntegrityConfigResponse,
+	GetPageIntegrityConfigStatus400,
+	GetPageIntegrityConfigStatus401,
+	GetPageIntegrityConfigStatus403,
+	GetPageIntegrityConfigStatus404,
+	GetPageIntegrityConfigStatus410,
+	GetPageIntegrityScriptSrcPreviewQuery,
+	GetPageIntegrityScriptSrcPreviewResponse,
+	GetPageIntegrityScriptSrcPreviewStatus400,
+	GetPageIntegrityScriptSrcPreviewStatus401,
+	GetPageIntegrityScriptSrcPreviewStatus402,
+	GetPageIntegrityScriptSrcPreviewStatus403,
+	GetPageIntegrityScriptSrcPreviewStatus404,
+	GetPageIntegrityScriptSrcPreviewStatus410,
 	GetPerimeterPath,
 	GetPerimeterQuery,
 	GetPerimeterResponse,
@@ -2505,6 +2584,14 @@ import type {
 	GetRollingReleaseConfigStatus403,
 	GetRollingReleaseConfigStatus404,
 	GetRollingReleaseConfigStatus410,
+	GetRollingReleaseHealthChecksPath,
+	GetRollingReleaseHealthChecksQuery,
+	GetRollingReleaseHealthChecksResponse,
+	GetRollingReleaseHealthChecksStatus400,
+	GetRollingReleaseHealthChecksStatus401,
+	GetRollingReleaseHealthChecksStatus403,
+	GetRollingReleaseHealthChecksStatus404,
+	GetRollingReleaseHealthChecksStatus410,
 	GetRollingReleasePath,
 	GetRollingReleaseQuery,
 	GetRollingReleaseResponse,
@@ -2513,6 +2600,14 @@ import type {
 	GetRollingReleaseStatus403,
 	GetRollingReleaseStatus404,
 	GetRollingReleaseStatus410,
+	GetRollingReleaseV2Path,
+	GetRollingReleaseV2Query,
+	GetRollingReleaseV2Response,
+	GetRollingReleaseV2Status400,
+	GetRollingReleaseV2Status401,
+	GetRollingReleaseV2Status403,
+	GetRollingReleaseV2Status404,
+	GetRollingReleaseV2Status410,
 	GetRootResponse,
 	GetRootStatus400,
 	GetRootStatus401,
@@ -2648,6 +2743,21 @@ import type {
 	GetTeamAccessRequestStatus403,
 	GetTeamAccessRequestStatus404,
 	GetTeamAccessRequestStatus410,
+	GetTeamFirewallConfigPath,
+	GetTeamFirewallConfigProjectsQuery,
+	GetTeamFirewallConfigProjectsResponse,
+	GetTeamFirewallConfigProjectsStatus400,
+	GetTeamFirewallConfigProjectsStatus401,
+	GetTeamFirewallConfigProjectsStatus403,
+	GetTeamFirewallConfigProjectsStatus404,
+	GetTeamFirewallConfigProjectsStatus410,
+	GetTeamFirewallConfigQuery,
+	GetTeamFirewallConfigResponse,
+	GetTeamFirewallConfigStatus400,
+	GetTeamFirewallConfigStatus401,
+	GetTeamFirewallConfigStatus403,
+	GetTeamFirewallConfigStatus404,
+	GetTeamFirewallConfigStatus410,
 	GetTeamMembersPath,
 	GetTeamMembersQuery,
 	GetTeamMembersResponse,
@@ -3199,6 +3309,14 @@ import type {
 	ListOrganizationTeamsStatus403,
 	ListOrganizationTeamsStatus404,
 	ListOrganizationTeamsStatus410,
+	ListPageIntegrityItemsQuery,
+	ListPageIntegrityItemsResponse,
+	ListPageIntegrityItemsStatus400,
+	ListPageIntegrityItemsStatus401,
+	ListPageIntegrityItemsStatus402,
+	ListPageIntegrityItemsStatus403,
+	ListPageIntegrityItemsStatus404,
+	ListPageIntegrityItemsStatus410,
 	ListPerimetersQuery,
 	ListPerimetersResponse,
 	ListPerimetersStatus400,
@@ -3323,6 +3441,29 @@ import type {
 	ListSharedEnvVariableStatus403,
 	ListSharedEnvVariableStatus404,
 	ListSharedEnvVariableStatus410,
+	ListSuggestedConnectSrcPatternsQuery,
+	ListSuggestedConnectSrcPatternsResponse,
+	ListSuggestedConnectSrcPatternsStatus400,
+	ListSuggestedConnectSrcPatternsStatus401,
+	ListSuggestedConnectSrcPatternsStatus402,
+	ListSuggestedConnectSrcPatternsStatus403,
+	ListSuggestedConnectSrcPatternsStatus404,
+	ListSuggestedConnectSrcPatternsStatus410,
+	ListSuggestedScriptApprovalPatternsQuery,
+	ListSuggestedScriptApprovalPatternsResponse,
+	ListSuggestedScriptApprovalPatternsStatus400,
+	ListSuggestedScriptApprovalPatternsStatus401,
+	ListSuggestedScriptApprovalPatternsStatus402,
+	ListSuggestedScriptApprovalPatternsStatus403,
+	ListSuggestedScriptApprovalPatternsStatus404,
+	ListSuggestedScriptApprovalPatternsStatus410,
+	ListTeamFirewallConfigsQuery,
+	ListTeamFirewallConfigsResponse,
+	ListTeamFirewallConfigsStatus400,
+	ListTeamFirewallConfigsStatus401,
+	ListTeamFirewallConfigsStatus403,
+	ListTeamFirewallConfigsStatus404,
+	ListTeamFirewallConfigsStatus410,
 	ListTeamFlagSettingsPath,
 	ListTeamFlagSettingsQuery,
 	ListTeamFlagSettingsResponse,
@@ -3455,6 +3596,17 @@ import type {
 	LookupFlagLabelsStatus404,
 	LookupFlagLabelsStatus410,
 	LookupFlagLabelsStatus503,
+	ModifyTeamFirewallConfigDraftBody,
+	ModifyTeamFirewallConfigDraftPath,
+	ModifyTeamFirewallConfigDraftQuery,
+	ModifyTeamFirewallConfigDraftResponse,
+	ModifyTeamFirewallConfigDraftStatus400,
+	ModifyTeamFirewallConfigDraftStatus401,
+	ModifyTeamFirewallConfigDraftStatus402,
+	ModifyTeamFirewallConfigDraftStatus403,
+	ModifyTeamFirewallConfigDraftStatus404,
+	ModifyTeamFirewallConfigDraftStatus410,
+	ModifyTeamFirewallConfigDraftStatus500,
 	MoveProjectDomainBody,
 	MoveProjectDomainPath,
 	MoveProjectDomainQuery,
@@ -3466,6 +3618,7 @@ import type {
 	MoveProjectDomainStatus409,
 	MoveProjectDomainStatus410,
 	MoveProjectDomainStatus429,
+	MoveProjectDomainStatus502,
 	PatchDomainBody,
 	PatchDomainPath,
 	PatchDomainQuery,
@@ -3577,6 +3730,16 @@ import type {
 	PutOrganizationTeamDsyncStatus409,
 	PutOrganizationTeamDsyncStatus410,
 	PutOrganizationTeamDsyncStatus412,
+	PutPageIntegrityConfigBody,
+	PutPageIntegrityConfigQuery,
+	PutPageIntegrityConfigResponse,
+	PutPageIntegrityConfigStatus400,
+	PutPageIntegrityConfigStatus401,
+	PutPageIntegrityConfigStatus402,
+	PutPageIntegrityConfigStatus403,
+	PutPageIntegrityConfigStatus404,
+	PutPageIntegrityConfigStatus409,
+	PutPageIntegrityConfigStatus410,
 	PutPerimeterBody,
 	PutPerimeterPath,
 	PutPerimeterQuery,
@@ -3596,6 +3759,16 @@ import type {
 	PutProjectDaemonInstancesStatus404,
 	PutProjectDaemonInstancesStatus409,
 	PutProjectDaemonInstancesStatus410,
+	PutTeamFirewallConfigBody,
+	PutTeamFirewallConfigQuery,
+	PutTeamFirewallConfigResponse,
+	PutTeamFirewallConfigStatus400,
+	PutTeamFirewallConfigStatus401,
+	PutTeamFirewallConfigStatus402,
+	PutTeamFirewallConfigStatus403,
+	PutTeamFirewallConfigStatus404,
+	PutTeamFirewallConfigStatus410,
+	PutTeamFirewallConfigStatus500,
 	ReadAccessGroupPath,
 	ReadAccessGroupProjectPath,
 	ReadAccessGroupProjectQuery,
@@ -3657,6 +3830,16 @@ import type {
 	RecordEventsStatus403,
 	RecordEventsStatus404,
 	RecordEventsStatus410,
+	RejectPageIntegrityItemBody,
+	RejectPageIntegrityItemQuery,
+	RejectPageIntegrityItemResponse,
+	RejectPageIntegrityItemStatus400,
+	RejectPageIntegrityItemStatus401,
+	RejectPageIntegrityItemStatus402,
+	RejectPageIntegrityItemStatus403,
+	RejectPageIntegrityItemStatus404,
+	RejectPageIntegrityItemStatus409,
+	RejectPageIntegrityItemStatus410,
 	RemoveBypassIpBody,
 	RemoveBypassIpQuery,
 	RemoveBypassIpResponse,
@@ -3831,6 +4014,7 @@ import type {
 	RequestAccessToTeamStatus404,
 	RequestAccessToTeamStatus410,
 	RequestAccessToTeamStatus429,
+	RequestAccessToTeamStatus502,
 	RequestAccessToTeamStatus503,
 	RequestDeleteBody,
 	RequestDeleteResponse,
@@ -4491,6 +4675,7 @@ import type {
 	UpdateProjectDomainStatus409,
 	UpdateProjectDomainStatus410,
 	UpdateProjectDomainStatus429,
+	UpdateProjectDomainStatus502,
 	UpdateProjectPath,
 	UpdateProjectProtectionBypassBody,
 	UpdateProjectProtectionBypassPath,
@@ -4629,6 +4814,16 @@ import type {
 	UpdateStaticIpsStatus409,
 	UpdateStaticIpsStatus410,
 	UpdateStaticIpsStatus500,
+	UpdateTeamFirewallConfigBody,
+	UpdateTeamFirewallConfigQuery,
+	UpdateTeamFirewallConfigResponse,
+	UpdateTeamFirewallConfigStatus400,
+	UpdateTeamFirewallConfigStatus401,
+	UpdateTeamFirewallConfigStatus402,
+	UpdateTeamFirewallConfigStatus403,
+	UpdateTeamFirewallConfigStatus404,
+	UpdateTeamFirewallConfigStatus410,
+	UpdateTeamFirewallConfigStatus500,
 	UpdateTeamMemberBody,
 	UpdateTeamMemberPath,
 	UpdateTeamMemberResponse,
@@ -9969,6 +10164,7 @@ export async function getDeployment(
 			| GetDeploymentStatus404
 			| GetDeploymentStatus410
 			| GetDeploymentStatus429
+			| GetDeploymentStatus502
 		>,
 		null,
 		Record<string, string>,
@@ -10016,6 +10212,7 @@ export async function createDeployment(
 			| CreateDeploymentStatus426
 			| CreateDeploymentStatus429
 			| CreateDeploymentStatus500
+			| CreateDeploymentStatus502
 			| CreateDeploymentStatus503
 		>,
 		CreateDeploymentBody,
@@ -20378,6 +20575,7 @@ export async function updateProjectDomain(
 			| UpdateProjectDomainStatus409
 			| UpdateProjectDomainStatus410
 			| UpdateProjectDomainStatus429
+			| UpdateProjectDomainStatus502
 		>,
 		UpdateProjectDomainBody,
 		Record<string, string>,
@@ -20482,6 +20680,7 @@ export async function addProjectDomain(
 			| AddProjectDomainStatus409
 			| AddProjectDomainStatus410
 			| AddProjectDomainStatus429
+			| AddProjectDomainStatus502
 			| AddProjectDomainStatus503
 		>,
 		AddProjectDomainBody,
@@ -20537,6 +20736,7 @@ export async function moveProjectDomain(
 			| MoveProjectDomainStatus409
 			| MoveProjectDomainStatus410
 			| MoveProjectDomainStatus429
+			| MoveProjectDomainStatus502
 		>,
 		MoveProjectDomainBody,
 		Record<string, string>,
@@ -21075,6 +21275,104 @@ export async function updateRollingReleaseConfig(
 	>({
 		method: "PATCH",
 		url: `/v1/projects/${encodeURIComponent(String(pathParams.idOrName))}/rolling-release/config`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get the rolling release for a project
+ * @description Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+ * @link /v2/projects/{idOrName}/rolling-release
+ */
+export async function getRollingReleaseV2(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetRollingReleaseV2Path;
+		queryParams?: Partial<GetRollingReleaseV2Query>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.idOrName == null || String(pathParams.idOrName) === "") {
+		throw new Error(`Missing required path parameter: idOrName`);
+	}
+	const data = await request<
+		GetRollingReleaseV2Response,
+		ErrorWrapper<
+			| GetRollingReleaseV2Status400
+			| GetRollingReleaseV2Status401
+			| GetRollingReleaseV2Status403
+			| GetRollingReleaseV2Status404
+			| GetRollingReleaseV2Status410
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetRollingReleaseV2Query>,
+		GetRollingReleaseV2Path
+	>({
+		method: "GET",
+		url: `/v2/projects/${encodeURIComponent(String(pathParams.idOrName))}/rolling-release`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List the health checks of a rolling release stage
+ * @description Return the health-check runs of one stage of a rolling releases v2 release, newest first.
+ * @link /v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks
+ */
+export async function getRollingReleaseHealthChecks(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetRollingReleaseHealthChecksPath;
+		queryParams?: Partial<GetRollingReleaseHealthChecksQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.idOrName == null || String(pathParams.idOrName) === "") {
+		throw new Error(`Missing required path parameter: idOrName`);
+	}
+
+	if (pathParams?.releaseId == null || String(pathParams.releaseId) === "") {
+		throw new Error(`Missing required path parameter: releaseId`);
+	}
+
+	if (pathParams?.stageIndex == null || String(pathParams.stageIndex) === "") {
+		throw new Error(`Missing required path parameter: stageIndex`);
+	}
+	const data = await request<
+		GetRollingReleaseHealthChecksResponse,
+		ErrorWrapper<
+			| GetRollingReleaseHealthChecksStatus400
+			| GetRollingReleaseHealthChecksStatus401
+			| GetRollingReleaseHealthChecksStatus403
+			| GetRollingReleaseHealthChecksStatus404
+			| GetRollingReleaseHealthChecksStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetRollingReleaseHealthChecksQuery>,
+		GetRollingReleaseHealthChecksPath
+	>({
+		method: "GET",
+		url: `/v2/projects/${encodeURIComponent(String(pathParams.idOrName))}/rolling-release/${encodeURIComponent(String(pathParams.releaseId))}/stages/${encodeURIComponent(String(pathParams.stageIndex))}/health-checks`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -21835,13 +22133,10 @@ export async function createSandboxesV2(
 			| CreateSandboxesV2Status402
 			| CreateSandboxesV2Status403
 			| CreateSandboxesV2Status404
-			| CreateSandboxesV2Status409
 			| CreateSandboxesV2Status410
 			| CreateSandboxesV2Status422
 			| CreateSandboxesV2Status429
 			| CreateSandboxesV2Status500
-			| CreateSandboxesV2Status502
-			| CreateSandboxesV2Status503
 		>,
 		CreateSandboxesV2Body,
 		Record<string, string>,
@@ -23195,13 +23490,10 @@ export async function createSandboxesByNameForkV2(
 			| CreateSandboxesByNameForkV2Status402
 			| CreateSandboxesByNameForkV2Status403
 			| CreateSandboxesByNameForkV2Status404
-			| CreateSandboxesByNameForkV2Status409
 			| CreateSandboxesByNameForkV2Status410
 			| CreateSandboxesByNameForkV2Status422
 			| CreateSandboxesByNameForkV2Status429
 			| CreateSandboxesByNameForkV2Status500
-			| CreateSandboxesByNameForkV2Status502
-			| CreateSandboxesByNameForkV2Status503
 		>,
 		CreateSandboxesByNameForkV2Body,
 		Record<string, string>,
@@ -23245,13 +23537,10 @@ export async function createSandboxesV3(
 			| CreateSandboxesV3Status402
 			| CreateSandboxesV3Status403
 			| CreateSandboxesV3Status404
-			| CreateSandboxesV3Status409
 			| CreateSandboxesV3Status410
 			| CreateSandboxesV3Status422
 			| CreateSandboxesV3Status429
 			| CreateSandboxesV3Status500
-			| CreateSandboxesV3Status502
-			| CreateSandboxesV3Status503
 		>,
 		CreateSandboxesV3Body,
 		Record<string, string>,
@@ -23353,13 +23642,10 @@ export async function createSandboxesByNameForkV3(
 			| CreateSandboxesByNameForkV3Status402
 			| CreateSandboxesByNameForkV3Status403
 			| CreateSandboxesByNameForkV3Status404
-			| CreateSandboxesByNameForkV3Status409
 			| CreateSandboxesByNameForkV3Status410
 			| CreateSandboxesByNameForkV3Status422
 			| CreateSandboxesByNameForkV3Status429
 			| CreateSandboxesByNameForkV3Status500
-			| CreateSandboxesByNameForkV3Status502
-			| CreateSandboxesByNameForkV3Status503
 		>,
 		CreateSandboxesByNameForkV3Body,
 		Record<string, string>,
@@ -23403,13 +23689,10 @@ export async function createSandboxesV4(
 			| CreateSandboxesV4Status402
 			| CreateSandboxesV4Status403
 			| CreateSandboxesV4Status404
-			| CreateSandboxesV4Status409
 			| CreateSandboxesV4Status410
 			| CreateSandboxesV4Status422
 			| CreateSandboxesV4Status429
 			| CreateSandboxesV4Status500
-			| CreateSandboxesV4Status502
-			| CreateSandboxesV4Status503
 		>,
 		CreateSandboxesV4Body,
 		Record<string, string>,
@@ -23685,6 +23968,365 @@ export async function deleteSecurityFirewallConfigByConfigVersion(
 }
 
 /**
+ * @summary Read Team Firewall Configuration
+ * @description List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+ * @link /v1/security/firewall/team-config
+ */
+export async function listTeamFirewallConfigs(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<ListTeamFirewallConfigsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListTeamFirewallConfigsResponse,
+		ErrorWrapper<
+			| ListTeamFirewallConfigsStatus400
+			| ListTeamFirewallConfigsStatus401
+			| ListTeamFirewallConfigsStatus403
+			| ListTeamFirewallConfigsStatus404
+			| ListTeamFirewallConfigsStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListTeamFirewallConfigsQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/firewall/team-config`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Put Team Firewall Configuration
+ * @description Replace the team-scoped WAF config with the provided rules and settings, then publish and project it — the team analog of put-config and the whole-config counterpart to update-team-firewall-config (single patch). Force-applies straight to active, bypassing the draft flow; any existing draft is preserved by re-applying its staged changes on top of the new version.
+ * @link /v1/security/firewall/team-config
+ */
+export async function putTeamFirewallConfig(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: PutTeamFirewallConfigBody;
+		queryParams?: Partial<PutTeamFirewallConfigQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		PutTeamFirewallConfigResponse,
+		ErrorWrapper<
+			| PutTeamFirewallConfigStatus400
+			| PutTeamFirewallConfigStatus401
+			| PutTeamFirewallConfigStatus402
+			| PutTeamFirewallConfigStatus403
+			| PutTeamFirewallConfigStatus404
+			| PutTeamFirewallConfigStatus410
+			| PutTeamFirewallConfigStatus500
+		>,
+		PutTeamFirewallConfigBody,
+		Record<string, string>,
+		Partial<PutTeamFirewallConfigQuery>,
+		Record<string, string>
+	>({
+		method: "PUT",
+		url: `/v1/security/firewall/team-config`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update Team Firewall Configuration
+ * @description Apply a single patch to the team-scoped WAF config, publishing straight to active and projecting it to the team security config metadata row via {@link applyToTeam} — bypassing the draft → modify-team-firewall-config → activate-team-firewall-config flow. Any existing draft is preserved (its staged changes are re-applied on top of the new version). Team-scoped mirror of update-config (the single-patch counterpart to put-team-firewall-config).
+ * @link /v1/security/firewall/team-config
+ */
+export async function updateTeamFirewallConfig(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: UpdateTeamFirewallConfigBody;
+		queryParams?: Partial<UpdateTeamFirewallConfigQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		UpdateTeamFirewallConfigResponse,
+		ErrorWrapper<
+			| UpdateTeamFirewallConfigStatus400
+			| UpdateTeamFirewallConfigStatus401
+			| UpdateTeamFirewallConfigStatus402
+			| UpdateTeamFirewallConfigStatus403
+			| UpdateTeamFirewallConfigStatus404
+			| UpdateTeamFirewallConfigStatus410
+			| UpdateTeamFirewallConfigStatus500
+		>,
+		UpdateTeamFirewallConfigBody,
+		Record<string, string>,
+		Partial<UpdateTeamFirewallConfigQuery>,
+		Record<string, string>
+	>({
+		method: "PATCH",
+		url: `/v1/security/firewall/team-config`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read Project Firewall Configurations for a Team
+ * @description Batch-read of the active firewall config for a set of the team's projects. Accepts a comma-separated list of project ids and returns a map of project id to the joined project (id, name, slug, avatar) and its public active firewall config (`null` when the project has none). Projects that are unknown to the team, deleted, or not readable by the caller are omitted from the map.
+ * @link /v1/security/firewall/team-config/projects
+ */
+export async function getTeamFirewallConfigProjects(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: GetTeamFirewallConfigProjectsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetTeamFirewallConfigProjectsResponse,
+		ErrorWrapper<
+			| GetTeamFirewallConfigProjectsStatus400
+			| GetTeamFirewallConfigProjectsStatus401
+			| GetTeamFirewallConfigProjectsStatus403
+			| GetTeamFirewallConfigProjectsStatus404
+			| GetTeamFirewallConfigProjectsStatus410
+		>,
+		null,
+		Record<string, string>,
+		GetTeamFirewallConfigProjectsQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/firewall/team-config/projects`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read Team Firewall Configuration Version
+ * @description Read a single team-scoped WAF config version (`active`, `draft`, or `{n}`) from the `:configVersion` path segment. Team-scoped mirror of get-firewall-config; use list-team-firewall-config to fetch active + draft together.
+ * @link /v1/security/firewall/team-config/{configVersion}
+ */
+export async function getTeamFirewallConfig(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetTeamFirewallConfigPath;
+		queryParams?: Partial<GetTeamFirewallConfigQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.configVersion == null || String(pathParams.configVersion) === "") {
+		throw new Error(`Missing required path parameter: configVersion`);
+	}
+	const data = await request<
+		GetTeamFirewallConfigResponse,
+		ErrorWrapper<
+			| GetTeamFirewallConfigStatus400
+			| GetTeamFirewallConfigStatus401
+			| GetTeamFirewallConfigStatus403
+			| GetTeamFirewallConfigStatus404
+			| GetTeamFirewallConfigStatus410
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetTeamFirewallConfigQuery>,
+		GetTeamFirewallConfigPath
+	>({
+		method: "GET",
+		url: `/v1/security/firewall/team-config/${encodeURIComponent(String(pathParams.configVersion))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Modify Team Firewall Draft Configuration
+ * @description Modify the team-scoped WAF draft config (e.g. add a custom rule). Mirrors the project-scoped modify-firewall-config endpoint but persists to the team's security config draft (`v1_sc#draft`) instead of a project config. The draft is authored only; it is not projected to the proxy metadata row here.
+ * @link /v1/security/firewall/team-config/{configVersion}
+ */
+export async function modifyTeamFirewallConfigDraft(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: ModifyTeamFirewallConfigDraftPath;
+		body: ModifyTeamFirewallConfigDraftBody;
+		queryParams?: Partial<ModifyTeamFirewallConfigDraftQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.configVersion == null || String(pathParams.configVersion) === "") {
+		throw new Error(`Missing required path parameter: configVersion`);
+	}
+	const data = await request<
+		ModifyTeamFirewallConfigDraftResponse,
+		ErrorWrapper<
+			| ModifyTeamFirewallConfigDraftStatus400
+			| ModifyTeamFirewallConfigDraftStatus401
+			| ModifyTeamFirewallConfigDraftStatus402
+			| ModifyTeamFirewallConfigDraftStatus403
+			| ModifyTeamFirewallConfigDraftStatus404
+			| ModifyTeamFirewallConfigDraftStatus410
+			| ModifyTeamFirewallConfigDraftStatus500
+		>,
+		ModifyTeamFirewallConfigDraftBody,
+		Record<string, string>,
+		Partial<ModifyTeamFirewallConfigDraftQuery>,
+		ModifyTeamFirewallConfigDraftPath
+	>({
+		method: "PATCH",
+		url: `/v1/security/firewall/team-config/${encodeURIComponent(String(pathParams.configVersion))}`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete Team Firewall Configuration Version
+ * @description Delete a team-scoped WAF config version — typically the draft, discarding any staged (unpublished) changes. The active version can never be deleted here. Team-scoped mirror of remove-firewall-config.
+ * @link /v1/security/firewall/team-config/{configVersion}
+ */
+export async function deleteTeamFirewallConfig(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: DeleteTeamFirewallConfigPath;
+		queryParams?: Partial<DeleteTeamFirewallConfigQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.configVersion == null || String(pathParams.configVersion) === "") {
+		throw new Error(`Missing required path parameter: configVersion`);
+	}
+	const data = await request<
+		DeleteTeamFirewallConfigResponse,
+		ErrorWrapper<
+			| DeleteTeamFirewallConfigStatus400
+			| DeleteTeamFirewallConfigStatus401
+			| DeleteTeamFirewallConfigStatus402
+			| DeleteTeamFirewallConfigStatus403
+			| DeleteTeamFirewallConfigStatus404
+			| DeleteTeamFirewallConfigStatus410
+			| DeleteTeamFirewallConfigStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<DeleteTeamFirewallConfigQuery>,
+		DeleteTeamFirewallConfigPath
+	>({
+		method: "DELETE",
+		url: `/v1/security/firewall/team-config/${encodeURIComponent(String(pathParams.configVersion))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Activate Team Firewall Configuration
+ * @description Promotes a team-scoped WAF draft (or a previously published version) to active and projects it to the team security config (`PK=team_<id>`, `SK=v1_sc`) row in the proxy metadata table via {@link applyToTeam}. Team-scoped mirror of activate-firewall-config; there is no project apply or seawall replication.
+ * @link /v1/security/firewall/team-config/{configVersion}/activate
+ */
+export async function activateTeamFirewallConfig(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ActivateTeamFirewallConfigPath;
+		queryParams?: Partial<ActivateTeamFirewallConfigQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.configVersion == null || String(pathParams.configVersion) === "") {
+		throw new Error(`Missing required path parameter: configVersion`);
+	}
+	const data = await request<
+		ActivateTeamFirewallConfigResponse,
+		ErrorWrapper<
+			| ActivateTeamFirewallConfigStatus400
+			| ActivateTeamFirewallConfigStatus401
+			| ActivateTeamFirewallConfigStatus402
+			| ActivateTeamFirewallConfigStatus403
+			| ActivateTeamFirewallConfigStatus404
+			| ActivateTeamFirewallConfigStatus410
+			| ActivateTeamFirewallConfigStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<ActivateTeamFirewallConfigQuery>,
+		ActivateTeamFirewallConfigPath
+	>({
+		method: "POST",
+		url: `/v1/security/firewall/team-config/${encodeURIComponent(String(pathParams.configVersion))}/activate`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Returns activated WAF config
  * @description Promotes a draft WAF config to an active config
  * @link /v1/security/firewall/config/{configVersion}/activate
@@ -23824,7 +24466,7 @@ export async function addBypassIp(
 		queryParams,
 		config,
 	}: {
-		body?: AddBypassIpBody;
+		body: AddBypassIpBody;
 		queryParams: AddBypassIpQuery;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
@@ -23869,7 +24511,7 @@ export async function removeBypassIp(
 		queryParams,
 		config,
 	}: {
-		body?: RemoveBypassIpBody;
+		body: RemoveBypassIpBody;
 		queryParams: RemoveBypassIpQuery;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
@@ -24022,6 +24664,564 @@ export async function generateFirewallRule(
 		method: "POST",
 		url: `/v1/security/firewall/config/generate-rule`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read Page Integrity Config
+ * @description Retrieve the Page Integrity configuration for a project
+ * @link /v1/security/page-integrity/config
+ */
+export async function getPageIntegrityConfig(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: GetPageIntegrityConfigQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetPageIntegrityConfigResponse,
+		ErrorWrapper<
+			| GetPageIntegrityConfigStatus400
+			| GetPageIntegrityConfigStatus401
+			| GetPageIntegrityConfigStatus403
+			| GetPageIntegrityConfigStatus404
+			| GetPageIntegrityConfigStatus410
+		>,
+		null,
+		Record<string, string>,
+		GetPageIntegrityConfigQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/page-integrity/config`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update Page Integrity Config
+ * @description Create or update the Page Integrity configuration for a project
+ * @link /v1/security/page-integrity/config
+ */
+export async function putPageIntegrityConfig(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: PutPageIntegrityConfigBody;
+		queryParams: PutPageIntegrityConfigQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		PutPageIntegrityConfigResponse,
+		ErrorWrapper<
+			| PutPageIntegrityConfigStatus400
+			| PutPageIntegrityConfigStatus401
+			| PutPageIntegrityConfigStatus402
+			| PutPageIntegrityConfigStatus403
+			| PutPageIntegrityConfigStatus404
+			| PutPageIntegrityConfigStatus409
+			| PutPageIntegrityConfigStatus410
+		>,
+		PutPageIntegrityConfigBody,
+		Record<string, string>,
+		PutPageIntegrityConfigQuery,
+		Record<string, string>
+	>({
+		method: "PUT",
+		url: `/v1/security/page-integrity/config`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Preview Page Integrity Enforced CSP
+ * @description Preview the CSP directives Page Integrity would enforce for a project.
+ * @link /v1/security/page-integrity/config/script-src-preview
+ */
+export async function getPageIntegrityScriptSrcPreview(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: GetPageIntegrityScriptSrcPreviewQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		GetPageIntegrityScriptSrcPreviewResponse,
+		ErrorWrapper<
+			| GetPageIntegrityScriptSrcPreviewStatus400
+			| GetPageIntegrityScriptSrcPreviewStatus401
+			| GetPageIntegrityScriptSrcPreviewStatus402
+			| GetPageIntegrityScriptSrcPreviewStatus403
+			| GetPageIntegrityScriptSrcPreviewStatus404
+			| GetPageIntegrityScriptSrcPreviewStatus410
+		>,
+		null,
+		Record<string, string>,
+		GetPageIntegrityScriptSrcPreviewQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/page-integrity/config/script-src-preview`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Clear Page Integrity Inventory
+ * @description Clear all Page Integrity inventory resources for a project.
+ * @link /v1/security/page-integrity/inventory/clear
+ */
+export async function clearPageIntegrityInventory(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ClearPageIntegrityInventoryQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ClearPageIntegrityInventoryResponse,
+		ErrorWrapper<
+			| ClearPageIntegrityInventoryStatus400
+			| ClearPageIntegrityInventoryStatus401
+			| ClearPageIntegrityInventoryStatus402
+			| ClearPageIntegrityInventoryStatus403
+			| ClearPageIntegrityInventoryStatus404
+			| ClearPageIntegrityInventoryStatus410
+		>,
+		null,
+		Record<string, string>,
+		ClearPageIntegrityInventoryQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/inventory/clear`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete Page Integrity Resource
+ * @description Delete a resource (script or header) from the Page Integrity inventory
+ * @link /v1/security/page-integrity/inventory
+ */
+export async function deletePageIntegrityResource(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: DeletePageIntegrityResourceBody;
+		queryParams: DeletePageIntegrityResourceQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		DeletePageIntegrityResourceResponse,
+		ErrorWrapper<
+			| DeletePageIntegrityResourceStatus400
+			| DeletePageIntegrityResourceStatus401
+			| DeletePageIntegrityResourceStatus402
+			| DeletePageIntegrityResourceStatus403
+			| DeletePageIntegrityResourceStatus404
+			| DeletePageIntegrityResourceStatus409
+			| DeletePageIntegrityResourceStatus410
+		>,
+		DeletePageIntegrityResourceBody,
+		Record<string, string>,
+		DeletePageIntegrityResourceQuery,
+		Record<string, string>
+	>({
+		method: "DELETE",
+		url: `/v1/security/page-integrity/inventory`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Page Integrity Inventory Items
+ * @description List Page Integrity inventory items (scripts and headers) for a project. The optional `environment` query param (`production` | `preview`) filters script and connect-src items by their sticky seen-in flags; header items carry no environment flags and are always returned.
+ * @link /v1/security/page-integrity/resources
+ */
+export async function listPageIntegrityItems(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ListPageIntegrityItemsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListPageIntegrityItemsResponse,
+		ErrorWrapper<
+			| ListPageIntegrityItemsStatus400
+			| ListPageIntegrityItemsStatus401
+			| ListPageIntegrityItemsStatus402
+			| ListPageIntegrityItemsStatus403
+			| ListPageIntegrityItemsStatus404
+			| ListPageIntegrityItemsStatus410
+		>,
+		null,
+		Record<string, string>,
+		ListPageIntegrityItemsQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/page-integrity/resources`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Suggested Connect-Src Patterns
+ * @description List suggested connect-src normalization patterns for a project's pending connections, with match counts. Without `url`, returns grouped winners (`count >= 2`). With `url`, returns every selectable alternative for that connection.
+ * @link /v1/security/page-integrity/resources/connect-src/pattern-suggestions
+ */
+export async function listSuggestedConnectSrcPatterns(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ListSuggestedConnectSrcPatternsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListSuggestedConnectSrcPatternsResponse,
+		ErrorWrapper<
+			| ListSuggestedConnectSrcPatternsStatus400
+			| ListSuggestedConnectSrcPatternsStatus401
+			| ListSuggestedConnectSrcPatternsStatus402
+			| ListSuggestedConnectSrcPatternsStatus403
+			| ListSuggestedConnectSrcPatternsStatus404
+			| ListSuggestedConnectSrcPatternsStatus410
+		>,
+		null,
+		Record<string, string>,
+		ListSuggestedConnectSrcPatternsQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/page-integrity/resources/connect-src/pattern-suggestions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Suggested Script Approval Patterns
+ * @description Suggest tightly-scoped script approval patterns from the full inventory.
+ * @link /v1/security/page-integrity/resources/script-src/pattern-suggestions
+ */
+export async function listSuggestedScriptApprovalPatterns(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams: ListSuggestedScriptApprovalPatternsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ListSuggestedScriptApprovalPatternsResponse,
+		ErrorWrapper<
+			| ListSuggestedScriptApprovalPatternsStatus400
+			| ListSuggestedScriptApprovalPatternsStatus401
+			| ListSuggestedScriptApprovalPatternsStatus402
+			| ListSuggestedScriptApprovalPatternsStatus403
+			| ListSuggestedScriptApprovalPatternsStatus404
+			| ListSuggestedScriptApprovalPatternsStatus410
+		>,
+		null,
+		Record<string, string>,
+		ListSuggestedScriptApprovalPatternsQuery,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/v1/security/page-integrity/resources/script-src/pattern-suggestions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Approve Page Integrity Inventory Item
+ * @description Approve a Page Integrity inventory item (script or header).
+ * @link /v1/security/page-integrity/resources/approve
+ */
+export async function approvePageIntegrityItem(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: ApprovePageIntegrityItemBody;
+		queryParams: ApprovePageIntegrityItemQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		ApprovePageIntegrityItemResponse,
+		ErrorWrapper<
+			| ApprovePageIntegrityItemStatus400
+			| ApprovePageIntegrityItemStatus401
+			| ApprovePageIntegrityItemStatus402
+			| ApprovePageIntegrityItemStatus403
+			| ApprovePageIntegrityItemStatus404
+			| ApprovePageIntegrityItemStatus410
+		>,
+		ApprovePageIntegrityItemBody,
+		Record<string, string>,
+		ApprovePageIntegrityItemQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/resources/approve`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Reject Page Integrity Inventory Item
+ * @description Reject a Page Integrity inventory item (script or header). For headers, reject moves the hash into `rejectedHashes` and deletes the embedded pending observation entry in one atomic header-row mutation.
+ * @link /v1/security/page-integrity/resources/reject
+ */
+export async function rejectPageIntegrityItem(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: RejectPageIntegrityItemBody;
+		queryParams: RejectPageIntegrityItemQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		RejectPageIntegrityItemResponse,
+		ErrorWrapper<
+			| RejectPageIntegrityItemStatus400
+			| RejectPageIntegrityItemStatus401
+			| RejectPageIntegrityItemStatus402
+			| RejectPageIntegrityItemStatus403
+			| RejectPageIntegrityItemStatus404
+			| RejectPageIntegrityItemStatus409
+			| RejectPageIntegrityItemStatus410
+		>,
+		RejectPageIntegrityItemBody,
+		Record<string, string>,
+		RejectPageIntegrityItemQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/resources/reject`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Batch Approve Page Integrity Inventory Items
+ * @description Approve multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+ * @link /v1/security/page-integrity/resources/approve/batch
+ */
+export async function batchApprovePageIntegrityItems(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: BatchApprovePageIntegrityItemsBody;
+		queryParams: BatchApprovePageIntegrityItemsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		BatchApprovePageIntegrityItemsResponse,
+		ErrorWrapper<
+			| BatchApprovePageIntegrityItemsStatus400
+			| BatchApprovePageIntegrityItemsStatus401
+			| BatchApprovePageIntegrityItemsStatus402
+			| BatchApprovePageIntegrityItemsStatus403
+			| BatchApprovePageIntegrityItemsStatus404
+			| BatchApprovePageIntegrityItemsStatus410
+		>,
+		BatchApprovePageIntegrityItemsBody,
+		Record<string, string>,
+		BatchApprovePageIntegrityItemsQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/resources/approve/batch`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Batch Reject Page Integrity Inventory Items
+ * @description Reject multiple Page Integrity inventory items of a single kind with one shared justification. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+ * @link /v1/security/page-integrity/resources/reject/batch
+ */
+export async function batchRejectPageIntegrityItems(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: BatchRejectPageIntegrityItemsBody;
+		queryParams: BatchRejectPageIntegrityItemsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		BatchRejectPageIntegrityItemsResponse,
+		ErrorWrapper<
+			| BatchRejectPageIntegrityItemsStatus400
+			| BatchRejectPageIntegrityItemsStatus401
+			| BatchRejectPageIntegrityItemsStatus402
+			| BatchRejectPageIntegrityItemsStatus403
+			| BatchRejectPageIntegrityItemsStatus404
+			| BatchRejectPageIntegrityItemsStatus409
+			| BatchRejectPageIntegrityItemsStatus410
+		>,
+		BatchRejectPageIntegrityItemsBody,
+		Record<string, string>,
+		BatchRejectPageIntegrityItemsQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/resources/reject/batch`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Batch Delete Page Integrity Inventory Items
+ * @description Delete multiple Page Integrity inventory items of a single kind in one request. Items are processed best-effort: `results` is index-aligned with the request's `items`, and each entry is either the per-item success payload or an `error`. The computed CSP source is recomputed once at the end instead of per item.
+ * @link /v1/security/page-integrity/resources/delete/batch
+ */
+export async function batchDeletePageIntegrityItems(
+	{
+		body,
+		queryParams,
+		config,
+	}: {
+		body: BatchDeletePageIntegrityItemsBody;
+		queryParams: BatchDeletePageIntegrityItemsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		BatchDeletePageIntegrityItemsResponse,
+		ErrorWrapper<
+			| BatchDeletePageIntegrityItemsStatus400
+			| BatchDeletePageIntegrityItemsStatus401
+			| BatchDeletePageIntegrityItemsStatus402
+			| BatchDeletePageIntegrityItemsStatus403
+			| BatchDeletePageIntegrityItemsStatus404
+			| BatchDeletePageIntegrityItemsStatus409
+			| BatchDeletePageIntegrityItemsStatus410
+		>,
+		BatchDeletePageIntegrityItemsBody,
+		Record<string, string>,
+		BatchDeletePageIntegrityItemsQuery,
+		Record<string, string>
+	>({
+		method: "POST",
+		url: `/v1/security/page-integrity/resources/delete/batch`,
+		queryParams,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -24369,6 +25569,7 @@ export async function requestAccessToTeam(
 			| RequestAccessToTeamStatus404
 			| RequestAccessToTeamStatus410
 			| RequestAccessToTeamStatus429
+			| RequestAccessToTeamStatus502
 			| RequestAccessToTeamStatus503
 		>,
 		RequestAccessToTeamBody,
@@ -24482,7 +25683,7 @@ export async function joinTeam(
 
 /**
  * @summary Update a Team Member
- * @description Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. A pending membership superseded by Directory Sync cannot receive direct v0 roles. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.
+ * @description Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.
  * @link /v1/teams/{teamId}/members/{uid}
  */
 export async function updateTeamMember(
@@ -29285,6 +30486,9 @@ export const operationsByPath = {
 	"GET /v1/projects/{idOrName}/rolling-release/config": getRollingReleaseConfig,
 	"DELETE /v1/projects/{idOrName}/rolling-release/config": deleteRollingReleaseConfig,
 	"PATCH /v1/projects/{idOrName}/rolling-release/config": updateRollingReleaseConfig,
+	"GET /v2/projects/{idOrName}/rolling-release": getRollingReleaseV2,
+	"GET /v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks":
+		getRollingReleaseHealthChecks,
 	"GET /v1/projects/{idOrName}/rolling-release": getRollingRelease,
 	"POST /v1/projects/{idOrName}/rolling-release/approve-stage": approveRollingReleaseStage,
 	"POST /v1/projects/{idOrName}/rolling-release/start": startRollingRelease,
@@ -29340,6 +30544,14 @@ export const operationsByPath = {
 	"GET /v1/security/firewall/config/{configVersion}": getFirewallConfig,
 	"DELETE /v1/security/firewall/config/{configVersion}":
 		deleteSecurityFirewallConfigByConfigVersion,
+	"GET /v1/security/firewall/team-config": listTeamFirewallConfigs,
+	"PUT /v1/security/firewall/team-config": putTeamFirewallConfig,
+	"PATCH /v1/security/firewall/team-config": updateTeamFirewallConfig,
+	"GET /v1/security/firewall/team-config/projects": getTeamFirewallConfigProjects,
+	"GET /v1/security/firewall/team-config/{configVersion}": getTeamFirewallConfig,
+	"PATCH /v1/security/firewall/team-config/{configVersion}": modifyTeamFirewallConfigDraft,
+	"DELETE /v1/security/firewall/team-config/{configVersion}": deleteTeamFirewallConfig,
+	"POST /v1/security/firewall/team-config/{configVersion}/activate": activateTeamFirewallConfig,
 	"POST /v1/security/firewall/config/{configVersion}/activate":
 		createSecurityFirewallConfigByConfigVersionActivate,
 	"GET /v1/security/firewall/attack-status": getActiveAttackStatus,
@@ -29349,6 +30561,21 @@ export const operationsByPath = {
 	"GET /v1/security/firewall/events": getSecurityFirewallEvents,
 	"GET /v1/security/firewall/events/summary": getSecurityFirewallEventsSummary,
 	"POST /v1/security/firewall/config/generate-rule": generateFirewallRule,
+	"GET /v1/security/page-integrity/config": getPageIntegrityConfig,
+	"PUT /v1/security/page-integrity/config": putPageIntegrityConfig,
+	"GET /v1/security/page-integrity/config/script-src-preview": getPageIntegrityScriptSrcPreview,
+	"POST /v1/security/page-integrity/inventory/clear": clearPageIntegrityInventory,
+	"DELETE /v1/security/page-integrity/inventory": deletePageIntegrityResource,
+	"GET /v1/security/page-integrity/resources": listPageIntegrityItems,
+	"GET /v1/security/page-integrity/resources/connect-src/pattern-suggestions":
+		listSuggestedConnectSrcPatterns,
+	"GET /v1/security/page-integrity/resources/script-src/pattern-suggestions":
+		listSuggestedScriptApprovalPatterns,
+	"POST /v1/security/page-integrity/resources/approve": approvePageIntegrityItem,
+	"POST /v1/security/page-integrity/resources/reject": rejectPageIntegrityItem,
+	"POST /v1/security/page-integrity/resources/approve/batch": batchApprovePageIntegrityItems,
+	"POST /v1/security/page-integrity/resources/reject/batch": batchRejectPageIntegrityItems,
+	"POST /v1/security/page-integrity/resources/delete/batch": batchDeletePageIntegrityItems,
 	"POST /speed-insights/toggle": createSpeedInsightsToggle,
 	"GET /storage/stores/{id}": getStorageStoresById,
 	"POST /storage/stores/blob": createStorageStoresBlob,
@@ -29922,6 +31149,8 @@ export const operationsByTag = {
 		getRollingReleaseConfig,
 		deleteRollingReleaseConfig,
 		updateRollingReleaseConfig,
+		getRollingReleaseV2,
+		getRollingReleaseHealthChecks,
 		getRollingRelease,
 		approveRollingReleaseStage,
 		startRollingRelease,
@@ -29969,6 +31198,14 @@ export const operationsByTag = {
 		updateFirewallConfig,
 		getFirewallConfig,
 		deleteSecurityFirewallConfigByConfigVersion,
+		listTeamFirewallConfigs,
+		putTeamFirewallConfig,
+		updateTeamFirewallConfig,
+		getTeamFirewallConfigProjects,
+		getTeamFirewallConfig,
+		modifyTeamFirewallConfigDraft,
+		deleteTeamFirewallConfig,
+		activateTeamFirewallConfig,
 		createSecurityFirewallConfigByConfigVersionActivate,
 		getActiveAttackStatus,
 		getBypassIp,
@@ -29977,6 +31214,19 @@ export const operationsByTag = {
 		getSecurityFirewallEvents,
 		getSecurityFirewallEventsSummary,
 		generateFirewallRule,
+		getPageIntegrityConfig,
+		putPageIntegrityConfig,
+		getPageIntegrityScriptSrcPreview,
+		clearPageIntegrityInventory,
+		deletePageIntegrityResource,
+		listPageIntegrityItems,
+		listSuggestedConnectSrcPatterns,
+		listSuggestedScriptApprovalPatterns,
+		approvePageIntegrityItem,
+		rejectPageIntegrityItem,
+		batchApprovePageIntegrityItems,
+		batchRejectPageIntegrityItems,
+		batchDeletePageIntegrityItems,
 	},
 	storage: {
 		getStorageStoresById,
@@ -30534,7 +31784,13 @@ export const tagDictionary = {
 		PATCH: ["updateStaticIps"],
 	},
 	rollingRelease: {
-		GET: ["getRollingReleaseBillingStatus", "getRollingReleaseConfig", "getRollingRelease"],
+		GET: [
+			"getRollingReleaseBillingStatus",
+			"getRollingReleaseConfig",
+			"getRollingReleaseV2",
+			"getRollingReleaseHealthChecks",
+			"getRollingRelease",
+		],
 		DELETE: ["deleteRollingReleaseConfig"],
 		PATCH: ["updateRollingReleaseConfig"],
 		POST: ["approveRollingReleaseStage", "startRollingRelease", "completeRollingRelease"],
@@ -30579,21 +31835,41 @@ export const tagDictionary = {
 	security: {
 		POST: [
 			"updateAttackChallengeMode",
+			"activateTeamFirewallConfig",
 			"createSecurityFirewallConfigByConfigVersionActivate",
 			"addBypassIp",
 			"generateFirewallRule",
+			"clearPageIntegrityInventory",
+			"approvePageIntegrityItem",
+			"rejectPageIntegrityItem",
+			"batchApprovePageIntegrityItems",
+			"batchRejectPageIntegrityItems",
+			"batchDeletePageIntegrityItems",
 		],
 		GET: [
 			"getSecurityFirewallConfig",
 			"getFirewallConfig",
+			"listTeamFirewallConfigs",
+			"getTeamFirewallConfigProjects",
+			"getTeamFirewallConfig",
 			"getActiveAttackStatus",
 			"getBypassIp",
 			"getSecurityFirewallEvents",
 			"getSecurityFirewallEventsSummary",
+			"getPageIntegrityConfig",
+			"getPageIntegrityScriptSrcPreview",
+			"listPageIntegrityItems",
+			"listSuggestedConnectSrcPatterns",
+			"listSuggestedScriptApprovalPatterns",
 		],
-		PUT: ["putFirewallConfig"],
-		PATCH: ["updateFirewallConfig"],
-		DELETE: ["deleteSecurityFirewallConfigByConfigVersion", "removeBypassIp"],
+		PUT: ["putFirewallConfig", "putTeamFirewallConfig", "putPageIntegrityConfig"],
+		PATCH: ["updateFirewallConfig", "updateTeamFirewallConfig", "modifyTeamFirewallConfigDraft"],
+		DELETE: [
+			"deleteSecurityFirewallConfigByConfigVersion",
+			"deleteTeamFirewallConfig",
+			"removeBypassIp",
+			"deletePageIntegrityResource",
+		],
 	},
 	storage: {
 		GET: ["getStorageStoresById"],
