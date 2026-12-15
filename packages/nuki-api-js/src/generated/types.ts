@@ -72,12 +72,10 @@ export type TermsOfUseStateEnumKey = (typeof termsOfUseStateEnum)[keyof typeof t
 export type TermsOfUse = {
 	state?: TermsOfUseStateEnumKey | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	publishDate?: string | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	acceptanceDate?: string | undefined;
@@ -291,7 +289,6 @@ export type AccountPasswordReset = {
 
 export type StaleDevice = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	smartlockId?: number | undefined;
@@ -1211,22 +1208,18 @@ export type ApiKeyAdvanced = {
 	webhookFeatures?: ApiKeyAdvancedWebhookFeaturesEnumKey[] | undefined;
 	webhookUrl?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	webhookSentSuccessfully?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	webhookSentErroneous?: number | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	lastSuccessfulPost?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	lastPostDuration?: number | undefined;
@@ -1234,12 +1227,10 @@ export type ApiKeyAdvanced = {
 	status?: ApiKeyAdvancedStatusEnumKey | undefined;
 	webhookStatus?: ApiKeyAdvancedWebhookStatusEnumKey | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	creationDate?: string | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	updateDate?: string | undefined;
@@ -1260,7 +1251,6 @@ export type ApiKeyCreate = {
 export type CompletableFutureListApiKey = {
 	completedExceptionally?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	numberOfDependents?: number | undefined;
@@ -1489,7 +1479,6 @@ export type ConverterService = {
 export type Protocol = {
 	confidential?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	defaultPort?: number | undefined;
@@ -1521,7 +1510,6 @@ export type Reference = {
 	hostDomain?: string | undefined;
 	hostIdentifier?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	hostPort?: number | undefined;
@@ -1614,7 +1602,6 @@ export type TaskService = {
 	enabled?: boolean | undefined;
 	started?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	corePoolSize?: number | undefined;
@@ -1667,7 +1654,6 @@ export type EncoderService = {
 	acceptedMediaTypes?: MediaType[] | undefined;
 	ignoredMediaTypes?: MediaType[] | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	minimumSize?: number | undefined;
@@ -1704,7 +1690,6 @@ export type Application = {
 export type AuthenticationInfo = {
 	nextServerNonce?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	nonceCount?: number | undefined;
@@ -1726,7 +1711,6 @@ export type SmartlockWebConfig = {
 
 export type WebConfigRequest = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	smartlockId?: number | undefined;
@@ -1793,12 +1777,10 @@ export type ChallengeResponse = {
 	secret?: string[] | undefined;
 	secretAlgorithm?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	serverNounceCount?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	timeIssued?: number | undefined;
@@ -1810,7 +1792,6 @@ export type PreferenceCharacterSet = {
 	metadata?: CharacterSet | undefined;
 	parameters?: Parameter[] | undefined;
 	/**
-	 * @description
 	 * Format: `float`
 	 */
 	quality?: number | undefined;
@@ -1820,7 +1801,6 @@ export type PreferenceEncoding = {
 	metadata?: Encoding | undefined;
 	parameters?: Parameter[] | undefined;
 	/**
-	 * @description
 	 * Format: `float`
 	 */
 	quality?: number | undefined;
@@ -1830,7 +1810,6 @@ export type PreferenceLanguage = {
 	metadata?: Language | undefined;
 	parameters?: Parameter[] | undefined;
 	/**
-	 * @description
 	 * Format: `float`
 	 */
 	quality?: number | undefined;
@@ -1840,7 +1819,6 @@ export type PreferenceMediaType = {
 	metadata?: MediaType | undefined;
 	parameters?: Parameter[] | undefined;
 	/**
-	 * @description
 	 * Format: `float`
 	 */
 	quality?: number | undefined;
@@ -1888,7 +1866,6 @@ export type ClientInfo = {
 	forwardedAddresses?: string[] | undefined;
 	from?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	port?: number | undefined;
@@ -1909,7 +1886,6 @@ export type Company = {
 export type CompletableFuture = {
 	completedExceptionally?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	numberOfDependents?: number | undefined;
@@ -1925,19 +1901,16 @@ export type Tag = {
 export type Conditions = {
 	match?: Tag[] | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	modifiedSince?: string | undefined;
 	noneMatch?: Tag[] | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	rangeDate?: string | undefined;
 	rangeTag?: Tag | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	unmodifiedSince?: string | undefined;
@@ -1949,7 +1922,6 @@ export type Cookie = {
 	path?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	version?: number | undefined;
@@ -1961,14 +1933,12 @@ export type CookieSetting = {
 	path?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	version?: number | undefined;
 	accessRestricted?: boolean | undefined;
 	comment?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxAge?: number | undefined;
@@ -2205,37 +2175,30 @@ export type Notification = {
 
 export type ObjectId = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	timestamp?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	counter?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	time?: number | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	date?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	machineIdentifier?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	processIdentifier?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	timeSecond?: number | undefined;
@@ -2339,24 +2302,20 @@ export type OpenerIntercomModel = {
 
 export type Pagination = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	totalItems?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	totalPages?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	currentPage?: number | undefined;
 	nextPage?: string | undefined;
 	prevPage?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	pageSize?: number | undefined;
@@ -2371,7 +2330,6 @@ export type Preference = {
 	metadata?: Metadata | undefined;
 	parameters?: Parameter[] | undefined;
 	/**
-	 * @description
 	 * Format: `float`
 	 */
 	quality?: number | undefined;
@@ -2379,17 +2337,14 @@ export type Preference = {
 
 export type Range = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	index?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	instanceSize?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -2421,13 +2376,11 @@ export type WakeupListener = object;
 export type SelectionRegistration = {
 	canceling?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	interestOperations?: number | undefined;
 	selectionListener?: SelectionListener | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	readyOperations?: number | undefined;
@@ -2446,7 +2399,6 @@ export type Representation = {
 	languages?: Language[] | undefined;
 	mediaType?: MediaType | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	modificationDate?: string | undefined;
@@ -2455,13 +2407,11 @@ export type Representation = {
 	digest?: Digest | undefined;
 	disposition?: Disposition | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	expirationDate?: string | undefined;
 	range?: Range | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -2471,7 +2421,6 @@ export type Representation = {
 	text?: string | undefined;
 	reader?: Reader | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	availableSize?: number | undefined;
@@ -2489,7 +2438,6 @@ export type StackTraceElement = {
 	methodName?: string | undefined;
 	fileName?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	lineNumber?: number | undefined;
@@ -2507,7 +2455,6 @@ export type Throwable = {
 
 export type Status = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	code?: number | undefined;
@@ -2529,7 +2476,6 @@ export type Status = {
 export type Warning = {
 	agent?: string | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	date?: string | undefined;
@@ -2545,7 +2491,6 @@ export type Request = {
 		| undefined;
 	cacheDirectives?: CacheDirective[] | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	date?: string | undefined;
@@ -2563,7 +2508,6 @@ export type Request = {
 	hostRef?: Reference | undefined;
 	loggable?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxForwards?: number | undefined;
@@ -2605,7 +2549,6 @@ export type ServerInfo = {
 	address?: string | undefined;
 	agent?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	port?: number | undefined;
@@ -2635,7 +2578,6 @@ export type Response = {
 		| undefined;
 	cacheDirectives?: CacheDirective[] | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	date?: string | undefined;
@@ -2650,12 +2592,10 @@ export type Response = {
 	accessControlAllowOrigin?: string | undefined;
 	accessControlExposeHeaders?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessControlMaxAge?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	age?: number | undefined;
@@ -2670,7 +2610,6 @@ export type Response = {
 	proxyChallengeRequests?: ChallengeRequest[] | undefined;
 	request?: Request | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	retryAfter?: string | undefined;
@@ -2720,17 +2659,14 @@ export type ShsSubscription = {
 	state?: ShsSubscriptionStateEnumKey | undefined;
 	shsSubscriptionType?: ShsSubscriptionShsSubscriptionTypeEnumKey | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	updateDate?: string | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	creationDate?: string | undefined;
 	/**
-	 * @description
 	 * Format: `date-time`
 	 */
 	expirationDate?: string | undefined;
@@ -2738,7 +2674,6 @@ export type ShsSubscription = {
 	isGracePeriodWarningDismissed?: boolean | undefined;
 	gracePeriodWarningEmailSent?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `uuid`
 	 */
 	contractId?: string | undefined;
