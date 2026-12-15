@@ -728,17 +728,14 @@ export type SplitTests = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -752,17 +749,14 @@ export type SplitTest = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -780,12 +774,10 @@ export type ServiceInstance = {
 	snippets?: object[] | undefined;
 	auth_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -804,12 +796,10 @@ export type Service = {
 	manifest_url?: string | undefined;
 	environments?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -831,12 +821,10 @@ export type Site = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -883,17 +871,14 @@ export type Site = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -1009,12 +994,10 @@ export type SiteSetup = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -1061,17 +1044,14 @@ export type SiteSetup = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -1238,7 +1218,6 @@ export type RepoInfo = {
 export type Submission = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	number?: number | undefined;
@@ -1251,7 +1230,6 @@ export type Submission = {
 	body?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -1407,13 +1385,11 @@ export type Form = {
 	name?: string | undefined;
 	paths?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	submission_count?: number | undefined;
 	fields?: object[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -1425,32 +1401,26 @@ export type IdentityUser = {
 	aud?: string | undefined;
 	role?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmed_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	invited_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	last_sign_in_at?: string | undefined;
@@ -1462,12 +1432,10 @@ export type IdentityUser = {
 		| undefined;
 	user_metadata?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -1486,12 +1454,10 @@ export type Hook = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -1504,7 +1470,6 @@ export type File = {
 	sha?: string | undefined;
 	mime_type?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -1519,7 +1484,6 @@ export type Function = {
 
 export type Snippet = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -1573,17 +1537,14 @@ export type Deploy = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -1920,17 +1881,14 @@ export type BuildStatus = {
 				current_average_sec?: number | undefined;
 				previous?: number | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				period_start_date?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				period_end_date?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				last_updated_at?: string | undefined;
@@ -1947,7 +1905,6 @@ export type Build = {
 	done?: boolean | undefined;
 	error?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2007,12 +1964,10 @@ export type DnsZones = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -2023,12 +1978,10 @@ export type DnsZones = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -2056,12 +2009,10 @@ export type DnsZone = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -2072,12 +2023,10 @@ export type DnsZone = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -2103,27 +2052,22 @@ export type DnsRecordCreate = {
 	hostname?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	weight?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	port?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	flag?: number | undefined;
@@ -2136,12 +2080,10 @@ export type DnsRecords = {
 	type?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
@@ -2158,12 +2100,10 @@ export type DnsRecord = {
 	type?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
@@ -2178,17 +2118,14 @@ export type SniCertificate = {
 	state?: string | undefined;
 	domains?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	expires_at?: string | undefined;
@@ -2199,7 +2136,6 @@ export type Ticket = {
 	client_id?: string | undefined;
 	authorized?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2211,7 +2147,6 @@ export type AccessToken = {
 	user_id?: string | undefined;
 	user_email?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2228,17 +2163,14 @@ export type Asset = {
 	key?: string | undefined;
 	visibility?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -2276,17 +2208,14 @@ export type AssetSignature = {
 				key?: string | undefined;
 				visibility?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				size?: number | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
@@ -2302,7 +2231,6 @@ export type DeployKey = {
 	id?: string | undefined;
 	public_key?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2329,12 +2257,10 @@ export type PaymentMethod = {
 		  }
 		| undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -2448,12 +2374,10 @@ export type AccountMembership = {
 	owner_ids?: string[] | undefined;
 	roles_allowed?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -2469,7 +2393,6 @@ export type AuditLog = {
 				actor_email?: string | undefined;
 				action?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				timestamp?: string | undefined;
@@ -2488,17 +2411,14 @@ export type AgentRunner = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -2526,7 +2446,6 @@ export type AgentRunner = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -2604,17 +2523,14 @@ export type AgentRunnerSession = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -2777,7 +2693,6 @@ export type AgentRunnerSessionAnswer = {
 
 export type AgentRunnerError = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -2816,7 +2731,6 @@ export type AgentRunnerHook = {
 	url?: string | undefined;
 	msg?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2839,7 +2753,6 @@ export type AgentRunnerHookCreated = {
 	url?: string | undefined;
 	msg?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2869,7 +2782,6 @@ export type BuildHook = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -2892,17 +2804,14 @@ export type User = {
 	email?: string | undefined;
 	affiliate_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	site_count?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	last_login?: string | undefined;
@@ -2916,7 +2825,6 @@ export type User = {
 
 export type ErrorSchema = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -2925,7 +2833,6 @@ export type ErrorSchema = {
 
 export type ErrorResponse = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -3115,7 +3022,6 @@ export type TrafficRulesAggregateConfig = {
 export type SiteFunction = {
 	branch?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -3132,32 +3038,26 @@ export type DevServer = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -3179,7 +3079,6 @@ export type DevServerHook = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -3235,12 +3134,10 @@ export type ListSitesQuery = {
 	name?: string | undefined;
 	filter?: ListSitesFilterEnumKey | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -3262,12 +3159,10 @@ export type ListSitesStatus200 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -3314,17 +3209,14 @@ export type ListSitesStatus200 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -3426,7 +3318,6 @@ export type ListSitesStatus200 = {
 
 export type ListSitesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -3470,12 +3361,10 @@ export type CreateSiteStatus201 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -3522,17 +3411,14 @@ export type CreateSiteStatus201 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -3634,7 +3520,6 @@ export type CreateSiteStatus201 = {
 
 export type CreateSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -3657,12 +3542,10 @@ export type CreateSiteBody = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -3709,17 +3592,14 @@ export type CreateSiteBody = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -3893,12 +3773,10 @@ export type GetSiteStatus200 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -3945,17 +3823,14 @@ export type GetSiteStatus200 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -4057,7 +3932,6 @@ export type GetSiteStatus200 = {
 
 export type GetSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4101,12 +3975,10 @@ export type UpdateSiteStatus200 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -4153,17 +4025,14 @@ export type UpdateSiteStatus200 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -4265,7 +4134,6 @@ export type UpdateSiteStatus200 = {
 
 export type UpdateSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4288,12 +4156,10 @@ export type UpdateSiteBody = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -4340,17 +4206,14 @@ export type UpdateSiteBody = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -4508,7 +4371,6 @@ export type DeleteSiteStatus204 = void;
 
 export type DeleteSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4555,17 +4417,14 @@ export type ProvisionSiteTLSCertificateStatus200 = {
 	state?: string | undefined;
 	domains?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	expires_at?: string | undefined;
@@ -4575,7 +4434,6 @@ export type ProvisionSiteTLSCertificateStatus422 = unknown;
 
 export type ProvisionSiteTLSCertificateStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4608,17 +4466,14 @@ export type ShowSiteTLSCertificateStatus200 = {
 	state?: string | undefined;
 	domains?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	expires_at?: string | undefined;
@@ -4626,7 +4481,6 @@ export type ShowSiteTLSCertificateStatus200 = {
 
 export type ShowSiteTLSCertificateStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4662,17 +4516,14 @@ export type GetAllCertificatesStatus200 = {
 	state?: string | undefined;
 	domains?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	expires_at?: string | undefined;
@@ -4832,7 +4683,6 @@ export type GetEnvVarsStatus200 = {
 
 export type GetEnvVarsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -4959,7 +4809,6 @@ export type CreateEnvVarsStatus201 = {
 
 export type CreateEnvVarsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5172,7 +5021,6 @@ export type GetSiteEnvVarsStatus200 = {
 
 export type GetSiteEnvVarsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5306,7 +5154,6 @@ export type GetEnvVarStatus200 = {
 
 export type GetEnvVarStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5440,7 +5287,6 @@ export type UpdateEnvVarStatus200 = {
 
 export type UpdateEnvVarStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5634,7 +5480,6 @@ export type SetEnvVarValueStatus201 = {
 
 export type SetEnvVarValueStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5710,7 +5555,6 @@ export type DeleteEnvVarStatus204 = void;
 
 export type DeleteEnvVarStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5760,7 +5604,6 @@ export type DeleteEnvVarValueStatus204 = void;
 
 export type DeleteEnvVarValueStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5795,7 +5638,6 @@ export type SearchSiteFunctionsQuery = {
 export type SearchSiteFunctionsStatus200 = {
 	branch?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -5807,7 +5649,6 @@ export type SearchSiteFunctionsStatus200 = {
 
 export type SearchSiteFunctionsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5841,13 +5682,11 @@ export type ListSiteFormsStatus200 = {
 	name?: string | undefined;
 	paths?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	submission_count?: number | undefined;
 	fields?: object[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -5855,7 +5694,6 @@ export type ListSiteFormsStatus200 = {
 
 export type ListSiteFormsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5888,7 +5726,6 @@ export type DeleteSiteFormStatus204 = void;
 
 export type DeleteSiteFormStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5918,12 +5755,10 @@ export type ListSiteSubmissionsPath = {
 
 export type ListSiteSubmissionsQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -5932,7 +5767,6 @@ export type ListSiteSubmissionsQuery = {
 export type ListSiteSubmissionsStatus200 = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	number?: number | undefined;
@@ -5945,7 +5779,6 @@ export type ListSiteSubmissionsStatus200 = {
 	body?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -5954,7 +5787,6 @@ export type ListSiteSubmissionsStatus200 = {
 
 export type ListSiteSubmissionsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -5988,7 +5820,6 @@ export type ListSiteFilesStatus200 = {
 	sha?: string | undefined;
 	mime_type?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -5996,7 +5827,6 @@ export type ListSiteFilesStatus200 = {
 
 export type ListSiteFilesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6035,17 +5865,14 @@ export type ListSiteAssetsStatus200 = {
 	key?: string | undefined;
 	visibility?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -6053,7 +5880,6 @@ export type ListSiteAssetsStatus200 = {
 
 export type ListSiteAssetsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6084,7 +5910,6 @@ export type CreateSiteAssetPath = {
 export type CreateSiteAssetQuery = {
 	name: string;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size: number;
@@ -6115,17 +5940,14 @@ export type CreateSiteAssetStatus201 = {
 				key?: string | undefined;
 				visibility?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				size?: number | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
@@ -6135,7 +5957,6 @@ export type CreateSiteAssetStatus201 = {
 
 export type CreateSiteAssetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6175,17 +5996,14 @@ export type GetSiteAssetInfoStatus200 = {
 	key?: string | undefined;
 	visibility?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -6193,7 +6011,6 @@ export type GetSiteAssetInfoStatus200 = {
 
 export type GetSiteAssetInfoStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6237,17 +6054,14 @@ export type UpdateSiteAssetStatus200 = {
 	key?: string | undefined;
 	visibility?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -6255,7 +6069,6 @@ export type UpdateSiteAssetStatus200 = {
 
 export type UpdateSiteAssetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6288,7 +6101,6 @@ export type DeleteSiteAssetStatus204 = void;
 
 export type DeleteSiteAssetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6323,7 +6135,6 @@ export type GetSiteAssetPublicSignatureStatus200 = {
 
 export type GetSiteAssetPublicSignatureStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6358,7 +6169,6 @@ export type GetSiteFileByPathNameStatus200 = {
 	sha?: string | undefined;
 	mime_type?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -6366,7 +6176,6 @@ export type GetSiteFileByPathNameStatus200 = {
 
 export type GetSiteFileByPathNameStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6426,7 +6235,6 @@ export type ListSiteSnippetsPath = {
 
 export type ListSiteSnippetsStatus200 = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -6440,7 +6248,6 @@ export type ListSiteSnippetsStatus200 = {
 
 export type ListSiteSnippetsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6470,7 +6277,6 @@ export type CreateSiteSnippetPath = {
 
 export type CreateSiteSnippetStatus201 = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -6484,7 +6290,6 @@ export type CreateSiteSnippetStatus201 = {
 
 export type CreateSiteSnippetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6493,7 +6298,6 @@ export type CreateSiteSnippetStatusDefault = {
 
 export type CreateSiteSnippetBody = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -6529,7 +6333,6 @@ export type GetSiteSnippetPath = {
 
 export type GetSiteSnippetStatus200 = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -6543,7 +6346,6 @@ export type GetSiteSnippetStatus200 = {
 
 export type GetSiteSnippetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6576,7 +6378,6 @@ export type UpdateSiteSnippetStatus204 = void;
 
 export type UpdateSiteSnippetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6585,7 +6386,6 @@ export type UpdateSiteSnippetStatusDefault = {
 
 export type UpdateSiteSnippetBody = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	id?: number | undefined;
@@ -6623,7 +6423,6 @@ export type DeleteSiteSnippetStatus204 = void;
 
 export type DeleteSiteSnippetStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6655,7 +6454,6 @@ export type GetSiteMetadataStatus200 = object;
 
 export type GetSiteMetadataStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6687,7 +6485,6 @@ export type UpdateSiteMetadataStatus204 = void;
 
 export type UpdateSiteMetadataStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6724,7 +6521,6 @@ export type ListSiteBuildHooksStatus200 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -6732,7 +6528,6 @@ export type ListSiteBuildHooksStatus200 = {
 
 export type ListSiteBuildHooksStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6767,7 +6562,6 @@ export type CreateSiteBuildHookStatus201 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -6775,7 +6569,6 @@ export type CreateSiteBuildHookStatus201 = {
 
 export type CreateSiteBuildHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6816,7 +6609,6 @@ export type GetSiteBuildHookStatus200 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -6824,7 +6616,6 @@ export type GetSiteBuildHookStatus200 = {
 
 export type GetSiteBuildHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6857,7 +6648,6 @@ export type UpdateSiteBuildHookStatus204 = void;
 
 export type UpdateSiteBuildHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6895,7 +6685,6 @@ export type DeleteSiteBuildHookStatus204 = void;
 
 export type DeleteSiteBuildHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -6951,12 +6740,10 @@ export type ListSiteDeploysQuery = {
 	branch?: string | undefined;
 	"latest-published"?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -6998,17 +6785,14 @@ export type ListSiteDeploysStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -7044,7 +6828,6 @@ export type ListSiteDeploysStatus200 = {
 
 export type ListSiteDeploysStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -7138,17 +6921,14 @@ export type CreateSiteDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -7184,7 +6964,6 @@ export type CreateSiteDeployStatus200 = {
 
 export type CreateSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -7515,17 +7294,14 @@ export type GetSiteDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -7561,7 +7337,6 @@ export type GetSiteDeployStatus200 = {
 
 export type GetSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -7630,17 +7405,14 @@ export type UpdateSiteDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -7676,7 +7448,6 @@ export type UpdateSiteDeployStatus200 = {
 
 export type UpdateSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -7975,7 +7746,6 @@ export type DeleteSiteDeployStatus204 = void;
 
 export type DeleteSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8039,17 +7809,14 @@ export type CancelSiteDeployStatus201 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -8085,7 +7852,6 @@ export type CancelSiteDeployStatus201 = {
 
 export type CancelSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8150,17 +7916,14 @@ export type RestoreSiteDeployStatus201 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -8196,7 +7959,6 @@ export type RestoreSiteDeployStatus201 = {
 
 export type RestoreSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8230,12 +7992,10 @@ export type ListSiteBuildsQuery = {
 	 */
 	sha?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -8248,7 +8008,6 @@ export type ListSiteBuildsStatus200 = {
 	done?: boolean | undefined;
 	error?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -8256,7 +8015,6 @@ export type ListSiteBuildsStatus200 = {
 
 export type ListSiteBuildsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8326,7 +8084,6 @@ export type CreateSiteBuildStatus200 = {
 	done?: boolean | undefined;
 	error?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -8340,7 +8097,6 @@ export type CreateSiteBuildStatus422 = unknown;
 
 export type CreateSiteBuildStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8395,7 +8151,6 @@ export type ListSiteDeployedBranchesStatus200 = {
 
 export type ListSiteDeployedBranchesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8439,12 +8194,10 @@ export type UnlinkSiteRepoStatus200 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -8491,17 +8244,14 @@ export type UnlinkSiteRepoStatus200 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -8628,7 +8378,6 @@ export type EnableSiteStatus204 = void;
 
 export type EnableSiteStatus422 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8637,7 +8386,6 @@ export type EnableSiteStatus422 = {
 
 export type EnableSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8677,7 +8425,6 @@ export type DisableSiteStatus204 = void;
 
 export type DisableSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8712,7 +8459,6 @@ export type GetSiteBuildStatus200 = {
 	done?: boolean | undefined;
 	error?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -8720,7 +8466,6 @@ export type GetSiteBuildStatus200 = {
 
 export type GetSiteBuildStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8752,7 +8497,6 @@ export type UpdateSiteBuildLogStatus204 = void;
 
 export type UpdateSiteBuildLogStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8807,7 +8551,6 @@ export type NotifyBuildStartStatus204 = void;
 
 export type NotifyBuildStartStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8846,17 +8589,14 @@ export type GetAccountBuildStatusStatus200 = {
 				current_average_sec?: number | undefined;
 				previous?: number | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				period_start_date?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				period_end_date?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				last_updated_at?: string | undefined;
@@ -8868,7 +8608,6 @@ export type GetAccountBuildStatusStatus200 = {
 
 export type GetAccountBuildStatusStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8903,12 +8642,10 @@ export type GetDNSForSiteStatus200 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -8919,12 +8656,10 @@ export type GetDNSForSiteStatus200 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -8947,7 +8682,6 @@ export type GetDNSForSiteStatus200 = {
 
 export type GetDNSForSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -8982,12 +8716,10 @@ export type ConfigureDNSForSiteStatus200 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -8998,12 +8730,10 @@ export type ConfigureDNSForSiteStatus200 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -9026,7 +8756,6 @@ export type ConfigureDNSForSiteStatus200 = {
 
 export type ConfigureDNSForSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9058,7 +8787,6 @@ export type RollbackSiteDeployStatus204 = void;
 
 export type RollbackSiteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9122,17 +8850,14 @@ export type GetDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -9168,7 +8893,6 @@ export type GetDeployStatus200 = {
 
 export type GetDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9200,7 +8924,6 @@ export type DeleteDeployStatus204 = void;
 
 export type DeleteDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9314,17 +9037,14 @@ export type LockDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -9360,7 +9080,6 @@ export type LockDeployStatus200 = {
 
 export type LockDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9424,17 +9143,14 @@ export type UnlockDeployStatus200 = {
 	commit_url?: string | undefined;
 	skipped?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	published_at?: string | undefined;
@@ -9470,7 +9186,6 @@ export type UnlockDeployStatus200 = {
 
 export type UnlockDeployStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9509,7 +9224,6 @@ export type UploadDeployFileStatus200 = {
 	sha?: string | undefined;
 	mime_type?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	size?: number | undefined;
@@ -9517,7 +9231,6 @@ export type UploadDeployFileStatus200 = {
 
 export type UploadDeployFileStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9568,7 +9281,6 @@ export type UploadDeployFunctionStatus200 = {
 
 export type UploadDeployFunctionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9611,7 +9323,6 @@ export type UploadDeployServerStatus200 = unknown;
 
 export type UploadDeployServerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9650,7 +9361,6 @@ export type UploadDeployEdgeFunctionStatus200 = unknown;
 
 export type UploadDeployEdgeFunctionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9699,7 +9409,6 @@ export type GetLatestPluginRunsStatus200 = ({
 
 export type GetLatestPluginRunsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9741,7 +9450,6 @@ export type CreatePluginRunStatus201 = {
 
 export type CreatePluginRunStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9783,12 +9491,10 @@ export type ListFormSubmissionsPath = {
 
 export type ListFormSubmissionsQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -9797,7 +9503,6 @@ export type ListFormSubmissionsQuery = {
 export type ListFormSubmissionsStatus200 = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	number?: number | undefined;
@@ -9810,7 +9515,6 @@ export type ListFormSubmissionsStatus200 = {
 	body?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -9819,7 +9523,6 @@ export type ListFormSubmissionsStatus200 = {
 
 export type ListFormSubmissionsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9862,12 +9565,10 @@ export type ListHooksBySiteIdStatus200 = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -9876,7 +9577,6 @@ export type ListHooksBySiteIdStatus200 = {
 
 export type ListHooksBySiteIdStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9911,12 +9611,10 @@ export type CreateHookBySiteIdStatus201 = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -9925,7 +9623,6 @@ export type CreateHookBySiteIdStatus201 = {
 
 export type CreateHookBySiteIdStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -9939,12 +9636,10 @@ export type CreateHookBySiteIdBody = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -9979,12 +9674,10 @@ export type GetHookStatus200 = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -9993,7 +9686,6 @@ export type GetHookStatus200 = {
 
 export type GetHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10028,12 +9720,10 @@ export type UpdateHookStatus200 = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -10042,7 +9732,6 @@ export type UpdateHookStatus200 = {
 
 export type UpdateHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10056,12 +9745,10 @@ export type UpdateHookBody = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -10118,12 +9805,10 @@ export type EnableHookStatus200 = {
 	event?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -10132,7 +9817,6 @@ export type EnableHookStatus200 = {
 
 export type EnableHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10171,7 +9855,6 @@ export type ListHookTypesStatus200 = {
 
 export type ListHookTypesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10204,7 +9887,6 @@ export type CreateTicketStatus201 = {
 	client_id?: string | undefined;
 	authorized?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10212,7 +9894,6 @@ export type CreateTicketStatus201 = {
 
 export type CreateTicketStatus401 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10221,7 +9902,6 @@ export type CreateTicketStatus401 = {
 
 export type CreateTicketStatus422 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10230,7 +9910,6 @@ export type CreateTicketStatus422 = {
 
 export type CreateTicketStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10271,7 +9950,6 @@ export type ShowTicketStatus200 = {
 	client_id?: string | undefined;
 	authorized?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10279,7 +9957,6 @@ export type ShowTicketStatus200 = {
 
 export type ShowTicketStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10313,7 +9990,6 @@ export type ExchangeTicketStatus201 = {
 	user_id?: string | undefined;
 	user_email?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10321,7 +9997,6 @@ export type ExchangeTicketStatus201 = {
 
 export type ExchangeTicketStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10349,7 +10024,6 @@ export type ListDeployKeysStatus200 = {
 	id?: string | undefined;
 	public_key?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10357,7 +10031,6 @@ export type ListDeployKeysStatus200 = {
 
 export type ListDeployKeysStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10385,7 +10058,6 @@ export type CreateDeployKeyStatus201 = {
 	id?: string | undefined;
 	public_key?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10393,7 +10065,6 @@ export type CreateDeployKeyStatus201 = {
 
 export type CreateDeployKeyStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10425,7 +10096,6 @@ export type GetDeployKeyStatus200 = {
 	id?: string | undefined;
 	public_key?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -10433,7 +10103,6 @@ export type GetDeployKeyStatus200 = {
 
 export type GetDeployKeyStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10465,7 +10134,6 @@ export type DeleteDeployKeyStatus204 = void;
 
 export type DeleteDeployKeyStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10513,12 +10181,10 @@ export type CreateSiteInTeamStatus201 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -10565,17 +10231,14 @@ export type CreateSiteInTeamStatus201 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -10677,7 +10340,6 @@ export type CreateSiteInTeamStatus201 = {
 
 export type CreateSiteInTeamStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -10701,12 +10363,10 @@ export type CreateSiteInTeamBody =
 			admin_url?: string | undefined;
 			screenshot_url?: string | undefined;
 			/**
-			 * @description
 			 * Format: `dateTime`
 			 */
 			created_at?: string | undefined;
 			/**
-			 * @description
 			 * Format: `dateTime`
 			 */
 			updated_at?: string | undefined;
@@ -10753,17 +10413,14 @@ export type CreateSiteInTeamBody =
 						commit_url?: string | undefined;
 						skipped?: boolean | undefined;
 						/**
-						 * @description
 						 * Format: `dateTime`
 						 */
 						created_at?: string | undefined;
 						/**
-						 * @description
 						 * Format: `dateTime`
 						 */
 						updated_at?: string | undefined;
 						/**
-						 * @description
 						 * Format: `dateTime`
 						 */
 						published_at?: string | undefined;
@@ -10921,12 +10578,10 @@ export type ListSitesForAccountPath = {
 export type ListSitesForAccountQuery = {
 	name?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -10948,12 +10603,10 @@ export type ListSitesForAccountStatus200 = {
 	admin_url?: string | undefined;
 	screenshot_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11000,17 +10653,14 @@ export type ListSitesForAccountStatus200 = {
 				commit_url?: string | undefined;
 				skipped?: boolean | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				created_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				updated_at?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				published_at?: string | undefined;
@@ -11112,7 +10762,6 @@ export type ListSitesForAccountStatus200 = {
 
 export type ListSitesForAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11150,7 +10799,6 @@ export type ListMembersForAccountStatus200 = {
 
 export type ListMembersForAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11188,7 +10836,6 @@ export type AddMemberToAccountStatus200 = {
 
 export type AddMemberToAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11242,7 +10889,6 @@ export type GetAccountMemberStatus200 = {
 
 export type GetAccountMemberStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11281,7 +10927,6 @@ export type UpdateAccountMemberStatus200 = {
 
 export type UpdateAccountMemberStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11339,7 +10984,6 @@ export type RemoveAccountMemberStatus204 = void;
 
 export type RemoveAccountMemberStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11376,12 +11020,10 @@ export type ListPaymentMethodsForUserStatus200 = {
 		  }
 		| undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11389,7 +11031,6 @@ export type ListPaymentMethodsForUserStatus200 = {
 
 export type ListPaymentMethodsForUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11426,7 +11067,6 @@ export type ListAccountTypesForUserStatus200 = {
 
 export type ListAccountTypesForUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11485,12 +11125,10 @@ export type ListAccountsForUserStatus200 = {
 	owner_ids?: string[] | undefined;
 	roles_allowed?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11498,7 +11136,6 @@ export type ListAccountsForUserStatus200 = {
 
 export type ListAccountsForUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11553,12 +11190,10 @@ export type CreateAccountStatus201 = {
 	owner_ids?: string[] | undefined;
 	roles_allowed?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11566,7 +11201,6 @@ export type CreateAccountStatus201 = {
 
 export type CreateAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11641,12 +11275,10 @@ export type GetAccountStatus200 = {
 	owner_ids?: string[] | undefined;
 	roles_allowed?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11654,7 +11286,6 @@ export type GetAccountStatus200 = {
 
 export type GetAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11713,12 +11344,10 @@ export type UpdateAccountStatus200 = {
 	owner_ids?: string[] | undefined;
 	roles_allowed?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -11726,7 +11355,6 @@ export type UpdateAccountStatus200 = {
 
 export type UpdateAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11770,7 +11398,6 @@ export type CancelAccountStatus204 = void;
 
 export type CancelAccountStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11802,12 +11429,10 @@ export type ListAccountAuditEventsQuery = {
 	query?: string | undefined;
 	log_type?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -11823,7 +11448,6 @@ export type ListAccountAuditEventsStatus200 = {
 				actor_email?: string | undefined;
 				action?: string | undefined;
 				/**
-				 * @description
 				 * Format: `dateTime`
 				 */
 				timestamp?: string | undefined;
@@ -11835,7 +11459,6 @@ export type ListAccountAuditEventsStatus200 = {
 
 export type ListAccountAuditEventsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -11863,12 +11486,10 @@ export type ListAgentRunnersQuery = {
 	site_id: string;
 	account_id: string;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -11902,17 +11523,14 @@ export type ListAgentRunnersStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -11940,7 +11558,6 @@ export type ListAgentRunnersStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -11966,7 +11583,6 @@ export type ListAgentRunnersStatus200 = {
 
 export type ListAgentRunnersStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12011,17 +11627,14 @@ export type CreateAgentRunnerStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12049,7 +11662,6 @@ export type CreateAgentRunnerStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12079,7 +11691,6 @@ export type CreateAgentRunnerStatus422 = unknown;
 
 export type CreateAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12121,17 +11732,14 @@ export type CreateSiteAgentRunnerStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12159,7 +11767,6 @@ export type CreateSiteAgentRunnerStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12185,7 +11792,6 @@ export type CreateSiteAgentRunnerStatus200 = {
 
 export type CreateSiteAgentRunnerStatus400 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12199,7 +11805,6 @@ export type CreateSiteAgentRunnerStatus400 = {
 
 export type CreateSiteAgentRunnerStatus403 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12213,7 +11818,6 @@ export type CreateSiteAgentRunnerStatus403 = {
 
 export type CreateSiteAgentRunnerStatus404 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12227,7 +11831,6 @@ export type CreateSiteAgentRunnerStatus404 = {
 
 export type CreateSiteAgentRunnerStatus422 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12241,7 +11844,6 @@ export type CreateSiteAgentRunnerStatus422 = {
 
 export type CreateSiteAgentRunnerStatus429 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12255,7 +11857,6 @@ export type CreateSiteAgentRunnerStatus429 = {
 
 export type CreateSiteAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12352,7 +11953,6 @@ export type CreateAgentRunnerUploadUrlStatus422 = unknown;
 
 export type CreateAgentRunnerUploadUrlStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12391,17 +11991,14 @@ export type GetAgentRunnerStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12429,7 +12026,6 @@ export type GetAgentRunnerStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12455,7 +12051,6 @@ export type GetAgentRunnerStatus200 = {
 
 export type GetAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12492,17 +12087,14 @@ export type UpdateAgentRunnerStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12530,7 +12122,6 @@ export type UpdateAgentRunnerStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12556,7 +12147,6 @@ export type UpdateAgentRunnerStatus200 = {
 
 export type UpdateAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12588,7 +12178,6 @@ export type DeleteAgentRunnerStatus202 = unknown;
 
 export type DeleteAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12620,7 +12209,6 @@ export type StopAgentRunnerStatus202 = unknown;
 
 export type StopAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12650,12 +12238,10 @@ export type GetAgentRunnerDiffPath = {
 
 export type GetAgentRunnerDiffQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -12701,7 +12287,6 @@ export type ArchiveAgentRunnerStatus422 = unknown;
 
 export type ArchiveAgentRunnerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12740,17 +12325,14 @@ export type AgentRunnerPullRequestStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12778,7 +12360,6 @@ export type AgentRunnerPullRequestStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12810,7 +12391,6 @@ export type AgentRunnerPullRequestStatus422 = unknown;
 
 export type AgentRunnerPullRequestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12854,17 +12434,14 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -12892,7 +12469,6 @@ export type AgentRunnerCommitToBranchStatus200 = {
 	base_deploy_id?: string | undefined;
 	attached_file_keys?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	active_session_created_at?: string | undefined;
@@ -12924,7 +12500,6 @@ export type AgentRunnerCommitToBranchStatus422 = unknown;
 
 export type AgentRunnerCommitToBranchStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -12965,12 +12540,10 @@ export type ListAgentRunnerSessionsOrderByEnumKey =
 
 export type ListAgentRunnerSessionsQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -12998,17 +12571,14 @@ export type ListAgentRunnerSessionsStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -13097,7 +12667,6 @@ export type ListAgentRunnerSessionsStatus200 = {
 
 export type ListAgentRunnerSessionsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13153,17 +12722,14 @@ export type CreateAgentRunnerSessionStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -13252,7 +12818,6 @@ export type CreateAgentRunnerSessionStatus200 = {
 
 export type CreateAgentRunnerSessionStatus400 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13266,7 +12831,6 @@ export type CreateAgentRunnerSessionStatus400 = {
 
 export type CreateAgentRunnerSessionStatus403 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13280,7 +12844,6 @@ export type CreateAgentRunnerSessionStatus403 = {
 
 export type CreateAgentRunnerSessionStatus404 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13294,7 +12857,6 @@ export type CreateAgentRunnerSessionStatus404 = {
 
 export type CreateAgentRunnerSessionStatus409 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13308,7 +12870,6 @@ export type CreateAgentRunnerSessionStatus409 = {
 
 export type CreateAgentRunnerSessionStatus422 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13322,7 +12883,6 @@ export type CreateAgentRunnerSessionStatus422 = {
 
 export type CreateAgentRunnerSessionStatus429 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13336,7 +12896,6 @@ export type CreateAgentRunnerSessionStatus429 = {
 
 export type CreateAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13406,17 +12965,14 @@ export type GetAgentRunnerSessionStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -13505,7 +13061,6 @@ export type GetAgentRunnerSessionStatus200 = {
 
 export type GetAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13547,17 +13102,14 @@ export type UpdateAgentRunnerSessionStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -13646,7 +13198,6 @@ export type UpdateAgentRunnerSessionStatus200 = {
 
 export type UpdateAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13679,7 +13230,6 @@ export type DeleteAgentRunnerSessionStatus202 = unknown;
 
 export type DeleteAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13712,7 +13262,6 @@ export type StopAgentRunnerSessionStatus202 = unknown;
 
 export type StopAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13750,17 +13299,14 @@ export type AnswerAgentRunnerSessionStatus200 = {
 	 */
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -13849,7 +13395,6 @@ export type AnswerAgentRunnerSessionStatus200 = {
 
 export type AnswerAgentRunnerSessionStatus400 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13863,7 +13408,6 @@ export type AnswerAgentRunnerSessionStatus400 = {
 
 export type AnswerAgentRunnerSessionStatus422 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13877,7 +13421,6 @@ export type AnswerAgentRunnerSessionStatus422 = {
 
 export type AnswerAgentRunnerSessionStatus429 = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13891,7 +13434,6 @@ export type AnswerAgentRunnerSessionStatus429 = {
 
 export type AnswerAgentRunnerSessionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -13944,12 +13486,10 @@ export type ListFormSubmissionPath = {
 export type ListFormSubmissionQuery = {
 	query?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -13958,7 +13498,6 @@ export type ListFormSubmissionQuery = {
 export type ListFormSubmissionStatus200 = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	number?: number | undefined;
@@ -13971,7 +13510,6 @@ export type ListFormSubmissionStatus200 = {
 	body?: string | undefined;
 	data?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -13980,7 +13518,6 @@ export type ListFormSubmissionStatus200 = {
 
 export type ListFormSubmissionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14012,7 +13549,6 @@ export type DeleteSubmissionStatus204 = void;
 
 export type DeleteSubmissionStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14052,12 +13588,10 @@ export type ListServiceInstancesForSiteStatus200 = {
 	snippets?: object[] | undefined;
 	auth_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14065,7 +13599,6 @@ export type ListServiceInstancesForSiteStatus200 = {
 
 export type ListServiceInstancesForSiteStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14106,12 +13639,10 @@ export type CreateServiceInstanceStatus201 = {
 	snippets?: object[] | undefined;
 	auth_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14119,7 +13650,6 @@ export type CreateServiceInstanceStatus201 = {
 
 export type CreateServiceInstanceStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14163,12 +13693,10 @@ export type ShowServiceInstanceStatus200 = {
 	snippets?: object[] | undefined;
 	auth_url?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14176,7 +13704,6 @@ export type ShowServiceInstanceStatus200 = {
 
 export type ShowServiceInstanceStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14210,7 +13737,6 @@ export type UpdateServiceInstanceStatus204 = void;
 
 export type UpdateServiceInstanceStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14246,7 +13772,6 @@ export type DeleteServiceInstanceStatus204 = void;
 
 export type DeleteServiceInstanceStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14288,32 +13813,26 @@ export type GetIdentityUserStatus200 = {
 	aud?: string | undefined;
 	role?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmed_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	invited_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	last_sign_in_at?: string | undefined;
@@ -14325,12 +13844,10 @@ export type GetIdentityUserStatus200 = {
 		| undefined;
 	user_metadata?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14338,7 +13855,6 @@ export type GetIdentityUserStatus200 = {
 
 export type GetIdentityUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14376,32 +13892,26 @@ export type LookupIdentityUserStatus200 = {
 	aud?: string | undefined;
 	role?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmed_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	invited_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	confirmation_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	recovery_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	email_change_sent_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	last_sign_in_at?: string | undefined;
@@ -14413,12 +13923,10 @@ export type LookupIdentityUserStatus200 = {
 		| undefined;
 	user_metadata?: object | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14426,7 +13934,6 @@ export type LookupIdentityUserStatus200 = {
 
 export type LookupIdentityUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14471,12 +13978,10 @@ export type GetServicesStatus200 = {
 	manifest_url?: string | undefined;
 	environments?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14484,7 +13989,6 @@ export type GetServicesStatus200 = {
 
 export type GetServicesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14525,12 +14029,10 @@ export type ShowServiceStatus200 = {
 	manifest_url?: string | undefined;
 	environments?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14538,7 +14040,6 @@ export type ShowServiceStatus200 = {
 
 export type ShowServiceStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14570,7 +14071,6 @@ export type ShowServiceManifestStatus201 = object;
 
 export type ShowServiceManifestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14602,17 +14102,14 @@ export type GetCurrentUserStatus200 = {
 	email?: string | undefined;
 	affiliate_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	site_count?: number | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	last_login?: string | undefined;
@@ -14626,7 +14123,6 @@ export type GetCurrentUserStatus200 = {
 
 export type GetCurrentUserStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14662,17 +14158,14 @@ export type CreateSplitTestStatus201 = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -14680,7 +14173,6 @@ export type CreateSplitTestStatus201 = {
 
 export type CreateSplitTestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14720,17 +14212,14 @@ export type GetSplitTestsStatus200 = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -14738,7 +14227,6 @@ export type GetSplitTestsStatus200 = {
 
 export type GetSplitTestsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14775,17 +14263,14 @@ export type UpdateSplitTestStatus201 = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -14793,7 +14278,6 @@ export type UpdateSplitTestStatus201 = {
 
 export type UpdateSplitTestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14834,17 +14318,14 @@ export type GetSplitTestStatus200 = {
 	branches?: object[] | undefined;
 	active?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	unpublished_at?: string | undefined;
@@ -14852,7 +14333,6 @@ export type GetSplitTestStatus200 = {
 
 export type GetSplitTestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14885,7 +14365,6 @@ export type EnableSplitTestStatus204 = void;
 
 export type EnableSplitTestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14918,7 +14397,6 @@ export type DisableSplitTestStatus204 = void;
 
 export type DisableSplitTestStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -14949,12 +14427,10 @@ export type CreateDnsZoneStatus201 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -14965,12 +14441,10 @@ export type CreateDnsZoneStatus201 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -14993,7 +14467,6 @@ export type CreateDnsZoneStatus201 = {
 
 export type CreateDnsZoneStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15034,12 +14507,10 @@ export type GetDnsZonesStatus200 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -15050,12 +14521,10 @@ export type GetDnsZonesStatus200 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -15078,7 +14547,6 @@ export type GetDnsZonesStatus200 = {
 
 export type GetDnsZonesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15113,12 +14581,10 @@ export type GetDnsZoneStatus200 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -15129,12 +14595,10 @@ export type GetDnsZoneStatus200 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -15157,7 +14621,6 @@ export type GetDnsZoneStatus200 = {
 
 export type GetDnsZoneStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15189,7 +14652,6 @@ export type DeleteDnsZoneStatus204 = void;
 
 export type DeleteDnsZoneStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15239,12 +14701,10 @@ export type TransferDnsZoneStatus200 = {
 	supported_record_types?: string[] | undefined;
 	user_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
@@ -15255,12 +14715,10 @@ export type TransferDnsZoneStatus200 = {
 				type?: string | undefined;
 				value?: string | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				ttl?: number | undefined;
 				/**
-				 * @description
 				 * Format: `int64`
 				 */
 				priority?: number | undefined;
@@ -15283,7 +14741,6 @@ export type TransferDnsZoneStatus200 = {
 
 export type TransferDnsZoneStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15317,12 +14774,10 @@ export type GetDnsRecordsStatus200 = {
 	type?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
@@ -15335,7 +14790,6 @@ export type GetDnsRecordsStatus200 = {
 
 export type GetDnsRecordsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15369,12 +14823,10 @@ export type CreateDnsRecordStatus201 = {
 	type?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
@@ -15387,7 +14839,6 @@ export type CreateDnsRecordStatus201 = {
 
 export type CreateDnsRecordStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15399,27 +14850,22 @@ export type CreateDnsRecordBody = {
 	hostname?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	weight?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	port?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	flag?: number | undefined;
@@ -15454,12 +14900,10 @@ export type GetIndividualDnsRecordStatus200 = {
 	type?: string | undefined;
 	value?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	ttl?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	priority?: number | undefined;
@@ -15472,7 +14916,6 @@ export type GetIndividualDnsRecordStatus200 = {
 
 export type GetIndividualDnsRecordStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15505,7 +14948,6 @@ export type DeleteDnsRecordStatus204 = void;
 
 export type DeleteDnsRecordStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15535,12 +14977,10 @@ export type ListSiteDevServersPath = {
 
 export type ListSiteDevServersQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	page?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	per_page?: number | undefined;
@@ -15553,32 +14993,26 @@ export type ListSiteDevServersStatus200 = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -15587,7 +15021,6 @@ export type ListSiteDevServersStatus200 = {
 
 export type ListSiteDevServersStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15626,32 +15059,26 @@ export type CreateSiteDevServerStatus200 = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -15660,7 +15087,6 @@ export type CreateSiteDevServerStatus200 = {
 
 export type CreateSiteDevServerStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15696,7 +15122,6 @@ export type DeleteSiteDevServersStatus202 = unknown;
 
 export type DeleteSiteDevServersStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15732,32 +15157,26 @@ export type GetSiteDevServerStatus200 = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -15792,32 +15211,26 @@ export type MarkDevServerActivityStatus200 = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -15852,32 +15265,26 @@ export type UpdateDevServerStateStatus200 = {
 	url?: string | undefined;
 	state?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	updated_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	starting_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	error_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	live_at?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	done_at?: string | undefined;
@@ -15938,7 +15345,6 @@ export type ListSiteDevServerHooksStatus200 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -15947,7 +15353,6 @@ export type ListSiteDevServerHooksStatus200 = {
 
 export type ListSiteDevServerHooksStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -15990,7 +15395,6 @@ export type CreateSiteDevServerHookStatus201 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -15999,7 +15403,6 @@ export type CreateSiteDevServerHookStatus201 = {
 
 export type CreateSiteDevServerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16057,7 +15460,6 @@ export type GetSiteDevServerHookStatus200 = {
 	url?: string | undefined;
 	site_id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -16066,7 +15468,6 @@ export type GetSiteDevServerHookStatus200 = {
 
 export type GetSiteDevServerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16099,7 +15500,6 @@ export type UpdateSiteDevServerHookStatus204 = void;
 
 export type UpdateSiteDevServerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16146,7 +15546,6 @@ export type DeleteSiteDevServerHookStatus204 = void;
 
 export type DeleteSiteDevServerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16184,7 +15583,6 @@ export type ListSiteAgentRunnerHooksStatus200 = {
 	url?: string | undefined;
 	msg?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -16192,7 +15590,6 @@ export type ListSiteAgentRunnerHooksStatus200 = {
 
 export type ListSiteAgentRunnerHooksStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16230,7 +15627,6 @@ export type CreateSiteAgentRunnerHookStatus201 = {
 	url?: string | undefined;
 	msg?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -16240,7 +15636,6 @@ export type CreateSiteAgentRunnerHookStatus201 = {
 
 export type CreateSiteAgentRunnerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16286,7 +15681,6 @@ export type GetSiteAgentRunnerHookStatus200 = {
 	url?: string | undefined;
 	msg?: string | undefined;
 	/**
-	 * @description
 	 * Format: `dateTime`
 	 */
 	created_at?: string | undefined;
@@ -16294,7 +15688,6 @@ export type GetSiteAgentRunnerHookStatus200 = {
 
 export type GetSiteAgentRunnerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16327,7 +15720,6 @@ export type UpdateSiteAgentRunnerHookStatus204 = void;
 
 export type UpdateSiteAgentRunnerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16367,7 +15759,6 @@ export type DeleteSiteAgentRunnerHookStatus204 = void;
 
 export type DeleteSiteAgentRunnerHookStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16405,7 +15796,6 @@ export type GetAIGatewayProvidersStatus200 = {
 
 export type GetAIGatewayProvidersStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16457,7 +15847,6 @@ export type GetAIGatewayTokenStatus404 = unknown;
 
 export type GetAIGatewayTokenStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16510,7 +15899,6 @@ export type GetAccountAIGatewayTokenStatus404 = unknown;
 
 export type GetAccountAIGatewayTokenStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16561,7 +15949,6 @@ export type CreateSiteDatabaseStatus201 = {
 
 export type CreateSiteDatabaseStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16629,7 +16016,6 @@ export type GetSiteDatabaseStatus200 = {
 
 export type GetSiteDatabaseStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16661,7 +16047,6 @@ export type DeleteSiteDatabaseStatus204 = void;
 
 export type DeleteSiteDatabaseStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16727,7 +16112,6 @@ export type CreateSiteDatabaseBranchStatus201 = {
 
 export type CreateSiteDatabaseBranchStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16898,7 +16282,6 @@ export type ListSiteDatabaseBranchesStatus200 = {
 
 export type ListSiteDatabaseBranchesStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -16967,7 +16350,6 @@ export type GetSiteDatabaseBranchStatus404 = unknown;
 
 export type GetSiteDatabaseBranchStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17004,7 +16386,6 @@ export type DeleteSiteDatabaseBranchStatus204 = void;
 
 export type DeleteSiteDatabaseBranchStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17083,7 +16464,6 @@ export type ResetSiteDatabaseBranchStatus404 = unknown;
 
 export type ResetSiteDatabaseBranchStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17157,7 +16537,6 @@ export type SetSiteDatabaseBranchComputeSettingsStatus403 = unknown;
 
 export type SetSiteDatabaseBranchComputeSettingsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17244,7 +16623,6 @@ export type SetSiteDatabaseComputeSettingsStatus403 = unknown;
 
 export type SetSiteDatabaseComputeSettingsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17330,7 +16708,6 @@ export type GetSiteDatabaseComputeSettingsStatus403 = unknown;
 
 export type GetSiteDatabaseComputeSettingsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17365,7 +16742,6 @@ export type ClearSiteDatabaseComputeSettingsStatus403 = unknown;
 
 export type ClearSiteDatabaseComputeSettingsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17438,7 +16814,6 @@ export type ListSiteDatabaseMigrationsStatus423 = unknown;
 
 export type ListSiteDatabaseMigrationsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17509,7 +16884,6 @@ export type GetSiteDatabaseMigrationStatus423 = unknown;
 
 export type GetSiteDatabaseMigrationStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17551,7 +16925,6 @@ export type RunSiteDatabaseMigrationsStatus422 = unknown;
 
 export type RunSiteDatabaseMigrationsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17650,7 +17023,6 @@ export type CreateSiteDatabaseSnapshotStatus201 = {
 
 export type CreateSiteDatabaseSnapshotStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17777,7 +17149,6 @@ export type ListSiteDatabaseSnapshotsStatus200 = {
 
 export type ListSiteDatabaseSnapshotsStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17813,7 +17184,6 @@ export type DeleteSiteDatabaseSnapshotStatus204 = void;
 
 export type DeleteSiteDatabaseSnapshotStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17849,7 +17219,6 @@ export type RestoreSiteDatabaseSnapshotStatus200 = unknown;
 
 export type RestoreSiteDatabaseSnapshotStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;
@@ -17897,7 +17266,6 @@ export type UpdatePluginStatus200 = {
 
 export type UpdatePluginStatusDefault = {
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	code?: number | undefined;

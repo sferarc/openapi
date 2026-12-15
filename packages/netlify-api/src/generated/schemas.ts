@@ -5,444 +5,561 @@ import * as z from "zod";
 /**
  * Request body for creating a database
  */
-export const createDatabaseRequestSchema = z
-	.object({
-		region: z
-			.string()
-			.optional()
-			.describe(
-				"The region where the database should be created. Defaults to the site's functions region if not specified.",
-			),
-	})
-	.describe("Request body for creating a database");
+export const createDatabaseRequestSchema = z.object({
+	/**
+	 * The region where the database should be created. Defaults to the site's functions region if not specified.
+	 */
+	region: z.string().optional(),
+});
 
 /**
  * Response containing the database connection string
  */
-export const databaseResponseSchema = z
-	.object({
-		connection_string: z.string().optional().describe("The connection string for the database"),
-	})
-	.describe("Response containing the database connection string");
+export const databaseResponseSchema = z.object({
+	/**
+	 * The connection string for the database
+	 */
+	connection_string: z.string().optional(),
+});
 
 /**
  * Request body for creating a database branch
  */
-export const createDatabaseBranchRequestSchema = z
-	.object({
-		parent_branch_id: z
-			.string()
-			.optional()
-			.describe(
-				"The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.",
-			),
-		branch_id: z.string().describe("The branch identifier"),
-		metadata: z
-			.looseObject({})
-			.optional()
-			.describe("Arbitrary metadata to associate with the branch"),
-	})
-	.describe("Request body for creating a database branch");
+export const createDatabaseBranchRequestSchema = z.object({
+	/**
+	 * The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.
+	 */
+	parent_branch_id: z.string().optional(),
+	/**
+	 * The branch identifier
+	 */
+	branch_id: z.string(),
+	/**
+	 * Arbitrary metadata to associate with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 /**
  * Response containing the database branch connection string
  */
-export const databaseBranchResponseSchema = z
-	.object({
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the database branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response containing the database branch connection string");
+export const databaseBranchResponseSchema = z.object({
+	/**
+	 * The connection string for the database branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 /**
  * Response containing a list of database branches
  */
-export const databaseBranchesResponseSchema = z
-	.object({
-		branches: z
-			.array(
-				z.object({
-					branch_id: z.string().optional().describe("The branch identifier"),
-					name: z.string().optional().describe("The branch name"),
-					connection_string: z.string().optional().describe("The connection string for the branch"),
-					state: z
-						.enum(["init", "creating", "resetting", "ready", "archived"])
-						.optional()
-						.describe("The current state of the branch"),
-					logical_size_bytes: z
-						.int()
-						.optional()
-						.describe("The logical size of the branch in bytes"),
-					created_at: z.string().optional().describe("When the branch was created"),
-					updated_at: z.string().optional().describe("When the branch was last updated"),
-					last_active_at: z.string().optional().describe("When the branch was last active"),
-					compute: z
-						.object({
-							current_state: z
-								.enum(["active", "idle"])
-								.optional()
-								.describe("The current state of the compute endpoint"),
-							autoscaling_limit_min_cu: z
-								.number()
-								.optional()
-								.describe("Minimum compute units for autoscaling"),
-							autoscaling_limit_max_cu: z
-								.number()
-								.optional()
-								.describe("Maximum compute units for autoscaling"),
-							suspend_timeout_seconds: z
-								.int()
-								.optional()
-								.describe("Seconds of inactivity before the compute endpoint is suspended"),
-							last_active: z
-								.string()
-								.optional()
-								.describe("When the compute endpoint was last active"),
-						})
-						.optional()
-						.describe("Compute endpoint status for a branch"),
-					metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-				}),
-			)
-			.optional()
-			.describe("List of database branches"),
-	})
-	.describe("Response containing a list of database branches");
+export const databaseBranchesResponseSchema = z.object({
+	/**
+	 * List of database branches
+	 */
+	branches: z
+		.array(
+			z.object({
+				/**
+				 * The branch identifier
+				 */
+				branch_id: z.string().optional(),
+				/**
+				 * The branch name
+				 */
+				name: z.string().optional(),
+				/**
+				 * The connection string for the branch
+				 */
+				connection_string: z.string().optional(),
+				/**
+				 * The current state of the branch
+				 */
+				state: z.enum(["init", "creating", "resetting", "ready", "archived"]).optional(),
+				/**
+				 * The logical size of the branch in bytes
+				 */
+				logical_size_bytes: z.int().optional(),
+				/**
+				 * When the branch was created
+				 */
+				created_at: z.string().optional(),
+				/**
+				 * When the branch was last updated
+				 */
+				updated_at: z.string().optional(),
+				/**
+				 * When the branch was last active
+				 */
+				last_active_at: z.string().optional(),
+				/**
+				 * Compute endpoint status for a branch
+				 */
+				compute: z
+					.object({
+						/**
+						 * The current state of the compute endpoint
+						 */
+						current_state: z.enum(["active", "idle"]).optional(),
+						/**
+						 * Minimum compute units for autoscaling
+						 */
+						autoscaling_limit_min_cu: z.number().optional(),
+						/**
+						 * Maximum compute units for autoscaling
+						 */
+						autoscaling_limit_max_cu: z.number().optional(),
+						/**
+						 * Seconds of inactivity before the compute endpoint is suspended
+						 */
+						suspend_timeout_seconds: z.int().optional(),
+						/**
+						 * When the compute endpoint was last active
+						 */
+						last_active: z.string().optional(),
+					})
+					.optional(),
+				/**
+				 * Metadata associated with the branch
+				 */
+				metadata: z.looseObject({}).optional(),
+			}),
+		)
+		.optional(),
+});
 
 /**
  * Detailed information about a database branch
  */
-export const databaseBranchDetailSchema = z
-	.object({
-		branch_id: z.string().optional().describe("The branch identifier"),
-		name: z.string().optional().describe("The branch name"),
-		connection_string: z.string().optional().describe("The connection string for the branch"),
-		state: z
-			.enum(["init", "creating", "resetting", "ready", "archived"])
-			.optional()
-			.describe("The current state of the branch"),
-		logical_size_bytes: z.int().optional().describe("The logical size of the branch in bytes"),
-		created_at: z.string().optional().describe("When the branch was created"),
-		updated_at: z.string().optional().describe("When the branch was last updated"),
-		last_active_at: z.string().optional().describe("When the branch was last active"),
-		compute: z
-			.object({
-				current_state: z
-					.enum(["active", "idle"])
-					.optional()
-					.describe("The current state of the compute endpoint"),
-				autoscaling_limit_min_cu: z
-					.number()
-					.optional()
-					.describe("Minimum compute units for autoscaling"),
-				autoscaling_limit_max_cu: z
-					.number()
-					.optional()
-					.describe("Maximum compute units for autoscaling"),
-				suspend_timeout_seconds: z
-					.int()
-					.optional()
-					.describe("Seconds of inactivity before the compute endpoint is suspended"),
-				last_active: z.string().optional().describe("When the compute endpoint was last active"),
-			})
-			.optional()
-			.describe("Compute endpoint status for a branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Detailed information about a database branch");
+export const databaseBranchDetailSchema = z.object({
+	/**
+	 * The branch identifier
+	 */
+	branch_id: z.string().optional(),
+	/**
+	 * The branch name
+	 */
+	name: z.string().optional(),
+	/**
+	 * The connection string for the branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * The current state of the branch
+	 */
+	state: z.enum(["init", "creating", "resetting", "ready", "archived"]).optional(),
+	/**
+	 * The logical size of the branch in bytes
+	 */
+	logical_size_bytes: z.int().optional(),
+	/**
+	 * When the branch was created
+	 */
+	created_at: z.string().optional(),
+	/**
+	 * When the branch was last updated
+	 */
+	updated_at: z.string().optional(),
+	/**
+	 * When the branch was last active
+	 */
+	last_active_at: z.string().optional(),
+	/**
+	 * Compute endpoint status for a branch
+	 */
+	compute: z
+		.object({
+			/**
+			 * The current state of the compute endpoint
+			 */
+			current_state: z.enum(["active", "idle"]).optional(),
+			/**
+			 * Minimum compute units for autoscaling
+			 */
+			autoscaling_limit_min_cu: z.number().optional(),
+			/**
+			 * Maximum compute units for autoscaling
+			 */
+			autoscaling_limit_max_cu: z.number().optional(),
+			/**
+			 * Seconds of inactivity before the compute endpoint is suspended
+			 */
+			suspend_timeout_seconds: z.int().optional(),
+			/**
+			 * When the compute endpoint was last active
+			 */
+			last_active: z.string().optional(),
+		})
+		.optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 /**
  * Compute endpoint status for a branch
  */
-export const databaseBranchComputeSchema = z
-	.object({
-		current_state: z
-			.enum(["active", "idle"])
-			.optional()
-			.describe("The current state of the compute endpoint"),
-		autoscaling_limit_min_cu: z
-			.number()
-			.optional()
-			.describe("Minimum compute units for autoscaling"),
-		autoscaling_limit_max_cu: z
-			.number()
-			.optional()
-			.describe("Maximum compute units for autoscaling"),
-		suspend_timeout_seconds: z
-			.int()
-			.optional()
-			.describe("Seconds of inactivity before the compute endpoint is suspended"),
-		last_active: z.string().optional().describe("When the compute endpoint was last active"),
-	})
-	.describe("Compute endpoint status for a branch");
+export const databaseBranchComputeSchema = z.object({
+	/**
+	 * The current state of the compute endpoint
+	 */
+	current_state: z.enum(["active", "idle"]).optional(),
+	/**
+	 * Minimum compute units for autoscaling
+	 */
+	autoscaling_limit_min_cu: z.number().optional(),
+	/**
+	 * Maximum compute units for autoscaling
+	 */
+	autoscaling_limit_max_cu: z.number().optional(),
+	/**
+	 * Seconds of inactivity before the compute endpoint is suspended
+	 */
+	suspend_timeout_seconds: z.int().optional(),
+	/**
+	 * When the compute endpoint was last active
+	 */
+	last_active: z.string().optional(),
+});
 
 /**
  * Request body for creating a database snapshot
  */
-export const createDatabaseSnapshotRequestSchema = z
-	.object({
-		branch_id: z
-			.string()
-			.optional()
-			.describe('The ID of the branch to snapshot. Defaults to "production" if not specified.'),
-		name: z.string().optional().describe("A name for the snapshot"),
-		metadata: z
-			.object({
-				deploy: z
-					.looseObject({})
-					.optional()
-					.describe("Deploy information associated with the snapshot"),
-				source: z.string().optional().describe("The source that created the snapshot"),
-			})
-			.optional()
-			.describe("Metadata associated with a snapshot"),
-	})
-	.describe("Request body for creating a database snapshot");
+export const createDatabaseSnapshotRequestSchema = z.object({
+	/**
+	 * The ID of the branch to snapshot. Defaults to "production" if not specified.
+	 */
+	branch_id: z.string().optional(),
+	/**
+	 * A name for the snapshot
+	 */
+	name: z.string().optional(),
+	/**
+	 * Metadata associated with a snapshot
+	 */
+	metadata: z
+		.object({
+			/**
+			 * Deploy information associated with the snapshot
+			 */
+			deploy: z.looseObject({}).optional(),
+			/**
+			 * The source that created the snapshot
+			 */
+			source: z.string().optional(),
+		})
+		.optional(),
+});
 
 /**
  * A point-in-time snapshot of a database branch
  */
-export const databaseSnapshotSchema = z
-	.object({
-		id: z.string().optional().describe("The unique identifier of the snapshot"),
-		source_branch_id: z.string().optional().describe("The ID of the branch that was snapshotted"),
-		manual: z.boolean().optional().describe("Whether this snapshot was manually created"),
-		created_at: z.string().optional().describe("When the snapshot was created"),
-		expires_at: z.string().optional().describe("When the snapshot expires"),
-		timestamp: z.string().optional().describe("The point-in-time timestamp of the snapshot"),
-		metadata: z
-			.object({
-				deploy: z
-					.looseObject({})
-					.optional()
-					.describe("Deploy information associated with the snapshot"),
-				source: z.string().optional().describe("The source that created the snapshot"),
-			})
-			.optional()
-			.describe("Metadata associated with a snapshot"),
-	})
-	.describe("A point-in-time snapshot of a database branch");
+export const databaseSnapshotSchema = z.object({
+	/**
+	 * The unique identifier of the snapshot
+	 */
+	id: z.string().optional(),
+	/**
+	 * The ID of the branch that was snapshotted
+	 */
+	source_branch_id: z.string().optional(),
+	/**
+	 * Whether this snapshot was manually created
+	 */
+	manual: z.boolean().optional(),
+	/**
+	 * When the snapshot was created
+	 */
+	created_at: z.string().optional(),
+	/**
+	 * When the snapshot expires
+	 */
+	expires_at: z.string().optional(),
+	/**
+	 * The point-in-time timestamp of the snapshot
+	 */
+	timestamp: z.string().optional(),
+	/**
+	 * Metadata associated with a snapshot
+	 */
+	metadata: z
+		.object({
+			/**
+			 * Deploy information associated with the snapshot
+			 */
+			deploy: z.looseObject({}).optional(),
+			/**
+			 * The source that created the snapshot
+			 */
+			source: z.string().optional(),
+		})
+		.optional(),
+});
 
 /**
  * Metadata associated with a snapshot
  */
-export const databaseSnapshotMetadataSchema = z
-	.object({
-		deploy: z
-			.looseObject({})
-			.optional()
-			.describe("Deploy information associated with the snapshot"),
-		source: z.string().optional().describe("The source that created the snapshot"),
-	})
-	.describe("Metadata associated with a snapshot");
+export const databaseSnapshotMetadataSchema = z.object({
+	/**
+	 * Deploy information associated with the snapshot
+	 */
+	deploy: z.looseObject({}).optional(),
+	/**
+	 * The source that created the snapshot
+	 */
+	source: z.string().optional(),
+});
 
 /**
  * Response containing a list of database snapshots
  */
-export const databaseSnapshotsResponseSchema = z
-	.object({
-		snapshots: z
-			.array(
-				z.object({
-					id: z.string().optional().describe("The unique identifier of the snapshot"),
-					source_branch_id: z
-						.string()
-						.optional()
-						.describe("The ID of the branch that was snapshotted"),
-					manual: z.boolean().optional().describe("Whether this snapshot was manually created"),
-					created_at: z.string().optional().describe("When the snapshot was created"),
-					expires_at: z.string().optional().describe("When the snapshot expires"),
-					timestamp: z.string().optional().describe("The point-in-time timestamp of the snapshot"),
-					metadata: z
-						.object({
-							deploy: z
-								.looseObject({})
-								.optional()
-								.describe("Deploy information associated with the snapshot"),
-							source: z.string().optional().describe("The source that created the snapshot"),
-						})
-						.optional()
-						.describe("Metadata associated with a snapshot"),
-				}),
-			)
-			.optional()
-			.describe("List of database snapshots"),
-	})
-	.describe("Response containing a list of database snapshots");
+export const databaseSnapshotsResponseSchema = z.object({
+	/**
+	 * List of database snapshots
+	 */
+	snapshots: z
+		.array(
+			z.object({
+				/**
+				 * The unique identifier of the snapshot
+				 */
+				id: z.string().optional(),
+				/**
+				 * The ID of the branch that was snapshotted
+				 */
+				source_branch_id: z.string().optional(),
+				/**
+				 * Whether this snapshot was manually created
+				 */
+				manual: z.boolean().optional(),
+				/**
+				 * When the snapshot was created
+				 */
+				created_at: z.string().optional(),
+				/**
+				 * When the snapshot expires
+				 */
+				expires_at: z.string().optional(),
+				/**
+				 * The point-in-time timestamp of the snapshot
+				 */
+				timestamp: z.string().optional(),
+				/**
+				 * Metadata associated with a snapshot
+				 */
+				metadata: z
+					.object({
+						/**
+						 * Deploy information associated with the snapshot
+						 */
+						deploy: z.looseObject({}).optional(),
+						/**
+						 * The source that created the snapshot
+						 */
+						source: z.string().optional(),
+					})
+					.optional(),
+			}),
+		)
+		.optional(),
+});
 
 /**
  * Request body for restoring a database snapshot
  */
-export const restoreDatabaseSnapshotRequestSchema = z
-	.object({
-		branch_id: z
-			.string()
-			.optional()
-			.describe(
-				'The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.',
-			),
-	})
-	.describe("Request body for restoring a database snapshot");
+export const restoreDatabaseSnapshotRequestSchema = z.object({
+	/**
+	 * The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.
+	 */
+	branch_id: z.string().optional(),
+});
 
 /**
  * Request body for setting compute settings. All fields are optional; only provided fields are updated.
  */
-export const databaseComputeSettingsRequestSchema = z
-	.object({
-		min_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe("Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu."),
-		max_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe(
-				"Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.",
-			),
-		sleep_timeout_seconds: z
-			.int()
-			.min(-1)
-			.nullish()
-			.describe(
-				"Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.",
-			),
-	})
-	.describe(
-		"Request body for setting compute settings. All fields are optional; only provided fields are updated.",
-	);
+export const databaseComputeSettingsRequestSchema = z.object({
+	/**
+	 * Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu.
+	 */
+	min_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.
+	 */
+	max_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.
+	 */
+	sleep_timeout_seconds: z.int().min(-1).nullish(),
+});
 
 /**
  * Compute settings for a database or branch
  */
-export const databaseComputeSettingsSchema = z
-	.object({
-		min_cu: z.number().optional().describe("Minimum compute units"),
-		max_cu: z.number().optional().describe("Maximum compute units"),
-		sleep_timeout_seconds: z.int().optional().describe("Seconds of inactivity before suspension"),
-	})
-	.describe("Compute settings for a database or branch");
+export const databaseComputeSettingsSchema = z.object({
+	/**
+	 * Minimum compute units
+	 */
+	min_cu: z.number().optional(),
+	/**
+	 * Maximum compute units
+	 */
+	max_cu: z.number().optional(),
+	/**
+	 * Seconds of inactivity before suspension
+	 */
+	sleep_timeout_seconds: z.int().optional(),
+});
 
 /**
  * Request body for running database migrations
  */
-export const runDatabaseMigrationsRequestSchema = z
-	.object({
-		dry_run: z
-			.boolean()
-			.optional()
-			.describe("If true, validates migrations without applying them."),
-	})
-	.describe("Request body for running database migrations");
+export const runDatabaseMigrationsRequestSchema = z.object({
+	/**
+	 * If true, validates migrations without applying them.
+	 */
+	dry_run: z.boolean().optional(),
+});
 
 /**
  * Request body for resetting a database branch
  */
-export const resetDatabaseBranchRequestSchema = z
-	.object({
-		source_branch_id: z
-			.string()
-			.optional()
-			.describe(
-				'The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.',
-			),
-	})
-	.describe("Request body for resetting a database branch");
+export const resetDatabaseBranchRequestSchema = z.object({
+	/**
+	 * The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.
+	 */
+	source_branch_id: z.string().optional(),
+});
 
 /**
  * Response for a database branch reset
  */
-export const resetDatabaseBranchResponseSchema = z
-	.object({
-		reset: z
-			.boolean()
-			.optional()
-			.describe(
-				"Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.",
-			),
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the reset (or unchanged) branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response for a database branch reset");
+export const resetDatabaseBranchResponseSchema = z.object({
+	/**
+	 * Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.
+	 */
+	reset: z.boolean().optional(),
+	/**
+	 * The connection string for the reset (or unchanged) branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 /**
  * Response containing the list of migrations for a branch
  */
-export const listDatabaseMigrationsResponseSchema = z
-	.object({
-		migrations: z
-			.array(
-				z.object({
-					version: z.int().optional().describe("The migration version number"),
-					name: z.string().optional().describe("The migration name"),
-					path: z
-						.string()
-						.optional()
-						.describe("The path to the migration file in the deploy bundle"),
-					applied: z
-						.boolean()
-						.optional()
-						.describe("Whether this migration has been applied to the branch"),
-				}),
-			)
-			.optional()
-			.describe("List of migrations"),
-	})
-	.describe("Response containing the list of migrations for a branch");
+export const listDatabaseMigrationsResponseSchema = z.object({
+	/**
+	 * List of migrations
+	 */
+	migrations: z
+		.array(
+			z.object({
+				/**
+				 * The migration version number
+				 */
+				version: z.int().optional(),
+				/**
+				 * The migration name
+				 */
+				name: z.string().optional(),
+				/**
+				 * The path to the migration file in the deploy bundle
+				 */
+				path: z.string().optional(),
+				/**
+				 * Whether this migration has been applied to the branch
+				 */
+				applied: z.boolean().optional(),
+			}),
+		)
+		.optional(),
+});
 
 /**
  * A migration available to a database branch
  */
-export const databaseMigrationSchema = z
-	.object({
-		version: z.int().optional().describe("The migration version number"),
-		name: z.string().optional().describe("The migration name"),
-		path: z.string().optional().describe("The path to the migration file in the deploy bundle"),
-		applied: z
-			.boolean()
-			.optional()
-			.describe("Whether this migration has been applied to the branch"),
-	})
-	.describe("A migration available to a database branch");
+export const databaseMigrationSchema = z.object({
+	/**
+	 * The migration version number
+	 */
+	version: z.int().optional(),
+	/**
+	 * The migration name
+	 */
+	name: z.string().optional(),
+	/**
+	 * The path to the migration file in the deploy bundle
+	 */
+	path: z.string().optional(),
+	/**
+	 * Whether this migration has been applied to the branch
+	 */
+	applied: z.boolean().optional(),
+});
 
 /**
  * A migration with its file contents
  */
-export const databaseMigrationDetailSchema = z
-	.object({
-		version: z.int().optional().describe("The migration version number"),
-		name: z.string().optional().describe("The migration name"),
-		path: z.string().optional().describe("The path to the migration file in the deploy bundle"),
-		content: z.string().optional().describe("The raw contents of the migration file"),
-	})
-	.describe("A migration with its file contents");
+export const databaseMigrationDetailSchema = z.object({
+	/**
+	 * The migration version number
+	 */
+	version: z.int().optional(),
+	/**
+	 * The migration name
+	 */
+	name: z.string().optional(),
+	/**
+	 * The path to the migration file in the deploy bundle
+	 */
+	path: z.string().optional(),
+	/**
+	 * The raw contents of the migration file
+	 */
+	content: z.string().optional(),
+});
 
 export const deployValidationsReportSchema = z.object({
-	id: z.string().optional().describe("The id of the deploy validations report"),
-	deploy_id: z.string().optional().describe("The id of the deploy"),
+	/**
+	 * The id of the deploy validations report
+	 */
+	id: z.string().optional(),
+	/**
+	 * The id of the deploy
+	 */
+	deploy_id: z.string().optional(),
 	secret_scan_result: z
 		.object({
-			scannedFilesCount: z.int().optional().describe("The number of files scanned"),
-			secretsScanMatches: z
-				.array(z.string())
-				.optional()
-				.describe("The list of secrets scan matches"),
+			/**
+			 * The number of files scanned
+			 */
+			scannedFilesCount: z.int().optional(),
+			/**
+			 * The list of secrets scan matches
+			 */
+			secretsScanMatches: z.array(z.string()).optional(),
 		})
 		.optional(),
 });
 
 export const deployValidationsReportSecretScanResultSchema = z.object({
-	scannedFilesCount: z.int().optional().describe("The number of files scanned"),
-	secretsScanMatches: z.array(z.string()).optional().describe("The list of secrets scan matches"),
+	/**
+	 * The number of files scanned
+	 */
+	scannedFilesCount: z.int().optional(),
+	/**
+	 * The list of secrets scan matches
+	 */
+	secretsScanMatches: z.array(z.string()).optional(),
 });
 
 export const splitTestSetupSchema = z.object({
@@ -547,18 +664,19 @@ export const siteSchema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -581,10 +699,16 @@ export const siteSchema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -592,10 +716,7 @@ export const siteSchema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -621,30 +742,24 @@ export const siteSchema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -701,18 +816,19 @@ export const siteSetupSchema = z
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -735,10 +851,16 @@ export const siteSetupSchema = z
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -746,10 +868,7 @@ export const siteSetupSchema = z
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -775,30 +894,24 @@ export const siteSetupSchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -821,30 +934,24 @@ export const siteSetupSchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 	});
@@ -856,30 +963,24 @@ export const repoInfoSchema = z.object({
 	repo_path: z.string().optional(),
 	repo_branch: z.string().optional(),
 	dir: z.string().optional(),
-	functions_dir: z
-		.string()
-		.optional()
-		.describe(
-			"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-		),
-	cmd: z
-		.string()
-		.optional()
-		.describe(
-			"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-		),
+	/**
+	 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+	 */
+	functions_dir: z.string().optional(),
+	/**
+	 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+	 */
+	cmd: z.string().optional(),
 	allowed_branches: z.array(z.string()).optional(),
 	public_repo: z.boolean().optional(),
 	private_logs: z.boolean().optional(),
 	repo_url: z.string().optional(),
 	env: z.record(z.string(), z.string()).optional(),
 	installation_id: z.int().optional(),
-	stop_builds: z
-		.boolean()
-		.optional()
-		.describe(
-			"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-		),
+	/**
+	 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+	 */
+	stop_builds: z.boolean().optional(),
 });
 
 export const submissionSchema = z.object({
@@ -900,96 +1001,121 @@ export const submissionSchema = z.object({
 /**
  * Environment variable model definition
  */
-export const envVarSchema = z
-	.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
-		values: z
-			.array(
-				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
-					context: z
-						.enum([
-							"all",
-							"dev",
-							"dev-server",
-							"branch-deploy",
-							"deploy-preview",
-							"production",
-							"branch",
-						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
-				}),
-			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
-		updated_by: z
-			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
-			})
-			.optional(),
-	})
-	.describe("Environment variable model definition");
+export const envVarSchema = z.object({
+	/**
+	 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+	 */
+	key: z.string().optional(),
+	/**
+	 * The scopes that this environment variable is set to
+	 */
+	scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+	/**
+	 * An array of Value objects containing values and metadata
+	 */
+	values: z
+		.array(
+			z.object({
+				/**
+				 * The environment variable value's universally unique ID
+				 */
+				id: z.string().optional(),
+				/**
+				 * The environment variable's unencrypted value
+				 */
+				value: z.string().optional(),
+				/**
+				 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+				 */
+				context: z
+					.enum([
+						"all",
+						"dev",
+						"dev-server",
+						"branch-deploy",
+						"deploy-preview",
+						"production",
+						"branch",
+					])
+					.optional(),
+				/**
+				 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+				 */
+				context_parameter: z.string().optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+	 */
+	is_secret: z.boolean().optional(),
+	/**
+	 * The timestamp of when the value was last updated
+	 */
+	updated_at: z.iso.datetime({ offset: true }).optional(),
+	updated_by: z
+		.object({
+			/**
+			 * The user's unique identifier
+			 */
+			id: z.string().optional(),
+			/**
+			 * The user's full name (first and last)
+			 */
+			full_name: z.string().optional(),
+			/**
+			 * The user's email address
+			 */
+			email: z.string().optional(),
+			/**
+			 * A URL pointing to the user's avatar
+			 */
+			avatar_url: z.string().optional(),
+		})
+		.optional(),
+});
 
 /**
  * Environment variable value model definition
  */
-export const envVarValueSchema = z
-	.object({
-		id: z.string().optional().describe("The environment variable value's universally unique ID"),
-		value: z.string().optional().describe("The environment variable's unencrypted value"),
-		context: z
-			.enum(["all", "dev", "dev-server", "branch-deploy", "deploy-preview", "production", "branch"])
-			.optional()
-			.describe(
-				"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-			),
-		context_parameter: z
-			.string()
-			.optional()
-			.describe(
-				"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-			),
-	})
-	.describe("Environment variable value model definition");
+export const envVarValueSchema = z.object({
+	/**
+	 * The environment variable value's universally unique ID
+	 */
+	id: z.string().optional(),
+	/**
+	 * The environment variable's unencrypted value
+	 */
+	value: z.string().optional(),
+	/**
+	 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+	 */
+	context: z
+		.enum(["all", "dev", "dev-server", "branch-deploy", "deploy-preview", "production", "branch"])
+		.optional(),
+	/**
+	 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+	 */
+	context_parameter: z.string().optional(),
+});
 
 export const envVarUserSchema = z.object({
-	id: z.string().optional().describe("The user's unique identifier"),
-	full_name: z.string().optional().describe("The user's full name (first and last)"),
-	email: z.string().optional().describe("The user's email address"),
-	avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
+	/**
+	 * The user's unique identifier
+	 */
+	id: z.string().optional(),
+	/**
+	 * The user's full name (first and last)
+	 */
+	full_name: z.string().optional(),
+	/**
+	 * The user's email address
+	 */
+	email: z.string().optional(),
+	/**
+	 * A URL pointing to the user's avatar
+	 */
+	avatar_url: z.string().optional(),
 });
 
 export const formSchema = z.object({
@@ -1089,18 +1215,19 @@ export const deploySchema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -1123,10 +1250,16 @@ export const deploySchema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -1134,10 +1267,7 @@ export const deploySchema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const deployEnvironmentVariableSchema = z.object({
@@ -1154,42 +1284,137 @@ export const deployEnvironmentVariableSchema = z.object({
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
  */
-export const deployFilesSchema = z
-	.object({
-		files: z
-			.object({})
-			.optional()
-			.describe("A hash mapping file paths to SHA1 digests of the file contents."),
-		zip: z
-			.instanceof(Blob)
-			.optional()
-			.describe(
-				"A zip file containing the site files to deploy. Alternative to 'files'.\nTo use this field, set Content-Type to 'application/json' and include the zip content here.\nAlternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).\n",
-			),
-		draft: z.boolean().optional(),
-		async: z.boolean().optional(),
-		functions: z.object({}).optional(),
-		edge_functions: z
-			.object({})
-			.optional()
-			.describe(
-				"A hash mapping edge-function bundle formats to the code_sha of each bundle. The\nresponse's required_edge_functions lists which of these still need to be uploaded.\n",
-			),
-		server: z
-			.object({
-				sha: z.string().describe("The SHA256 digest of the server bundle."),
-				region: z
-					.string()
-					.optional()
-					.describe(
-						"Where the server runs. Defaults to the region configured at the site level\nwhen absent.\n",
-					),
-				instance_size: z
-					.enum(["small", "medium", "large"])
-					.optional()
-					.describe(
-						"The size of the instances the server runs on. A default size is used when\nabsent.\n",
-					),
+export const deployFilesSchema = z.object({
+	/**
+	 * A hash mapping file paths to SHA1 digests of the file contents.
+	 */
+	files: z.object({}).optional(),
+	/**
+	 * A zip file containing the site files to deploy. Alternative to 'files'.
+	 * To use this field, set Content-Type to 'application/json' and include the zip content here.
+	 * Alternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).
+	 *
+	 */
+	zip: z.instanceof(Blob).optional(),
+	draft: z.boolean().optional(),
+	async: z.boolean().optional(),
+	functions: z.object({}).optional(),
+	/**
+	 * A hash mapping edge-function bundle formats to the code_sha of each bundle. The
+	 * response's required_edge_functions lists which of these still need to be uploaded.
+	 *
+	 */
+	edge_functions: z.object({}).optional(),
+	/**
+	 * The deploy's Netlify Server. A deploy has at most one. The response's
+	 * required_server says whether it still needs to be uploaded.
+	 *
+	 */
+	server: z
+		.object({
+			/**
+			 * The SHA256 digest of the server bundle.
+			 */
+			sha: z.string(),
+			/**
+			 * Where the server runs. Defaults to the region configured at the site level
+			 * when absent.
+			 *
+			 */
+			region: z.string().optional(),
+			/**
+			 * The size of the instances the server runs on. A default size is used when
+			 * absent.
+			 *
+			 */
+			instance_size: z.enum(["small", "medium", "large"]).optional(),
+			/**
+			 * The paths the server handles.
+			 */
+			routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+						methods: z
+							.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+							.optional(),
+						prefer_static: z.boolean().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * Paths within `routes` that the server does not handle.
+			 */
+			excluded_routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * The runtime version the server was built for, such as `nodejs24.x`. A
+			 * default version is used when absent.
+			 *
+			 */
+			runtime_version: z.string().optional(),
+			/**
+			 * The tool that generated the server, such as a framework adapter and its
+			 * version.
+			 *
+			 */
+			generator: z.string().optional(),
+			/**
+			 * How many instances of the server run.
+			 */
+			scale: z
+				.object({
+					/**
+					 * The minimum number of instances the server keeps running. Defaults to 0
+					 * when absent.
+					 *
+					 */
+					min: z.int().min(0).nullish(),
+					/**
+					 * The maximum number of instances the server scales to. Defaults to the
+					 * highest the account's plan allows when absent.
+					 *
+					 */
+					max: z.int().min(1).nullish(),
+				})
+				.optional(),
+			/**
+			 * Whether we send a client's requests back to the instance of the server
+			 * that served them last, if it's available. Defaults to false when absent.
+			 *
+			 */
+			sticky_sessions: z.boolean().optional(),
+		})
+		.optional(),
+	function_schedules: z
+		.array(
+			z.object({
+				name: z.string().optional(),
+				cron: z.string().optional(),
+			}),
+		)
+		.optional(),
+	functions_config: z
+		.record(
+			z.string(),
+			z.object({
+				display_name: z.string().optional(),
+				generator: z.string().optional(),
+				build_data: z.object({}).optional(),
+				/**
+				 * The function's memory allocation in MB. Mutually exclusive with `vcpu`.
+				 *
+				 */
+				memory: z.int().optional(),
 				routes: z
 					.array(
 						z.object({
@@ -1202,8 +1427,7 @@ export const deployFilesSchema = z
 							prefer_static: z.boolean().optional(),
 						}),
 					)
-					.optional()
-					.describe("The paths the server handles."),
+					.optional(),
 				excluded_routes: z
 					.array(
 						z.object({
@@ -1212,153 +1436,84 @@ export const deployFilesSchema = z
 							expression: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe("Paths within `routes` that the server does not handle."),
-				runtime_version: z
-					.string()
-					.optional()
-					.describe(
-						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
-					),
-				generator: z
-					.string()
-					.optional()
-					.describe(
-						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
-					),
-				scale: z
+					.optional(),
+				priority: z.int().optional(),
+				region: z.string().optional(),
+				traffic_rules: z
 					.object({
-						min: z
-							.int()
-							.min(0)
-							.nullish()
-							.describe(
-								"The minimum number of instances the server keeps running. Defaults to 0\nwhen absent.\n",
-							),
-						max: z
-							.int()
-							.min(1)
-							.nullish()
-							.describe(
-								"The maximum number of instances the server scales to. Defaults to the\nhighest the account's plan allows when absent.\n",
-							),
-					})
-					.optional()
-					.describe("How many instances of the server run."),
-				sticky_sessions: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
-					),
-			})
-			.optional()
-			.describe(
-				"The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n",
-			),
-		function_schedules: z
-			.array(
-				z.object({
-					name: z.string().optional(),
-					cron: z.string().optional(),
-				}),
-			)
-			.optional(),
-		functions_config: z
-			.record(
-				z.string(),
-				z.object({
-					display_name: z.string().optional(),
-					generator: z.string().optional(),
-					build_data: z.object({}).optional(),
-					memory: z
-						.int()
-						.optional()
-						.describe("The function's memory allocation in MB. Mutually exclusive with `vcpu`.\n"),
-					routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-								methods: z
-									.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+						action: z
+							.object({
+								type: z.string().optional(),
+								config: z
+									.object({
+										to: z.string().optional(),
+										rate_limit_config: z
+											.object({
+												algorithm: z.enum(["sliding_window"]).optional(),
+												window_size: z.int().optional(),
+												window_limit: z.int().optional(),
+											})
+											.optional(),
+										aggregate: z
+											.object({
+												keys: z
+													.array(
+														z.object({
+															type: z.enum(["ip", "domain"]).optional(),
+														}),
+													)
+													.optional(),
+											})
+											.optional(),
+									})
 									.optional(),
-								prefer_static: z.boolean().optional(),
-							}),
-						)
-						.optional(),
-					excluded_routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-							}),
-						)
-						.optional(),
-					priority: z.int().optional(),
-					region: z.string().optional(),
-					traffic_rules: z
-						.object({
-							action: z
-								.object({
-									type: z.string().optional(),
-									config: z
-										.object({
-											to: z.string().optional(),
-											rate_limit_config: z
-												.object({
-													algorithm: z.enum(["sliding_window"]).optional(),
-													window_size: z.int().optional(),
-													window_limit: z.int().optional(),
-												})
-												.optional(),
-											aggregate: z
-												.object({
-													keys: z
-														.array(
-															z.object({
-																type: z.enum(["ip", "domain"]).optional(),
-															}),
-														)
-														.optional(),
-												})
-												.optional(),
-										})
-										.optional(),
-								})
-								.optional(),
-						})
-						.optional(),
-					vcpu: z
-						.number()
-						.optional()
-						.describe("Number of vCPUs to provision for the function. Allowed range is\n0.5–2.\n"),
-					event_subscriptions: z.array(z.string()).optional(),
-				}),
-			)
-			.optional(),
-		branch: z.string().optional(),
-		framework: z.string().optional(),
-		framework_version: z.string().optional(),
-		environment: z
-			.array(
-				z.object({
-					key: z.string(),
-					value: z.string(),
-					is_secret: z.boolean(),
-					scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
-				}),
-			)
-			.optional()
-			.describe(
-				"A list of deploy-specific environment variable data. Data specified this way applies only\nto this specific deploy and is merged into any existing environment variables set on the\naccount and site.\n\nDeploy-specific environment variable data takes precedence over account and site\nenvironment variable data: For example, a deploy-specific variable with the key `NODE_ENV`\nwill take priority over any existing site- and account-level environment variable data\nwith the key `NODE_ENV`.\n\nEnvironment variable data may be provided at one of two times:\n\n- When creating a new Deploy with deploy files (most common)\n- When finalizing an existing Deploy with deploy files\n\nOnce set, environment variables for a specific deploy cannot be modified. Subsequent\nattempts to modify environment variable data for a deploy will be ignored.\n",
-			),
-	})
-	.describe(
-		"Deploy files can be provided in two ways:\n1. As a JSON object using 'files' (a hash mapping file paths to SHA1 digests), OR\n2. As a zip file using one of these methods:\n   - Set Content-Type to 'application/zip' and send the zip file as the raw request body\n   - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'\n",
-	);
+							})
+							.optional(),
+					})
+					.optional(),
+				/**
+				 * Number of vCPUs to provision for the function. Allowed range is
+				 * 0.5–2.
+				 *
+				 */
+				vcpu: z.number().optional(),
+				event_subscriptions: z.array(z.string()).optional(),
+			}),
+		)
+		.optional(),
+	branch: z.string().optional(),
+	framework: z.string().optional(),
+	framework_version: z.string().optional(),
+	/**
+	 * A list of deploy-specific environment variable data. Data specified this way applies only
+	 * to this specific deploy and is merged into any existing environment variables set on the
+	 * account and site.
+	 *
+	 * Deploy-specific environment variable data takes precedence over account and site
+	 * environment variable data: For example, a deploy-specific variable with the key `NODE_ENV`
+	 * will take priority over any existing site- and account-level environment variable data
+	 * with the key `NODE_ENV`.
+	 *
+	 * Environment variable data may be provided at one of two times:
+	 *
+	 * - When creating a new Deploy with deploy files (most common)
+	 * - When finalizing an existing Deploy with deploy files
+	 *
+	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
+	 * attempts to modify environment variable data for a deploy will be ignored.
+	 *
+	 */
+	environment: z
+		.array(
+			z.object({
+				key: z.string(),
+				value: z.string(),
+				is_secret: z.boolean(),
+				scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
+			}),
+		)
+		.optional(),
+});
 
 export const pluginParamsSchema = z.object({
 	pinned_version: z.string().optional(),
@@ -1747,12 +1902,10 @@ export const agentRunnerSchema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -1761,14 +1914,17 @@ export const agentRunnerSchema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -1777,20 +1933,16 @@ export const agentRunnerSchema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -1803,45 +1955,47 @@ export const agentRunnerSchema = z.object({
 
 export const agentRunnerSetupSchema = z.object({
 	prompt: z.string(),
-	branch: z
-		.string()
-		.optional()
-		.describe("Branch to start from. Defaults to the site's production branch."),
-	deploy_id: z
-		.string()
-		.optional()
-		.describe("Deploy to start from. Takes precedence over `branch`."),
-	agent: z.string().optional().describe("Agent to run, for example `claude` or `codex`."),
-	model: z.string().optional().describe("Model for the agent to use. Omit to let Netlify choose."),
-	effort: z
-		.enum(["low", "medium", "high"])
-		.optional()
-		.describe("Reasoning effort. Omit to let the agent decide."),
-	mode: z
-		.enum(["normal", "ask"])
-		.optional()
-		.describe(
-			"`normal` (the default) changes code; `ask` answers questions without changing code.",
-		),
+	/**
+	 * Branch to start from. Defaults to the site's production branch.
+	 */
+	branch: z.string().optional(),
+	/**
+	 * Deploy to start from. Takes precedence over `branch`.
+	 */
+	deploy_id: z.string().optional(),
+	/**
+	 * Agent to run, for example `claude` or `codex`.
+	 */
+	agent: z.string().optional(),
+	/**
+	 * Model for the agent to use. Omit to let Netlify choose.
+	 */
+	model: z.string().optional(),
+	/**
+	 * Reasoning effort. Omit to let the agent decide.
+	 */
+	effort: z.enum(["low", "medium", "high"]).optional(),
+	/**
+	 * `normal` (the default) changes code; `ask` answers questions without changing code.
+	 */
+	mode: z.enum(["normal", "ask"]).optional(),
 });
 
 export const agentRunnerSessionSchema = z.object({
 	id: z.string().optional(),
 	agent_runner_id: z.string().optional(),
 	dev_server_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
-	paused_at: z
-		.string()
-		.optional()
-		.describe("When the session paused waiting on an interaction. Null once it resumes."),
+	/**
+	 * When the session paused waiting on an interaction. Null once it resumes.
+	 */
+	paused_at: z.string().optional(),
 	title: z.string().optional(),
 	prompt: z.string().optional(),
 	agent_config: z
@@ -1850,11 +2004,17 @@ export const agentRunnerSessionSchema = z.object({
 			model: z.string().optional(),
 		})
 		.optional(),
-	result: z.string().optional().describe("The agent's summary of what it did."),
+	/**
+	 * The agent's summary of what it did.
+	 */
+	result: z.string().optional(),
 	result_diff: z.string().optional(),
 	commit_sha: z.string().optional(),
 	deploy_id: z.string().optional(),
-	deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+	/**
+	 * URL of the session's deploy preview.
+	 */
+	deploy_url: z.string().optional(),
 	duration: z.int().optional(),
 	usage: z
 		.object({
@@ -1863,36 +2023,38 @@ export const agentRunnerSessionSchema = z.object({
 			total_cached_input_tokens: z.int().optional(),
 			total_cached_output_tokens: z.int().optional(),
 			total_tokens: z.int().optional(),
-			total_credits_cost: z.number().optional().describe("Credits the session used."),
+			/**
+			 * Credits the session used.
+			 */
+			total_credits_cost: z.number().optional(),
 		})
 		.optional(),
+	/**
+	 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+	 */
 	interactions: z
 		.record(
 			z.string(),
 			z.object({
-				type: z
-					.string()
-					.optional()
-					.describe(
-						"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-					),
-				status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-				payload: z
-					.unknown()
-					.optional()
-					.describe(
-						"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-					),
-				response: z
-					.array(z.unknown())
-					.optional()
-					.describe("Answers aligned to `payload`; null entries were skipped."),
+				/**
+				 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+				 */
+				type: z.string().optional(),
+				/**
+				 * One of `pending`, `answered` or `skipped`.
+				 */
+				status: z.string().optional(),
+				/**
+				 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+				 */
+				payload: z.unknown().optional(),
+				/**
+				 * Answers aligned to `payload`; null entries were skipped.
+				 */
+				response: z.array(z.unknown()).optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-		),
+		.optional(),
 	steps: z
 		.array(
 			z.object({
@@ -1915,15 +2077,19 @@ export const agentRunnerSessionSchema = z.object({
 });
 
 export const agentRunnerSessionSetupSchema = z.object({
-	prompt: z.string().optional().describe("What the agent should do. Required."),
+	/**
+	 * What the agent should do. Required.
+	 */
+	prompt: z.string().optional(),
 	agent: z.string().optional(),
-	model: z.string().optional().describe("Model for the agent to use. Omit to let Netlify choose."),
-	mode: z
-		.enum(["normal", "ask"])
-		.optional()
-		.describe(
-			"`normal` (the default) changes code; `ask` answers questions without changing code.",
-		),
+	/**
+	 * Model for the agent to use. Omit to let Netlify choose.
+	 */
+	model: z.string().optional(),
+	/**
+	 * `normal` (the default) changes code; `ask` answers questions without changing code.
+	 */
+	mode: z.enum(["normal", "ask"]).optional(),
 });
 
 export const agentRunnerSessionUsageSchema = z.object({
@@ -1932,39 +2098,48 @@ export const agentRunnerSessionUsageSchema = z.object({
 	total_cached_input_tokens: z.int().optional(),
 	total_cached_output_tokens: z.int().optional(),
 	total_tokens: z.int().optional(),
-	total_credits_cost: z.number().optional().describe("Credits the session used."),
+	/**
+	 * Credits the session used.
+	 */
+	total_credits_cost: z.number().optional(),
 });
 
 export const agentRunnerSessionInteractionSchema = z.object({
-	type: z
-		.string()
-		.optional()
-		.describe(
-			"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-		),
-	status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-	payload: z
-		.unknown()
-		.optional()
-		.describe(
-			"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-		),
-	response: z
-		.array(z.unknown())
-		.optional()
-		.describe("Answers aligned to `payload`; null entries were skipped."),
+	/**
+	 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+	 */
+	type: z.string().optional(),
+	/**
+	 * One of `pending`, `answered` or `skipped`.
+	 */
+	status: z.string().optional(),
+	/**
+	 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+	 */
+	payload: z.unknown().optional(),
+	/**
+	 * Answers aligned to `payload`; null entries were skipped.
+	 */
+	response: z.array(z.unknown()).optional(),
 });
 
 export const agentRunnerSessionAnswerSchema = z.object({
-	refId: z.string().describe("Key of the pending interaction in the session's `interactions`."),
-	response: z
-		.array(z.unknown())
-		.optional()
-		.describe(
-			"One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.",
-		),
-	skipped: z.boolean().optional().describe("Skip the whole interaction instead of answering it."),
-	instruction: z.string().optional().describe("Instruction for the agent when skipping."),
+	/**
+	 * Key of the pending interaction in the session's `interactions`.
+	 */
+	refId: z.string(),
+	/**
+	 * One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.
+	 */
+	response: z.array(z.unknown()).optional(),
+	/**
+	 * Skip the whole interaction instead of answering it.
+	 */
+	skipped: z.boolean().optional(),
+	/**
+	 * Instruction for the agent when skipping.
+	 */
+	instruction: z.string().optional(),
 });
 
 export const agentRunnerErrorSchema = z
@@ -1973,10 +2148,10 @@ export const agentRunnerErrorSchema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const agentRunnerSessionStepSchema = z.object({
@@ -2101,10 +2276,11 @@ export const functionConfigSchema = z.object({
 	display_name: z.string().optional(),
 	generator: z.string().optional(),
 	build_data: z.object({}).optional(),
-	memory: z
-		.int()
-		.optional()
-		.describe("The function's memory allocation in MB. Mutually exclusive with `vcpu`.\n"),
+	/**
+	 * The function's memory allocation in MB. Mutually exclusive with `vcpu`.
+	 *
+	 */
+	memory: z.int().optional(),
 	routes: z
 		.array(
 			z.object({
@@ -2159,10 +2335,12 @@ export const functionConfigSchema = z.object({
 				.optional(),
 		})
 		.optional(),
-	vcpu: z
-		.number()
-		.optional()
-		.describe("Number of vCPUs to provision for the function. Allowed range is\n0.5–2.\n"),
+	/**
+	 * Number of vCPUs to provision for the function. Allowed range is
+	 * 0.5–2.
+	 *
+	 */
+	vcpu: z.number().optional(),
 	event_subscriptions: z.array(z.string()).optional(),
 });
 
@@ -2274,9 +2452,18 @@ export const providerDefinitionSchema = z.object({
 });
 
 export const aiGatewayTokenSchema = z.object({
-	token: z.string().optional().describe("The AI Gateway authentication token"),
-	url: z.string().optional().describe("AI gateway base url"),
-	expires_at: z.int().optional().describe("Unix timestamp when the token expires"),
+	/**
+	 * The AI Gateway authentication token
+	 */
+	token: z.string().optional(),
+	/**
+	 * AI gateway base url
+	 */
+	url: z.string().optional(),
+	/**
+	 * Unix timestamp when the token expires
+	 */
+	expires_at: z.int().optional(),
 });
 
 export const listSitesQueryNameSchema = z.string().optional();
@@ -2329,18 +2516,19 @@ export const listSitesStatus200Schema = z.array(
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -2363,10 +2551,16 @@ export const listSitesStatus200Schema = z.array(
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -2374,10 +2568,7 @@ export const listSitesStatus200Schema = z.array(
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -2403,30 +2594,24 @@ export const listSitesStatus200Schema = z.array(
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -2501,18 +2686,19 @@ export const createSiteStatus201Schema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -2535,10 +2721,16 @@ export const createSiteStatus201Schema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -2546,10 +2738,7 @@ export const createSiteStatus201Schema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -2575,30 +2764,24 @@ export const createSiteStatus201Schema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -2664,18 +2847,19 @@ export const createSiteBodySchema = z
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -2698,10 +2882,16 @@ export const createSiteBodySchema = z
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -2709,10 +2899,7 @@ export const createSiteBodySchema = z
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -2738,30 +2925,24 @@ export const createSiteBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -2784,30 +2965,24 @@ export const createSiteBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 	});
@@ -2861,18 +3036,19 @@ export const getSiteStatus200Schema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -2895,10 +3071,16 @@ export const getSiteStatus200Schema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -2906,10 +3088,7 @@ export const getSiteStatus200Schema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -2935,30 +3114,24 @@ export const getSiteStatus200Schema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -3033,18 +3206,19 @@ export const updateSiteStatus200Schema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -3067,10 +3241,16 @@ export const updateSiteStatus200Schema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -3078,10 +3258,7 @@ export const updateSiteStatus200Schema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -3107,30 +3284,24 @@ export const updateSiteStatus200Schema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -3196,18 +3367,19 @@ export const updateSiteBodySchema = z
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -3230,10 +3402,16 @@ export const updateSiteBodySchema = z
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -3241,10 +3419,7 @@ export const updateSiteBodySchema = z
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -3270,30 +3445,24 @@ export const updateSiteBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -3316,30 +3485,24 @@ export const updateSiteBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 	});
@@ -3370,26 +3533,17 @@ export const provisionSiteTLSCertificatePathSiteIdSchema = z.string();
 /**
  * PEM-encoded certificate. Required when updating an existing certificate.
  */
-export const provisionSiteTLSCertificateQueryCertificateSchema = z
-	.string()
-	.optional()
-	.describe("PEM-encoded certificate. Required when updating an existing certificate.");
+export const provisionSiteTLSCertificateQueryCertificateSchema = z.string().optional();
 
 /**
  * PEM-encoded private key. Required when updating an existing certificate.
  */
-export const provisionSiteTLSCertificateQueryKeySchema = z
-	.string()
-	.optional()
-	.describe("PEM-encoded private key. Required when updating an existing certificate.");
+export const provisionSiteTLSCertificateQueryKeySchema = z.string().optional();
 
 /**
  * PEM-encoded CA certificate chain. Required when updating an existing certificate.
  */
-export const provisionSiteTLSCertificateQueryCaCertificatesSchema = z
-	.string()
-	.optional()
-	.describe("PEM-encoded CA certificate chain. Required when updating an existing certificate.");
+export const provisionSiteTLSCertificateQueryCaCertificatesSchema = z.string().optional();
 
 export const provisionSiteTLSCertificateStatus200Schema = z.object({
 	state: z.string().optional(),
@@ -3482,50 +3636,54 @@ export const getAllCertificatesQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const getEnvVarsPathAccountIdSchema = z.string().describe("Scope response to account_id");
+export const getEnvVarsPathAccountIdSchema = z.string();
 
 /**
  * Filter by deploy context
  */
 export const getEnvVarsQueryContextNameSchema = z
 	.enum(["all", "dev", "dev-server", "branch-deploy", "deploy-preview", "production"])
-	.optional()
-	.describe("Filter by deploy context");
+	.optional();
 
 /**
  * Filter by scope
  */
 export const getEnvVarsQueryScopeSchema = z
 	.enum(["builds", "functions", "runtime", "post-processing"])
-	.optional()
-	.describe("Filter by scope");
+	.optional();
 
 /**
  * If specified, only return environment variables set on this site
  */
-export const getEnvVarsQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If specified, only return environment variables set on this site");
+export const getEnvVarsQuerySiteIdSchema = z.string().optional();
 
 export const getEnvVarsStatus200Schema = z.array(
 	z.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
+		/**
+		 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+		 */
+		key: z.string().optional(),
+		/**
+		 * The scopes that this environment variable is set to
+		 */
+		scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+		/**
+		 * An array of Value objects containing values and metadata
+		 */
 		values: z
 			.array(
 				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
+					/**
+					 * The environment variable value's universally unique ID
+					 */
+					id: z.string().optional(),
+					/**
+					 * The environment variable's unencrypted value
+					 */
+					value: z.string().optional(),
+					/**
+					 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+					 */
 					context: z
 						.enum([
 							"all",
@@ -3536,36 +3694,40 @@ export const getEnvVarsStatus200Schema = z.array(
 							"production",
 							"branch",
 						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
+						.optional(),
+					/**
+					 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+					 */
+					context_parameter: z.string().optional(),
 				}),
 			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
+			.optional(),
+		/**
+		 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+		 */
+		is_secret: z.boolean().optional(),
+		/**
+		 * The timestamp of when the value was last updated
+		 */
+		updated_at: z.iso.datetime({ offset: true }).optional(),
 		updated_by: z
 			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
+				/**
+				 * The user's unique identifier
+				 */
+				id: z.string().optional(),
+				/**
+				 * The user's full name (first and last)
+				 */
+				full_name: z.string().optional(),
+				/**
+				 * The user's email address
+				 */
+				email: z.string().optional(),
+				/**
+				 * A URL pointing to the user's avatar
+				 */
+				avatar_url: z.string().optional(),
 			})
 			.optional(),
 	}),
@@ -3593,34 +3755,40 @@ export const getEnvVarsQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const createEnvVarsPathAccountIdSchema = z.string().describe("Scope response to account_id");
+export const createEnvVarsPathAccountIdSchema = z.string();
 
 /**
  * If provided, create an environment variable on the site level, not the account level
  */
-export const createEnvVarsQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If provided, create an environment variable on the site level, not the account level");
+export const createEnvVarsQuerySiteIdSchema = z.string().optional();
 
 export const createEnvVarsStatus201Schema = z.array(
 	z.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
+		/**
+		 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+		 */
+		key: z.string().optional(),
+		/**
+		 * The scopes that this environment variable is set to
+		 */
+		scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+		/**
+		 * An array of Value objects containing values and metadata
+		 */
 		values: z
 			.array(
 				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
+					/**
+					 * The environment variable value's universally unique ID
+					 */
+					id: z.string().optional(),
+					/**
+					 * The environment variable's unencrypted value
+					 */
+					value: z.string().optional(),
+					/**
+					 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+					 */
 					context: z
 						.enum([
 							"all",
@@ -3631,36 +3799,40 @@ export const createEnvVarsStatus201Schema = z.array(
 							"production",
 							"branch",
 						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
+						.optional(),
+					/**
+					 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+					 */
+					context_parameter: z.string().optional(),
 				}),
 			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
+			.optional(),
+		/**
+		 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+		 */
+		is_secret: z.boolean().optional(),
+		/**
+		 * The timestamp of when the value was last updated
+		 */
+		updated_at: z.iso.datetime({ offset: true }).optional(),
 		updated_by: z
 			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
+				/**
+				 * The user's unique identifier
+				 */
+				id: z.string().optional(),
+				/**
+				 * The user's full name (first and last)
+				 */
+				full_name: z.string().optional(),
+				/**
+				 * The user's email address
+				 */
+				email: z.string().optional(),
+				/**
+				 * A URL pointing to the user's avatar
+				 */
+				avatar_url: z.string().optional(),
 			})
 			.optional(),
 	}),
@@ -3678,22 +3850,28 @@ export const createEnvVarsErrorSchema = createEnvVarsStatusDefaultSchema;
 export const createEnvVarsBodySchema = z
 	.array(
 		z.object({
-			key: z
-				.string()
-				.optional()
-				.describe("The existing or new name of the key, if you wish to rename it (case-sensitive)"),
-			scopes: z
-				.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-				.optional()
-				.describe("The scopes that this environment variable is set to (Pro plans and above)"),
+			/**
+			 * The existing or new name of the key, if you wish to rename it (case-sensitive)
+			 */
+			key: z.string().optional(),
+			/**
+			 * The scopes that this environment variable is set to (Pro plans and above)
+			 */
+			scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
 			values: z
 				.array(
 					z.object({
-						id: z
-							.string()
-							.optional()
-							.describe("The environment variable value's universally unique ID"),
-						value: z.string().optional().describe("The environment variable's unencrypted value"),
+						/**
+						 * The environment variable value's universally unique ID
+						 */
+						id: z.string().optional(),
+						/**
+						 * The environment variable's unencrypted value
+						 */
+						value: z.string().optional(),
+						/**
+						 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+						 */
 						context: z
 							.enum([
 								"all",
@@ -3704,25 +3882,18 @@ export const createEnvVarsBodySchema = z
 								"production",
 								"branch",
 							])
-							.optional()
-							.describe(
-								"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-							),
-						context_parameter: z
-							.string()
-							.optional()
-							.describe(
-								"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-							),
+							.optional(),
+						/**
+						 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+						 */
+						context_parameter: z.string().optional(),
 					}),
 				)
 				.optional(),
-			is_secret: z
-				.boolean()
-				.optional()
-				.describe(
-					"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-				),
+			/**
+			 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+			 */
+			is_secret: z.boolean().optional(),
 		}),
 	)
 	.optional();
@@ -3740,40 +3911,47 @@ export const createEnvVarsQuerySchema = z.object({
  */
 export const getSiteEnvVarsQueryContextNameSchema = z
 	.enum(["all", "dev", "dev-server", "branch-deploy", "deploy-preview", "production"])
-	.optional()
-	.describe("Filter by deploy context");
+	.optional();
 
 /**
  * Filter by scope
  */
 export const getSiteEnvVarsQueryScopeSchema = z
 	.enum(["builds", "functions", "runtime", "post_processing"])
-	.optional()
-	.describe("Filter by scope");
+	.optional();
 
 /**
  * Scope response to site_id
  */
-export const getSiteEnvVarsPathSiteIdSchema = z.string().describe("Scope response to site_id");
+export const getSiteEnvVarsPathSiteIdSchema = z.string();
 
 export const getSiteEnvVarsStatus200Schema = z.array(
 	z.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
+		/**
+		 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+		 */
+		key: z.string().optional(),
+		/**
+		 * The scopes that this environment variable is set to
+		 */
+		scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+		/**
+		 * An array of Value objects containing values and metadata
+		 */
 		values: z
 			.array(
 				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
+					/**
+					 * The environment variable value's universally unique ID
+					 */
+					id: z.string().optional(),
+					/**
+					 * The environment variable's unencrypted value
+					 */
+					value: z.string().optional(),
+					/**
+					 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+					 */
 					context: z
 						.enum([
 							"all",
@@ -3784,36 +3962,40 @@ export const getSiteEnvVarsStatus200Schema = z.array(
 							"production",
 							"branch",
 						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
+						.optional(),
+					/**
+					 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+					 */
+					context_parameter: z.string().optional(),
 				}),
 			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
+			.optional(),
+		/**
+		 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+		 */
+		is_secret: z.boolean().optional(),
+		/**
+		 * The timestamp of when the value was last updated
+		 */
+		updated_at: z.iso.datetime({ offset: true }).optional(),
 		updated_by: z
 			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
+				/**
+				 * The user's unique identifier
+				 */
+				id: z.string().optional(),
+				/**
+				 * The user's full name (first and last)
+				 */
+				full_name: z.string().optional(),
+				/**
+				 * The user's email address
+				 */
+				email: z.string().optional(),
+				/**
+				 * A URL pointing to the user's avatar
+				 */
+				avatar_url: z.string().optional(),
 			})
 			.optional(),
 	}),
@@ -3840,90 +4022,94 @@ export const getSiteEnvVarsQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const getEnvVarPathAccountIdSchema = z.string().describe("Scope response to account_id");
+export const getEnvVarPathAccountIdSchema = z.string();
 
 /**
  * The environment variable key (case-sensitive)
  */
-export const getEnvVarPathKeySchema = z
-	.string()
-	.describe("The environment variable key (case-sensitive)");
+export const getEnvVarPathKeySchema = z.string();
 
 /**
  * If provided, return the environment variable for a specific site (no merging is performed)
  */
-export const getEnvVarQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe(
-		"If provided, return the environment variable for a specific site (no merging is performed)",
-	);
+export const getEnvVarQuerySiteIdSchema = z.string().optional();
 
 /**
  * Environment variable model definition
  */
-export const getEnvVarStatus200Schema = z
-	.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
-		values: z
-			.array(
-				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
-					context: z
-						.enum([
-							"all",
-							"dev",
-							"dev-server",
-							"branch-deploy",
-							"deploy-preview",
-							"production",
-							"branch",
-						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
-				}),
-			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
-		updated_by: z
-			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
-			})
-			.optional(),
-	})
-	.describe("Environment variable model definition");
+export const getEnvVarStatus200Schema = z.object({
+	/**
+	 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+	 */
+	key: z.string().optional(),
+	/**
+	 * The scopes that this environment variable is set to
+	 */
+	scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+	/**
+	 * An array of Value objects containing values and metadata
+	 */
+	values: z
+		.array(
+			z.object({
+				/**
+				 * The environment variable value's universally unique ID
+				 */
+				id: z.string().optional(),
+				/**
+				 * The environment variable's unencrypted value
+				 */
+				value: z.string().optional(),
+				/**
+				 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+				 */
+				context: z
+					.enum([
+						"all",
+						"dev",
+						"dev-server",
+						"branch-deploy",
+						"deploy-preview",
+						"production",
+						"branch",
+					])
+					.optional(),
+				/**
+				 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+				 */
+				context_parameter: z.string().optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+	 */
+	is_secret: z.boolean().optional(),
+	/**
+	 * The timestamp of when the value was last updated
+	 */
+	updated_at: z.iso.datetime({ offset: true }).optional(),
+	updated_by: z
+		.object({
+			/**
+			 * The user's unique identifier
+			 */
+			id: z.string().optional(),
+			/**
+			 * The user's full name (first and last)
+			 */
+			full_name: z.string().optional(),
+			/**
+			 * The user's email address
+			 */
+			email: z.string().optional(),
+			/**
+			 * A URL pointing to the user's avatar
+			 */
+			avatar_url: z.string().optional(),
+		})
+		.optional(),
+});
 
 export const getEnvVarStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -3946,88 +4132,94 @@ export const getEnvVarQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const updateEnvVarPathAccountIdSchema = z.string().describe("Scope response to account_id");
+export const updateEnvVarPathAccountIdSchema = z.string();
 
 /**
  * The existing environment variable key name (case-sensitive)
  */
-export const updateEnvVarPathKeySchema = z
-	.string()
-	.describe("The existing environment variable key name (case-sensitive)");
+export const updateEnvVarPathKeySchema = z.string();
 
 /**
  * If provided, update an environment variable set on this site
  */
-export const updateEnvVarQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If provided, update an environment variable set on this site");
+export const updateEnvVarQuerySiteIdSchema = z.string().optional();
 
 /**
  * Environment variable model definition
  */
-export const updateEnvVarStatus200Schema = z
-	.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
-		values: z
-			.array(
-				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
-					context: z
-						.enum([
-							"all",
-							"dev",
-							"dev-server",
-							"branch-deploy",
-							"deploy-preview",
-							"production",
-							"branch",
-						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
-				}),
-			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
-		updated_by: z
-			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
-			})
-			.optional(),
-	})
-	.describe("Environment variable model definition");
+export const updateEnvVarStatus200Schema = z.object({
+	/**
+	 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+	 */
+	key: z.string().optional(),
+	/**
+	 * The scopes that this environment variable is set to
+	 */
+	scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+	/**
+	 * An array of Value objects containing values and metadata
+	 */
+	values: z
+		.array(
+			z.object({
+				/**
+				 * The environment variable value's universally unique ID
+				 */
+				id: z.string().optional(),
+				/**
+				 * The environment variable's unencrypted value
+				 */
+				value: z.string().optional(),
+				/**
+				 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+				 */
+				context: z
+					.enum([
+						"all",
+						"dev",
+						"dev-server",
+						"branch-deploy",
+						"deploy-preview",
+						"production",
+						"branch",
+					])
+					.optional(),
+				/**
+				 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+				 */
+				context_parameter: z.string().optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+	 */
+	is_secret: z.boolean().optional(),
+	/**
+	 * The timestamp of when the value was last updated
+	 */
+	updated_at: z.iso.datetime({ offset: true }).optional(),
+	updated_by: z
+		.object({
+			/**
+			 * The user's unique identifier
+			 */
+			id: z.string().optional(),
+			/**
+			 * The user's full name (first and last)
+			 */
+			full_name: z.string().optional(),
+			/**
+			 * The user's email address
+			 */
+			email: z.string().optional(),
+			/**
+			 * A URL pointing to the user's avatar
+			 */
+			avatar_url: z.string().optional(),
+		})
+		.optional(),
+});
 
 export const updateEnvVarStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -4040,22 +4232,28 @@ export const updateEnvVarErrorSchema = updateEnvVarStatusDefaultSchema;
 
 export const updateEnvVarBodySchema = z
 	.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The existing or new name of the key, if you wish to rename it (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to (Pro plans and above)"),
+		/**
+		 * The existing or new name of the key, if you wish to rename it (case-sensitive)
+		 */
+		key: z.string().optional(),
+		/**
+		 * The scopes that this environment variable is set to (Pro plans and above)
+		 */
+		scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
 		values: z
 			.array(
 				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
+					/**
+					 * The environment variable value's universally unique ID
+					 */
+					id: z.string().optional(),
+					/**
+					 * The environment variable's unencrypted value
+					 */
+					value: z.string().optional(),
+					/**
+					 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+					 */
 					context: z
 						.enum([
 							"all",
@@ -4066,25 +4264,18 @@ export const updateEnvVarBodySchema = z
 							"production",
 							"branch",
 						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
+						.optional(),
+					/**
+					 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+					 */
+					context_parameter: z.string().optional(),
 				}),
 			)
 			.optional(),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
+		/**
+		 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+		 */
+		is_secret: z.boolean().optional(),
 	})
 	.optional();
 
@@ -4100,90 +4291,94 @@ export const updateEnvVarQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const setEnvVarValuePathAccountIdSchema = z
-	.string()
-	.describe("Scope response to account_id");
+export const setEnvVarValuePathAccountIdSchema = z.string();
 
 /**
  * The existing environment variable key name (case-sensitive)
  */
-export const setEnvVarValuePathKeySchema = z
-	.string()
-	.describe("The existing environment variable key name (case-sensitive)");
+export const setEnvVarValuePathKeySchema = z.string();
 
 /**
  * If provided, update an environment variable set on this site
  */
-export const setEnvVarValueQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If provided, update an environment variable set on this site");
+export const setEnvVarValueQuerySiteIdSchema = z.string().optional();
 
 /**
  * Environment variable model definition
  */
-export const setEnvVarValueStatus201Schema = z
-	.object({
-		key: z
-			.string()
-			.optional()
-			.describe("The environment variable key, like ALGOLIA_ID (case-sensitive)"),
-		scopes: z
-			.array(z.enum(["builds", "functions", "runtime", "post-processing"]))
-			.optional()
-			.describe("The scopes that this environment variable is set to"),
-		values: z
-			.array(
-				z.object({
-					id: z
-						.string()
-						.optional()
-						.describe("The environment variable value's universally unique ID"),
-					value: z.string().optional().describe("The environment variable's unencrypted value"),
-					context: z
-						.enum([
-							"all",
-							"dev",
-							"dev-server",
-							"branch-deploy",
-							"deploy-preview",
-							"production",
-							"branch",
-						])
-						.optional()
-						.describe(
-							"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.",
-						),
-					context_parameter: z
-						.string()
-						.optional()
-						.describe(
-							"An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.",
-						),
-				}),
-			)
-			.optional()
-			.describe("An array of Value objects containing values and metadata"),
-		is_secret: z
-			.boolean()
-			.optional()
-			.describe(
-				"Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.",
-			),
-		updated_at: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The timestamp of when the value was last updated"),
-		updated_by: z
-			.object({
-				id: z.string().optional().describe("The user's unique identifier"),
-				full_name: z.string().optional().describe("The user's full name (first and last)"),
-				email: z.string().optional().describe("The user's email address"),
-				avatar_url: z.string().optional().describe("A URL pointing to the user's avatar"),
-			})
-			.optional(),
-	})
-	.describe("Environment variable model definition");
+export const setEnvVarValueStatus201Schema = z.object({
+	/**
+	 * The environment variable key, like ALGOLIA_ID (case-sensitive)
+	 */
+	key: z.string().optional(),
+	/**
+	 * The scopes that this environment variable is set to
+	 */
+	scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])).optional(),
+	/**
+	 * An array of Value objects containing values and metadata
+	 */
+	values: z
+		.array(
+			z.object({
+				/**
+				 * The environment variable value's universally unique ID
+				 */
+				id: z.string().optional(),
+				/**
+				 * The environment variable's unencrypted value
+				 */
+				value: z.string().optional(),
+				/**
+				 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`.
+				 */
+				context: z
+					.enum([
+						"all",
+						"dev",
+						"dev-server",
+						"branch-deploy",
+						"deploy-preview",
+						"production",
+						"branch",
+					])
+					.optional(),
+				/**
+				 * An additional parameter for custom branches. Currently, this is used for specifying a branch name when `context=branch`.
+				 */
+				context_parameter: z.string().optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Secret values are only readable by code running on Netlify's systems. With secrets, only the local development context values are readable from the UI, API, and CLI. By default, environment variable values are not secret.
+	 */
+	is_secret: z.boolean().optional(),
+	/**
+	 * The timestamp of when the value was last updated
+	 */
+	updated_at: z.iso.datetime({ offset: true }).optional(),
+	updated_by: z
+		.object({
+			/**
+			 * The user's unique identifier
+			 */
+			id: z.string().optional(),
+			/**
+			 * The user's full name (first and last)
+			 */
+			full_name: z.string().optional(),
+			/**
+			 * The user's email address
+			 */
+			email: z.string().optional(),
+			/**
+			 * A URL pointing to the user's avatar
+			 */
+			avatar_url: z.string().optional(),
+		})
+		.optional(),
+});
 
 export const setEnvVarValueStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -4196,19 +4391,20 @@ export const setEnvVarValueErrorSchema = setEnvVarValueStatusDefaultSchema;
 
 export const setEnvVarValueBodySchema = z
 	.object({
+		/**
+		 * The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`. `branch` must be provided with a value in `context_parameter`.
+		 */
 		context: z
 			.enum(["all", "dev", "dev-server", "branch-deploy", "deploy-preview", "production", "branch"])
-			.optional()
-			.describe(
-				"The deploy context in which this value will be used. `dev` refers to local development when running `netlify dev`. `branch` must be provided with a value in `context_parameter`.",
-			),
-		context_parameter: z
-			.string()
-			.optional()
-			.describe(
-				"An additional parameter for custom branches. Currently, this is used for providing a branch name when `context=branch`.",
-			),
-		value: z.string().optional().describe("The environment variable's unencrypted value"),
+			.optional(),
+		/**
+		 * An additional parameter for custom branches. Currently, this is used for providing a branch name when `context=branch`.
+		 */
+		context_parameter: z.string().optional(),
+		/**
+		 * The environment variable's unencrypted value
+		 */
+		value: z.string().optional(),
 	})
 	.optional();
 
@@ -4224,22 +4420,17 @@ export const setEnvVarValueQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const deleteEnvVarPathAccountIdSchema = z.string().describe("Scope response to account_id");
+export const deleteEnvVarPathAccountIdSchema = z.string();
 
 /**
  * The environment variable key (case-sensitive)
  */
-export const deleteEnvVarPathKeySchema = z
-	.string()
-	.describe("The environment variable key (case-sensitive)");
+export const deleteEnvVarPathKeySchema = z.string();
 
 /**
  * If provided, delete the environment variable from this site
  */
-export const deleteEnvVarQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If provided, delete the environment variable from this site");
+export const deleteEnvVarQuerySiteIdSchema = z.string().optional();
 
 export const deleteEnvVarStatus204Schema = z.void();
 
@@ -4264,31 +4455,22 @@ export const deleteEnvVarQuerySchema = z.object({
 /**
  * Scope response to account_id
  */
-export const deleteEnvVarValuePathAccountIdSchema = z
-	.string()
-	.describe("Scope response to account_id");
+export const deleteEnvVarValuePathAccountIdSchema = z.string();
 
 /**
  * The environment variable value's ID
  */
-export const deleteEnvVarValuePathIdSchema = z
-	.string()
-	.describe("The environment variable value's ID");
+export const deleteEnvVarValuePathIdSchema = z.string();
 
 /**
  * The environment variable key name (case-sensitive)
  */
-export const deleteEnvVarValuePathKeySchema = z
-	.string()
-	.describe("The environment variable key name (case-sensitive)");
+export const deleteEnvVarValuePathKeySchema = z.string();
 
 /**
  * If provided, delete the value from an environment variable on this site
  */
-export const deleteEnvVarValueQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("If provided, delete the value from an environment variable on this site");
+export const deleteEnvVarValueQuerySiteIdSchema = z.string().optional();
 
 export const deleteEnvVarValueStatus204Schema = z.void();
 
@@ -5058,18 +5240,19 @@ export const listSiteDeploysStatus200Schema = z.array(
 		draft: z.boolean().optional(),
 		required: z.array(z.string()).optional(),
 		required_functions: z.array(z.string()).optional(),
-		required_edge_functions: z
-			.array(z.string())
-			.optional()
-			.describe(
-				"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-			),
-		required_server: z
-			.array(z.string())
-			.optional()
-			.describe(
-				"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-			),
+		/**
+		 * An array of code_shas for the edge-function bundles that need to be uploaded to
+		 * complete the deploy.
+		 *
+		 */
+		required_edge_functions: z.array(z.string()).optional(),
+		/**
+		 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+		 * be uploaded to complete the deploy. A deploy has at most one server, so this
+		 * holds either nothing or a single digest.
+		 *
+		 */
+		required_server: z.array(z.string()).optional(),
 		error_message: z.string().optional(),
 		branch: z.string().optional(),
 		commit_ref: z.string().optional(),
@@ -5092,10 +5275,16 @@ export const listSiteDeploysStatus200Schema = z.array(
 				}),
 			)
 			.optional(),
-		functions_region: z
-			.string()
-			.optional()
-			.describe("The functions region for this deploy as an airport code.\n"),
+		/**
+		 * The functions region for this deploy as an airport code.
+		 *
+		 */
+		functions_region: z.string().optional(),
+		/**
+		 * Functions in the deploy that explicitly specify their own region
+		 * (airport code).
+		 *
+		 */
 		functions_region_overrides: z
 			.array(
 				z.object({
@@ -5103,10 +5292,7 @@ export const listSiteDeploysStatus200Schema = z.array(
 					region: z.string().optional(),
 				}),
 			)
-			.optional()
-			.describe(
-				"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-			),
+			.optional(),
 	}),
 );
 
@@ -5182,18 +5368,19 @@ export const createSiteDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -5216,10 +5403,16 @@ export const createSiteDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -5227,10 +5420,7 @@ export const createSiteDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const createSiteDeployStatusDefaultSchema = z.object({
@@ -5249,42 +5439,137 @@ export const createSiteDeployErrorSchema = createSiteDeployStatusDefaultSchema;
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
  */
-export const createSiteDeployBodySchema = z
-	.object({
-		files: z
-			.object({})
-			.optional()
-			.describe("A hash mapping file paths to SHA1 digests of the file contents."),
-		zip: z
-			.instanceof(Blob)
-			.optional()
-			.describe(
-				"A zip file containing the site files to deploy. Alternative to 'files'.\nTo use this field, set Content-Type to 'application/json' and include the zip content here.\nAlternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).\n",
-			),
-		draft: z.boolean().optional(),
-		async: z.boolean().optional(),
-		functions: z.object({}).optional(),
-		edge_functions: z
-			.object({})
-			.optional()
-			.describe(
-				"A hash mapping edge-function bundle formats to the code_sha of each bundle. The\nresponse's required_edge_functions lists which of these still need to be uploaded.\n",
-			),
-		server: z
-			.object({
-				sha: z.string().describe("The SHA256 digest of the server bundle."),
-				region: z
-					.string()
-					.optional()
-					.describe(
-						"Where the server runs. Defaults to the region configured at the site level\nwhen absent.\n",
-					),
-				instance_size: z
-					.enum(["small", "medium", "large"])
-					.optional()
-					.describe(
-						"The size of the instances the server runs on. A default size is used when\nabsent.\n",
-					),
+export const createSiteDeployBodySchema = z.object({
+	/**
+	 * A hash mapping file paths to SHA1 digests of the file contents.
+	 */
+	files: z.object({}).optional(),
+	/**
+	 * A zip file containing the site files to deploy. Alternative to 'files'.
+	 * To use this field, set Content-Type to 'application/json' and include the zip content here.
+	 * Alternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).
+	 *
+	 */
+	zip: z.instanceof(Blob).optional(),
+	draft: z.boolean().optional(),
+	async: z.boolean().optional(),
+	functions: z.object({}).optional(),
+	/**
+	 * A hash mapping edge-function bundle formats to the code_sha of each bundle. The
+	 * response's required_edge_functions lists which of these still need to be uploaded.
+	 *
+	 */
+	edge_functions: z.object({}).optional(),
+	/**
+	 * The deploy's Netlify Server. A deploy has at most one. The response's
+	 * required_server says whether it still needs to be uploaded.
+	 *
+	 */
+	server: z
+		.object({
+			/**
+			 * The SHA256 digest of the server bundle.
+			 */
+			sha: z.string(),
+			/**
+			 * Where the server runs. Defaults to the region configured at the site level
+			 * when absent.
+			 *
+			 */
+			region: z.string().optional(),
+			/**
+			 * The size of the instances the server runs on. A default size is used when
+			 * absent.
+			 *
+			 */
+			instance_size: z.enum(["small", "medium", "large"]).optional(),
+			/**
+			 * The paths the server handles.
+			 */
+			routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+						methods: z
+							.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+							.optional(),
+						prefer_static: z.boolean().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * Paths within `routes` that the server does not handle.
+			 */
+			excluded_routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * The runtime version the server was built for, such as `nodejs24.x`. A
+			 * default version is used when absent.
+			 *
+			 */
+			runtime_version: z.string().optional(),
+			/**
+			 * The tool that generated the server, such as a framework adapter and its
+			 * version.
+			 *
+			 */
+			generator: z.string().optional(),
+			/**
+			 * How many instances of the server run.
+			 */
+			scale: z
+				.object({
+					/**
+					 * The minimum number of instances the server keeps running. Defaults to 0
+					 * when absent.
+					 *
+					 */
+					min: z.int().min(0).nullish(),
+					/**
+					 * The maximum number of instances the server scales to. Defaults to the
+					 * highest the account's plan allows when absent.
+					 *
+					 */
+					max: z.int().min(1).nullish(),
+				})
+				.optional(),
+			/**
+			 * Whether we send a client's requests back to the instance of the server
+			 * that served them last, if it's available. Defaults to false when absent.
+			 *
+			 */
+			sticky_sessions: z.boolean().optional(),
+		})
+		.optional(),
+	function_schedules: z
+		.array(
+			z.object({
+				name: z.string().optional(),
+				cron: z.string().optional(),
+			}),
+		)
+		.optional(),
+	functions_config: z
+		.record(
+			z.string(),
+			z.object({
+				display_name: z.string().optional(),
+				generator: z.string().optional(),
+				build_data: z.object({}).optional(),
+				/**
+				 * The function's memory allocation in MB. Mutually exclusive with `vcpu`.
+				 *
+				 */
+				memory: z.int().optional(),
 				routes: z
 					.array(
 						z.object({
@@ -5297,8 +5582,7 @@ export const createSiteDeployBodySchema = z
 							prefer_static: z.boolean().optional(),
 						}),
 					)
-					.optional()
-					.describe("The paths the server handles."),
+					.optional(),
 				excluded_routes: z
 					.array(
 						z.object({
@@ -5307,153 +5591,84 @@ export const createSiteDeployBodySchema = z
 							expression: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe("Paths within `routes` that the server does not handle."),
-				runtime_version: z
-					.string()
-					.optional()
-					.describe(
-						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
-					),
-				generator: z
-					.string()
-					.optional()
-					.describe(
-						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
-					),
-				scale: z
+					.optional(),
+				priority: z.int().optional(),
+				region: z.string().optional(),
+				traffic_rules: z
 					.object({
-						min: z
-							.int()
-							.min(0)
-							.nullish()
-							.describe(
-								"The minimum number of instances the server keeps running. Defaults to 0\nwhen absent.\n",
-							),
-						max: z
-							.int()
-							.min(1)
-							.nullish()
-							.describe(
-								"The maximum number of instances the server scales to. Defaults to the\nhighest the account's plan allows when absent.\n",
-							),
-					})
-					.optional()
-					.describe("How many instances of the server run."),
-				sticky_sessions: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
-					),
-			})
-			.optional()
-			.describe(
-				"The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n",
-			),
-		function_schedules: z
-			.array(
-				z.object({
-					name: z.string().optional(),
-					cron: z.string().optional(),
-				}),
-			)
-			.optional(),
-		functions_config: z
-			.record(
-				z.string(),
-				z.object({
-					display_name: z.string().optional(),
-					generator: z.string().optional(),
-					build_data: z.object({}).optional(),
-					memory: z
-						.int()
-						.optional()
-						.describe("The function's memory allocation in MB. Mutually exclusive with `vcpu`.\n"),
-					routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-								methods: z
-									.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+						action: z
+							.object({
+								type: z.string().optional(),
+								config: z
+									.object({
+										to: z.string().optional(),
+										rate_limit_config: z
+											.object({
+												algorithm: z.enum(["sliding_window"]).optional(),
+												window_size: z.int().optional(),
+												window_limit: z.int().optional(),
+											})
+											.optional(),
+										aggregate: z
+											.object({
+												keys: z
+													.array(
+														z.object({
+															type: z.enum(["ip", "domain"]).optional(),
+														}),
+													)
+													.optional(),
+											})
+											.optional(),
+									})
 									.optional(),
-								prefer_static: z.boolean().optional(),
-							}),
-						)
-						.optional(),
-					excluded_routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-							}),
-						)
-						.optional(),
-					priority: z.int().optional(),
-					region: z.string().optional(),
-					traffic_rules: z
-						.object({
-							action: z
-								.object({
-									type: z.string().optional(),
-									config: z
-										.object({
-											to: z.string().optional(),
-											rate_limit_config: z
-												.object({
-													algorithm: z.enum(["sliding_window"]).optional(),
-													window_size: z.int().optional(),
-													window_limit: z.int().optional(),
-												})
-												.optional(),
-											aggregate: z
-												.object({
-													keys: z
-														.array(
-															z.object({
-																type: z.enum(["ip", "domain"]).optional(),
-															}),
-														)
-														.optional(),
-												})
-												.optional(),
-										})
-										.optional(),
-								})
-								.optional(),
-						})
-						.optional(),
-					vcpu: z
-						.number()
-						.optional()
-						.describe("Number of vCPUs to provision for the function. Allowed range is\n0.5–2.\n"),
-					event_subscriptions: z.array(z.string()).optional(),
-				}),
-			)
-			.optional(),
-		branch: z.string().optional(),
-		framework: z.string().optional(),
-		framework_version: z.string().optional(),
-		environment: z
-			.array(
-				z.object({
-					key: z.string(),
-					value: z.string(),
-					is_secret: z.boolean(),
-					scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
-				}),
-			)
-			.optional()
-			.describe(
-				"A list of deploy-specific environment variable data. Data specified this way applies only\nto this specific deploy and is merged into any existing environment variables set on the\naccount and site.\n\nDeploy-specific environment variable data takes precedence over account and site\nenvironment variable data: For example, a deploy-specific variable with the key `NODE_ENV`\nwill take priority over any existing site- and account-level environment variable data\nwith the key `NODE_ENV`.\n\nEnvironment variable data may be provided at one of two times:\n\n- When creating a new Deploy with deploy files (most common)\n- When finalizing an existing Deploy with deploy files\n\nOnce set, environment variables for a specific deploy cannot be modified. Subsequent\nattempts to modify environment variable data for a deploy will be ignored.\n",
-			),
-	})
-	.describe(
-		"Deploy files can be provided in two ways:\n1. As a JSON object using 'files' (a hash mapping file paths to SHA1 digests), OR\n2. As a zip file using one of these methods:\n   - Set Content-Type to 'application/zip' and send the zip file as the raw request body\n   - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'\n",
-	);
+							})
+							.optional(),
+					})
+					.optional(),
+				/**
+				 * Number of vCPUs to provision for the function. Allowed range is
+				 * 0.5–2.
+				 *
+				 */
+				vcpu: z.number().optional(),
+				event_subscriptions: z.array(z.string()).optional(),
+			}),
+		)
+		.optional(),
+	branch: z.string().optional(),
+	framework: z.string().optional(),
+	framework_version: z.string().optional(),
+	/**
+	 * A list of deploy-specific environment variable data. Data specified this way applies only
+	 * to this specific deploy and is merged into any existing environment variables set on the
+	 * account and site.
+	 *
+	 * Deploy-specific environment variable data takes precedence over account and site
+	 * environment variable data: For example, a deploy-specific variable with the key `NODE_ENV`
+	 * will take priority over any existing site- and account-level environment variable data
+	 * with the key `NODE_ENV`.
+	 *
+	 * Environment variable data may be provided at one of two times:
+	 *
+	 * - When creating a new Deploy with deploy files (most common)
+	 * - When finalizing an existing Deploy with deploy files
+	 *
+	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
+	 * attempts to modify environment variable data for a deploy will be ignored.
+	 *
+	 */
+	environment: z
+		.array(
+			z.object({
+				key: z.string(),
+				value: z.string(),
+				is_secret: z.boolean(),
+				scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
+			}),
+		)
+		.optional(),
+});
 
 export const createSiteDeployPathSchema = z.object({
 	site_id: createSiteDeployPathSiteIdSchema,
@@ -5489,18 +5704,19 @@ export const getSiteDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -5523,10 +5739,16 @@ export const getSiteDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -5534,10 +5756,7 @@ export const getSiteDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const getSiteDeployStatusDefaultSchema = z.object({
@@ -5577,18 +5796,19 @@ export const updateSiteDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -5611,10 +5831,16 @@ export const updateSiteDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -5622,10 +5848,7 @@ export const updateSiteDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const updateSiteDeployStatusDefaultSchema = z.object({
@@ -5644,42 +5867,137 @@ export const updateSiteDeployErrorSchema = updateSiteDeployStatusDefaultSchema;
  *    - Set Content-Type to 'application/zip' and send the zip file as the raw request body
  *    - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'
  */
-export const updateSiteDeployBodySchema = z
-	.object({
-		files: z
-			.object({})
-			.optional()
-			.describe("A hash mapping file paths to SHA1 digests of the file contents."),
-		zip: z
-			.instanceof(Blob)
-			.optional()
-			.describe(
-				"A zip file containing the site files to deploy. Alternative to 'files'.\nTo use this field, set Content-Type to 'application/json' and include the zip content here.\nAlternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).\n",
-			),
-		draft: z.boolean().optional(),
-		async: z.boolean().optional(),
-		functions: z.object({}).optional(),
-		edge_functions: z
-			.object({})
-			.optional()
-			.describe(
-				"A hash mapping edge-function bundle formats to the code_sha of each bundle. The\nresponse's required_edge_functions lists which of these still need to be uploaded.\n",
-			),
-		server: z
-			.object({
-				sha: z.string().describe("The SHA256 digest of the server bundle."),
-				region: z
-					.string()
-					.optional()
-					.describe(
-						"Where the server runs. Defaults to the region configured at the site level\nwhen absent.\n",
-					),
-				instance_size: z
-					.enum(["small", "medium", "large"])
-					.optional()
-					.describe(
-						"The size of the instances the server runs on. A default size is used when\nabsent.\n",
-					),
+export const updateSiteDeployBodySchema = z.object({
+	/**
+	 * A hash mapping file paths to SHA1 digests of the file contents.
+	 */
+	files: z.object({}).optional(),
+	/**
+	 * A zip file containing the site files to deploy. Alternative to 'files'.
+	 * To use this field, set Content-Type to 'application/json' and include the zip content here.
+	 * Alternatively, you can set Content-Type to 'application/zip' and send the zip as the raw request body (not as JSON).
+	 *
+	 */
+	zip: z.instanceof(Blob).optional(),
+	draft: z.boolean().optional(),
+	async: z.boolean().optional(),
+	functions: z.object({}).optional(),
+	/**
+	 * A hash mapping edge-function bundle formats to the code_sha of each bundle. The
+	 * response's required_edge_functions lists which of these still need to be uploaded.
+	 *
+	 */
+	edge_functions: z.object({}).optional(),
+	/**
+	 * The deploy's Netlify Server. A deploy has at most one. The response's
+	 * required_server says whether it still needs to be uploaded.
+	 *
+	 */
+	server: z
+		.object({
+			/**
+			 * The SHA256 digest of the server bundle.
+			 */
+			sha: z.string(),
+			/**
+			 * Where the server runs. Defaults to the region configured at the site level
+			 * when absent.
+			 *
+			 */
+			region: z.string().optional(),
+			/**
+			 * The size of the instances the server runs on. A default size is used when
+			 * absent.
+			 *
+			 */
+			instance_size: z.enum(["small", "medium", "large"]).optional(),
+			/**
+			 * The paths the server handles.
+			 */
+			routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+						methods: z
+							.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+							.optional(),
+						prefer_static: z.boolean().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * Paths within `routes` that the server does not handle.
+			 */
+			excluded_routes: z
+				.array(
+					z.object({
+						pattern: z.string().optional(),
+						literal: z.string().optional(),
+						expression: z.string().optional(),
+					}),
+				)
+				.optional(),
+			/**
+			 * The runtime version the server was built for, such as `nodejs24.x`. A
+			 * default version is used when absent.
+			 *
+			 */
+			runtime_version: z.string().optional(),
+			/**
+			 * The tool that generated the server, such as a framework adapter and its
+			 * version.
+			 *
+			 */
+			generator: z.string().optional(),
+			/**
+			 * How many instances of the server run.
+			 */
+			scale: z
+				.object({
+					/**
+					 * The minimum number of instances the server keeps running. Defaults to 0
+					 * when absent.
+					 *
+					 */
+					min: z.int().min(0).nullish(),
+					/**
+					 * The maximum number of instances the server scales to. Defaults to the
+					 * highest the account's plan allows when absent.
+					 *
+					 */
+					max: z.int().min(1).nullish(),
+				})
+				.optional(),
+			/**
+			 * Whether we send a client's requests back to the instance of the server
+			 * that served them last, if it's available. Defaults to false when absent.
+			 *
+			 */
+			sticky_sessions: z.boolean().optional(),
+		})
+		.optional(),
+	function_schedules: z
+		.array(
+			z.object({
+				name: z.string().optional(),
+				cron: z.string().optional(),
+			}),
+		)
+		.optional(),
+	functions_config: z
+		.record(
+			z.string(),
+			z.object({
+				display_name: z.string().optional(),
+				generator: z.string().optional(),
+				build_data: z.object({}).optional(),
+				/**
+				 * The function's memory allocation in MB. Mutually exclusive with `vcpu`.
+				 *
+				 */
+				memory: z.int().optional(),
 				routes: z
 					.array(
 						z.object({
@@ -5692,8 +6010,7 @@ export const updateSiteDeployBodySchema = z
 							prefer_static: z.boolean().optional(),
 						}),
 					)
-					.optional()
-					.describe("The paths the server handles."),
+					.optional(),
 				excluded_routes: z
 					.array(
 						z.object({
@@ -5702,153 +6019,84 @@ export const updateSiteDeployBodySchema = z
 							expression: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe("Paths within `routes` that the server does not handle."),
-				runtime_version: z
-					.string()
-					.optional()
-					.describe(
-						"The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n",
-					),
-				generator: z
-					.string()
-					.optional()
-					.describe(
-						"The tool that generated the server, such as a framework adapter and its\nversion.\n",
-					),
-				scale: z
+					.optional(),
+				priority: z.int().optional(),
+				region: z.string().optional(),
+				traffic_rules: z
 					.object({
-						min: z
-							.int()
-							.min(0)
-							.nullish()
-							.describe(
-								"The minimum number of instances the server keeps running. Defaults to 0\nwhen absent.\n",
-							),
-						max: z
-							.int()
-							.min(1)
-							.nullish()
-							.describe(
-								"The maximum number of instances the server scales to. Defaults to the\nhighest the account's plan allows when absent.\n",
-							),
-					})
-					.optional()
-					.describe("How many instances of the server run."),
-				sticky_sessions: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
-					),
-			})
-			.optional()
-			.describe(
-				"The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n",
-			),
-		function_schedules: z
-			.array(
-				z.object({
-					name: z.string().optional(),
-					cron: z.string().optional(),
-				}),
-			)
-			.optional(),
-		functions_config: z
-			.record(
-				z.string(),
-				z.object({
-					display_name: z.string().optional(),
-					generator: z.string().optional(),
-					build_data: z.object({}).optional(),
-					memory: z
-						.int()
-						.optional()
-						.describe("The function's memory allocation in MB. Mutually exclusive with `vcpu`.\n"),
-					routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-								methods: z
-									.array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]))
+						action: z
+							.object({
+								type: z.string().optional(),
+								config: z
+									.object({
+										to: z.string().optional(),
+										rate_limit_config: z
+											.object({
+												algorithm: z.enum(["sliding_window"]).optional(),
+												window_size: z.int().optional(),
+												window_limit: z.int().optional(),
+											})
+											.optional(),
+										aggregate: z
+											.object({
+												keys: z
+													.array(
+														z.object({
+															type: z.enum(["ip", "domain"]).optional(),
+														}),
+													)
+													.optional(),
+											})
+											.optional(),
+									})
 									.optional(),
-								prefer_static: z.boolean().optional(),
-							}),
-						)
-						.optional(),
-					excluded_routes: z
-						.array(
-							z.object({
-								pattern: z.string().optional(),
-								literal: z.string().optional(),
-								expression: z.string().optional(),
-							}),
-						)
-						.optional(),
-					priority: z.int().optional(),
-					region: z.string().optional(),
-					traffic_rules: z
-						.object({
-							action: z
-								.object({
-									type: z.string().optional(),
-									config: z
-										.object({
-											to: z.string().optional(),
-											rate_limit_config: z
-												.object({
-													algorithm: z.enum(["sliding_window"]).optional(),
-													window_size: z.int().optional(),
-													window_limit: z.int().optional(),
-												})
-												.optional(),
-											aggregate: z
-												.object({
-													keys: z
-														.array(
-															z.object({
-																type: z.enum(["ip", "domain"]).optional(),
-															}),
-														)
-														.optional(),
-												})
-												.optional(),
-										})
-										.optional(),
-								})
-								.optional(),
-						})
-						.optional(),
-					vcpu: z
-						.number()
-						.optional()
-						.describe("Number of vCPUs to provision for the function. Allowed range is\n0.5–2.\n"),
-					event_subscriptions: z.array(z.string()).optional(),
-				}),
-			)
-			.optional(),
-		branch: z.string().optional(),
-		framework: z.string().optional(),
-		framework_version: z.string().optional(),
-		environment: z
-			.array(
-				z.object({
-					key: z.string(),
-					value: z.string(),
-					is_secret: z.boolean(),
-					scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
-				}),
-			)
-			.optional()
-			.describe(
-				"A list of deploy-specific environment variable data. Data specified this way applies only\nto this specific deploy and is merged into any existing environment variables set on the\naccount and site.\n\nDeploy-specific environment variable data takes precedence over account and site\nenvironment variable data: For example, a deploy-specific variable with the key `NODE_ENV`\nwill take priority over any existing site- and account-level environment variable data\nwith the key `NODE_ENV`.\n\nEnvironment variable data may be provided at one of two times:\n\n- When creating a new Deploy with deploy files (most common)\n- When finalizing an existing Deploy with deploy files\n\nOnce set, environment variables for a specific deploy cannot be modified. Subsequent\nattempts to modify environment variable data for a deploy will be ignored.\n",
-			),
-	})
-	.describe(
-		"Deploy files can be provided in two ways:\n1. As a JSON object using 'files' (a hash mapping file paths to SHA1 digests), OR\n2. As a zip file using one of these methods:\n   - Set Content-Type to 'application/zip' and send the zip file as the raw request body\n   - Include the zip file content in the 'zip' field of this JSON object with Content-Type 'application/json'\n",
-	);
+							})
+							.optional(),
+					})
+					.optional(),
+				/**
+				 * Number of vCPUs to provision for the function. Allowed range is
+				 * 0.5–2.
+				 *
+				 */
+				vcpu: z.number().optional(),
+				event_subscriptions: z.array(z.string()).optional(),
+			}),
+		)
+		.optional(),
+	branch: z.string().optional(),
+	framework: z.string().optional(),
+	framework_version: z.string().optional(),
+	/**
+	 * A list of deploy-specific environment variable data. Data specified this way applies only
+	 * to this specific deploy and is merged into any existing environment variables set on the
+	 * account and site.
+	 *
+	 * Deploy-specific environment variable data takes precedence over account and site
+	 * environment variable data: For example, a deploy-specific variable with the key `NODE_ENV`
+	 * will take priority over any existing site- and account-level environment variable data
+	 * with the key `NODE_ENV`.
+	 *
+	 * Environment variable data may be provided at one of two times:
+	 *
+	 * - When creating a new Deploy with deploy files (most common)
+	 * - When finalizing an existing Deploy with deploy files
+	 *
+	 * Once set, environment variables for a specific deploy cannot be modified. Subsequent
+	 * attempts to modify environment variable data for a deploy will be ignored.
+	 *
+	 */
+	environment: z
+		.array(
+			z.object({
+				key: z.string(),
+				value: z.string(),
+				is_secret: z.boolean(),
+				scopes: z.array(z.enum(["builds", "functions", "runtime", "post-processing"])),
+			}),
+		)
+		.optional(),
+});
 
 export const updateSiteDeployPathSchema = z.object({
 	site_id: updateSiteDeployPathSiteIdSchema,
@@ -5898,18 +6146,19 @@ export const cancelSiteDeployStatus201Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -5932,10 +6181,16 @@ export const cancelSiteDeployStatus201Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -5943,10 +6198,7 @@ export const cancelSiteDeployStatus201Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const cancelSiteDeployStatusDefaultSchema = z.object({
@@ -5983,18 +6235,19 @@ export const restoreSiteDeployStatus201Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -6017,10 +6270,16 @@ export const restoreSiteDeployStatus201Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -6028,10 +6287,7 @@ export const restoreSiteDeployStatus201Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const restoreSiteDeployStatusDefaultSchema = z.object({
@@ -6053,10 +6309,7 @@ export const listSiteBuildsPathSiteIdSchema = z.string();
 /**
  * Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)
  */
-export const listSiteBuildsQueryShaSchema = z
-	.string()
-	.optional()
-	.describe("Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)");
+export const listSiteBuildsQueryShaSchema = z.string().optional();
 
 export const listSiteBuildsQueryPageSchema = z.int32().optional();
 
@@ -6097,74 +6350,42 @@ export const createSiteBuildPathSiteIdSchema = z.string();
 /**
  * If no branch is specified, it is treated as a production deploy If a branch IS specified and matches the main branch, it is also production If a branch is specified and doesn't match the main branch, it is a branch deploy
  */
-export const createSiteBuildQueryBranchSchema = z
-	.string()
-	.optional()
-	.describe(
-		"If no branch is specified, it is treated as a production deploy If a branch IS specified and matches the main branch, it is also production If a branch is specified and doesn't match the main branch, it is a branch deploy",
-	);
+export const createSiteBuildQueryBranchSchema = z.string().optional();
 
 /**
  * Whether to clear the build cache before building
  */
-export const createSiteBuildQueryClearCacheSchema = z
-	.boolean()
-	.optional()
-	.describe("Whether to clear the build cache before building");
+export const createSiteBuildQueryClearCacheSchema = z.boolean().optional();
 
 /**
  * The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads
  */
-export const createSiteBuildQueryCommitShaSchema = z
-	.string()
-	.optional()
-	.describe(
-		"The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads",
-	);
+export const createSiteBuildQueryCommitShaSchema = z.string().optional();
 
 /**
  * Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts
  */
-export const createSiteBuildQueryDraftSchema = z
-	.boolean()
-	.optional()
-	.describe(
-		"Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts",
-	);
+export const createSiteBuildQueryDraftSchema = z.boolean().optional();
 
 /**
  * The build image tag to use for the build
  */
-export const createSiteBuildQueryImageSchema = z
-	.string()
-	.optional()
-	.describe("The build image tag to use for the build");
+export const createSiteBuildQueryImageSchema = z.string().optional();
 
 /**
  * The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads
  */
-export const createSiteBuildQueryReviewIdSchema = z
-	.int()
-	.optional()
-	.describe(
-		"The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads",
-	);
+export const createSiteBuildQueryReviewIdSchema = z.int().optional();
 
 /**
  * The build template to use for the build
  */
-export const createSiteBuildQueryTemplateIdSchema = z
-	.string()
-	.optional()
-	.describe("The build template to use for the build");
+export const createSiteBuildQueryTemplateIdSchema = z.string().optional();
 
 /**
  * The title of the build
  */
-export const createSiteBuildQueryTitleSchema = z
-	.string()
-	.optional()
-	.describe("The title of the build");
+export const createSiteBuildQueryTitleSchema = z.string().optional();
 
 export const createSiteBuildStatus200Schema = z.object({
 	id: z.string().optional(),
@@ -6197,12 +6418,13 @@ export const createSiteBuildErrorSchema = z.union([
 
 export const createSiteBuildBodySchema = z
 	.object({
-		zip: z
-			.instanceof(Blob)
-			.optional()
-			.describe(
-				"A zip file containing the site files to build.\nOnly used with Content-Type 'multipart/form-data'.\nAlternatively, set Content-Type to 'application/zip' and send the zip as the raw request body (no 'zip' parameter needed).\n",
-			),
+		/**
+		 * A zip file containing the site files to build.
+		 * Only used with Content-Type 'multipart/form-data'.
+		 * Alternatively, set Content-Type to 'application/zip' and send the zip as the raw request body (no 'zip' parameter needed).
+		 *
+		 */
+		zip: z.instanceof(Blob).optional(),
 	})
 	.optional();
 
@@ -6290,18 +6512,19 @@ export const unlinkSiteRepoStatus200Schema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -6324,10 +6547,16 @@ export const unlinkSiteRepoStatus200Schema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -6335,10 +6564,7 @@ export const unlinkSiteRepoStatus200Schema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -6364,30 +6590,24 @@ export const unlinkSiteRepoStatus200Schema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -6442,7 +6662,7 @@ export const disableSitePathSiteIdSchema = z.string();
 /**
  * Reason for disabling the site
  */
-export const disableSiteQueryReasonSchema = z.string().describe("Reason for disabling the site");
+export const disableSiteQueryReasonSchema = z.string();
 
 export const disableSiteStatus204Schema = z.void();
 
@@ -6717,18 +6937,19 @@ export const getDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -6751,10 +6972,16 @@ export const getDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -6762,10 +6989,7 @@ export const getDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const getDeployStatusDefaultSchema = z.object({
@@ -6801,20 +7025,27 @@ export const deleteDeployPathSchema = z.object({
 /**
  * The ID of the deploy
  */
-export const updateDeployValidationsPathDeployIdSchema = z
-	.string()
-	.describe("The ID of the deploy");
+export const updateDeployValidationsPathDeployIdSchema = z.string();
 
 export const updateDeployValidationsStatus200Schema = z.object({
-	id: z.string().optional().describe("The id of the deploy validations report"),
-	deploy_id: z.string().optional().describe("The id of the deploy"),
+	/**
+	 * The id of the deploy validations report
+	 */
+	id: z.string().optional(),
+	/**
+	 * The id of the deploy
+	 */
+	deploy_id: z.string().optional(),
 	secret_scan_result: z
 		.object({
-			scannedFilesCount: z.int().optional().describe("The number of files scanned"),
-			secretsScanMatches: z
-				.array(z.string())
-				.optional()
-				.describe("The list of secrets scan matches"),
+			/**
+			 * The number of files scanned
+			 */
+			scannedFilesCount: z.int().optional(),
+			/**
+			 * The list of secrets scan matches
+			 */
+			secretsScanMatches: z.array(z.string()).optional(),
 		})
 		.optional(),
 });
@@ -6848,18 +7079,19 @@ export const lockDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -6882,10 +7114,16 @@ export const lockDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -6893,10 +7131,7 @@ export const lockDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const lockDeployStatusDefaultSchema = z.object({
@@ -6931,18 +7166,19 @@ export const unlockDeployStatus200Schema = z.object({
 	draft: z.boolean().optional(),
 	required: z.array(z.string()).optional(),
 	required_functions: z.array(z.string()).optional(),
-	required_edge_functions: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-		),
-	required_server: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-		),
+	/**
+	 * An array of code_shas for the edge-function bundles that need to be uploaded to
+	 * complete the deploy.
+	 *
+	 */
+	required_edge_functions: z.array(z.string()).optional(),
+	/**
+	 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+	 * be uploaded to complete the deploy. A deploy has at most one server, so this
+	 * holds either nothing or a single digest.
+	 *
+	 */
+	required_server: z.array(z.string()).optional(),
 	error_message: z.string().optional(),
 	branch: z.string().optional(),
 	commit_ref: z.string().optional(),
@@ -6965,10 +7201,16 @@ export const unlockDeployStatus200Schema = z.object({
 			}),
 		)
 		.optional(),
-	functions_region: z
-		.string()
-		.optional()
-		.describe("The functions region for this deploy as an airport code.\n"),
+	/**
+	 * The functions region for this deploy as an airport code.
+	 *
+	 */
+	functions_region: z.string().optional(),
+	/**
+	 * Functions in the deploy that explicitly specify their own region
+	 * (airport code).
+	 *
+	 */
 	functions_region_overrides: z
 		.array(
 			z.object({
@@ -6976,10 +7218,7 @@ export const unlockDeployStatus200Schema = z.object({
 				region: z.string().optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-		),
+		.optional(),
 });
 
 export const unlockDeployStatusDefaultSchema = z.object({
@@ -7266,18 +7505,12 @@ export const listHooksBySiteIdQuerySiteIdSchema = z.string();
 /**
  * Only return hooks attached to this form.
  */
-export const listHooksBySiteIdQueryFormIdSchema = z
-	.string()
-	.optional()
-	.describe("Only return hooks attached to this form.");
+export const listHooksBySiteIdQueryFormIdSchema = z.string().optional();
 
 /**
  * Only return hooks for this event name.
  */
-export const listHooksBySiteIdQueryEventSchema = z
-	.string()
-	.optional()
-	.describe("Only return hooks for this event name.");
+export const listHooksBySiteIdQueryEventSchema = z.string().optional();
 
 export const listHooksBySiteIdStatus200Schema = z.array(
 	z.object({
@@ -7446,10 +7679,7 @@ export const enableHookPathSchema = z.object({
 /**
  * Only return the hook types available to this site.
  */
-export const listHookTypesQuerySiteIdSchema = z
-	.string()
-	.optional()
-	.describe("Only return the hook types available to this site.");
+export const listHookTypesQuerySiteIdSchema = z.string().optional();
 
 export const listHookTypesStatus200Schema = z.array(
 	z.object({
@@ -7674,18 +7904,19 @@ export const createSiteInTeamStatus201Schema = z.object({
 			draft: z.boolean().optional(),
 			required: z.array(z.string()).optional(),
 			required_functions: z.array(z.string()).optional(),
-			required_edge_functions: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-				),
-			required_server: z
-				.array(z.string())
-				.optional()
-				.describe(
-					"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-				),
+			/**
+			 * An array of code_shas for the edge-function bundles that need to be uploaded to
+			 * complete the deploy.
+			 *
+			 */
+			required_edge_functions: z.array(z.string()).optional(),
+			/**
+			 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+			 * be uploaded to complete the deploy. A deploy has at most one server, so this
+			 * holds either nothing or a single digest.
+			 *
+			 */
+			required_server: z.array(z.string()).optional(),
 			error_message: z.string().optional(),
 			branch: z.string().optional(),
 			commit_ref: z.string().optional(),
@@ -7708,10 +7939,16 @@ export const createSiteInTeamStatus201Schema = z.object({
 					}),
 				)
 				.optional(),
-			functions_region: z
-				.string()
-				.optional()
-				.describe("The functions region for this deploy as an airport code.\n"),
+			/**
+			 * The functions region for this deploy as an airport code.
+			 *
+			 */
+			functions_region: z.string().optional(),
+			/**
+			 * Functions in the deploy that explicitly specify their own region
+			 * (airport code).
+			 *
+			 */
 			functions_region_overrides: z
 				.array(
 					z.object({
@@ -7719,10 +7956,7 @@ export const createSiteInTeamStatus201Schema = z.object({
 						region: z.string().optional(),
 					}),
 				)
-				.optional()
-				.describe(
-					"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-				),
+				.optional(),
 		})
 		.optional(),
 	account_id: z.string().optional(),
@@ -7748,30 +7982,24 @@ export const createSiteInTeamStatus201Schema = z.object({
 			repo_path: z.string().optional(),
 			repo_branch: z.string().optional(),
 			dir: z.string().optional(),
-			functions_dir: z
-				.string()
-				.optional()
-				.describe(
-					"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-				),
-			cmd: z
-				.string()
-				.optional()
-				.describe(
-					"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-				),
+			/**
+			 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+			 */
+			functions_dir: z.string().optional(),
+			/**
+			 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+			 */
+			cmd: z.string().optional(),
 			allowed_branches: z.array(z.string()).optional(),
 			public_repo: z.boolean().optional(),
 			private_logs: z.boolean().optional(),
 			repo_url: z.string().optional(),
 			env: z.record(z.string(), z.string()).optional(),
 			installation_id: z.int().optional(),
-			stop_builds: z
-				.boolean()
-				.optional()
-				.describe(
-					"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-				),
+			/**
+			 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+			 */
+			stop_builds: z.boolean().optional(),
 		})
 		.optional(),
 	id_domain: z.string().optional(),
@@ -7837,18 +8065,19 @@ export const createSiteInTeamBodySchema = z
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -7871,10 +8100,16 @@ export const createSiteInTeamBodySchema = z
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -7882,10 +8117,7 @@ export const createSiteInTeamBodySchema = z
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -7911,30 +8143,24 @@ export const createSiteInTeamBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -7957,30 +8183,24 @@ export const createSiteInTeamBodySchema = z
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 	})
@@ -8044,18 +8264,19 @@ export const listSitesForAccountStatus200Schema = z.array(
 				draft: z.boolean().optional(),
 				required: z.array(z.string()).optional(),
 				required_functions: z.array(z.string()).optional(),
-				required_edge_functions: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n",
-					),
-				required_server: z
-					.array(z.string())
-					.optional()
-					.describe(
-						"The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n",
-					),
+				/**
+				 * An array of code_shas for the edge-function bundles that need to be uploaded to
+				 * complete the deploy.
+				 *
+				 */
+				required_edge_functions: z.array(z.string()).optional(),
+				/**
+				 * The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to
+				 * be uploaded to complete the deploy. A deploy has at most one server, so this
+				 * holds either nothing or a single digest.
+				 *
+				 */
+				required_server: z.array(z.string()).optional(),
 				error_message: z.string().optional(),
 				branch: z.string().optional(),
 				commit_ref: z.string().optional(),
@@ -8078,10 +8299,16 @@ export const listSitesForAccountStatus200Schema = z.array(
 						}),
 					)
 					.optional(),
-				functions_region: z
-					.string()
-					.optional()
-					.describe("The functions region for this deploy as an airport code.\n"),
+				/**
+				 * The functions region for this deploy as an airport code.
+				 *
+				 */
+				functions_region: z.string().optional(),
+				/**
+				 * Functions in the deploy that explicitly specify their own region
+				 * (airport code).
+				 *
+				 */
 				functions_region_overrides: z
 					.array(
 						z.object({
@@ -8089,10 +8316,7 @@ export const listSitesForAccountStatus200Schema = z.array(
 							region: z.string().optional(),
 						}),
 					)
-					.optional()
-					.describe(
-						"Functions in the deploy that explicitly specify their own region\n(airport code).\n",
-					),
+					.optional(),
 			})
 			.optional(),
 		account_id: z.string().optional(),
@@ -8118,30 +8342,24 @@ export const listSitesForAccountStatus200Schema = z.array(
 				repo_path: z.string().optional(),
 				repo_branch: z.string().optional(),
 				dir: z.string().optional(),
-				functions_dir: z
-					.string()
-					.optional()
-					.describe(
-						"The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.",
-					),
-				cmd: z
-					.string()
-					.optional()
-					.describe(
-						"The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.",
-					),
+				/**
+				 * The directory where Netlify can find your compiled functions to deploy them. Defaults to netlify/functions if not set. You can also define and override this setting in your project’s netlify.toml file.
+				 */
+				functions_dir: z.string().optional(),
+				/**
+				 * The build command to run. This is the command that Netlify runs to build your site. If a site has a netlify.toml file with a build command it will override this value.
+				 */
+				cmd: z.string().optional(),
 				allowed_branches: z.array(z.string()).optional(),
 				public_repo: z.boolean().optional(),
 				private_logs: z.boolean().optional(),
 				repo_url: z.string().optional(),
 				env: z.record(z.string(), z.string()).optional(),
 				installation_id: z.int().optional(),
-				stop_builds: z
-					.boolean()
-					.optional()
-					.describe(
-						"When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.",
-					),
+				/**
+				 * When true, Netlify will not build your project automatically. You can build locally via the CLI and then publish new deploys manually via the CLI or the API.
+				 */
+				stop_builds: z.boolean().optional(),
 			})
 			.optional(),
 		id_domain: z.string().optional(),
@@ -8646,12 +8864,7 @@ export const listAgentRunnersQueryPerPageSchema = z.int32().optional();
 /**
  * Only runs in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
  */
-export const listAgentRunnersQueryStateSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only runs in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-	);
+export const listAgentRunnersQueryStateSchema = z.string().optional();
 
 export const listAgentRunnersQueryTitleSchema = z.string().optional();
 
@@ -8662,38 +8875,27 @@ export const listAgentRunnersQueryResultBranchSchema = z.string().optional();
 /**
  * Only runs started by this user.
  */
-export const listAgentRunnersQueryUserIdSchema = z
-	.string()
-	.optional()
-	.describe("Only runs started by this user.");
+export const listAgentRunnersQueryUserIdSchema = z.string().optional();
 
 /**
  * Unix timestamp. Only runs created at or after this time.
  */
-export const listAgentRunnersQueryFromSchema = z
-	.int()
-	.optional()
-	.describe("Unix timestamp. Only runs created at or after this time.");
+export const listAgentRunnersQueryFromSchema = z.int().optional();
 
 /**
  * Unix timestamp. Only runs created before this time.
  */
-export const listAgentRunnersQueryToSchema = z
-	.int()
-	.optional()
-	.describe("Unix timestamp. Only runs created before this time.");
+export const listAgentRunnersQueryToSchema = z.int().optional();
 
 export const listAgentRunnersStatus200Schema = z.array(
 	z.object({
 		id: z.string().optional(),
 		site_id: z.string().optional(),
 		parent_agent_runner_id: z.string().optional(),
-		state: z
-			.string()
-			.optional()
-			.describe(
-				"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-			),
+		/**
+		 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+		 */
+		state: z.string().optional(),
 		created_at: z.string().optional(),
 		updated_at: z.string().optional(),
 		done_at: z.string().optional(),
@@ -8702,14 +8904,17 @@ export const listAgentRunnersStatus200Schema = z.array(
 		result_branch: z.string().optional(),
 		pr_url: z.string().optional(),
 		pr_branch: z.string().optional(),
-		pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+		/**
+		 * One of `open`, `draft`, `merged` or `closed`.
+		 */
+		pr_state: z.string().optional(),
 		pr_number: z.int().optional(),
 		pr_is_being_created: z.boolean().optional(),
 		pr_error: z.string().optional(),
-		current_task: z
-			.string()
-			.optional()
-			.describe("What the agent is working on in the active session."),
+		/**
+		 * What the agent is working on in the active session.
+		 */
+		current_task: z.string().optional(),
 		result_diff: z.string().optional(),
 		sha: z.string().optional(),
 		merge_commit_sha: z.string().optional(),
@@ -8718,20 +8923,16 @@ export const listAgentRunnersStatus200Schema = z.array(
 		base_deploy_id: z.string().optional(),
 		attached_file_keys: z.array(z.string()).optional(),
 		active_session_created_at: z.string().optional(),
-		has_result_diff: z
-			.boolean()
-			.optional()
-			.describe(
-				"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-			),
+		/**
+		 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+		 */
+		has_result_diff: z.boolean().optional(),
 		latest_session_deploy_id: z.string().optional(),
 		latest_session_deploy_url: z.string().optional(),
-		preview_state: z
-			.string()
-			.optional()
-			.describe(
-				"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-			),
+		/**
+		 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+		 */
+		preview_state: z.string().optional(),
 		user: z
 			.object({
 				id: z.string().optional(),
@@ -8788,12 +8989,10 @@ export const createAgentRunnerStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -8802,14 +9001,17 @@ export const createAgentRunnerStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -8818,20 +9020,16 @@ export const createAgentRunnerStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -8874,20 +9072,16 @@ export const createAgentRunnerQuerySchema = z.object({
 /**
  * The site's ID or one of its hostnames.
  */
-export const createSiteAgentRunnerPathSiteIdSchema = z
-	.string()
-	.describe("The site's ID or one of its hostnames.");
+export const createSiteAgentRunnerPathSiteIdSchema = z.string();
 
 export const createSiteAgentRunnerStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -8896,14 +9090,17 @@ export const createSiteAgentRunnerStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -8912,20 +9109,16 @@ export const createSiteAgentRunnerStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -8942,10 +9135,10 @@ export const createSiteAgentRunnerStatus400Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createSiteAgentRunnerStatus403Schema = z
@@ -8954,10 +9147,10 @@ export const createSiteAgentRunnerStatus403Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createSiteAgentRunnerStatus404Schema = z
@@ -8966,10 +9159,10 @@ export const createSiteAgentRunnerStatus404Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createSiteAgentRunnerStatus422Schema = z
@@ -8978,10 +9171,10 @@ export const createSiteAgentRunnerStatus422Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createSiteAgentRunnerStatus429Schema = z
@@ -8990,10 +9183,10 @@ export const createSiteAgentRunnerStatus429Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createSiteAgentRunnerStatusDefaultSchema = z.object({
@@ -9014,26 +9207,30 @@ export const createSiteAgentRunnerErrorSchema = z.union([
 
 export const createSiteAgentRunnerBodySchema = z.object({
 	prompt: z.string(),
-	branch: z
-		.string()
-		.optional()
-		.describe("Branch to start from. Defaults to the site's production branch."),
-	deploy_id: z
-		.string()
-		.optional()
-		.describe("Deploy to start from. Takes precedence over `branch`."),
-	agent: z.string().optional().describe("Agent to run, for example `claude` or `codex`."),
-	model: z.string().optional().describe("Model for the agent to use. Omit to let Netlify choose."),
-	effort: z
-		.enum(["low", "medium", "high"])
-		.optional()
-		.describe("Reasoning effort. Omit to let the agent decide."),
-	mode: z
-		.enum(["normal", "ask"])
-		.optional()
-		.describe(
-			"`normal` (the default) changes code; `ask` answers questions without changing code.",
-		),
+	/**
+	 * Branch to start from. Defaults to the site's production branch.
+	 */
+	branch: z.string().optional(),
+	/**
+	 * Deploy to start from. Takes precedence over `branch`.
+	 */
+	deploy_id: z.string().optional(),
+	/**
+	 * Agent to run, for example `claude` or `codex`.
+	 */
+	agent: z.string().optional(),
+	/**
+	 * Model for the agent to use. Omit to let Netlify choose.
+	 */
+	model: z.string().optional(),
+	/**
+	 * Reasoning effort. Omit to let the agent decide.
+	 */
+	effort: z.enum(["low", "medium", "high"]).optional(),
+	/**
+	 * `normal` (the default) changes code; `ask` answers questions without changing code.
+	 */
+	mode: z.enum(["normal", "ask"]).optional(),
 });
 
 export const createSiteAgentRunnerPathSchema = z.object({
@@ -9047,10 +9244,14 @@ export const createAgentRunnerUploadUrlQueryFilenameSchema = z.string();
 export const createAgentRunnerUploadUrlQueryContentTypeSchema = z.string();
 
 export const createAgentRunnerUploadUrlStatus200Schema = z.object({
-	upload_url: z
-		.string()
-		.describe("Presigned URL to upload the file to with a PUT request. Expires after one hour."),
-	file_key: z.string().describe("Storage key of the uploaded file."),
+	/**
+	 * Presigned URL to upload the file to with a PUT request. Expires after one hour.
+	 */
+	upload_url: z.string(),
+	/**
+	 * Storage key of the uploaded file.
+	 */
+	file_key: z.string(),
 });
 
 export const createAgentRunnerUploadUrlStatus400Schema = z.unknown();
@@ -9082,12 +9283,10 @@ export const getAgentRunnerStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -9096,14 +9295,17 @@ export const getAgentRunnerStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -9112,20 +9314,16 @@ export const getAgentRunnerStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -9155,12 +9353,10 @@ export const updateAgentRunnerStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -9169,14 +9365,17 @@ export const updateAgentRunnerStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -9185,20 +9384,16 @@ export const updateAgentRunnerStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -9265,10 +9460,7 @@ export const getAgentRunnerDiffQueryPerPageSchema = z.int32().optional();
 /**
  * Replace binary file contents with a placeholder, keeping the file headers.
  */
-export const getAgentRunnerDiffQueryStripBinarySchema = z
-	.boolean()
-	.optional()
-	.describe("Replace binary file contents with a placeholder, keeping the file headers.");
+export const getAgentRunnerDiffQueryStripBinarySchema = z.boolean().optional();
 
 export const getAgentRunnerDiffStatus200Schema = z.string();
 
@@ -9324,12 +9516,10 @@ export const agentRunnerPullRequestStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -9338,14 +9528,17 @@ export const agentRunnerPullRequestStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -9354,20 +9547,16 @@ export const agentRunnerPullRequestStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -9410,12 +9599,10 @@ export const agentRunnerCommitToBranchStatus200Schema = z.object({
 	id: z.string().optional(),
 	site_id: z.string().optional(),
 	parent_agent_runner_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
@@ -9424,14 +9611,17 @@ export const agentRunnerCommitToBranchStatus200Schema = z.object({
 	result_branch: z.string().optional(),
 	pr_url: z.string().optional(),
 	pr_branch: z.string().optional(),
-	pr_state: z.string().optional().describe("One of `open`, `draft`, `merged` or `closed`."),
+	/**
+	 * One of `open`, `draft`, `merged` or `closed`.
+	 */
+	pr_state: z.string().optional(),
 	pr_number: z.int().optional(),
 	pr_is_being_created: z.boolean().optional(),
 	pr_error: z.string().optional(),
-	current_task: z
-		.string()
-		.optional()
-		.describe("What the agent is working on in the active session."),
+	/**
+	 * What the agent is working on in the active session.
+	 */
+	current_task: z.string().optional(),
 	result_diff: z.string().optional(),
 	sha: z.string().optional(),
 	merge_commit_sha: z.string().optional(),
@@ -9440,20 +9630,16 @@ export const agentRunnerCommitToBranchStatus200Schema = z.object({
 	base_deploy_id: z.string().optional(),
 	attached_file_keys: z.array(z.string()).optional(),
 	active_session_created_at: z.string().optional(),
-	has_result_diff: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.",
-		),
+	/**
+	 * Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`.
+	 */
+	has_result_diff: z.boolean().optional(),
 	latest_session_deploy_id: z.string().optional(),
 	latest_session_deploy_url: z.string().optional(),
-	preview_state: z
-		.string()
-		.optional()
-		.describe(
-			"State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.",
-		),
+	/**
+	 * State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live.
+	 */
+	preview_state: z.string().optional(),
 	user: z
 		.object({
 			id: z.string().optional(),
@@ -9501,28 +9687,17 @@ export const listAgentRunnerSessionsQueryPerPageSchema = z.int32().optional();
 /**
  * Only sessions in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
  */
-export const listAgentRunnerSessionsQueryStateSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only sessions in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-	);
+export const listAgentRunnerSessionsQueryStateSchema = z.string().optional();
 
 /**
  * Unix timestamp. Only sessions created at or after this time.
  */
-export const listAgentRunnerSessionsQueryFromSchema = z
-	.int()
-	.optional()
-	.describe("Unix timestamp. Only sessions created at or after this time.");
+export const listAgentRunnerSessionsQueryFromSchema = z.int().optional();
 
 /**
  * Unix timestamp. Only sessions created before this time.
  */
-export const listAgentRunnerSessionsQueryToSchema = z
-	.int()
-	.optional()
-	.describe("Unix timestamp. Only sessions created before this time.");
+export const listAgentRunnerSessionsQueryToSchema = z.int().optional();
 
 export const listAgentRunnerSessionsQueryOrderBySchema = z.enum(["asc", "desc"]).optional();
 
@@ -9531,19 +9706,17 @@ export const listAgentRunnerSessionsStatus200Schema = z.array(
 		id: z.string().optional(),
 		agent_runner_id: z.string().optional(),
 		dev_server_id: z.string().optional(),
-		state: z
-			.string()
-			.optional()
-			.describe(
-				"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-			),
+		/**
+		 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+		 */
+		state: z.string().optional(),
 		created_at: z.string().optional(),
 		updated_at: z.string().optional(),
 		done_at: z.string().optional(),
-		paused_at: z
-			.string()
-			.optional()
-			.describe("When the session paused waiting on an interaction. Null once it resumes."),
+		/**
+		 * When the session paused waiting on an interaction. Null once it resumes.
+		 */
+		paused_at: z.string().optional(),
 		title: z.string().optional(),
 		prompt: z.string().optional(),
 		agent_config: z
@@ -9552,11 +9725,17 @@ export const listAgentRunnerSessionsStatus200Schema = z.array(
 				model: z.string().optional(),
 			})
 			.optional(),
-		result: z.string().optional().describe("The agent's summary of what it did."),
+		/**
+		 * The agent's summary of what it did.
+		 */
+		result: z.string().optional(),
 		result_diff: z.string().optional(),
 		commit_sha: z.string().optional(),
 		deploy_id: z.string().optional(),
-		deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+		/**
+		 * URL of the session's deploy preview.
+		 */
+		deploy_url: z.string().optional(),
 		duration: z.int().optional(),
 		usage: z
 			.object({
@@ -9565,36 +9744,38 @@ export const listAgentRunnerSessionsStatus200Schema = z.array(
 				total_cached_input_tokens: z.int().optional(),
 				total_cached_output_tokens: z.int().optional(),
 				total_tokens: z.int().optional(),
-				total_credits_cost: z.number().optional().describe("Credits the session used."),
+				/**
+				 * Credits the session used.
+				 */
+				total_credits_cost: z.number().optional(),
 			})
 			.optional(),
+		/**
+		 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+		 */
 		interactions: z
 			.record(
 				z.string(),
 				z.object({
-					type: z
-						.string()
-						.optional()
-						.describe(
-							"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-						),
-					status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-					payload: z
-						.unknown()
-						.optional()
-						.describe(
-							"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-						),
-					response: z
-						.array(z.unknown())
-						.optional()
-						.describe("Answers aligned to `payload`; null entries were skipped."),
+					/**
+					 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+					 */
+					type: z.string().optional(),
+					/**
+					 * One of `pending`, `answered` or `skipped`.
+					 */
+					status: z.string().optional(),
+					/**
+					 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+					 */
+					payload: z.unknown().optional(),
+					/**
+					 * Answers aligned to `payload`; null entries were skipped.
+					 */
+					response: z.array(z.unknown()).optional(),
 				}),
 			)
-			.optional()
-			.describe(
-				"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-			),
+			.optional(),
 		steps: z
 			.array(
 				z.object({
@@ -9644,52 +9825,38 @@ export const createAgentRunnerSessionPathAgentRunnerIdSchema = z.string();
 /**
  * Use the request body instead.
  */
-export const createAgentRunnerSessionQueryPromptSchema = z
-	.string()
-	.optional()
-	.describe("Use the request body instead.");
+export const createAgentRunnerSessionQueryPromptSchema = z.string().optional();
 
 /**
  * Use the request body instead.
  */
-export const createAgentRunnerSessionQueryAgentSchema = z
-	.string()
-	.optional()
-	.describe("Use the request body instead.");
+export const createAgentRunnerSessionQueryAgentSchema = z.string().optional();
 
 /**
  * Use the request body instead.
  */
-export const createAgentRunnerSessionQueryModelSchema = z
-	.string()
-	.optional()
-	.describe("Use the request body instead.");
+export const createAgentRunnerSessionQueryModelSchema = z.string().optional();
 
 /**
  * Use the request body instead.
  */
-export const createAgentRunnerSessionQueryFileKeysSchema = z
-	.array(z.string())
-	.optional()
-	.describe("Use the request body instead.");
+export const createAgentRunnerSessionQueryFileKeysSchema = z.array(z.string()).optional();
 
 export const createAgentRunnerSessionStatus200Schema = z.object({
 	id: z.string().optional(),
 	agent_runner_id: z.string().optional(),
 	dev_server_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
-	paused_at: z
-		.string()
-		.optional()
-		.describe("When the session paused waiting on an interaction. Null once it resumes."),
+	/**
+	 * When the session paused waiting on an interaction. Null once it resumes.
+	 */
+	paused_at: z.string().optional(),
 	title: z.string().optional(),
 	prompt: z.string().optional(),
 	agent_config: z
@@ -9698,11 +9865,17 @@ export const createAgentRunnerSessionStatus200Schema = z.object({
 			model: z.string().optional(),
 		})
 		.optional(),
-	result: z.string().optional().describe("The agent's summary of what it did."),
+	/**
+	 * The agent's summary of what it did.
+	 */
+	result: z.string().optional(),
 	result_diff: z.string().optional(),
 	commit_sha: z.string().optional(),
 	deploy_id: z.string().optional(),
-	deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+	/**
+	 * URL of the session's deploy preview.
+	 */
+	deploy_url: z.string().optional(),
 	duration: z.int().optional(),
 	usage: z
 		.object({
@@ -9711,36 +9884,38 @@ export const createAgentRunnerSessionStatus200Schema = z.object({
 			total_cached_input_tokens: z.int().optional(),
 			total_cached_output_tokens: z.int().optional(),
 			total_tokens: z.int().optional(),
-			total_credits_cost: z.number().optional().describe("Credits the session used."),
+			/**
+			 * Credits the session used.
+			 */
+			total_credits_cost: z.number().optional(),
 		})
 		.optional(),
+	/**
+	 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+	 */
 	interactions: z
 		.record(
 			z.string(),
 			z.object({
-				type: z
-					.string()
-					.optional()
-					.describe(
-						"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-					),
-				status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-				payload: z
-					.unknown()
-					.optional()
-					.describe(
-						"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-					),
-				response: z
-					.array(z.unknown())
-					.optional()
-					.describe("Answers aligned to `payload`; null entries were skipped."),
+				/**
+				 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+				 */
+				type: z.string().optional(),
+				/**
+				 * One of `pending`, `answered` or `skipped`.
+				 */
+				status: z.string().optional(),
+				/**
+				 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+				 */
+				payload: z.unknown().optional(),
+				/**
+				 * Answers aligned to `payload`; null entries were skipped.
+				 */
+				response: z.array(z.unknown()).optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-		),
+		.optional(),
 	steps: z
 		.array(
 			z.object({
@@ -9768,10 +9943,10 @@ export const createAgentRunnerSessionStatus400Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatus403Schema = z
@@ -9780,10 +9955,10 @@ export const createAgentRunnerSessionStatus403Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatus404Schema = z
@@ -9792,10 +9967,10 @@ export const createAgentRunnerSessionStatus404Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatus409Schema = z
@@ -9804,10 +9979,10 @@ export const createAgentRunnerSessionStatus409Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatus422Schema = z
@@ -9816,10 +9991,10 @@ export const createAgentRunnerSessionStatus422Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatus429Schema = z
@@ -9828,10 +10003,10 @@ export const createAgentRunnerSessionStatus429Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const createAgentRunnerSessionStatusDefaultSchema = z.object({
@@ -9853,18 +10028,19 @@ export const createAgentRunnerSessionErrorSchema = z.union([
 
 export const createAgentRunnerSessionBodySchema = z
 	.object({
-		prompt: z.string().optional().describe("What the agent should do. Required."),
+		/**
+		 * What the agent should do. Required.
+		 */
+		prompt: z.string().optional(),
 		agent: z.string().optional(),
-		model: z
-			.string()
-			.optional()
-			.describe("Model for the agent to use. Omit to let Netlify choose."),
-		mode: z
-			.enum(["normal", "ask"])
-			.optional()
-			.describe(
-				"`normal` (the default) changes code; `ask` answers questions without changing code.",
-			),
+		/**
+		 * Model for the agent to use. Omit to let Netlify choose.
+		 */
+		model: z.string().optional(),
+		/**
+		 * `normal` (the default) changes code; `ask` answers questions without changing code.
+		 */
+		mode: z.enum(["normal", "ask"]).optional(),
 	})
 	.optional();
 
@@ -9887,19 +10063,17 @@ export const getAgentRunnerSessionStatus200Schema = z.object({
 	id: z.string().optional(),
 	agent_runner_id: z.string().optional(),
 	dev_server_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
-	paused_at: z
-		.string()
-		.optional()
-		.describe("When the session paused waiting on an interaction. Null once it resumes."),
+	/**
+	 * When the session paused waiting on an interaction. Null once it resumes.
+	 */
+	paused_at: z.string().optional(),
 	title: z.string().optional(),
 	prompt: z.string().optional(),
 	agent_config: z
@@ -9908,11 +10082,17 @@ export const getAgentRunnerSessionStatus200Schema = z.object({
 			model: z.string().optional(),
 		})
 		.optional(),
-	result: z.string().optional().describe("The agent's summary of what it did."),
+	/**
+	 * The agent's summary of what it did.
+	 */
+	result: z.string().optional(),
 	result_diff: z.string().optional(),
 	commit_sha: z.string().optional(),
 	deploy_id: z.string().optional(),
-	deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+	/**
+	 * URL of the session's deploy preview.
+	 */
+	deploy_url: z.string().optional(),
 	duration: z.int().optional(),
 	usage: z
 		.object({
@@ -9921,36 +10101,38 @@ export const getAgentRunnerSessionStatus200Schema = z.object({
 			total_cached_input_tokens: z.int().optional(),
 			total_cached_output_tokens: z.int().optional(),
 			total_tokens: z.int().optional(),
-			total_credits_cost: z.number().optional().describe("Credits the session used."),
+			/**
+			 * Credits the session used.
+			 */
+			total_credits_cost: z.number().optional(),
 		})
 		.optional(),
+	/**
+	 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+	 */
 	interactions: z
 		.record(
 			z.string(),
 			z.object({
-				type: z
-					.string()
-					.optional()
-					.describe(
-						"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-					),
-				status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-				payload: z
-					.unknown()
-					.optional()
-					.describe(
-						"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-					),
-				response: z
-					.array(z.unknown())
-					.optional()
-					.describe("Answers aligned to `payload`; null entries were skipped."),
+				/**
+				 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+				 */
+				type: z.string().optional(),
+				/**
+				 * One of `pending`, `answered` or `skipped`.
+				 */
+				status: z.string().optional(),
+				/**
+				 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+				 */
+				payload: z.unknown().optional(),
+				/**
+				 * Answers aligned to `payload`; null entries were skipped.
+				 */
+				response: z.array(z.unknown()).optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-		),
+		.optional(),
 	steps: z
 		.array(
 			z.object({
@@ -9996,19 +10178,17 @@ export const updateAgentRunnerSessionStatus200Schema = z.object({
 	id: z.string().optional(),
 	agent_runner_id: z.string().optional(),
 	dev_server_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
-	paused_at: z
-		.string()
-		.optional()
-		.describe("When the session paused waiting on an interaction. Null once it resumes."),
+	/**
+	 * When the session paused waiting on an interaction. Null once it resumes.
+	 */
+	paused_at: z.string().optional(),
 	title: z.string().optional(),
 	prompt: z.string().optional(),
 	agent_config: z
@@ -10017,11 +10197,17 @@ export const updateAgentRunnerSessionStatus200Schema = z.object({
 			model: z.string().optional(),
 		})
 		.optional(),
-	result: z.string().optional().describe("The agent's summary of what it did."),
+	/**
+	 * The agent's summary of what it did.
+	 */
+	result: z.string().optional(),
 	result_diff: z.string().optional(),
 	commit_sha: z.string().optional(),
 	deploy_id: z.string().optional(),
-	deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+	/**
+	 * URL of the session's deploy preview.
+	 */
+	deploy_url: z.string().optional(),
 	duration: z.int().optional(),
 	usage: z
 		.object({
@@ -10030,36 +10216,38 @@ export const updateAgentRunnerSessionStatus200Schema = z.object({
 			total_cached_input_tokens: z.int().optional(),
 			total_cached_output_tokens: z.int().optional(),
 			total_tokens: z.int().optional(),
-			total_credits_cost: z.number().optional().describe("Credits the session used."),
+			/**
+			 * Credits the session used.
+			 */
+			total_credits_cost: z.number().optional(),
 		})
 		.optional(),
+	/**
+	 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+	 */
 	interactions: z
 		.record(
 			z.string(),
 			z.object({
-				type: z
-					.string()
-					.optional()
-					.describe(
-						"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-					),
-				status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-				payload: z
-					.unknown()
-					.optional()
-					.describe(
-						"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-					),
-				response: z
-					.array(z.unknown())
-					.optional()
-					.describe("Answers aligned to `payload`; null entries were skipped."),
+				/**
+				 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+				 */
+				type: z.string().optional(),
+				/**
+				 * One of `pending`, `answered` or `skipped`.
+				 */
+				status: z.string().optional(),
+				/**
+				 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+				 */
+				payload: z.unknown().optional(),
+				/**
+				 * Answers aligned to `payload`; null entries were skipped.
+				 */
+				response: z.array(z.unknown()).optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-		),
+		.optional(),
 	steps: z
 		.array(
 			z.object({
@@ -10147,19 +10335,17 @@ export const answerAgentRunnerSessionStatus200Schema = z.object({
 	id: z.string().optional(),
 	agent_runner_id: z.string().optional(),
 	dev_server_id: z.string().optional(),
-	state: z
-		.string()
-		.optional()
-		.describe(
-			"One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
-		),
+	/**
+	 * One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.
+	 */
+	state: z.string().optional(),
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	done_at: z.string().optional(),
-	paused_at: z
-		.string()
-		.optional()
-		.describe("When the session paused waiting on an interaction. Null once it resumes."),
+	/**
+	 * When the session paused waiting on an interaction. Null once it resumes.
+	 */
+	paused_at: z.string().optional(),
 	title: z.string().optional(),
 	prompt: z.string().optional(),
 	agent_config: z
@@ -10168,11 +10354,17 @@ export const answerAgentRunnerSessionStatus200Schema = z.object({
 			model: z.string().optional(),
 		})
 		.optional(),
-	result: z.string().optional().describe("The agent's summary of what it did."),
+	/**
+	 * The agent's summary of what it did.
+	 */
+	result: z.string().optional(),
 	result_diff: z.string().optional(),
 	commit_sha: z.string().optional(),
 	deploy_id: z.string().optional(),
-	deploy_url: z.string().optional().describe("URL of the session's deploy preview."),
+	/**
+	 * URL of the session's deploy preview.
+	 */
+	deploy_url: z.string().optional(),
 	duration: z.int().optional(),
 	usage: z
 		.object({
@@ -10181,36 +10373,38 @@ export const answerAgentRunnerSessionStatus200Schema = z.object({
 			total_cached_input_tokens: z.int().optional(),
 			total_cached_output_tokens: z.int().optional(),
 			total_tokens: z.int().optional(),
-			total_credits_cost: z.number().optional().describe("Credits the session used."),
+			/**
+			 * Credits the session used.
+			 */
+			total_credits_cost: z.number().optional(),
 		})
 		.optional(),
+	/**
+	 * Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.
+	 */
 	interactions: z
 		.record(
 			z.string(),
 			z.object({
-				type: z
-					.string()
-					.optional()
-					.describe(
-						"One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.",
-					),
-				status: z.string().optional().describe("One of `pending`, `answered` or `skipped`."),
-				payload: z
-					.unknown()
-					.optional()
-					.describe(
-						"For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.",
-					),
-				response: z
-					.array(z.unknown())
-					.optional()
-					.describe("Answers aligned to `payload`; null entries were skipped."),
+				/**
+				 * One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped.
+				 */
+				type: z.string().optional(),
+				/**
+				 * One of `pending`, `answered` or `skipped`.
+				 */
+				status: z.string().optional(),
+				/**
+				 * For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request.
+				 */
+				payload: z.unknown().optional(),
+				/**
+				 * Answers aligned to `payload`; null entries were skipped.
+				 */
+				response: z.array(z.unknown()).optional(),
 			}),
 		)
-		.optional()
-		.describe(
-			"Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
-		),
+		.optional(),
 	steps: z
 		.array(
 			z.object({
@@ -10238,10 +10432,10 @@ export const answerAgentRunnerSessionStatus400Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const answerAgentRunnerSessionStatus422Schema = z
@@ -10250,10 +10444,10 @@ export const answerAgentRunnerSessionStatus422Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const answerAgentRunnerSessionStatus429Schema = z
@@ -10262,10 +10456,10 @@ export const answerAgentRunnerSessionStatus429Schema = z
 		message: z.string(),
 	})
 	.extend({
-		error_code: z
-			.string()
-			.optional()
-			.describe("Machine-readable reason. Each operation lists the codes it can return."),
+		/**
+		 * Machine-readable reason. Each operation lists the codes it can return.
+		 */
+		error_code: z.string().optional(),
 	});
 
 export const answerAgentRunnerSessionStatusDefaultSchema = z.object({
@@ -10283,15 +10477,22 @@ export const answerAgentRunnerSessionErrorSchema = z.union([
 ]);
 
 export const answerAgentRunnerSessionBodySchema = z.object({
-	refId: z.string().describe("Key of the pending interaction in the session's `interactions`."),
-	response: z
-		.array(z.unknown())
-		.optional()
-		.describe(
-			"One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.",
-		),
-	skipped: z.boolean().optional().describe("Skip the whole interaction instead of answering it."),
-	instruction: z.string().optional().describe("Instruction for the agent when skipping."),
+	/**
+	 * Key of the pending interaction in the session's `interactions`.
+	 */
+	refId: z.string(),
+	/**
+	 * One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.
+	 */
+	response: z.array(z.unknown()).optional(),
+	/**
+	 * Skip the whole interaction instead of answering it.
+	 */
+	skipped: z.boolean().optional(),
+	/**
+	 * Instruction for the agent when skipping.
+	 */
+	instruction: z.string().optional(),
 });
 
 export const answerAgentRunnerSessionPathSchema = z.object({
@@ -10517,14 +10718,12 @@ export const getIdentityUserPathSiteIdSchema = z.string();
 /**
  * The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.
  */
-export const getIdentityUserPathIdentityIdSchema = z
-	.string()
-	.describe("The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.");
+export const getIdentityUserPathIdentityIdSchema = z.string();
 
 /**
  * The Identity user's UUID.
  */
-export const getIdentityUserPathUserIdSchema = z.string().describe("The Identity user's UUID.");
+export const getIdentityUserPathUserIdSchema = z.string();
 
 export const getIdentityUserStatus200Schema = z.object({
 	id: z.string().optional(),
@@ -10568,9 +10767,7 @@ export const lookupIdentityUserPathSiteIdSchema = z.string();
 /**
  * The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.
  */
-export const lookupIdentityUserPathIdentityIdSchema = z
-	.string()
-	.describe("The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.");
+export const lookupIdentityUserPathIdentityIdSchema = z.string();
 
 export const lookupIdentityUserStatus200Schema = z.object({
 	id: z.string().optional(),
@@ -11058,23 +11255,17 @@ export const transferDnsZonePathZoneIdSchema = z.string();
 /**
  * the account of the dns zone
  */
-export const transferDnsZoneQueryAccountIdSchema = z
-	.string()
-	.describe("the account of the dns zone");
+export const transferDnsZoneQueryAccountIdSchema = z.string();
 
 /**
  * the account you want to transfer the dns zone to
  */
-export const transferDnsZoneQueryTransferAccountIdSchema = z
-	.string()
-	.describe("the account you want to transfer the dns zone to");
+export const transferDnsZoneQueryTransferAccountIdSchema = z.string();
 
 /**
  * the user you want to transfer the dns zone to
  */
-export const transferDnsZoneQueryTransferUserIdSchema = z
-	.string()
-	.describe("the user you want to transfer the dns zone to");
+export const transferDnsZoneQueryTransferUserIdSchema = z.string();
 
 export const transferDnsZoneStatus200Schema = z.object({
 	id: z.string().optional(),
@@ -11745,12 +11936,21 @@ export const getAIGatewayProvidersErrorSchema = getAIGatewayProvidersStatusDefau
 /**
  * The site ID
  */
-export const getAIGatewayTokenPathSiteIdSchema = z.string().describe("The site ID");
+export const getAIGatewayTokenPathSiteIdSchema = z.string();
 
 export const getAIGatewayTokenStatus200Schema = z.object({
-	token: z.string().optional().describe("The AI Gateway authentication token"),
-	url: z.string().optional().describe("AI gateway base url"),
-	expires_at: z.int().optional().describe("Unix timestamp when the token expires"),
+	/**
+	 * The AI Gateway authentication token
+	 */
+	token: z.string().optional(),
+	/**
+	 * AI gateway base url
+	 */
+	url: z.string().optional(),
+	/**
+	 * Unix timestamp when the token expires
+	 */
+	expires_at: z.int().optional(),
 });
 
 export const getAIGatewayTokenStatus404Schema = z.unknown();
@@ -11774,12 +11974,21 @@ export const getAIGatewayTokenPathSchema = z.object({
 /**
  * The account ID
  */
-export const getAccountAIGatewayTokenPathAccountIdSchema = z.string().describe("The account ID");
+export const getAccountAIGatewayTokenPathAccountIdSchema = z.string();
 
 export const getAccountAIGatewayTokenStatus200Schema = z.object({
-	token: z.string().optional().describe("The AI Gateway authentication token"),
-	url: z.string().optional().describe("AI gateway base url"),
-	expires_at: z.int().optional().describe("Unix timestamp when the token expires"),
+	/**
+	 * The AI Gateway authentication token
+	 */
+	token: z.string().optional(),
+	/**
+	 * AI gateway base url
+	 */
+	url: z.string().optional(),
+	/**
+	 * Unix timestamp when the token expires
+	 */
+	expires_at: z.int().optional(),
 });
 
 export const getAccountAIGatewayTokenStatus404Schema = z.unknown();
@@ -11805,20 +12014,22 @@ export const createSiteDatabasePathSiteIdSchema = z.string();
 /**
  * Response containing the database connection string
  */
-export const createSiteDatabaseStatus200Schema = z
-	.object({
-		connection_string: z.string().optional().describe("The connection string for the database"),
-	})
-	.describe("Response containing the database connection string");
+export const createSiteDatabaseStatus200Schema = z.object({
+	/**
+	 * The connection string for the database
+	 */
+	connection_string: z.string().optional(),
+});
 
 /**
  * Response containing the database connection string
  */
-export const createSiteDatabaseStatus201Schema = z
-	.object({
-		connection_string: z.string().optional().describe("The connection string for the database"),
-	})
-	.describe("Response containing the database connection string");
+export const createSiteDatabaseStatus201Schema = z.object({
+	/**
+	 * The connection string for the database
+	 */
+	connection_string: z.string().optional(),
+});
 
 export const createSiteDatabaseStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -11837,15 +12048,12 @@ export const createSiteDatabaseErrorSchema = createSiteDatabaseStatusDefaultSche
  */
 export const createSiteDatabaseBodySchema = z
 	.object({
-		region: z
-			.string()
-			.optional()
-			.describe(
-				"The region where the database should be created. Defaults to the site's functions region if not specified.",
-			),
+		/**
+		 * The region where the database should be created. Defaults to the site's functions region if not specified.
+		 */
+		region: z.string().optional(),
 	})
-	.optional()
-	.describe("Request body for creating a database");
+	.optional();
 
 export const createSiteDatabasePathSchema = z.object({
 	site_id: createSiteDatabasePathSiteIdSchema,
@@ -11858,19 +12066,17 @@ export const getSiteDatabasePathSiteIdSchema = z.string();
  */
 export const getSiteDatabaseQueryRoleSchema = z
 	.enum(["netlifydb_owner", "netlifydb_readonly"])
-	.optional()
-	.describe(
-		"The database role to use for the connection string. Defaults to netlifydb_owner if not specified.",
-	);
+	.optional();
 
 /**
  * Response containing the database connection string
  */
-export const getSiteDatabaseStatus200Schema = z
-	.object({
-		connection_string: z.string().optional().describe("The connection string for the database"),
-	})
-	.describe("Response containing the database connection string");
+export const getSiteDatabaseStatus200Schema = z.object({
+	/**
+	 * The connection string for the database
+	 */
+	connection_string: z.string().optional(),
+});
 
 export const getSiteDatabaseStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -11911,28 +12117,30 @@ export const createSiteDatabaseBranchPathSiteIdSchema = z.string();
 /**
  * Response containing the database branch connection string
  */
-export const createSiteDatabaseBranchStatus200Schema = z
-	.object({
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the database branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response containing the database branch connection string");
+export const createSiteDatabaseBranchStatus200Schema = z.object({
+	/**
+	 * The connection string for the database branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 /**
  * Response containing the database branch connection string
  */
-export const createSiteDatabaseBranchStatus201Schema = z
-	.object({
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the database branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response containing the database branch connection string");
+export const createSiteDatabaseBranchStatus201Schema = z.object({
+	/**
+	 * The connection string for the database branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 export const createSiteDatabaseBranchStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -11949,21 +12157,20 @@ export const createSiteDatabaseBranchErrorSchema = createSiteDatabaseBranchStatu
 /**
  * Request body for creating a database branch
  */
-export const createSiteDatabaseBranchBodySchema = z
-	.object({
-		parent_branch_id: z
-			.string()
-			.optional()
-			.describe(
-				"The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.",
-			),
-		branch_id: z.string().describe("The branch identifier"),
-		metadata: z
-			.looseObject({})
-			.optional()
-			.describe("Arbitrary metadata to associate with the branch"),
-	})
-	.describe("Request body for creating a database branch");
+export const createSiteDatabaseBranchBodySchema = z.object({
+	/**
+	 * The ID of the parent branch to create the new branch from. Defaults to the production branch if not specified.
+	 */
+	parent_branch_id: z.string().optional(),
+	/**
+	 * The branch identifier
+	 */
+	branch_id: z.string(),
+	/**
+	 * Arbitrary metadata to associate with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 export const createSiteDatabaseBranchPathSchema = z.object({
 	site_id: createSiteDatabaseBranchPathSiteIdSchema,
@@ -11974,57 +12181,80 @@ export const listSiteDatabaseBranchesPathSiteIdSchema = z.string();
 /**
  * Response containing a list of database branches
  */
-export const listSiteDatabaseBranchesStatus200Schema = z
-	.object({
-		branches: z
-			.array(
-				z.object({
-					branch_id: z.string().optional().describe("The branch identifier"),
-					name: z.string().optional().describe("The branch name"),
-					connection_string: z.string().optional().describe("The connection string for the branch"),
-					state: z
-						.enum(["init", "creating", "resetting", "ready", "archived"])
-						.optional()
-						.describe("The current state of the branch"),
-					logical_size_bytes: z
-						.int()
-						.optional()
-						.describe("The logical size of the branch in bytes"),
-					created_at: z.string().optional().describe("When the branch was created"),
-					updated_at: z.string().optional().describe("When the branch was last updated"),
-					last_active_at: z.string().optional().describe("When the branch was last active"),
-					compute: z
-						.object({
-							current_state: z
-								.enum(["active", "idle"])
-								.optional()
-								.describe("The current state of the compute endpoint"),
-							autoscaling_limit_min_cu: z
-								.number()
-								.optional()
-								.describe("Minimum compute units for autoscaling"),
-							autoscaling_limit_max_cu: z
-								.number()
-								.optional()
-								.describe("Maximum compute units for autoscaling"),
-							suspend_timeout_seconds: z
-								.int()
-								.optional()
-								.describe("Seconds of inactivity before the compute endpoint is suspended"),
-							last_active: z
-								.string()
-								.optional()
-								.describe("When the compute endpoint was last active"),
-						})
-						.optional()
-						.describe("Compute endpoint status for a branch"),
-					metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-				}),
-			)
-			.optional()
-			.describe("List of database branches"),
-	})
-	.describe("Response containing a list of database branches");
+export const listSiteDatabaseBranchesStatus200Schema = z.object({
+	/**
+	 * List of database branches
+	 */
+	branches: z
+		.array(
+			z.object({
+				/**
+				 * The branch identifier
+				 */
+				branch_id: z.string().optional(),
+				/**
+				 * The branch name
+				 */
+				name: z.string().optional(),
+				/**
+				 * The connection string for the branch
+				 */
+				connection_string: z.string().optional(),
+				/**
+				 * The current state of the branch
+				 */
+				state: z.enum(["init", "creating", "resetting", "ready", "archived"]).optional(),
+				/**
+				 * The logical size of the branch in bytes
+				 */
+				logical_size_bytes: z.int().optional(),
+				/**
+				 * When the branch was created
+				 */
+				created_at: z.string().optional(),
+				/**
+				 * When the branch was last updated
+				 */
+				updated_at: z.string().optional(),
+				/**
+				 * When the branch was last active
+				 */
+				last_active_at: z.string().optional(),
+				/**
+				 * Compute endpoint status for a branch
+				 */
+				compute: z
+					.object({
+						/**
+						 * The current state of the compute endpoint
+						 */
+						current_state: z.enum(["active", "idle"]).optional(),
+						/**
+						 * Minimum compute units for autoscaling
+						 */
+						autoscaling_limit_min_cu: z.number().optional(),
+						/**
+						 * Maximum compute units for autoscaling
+						 */
+						autoscaling_limit_max_cu: z.number().optional(),
+						/**
+						 * Seconds of inactivity before the compute endpoint is suspended
+						 */
+						suspend_timeout_seconds: z.int().optional(),
+						/**
+						 * When the compute endpoint was last active
+						 */
+						last_active: z.string().optional(),
+					})
+					.optional(),
+				/**
+				 * Metadata associated with the branch
+				 */
+				metadata: z.looseObject({}).optional(),
+			}),
+		)
+		.optional(),
+});
 
 export const listSiteDatabaseBranchesStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -12044,30 +12274,28 @@ export const getSiteDatabaseBranchPathSiteIdSchema = z.string();
 /**
  * The branch ID
  */
-export const getSiteDatabaseBranchPathBranchIdSchema = z.string().describe("The branch ID");
+export const getSiteDatabaseBranchPathBranchIdSchema = z.string();
 
 /**
  * The database role to use for the connection string. Defaults to netlifydb_owner if not specified.
  */
 export const getSiteDatabaseBranchQueryRoleSchema = z
 	.enum(["netlifydb_owner", "netlifydb_readonly"])
-	.optional()
-	.describe(
-		"The database role to use for the connection string. Defaults to netlifydb_owner if not specified.",
-	);
+	.optional();
 
 /**
  * Response containing the database branch connection string
  */
-export const getSiteDatabaseBranchStatus200Schema = z
-	.object({
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the database branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response containing the database branch connection string");
+export const getSiteDatabaseBranchStatus200Schema = z.object({
+	/**
+	 * The connection string for the database branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 export const getSiteDatabaseBranchStatus404Schema = z.unknown();
 
@@ -12097,7 +12325,7 @@ export const deleteSiteDatabaseBranchPathSiteIdSchema = z.string();
 /**
  * The branch ID
  */
-export const deleteSiteDatabaseBranchPathBranchIdSchema = z.string().describe("The branch ID");
+export const deleteSiteDatabaseBranchPathBranchIdSchema = z.string();
 
 export const deleteSiteDatabaseBranchStatus204Schema = z.void();
 
@@ -12120,46 +12348,37 @@ export const resetSiteDatabaseBranchPathSiteIdSchema = z.string();
 /**
  * The branch ID to reset
  */
-export const resetSiteDatabaseBranchPathBranchIdSchema = z
-	.string()
-	.describe("The branch ID to reset");
+export const resetSiteDatabaseBranchPathBranchIdSchema = z.string();
 
 /**
  * If true, resets the branch even when it is already in sync with the source.
  */
-export const resetSiteDatabaseBranchQueryForceSchema = z
-	.boolean()
-	.optional()
-	.describe("If true, resets the branch even when it is already in sync with the source.");
+export const resetSiteDatabaseBranchQueryForceSchema = z.boolean().optional();
 
 /**
  * The database role to use for the returned connection string. Defaults to netlifydb_owner if not specified.
  */
 export const resetSiteDatabaseBranchQueryRoleSchema = z
 	.enum(["netlifydb_owner", "netlifydb_readonly"])
-	.optional()
-	.describe(
-		"The database role to use for the returned connection string. Defaults to netlifydb_owner if not specified.",
-	);
+	.optional();
 
 /**
  * Response for a database branch reset
  */
-export const resetSiteDatabaseBranchStatus200Schema = z
-	.object({
-		reset: z
-			.boolean()
-			.optional()
-			.describe(
-				"Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.",
-			),
-		connection_string: z
-			.string()
-			.optional()
-			.describe("The connection string for the reset (or unchanged) branch"),
-		metadata: z.looseObject({}).optional().describe("Metadata associated with the branch"),
-	})
-	.describe("Response for a database branch reset");
+export const resetSiteDatabaseBranchStatus200Schema = z.object({
+	/**
+	 * Whether the branch was actually re-forked. False when the target was already in sync with the source and `force=true` was not set.
+	 */
+	reset: z.boolean().optional(),
+	/**
+	 * The connection string for the reset (or unchanged) branch
+	 */
+	connection_string: z.string().optional(),
+	/**
+	 * Metadata associated with the branch
+	 */
+	metadata: z.looseObject({}).optional(),
+});
 
 export const resetSiteDatabaseBranchStatus400Schema = z.unknown();
 
@@ -12183,15 +12402,12 @@ export const resetSiteDatabaseBranchErrorSchema = z.union([
  */
 export const resetSiteDatabaseBranchBodySchema = z
 	.object({
-		source_branch_id: z
-			.string()
-			.optional()
-			.describe(
-				'The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.',
-			),
+		/**
+		 * The ID of the branch to re-fork the target branch from. Defaults to "production" if not specified.
+		 */
+		source_branch_id: z.string().optional(),
 	})
-	.optional()
-	.describe("Request body for resetting a database branch");
+	.optional();
 
 export const resetSiteDatabaseBranchPathSchema = z.object({
 	site_id: resetSiteDatabaseBranchPathSiteIdSchema,
@@ -12208,20 +12424,25 @@ export const setSiteDatabaseBranchComputeSettingsPathSiteIdSchema = z.string();
 /**
  * The branch ID
  */
-export const setSiteDatabaseBranchComputeSettingsPathBranchIdSchema = z
-	.string()
-	.describe("The branch ID");
+export const setSiteDatabaseBranchComputeSettingsPathBranchIdSchema = z.string();
 
 /**
  * Compute settings for a database or branch
  */
-export const setSiteDatabaseBranchComputeSettingsStatus200Schema = z
-	.object({
-		min_cu: z.number().optional().describe("Minimum compute units"),
-		max_cu: z.number().optional().describe("Maximum compute units"),
-		sleep_timeout_seconds: z.int().optional().describe("Seconds of inactivity before suspension"),
-	})
-	.describe("Compute settings for a database or branch");
+export const setSiteDatabaseBranchComputeSettingsStatus200Schema = z.object({
+	/**
+	 * Minimum compute units
+	 */
+	min_cu: z.number().optional(),
+	/**
+	 * Maximum compute units
+	 */
+	max_cu: z.number().optional(),
+	/**
+	 * Seconds of inactivity before suspension
+	 */
+	sleep_timeout_seconds: z.int().optional(),
+});
 
 export const setSiteDatabaseBranchComputeSettingsStatus403Schema = z.unknown();
 
@@ -12241,33 +12462,20 @@ export const setSiteDatabaseBranchComputeSettingsErrorSchema = z.union([
 /**
  * Request body for setting compute settings. All fields are optional; only provided fields are updated.
  */
-export const setSiteDatabaseBranchComputeSettingsBodySchema = z
-	.object({
-		min_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe("Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu."),
-		max_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe(
-				"Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.",
-			),
-		sleep_timeout_seconds: z
-			.int()
-			.min(-1)
-			.nullish()
-			.describe(
-				"Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.",
-			),
-	})
-	.describe(
-		"Request body for setting compute settings. All fields are optional; only provided fields are updated.",
-	);
+export const setSiteDatabaseBranchComputeSettingsBodySchema = z.object({
+	/**
+	 * Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu.
+	 */
+	min_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.
+	 */
+	max_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.
+	 */
+	sleep_timeout_seconds: z.int().min(-1).nullish(),
+});
 
 export const setSiteDatabaseBranchComputeSettingsPathSchema = z.object({
 	site_id: setSiteDatabaseBranchComputeSettingsPathSiteIdSchema,
@@ -12279,13 +12487,20 @@ export const setSiteDatabaseComputeSettingsPathSiteIdSchema = z.string();
 /**
  * Compute settings for a database or branch
  */
-export const setSiteDatabaseComputeSettingsStatus200Schema = z
-	.object({
-		min_cu: z.number().optional().describe("Minimum compute units"),
-		max_cu: z.number().optional().describe("Maximum compute units"),
-		sleep_timeout_seconds: z.int().optional().describe("Seconds of inactivity before suspension"),
-	})
-	.describe("Compute settings for a database or branch");
+export const setSiteDatabaseComputeSettingsStatus200Schema = z.object({
+	/**
+	 * Minimum compute units
+	 */
+	min_cu: z.number().optional(),
+	/**
+	 * Maximum compute units
+	 */
+	max_cu: z.number().optional(),
+	/**
+	 * Seconds of inactivity before suspension
+	 */
+	sleep_timeout_seconds: z.int().optional(),
+});
 
 export const setSiteDatabaseComputeSettingsStatus403Schema = z.unknown();
 
@@ -12305,33 +12520,20 @@ export const setSiteDatabaseComputeSettingsErrorSchema = z.union([
 /**
  * Request body for setting compute settings. All fields are optional; only provided fields are updated.
  */
-export const setSiteDatabaseComputeSettingsBodySchema = z
-	.object({
-		min_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe("Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu."),
-		max_cu: z
-			.number()
-			.min(0.25)
-			.max(16)
-			.nullish()
-			.describe(
-				"Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.",
-			),
-		sleep_timeout_seconds: z
-			.int()
-			.min(-1)
-			.nullish()
-			.describe(
-				"Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.",
-			),
-	})
-	.describe(
-		"Request body for setting compute settings. All fields are optional; only provided fields are updated.",
-	);
+export const setSiteDatabaseComputeSettingsBodySchema = z.object({
+	/**
+	 * Minimum compute units (0.25 to 16.0). Must be less than or equal to max_cu.
+	 */
+	min_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Maximum compute units (0.25 to 16.0). Must be greater than or equal to min_cu. max_cu - min_cu must not exceed 8.0.
+	 */
+	max_cu: z.number().min(0.25).max(16).nullish(),
+	/**
+	 * Seconds of inactivity before the compute endpoint is suspended. Use -1 for always on, or a non-negative value.
+	 */
+	sleep_timeout_seconds: z.int().min(-1).nullish(),
+});
 
 export const setSiteDatabaseComputeSettingsPathSchema = z.object({
 	site_id: setSiteDatabaseComputeSettingsPathSiteIdSchema,
@@ -12342,13 +12544,20 @@ export const getSiteDatabaseComputeSettingsPathSiteIdSchema = z.string();
 /**
  * Compute settings for a database or branch
  */
-export const getSiteDatabaseComputeSettingsStatus200Schema = z
-	.object({
-		min_cu: z.number().optional().describe("Minimum compute units"),
-		max_cu: z.number().optional().describe("Maximum compute units"),
-		sleep_timeout_seconds: z.int().optional().describe("Seconds of inactivity before suspension"),
-	})
-	.describe("Compute settings for a database or branch");
+export const getSiteDatabaseComputeSettingsStatus200Schema = z.object({
+	/**
+	 * Minimum compute units
+	 */
+	min_cu: z.number().optional(),
+	/**
+	 * Maximum compute units
+	 */
+	max_cu: z.number().optional(),
+	/**
+	 * Seconds of inactivity before suspension
+	 */
+	sleep_timeout_seconds: z.int().optional(),
+});
 
 export const getSiteDatabaseComputeSettingsStatus403Schema = z.unknown();
 
@@ -12397,35 +12606,38 @@ export const listSiteDatabaseMigrationsPathSiteIdSchema = z.string();
 /**
  * The branch ID to list migrations for. Defaults to "production" if not specified.
  */
-export const listSiteDatabaseMigrationsQueryBranchSchema = z
-	.string()
-	.optional()
-	.describe('The branch ID to list migrations for. Defaults to "production" if not specified.');
+export const listSiteDatabaseMigrationsQueryBranchSchema = z.string().optional();
 
 /**
  * Response containing the list of migrations for a branch
  */
-export const listSiteDatabaseMigrationsStatus200Schema = z
-	.object({
-		migrations: z
-			.array(
-				z.object({
-					version: z.int().optional().describe("The migration version number"),
-					name: z.string().optional().describe("The migration name"),
-					path: z
-						.string()
-						.optional()
-						.describe("The path to the migration file in the deploy bundle"),
-					applied: z
-						.boolean()
-						.optional()
-						.describe("Whether this migration has been applied to the branch"),
-				}),
-			)
-			.optional()
-			.describe("List of migrations"),
-	})
-	.describe("Response containing the list of migrations for a branch");
+export const listSiteDatabaseMigrationsStatus200Schema = z.object({
+	/**
+	 * List of migrations
+	 */
+	migrations: z
+		.array(
+			z.object({
+				/**
+				 * The migration version number
+				 */
+				version: z.int().optional(),
+				/**
+				 * The migration name
+				 */
+				name: z.string().optional(),
+				/**
+				 * The path to the migration file in the deploy bundle
+				 */
+				path: z.string().optional(),
+				/**
+				 * Whether this migration has been applied to the branch
+				 */
+				applied: z.boolean().optional(),
+			}),
+		)
+		.optional(),
+});
 
 export const listSiteDatabaseMigrationsStatus404Schema = z.unknown();
 
@@ -12457,29 +12669,34 @@ export const getSiteDatabaseMigrationPathSiteIdSchema = z.string();
 /**
  * The migration name
  */
-export const getSiteDatabaseMigrationPathNameSchema = z.string().describe("The migration name");
+export const getSiteDatabaseMigrationPathNameSchema = z.string();
 
 /**
  * The branch ID to look up the migration on. Defaults to the currently published deploy's branch.
  */
-export const getSiteDatabaseMigrationQueryBranchSchema = z
-	.string()
-	.optional()
-	.describe(
-		"The branch ID to look up the migration on. Defaults to the currently published deploy's branch.",
-	);
+export const getSiteDatabaseMigrationQueryBranchSchema = z.string().optional();
 
 /**
  * A migration with its file contents
  */
-export const getSiteDatabaseMigrationStatus200Schema = z
-	.object({
-		version: z.int().optional().describe("The migration version number"),
-		name: z.string().optional().describe("The migration name"),
-		path: z.string().optional().describe("The path to the migration file in the deploy bundle"),
-		content: z.string().optional().describe("The raw contents of the migration file"),
-	})
-	.describe("A migration with its file contents");
+export const getSiteDatabaseMigrationStatus200Schema = z.object({
+	/**
+	 * The migration version number
+	 */
+	version: z.int().optional(),
+	/**
+	 * The migration name
+	 */
+	name: z.string().optional(),
+	/**
+	 * The path to the migration file in the deploy bundle
+	 */
+	path: z.string().optional(),
+	/**
+	 * The raw contents of the migration file
+	 */
+	content: z.string().optional(),
+});
 
 export const getSiteDatabaseMigrationStatus404Schema = z.unknown();
 
@@ -12512,9 +12729,7 @@ export const runSiteDatabaseMigrationsPathSiteIdSchema = z.string();
 /**
  * The deploy ID to run migrations for
  */
-export const runSiteDatabaseMigrationsPathDeployIdSchema = z
-	.string()
-	.describe("The deploy ID to run migrations for");
+export const runSiteDatabaseMigrationsPathDeployIdSchema = z.string();
 
 export const runSiteDatabaseMigrationsStatus200Schema = z.unknown();
 
@@ -12540,13 +12755,12 @@ export const runSiteDatabaseMigrationsErrorSchema = z.union([
  */
 export const runSiteDatabaseMigrationsBodySchema = z
 	.object({
-		dry_run: z
-			.boolean()
-			.optional()
-			.describe("If true, validates migrations without applying them."),
+		/**
+		 * If true, validates migrations without applying them.
+		 */
+		dry_run: z.boolean().optional(),
 	})
-	.optional()
-	.describe("Request body for running database migrations");
+	.optional();
 
 export const runSiteDatabaseMigrationsPathSchema = z.object({
 	site_id: runSiteDatabaseMigrationsPathSiteIdSchema,
@@ -12558,26 +12772,47 @@ export const createSiteDatabaseSnapshotPathSiteIdSchema = z.string();
 /**
  * A point-in-time snapshot of a database branch
  */
-export const createSiteDatabaseSnapshotStatus201Schema = z
-	.object({
-		id: z.string().optional().describe("The unique identifier of the snapshot"),
-		source_branch_id: z.string().optional().describe("The ID of the branch that was snapshotted"),
-		manual: z.boolean().optional().describe("Whether this snapshot was manually created"),
-		created_at: z.string().optional().describe("When the snapshot was created"),
-		expires_at: z.string().optional().describe("When the snapshot expires"),
-		timestamp: z.string().optional().describe("The point-in-time timestamp of the snapshot"),
-		metadata: z
-			.object({
-				deploy: z
-					.looseObject({})
-					.optional()
-					.describe("Deploy information associated with the snapshot"),
-				source: z.string().optional().describe("The source that created the snapshot"),
-			})
-			.optional()
-			.describe("Metadata associated with a snapshot"),
-	})
-	.describe("A point-in-time snapshot of a database branch");
+export const createSiteDatabaseSnapshotStatus201Schema = z.object({
+	/**
+	 * The unique identifier of the snapshot
+	 */
+	id: z.string().optional(),
+	/**
+	 * The ID of the branch that was snapshotted
+	 */
+	source_branch_id: z.string().optional(),
+	/**
+	 * Whether this snapshot was manually created
+	 */
+	manual: z.boolean().optional(),
+	/**
+	 * When the snapshot was created
+	 */
+	created_at: z.string().optional(),
+	/**
+	 * When the snapshot expires
+	 */
+	expires_at: z.string().optional(),
+	/**
+	 * The point-in-time timestamp of the snapshot
+	 */
+	timestamp: z.string().optional(),
+	/**
+	 * Metadata associated with a snapshot
+	 */
+	metadata: z
+		.object({
+			/**
+			 * Deploy information associated with the snapshot
+			 */
+			deploy: z.looseObject({}).optional(),
+			/**
+			 * The source that created the snapshot
+			 */
+			source: z.string().optional(),
+		})
+		.optional(),
+});
 
 export const createSiteDatabaseSnapshotStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -12593,24 +12828,31 @@ export const createSiteDatabaseSnapshotErrorSchema = createSiteDatabaseSnapshotS
  */
 export const createSiteDatabaseSnapshotBodySchema = z
 	.object({
-		branch_id: z
-			.string()
-			.optional()
-			.describe('The ID of the branch to snapshot. Defaults to "production" if not specified.'),
-		name: z.string().optional().describe("A name for the snapshot"),
+		/**
+		 * The ID of the branch to snapshot. Defaults to "production" if not specified.
+		 */
+		branch_id: z.string().optional(),
+		/**
+		 * A name for the snapshot
+		 */
+		name: z.string().optional(),
+		/**
+		 * Metadata associated with a snapshot
+		 */
 		metadata: z
 			.object({
-				deploy: z
-					.looseObject({})
-					.optional()
-					.describe("Deploy information associated with the snapshot"),
-				source: z.string().optional().describe("The source that created the snapshot"),
+				/**
+				 * Deploy information associated with the snapshot
+				 */
+				deploy: z.looseObject({}).optional(),
+				/**
+				 * The source that created the snapshot
+				 */
+				source: z.string().optional(),
 			})
-			.optional()
-			.describe("Metadata associated with a snapshot"),
+			.optional(),
 	})
-	.optional()
-	.describe("Request body for creating a database snapshot");
+	.optional();
 
 export const createSiteDatabaseSnapshotPathSchema = z.object({
 	site_id: createSiteDatabaseSnapshotPathSiteIdSchema,
@@ -12621,36 +12863,56 @@ export const listSiteDatabaseSnapshotsPathSiteIdSchema = z.string();
 /**
  * Response containing a list of database snapshots
  */
-export const listSiteDatabaseSnapshotsStatus200Schema = z
-	.object({
-		snapshots: z
-			.array(
-				z.object({
-					id: z.string().optional().describe("The unique identifier of the snapshot"),
-					source_branch_id: z
-						.string()
-						.optional()
-						.describe("The ID of the branch that was snapshotted"),
-					manual: z.boolean().optional().describe("Whether this snapshot was manually created"),
-					created_at: z.string().optional().describe("When the snapshot was created"),
-					expires_at: z.string().optional().describe("When the snapshot expires"),
-					timestamp: z.string().optional().describe("The point-in-time timestamp of the snapshot"),
-					metadata: z
-						.object({
-							deploy: z
-								.looseObject({})
-								.optional()
-								.describe("Deploy information associated with the snapshot"),
-							source: z.string().optional().describe("The source that created the snapshot"),
-						})
-						.optional()
-						.describe("Metadata associated with a snapshot"),
-				}),
-			)
-			.optional()
-			.describe("List of database snapshots"),
-	})
-	.describe("Response containing a list of database snapshots");
+export const listSiteDatabaseSnapshotsStatus200Schema = z.object({
+	/**
+	 * List of database snapshots
+	 */
+	snapshots: z
+		.array(
+			z.object({
+				/**
+				 * The unique identifier of the snapshot
+				 */
+				id: z.string().optional(),
+				/**
+				 * The ID of the branch that was snapshotted
+				 */
+				source_branch_id: z.string().optional(),
+				/**
+				 * Whether this snapshot was manually created
+				 */
+				manual: z.boolean().optional(),
+				/**
+				 * When the snapshot was created
+				 */
+				created_at: z.string().optional(),
+				/**
+				 * When the snapshot expires
+				 */
+				expires_at: z.string().optional(),
+				/**
+				 * The point-in-time timestamp of the snapshot
+				 */
+				timestamp: z.string().optional(),
+				/**
+				 * Metadata associated with a snapshot
+				 */
+				metadata: z
+					.object({
+						/**
+						 * Deploy information associated with the snapshot
+						 */
+						deploy: z.looseObject({}).optional(),
+						/**
+						 * The source that created the snapshot
+						 */
+						source: z.string().optional(),
+					})
+					.optional(),
+			}),
+		)
+		.optional(),
+});
 
 export const listSiteDatabaseSnapshotsStatusDefaultSchema = z.object({
 	code: z.int().optional(),
@@ -12670,9 +12932,7 @@ export const deleteSiteDatabaseSnapshotPathSiteIdSchema = z.string();
 /**
  * The snapshot ID
  */
-export const deleteSiteDatabaseSnapshotPathSnapshotIdSchema = z
-	.string()
-	.describe("The snapshot ID");
+export const deleteSiteDatabaseSnapshotPathSnapshotIdSchema = z.string();
 
 export const deleteSiteDatabaseSnapshotStatus204Schema = z.void();
 
@@ -12695,9 +12955,7 @@ export const restoreSiteDatabaseSnapshotPathSiteIdSchema = z.string();
 /**
  * The snapshot ID to restore
  */
-export const restoreSiteDatabaseSnapshotPathSnapshotIdSchema = z
-	.string()
-	.describe("The snapshot ID to restore");
+export const restoreSiteDatabaseSnapshotPathSnapshotIdSchema = z.string();
 
 export const restoreSiteDatabaseSnapshotStatus200Schema = z.unknown();
 
@@ -12716,15 +12974,12 @@ export const restoreSiteDatabaseSnapshotErrorSchema =
  */
 export const restoreSiteDatabaseSnapshotBodySchema = z
 	.object({
-		branch_id: z
-			.string()
-			.optional()
-			.describe(
-				'The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.',
-			),
+		/**
+		 * The ID of the branch to restore the snapshot to. Defaults to "production" if not specified.
+		 */
+		branch_id: z.string().optional(),
 	})
-	.optional()
-	.describe("Request body for restoring a database snapshot");
+	.optional();
 
 export const restoreSiteDatabaseSnapshotPathSchema = z.object({
 	site_id: restoreSiteDatabaseSnapshotPathSiteIdSchema,
