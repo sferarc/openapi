@@ -2069,7 +2069,7 @@ export type ConnectConnectorCreateData =
 						 */
 						enabled: boolean;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 				  }
@@ -2095,7 +2095,7 @@ export type ConnectConnectorCreateData =
 						 */
 						enabled: boolean;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 				  }
@@ -2142,7 +2142,7 @@ export type ConnectConnectorCreateData =
 						 */
 						enabled?: boolean | undefined;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 						/**
@@ -2201,7 +2201,7 @@ export type ConnectConnectorCreateData =
 	  }
 	| {
 			/**
-			 * @description Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store no connector-level values; each user supplies their own key during authorization.
+			 * @description Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization.
 			 */
 			subjectType?: ConnectConnectorCreateDataSubjectTypeEnumKey | undefined;
 			/**
@@ -2513,7 +2513,7 @@ export type ConnectConnectorCreateData =
 						/**
 						 * @description Slash command including its leading slash.
 						 * @maxLength 32
-						 * @pattern ^\\[/]
+						 * @pattern ^[/]
 						 */
 						command: string;
 						/**
@@ -2774,7 +2774,7 @@ export type ConnectCreateConnectorRequest = (
 		  }
 		| undefined;
 	/**
-	 * @description Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method serves. Optional.
+	 * @description Which of the service's targets this connector is for. Requires "connectionMethod" and must be one that method serves. Optional.
 	 * @maxLength 64
 	 */
 	target?: string | undefined;
@@ -3221,7 +3221,7 @@ export type ConnectConnectorUpdateData =
 						 */
 						enabled: boolean;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 				  }
@@ -3247,7 +3247,7 @@ export type ConnectConnectorUpdateData =
 						 */
 						enabled: boolean;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 				  }
@@ -3294,7 +3294,7 @@ export type ConnectConnectorUpdateData =
 						 */
 						enabled?: boolean | undefined;
 						/**
-						 * @description Default scopes to request when token params specify scopes: [\"*\"].
+						 * @description Default scopes to request when token params specify scopes: ["*"].
 						 */
 						scopes?: string[] | undefined;
 						/**
@@ -3662,7 +3662,7 @@ export type ConnectConnectorUpdateData =
 						/**
 						 * @description Slash command including its leading slash.
 						 * @maxLength 32
-						 * @pattern ^\\[/]
+						 * @pattern ^[/]
 						 */
 						command: string;
 						/**
@@ -6638,6 +6638,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
 	"read-write:ai-gateway-virtual-model-configs": "read-write:ai-gateway-virtual-model-configs",
@@ -6750,6 +6751,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
 	"read-write:ai-gateway-virtual-model-configs": "read-write:ai-gateway-virtual-model-configs",
@@ -6861,6 +6863,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
 	"read-write:ai-gateway-virtual-model-configs": "read-write:ai-gateway-virtual-model-configs",
@@ -6959,6 +6962,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
 	"read-write:ai-gateway-virtual-model-configs": "read-write:ai-gateway-virtual-model-configs",
@@ -7057,6 +7061,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
 	"read-write:ai-gateway-virtual-model-configs": "read-write:ai-gateway-virtual-model-configs",
@@ -16434,11 +16439,13 @@ export type UserEvent = {
 							enabled: false | true;
 							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
+							autofix?: (false | true) | undefined;
 						};
 						previous: {
 							enabled: false | true;
 							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
+							autofix?: (false | true) | undefined;
 						};
 				  }
 				| {
@@ -27425,15 +27432,15 @@ export type UpsertAiGatewayBudgetBody =
 	| {
 			scopeType: UpsertAiGatewayBudgetRequestScopeTypeEnumKey;
 			/**
-			 * @description Required when scopeType is \"project\".
+			 * @description Required when scopeType is "project".
 			 */
 			projectId?: string | undefined;
 			/**
-			 * @description Required when scopeType is \"user\".
+			 * @description Required when scopeType is "user".
 			 */
 			userId?: string | undefined;
 			/**
-			 * @description Required when scopeType is \"app\". The id of a Vercel App (`cl_…`).
+			 * @description Required when scopeType is "app". The id of a Vercel App (`cl_…`).
 			 */
 			appId?: string | undefined;
 			/**
@@ -27500,15 +27507,15 @@ export type ArchiveAiGatewayBudgetQuery = {
 	 */
 	scopeType: ArchiveAiGatewayBudgetScopeTypeEnumKey;
 	/**
-	 * @description Required when scopeType is \"project\".
+	 * @description Required when scopeType is "project".
 	 */
 	projectId?: string | undefined;
 	/**
-	 * @description Required when scopeType is \"user\".
+	 * @description Required when scopeType is "user".
 	 */
 	userId?: string | undefined;
 	/**
-	 * @description Required when scopeType is \"app\". The id of a Vercel App (`cl_…`).
+	 * @description Required when scopeType is "app". The id of a Vercel App (`cl_…`).
 	 */
 	appId?: string | undefined;
 	/**
@@ -28584,9 +28591,6 @@ export type BuyCreditsStatus200 =
 			checkoutSessionUrl: string;
 	  }
 	| {
-			/**
-			 * @description The created purchase intent
-			 */
 			purchaseIntent: {
 				configuration:
 					| {
@@ -33078,7 +33082,6 @@ export type UpdateDeploymentCheckRunBody =
 	| {
 			externalId?: string | undefined;
 			/**
-			 * @description
 			 * Format: `uri`
 			 */
 			externalUrl?: string | undefined;
@@ -36745,7 +36748,7 @@ export type PutProjectDaemonInstancesStatus409 = unknown;
 export type PutProjectDaemonInstancesStatus410 = unknown;
 
 /**
- * @description Instance count overrides for the given regions, for example { \"iad1\": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides.
+ * @description Instance count overrides for the given regions, for example { "iad1": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides.
  */
 export type PutProjectDaemonInstancesBody =
 	| {
@@ -37608,7 +37611,6 @@ export type UpdateIntegrationDeploymentActionBody =
 			status?: UpdateIntegrationDeploymentActionRequestStatusEnumKey | undefined;
 			statusText?: string | undefined;
 			/**
-			 * @description
 			 * Format: `uri`
 			 */
 			statusUrl?: string | undefined;
@@ -39670,6 +39672,7 @@ export type GetDeploymentStatus200 =
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -40201,6 +40204,10 @@ export type GetDeploymentStatus200 =
 																  }
 																| undefined;
 															/**
+															 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+															 */
+															perimeter?: string | undefined;
+															/**
 															 * @description Instance counts by region.
 															 */
 															replicas?:
@@ -40305,6 +40312,12 @@ export type GetDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 																functionFailoverRegions?: string[] | undefined;
@@ -40384,6 +40397,12 @@ export type GetDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 															};
@@ -40431,7 +40450,7 @@ export type GetDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -40601,6 +40620,10 @@ export type GetDeploymentStatus200 =
 																  }
 																| undefined;
 															/**
+															 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+															 */
+															perimeter?: string | undefined;
+															/**
 															 * @description Instance counts by region.
 															 */
 															replicas?:
@@ -40705,6 +40728,12 @@ export type GetDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 																functionFailoverRegions?: string[] | undefined;
@@ -40784,6 +40813,12 @@ export type GetDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 															};
@@ -40831,7 +40866,7 @@ export type GetDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -40948,6 +40983,12 @@ export type GetDeploymentStatus200 =
 																	 */
 																	type: "schedule/v1beta";
 															  }
+															| {
+																	/**
+																	 * @description Event type - must be "queue/v1" (REQUIRED)
+																	 */
+																	type: "queue/v1";
+															  }
 													  )[]
 													| undefined;
 												functionFailoverRegions?: string[] | undefined;
@@ -41026,6 +41067,12 @@ export type GetDeploymentStatus200 =
 																	 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 																	 */
 																	type: "schedule/v1beta";
+															  }
+															| {
+																	/**
+																	 * @description Event type - must be "queue/v1" (REQUIRED)
+																	 */
+																	type: "queue/v1";
 															  }
 													  )[]
 													| undefined;
@@ -42136,6 +42183,7 @@ export type GetDeploymentStatus200 =
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -42250,6 +42298,8 @@ export type GetDeploymentStatus410 = unknown;
 
 export type GetDeploymentStatus429 = unknown;
 
+export type GetDeploymentStatus502 = unknown;
+
 export type GetDeploymentOptions = {
 	body?: never | undefined;
 	path: GetDeploymentPath;
@@ -42265,6 +42315,7 @@ export type GetDeploymentResponses = {
 	"404": GetDeploymentStatus404;
 	"410": GetDeploymentStatus410;
 	"429": GetDeploymentStatus429;
+	"502": GetDeploymentStatus502;
 };
 
 /**
@@ -44132,6 +44183,7 @@ export type CreateDeploymentStatus200 =
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -44663,6 +44715,10 @@ export type CreateDeploymentStatus200 =
 																  }
 																| undefined;
 															/**
+															 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+															 */
+															perimeter?: string | undefined;
+															/**
 															 * @description Instance counts by region.
 															 */
 															replicas?:
@@ -44767,6 +44823,12 @@ export type CreateDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 																functionFailoverRegions?: string[] | undefined;
@@ -44846,6 +44908,12 @@ export type CreateDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 															};
@@ -44893,7 +44961,7 @@ export type CreateDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -45063,6 +45131,10 @@ export type CreateDeploymentStatus200 =
 																  }
 																| undefined;
 															/**
+															 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+															 */
+															perimeter?: string | undefined;
+															/**
 															 * @description Instance counts by region.
 															 */
 															replicas?:
@@ -45167,6 +45239,12 @@ export type CreateDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 																functionFailoverRegions?: string[] | undefined;
@@ -45246,6 +45324,12 @@ export type CreateDeploymentStatus200 =
 																					 */
 																					type: "schedule/v1beta";
 																			  }
+																			| {
+																					/**
+																					 * @description Event type - must be "queue/v1" (REQUIRED)
+																					 */
+																					type: "queue/v1";
+																			  }
 																	  )[]
 																	| undefined;
 															};
@@ -45293,7 +45377,7 @@ export type CreateDeploymentStatus200 =
 													  }
 													| undefined;
 												/**
-												 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+												 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 												 */
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
@@ -45410,6 +45494,12 @@ export type CreateDeploymentStatus200 =
 																	 */
 																	type: "schedule/v1beta";
 															  }
+															| {
+																	/**
+																	 * @description Event type - must be "queue/v1" (REQUIRED)
+																	 */
+																	type: "queue/v1";
+															  }
 													  )[]
 													| undefined;
 												functionFailoverRegions?: string[] | undefined;
@@ -45488,6 +45578,12 @@ export type CreateDeploymentStatus200 =
 																	 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 																	 */
 																	type: "schedule/v1beta";
+															  }
+															| {
+																	/**
+																	 * @description Event type - must be "queue/v1" (REQUIRED)
+																	 */
+																	type: "queue/v1";
 															  }
 													  )[]
 													| undefined;
@@ -46114,6 +46210,8 @@ export type CreateDeploymentStatus429 = unknown;
 
 export type CreateDeploymentStatus500 = unknown;
 
+export type CreateDeploymentStatus502 = unknown;
+
 export type CreateDeploymentStatus503 = unknown;
 
 export const createDeploymentRequestFilesEncodingEnum = {
@@ -46653,6 +46751,7 @@ export type CreateDeploymentResponses = {
 	"426": CreateDeploymentStatus426;
 	"429": CreateDeploymentStatus429;
 	"500": CreateDeploymentStatus500;
+	"502": CreateDeploymentStatus502;
 	"503": CreateDeploymentStatus503;
 };
 
@@ -48413,6 +48512,7 @@ export type CancelDeploymentStatus200 = {
 				plan?: string | undefined;
 				project: string;
 				project_id: string;
+				project_tier?: string | undefined;
 				scope: string;
 				sub: string;
 		  }
@@ -48944,6 +49044,10 @@ export type CancelDeploymentStatus200 = {
 														  }
 														| undefined;
 													/**
+													 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+													 */
+													perimeter?: string | undefined;
+													/**
 													 * @description Instance counts by region.
 													 */
 													replicas?:
@@ -49048,6 +49152,12 @@ export type CancelDeploymentStatus200 = {
 																			 */
 																			type: "schedule/v1beta";
 																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "queue/v1" (REQUIRED)
+																			 */
+																			type: "queue/v1";
+																	  }
 															  )[]
 															| undefined;
 														functionFailoverRegions?: string[] | undefined;
@@ -49127,6 +49237,12 @@ export type CancelDeploymentStatus200 = {
 																			 */
 																			type: "schedule/v1beta";
 																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "queue/v1" (REQUIRED)
+																			 */
+																			type: "queue/v1";
+																	  }
 															  )[]
 															| undefined;
 													};
@@ -49174,7 +49290,7 @@ export type CancelDeploymentStatus200 = {
 											  }
 											| undefined;
 										/**
-										 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 										 */
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
@@ -49344,6 +49460,10 @@ export type CancelDeploymentStatus200 = {
 														  }
 														| undefined;
 													/**
+													 * @description ID of the perimeter (`pmtr_...`) the daemon runs inside.
+													 */
+													perimeter?: string | undefined;
+													/**
 													 * @description Instance counts by region.
 													 */
 													replicas?:
@@ -49448,6 +49568,12 @@ export type CancelDeploymentStatus200 = {
 																			 */
 																			type: "schedule/v1beta";
 																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "queue/v1" (REQUIRED)
+																			 */
+																			type: "queue/v1";
+																	  }
 															  )[]
 															| undefined;
 														functionFailoverRegions?: string[] | undefined;
@@ -49527,6 +49653,12 @@ export type CancelDeploymentStatus200 = {
 																			 */
 																			type: "schedule/v1beta";
 																	  }
+																	| {
+																			/**
+																			 * @description Event type - must be "queue/v1" (REQUIRED)
+																			 */
+																			type: "queue/v1";
+																	  }
 															  )[]
 															| undefined;
 													};
@@ -49574,7 +49706,7 @@ export type CancelDeploymentStatus200 = {
 											  }
 											| undefined;
 										/**
-										 * @description When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+										 * @description When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
 										 */
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
@@ -49691,6 +49823,12 @@ export type CancelDeploymentStatus200 = {
 															 */
 															type: "schedule/v1beta";
 													  }
+													| {
+															/**
+															 * @description Event type - must be "queue/v1" (REQUIRED)
+															 */
+															type: "queue/v1";
+													  }
 											  )[]
 											| undefined;
 										functionFailoverRegions?: string[] | undefined;
@@ -49769,6 +49907,12 @@ export type CancelDeploymentStatus200 = {
 															 * @description Event type - must be "schedule/v1beta" (REQUIRED)
 															 */
 															type: "schedule/v1beta";
+													  }
+													| {
+															/**
+															 * @description Event type - must be "queue/v1" (REQUIRED)
+															 */
+															type: "queue/v1";
 													  }
 											  )[]
 											| undefined;
@@ -62539,12 +62683,12 @@ export type UpdateSharedEnvVariableStatus404 = unknown;
 
 export type UpdateSharedEnvVariableStatus410 = unknown;
 
-export const typeEnum99 = {
+export const typeEnum117 = {
 	encrypted: "encrypted",
 	sensitive: "sensitive",
 } as const;
 
-export type TypeEnum99Key = (typeof typeEnum99)[keyof typeof typeEnum99];
+export type TypeEnum117Key = (typeof typeEnum117)[keyof typeof typeEnum117];
 
 export type UpdateSharedEnvVariableBody =
 	| {
@@ -62595,7 +62739,7 @@ export type UpdateSharedEnvVariableBody =
 					 * @description The new type of the Shared Environment Variable
 					 * @example encrypted
 					 */
-					type?: TypeEnum99Key | undefined;
+					type?: TypeEnum117Key | undefined;
 					/**
 					 * @description A comment to add context on what this Shared Environment Variable is for
 					 * @maxLength 500
@@ -63448,12 +63592,12 @@ export const cmpEnum2 = {
 
 export type CmpEnum2Key = (typeof cmpEnum2)[keyof typeof cmpEnum2];
 
-export const typeEnum108 = {
+export const typeEnum126 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum108Key = (typeof typeEnum108)[keyof typeof typeEnum108];
+export type TypeEnum126Key = (typeof typeEnum126)[keyof typeof typeEnum126];
 
 export const createFlagStatus201KindEnum = {
 	boolean: "boolean",
@@ -63567,7 +63711,7 @@ export type CreateFlagStatus201 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum108Key;
+										type: TypeEnum126Key;
 								  }
 								| {
 										flags: string;
@@ -64695,12 +64839,12 @@ export const cmpEnum4 = {
 
 export type CmpEnum4Key = (typeof cmpEnum4)[keyof typeof cmpEnum4];
 
-export const typeEnum124 = {
+export const typeEnum142 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum124Key = (typeof typeEnum124)[keyof typeof typeEnum124];
+export type TypeEnum142Key = (typeof typeEnum142)[keyof typeof typeEnum142];
 
 export const updateFlagStatus200KindEnum = {
 	boolean: "boolean",
@@ -64814,7 +64958,7 @@ export type UpdateFlagStatus200 = {
 													value: string;
 											  }
 										)[];
-										type: TypeEnum124Key;
+										type: TypeEnum142Key;
 								  }
 								| {
 										flags: string;
@@ -64952,12 +65096,12 @@ export const cmpEnum3 = {
 
 export type CmpEnum3Key = (typeof cmpEnum3)[keyof typeof cmpEnum3];
 
-export const typeEnum115 = {
+export const typeEnum133 = {
 	"list/inline": "list/inline",
 	list: "list",
 } as const;
 
-export type TypeEnum115Key = (typeof typeEnum115)[keyof typeof typeEnum115];
+export type TypeEnum133Key = (typeof typeEnum133)[keyof typeof typeEnum133];
 
 export const updateFlagRequestStateEnum = {
 	active: "active",
@@ -65054,7 +65198,7 @@ export type UpdateFlagBody =
 									rhs?:
 										| (
 												| {
-														type: TypeEnum115Key;
+														type: TypeEnum133Key;
 														items: (
 															| {
 																	label?: string | undefined;
@@ -65419,12 +65563,12 @@ export const cmpEnum5 = {
 
 export type CmpEnum5Key = (typeof cmpEnum5)[keyof typeof cmpEnum5];
 
-export const typeEnum139 = {
+export const typeEnum157 = {
 	list: "list",
 	"list/inline": "list/inline",
 } as const;
 
-export type TypeEnum139Key = (typeof typeEnum139)[keyof typeof typeEnum139];
+export type TypeEnum157Key = (typeof typeEnum157)[keyof typeof typeEnum157];
 
 export const listFlagVersionsStatus200VersionsDataStateEnum = {
 	active: "active",
@@ -65536,7 +65680,7 @@ export type ListFlagVersionsStatus200 = {
 															value: string;
 													  }
 												)[];
-												type: TypeEnum139Key;
+												type: TypeEnum157Key;
 										  }
 										| {
 												flags: string;
@@ -68541,7 +68685,6 @@ export type UpdateInstallationBody =
 								title: string;
 								message?: string | undefined;
 								/**
-								 * @description
 								 * Format: `uri`
 								 */
 								href?: string | undefined;
@@ -69327,7 +69470,6 @@ export type ImportResourceBody =
 						title: string;
 						message?: string | undefined;
 						/**
-						 * @description
 						 * Format: `uri`
 						 */
 						href?: string | undefined;
@@ -69539,7 +69681,6 @@ export type UpdateResourceBody =
 								title: string;
 								message?: string | undefined;
 								/**
-								 * @description
 								 * Format: `uri`
 								 */
 								href?: string | undefined;
@@ -69723,12 +69864,10 @@ export type SubmitBillingDataBody = {
 	 */
 	period: {
 		/**
-		 * @description
 		 * Format: `date-time`
 		 */
 		start: string;
 		/**
-		 * @description
 		 * Format: `date-time`
 		 */
 		end: string;
@@ -69981,12 +70120,10 @@ export type SubmitInvoiceBody = {
 	 */
 	period: {
 		/**
-		 * @description
 		 * Format: `date-time`
 		 */
 		start: string;
 		/**
-		 * @description
 		 * Format: `date-time`
 		 */
 		end: string;
@@ -77364,13 +77501,13 @@ export const getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTyp
 export type GetMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getMicrofrontendsInGroupStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum161 = {
+export const typeEnum179 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum161Key = (typeof typeEnum161)[keyof typeof typeEnum161];
+export type TypeEnum179Key = (typeof typeEnum179)[keyof typeof typeEnum179];
 
 export const checksConclusionEnum = {
 	canceled: "canceled",
@@ -77558,6 +77695,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -78264,6 +78402,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -80282,7 +80421,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 									/**
 									 * @description The type of matching to perform
 									 */
-									type: TypeEnum161Key;
+									type: TypeEnum179Key;
 							  }
 							| undefined;
 						buildingAt?: number | undefined;
@@ -80330,6 +80469,7 @@ export type GetMicrofrontendsInGroupStatus200 = {
 									plan?: string | undefined;
 									project: string;
 									project_id: string;
+									project_tier?: string | undefined;
 									scope: string;
 									sub: string;
 							  }
@@ -85400,7 +85540,7 @@ export type GetProjectsQuery = {
 	 */
 	staticIpsEnabled?: GetProjectsStaticIpsEnabledEnumKey | undefined;
 	/**
-	 * @description Filter results by effective build machine types. Accepts comma-separated values. Use \"elastic\" for projects with elastic selection and \"default\" for projects without a build machine type set.
+	 * @description Filter results by effective build machine types. Accepts comma-separated values. Use "elastic" for projects with elastic selection and "default" for projects without a build machine type set.
 	 * @example default,enhanced
 	 */
 	buildMachineTypes?: string | undefined;
@@ -86002,13 +86142,13 @@ export const getProjectsStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum163 = {
+export const typeEnum181 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum163Key = (typeof typeEnum163)[keyof typeof typeEnum163];
+export type TypeEnum181Key = (typeof typeEnum181)[keyof typeof typeEnum181];
 
 export const checksConclusionEnum2 = {
 	canceled: "canceled",
@@ -86647,13 +86787,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum];
 
-export const typeEnum165 = {
+export const typeEnum183 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum165Key = (typeof typeEnum165)[keyof typeof typeEnum165];
+export type TypeEnum183Key = (typeof typeEnum183)[keyof typeof typeEnum183];
 
 export const checksConclusionEnum3 = {
 	canceled: "canceled",
@@ -87543,13 +87683,13 @@ export const getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2 = {
 export type GetProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2Key =
 	(typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2)[keyof typeof getProjectsStatus200ProjectsSsoProtectionDeploymentTypeEnum2];
 
-export const typeEnum167 = {
+export const typeEnum185 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum167Key = (typeof typeEnum167)[keyof typeof typeEnum167];
+export type TypeEnum185Key = (typeof typeEnum185)[keyof typeof typeEnum185];
 
 export const checksConclusionEnum4 = {
 	canceled: "canceled",
@@ -87731,6 +87871,7 @@ export type GetProjectsStatus200 =
 										plan?: string | undefined;
 										project: string;
 										project_id: string;
+										project_tier?: string | undefined;
 										scope: string;
 										sub: string;
 								  }
@@ -88181,6 +88322,7 @@ export type GetProjectsStatus200 =
 											plan?: string | undefined;
 											project: string;
 											project_id: string;
+											project_tier?: string | undefined;
 											scope: string;
 											sub: string;
 									  }
@@ -88851,7 +88993,7 @@ export type GetProjectsStatus200 =
 												/**
 												 * @description The type of matching to perform
 												 */
-												type: TypeEnum163Key;
+												type: TypeEnum181Key;
 										  }
 										| undefined;
 									buildingAt?: number | undefined;
@@ -88899,6 +89041,7 @@ export type GetProjectsStatus200 =
 												plan?: string | undefined;
 												project: string;
 												project_id: string;
+												project_tier?: string | undefined;
 												scope: string;
 												sub: string;
 										  }
@@ -89116,6 +89259,7 @@ export type GetProjectsStatus200 =
 											plan?: string | undefined;
 											project: string;
 											project_id: string;
+											project_tier?: string | undefined;
 											scope: string;
 											sub: string;
 									  }
@@ -89576,6 +89720,7 @@ export type GetProjectsStatus200 =
 												plan?: string | undefined;
 												project: string;
 												project_id: string;
+												project_tier?: string | undefined;
 												scope: string;
 												sub: string;
 										  }
@@ -90250,7 +90395,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum165Key;
+													type: TypeEnum183Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -90298,6 +90443,7 @@ export type GetProjectsStatus200 =
 													plan?: string | undefined;
 													project: string;
 													project_id: string;
+													project_tier?: string | undefined;
 													scope: string;
 													sub: string;
 											  }
@@ -90516,6 +90662,7 @@ export type GetProjectsStatus200 =
 											plan?: string | undefined;
 											project: string;
 											project_id: string;
+											project_tier?: string | undefined;
 											scope: string;
 											sub: string;
 									  }
@@ -91347,6 +91494,7 @@ export type GetProjectsStatus200 =
 												plan?: string | undefined;
 												project: string;
 												project_id: string;
+												project_tier?: string | undefined;
 												scope: string;
 												sub: string;
 										  }
@@ -93363,7 +93511,7 @@ export type GetProjectsStatus200 =
 													/**
 													 * @description The type of matching to perform
 													 */
-													type: TypeEnum167Key;
+													type: TypeEnum185Key;
 											  }
 											| undefined;
 										buildingAt?: number | undefined;
@@ -93411,6 +93559,7 @@ export type GetProjectsStatus200 =
 													plan?: string | undefined;
 													project: string;
 													project_id: string;
+													project_tier?: string | undefined;
 													scope: string;
 													sub: string;
 											  }
@@ -94589,13 +94738,13 @@ export const createProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type CreateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof createProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof createProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum169 = {
+export const typeEnum187 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum169Key = (typeof typeEnum169)[keyof typeof typeEnum169];
+export type TypeEnum187Key = (typeof typeEnum187)[keyof typeof typeEnum187];
 
 export const checksConclusionEnum5 = {
 	canceled: "canceled",
@@ -94773,6 +94922,7 @@ export type CreateProjectStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -95590,6 +95740,7 @@ export type CreateProjectStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -97594,7 +97745,7 @@ export type CreateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum169Key;
+								type: TypeEnum187Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -97642,6 +97793,7 @@ export type CreateProjectStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -98193,7 +98345,7 @@ export type CreateProjectBody =
 				  }[]
 				| undefined;
 			/**
-			 * @description The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+			 * @description The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
 			 */
 			framework?: (CreateProjectRequestFrameworkEnumKey | null) | undefined;
 			/**
@@ -98202,7 +98354,7 @@ export type CreateProjectBody =
 			gitRepository?:
 				| {
 						/**
-						 * @description The name of the git repository. For example: \"vercel/next.js\"
+						 * @description The name of the git repository. For example: "vercel/next.js"
 						 */
 						repo: string;
 						/**
@@ -98228,7 +98380,7 @@ export type CreateProjectBody =
 			 */
 			skipGitConnectDuringLink?: boolean | undefined;
 			/**
-			 * @description The Vercel Auth setting for the project (historically named \"SSO Protection\")
+			 * @description The Vercel Auth setting for the project (historically named "SSO Protection")
 			 */
 			ssoProtection?:
 				| ({
@@ -99367,13 +99519,13 @@ export const getProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type GetProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof getProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof getProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum171 = {
+export const typeEnum189 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum171Key = (typeof typeEnum171)[keyof typeof typeEnum171];
+export type TypeEnum189Key = (typeof typeEnum189)[keyof typeof typeEnum189];
 
 export const checksConclusionEnum6 = {
 	canceled: "canceled",
@@ -99551,6 +99703,7 @@ export type GetProjectStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -100381,6 +100534,7 @@ export type GetProjectStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -102383,7 +102537,7 @@ export type GetProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum171Key;
+								type: TypeEnum189Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -102431,6 +102585,7 @@ export type GetProjectStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -103497,13 +103652,13 @@ export const updateProjectStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateProjectStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateProjectStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum173 = {
+export const typeEnum191 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum173Key = (typeof typeEnum173)[keyof typeof typeEnum173];
+export type TypeEnum191Key = (typeof typeEnum191)[keyof typeof typeEnum191];
 
 export const checksConclusionEnum7 = {
 	canceled: "canceled",
@@ -103681,6 +103836,7 @@ export type UpdateProjectStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -104496,6 +104652,7 @@ export type UpdateProjectStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -106500,7 +106657,7 @@ export type UpdateProjectStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum173Key;
+								type: TypeEnum191Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -106548,6 +106705,7 @@ export type UpdateProjectStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -107112,7 +107270,7 @@ export type UpdateProjectBody = {
 	devCommand?: (string | null) | undefined;
 	directoryListing?: boolean | undefined;
 	/**
-	 * @description The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
+	 * @description The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
 	 */
 	framework?: (UpdateProjectRequestFrameworkEnumKey | null) | undefined;
 	/**
@@ -107224,12 +107382,12 @@ export type UpdateProjectBody = {
 	 */
 	serverlessFunctionZeroConfigFailover?: boolean | undefined;
 	/**
-	 * @description Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match \"createdAt\" fields.
+	 * @description Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match "createdAt" fields.
 	 * @minimum 0
 	 */
 	skewProtectionBoundaryAt?: number | undefined;
 	/**
-	 * @description Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match \"revalidate\" fields.
+	 * @description Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match "revalidate" fields.
 	 * @minimum 0
 	 */
 	skewProtectionMaxAge?: number | undefined;
@@ -108597,13 +108755,13 @@ export const uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type UploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof uploadProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum175 = {
+export const typeEnum193 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum175Key = (typeof typeEnum175)[keyof typeof typeEnum175];
+export type TypeEnum193Key = (typeof typeEnum193)[keyof typeof typeEnum193];
 
 export const checksConclusionEnum8 = {
 	canceled: "canceled",
@@ -108783,6 +108941,7 @@ export type UploadProjectAvatarStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -109605,6 +109764,7 @@ export type UploadProjectAvatarStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -111617,7 +111777,7 @@ export type UploadProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum175Key;
+								type: TypeEnum193Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -111665,6 +111825,7 @@ export type UploadProjectAvatarStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -112750,13 +112911,13 @@ export const deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum = {
 export type DeleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof deleteProjectAvatarStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum177 = {
+export const typeEnum195 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum177Key = (typeof typeEnum177)[keyof typeof typeEnum177];
+export type TypeEnum195Key = (typeof typeEnum195)[keyof typeof typeEnum195];
 
 export const checksConclusionEnum9 = {
 	canceled: "canceled",
@@ -112936,6 +113097,7 @@ export type DeleteProjectAvatarStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -113758,6 +113920,7 @@ export type DeleteProjectAvatarStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -115770,7 +115933,7 @@ export type DeleteProjectAvatarStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum177Key;
+								type: TypeEnum195Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -115818,6 +115981,7 @@ export type DeleteProjectAvatarStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -117484,6 +117648,8 @@ export type UpdateProjectDomainStatus410 = unknown;
 
 export type UpdateProjectDomainStatus429 = unknown;
 
+export type UpdateProjectDomainStatus502 = unknown;
+
 export const updateProjectDomainRequestRedirectStatusCodeEnum = {
 	"301": 301,
 	"302": 302,
@@ -117529,6 +117695,7 @@ export type UpdateProjectDomainResponses = {
 	"409": UpdateProjectDomainStatus409;
 	"410": UpdateProjectDomainStatus410;
 	"429": UpdateProjectDomainStatus429;
+	"502": UpdateProjectDomainStatus502;
 };
 
 /**
@@ -117679,6 +117846,8 @@ export type AddProjectDomainStatus410 = unknown;
 
 export type AddProjectDomainStatus429 = unknown;
 
+export type AddProjectDomainStatus502 = unknown;
+
 export type AddProjectDomainStatus503 = unknown;
 
 export const addProjectDomainRequestRedirectStatusCodeEnum = {
@@ -117736,6 +117905,7 @@ export type AddProjectDomainResponses = {
 	"409": AddProjectDomainStatus409;
 	"410": AddProjectDomainStatus410;
 	"429": AddProjectDomainStatus429;
+	"502": AddProjectDomainStatus502;
 	"503": AddProjectDomainStatus503;
 };
 
@@ -117820,6 +117990,8 @@ export type MoveProjectDomainStatus410 = unknown;
 
 export type MoveProjectDomainStatus429 = unknown;
 
+export type MoveProjectDomainStatus502 = unknown;
+
 export const moveProjectDomainRequestRedirectStatusCodeEnum = {
 	"301": 301,
 	"302": 302,
@@ -117872,6 +118044,7 @@ export type MoveProjectDomainResponses = {
 	"409": MoveProjectDomainStatus409;
 	"410": MoveProjectDomainStatus410;
 	"429": MoveProjectDomainStatus429;
+	"502": MoveProjectDomainStatus502;
 };
 
 /**
@@ -117986,9 +118159,8 @@ export type FilterProjectEnvsQuery = {
 	 */
 	gitBranch?: string | undefined;
 	/**
-	 * @description If true, the environment variable value will be decrypted
+	 * @description Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.
 	 * @deprecated
-	 * @example true
 	 */
 	decrypt?: FilterProjectEnvsDecryptEnumKey | undefined;
 	/**
@@ -120826,6 +120998,892 @@ export type UpdateRollingReleaseConfigResponses = {
  */
 export type UpdateRollingReleaseConfigResponse = UpdateRollingReleaseConfigStatus200;
 
+export type GetRollingReleaseV2Path = {
+	/**
+	 * @description Project ID or project name (URL-encoded)
+	 */
+	idOrName: string;
+};
+
+export type GetRollingReleaseV2Query = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const getRollingReleaseV2Status200RollingReleaseAdvancementTypeEnum = {
+	automatic: "automatic",
+	"manual-approval": "manual-approval",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseAdvancementTypeEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseAdvancementTypeEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseAdvancementTypeEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCanaryDeploymentReadyStateEnum = {
+	BLOCKED: "BLOCKED",
+	BUILDING: "BUILDING",
+	CANCELED: "CANCELED",
+	ERROR: "ERROR",
+	INITIALIZING: "INITIALIZING",
+	QUEUED: "QUEUED",
+	READY: "READY",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentReadyStateEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentReadyStateEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentReadyStateEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCanaryDeploymentSourceEnum = {
+	"api-trigger-git-deploy": "api-trigger-git-deploy",
+	cli: "cli",
+	"clone/repo": "clone/repo",
+	drop: "drop",
+	git: "git",
+	"git-deploy-hook": "git-deploy-hook",
+	import: "import",
+	"import/repo": "import/repo",
+	redeploy: "redeploy",
+	"v0-web": "v0-web",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentSourceEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentSourceEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentSourceEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCanaryDeploymentTargetEnum = {
+	production: "production",
+	staging: "staging",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentTargetEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentTargetEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCanaryDeploymentTargetEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCurrentDeploymentReadyStateEnum = {
+	BLOCKED: "BLOCKED",
+	BUILDING: "BUILDING",
+	CANCELED: "CANCELED",
+	ERROR: "ERROR",
+	INITIALIZING: "INITIALIZING",
+	QUEUED: "QUEUED",
+	READY: "READY",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentReadyStateEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentReadyStateEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentReadyStateEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCurrentDeploymentSourceEnum = {
+	"api-trigger-git-deploy": "api-trigger-git-deploy",
+	cli: "cli",
+	"clone/repo": "clone/repo",
+	drop: "drop",
+	git: "git",
+	"git-deploy-hook": "git-deploy-hook",
+	import: "import",
+	"import/repo": "import/repo",
+	redeploy: "redeploy",
+	"v0-web": "v0-web",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentSourceEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentSourceEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentSourceEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseCurrentDeploymentTargetEnum = {
+	production: "production",
+	staging: "staging",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentTargetEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentTargetEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseCurrentDeploymentTargetEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseStateEnum = {
+	ABORTED: "ABORTED",
+	ACTIVE: "ACTIVE",
+	COMPLETE: "COMPLETE",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseStateEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseStateEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseStateEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseAbortCauseEnum = {
+	DISABLE: "DISABLE",
+	HEALTH_CHECK: "HEALTH_CHECK",
+	ROLLBACK: "ROLLBACK",
+	USER: "USER",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseAbortCauseEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseAbortCauseEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseAbortCauseEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseBaseDeploymentReadyStateEnum = {
+	BLOCKED: "BLOCKED",
+	BUILDING: "BUILDING",
+	CANCELED: "CANCELED",
+	ERROR: "ERROR",
+	INITIALIZING: "INITIALIZING",
+	QUEUED: "QUEUED",
+	READY: "READY",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseBaseDeploymentReadyStateEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentReadyStateEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentReadyStateEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseBaseDeploymentSourceEnum = {
+	"api-trigger-git-deploy": "api-trigger-git-deploy",
+	cli: "cli",
+	"clone/repo": "clone/repo",
+	drop: "drop",
+	git: "git",
+	"git-deploy-hook": "git-deploy-hook",
+	import: "import",
+	"import/repo": "import/repo",
+	redeploy: "redeploy",
+	"v0-web": "v0-web",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseBaseDeploymentSourceEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentSourceEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentSourceEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseBaseDeploymentTargetEnum = {
+	production: "production",
+	staging: "staging",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseBaseDeploymentTargetEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentTargetEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseBaseDeploymentTargetEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseStatusEnum = {
+	ABORTED: "ABORTED",
+	ACTIVE: "ACTIVE",
+	COMPLETE: "COMPLETE",
+	PROMOTING: "PROMOTING",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseStatusEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseStatusEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseStatusEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseTargetDeploymentReadyStateEnum = {
+	BLOCKED: "BLOCKED",
+	BUILDING: "BUILDING",
+	CANCELED: "CANCELED",
+	ERROR: "ERROR",
+	INITIALIZING: "INITIALIZING",
+	QUEUED: "QUEUED",
+	READY: "READY",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseTargetDeploymentReadyStateEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentReadyStateEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentReadyStateEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseTargetDeploymentSourceEnum = {
+	"api-trigger-git-deploy": "api-trigger-git-deploy",
+	cli: "cli",
+	"clone/repo": "clone/repo",
+	drop: "drop",
+	git: "git",
+	"git-deploy-hook": "git-deploy-hook",
+	import: "import",
+	"import/repo": "import/repo",
+	redeploy: "redeploy",
+	"v0-web": "v0-web",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseTargetDeploymentSourceEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentSourceEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentSourceEnum];
+
+export const getRollingReleaseV2Status200RollingReleaseTargetDeploymentTargetEnum = {
+	production: "production",
+	staging: "staging",
+} as const;
+
+export type GetRollingReleaseV2Status200RollingReleaseTargetDeploymentTargetEnumKey =
+	(typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentTargetEnum)[keyof typeof getRollingReleaseV2Status200RollingReleaseTargetDeploymentTargetEnum];
+
+export type GetRollingReleaseV2Status200 =
+	| {
+			/**
+			 * @description The project's v1 rolling release, as GET /v1/projects/{idOrName}/rolling-release returns it
+			 */
+			rollingRelease: {
+				/**
+				 * @description The currently active stage, null if the rollout is aborted
+				 * @example {"index":1,"isFinalStage":false,"targetPercentage":25,"requireApproval":true,"duration":null}
+				 */
+				activeStage: {
+					/**
+					 * @description Duration in seconds for automatic advancement, null for manual stages or the final stage
+					 * @example null
+					 */
+					duration: number | null;
+					/**
+					 * @description The zero-based index of the stage
+					 * @example 0
+					 */
+					index: number;
+					/**
+					 * @description Whether or not this stage is the final stage (targetPercentage === 100)
+					 * @example false
+					 */
+					isFinalStage: false | true;
+					/**
+					 * @description Whether to linearly shift traffic over the duration of this stage
+					 * @example false
+					 */
+					linearShift?: (false | true) | undefined;
+					/**
+					 * @description Whether or not this stage requires manual approval to proceed
+					 */
+					requireApproval: false | true;
+					/**
+					 * @description The percentage of traffic to serve to the canary deployment (0-100)
+					 * @example 25
+					 */
+					targetPercentage: number;
+				} | null;
+				/**
+				 * @description The advancement type of the rolling release
+				 * @example manual-approval
+				 */
+				advancementType: GetRollingReleaseV2Status200RollingReleaseAdvancementTypeEnumKey;
+				/**
+				 * @description The canary deployment being rolled out
+				 * @example {"id":"dpl_def456","name":"my-shop@9c7e2f4","url":"9c7e2f4-my-shop.vercel.app","target":"production","source":"git","createdAt":1716210100000,"readyState":"READY","readyStateAt":1716210400000}
+				 */
+				canaryDeployment: {
+					/**
+					 * @description A number containing the date when the deployment was created in milliseconds
+					 * @example 1540257589405
+					 */
+					createdAt: number;
+					/**
+					 * @description A string holding the unique ID of the deployment
+					 * @example dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					 */
+					id: string;
+					/**
+					 * @description The name of the project associated with the deployment at the time that the deployment was created
+					 * @example my-project
+					 */
+					name: string;
+					/**
+					 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					 * @example READY
+					 */
+					readyState: GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentReadyStateEnumKey;
+					readyStateAt?: number | undefined;
+					/**
+					 * @description Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					 * @example cli
+					 */
+					source?:
+						| GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentSourceEnumKey
+						| undefined;
+					/**
+					 * @description If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					 * @example null
+					 */
+					target?:
+						| (GetRollingReleaseV2Status200RollingReleaseCanaryDeploymentTargetEnumKey | null)
+						| undefined;
+					/**
+					 * @description A string with the unique URL of the deployment
+					 * @example my-instant-deployment-3ij3cxz9qr.now.sh
+					 */
+					url: string;
+				} | null;
+				/**
+				 * @description When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
+				 */
+				currentCanaryPercentage?: number | undefined;
+				/**
+				 * @description The current deployment receiving production traffic
+				 * @example {"id":"dpl_abc123","name":"my-shop@main","url":"my-shop.vercel.app","target":"production","source":"git","createdAt":1716206500000,"readyState":"READY","readyStateAt":1716206800000}
+				 */
+				currentDeployment: {
+					/**
+					 * @description A number containing the date when the deployment was created in milliseconds
+					 * @example 1540257589405
+					 */
+					createdAt: number;
+					/**
+					 * @description A string holding the unique ID of the deployment
+					 * @example dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					 */
+					id: string;
+					/**
+					 * @description The name of the project associated with the deployment at the time that the deployment was created
+					 * @example my-project
+					 */
+					name: string;
+					/**
+					 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					 * @example READY
+					 */
+					readyState: GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentReadyStateEnumKey;
+					readyStateAt?: number | undefined;
+					/**
+					 * @description Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					 * @example cli
+					 */
+					source?:
+						| GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentSourceEnumKey
+						| undefined;
+					/**
+					 * @description If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					 * @example null
+					 */
+					target?:
+						| (GetRollingReleaseV2Status200RollingReleaseCurrentDeploymentTargetEnumKey | null)
+						| undefined;
+					/**
+					 * @description A string with the unique URL of the deployment
+					 * @example my-instant-deployment-3ij3cxz9qr.now.sh
+					 */
+					url: string;
+				} | null;
+				/**
+				 * @description The next stage to be activated, null if not in ACTIVE state
+				 * @example {"index":2,"isFinalStage":false,"targetPercentage":60,"requireApproval":true,"duration":null}
+				 */
+				nextStage: {
+					/**
+					 * @description Duration in seconds for automatic advancement, null for manual stages or the final stage
+					 * @example null
+					 */
+					duration: number | null;
+					/**
+					 * @description The zero-based index of the stage
+					 * @example 0
+					 */
+					index: number;
+					/**
+					 * @description Whether or not this stage is the final stage (targetPercentage === 100)
+					 * @example false
+					 */
+					isFinalStage: false | true;
+					/**
+					 * @description Whether to linearly shift traffic over the duration of this stage
+					 * @example false
+					 */
+					linearShift?: (false | true) | undefined;
+					/**
+					 * @description Whether or not this stage requires manual approval to proceed
+					 */
+					requireApproval: false | true;
+					/**
+					 * @description The percentage of traffic to serve to the canary deployment (0-100)
+					 * @example 25
+					 */
+					targetPercentage: number;
+				} | null;
+				/**
+				 * @description The ID of a deployment queued for the next rolling release
+				 * @example dpl_ghi789
+				 */
+				queuedDeploymentId: string | null;
+				/**
+				 * @description All stages configured for this rolling release
+				 * @example [{"index":0,"isFinalStage":false,"targetPercentage":5,"requireApproval":true,"duration":null},{"index":1,"isFinalStage":false,"targetPercentage":25,"requireApproval":true,"duration":null},{"index":2,"isFinalStage":false,"targetPercentage":60,"requireApproval":true,"duration":null},{"index":3,"isFinalStage":true,"targetPercentage":100,"requireApproval":false,"duration":null}]
+				 */
+				stages: {
+					/**
+					 * @description Duration in seconds for automatic advancement, null for manual stages or the final stage
+					 * @example null
+					 */
+					duration: number | null;
+					/**
+					 * @description The zero-based index of the stage
+					 * @example 0
+					 */
+					index: number;
+					/**
+					 * @description Whether or not this stage is the final stage (targetPercentage === 100)
+					 * @example false
+					 */
+					isFinalStage: false | true;
+					/**
+					 * @description Whether to linearly shift traffic over the duration of this stage
+					 * @example false
+					 */
+					linearShift?: (false | true) | undefined;
+					/**
+					 * @description Whether or not this stage requires manual approval to proceed
+					 */
+					requireApproval: false | true;
+					/**
+					 * @description The percentage of traffic to serve to the canary deployment (0-100)
+					 * @example 25
+					 */
+					targetPercentage: number;
+				}[];
+				/**
+				 * @description Unix timestamp in milliseconds when the rolling release started
+				 * @example 1716210500000
+				 */
+				startedAt: number;
+				/**
+				 * @description The current state of the rolling release
+				 * @example ACTIVE
+				 */
+				state: GetRollingReleaseV2Status200RollingReleaseStateEnumKey;
+				/**
+				 * @description When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
+				 */
+				substate: "PAUSED" | null;
+				/**
+				 * @description Unix timestamp in milliseconds when the rolling release was last updated
+				 * @example 1716210600000
+				 */
+				updatedAt: number;
+			} | null;
+			/**
+			 * @description Rolling releases v1 owns the project
+			 * @example v1
+			 */
+			version: "v1";
+	  }
+	| {
+			/**
+			 * @description The project's most recent release, or null when none started in the last 90 days
+			 */
+			rollingRelease: {
+				/**
+				 * @description Present when the release was aborted
+				 */
+				abort?:
+					| {
+							/**
+							 * @description What aborted the release
+							 * @example HEALTH_CHECK
+							 */
+							cause: GetRollingReleaseV2Status200RollingReleaseAbortCauseEnumKey;
+							/**
+							 * @description The health-check run that aborted the release, when `cause` is `HEALTH_CHECK`
+							 * @example 12
+							 */
+							healthCheckNumber?: number | undefined;
+							/**
+							 * @description The 0-based index into `stages` of the stage the release was aborted in
+							 * @example 1
+							 */
+							stageIndex: number;
+							/**
+							 * @description The user who aborted the release
+							 * @example usr_abc123
+							 */
+							userId?: string | undefined;
+					  }
+					| undefined;
+				/**
+				 * @description The deployment serving production traffic when the release started
+				 */
+				baseDeployment: {
+					/**
+					 * @description A number containing the date when the deployment was created in milliseconds
+					 * @example 1540257589405
+					 */
+					createdAt: number;
+					/**
+					 * @description A string holding the unique ID of the deployment
+					 * @example dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					 */
+					id: string;
+					/**
+					 * @description The name of the project associated with the deployment at the time that the deployment was created
+					 * @example my-project
+					 */
+					name: string;
+					/**
+					 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					 * @example READY
+					 */
+					readyState: GetRollingReleaseV2Status200RollingReleaseBaseDeploymentReadyStateEnumKey;
+					readyStateAt?: number | undefined;
+					/**
+					 * @description Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					 * @example cli
+					 */
+					source?:
+						| GetRollingReleaseV2Status200RollingReleaseBaseDeploymentSourceEnumKey
+						| undefined;
+					/**
+					 * @description If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					 * @example null
+					 */
+					target?:
+						| (GetRollingReleaseV2Status200RollingReleaseBaseDeploymentTargetEnumKey | null)
+						| undefined;
+					/**
+					 * @description A string with the unique URL of the deployment
+					 * @example my-instant-deployment-3ij3cxz9qr.now.sh
+					 */
+					url: string;
+				} | null;
+				/**
+				 * @description Unix timestamp in milliseconds when the release completed or was aborted
+				 * @example 1716212300000
+				 */
+				finishedAt?: number | undefined;
+				/**
+				 * @description The health-check run whose pass started the promotion
+				 * @example 30
+				 */
+				promotedByHealthCheckNumber?: number | undefined;
+				/**
+				 * @description Unix timestamp in milliseconds when the release started promoting the target deployment
+				 * @example 1716212000000
+				 */
+				promotingAt?: number | undefined;
+				/**
+				 * @description The release's identifier
+				 * @example rel_abc123
+				 */
+				releaseId: string;
+				/**
+				 * @description The 0-based index into `stages` of the latest stage the release entered
+				 * @example 1
+				 */
+				stageIndex: number;
+				/**
+				 * @description Every stage before the final 100% stage
+				 */
+				stages: {
+					/**
+					 * @description The health-check run whose pass advanced the release out of the stage
+					 * @example 10
+					 */
+					advancedByHealthCheckNumber?: number | undefined;
+					/**
+					 * @description The minimum time in milliseconds the release stays in the stage
+					 * @example 600000
+					 */
+					durationMs: number;
+					/**
+					 * @description Unix timestamp in milliseconds when the release left the stage
+					 * @example 1716211100000
+					 */
+					finishedAt?: number | undefined;
+					/**
+					 * @description The stage's health check, or null when the stage advances on its duration alone
+					 */
+					healthCheck: {
+						/**
+						 * @description Request paths, matched exactly without the query string, dropped from both counts
+						 * @example ["/api/health"]
+						 */
+						excludePaths: string[];
+						/**
+						 * @description Response statuses dropped from both the error and the total count
+						 * @example [503]
+						 */
+						excludeStatusCodes: number[];
+						/**
+						 * @description Failing runs within the window that abort the release
+						 * @example 3
+						 */
+						failureThreshold: number;
+						/**
+						 * @description A run fails only when the canary is worse and its one-sided Fisher p-value is below this
+						 * @example 0.05
+						 */
+						significanceLevel: number;
+						/**
+						 * @description What the check compares between the canary and the base
+						 * @example error-rate-5xx
+						 */
+						type: "error-rate-5xx";
+						/**
+						 * @description The most recent conclusive runs the failure threshold is counted against
+						 * @example 5
+						 */
+						windowSize: number;
+					} | null;
+					/**
+					 * @description Unix timestamp in milliseconds when the release entered the stage
+					 * @example 1716210500000
+					 */
+					startedAt?: number | undefined;
+					/**
+					 * @description The percentage of traffic served by the target deployment during the stage
+					 * @example 25
+					 */
+					targetPercentage: number;
+				}[];
+				/**
+				 * @description Unix timestamp in milliseconds when the release started
+				 * @example 1716210500000
+				 */
+				startedAt: number;
+				/**
+				 * @description The release's status. `PROMOTING` means the last stage passed and the target deployment is being promoted to production
+				 * @example ACTIVE
+				 */
+				status: GetRollingReleaseV2Status200RollingReleaseStatusEnumKey;
+				/**
+				 * @description The deployment being rolled out
+				 */
+				targetDeployment: {
+					/**
+					 * @description A number containing the date when the deployment was created in milliseconds
+					 * @example 1540257589405
+					 */
+					createdAt: number;
+					/**
+					 * @description A string holding the unique ID of the deployment
+					 * @example dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					 */
+					id: string;
+					/**
+					 * @description The name of the project associated with the deployment at the time that the deployment was created
+					 * @example my-project
+					 */
+					name: string;
+					/**
+					 * @description The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					 * @example READY
+					 */
+					readyState: GetRollingReleaseV2Status200RollingReleaseTargetDeploymentReadyStateEnumKey;
+					readyStateAt?: number | undefined;
+					/**
+					 * @description Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					 * @example cli
+					 */
+					source?:
+						| GetRollingReleaseV2Status200RollingReleaseTargetDeploymentSourceEnumKey
+						| undefined;
+					/**
+					 * @description If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					 * @example null
+					 */
+					target?:
+						| (GetRollingReleaseV2Status200RollingReleaseTargetDeploymentTargetEnumKey | null)
+						| undefined;
+					/**
+					 * @description A string with the unique URL of the deployment
+					 * @example my-instant-deployment-3ij3cxz9qr.now.sh
+					 */
+					url: string;
+				} | null;
+			} | null;
+			/**
+			 * @description Rolling releases v2 owns the project
+			 * @example v2
+			 */
+			version: "v2";
+	  };
+
+export type GetRollingReleaseV2Status400 = unknown;
+
+export type GetRollingReleaseV2Status401 = unknown;
+
+export type GetRollingReleaseV2Status403 = unknown;
+
+export type GetRollingReleaseV2Status404 = unknown;
+
+export type GetRollingReleaseV2Status410 = unknown;
+
+export type GetRollingReleaseV2Options = {
+	body?: never | undefined;
+	path: GetRollingReleaseV2Path;
+	query?: GetRollingReleaseV2Query | undefined;
+	headers?: never | undefined;
+};
+
+export type GetRollingReleaseV2Responses = {
+	"200": GetRollingReleaseV2Status200;
+	"400": GetRollingReleaseV2Status400;
+	"401": GetRollingReleaseV2Status401;
+	"403": GetRollingReleaseV2Status403;
+	"404": GetRollingReleaseV2Status404;
+	"410": GetRollingReleaseV2Status410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetRollingReleaseV2Response = GetRollingReleaseV2Status200;
+
+export type GetRollingReleaseHealthChecksPath = {
+	/**
+	 * @description Project ID or project name (URL-encoded)
+	 */
+	idOrName: string;
+	/**
+	 * @description The rolling release v2 release identifier
+	 * @example rel_abc123
+	 */
+	releaseId: string;
+	/**
+	 * @description The 0-based index into the release's stages
+	 * @minimum 0
+	 * @example 0
+	 */
+	stageIndex: number;
+};
+
+export type GetRollingReleaseHealthChecksQuery = {
+	/**
+	 * @description Maximum number of health checks to return (max 100)
+	 * @minimum 1
+	 * @maximum 100
+	 * @example 20
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Get health checks with a healthCheckNumber below this one. Use the `next` value of the previous page.
+	 * @minimum 1
+	 * @example 21
+	 */
+	until?: number | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const getRollingReleaseHealthChecksStatus200HealthChecksDecisionEnum = {
+	ABORT: "ABORT",
+	ADVANCE: "ADVANCE",
+	CONTINUE: "CONTINUE",
+} as const;
+
+export type GetRollingReleaseHealthChecksStatus200HealthChecksDecisionEnumKey =
+	(typeof getRollingReleaseHealthChecksStatus200HealthChecksDecisionEnum)[keyof typeof getRollingReleaseHealthChecksStatus200HealthChecksDecisionEnum];
+
+export const getRollingReleaseHealthChecksStatus200HealthChecksInconclusiveReasonEnum = {
+	INVALID_COUNTS: "INVALID_COUNTS",
+	METRICS_UNAVAILABLE: "METRICS_UNAVAILABLE",
+	NO_TRAFFIC: "NO_TRAFFIC",
+	PIPELINE_LAGGING: "PIPELINE_LAGGING",
+} as const;
+
+export type GetRollingReleaseHealthChecksStatus200HealthChecksInconclusiveReasonEnumKey =
+	(typeof getRollingReleaseHealthChecksStatus200HealthChecksInconclusiveReasonEnum)[keyof typeof getRollingReleaseHealthChecksStatus200HealthChecksInconclusiveReasonEnum];
+
+export const getRollingReleaseHealthChecksStatus200HealthChecksResultEnum = {
+	FAIL: "FAIL",
+	INCONCLUSIVE: "INCONCLUSIVE",
+	PASS: "PASS",
+} as const;
+
+export type GetRollingReleaseHealthChecksStatus200HealthChecksResultEnumKey =
+	(typeof getRollingReleaseHealthChecksStatus200HealthChecksResultEnum)[keyof typeof getRollingReleaseHealthChecksStatus200HealthChecksResultEnum];
+
+export type GetRollingReleaseHealthChecksStatus200 = {
+	/**
+	 * @description The stage's health-check runs, newest first
+	 */
+	healthChecks: {
+		/**
+		 * @description Failed requests served by the base in the query window
+		 * @example 10
+		 */
+		baseErrors: number;
+		/**
+		 * @description Requests served by the base in the query window
+		 * @example 1000
+		 */
+		baseTotalRequests: number;
+		/**
+		 * @description Failed requests served by the canary in the query window
+		 * @example 1
+		 */
+		canaryErrors: number;
+		/**
+		 * @description Requests served by the canary in the query window
+		 * @example 50
+		 */
+		canaryTotalRequests: number;
+		/**
+		 * @description Unix timestamp in milliseconds when the run was recorded
+		 * @example 1716210565000
+		 */
+		checkedAt: number;
+		/**
+		 * @description What the run led the release to do
+		 * @example CONTINUE
+		 */
+		decision: GetRollingReleaseHealthChecksStatus200HealthChecksDecisionEnumKey;
+		/**
+		 * @description The run's number, increasing across the whole release
+		 * @example 12
+		 */
+		healthCheckNumber: number;
+		/**
+		 * @description Why the run was inconclusive
+		 * @example NO_TRAFFIC
+		 */
+		inconclusiveReason?:
+			| GetRollingReleaseHealthChecksStatus200HealthChecksInconclusiveReasonEnumKey
+			| undefined;
+		/**
+		 * @description The one-sided Fisher exact test p-value, omitted when the canary was no worse than the base or the run was inconclusive
+		 * @example 0.4
+		 */
+		pValue?: number | undefined;
+		/**
+		 * @description Unix timestamp in milliseconds of the end of the query window
+		 * @example 1716210560000
+		 */
+		queryEndAt: number;
+		/**
+		 * @description Unix timestamp in milliseconds of the start of the query window
+		 * @example 1716210500000
+		 */
+		queryStartAt: number;
+		/**
+		 * @description The run's outcome
+		 * @example PASS
+		 */
+		result: GetRollingReleaseHealthChecksStatus200HealthChecksResultEnumKey;
+	}[];
+	/**
+	 * @description This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	 */
+	pagination: Pagination;
+};
+
+export type GetRollingReleaseHealthChecksStatus400 = unknown;
+
+export type GetRollingReleaseHealthChecksStatus401 = unknown;
+
+export type GetRollingReleaseHealthChecksStatus403 = unknown;
+
+export type GetRollingReleaseHealthChecksStatus404 = unknown;
+
+export type GetRollingReleaseHealthChecksStatus410 = unknown;
+
+export type GetRollingReleaseHealthChecksOptions = {
+	body?: never | undefined;
+	path: GetRollingReleaseHealthChecksPath;
+	query?: GetRollingReleaseHealthChecksQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetRollingReleaseHealthChecksResponses = {
+	"200": GetRollingReleaseHealthChecksStatus200;
+	"400": GetRollingReleaseHealthChecksStatus400;
+	"401": GetRollingReleaseHealthChecksStatus401;
+	"403": GetRollingReleaseHealthChecksStatus403;
+	"404": GetRollingReleaseHealthChecksStatus404;
+	"410": GetRollingReleaseHealthChecksStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetRollingReleaseHealthChecksResponse = GetRollingReleaseHealthChecksStatus200;
+
 export type GetRollingReleasePath = {
 	/**
 	 * @description Project ID or project name (URL-encoded)
@@ -122568,12 +123626,10 @@ export type AcceptProjectTransferRequestBody =
 				| {
 						[key: string]: {
 							/**
-							 * @description
 							 * Format: `date-time`
 							 */
 							eula: string;
 							/**
-							 * @description
 							 * Format: `date-time`
 							 */
 							privacy: string;
@@ -123728,13 +124784,13 @@ export const updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum = {
 export type UpdateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnumKey =
 	(typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum)[keyof typeof updateMicrofrontendsStatus200SsoProtectionDeploymentTypeEnum];
 
-export const typeEnum179 = {
+export const typeEnum197 = {
 	endsWith: "endsWith",
 	equals: "equals",
 	startsWith: "startsWith",
 } as const;
 
-export type TypeEnum179Key = (typeof typeEnum179)[keyof typeof typeEnum179];
+export type TypeEnum197Key = (typeof typeEnum197)[keyof typeof typeEnum197];
 
 export const checksConclusionEnum10 = {
 	canceled: "canceled",
@@ -123914,6 +124970,7 @@ export type UpdateMicrofrontendsStatus200 = {
 						plan?: string | undefined;
 						project: string;
 						project_id: string;
+						project_tier?: string | undefined;
 						scope: string;
 						sub: string;
 				  }
@@ -124736,6 +125793,7 @@ export type UpdateMicrofrontendsStatus200 = {
 							plan?: string | undefined;
 							project: string;
 							project_id: string;
+							project_tier?: string | undefined;
 							scope: string;
 							sub: string;
 					  }
@@ -126748,7 +127806,7 @@ export type UpdateMicrofrontendsStatus200 = {
 								/**
 								 * @description The type of matching to perform
 								 */
-								type: TypeEnum179Key;
+								type: TypeEnum197Key;
 						  }
 						| undefined;
 					buildingAt?: number | undefined;
@@ -126796,6 +127854,7 @@ export type UpdateMicrofrontendsStatus200 = {
 								plan?: string | undefined;
 								project: string;
 								project_id: string;
+								project_tier?: string | undefined;
 								scope: string;
 								sub: string;
 						  }
@@ -127399,7 +128458,7 @@ export type ListNamedSandboxesQuery = {
 	 */
 	status?: ListNamedSandboxesStatusEnumKey | undefined;
 	/**
-	 * @description Filter sandboxes by tag. Format: \"key:value\". Only one tag filter is supported at a time.
+	 * @description Filter sandboxes by tag. Format: "key:value". Only one tag filter is supported at a time.
 	 */
 	tags?: (string | string[]) | undefined;
 	/**
@@ -127497,8 +128556,6 @@ export type CreateSandboxesV2Status403 = unknown;
 
 export type CreateSandboxesV2Status404 = unknown;
 
-export type CreateSandboxesV2Status409 = unknown;
-
 export type CreateSandboxesV2Status410 = unknown;
 
 export type CreateSandboxesV2Status422 = unknown;
@@ -127506,10 +128563,6 @@ export type CreateSandboxesV2Status422 = unknown;
 export type CreateSandboxesV2Status429 = unknown;
 
 export type CreateSandboxesV2Status500 = unknown;
-
-export type CreateSandboxesV2Status502 = unknown;
-
-export type CreateSandboxesV2Status503 = unknown;
 
 export const createSandboxesV2RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -127603,12 +128656,12 @@ export type CreateSandboxesV2Body =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: CreateSandboxesV2RequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -128152,13 +129205,10 @@ export type CreateSandboxesV2Responses = {
 	"402": CreateSandboxesV2Status402;
 	"403": CreateSandboxesV2Status403;
 	"404": CreateSandboxesV2Status404;
-	"409": CreateSandboxesV2Status409;
 	"410": CreateSandboxesV2Status410;
 	"422": CreateSandboxesV2Status422;
 	"429": CreateSandboxesV2Status429;
 	"500": CreateSandboxesV2Status500;
-	"502": CreateSandboxesV2Status502;
-	"503": CreateSandboxesV2Status503;
 };
 
 /**
@@ -129391,12 +130441,12 @@ export type UpdateSandboxBody =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: UpdateSandboxRequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -130631,12 +131681,12 @@ export type UpdateSessionNetworkPolicyBody =
 	| (
 			| {
 					/**
-					 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+					 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 					 * @example custom
 					 */
 					mode: UpdateSessionNetworkPolicyRequestModeEnumKey;
 					/**
-					 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+					 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 					 * @example ["api.github.com","*.npmjs.org"]
 					 */
 					allowedDomains?: string[] | undefined;
@@ -131316,8 +132366,6 @@ export type CreateSandboxesByNameForkV2Status403 = unknown;
 
 export type CreateSandboxesByNameForkV2Status404 = unknown;
 
-export type CreateSandboxesByNameForkV2Status409 = unknown;
-
 export type CreateSandboxesByNameForkV2Status410 = unknown;
 
 export type CreateSandboxesByNameForkV2Status422 = unknown;
@@ -131325,10 +132373,6 @@ export type CreateSandboxesByNameForkV2Status422 = unknown;
 export type CreateSandboxesByNameForkV2Status429 = unknown;
 
 export type CreateSandboxesByNameForkV2Status500 = unknown;
-
-export type CreateSandboxesByNameForkV2Status502 = unknown;
-
-export type CreateSandboxesByNameForkV2Status503 = unknown;
 
 export const createSandboxesByNameForkV2RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -131404,12 +132448,12 @@ export type CreateSandboxesByNameForkV2Body =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: CreateSandboxesByNameForkV2RequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -131859,13 +132903,10 @@ export type CreateSandboxesByNameForkV2Responses = {
 	"402": CreateSandboxesByNameForkV2Status402;
 	"403": CreateSandboxesByNameForkV2Status403;
 	"404": CreateSandboxesByNameForkV2Status404;
-	"409": CreateSandboxesByNameForkV2Status409;
 	"410": CreateSandboxesByNameForkV2Status410;
 	"422": CreateSandboxesByNameForkV2Status422;
 	"429": CreateSandboxesByNameForkV2Status429;
 	"500": CreateSandboxesByNameForkV2Status500;
-	"502": CreateSandboxesByNameForkV2Status502;
-	"503": CreateSandboxesByNameForkV2Status503;
 };
 
 /**
@@ -131908,8 +132949,6 @@ export type CreateSandboxesV3Status403 = unknown;
 
 export type CreateSandboxesV3Status404 = unknown;
 
-export type CreateSandboxesV3Status409 = unknown;
-
 export type CreateSandboxesV3Status410 = unknown;
 
 export type CreateSandboxesV3Status422 = unknown;
@@ -131917,10 +132956,6 @@ export type CreateSandboxesV3Status422 = unknown;
 export type CreateSandboxesV3Status429 = unknown;
 
 export type CreateSandboxesV3Status500 = unknown;
-
-export type CreateSandboxesV3Status502 = unknown;
-
-export type CreateSandboxesV3Status503 = unknown;
 
 export const createSandboxesV3RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -132004,12 +133039,12 @@ export type CreateSandboxesV3Body =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: CreateSandboxesV3RequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -132547,13 +133582,10 @@ export type CreateSandboxesV3Responses = {
 	"402": CreateSandboxesV3Status402;
 	"403": CreateSandboxesV3Status403;
 	"404": CreateSandboxesV3Status404;
-	"409": CreateSandboxesV3Status409;
 	"410": CreateSandboxesV3Status410;
 	"422": CreateSandboxesV3Status422;
 	"429": CreateSandboxesV3Status429;
 	"500": CreateSandboxesV3Status500;
-	"502": CreateSandboxesV3Status502;
-	"503": CreateSandboxesV3Status503;
 };
 
 /**
@@ -132698,8 +133730,6 @@ export type CreateSandboxesByNameForkV3Status403 = unknown;
 
 export type CreateSandboxesByNameForkV3Status404 = unknown;
 
-export type CreateSandboxesByNameForkV3Status409 = unknown;
-
 export type CreateSandboxesByNameForkV3Status410 = unknown;
 
 export type CreateSandboxesByNameForkV3Status422 = unknown;
@@ -132707,10 +133737,6 @@ export type CreateSandboxesByNameForkV3Status422 = unknown;
 export type CreateSandboxesByNameForkV3Status429 = unknown;
 
 export type CreateSandboxesByNameForkV3Status500 = unknown;
-
-export type CreateSandboxesByNameForkV3Status502 = unknown;
-
-export type CreateSandboxesByNameForkV3Status503 = unknown;
 
 export const createSandboxesByNameForkV3RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -132786,12 +133812,12 @@ export type CreateSandboxesByNameForkV3Body =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: CreateSandboxesByNameForkV3RequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -133244,13 +134270,10 @@ export type CreateSandboxesByNameForkV3Responses = {
 	"402": CreateSandboxesByNameForkV3Status402;
 	"403": CreateSandboxesByNameForkV3Status403;
 	"404": CreateSandboxesByNameForkV3Status404;
-	"409": CreateSandboxesByNameForkV3Status409;
 	"410": CreateSandboxesByNameForkV3Status410;
 	"422": CreateSandboxesByNameForkV3Status422;
 	"429": CreateSandboxesByNameForkV3Status429;
 	"500": CreateSandboxesByNameForkV3Status500;
-	"502": CreateSandboxesByNameForkV3Status502;
-	"503": CreateSandboxesByNameForkV3Status503;
 };
 
 /**
@@ -133293,8 +134316,6 @@ export type CreateSandboxesV4Status403 = unknown;
 
 export type CreateSandboxesV4Status404 = unknown;
 
-export type CreateSandboxesV4Status409 = unknown;
-
 export type CreateSandboxesV4Status410 = unknown;
 
 export type CreateSandboxesV4Status422 = unknown;
@@ -133302,10 +134323,6 @@ export type CreateSandboxesV4Status422 = unknown;
 export type CreateSandboxesV4Status429 = unknown;
 
 export type CreateSandboxesV4Status500 = unknown;
-
-export type CreateSandboxesV4Status502 = unknown;
-
-export type CreateSandboxesV4Status503 = unknown;
 
 export const createSandboxesV4RequestNetworkPolicyModeEnum = {
 	"allow-all": "allow-all",
@@ -133389,12 +134406,12 @@ export type CreateSandboxesV4Body =
 				| (
 						| {
 								/**
-								 * @description The network access policy mode. Use \"allow-all\" to permit all outbound traffic. Use \"deny-all\" to block all outbound traffic. Use \"custom\" to specify explicit allow/deny rules.
+								 * @description The network access policy mode. Use "allow-all" to permit all outbound traffic. Use "deny-all" to block all outbound traffic. Use "custom" to specify explicit allow/deny rules.
 								 * @example custom
 								 */
 								mode: CreateSandboxesV4RequestNetworkPolicyModeEnumKey;
 								/**
-								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is \"custom\". Supports wildcard patterns (e.g., \"*.example.com\" matches all subdomains).
+								 * @description List of domain names the sandbox is allowed to connect to. Only applies when mode is "custom". Supports wildcard patterns (e.g., "*.example.com" matches all subdomains).
 								 * @example ["api.github.com","*.npmjs.org"]
 								 */
 								allowedDomains?: string[] | undefined;
@@ -133935,13 +134952,10 @@ export type CreateSandboxesV4Responses = {
 	"402": CreateSandboxesV4Status402;
 	"403": CreateSandboxesV4Status403;
 	"404": CreateSandboxesV4Status404;
-	"409": CreateSandboxesV4Status409;
 	"410": CreateSandboxesV4Status410;
 	"422": CreateSandboxesV4Status422;
 	"429": CreateSandboxesV4Status429;
 	"500": CreateSandboxesV4Status500;
-	"502": CreateSandboxesV4Status502;
-	"503": CreateSandboxesV4Status503;
 };
 
 /**
@@ -133980,12 +134994,15 @@ export type UpdateAttackChallengeModeStatus410 = unknown;
 export type UpdateAttackChallengeModeBody =
 	| {
 			projectId: string;
-			attackModeEnabled: boolean;
+			attackModeEnabled: true;
 			attackModeActiveUntil: number;
 	  }
 	| {
 			projectId: string;
-			attackModeEnabled: boolean;
+			/**
+			 * @default false
+			 */
+			attackModeEnabled: false;
 	  };
 
 export type UpdateAttackChallengeModeOptions = {
@@ -138012,7 +139029,7 @@ export type PutFirewallConfigBody = {
 						| undefined;
 				};
 				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
+				validationErrors?: (string[] | null) | undefined;
 		  }[]
 		| undefined;
 	rulesets?:
@@ -138047,7 +139064,7 @@ export type PutFirewallConfigBody = {
 							  }
 							| undefined;
 						valid?: boolean | undefined;
-						validationErrors?: (string[] | string) | undefined;
+						validationErrors?: (string[] | null) | undefined;
 				  }[]
 				| {
 						[key: string]: {
@@ -138065,6 +139082,9 @@ export type PutFirewallConfigBody = {
 				action: PutFirewallConfigRequestIpsActionEnumKey;
 		  }[]
 		| undefined;
+	/**
+	 * @description Enable BotID Deep Analysis on Pro or Enterprise. When omitted, the existing setting is preserved. This field is ignored on Hobby, where Basic BotID is available.
+	 */
 	botIdEnabled?: boolean | undefined;
 	logHeaders?: (string | string[]) | undefined;
 };
@@ -138121,6 +139141,16 @@ export type UpdateFirewallConfigStatus404 = unknown;
 export type UpdateFirewallConfigStatus410 = unknown;
 
 export type UpdateFirewallConfigStatus500 = unknown;
+
+export const updateFirewallConfigRequestValueActionEnum = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	allow: "allow",
+} as const;
+
+export type UpdateFirewallConfigRequestValueActionEnumKey =
+	(typeof updateFirewallConfigRequestValueActionEnum)[keyof typeof updateFirewallConfigRequestValueActionEnum];
 
 export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum = {
 	host: "host",
@@ -138184,13 +139214,34 @@ export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnumKey =
 	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum];
 
 export const updateFirewallConfigRequestValueActionMitigateActionEnum = {
-	deny: "deny",
-	challenge: "challenge",
 	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
 } as const;
 
 export type UpdateFirewallConfigRequestValueActionMitigateActionEnumKey =
 	(typeof updateFirewallConfigRequestValueActionMitigateActionEnum)[keyof typeof updateFirewallConfigRequestValueActionMitigateActionEnum];
+
+export const updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey =
+	(typeof updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum)[keyof typeof updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum];
+
+export const updateFirewallConfigRequestValueActionMitigateRateLimitAction = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateFirewallConfigRequestValueActionMitigateRateLimitActionKey =
+	(typeof updateFirewallConfigRequestValueActionMitigateRateLimitAction)[keyof typeof updateFirewallConfigRequestValueActionMitigateRateLimitAction];
 
 export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum2 = {
 	host: "host",
@@ -138254,309 +139305,16 @@ export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum2Key =
 	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum2)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum2];
 
 export const updateFirewallConfigRequestValueActionMitigateActionEnum2 = {
-	deny: "deny",
-	challenge: "challenge",
 	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
 } as const;
 
 export type UpdateFirewallConfigRequestValueActionMitigateActionEnum2Key =
 	(typeof updateFirewallConfigRequestValueActionMitigateActionEnum2)[keyof typeof updateFirewallConfigRequestValueActionMitigateActionEnum2];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum3 = {
-	host: "host",
-	path: "path",
-	method: "method",
-	header: "header",
-	query: "query",
-	cookie: "cookie",
-	target_path: "target_path",
-	route: "route",
-	raw_path: "raw_path",
-	ip_address: "ip_address",
-	region: "region",
-	protocol: "protocol",
-	scheme: "scheme",
-	environment: "environment",
-	domain_environment: "domain_environment",
-	user_agent: "user_agent",
-	geo_continent: "geo_continent",
-	geo_country: "geo_country",
-	geo_country_region: "geo_country_region",
-	geo_city: "geo_city",
-	geo_as_number: "geo_as_number",
-	ja4_digest: "ja4_digest",
-	ja3_digest: "ja3_digest",
-	rate_limit_api_id: "rate_limit_api_id",
-	server_action: "server_action",
-	bot_name: "bot_name",
-	bot_category: "bot_category",
-	bot_status: "bot_status",
-	bot_protection: "bot_protection",
-	shared_condition: "shared_condition",
-	traffic_source: "traffic_source",
-	ruleset: "ruleset",
-	response_code: "response_code",
-	response_header: "response_header",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum3Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum3)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum3];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsOpEnum3 = {
-	re: "re",
-	eq: "eq",
-	neq: "neq",
-	ex: "ex",
-	nex: "nex",
-	inc: "inc",
-	ninc: "ninc",
-	pre: "pre",
-	suf: "suf",
-	sub: "sub",
-	gt: "gt",
-	gte: "gte",
-	lt: "lt",
-	lte: "lte",
-	list: "list",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum3Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum3)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum3];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum4 = {
-	host: "host",
-	path: "path",
-	method: "method",
-	header: "header",
-	query: "query",
-	cookie: "cookie",
-	target_path: "target_path",
-	route: "route",
-	raw_path: "raw_path",
-	ip_address: "ip_address",
-	region: "region",
-	protocol: "protocol",
-	scheme: "scheme",
-	environment: "environment",
-	domain_environment: "domain_environment",
-	user_agent: "user_agent",
-	geo_continent: "geo_continent",
-	geo_country: "geo_country",
-	geo_country_region: "geo_country_region",
-	geo_city: "geo_city",
-	geo_as_number: "geo_as_number",
-	ja4_digest: "ja4_digest",
-	ja3_digest: "ja3_digest",
-	rate_limit_api_id: "rate_limit_api_id",
-	server_action: "server_action",
-	bot_name: "bot_name",
-	bot_category: "bot_category",
-	bot_status: "bot_status",
-	bot_protection: "bot_protection",
-	shared_condition: "shared_condition",
-	traffic_source: "traffic_source",
-	ruleset: "ruleset",
-	response_code: "response_code",
-	response_header: "response_header",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum4Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum4)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum4];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsOpEnum4 = {
-	re: "re",
-	eq: "eq",
-	neq: "neq",
-	ex: "ex",
-	nex: "nex",
-	inc: "inc",
-	ninc: "ninc",
-	pre: "pre",
-	suf: "suf",
-	sub: "sub",
-	gt: "gt",
-	gte: "gte",
-	lt: "lt",
-	lte: "lte",
-	list: "list",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum4Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum4)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum4];
-
-export const updateFirewallConfigRequestValueActionEnum = {
-	deny: "deny",
-	challenge: "challenge",
-	log: "log",
-	allow: "allow",
-} as const;
-
-export type UpdateFirewallConfigRequestValueActionEnumKey =
-	(typeof updateFirewallConfigRequestValueActionEnum)[keyof typeof updateFirewallConfigRequestValueActionEnum];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum5 = {
-	host: "host",
-	path: "path",
-	method: "method",
-	header: "header",
-	query: "query",
-	cookie: "cookie",
-	target_path: "target_path",
-	route: "route",
-	raw_path: "raw_path",
-	ip_address: "ip_address",
-	region: "region",
-	protocol: "protocol",
-	scheme: "scheme",
-	environment: "environment",
-	domain_environment: "domain_environment",
-	user_agent: "user_agent",
-	geo_continent: "geo_continent",
-	geo_country: "geo_country",
-	geo_country_region: "geo_country_region",
-	geo_city: "geo_city",
-	geo_as_number: "geo_as_number",
-	ja4_digest: "ja4_digest",
-	ja3_digest: "ja3_digest",
-	rate_limit_api_id: "rate_limit_api_id",
-	server_action: "server_action",
-	bot_name: "bot_name",
-	bot_category: "bot_category",
-	bot_status: "bot_status",
-	bot_protection: "bot_protection",
-	shared_condition: "shared_condition",
-	traffic_source: "traffic_source",
-	ruleset: "ruleset",
-	response_code: "response_code",
-	response_header: "response_header",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum5Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum5)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum5];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsOpEnum5 = {
-	re: "re",
-	eq: "eq",
-	neq: "neq",
-	ex: "ex",
-	nex: "nex",
-	inc: "inc",
-	ninc: "ninc",
-	pre: "pre",
-	suf: "suf",
-	sub: "sub",
-	gt: "gt",
-	gte: "gte",
-	lt: "lt",
-	lte: "lte",
-	list: "list",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum5Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum5)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum5];
-
-export const updateFirewallConfigRequestValueActionMitigateActionEnum3 = {
-	log: "log",
-	challenge: "challenge",
-	deny: "deny",
-	bypass: "bypass",
-	rate_limit: "rate_limit",
-	redirect: "redirect",
-} as const;
-
-export type UpdateFirewallConfigRequestValueActionMitigateActionEnum3Key =
-	(typeof updateFirewallConfigRequestValueActionMitigateActionEnum3)[keyof typeof updateFirewallConfigRequestValueActionMitigateActionEnum3];
-
-export const updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum = {
-	fixed_window: "fixed_window",
-	token_bucket: "token_bucket",
-} as const;
-
-export type UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey =
-	(typeof updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum)[keyof typeof updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum];
-
-export const updateFirewallConfigRequestValueActionMitigateRateLimitAction = {
-	log: "log",
-	challenge: "challenge",
-	deny: "deny",
-	rate_limit: "rate_limit",
-} as const;
-
-export type UpdateFirewallConfigRequestValueActionMitigateRateLimitActionKey =
-	(typeof updateFirewallConfigRequestValueActionMitigateRateLimitAction)[keyof typeof updateFirewallConfigRequestValueActionMitigateRateLimitAction];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum6 = {
-	host: "host",
-	path: "path",
-	method: "method",
-	header: "header",
-	query: "query",
-	cookie: "cookie",
-	target_path: "target_path",
-	route: "route",
-	raw_path: "raw_path",
-	ip_address: "ip_address",
-	region: "region",
-	protocol: "protocol",
-	scheme: "scheme",
-	environment: "environment",
-	domain_environment: "domain_environment",
-	user_agent: "user_agent",
-	geo_continent: "geo_continent",
-	geo_country: "geo_country",
-	geo_country_region: "geo_country_region",
-	geo_city: "geo_city",
-	geo_as_number: "geo_as_number",
-	ja4_digest: "ja4_digest",
-	ja3_digest: "ja3_digest",
-	rate_limit_api_id: "rate_limit_api_id",
-	server_action: "server_action",
-	bot_name: "bot_name",
-	bot_category: "bot_category",
-	bot_status: "bot_status",
-	bot_protection: "bot_protection",
-	shared_condition: "shared_condition",
-	traffic_source: "traffic_source",
-	ruleset: "ruleset",
-	response_code: "response_code",
-	response_header: "response_header",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum6Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum6)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsTypeEnum6];
-
-export const updateFirewallConfigRequestValueConditionGroupConditionsOpEnum6 = {
-	re: "re",
-	eq: "eq",
-	neq: "neq",
-	ex: "ex",
-	nex: "nex",
-	inc: "inc",
-	ninc: "ninc",
-	pre: "pre",
-	suf: "suf",
-	sub: "sub",
-	gt: "gt",
-	gte: "gte",
-	lt: "lt",
-	lte: "lte",
-	list: "list",
-} as const;
-
-export type UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum6Key =
-	(typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum6)[keyof typeof updateFirewallConfigRequestValueConditionGroupConditionsOpEnum6];
-
-export const updateFirewallConfigRequestValueActionMitigateActionEnum4 = {
-	log: "log",
-	challenge: "challenge",
-	deny: "deny",
-	bypass: "bypass",
-	rate_limit: "rate_limit",
-	redirect: "redirect",
-} as const;
-
-export type UpdateFirewallConfigRequestValueActionMitigateActionEnum4Key =
-	(typeof updateFirewallConfigRequestValueActionMitigateActionEnum4)[keyof typeof updateFirewallConfigRequestValueActionMitigateActionEnum4];
 
 export const updateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2 = {
 	fixed_window: "fixed_window",
@@ -138662,38 +139420,33 @@ export const actionEnum31 = {
 
 export type ActionEnum31Key = (typeof actionEnum31)[keyof typeof actionEnum31];
 
-export const updateFirewallConfigRequestValueMethodEnum = {
-	"*": "*",
-	GET: "GET",
-	HEAD: "HEAD",
-	POST: "POST",
-	PUT: "PUT",
-	PATCH: "PATCH",
-	DELETE: "DELETE",
-	OPTIONS: "OPTIONS",
-} as const;
-
-export type UpdateFirewallConfigRequestValueMethodEnumKey =
-	(typeof updateFirewallConfigRequestValueMethodEnum)[keyof typeof updateFirewallConfigRequestValueMethodEnum];
-
-export const updateFirewallConfigRequestValueMethodEnum2 = {
-	"*": "*",
-	GET: "GET",
-	HEAD: "HEAD",
-	POST: "POST",
-	PUT: "PUT",
-	PATCH: "PATCH",
-	DELETE: "DELETE",
-	OPTIONS: "OPTIONS",
-} as const;
-
-export type UpdateFirewallConfigRequestValueMethodEnum2Key =
-	(typeof updateFirewallConfigRequestValueMethodEnum2)[keyof typeof updateFirewallConfigRequestValueMethodEnum2];
-
 export type UpdateFirewallConfigBody =
 	| {
+			action: "rulesetAction.update";
+			/**
+			 * @maxLength 180
+			 */
+			id: string;
+			value: {
+				action: UpdateFirewallConfigRequestValueActionEnumKey;
+			};
+	  }
+	| {
+			action: "rulesetAction.remove";
+			/**
+			 * @maxLength 180
+			 */
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
 			action: "firewallEnabled";
-			id?: unknown | undefined;
+			id?: null | undefined;
+			value: boolean;
+	  }
+	| {
+			action: "rules.insert";
+			id?: null | undefined;
 			value: {
 				/**
 				 * @maxLength 160
@@ -138713,22 +139466,40 @@ export type UpdateFirewallConfigBody =
 						value?: (string | string[] | number) | undefined;
 					}[];
 				}[];
-				action?:
-					| {
-							mitigate?:
-								| {
-										action: UpdateFirewallConfigRequestValueActionMitigateActionEnumKey;
-								  }
-								| undefined;
-					  }
-					| undefined;
+				action: {
+					mitigate?:
+						| {
+								action: UpdateFirewallConfigRequestValueActionMitigateActionEnumKey;
+								rateLimit?:
+									| ({
+											algo: UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (UpdateFirewallConfigRequestValueActionMitigateRateLimitActionKey | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
 				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
+				validationErrors?: (string[] | null) | undefined;
 			};
 	  }
 	| {
-			action: "rules.insert";
-			id: unknown;
+			action: "rules.update";
+			id: string;
 			value: {
 				/**
 				 * @maxLength 160
@@ -138748,245 +139519,49 @@ export type UpdateFirewallConfigBody =
 						value?: (string | string[] | number) | undefined;
 					}[];
 				}[];
-				action?:
-					| {
-							mitigate?:
-								| {
-										action: UpdateFirewallConfigRequestValueActionMitigateActionEnum2Key;
-								  }
-								| undefined;
-					  }
-					| undefined;
+				action: {
+					mitigate?:
+						| {
+								action: UpdateFirewallConfigRequestValueActionMitigateActionEnum2Key;
+								rateLimit?:
+									| ({
+											algo: UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2Key;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (UpdateFirewallConfigRequestValueActionMitigateRateLimitAction2Key | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
 				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
+				validationErrors?: (string[] | null) | undefined;
 			};
-	  }
-	| {
-			action: "rules.update";
-			id: string;
-			value?: string | undefined;
 	  }
 	| {
 			action: "rules.remove";
 			id: string;
-			value: unknown;
+			value?: null | undefined;
 	  }
 	| {
 			action: "rules.priority";
-			id?: string | undefined;
-			value: {
-				/**
-				 * @maxLength 160
-				 */
-				name: string;
-				/**
-				 * @maxLength 256
-				 */
-				description?: string | undefined;
-				active: boolean;
-				conditionGroup: {
-					conditions: {
-						type: UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum3Key;
-						op: UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum3Key;
-						neg?: boolean | undefined;
-						key?: string | undefined;
-						value?: (string | string[] | number) | undefined;
-					}[];
-				}[];
-				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
-			};
-	  }
-	| {
-			action: "crs.update";
-			id: string;
-			value: {
-				/**
-				 * @maxLength 160
-				 */
-				name: string;
-				/**
-				 * @maxLength 256
-				 */
-				description?: string | undefined;
-				active: boolean;
-				conditionGroup: {
-					conditions: {
-						type: UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum4Key;
-						op: UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum4Key;
-						neg?: boolean | undefined;
-						key?: string | undefined;
-						value?: (string | string[] | number) | undefined;
-					}[];
-				}[];
-				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
-			};
-	  }
-	| {
-			action: "crs.disable";
-			id: unknown;
-			value?: unknown | undefined;
-	  }
-	| {
-			action: "ip.insert";
-			/**
-			 * @maxLength 180
-			 */
-			id: string;
-			value: {
-				action: UpdateFirewallConfigRequestValueActionEnumKey;
-			};
-	  }
-	| {
-			action: "ip.update";
-			/**
-			 * @maxLength 180
-			 */
-			id: string;
-			value?: string | undefined;
-	  }
-	| {
-			action: "ip.remove";
-			id?: string | undefined;
-			value: unknown;
-	  }
-	| {
-			action: "managedRules.update";
-			id?: string | undefined;
-			value: {
-				/**
-				 * @maxLength 160
-				 */
-				name: string;
-				/**
-				 * @maxLength 256
-				 */
-				description?: string | undefined;
-				active: boolean;
-				conditionGroup: {
-					conditions: {
-						type: UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum5Key;
-						op: UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum5Key;
-						neg?: boolean | undefined;
-						key?: string | undefined;
-						value?: (string | string[] | number) | undefined;
-					}[];
-				}[];
-				action: {
-					mitigate?:
-						| {
-								action: UpdateFirewallConfigRequestValueActionMitigateActionEnum3Key;
-								rateLimit?:
-									| (
-											| {
-													algo: UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey;
-													window: number;
-													limit: number;
-													keys: string[];
-													action?:
-														| (
-																| UpdateFirewallConfigRequestValueActionMitigateRateLimitActionKey
-																| (string & {})
-														  )
-														| undefined;
-											  }
-											| string
-									  )
-									| undefined;
-								redirect?:
-									| (
-											| {
-													location: string;
-													permanent: boolean;
-											  }
-											| string
-									  )
-									| undefined;
-								actionDuration?: (string | null) | undefined;
-								bypassSystem?: (boolean | null) | undefined;
-								logHeaders?: (string | string[]) | undefined;
-						  }
-						| undefined;
-				};
-				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
-			};
-	  }
-	| {
-			action: string;
-			id: string;
-			value: {
-				/**
-				 * @maxLength 160
-				 */
-				name: string;
-				/**
-				 * @maxLength 256
-				 */
-				description?: string | undefined;
-				active: boolean;
-				conditionGroup: {
-					conditions: {
-						type: UpdateFirewallConfigRequestValueConditionGroupConditionsTypeEnum6Key;
-						op: UpdateFirewallConfigRequestValueConditionGroupConditionsOpEnum6Key;
-						neg?: boolean | undefined;
-						key?: string | undefined;
-						value?: (string | string[] | number) | undefined;
-					}[];
-				}[];
-				action: {
-					mitigate?:
-						| {
-								action: UpdateFirewallConfigRequestValueActionMitigateActionEnum4Key;
-								rateLimit?:
-									| (
-											| {
-													algo: UpdateFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2Key;
-													window: number;
-													limit: number;
-													keys: string[];
-													action?:
-														| (
-																| UpdateFirewallConfigRequestValueActionMitigateRateLimitAction2Key
-																| (string & {})
-														  )
-														| undefined;
-											  }
-											| string
-									  )
-									| undefined;
-								redirect?:
-									| (
-											| {
-													location: string;
-													permanent: boolean;
-											  }
-											| string
-									  )
-									| undefined;
-								actionDuration?: (string | null) | undefined;
-								bypassSystem?: (boolean | null) | undefined;
-								logHeaders?: (string | string[]) | undefined;
-						  }
-						| undefined;
-				};
-				valid?: boolean | undefined;
-				validationErrors?: (string[] | string) | undefined;
-			};
-	  }
-	| {
-			action: string;
-			id: string;
-			value?: string | undefined;
-	  }
-	| {
-			action: string;
 			id: string;
 			value: number;
 	  }
 	| {
-			action: string;
+			action: "crs.update";
 			id: UpdateFirewallConfigRequestIdEnumKey;
 			value: {
 				active: boolean;
@@ -138994,13 +139569,13 @@ export type UpdateFirewallConfigBody =
 			};
 	  }
 	| {
-			action: string;
-			id?: string | undefined;
-			value?: string | undefined;
+			action: "crs.disable";
+			id?: null | undefined;
+			value?: null | undefined;
 	  }
 	| {
-			action: string;
-			id?: string | undefined;
+			action: "ip.insert";
+			id?: null | undefined;
 			value: {
 				hostname: string;
 				ip: string;
@@ -139009,7 +139584,7 @@ export type UpdateFirewallConfigBody =
 			};
 	  }
 	| {
-			action: string;
+			action: "ip.update";
 			id: string;
 			value: {
 				hostname: string;
@@ -139019,12 +139594,12 @@ export type UpdateFirewallConfigBody =
 			};
 	  }
 	| {
-			action: string;
+			action: "ip.remove";
 			id: string;
-			value?: string | undefined;
+			value?: null | undefined;
 	  }
 	| {
-			action: string;
+			action: "managedRules.update";
 			id: UpdateFirewallConfigRequestIdEnum2Key;
 			value: {
 				action?: UpdateFirewallConfigRequestValueActionEnum5Key | undefined;
@@ -139032,7 +139607,7 @@ export type UpdateFirewallConfigBody =
 			};
 	  }
 	| {
-			action: string;
+			action: "managedRuleGroup.update";
 			id: UpdateFirewallConfigRequestIdEnum3Key;
 			value: {
 				[key: string]: {
@@ -139042,41 +139617,17 @@ export type UpdateFirewallConfigBody =
 			};
 	  }
 	| {
-			action: string;
-			id?: string | undefined;
+			action: "botId.toggle";
+			id?: null | undefined;
+			/**
+			 * @description Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans).
+			 */
 			value: boolean;
 	  }
 	| {
-			action: string;
-			id?: string | undefined;
-			value: {
-				/**
-				 * @maxLength 256
-				 */
-				path: string;
-				method: UpdateFirewallConfigRequestValueMethodEnumKey;
-			};
-	  }
-	| {
-			action: string;
-			id: string;
-			value: {
-				/**
-				 * @maxLength 256
-				 */
-				path: string;
-				method: UpdateFirewallConfigRequestValueMethodEnum2Key;
-			};
-	  }
-	| {
-			action: string;
-			id: string;
-			value?: string | undefined;
-	  }
-	| {
-			action: string;
-			id?: string | undefined;
-			value: string | string[];
+			action: "logHeaders.update";
+			id?: null | undefined;
+			value: "*" | string[] | null;
 	  };
 
 export type UpdateFirewallConfigOptions = {
@@ -140104,6 +140655,10353 @@ export type DeleteSecurityFirewallConfigByConfigVersionResponses = {
 export type DeleteSecurityFirewallConfigByConfigVersionResponse =
 	DeleteSecurityFirewallConfigByConfigVersionStatus204;
 
+export type ListTeamFirewallConfigsQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const listTeamFirewallConfigsStatus200ActiveBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveBotIdRoutesMethodEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveBotIdRoutesMethodEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveBotIdRoutesMethodEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveChangesCreatorTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveChangesCreatorTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveChangesCreatorTypeEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsGenActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsGenActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsGenActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsJavaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsJavaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsJavaActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsLfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsLfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsLfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsMaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsMaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsMaActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsPhpActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsPhpActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsPhpActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsRceActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsRceActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsRceActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsRfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsRfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsRfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsSdActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsSdActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsSdActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsSfActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsSfActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsSfActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsSqliActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsSqliActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsSqliActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveCrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveCrsXssActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveCrsXssActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveCrsXssActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveIpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveIpsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveIpsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveIpsActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveManagedRulesAiBotsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveManagedRulesAiBotsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveManagedRulesAiBotsActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveManagedRulesBotProtectionActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveManagedRulesBotProtectionActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveManagedRulesBotProtectionActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveManagedRulesOwaspActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveManagedRulesOwaspActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveManagedRulesOwaspActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveManagedRulesTrafficSourcesActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveManagedRulesTrafficSourcesActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveManagedRulesTrafficSourcesActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveManagedRulesVercelRulesetActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveManagedRulesVercelRulesetActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveManagedRulesVercelRulesetActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum2];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum2];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum2)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum2];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum2)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum2];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum34 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum34Key = (typeof actionEnum34)[keyof typeof actionEnum34];
+
+export const actionEnum35 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum35Key = (typeof actionEnum35)[keyof typeof actionEnum35];
+
+export const algoEnum16 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum16Key = (typeof algoEnum16)[keyof typeof algoEnum16];
+
+export const listTeamFirewallConfigsStatus200DraftBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftBotIdRoutesMethodEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftBotIdRoutesMethodEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftBotIdRoutesMethodEnum];
+
+export const listTeamFirewallConfigsStatus200DraftChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftChangesCreatorTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftChangesCreatorTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftChangesCreatorTypeEnum];
+
+export const listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsGenActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsGenActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsGenActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsJavaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsJavaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsJavaActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsLfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsLfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsLfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsMaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsMaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsMaActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsPhpActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsPhpActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsPhpActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsRceActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsRceActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsRceActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsRfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsRfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsRfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsSdActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsSdActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsSdActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsSfActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsSfActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsSfActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsSqliActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsSqliActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsSqliActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftCrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftCrsXssActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftCrsXssActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftCrsXssActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftIpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftIpsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftIpsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftIpsActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftManagedRulesAiBotsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftManagedRulesAiBotsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftManagedRulesAiBotsActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftManagedRulesBotProtectionActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftManagedRulesBotProtectionActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftManagedRulesBotProtectionActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftManagedRulesOwaspActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftManagedRulesOwaspActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftManagedRulesOwaspActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftManagedRulesTrafficSourcesActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftManagedRulesTrafficSourcesActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftManagedRulesTrafficSourcesActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftManagedRulesVercelRulesetActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftManagedRulesVercelRulesetActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftManagedRulesVercelRulesetActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum2];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum2];
+
+export const listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum2)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum2];
+
+export const listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum2)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum2];
+
+export const listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum2)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum2];
+
+export const listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum36 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum36Key = (typeof actionEnum36)[keyof typeof actionEnum36];
+
+export const actionEnum37 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum37Key = (typeof actionEnum37)[keyof typeof actionEnum37];
+
+export const algoEnum17 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum17Key = (typeof algoEnum17)[keyof typeof algoEnum17];
+
+export const listTeamFirewallConfigsStatus200VersionsBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsBotIdRoutesMethodEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsBotIdRoutesMethodEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsBotIdRoutesMethodEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsChangesCreatorTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsChangesCreatorTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsChangesCreatorTypeEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsGenActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsGenActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsGenActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsJavaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsJavaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsJavaActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsLfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsLfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsLfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsMaActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsMaActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsMaActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsPhpActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsPhpActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsPhpActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsRceActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsRceActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsRceActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsRfiActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsRfiActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsRfiActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsSdActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsSdActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsSdActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsSfActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsSfActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsSfActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsSqliActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsSqliActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsSqliActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsCrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsCrsXssActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsCrsXssActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsCrsXssActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsIpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsIpsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsIpsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsIpsActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsManagedRulesAiBotsActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsManagedRulesAiBotsActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsManagedRulesAiBotsActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsManagedRulesBotProtectionActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsManagedRulesBotProtectionActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsManagedRulesBotProtectionActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsManagedRulesOwaspActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsManagedRulesOwaspActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsManagedRulesOwaspActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsManagedRulesTrafficSourcesActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsManagedRulesTrafficSourcesActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsManagedRulesTrafficSourcesActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsManagedRulesVercelRulesetActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsManagedRulesVercelRulesetActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsManagedRulesVercelRulesetActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum2];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum2)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum2];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum2)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum2];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum2)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum2];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum2Key =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum2)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum2];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsOpEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsOpEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsOpEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsTypeEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsTypeEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitActionEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitActionEnum];
+
+export const listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof listTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum38 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum38Key = (typeof actionEnum38)[keyof typeof actionEnum38];
+
+export const actionEnum39 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum39Key = (typeof actionEnum39)[keyof typeof actionEnum39];
+
+export const algoEnum18 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum18Key = (typeof algoEnum18)[keyof typeof algoEnum18];
+
+export type ListTeamFirewallConfigsStatus200 = {
+	active: {
+		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: ListTeamFirewallConfigsStatus200ActiveBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: ListTeamFirewallConfigsStatus200ActiveChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
+		conditions?:
+			| {
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200ActiveConditionsConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+			  }[]
+			| undefined;
+		crs?:
+			| {
+					gen: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsGenActionEnumKey;
+						active: false | true;
+					};
+					java: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsJavaActionEnumKey;
+						active: false | true;
+					};
+					lfi: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsLfiActionEnumKey;
+						active: false | true;
+					};
+					ma: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsMaActionEnumKey;
+						active: false | true;
+					};
+					php: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsPhpActionEnumKey;
+						active: false | true;
+					};
+					rce: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsRceActionEnumKey;
+						active: false | true;
+					};
+					rfi: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsRfiActionEnumKey;
+						active: false | true;
+					};
+					sd: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsSdActionEnumKey;
+						active: false | true;
+					};
+					sf: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsSfActionEnumKey;
+						active: false | true;
+					};
+					sqli: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsSqliActionEnumKey;
+						active: false | true;
+					};
+					xss: {
+						action: ListTeamFirewallConfigsStatus200ActiveCrsXssActionEnumKey;
+						active: false | true;
+					};
+			  }
+			| undefined;
+		firewallEnabled: false | true;
+		id: string;
+		ips: {
+			action: ListTeamFirewallConfigsStatus200ActiveIpsActionEnumKey;
+			hostname: string;
+			id: string;
+			ip: string;
+			notes?: string | undefined;
+		}[];
+		logHeaders?: (string[] | "*") | undefined;
+		managedRules?:
+			| {
+					ai_bots?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200ActiveManagedRulesAiBotsActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					bot_protection?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200ActiveManagedRulesBotProtectionActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					owasp?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200ActiveManagedRulesOwaspActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					traffic_sources?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200ActiveManagedRulesTrafficSourcesActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					vercel_ruleset?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200ActiveManagedRulesVercelRulesetActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+			  }
+			| undefined;
+		ownerId: string;
+		projectKey: string;
+		rules: (
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnumKey;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnumKey | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnumKey;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: true;
+					validationErrors: unknown;
+			  }
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateActionEnum2Key;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitActionEnum2Key | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2Key;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsOpEnum2Key;
+							type: ListTeamFirewallConfigsStatus200ActiveRulesConditionGroupConditionsTypeEnum2Key;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: false;
+					validationErrors: string[];
+			  }
+		)[];
+		rulesets?:
+			| (
+					| {
+							active: false | true;
+							conditionGroup: {
+								conditions: {
+									key?: string | undefined;
+									neg?: (false | true) | undefined;
+									op: ListTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsOpEnumKey;
+									type: ListTeamFirewallConfigsStatus200ActiveRulesetsConditionGroupConditionsTypeEnumKey;
+									value?: (string | number | string[]) | undefined;
+								}[];
+							}[];
+							description?: string | undefined;
+							id: string;
+							name: string;
+							action?:
+								| {
+										mitigate?:
+											| {
+													action: ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateActionEnumKey;
+													actionDuration?: (string | null) | undefined;
+													bypassSystem?: ((false | true) | null) | undefined;
+													logHeaders?: (string[] | "*") | undefined;
+													rateLimit?:
+														| ({
+																action?:
+																	| (ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitActionEnumKey | null)
+																	| undefined;
+																algo: ListTeamFirewallConfigsStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnumKey;
+																keys: string[];
+																limit: number;
+																window: number;
+														  } | null)
+														| undefined;
+													redirect?:
+														| ({
+																location: string;
+																permanent: false | true;
+														  } | null)
+														| undefined;
+											  }
+											| undefined;
+								  }
+								| undefined;
+					  }[]
+					| {
+							[key: string]: {
+								action: ActionEnum34Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?: (ActionEnum35Key | null) | undefined;
+											algo: AlgoEnum16Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+							};
+					  }
+			  )
+			| undefined;
+		updatedAt: string;
+		version: number;
+	} | null;
+	draft: {
+		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: ListTeamFirewallConfigsStatus200DraftBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: ListTeamFirewallConfigsStatus200DraftChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
+		conditions?:
+			| {
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200DraftConditionsConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+			  }[]
+			| undefined;
+		crs?:
+			| {
+					gen: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsGenActionEnumKey;
+						active: false | true;
+					};
+					java: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsJavaActionEnumKey;
+						active: false | true;
+					};
+					lfi: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsLfiActionEnumKey;
+						active: false | true;
+					};
+					ma: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsMaActionEnumKey;
+						active: false | true;
+					};
+					php: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsPhpActionEnumKey;
+						active: false | true;
+					};
+					rce: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsRceActionEnumKey;
+						active: false | true;
+					};
+					rfi: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsRfiActionEnumKey;
+						active: false | true;
+					};
+					sd: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsSdActionEnumKey;
+						active: false | true;
+					};
+					sf: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsSfActionEnumKey;
+						active: false | true;
+					};
+					sqli: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsSqliActionEnumKey;
+						active: false | true;
+					};
+					xss: {
+						action: ListTeamFirewallConfigsStatus200DraftCrsXssActionEnumKey;
+						active: false | true;
+					};
+			  }
+			| undefined;
+		firewallEnabled: false | true;
+		id: string;
+		ips: {
+			action: ListTeamFirewallConfigsStatus200DraftIpsActionEnumKey;
+			hostname: string;
+			id: string;
+			ip: string;
+			notes?: string | undefined;
+		}[];
+		logHeaders?: (string[] | "*") | undefined;
+		managedRules?:
+			| {
+					ai_bots?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200DraftManagedRulesAiBotsActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					bot_protection?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200DraftManagedRulesBotProtectionActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					owasp?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200DraftManagedRulesOwaspActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					traffic_sources?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200DraftManagedRulesTrafficSourcesActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					vercel_ruleset?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200DraftManagedRulesVercelRulesetActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+			  }
+			| undefined;
+		ownerId: string;
+		projectKey: string;
+		rules: (
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnumKey;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnumKey | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnumKey;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: true;
+					validationErrors: unknown;
+			  }
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200DraftRulesActionMitigateActionEnum2Key;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitActionEnum2Key | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200DraftRulesActionMitigateRateLimitAlgoEnum2Key;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsOpEnum2Key;
+							type: ListTeamFirewallConfigsStatus200DraftRulesConditionGroupConditionsTypeEnum2Key;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: false;
+					validationErrors: string[];
+			  }
+		)[];
+		rulesets?:
+			| (
+					| {
+							active: false | true;
+							conditionGroup: {
+								conditions: {
+									key?: string | undefined;
+									neg?: (false | true) | undefined;
+									op: ListTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsOpEnumKey;
+									type: ListTeamFirewallConfigsStatus200DraftRulesetsConditionGroupConditionsTypeEnumKey;
+									value?: (string | number | string[]) | undefined;
+								}[];
+							}[];
+							description?: string | undefined;
+							id: string;
+							name: string;
+							action?:
+								| {
+										mitigate?:
+											| {
+													action: ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateActionEnumKey;
+													actionDuration?: (string | null) | undefined;
+													bypassSystem?: ((false | true) | null) | undefined;
+													logHeaders?: (string[] | "*") | undefined;
+													rateLimit?:
+														| ({
+																action?:
+																	| (ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitActionEnumKey | null)
+																	| undefined;
+																algo: ListTeamFirewallConfigsStatus200DraftRulesetsActionMitigateRateLimitAlgoEnumKey;
+																keys: string[];
+																limit: number;
+																window: number;
+														  } | null)
+														| undefined;
+													redirect?:
+														| ({
+																location: string;
+																permanent: false | true;
+														  } | null)
+														| undefined;
+											  }
+											| undefined;
+								  }
+								| undefined;
+					  }[]
+					| {
+							[key: string]: {
+								action: ActionEnum36Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?: (ActionEnum37Key | null) | undefined;
+											algo: AlgoEnum17Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+							};
+					  }
+			  )
+			| undefined;
+		updatedAt: string;
+		version: number;
+	} | null;
+	versions: {
+		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: ListTeamFirewallConfigsStatus200VersionsBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: ListTeamFirewallConfigsStatus200VersionsChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
+		conditions?:
+			| {
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200VersionsConditionsConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+			  }[]
+			| undefined;
+		crs?:
+			| {
+					gen: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsGenActionEnumKey;
+						active: false | true;
+					};
+					java: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsJavaActionEnumKey;
+						active: false | true;
+					};
+					lfi: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsLfiActionEnumKey;
+						active: false | true;
+					};
+					ma: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsMaActionEnumKey;
+						active: false | true;
+					};
+					php: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsPhpActionEnumKey;
+						active: false | true;
+					};
+					rce: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsRceActionEnumKey;
+						active: false | true;
+					};
+					rfi: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsRfiActionEnumKey;
+						active: false | true;
+					};
+					sd: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsSdActionEnumKey;
+						active: false | true;
+					};
+					sf: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsSfActionEnumKey;
+						active: false | true;
+					};
+					sqli: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsSqliActionEnumKey;
+						active: false | true;
+					};
+					xss: {
+						action: ListTeamFirewallConfigsStatus200VersionsCrsXssActionEnumKey;
+						active: false | true;
+					};
+			  }
+			| undefined;
+		firewallEnabled: false | true;
+		id: string;
+		ips: {
+			action: ListTeamFirewallConfigsStatus200VersionsIpsActionEnumKey;
+			hostname: string;
+			id: string;
+			ip: string;
+			notes?: string | undefined;
+		}[];
+		logHeaders?: (string[] | "*") | undefined;
+		managedRules?:
+			| {
+					ai_bots?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200VersionsManagedRulesAiBotsActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					bot_protection?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200VersionsManagedRulesBotProtectionActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					owasp?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200VersionsManagedRulesOwaspActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					traffic_sources?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200VersionsManagedRulesTrafficSourcesActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					vercel_ruleset?:
+						| {
+								action?:
+									| ListTeamFirewallConfigsStatus200VersionsManagedRulesVercelRulesetActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+			  }
+			| undefined;
+		ownerId: string;
+		projectKey: string;
+		rules: (
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnumKey;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnumKey | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnumKey;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnumKey;
+							type: ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: true;
+					validationErrors: unknown;
+			  }
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateActionEnum2Key;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitActionEnum2Key | null)
+													| undefined;
+												algo: ListTeamFirewallConfigsStatus200VersionsRulesActionMitigateRateLimitAlgoEnum2Key;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsOpEnum2Key;
+							type: ListTeamFirewallConfigsStatus200VersionsRulesConditionGroupConditionsTypeEnum2Key;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: false;
+					validationErrors: string[];
+			  }
+		)[];
+		rulesets?:
+			| (
+					| {
+							active: false | true;
+							conditionGroup: {
+								conditions: {
+									key?: string | undefined;
+									neg?: (false | true) | undefined;
+									op: ListTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsOpEnumKey;
+									type: ListTeamFirewallConfigsStatus200VersionsRulesetsConditionGroupConditionsTypeEnumKey;
+									value?: (string | number | string[]) | undefined;
+								}[];
+							}[];
+							description?: string | undefined;
+							id: string;
+							name: string;
+							action?:
+								| {
+										mitigate?:
+											| {
+													action: ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateActionEnumKey;
+													actionDuration?: (string | null) | undefined;
+													bypassSystem?: ((false | true) | null) | undefined;
+													logHeaders?: (string[] | "*") | undefined;
+													rateLimit?:
+														| ({
+																action?:
+																	| (ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitActionEnumKey | null)
+																	| undefined;
+																algo: ListTeamFirewallConfigsStatus200VersionsRulesetsActionMitigateRateLimitAlgoEnumKey;
+																keys: string[];
+																limit: number;
+																window: number;
+														  } | null)
+														| undefined;
+													redirect?:
+														| ({
+																location: string;
+																permanent: false | true;
+														  } | null)
+														| undefined;
+											  }
+											| undefined;
+								  }
+								| undefined;
+					  }[]
+					| {
+							[key: string]: {
+								action: ActionEnum38Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?: (ActionEnum39Key | null) | undefined;
+											algo: AlgoEnum18Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+							};
+					  }
+			  )
+			| undefined;
+		updatedAt: string;
+		version: number;
+	}[];
+};
+
+export type ListTeamFirewallConfigsStatus400 = unknown;
+
+export type ListTeamFirewallConfigsStatus401 = unknown;
+
+export type ListTeamFirewallConfigsStatus403 = unknown;
+
+export type ListTeamFirewallConfigsStatus404 = unknown;
+
+export type ListTeamFirewallConfigsStatus410 = unknown;
+
+export type ListTeamFirewallConfigsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query?: ListTeamFirewallConfigsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListTeamFirewallConfigsResponses = {
+	"200": ListTeamFirewallConfigsStatus200;
+	"400": ListTeamFirewallConfigsStatus400;
+	"401": ListTeamFirewallConfigsStatus401;
+	"403": ListTeamFirewallConfigsStatus403;
+	"404": ListTeamFirewallConfigsStatus404;
+	"410": ListTeamFirewallConfigsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListTeamFirewallConfigsResponse = ListTeamFirewallConfigsStatus200;
+
+export type PutTeamFirewallConfigQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const putTeamFirewallConfigStatus200ActiveBotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveBotIdRoutesMethodEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveBotIdRoutesMethodEnum];
+
+export const putTeamFirewallConfigStatus200ActiveChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveChangesCreatorTypeEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveChangesCreatorTypeEnum];
+
+export const putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnum];
+
+export const putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsTypeEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsTypeEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsGenActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsGenActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsGenActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsJavaActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsJavaActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsJavaActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsLfiActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsLfiActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsLfiActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsMaActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsMaActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsMaActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsPhpActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsPhpActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsPhpActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsRceActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsRceActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsRceActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsRfiActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsRfiActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsRfiActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsSdActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsSdActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsSdActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsSfActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsSfActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsSfActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsSqliActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsSqliActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsSqliActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveCrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveCrsXssActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveCrsXssActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveCrsXssActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveIpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveIpsActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveIpsActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveIpsActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveManagedRulesAiBotsActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveManagedRulesAiBotsActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveManagedRulesAiBotsActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveManagedRulesBotProtectionActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveManagedRulesBotProtectionActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveManagedRulesBotProtectionActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveManagedRulesOwaspActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveManagedRulesOwaspActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveManagedRulesOwaspActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveManagedRulesTrafficSourcesActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveManagedRulesTrafficSourcesActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveManagedRulesTrafficSourcesActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveManagedRulesVercelRulesetActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveManagedRulesVercelRulesetActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveManagedRulesVercelRulesetActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum2Key =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum2)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum2];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum2Key =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum2)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum2];
+
+export const putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2];
+
+export const putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum2Key =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum2)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum2];
+
+export const putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum2Key =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum2)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum2];
+
+export const putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsOpEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsOpEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsOpEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsTypeEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsTypeEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitActionEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitActionEnum];
+
+export const putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof putTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum43 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum43Key = (typeof actionEnum43)[keyof typeof actionEnum43];
+
+export const actionEnum44 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum44Key = (typeof actionEnum44)[keyof typeof actionEnum44];
+
+export const algoEnum19 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum19Key = (typeof algoEnum19)[keyof typeof algoEnum19];
+
+export type PutTeamFirewallConfigStatus200 = {
+	active: {
+		botIdEnabled?: (false | true) | undefined;
+		botIdRoutes?:
+			| {
+					id: string;
+					method: PutTeamFirewallConfigStatus200ActiveBotIdRoutesMethodEnumKey;
+					path: string;
+			  }[]
+			| undefined;
+		changes: {
+			/**
+			 * @description Who made the change. Unset on changes recorded without a creator.
+			 */
+			creator?:
+				| {
+						/**
+						 * @description The principal's ID; for an integration, its configuration ID.
+						 */
+						id: string;
+						type: PutTeamFirewallConfigStatus200ActiveChangesCreatorTypeEnumKey;
+						/**
+						 * @description The display name of an app or integration creator, when available.
+						 */
+						name?: string | undefined;
+				  }
+				| undefined;
+		}[];
+		conditions?:
+			| {
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: PutTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsOpEnumKey;
+							type: PutTeamFirewallConfigStatus200ActiveConditionsConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+			  }[]
+			| undefined;
+		crs?:
+			| {
+					gen: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsGenActionEnumKey;
+						active: false | true;
+					};
+					java: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsJavaActionEnumKey;
+						active: false | true;
+					};
+					lfi: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsLfiActionEnumKey;
+						active: false | true;
+					};
+					ma: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsMaActionEnumKey;
+						active: false | true;
+					};
+					php: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsPhpActionEnumKey;
+						active: false | true;
+					};
+					rce: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsRceActionEnumKey;
+						active: false | true;
+					};
+					rfi: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsRfiActionEnumKey;
+						active: false | true;
+					};
+					sd: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsSdActionEnumKey;
+						active: false | true;
+					};
+					sf: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsSfActionEnumKey;
+						active: false | true;
+					};
+					sqli: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsSqliActionEnumKey;
+						active: false | true;
+					};
+					xss: {
+						action: PutTeamFirewallConfigStatus200ActiveCrsXssActionEnumKey;
+						active: false | true;
+					};
+			  }
+			| undefined;
+		firewallEnabled: false | true;
+		id: string;
+		ips: {
+			action: PutTeamFirewallConfigStatus200ActiveIpsActionEnumKey;
+			hostname: string;
+			id: string;
+			ip: string;
+			notes?: string | undefined;
+		}[];
+		logHeaders?: (string[] | "*") | undefined;
+		managedRules?:
+			| {
+					ai_bots?:
+						| {
+								action?:
+									| PutTeamFirewallConfigStatus200ActiveManagedRulesAiBotsActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					bot_protection?:
+						| {
+								action?:
+									| PutTeamFirewallConfigStatus200ActiveManagedRulesBotProtectionActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					owasp?:
+						| {
+								action?:
+									| PutTeamFirewallConfigStatus200ActiveManagedRulesOwaspActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					traffic_sources?:
+						| {
+								action?:
+									| PutTeamFirewallConfigStatus200ActiveManagedRulesTrafficSourcesActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+					vercel_ruleset?:
+						| {
+								action?:
+									| PutTeamFirewallConfigStatus200ActiveManagedRulesVercelRulesetActionEnumKey
+									| undefined;
+								active: false | true;
+								updatedAt?: string | undefined;
+								userId?: string | undefined;
+								username?: string | undefined;
+						  }
+						| undefined;
+			  }
+			| undefined;
+		ownerId: string;
+		projectKey: string;
+		rules: (
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: PutTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnumKey;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnumKey | null)
+													| undefined;
+												algo: PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnumKey;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnumKey;
+							type: PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnumKey;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: true;
+					validationErrors: unknown;
+			  }
+			| {
+					action: {
+						mitigate?:
+							| {
+									action: PutTeamFirewallConfigStatus200ActiveRulesActionMitigateActionEnum2Key;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?:
+													| (PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitActionEnum2Key | null)
+													| undefined;
+												algo: PutTeamFirewallConfigStatus200ActiveRulesActionMitigateRateLimitAlgoEnum2Key;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+							  }
+							| undefined;
+					};
+					active: false | true;
+					conditionGroup: {
+						conditions: {
+							key?: string | undefined;
+							neg?: (false | true) | undefined;
+							op: PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsOpEnum2Key;
+							type: PutTeamFirewallConfigStatus200ActiveRulesConditionGroupConditionsTypeEnum2Key;
+							value?: (string | number | string[]) | undefined;
+						}[];
+					}[];
+					description?: string | undefined;
+					id: string;
+					name: string;
+					valid: false;
+					validationErrors: string[];
+			  }
+		)[];
+		rulesets?:
+			| (
+					| {
+							active: false | true;
+							conditionGroup: {
+								conditions: {
+									key?: string | undefined;
+									neg?: (false | true) | undefined;
+									op: PutTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsOpEnumKey;
+									type: PutTeamFirewallConfigStatus200ActiveRulesetsConditionGroupConditionsTypeEnumKey;
+									value?: (string | number | string[]) | undefined;
+								}[];
+							}[];
+							description?: string | undefined;
+							id: string;
+							name: string;
+							action?:
+								| {
+										mitigate?:
+											| {
+													action: PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateActionEnumKey;
+													actionDuration?: (string | null) | undefined;
+													bypassSystem?: ((false | true) | null) | undefined;
+													logHeaders?: (string[] | "*") | undefined;
+													rateLimit?:
+														| ({
+																action?:
+																	| (PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitActionEnumKey | null)
+																	| undefined;
+																algo: PutTeamFirewallConfigStatus200ActiveRulesetsActionMitigateRateLimitAlgoEnumKey;
+																keys: string[];
+																limit: number;
+																window: number;
+														  } | null)
+														| undefined;
+													redirect?:
+														| ({
+																location: string;
+																permanent: false | true;
+														  } | null)
+														| undefined;
+											  }
+											| undefined;
+								  }
+								| undefined;
+					  }[]
+					| {
+							[key: string]: {
+								action: ActionEnum43Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?: (ActionEnum44Key | null) | undefined;
+											algo: AlgoEnum19Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+							};
+					  }
+			  )
+			| undefined;
+		updatedAt: string;
+		version: number;
+	};
+};
+
+export type PutTeamFirewallConfigStatus400 = unknown;
+
+export type PutTeamFirewallConfigStatus401 = unknown;
+
+export type PutTeamFirewallConfigStatus402 = unknown;
+
+export type PutTeamFirewallConfigStatus403 = unknown;
+
+export type PutTeamFirewallConfigStatus404 = unknown;
+
+export type PutTeamFirewallConfigStatus410 = unknown;
+
+export type PutTeamFirewallConfigStatus500 = unknown;
+
+export const actionEnum40 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type ActionEnum40Key = (typeof actionEnum40)[keyof typeof actionEnum40];
+
+export const actionEnum41 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type ActionEnum41Key = (typeof actionEnum41)[keyof typeof actionEnum41];
+
+export const putTeamFirewallConfigRequestCrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsSdActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsSdActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsSdActionEnum];
+
+export const putTeamFirewallConfigRequestCrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsMaActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsMaActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsMaActionEnum];
+
+export const putTeamFirewallConfigRequestCrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsLfiActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsLfiActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsLfiActionEnum];
+
+export const putTeamFirewallConfigRequestCrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsRfiActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsRfiActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsRfiActionEnum];
+
+export const putTeamFirewallConfigRequestCrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsRceActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsRceActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsRceActionEnum];
+
+export const putTeamFirewallConfigRequestCrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsPhpActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsPhpActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsPhpActionEnum];
+
+export const putTeamFirewallConfigRequestCrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsGenActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsGenActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsGenActionEnum];
+
+export const putTeamFirewallConfigRequestCrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsXssActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsXssActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsXssActionEnum];
+
+export const putTeamFirewallConfigRequestCrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsSqliActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsSqliActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsSqliActionEnum];
+
+export const putTeamFirewallConfigRequestCrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsSfActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsSfActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsSfActionEnum];
+
+export const putTeamFirewallConfigRequestCrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestCrsJavaActionEnumKey =
+	(typeof putTeamFirewallConfigRequestCrsJavaActionEnum)[keyof typeof putTeamFirewallConfigRequestCrsJavaActionEnum];
+
+export const putTeamFirewallConfigRequestRulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	user_agent: "user_agent",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesConditionGroupConditionsTypeEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesConditionGroupConditionsTypeEnum)[keyof typeof putTeamFirewallConfigRequestRulesConditionGroupConditionsTypeEnum];
+
+export const putTeamFirewallConfigRequestRulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesConditionGroupConditionsOpEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesConditionGroupConditionsOpEnum)[keyof typeof putTeamFirewallConfigRequestRulesConditionGroupConditionsOpEnum];
+
+export const putTeamFirewallConfigRequestRulesActionMitigateActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesActionMitigateActionEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesActionMitigateActionEnum)[keyof typeof putTeamFirewallConfigRequestRulesActionMitigateActionEnum];
+
+export const putTeamFirewallConfigRequestRulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesActionMitigateRateLimitAlgoEnum)[keyof typeof putTeamFirewallConfigRequestRulesActionMitigateRateLimitAlgoEnum];
+
+export const putTeamFirewallConfigRequestRulesActionMitigateRateLimitAction = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesActionMitigateRateLimitActionKey =
+	(typeof putTeamFirewallConfigRequestRulesActionMitigateRateLimitAction)[keyof typeof putTeamFirewallConfigRequestRulesActionMitigateRateLimitAction];
+
+export const putTeamFirewallConfigRequestRulesetsConditionGroupConditionsTypeEnum = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesetsConditionGroupConditionsTypeEnum)[keyof typeof putTeamFirewallConfigRequestRulesetsConditionGroupConditionsTypeEnum];
+
+export const putTeamFirewallConfigRequestRulesetsConditionGroupConditionsOpEnum = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesetsConditionGroupConditionsOpEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesetsConditionGroupConditionsOpEnum)[keyof typeof putTeamFirewallConfigRequestRulesetsConditionGroupConditionsOpEnum];
+
+export const putTeamFirewallConfigRequestRulesetsActionMitigateActionEnum = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestRulesetsActionMitigateActionEnumKey =
+	(typeof putTeamFirewallConfigRequestRulesetsActionMitigateActionEnum)[keyof typeof putTeamFirewallConfigRequestRulesetsActionMitigateActionEnum];
+
+export const actionEnum42 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	allow: "allow",
+} as const;
+
+export type ActionEnum42Key = (typeof actionEnum42)[keyof typeof actionEnum42];
+
+export const putTeamFirewallConfigRequestIpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type PutTeamFirewallConfigRequestIpsActionEnumKey =
+	(typeof putTeamFirewallConfigRequestIpsActionEnum)[keyof typeof putTeamFirewallConfigRequestIpsActionEnum];
+
+export type PutTeamFirewallConfigBody = {
+	firewallEnabled: boolean;
+	managedRules?:
+		| {
+				[key: string]:
+					| unknown
+					| {
+							active: boolean;
+							action?: ActionEnum40Key | undefined;
+							ruleGroups?:
+								| {
+										[key: string]: {
+											active?: boolean | undefined;
+											action?: ActionEnum41Key | undefined;
+										};
+								  }
+								| undefined;
+					  };
+		  }
+		| undefined;
+	crs?:
+		| {
+				sd?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsSdActionEnumKey;
+					  }
+					| undefined;
+				ma?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsMaActionEnumKey;
+					  }
+					| undefined;
+				lfi?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsLfiActionEnumKey;
+					  }
+					| undefined;
+				rfi?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsRfiActionEnumKey;
+					  }
+					| undefined;
+				rce?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsRceActionEnumKey;
+					  }
+					| undefined;
+				php?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsPhpActionEnumKey;
+					  }
+					| undefined;
+				gen?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsGenActionEnumKey;
+					  }
+					| undefined;
+				xss?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsXssActionEnumKey;
+					  }
+					| undefined;
+				sqli?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsSqliActionEnumKey;
+					  }
+					| undefined;
+				sf?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsSfActionEnumKey;
+					  }
+					| undefined;
+				java?:
+					| {
+							active: boolean;
+							action: PutTeamFirewallConfigRequestCrsJavaActionEnumKey;
+					  }
+					| undefined;
+		  }
+		| undefined;
+	rules?:
+		| {
+				id?: string | undefined;
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: PutTeamFirewallConfigRequestRulesConditionGroupConditionsTypeEnumKey;
+						op: PutTeamFirewallConfigRequestRulesConditionGroupConditionsOpEnumKey;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action: {
+					mitigate?:
+						| {
+								action: PutTeamFirewallConfigRequestRulesActionMitigateActionEnumKey;
+								rateLimit?:
+									| (
+											| {
+													algo: PutTeamFirewallConfigRequestRulesActionMitigateRateLimitAlgoEnumKey;
+													window: number;
+													limit: number;
+													keys: string[];
+													action?:
+														| (
+																| PutTeamFirewallConfigRequestRulesActionMitigateRateLimitActionKey
+																| (string & {})
+														  )
+														| undefined;
+											  }
+											| string
+									  )
+									| undefined;
+								redirect?:
+									| (
+											| {
+													location: string;
+													permanent: boolean;
+											  }
+											| string
+									  )
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: (string | string[]) | undefined;
+						  }
+						| undefined;
+				};
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | string) | undefined;
+		  }[]
+		| undefined;
+	rulesets?:
+		| (
+				| {
+						id?: string | undefined;
+						/**
+						 * @maxLength 160
+						 */
+						name: string;
+						/**
+						 * @maxLength 256
+						 */
+						description?: string | undefined;
+						active: boolean;
+						conditionGroup: {
+							conditions: {
+								type: PutTeamFirewallConfigRequestRulesetsConditionGroupConditionsTypeEnumKey;
+								op: PutTeamFirewallConfigRequestRulesetsConditionGroupConditionsOpEnumKey;
+								neg?: boolean | undefined;
+								key?: string | undefined;
+								value?: (string | string[] | number) | undefined;
+							}[];
+						}[];
+						action?:
+							| {
+									mitigate?:
+										| {
+												action: PutTeamFirewallConfigRequestRulesetsActionMitigateActionEnumKey;
+										  }
+										| undefined;
+							  }
+							| undefined;
+						valid?: boolean | undefined;
+						validationErrors?: (string[] | string) | undefined;
+				  }[]
+				| {
+						[key: string]: {
+							action: ActionEnum42Key;
+						};
+				  }
+		  )
+		| undefined;
+	ips?:
+		| {
+				id?: string | undefined;
+				hostname: string;
+				ip: string;
+				notes?: string | undefined;
+				action: PutTeamFirewallConfigRequestIpsActionEnumKey;
+		  }[]
+		| undefined;
+	/**
+	 * @description Enable BotID Deep Analysis. Deep Analysis requires Pro or Enterprise. Basic BotID is available on all plans.
+	 */
+	botIdEnabled?: boolean | undefined;
+	logHeaders?: (string | string[]) | undefined;
+};
+
+export type PutTeamFirewallConfigOptions = {
+	body: PutTeamFirewallConfigBody;
+	path?: never | undefined;
+	query?: PutTeamFirewallConfigQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type PutTeamFirewallConfigResponses = {
+	"200": PutTeamFirewallConfigStatus200;
+	"400": PutTeamFirewallConfigStatus400;
+	"401": PutTeamFirewallConfigStatus401;
+	"402": PutTeamFirewallConfigStatus402;
+	"403": PutTeamFirewallConfigStatus403;
+	"404": PutTeamFirewallConfigStatus404;
+	"410": PutTeamFirewallConfigStatus410;
+	"500": PutTeamFirewallConfigStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutTeamFirewallConfigResponse = PutTeamFirewallConfigStatus200;
+
+export type UpdateTeamFirewallConfigQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const updateTeamFirewallConfigStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey =
+	(typeof updateTeamFirewallConfigStatus200BotIdRoutesMethodEnum)[keyof typeof updateTeamFirewallConfigStatus200BotIdRoutesMethodEnum];
+
+export const updateTeamFirewallConfigStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ChangesCreatorTypeEnum)[keyof typeof updateTeamFirewallConfigStatus200ChangesCreatorTypeEnum];
+
+export const updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum)[keyof typeof updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum];
+
+export const updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum)[keyof typeof updateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum];
+
+export const updateTeamFirewallConfigStatus200CrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsGenActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsGenActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsGenActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsJavaActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsJavaActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsJavaActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsLfiActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsLfiActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsLfiActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsMaActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsMaActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsMaActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsPhpActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsPhpActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsPhpActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsRceActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsRceActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsRceActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsRfiActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsRfiActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsRfiActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsSdActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsSdActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsSdActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsSfActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsSfActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsSfActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsSqliActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsSqliActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsSqliActionEnum];
+
+export const updateTeamFirewallConfigStatus200CrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200CrsXssActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200CrsXssActionEnum)[keyof typeof updateTeamFirewallConfigStatus200CrsXssActionEnum];
+
+export const updateTeamFirewallConfigStatus200IpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200IpsActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200IpsActionEnum)[keyof typeof updateTeamFirewallConfigStatus200IpsActionEnum];
+
+export const updateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum)[keyof typeof updateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum];
+
+export const updateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum)[keyof typeof updateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum];
+
+export const updateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum)[keyof typeof updateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum];
+
+export const updateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum)[keyof typeof updateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum];
+
+export const updateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum)[keyof typeof updateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum];
+
+export const updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum];
+
+export const updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2];
+
+export const updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2)[keyof typeof updateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2];
+
+export const updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key =
+	(typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2)[keyof typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2];
+
+export const updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key =
+	(typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2)[keyof typeof updateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2];
+
+export const updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum];
+
+export const updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum];
+
+export const updateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum];
+
+export const updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum];
+
+export const updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof updateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum46 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum46Key = (typeof actionEnum46)[keyof typeof actionEnum46];
+
+export const actionEnum47 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum47Key = (typeof actionEnum47)[keyof typeof actionEnum47];
+
+export const algoEnum20 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum20Key = (typeof algoEnum20)[keyof typeof algoEnum20];
+
+export type UpdateTeamFirewallConfigStatus200 = {
+	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: UpdateTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: UpdateTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
+	conditions?:
+		| {
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: UpdateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey;
+						type: UpdateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+		  }[]
+		| undefined;
+	crs?:
+		| {
+				gen: {
+					action: UpdateTeamFirewallConfigStatus200CrsGenActionEnumKey;
+					active: false | true;
+				};
+				java: {
+					action: UpdateTeamFirewallConfigStatus200CrsJavaActionEnumKey;
+					active: false | true;
+				};
+				lfi: {
+					action: UpdateTeamFirewallConfigStatus200CrsLfiActionEnumKey;
+					active: false | true;
+				};
+				ma: {
+					action: UpdateTeamFirewallConfigStatus200CrsMaActionEnumKey;
+					active: false | true;
+				};
+				php: {
+					action: UpdateTeamFirewallConfigStatus200CrsPhpActionEnumKey;
+					active: false | true;
+				};
+				rce: {
+					action: UpdateTeamFirewallConfigStatus200CrsRceActionEnumKey;
+					active: false | true;
+				};
+				rfi: {
+					action: UpdateTeamFirewallConfigStatus200CrsRfiActionEnumKey;
+					active: false | true;
+				};
+				sd: {
+					action: UpdateTeamFirewallConfigStatus200CrsSdActionEnumKey;
+					active: false | true;
+				};
+				sf: {
+					action: UpdateTeamFirewallConfigStatus200CrsSfActionEnumKey;
+					active: false | true;
+				};
+				sqli: {
+					action: UpdateTeamFirewallConfigStatus200CrsSqliActionEnumKey;
+					active: false | true;
+				};
+				xss: {
+					action: UpdateTeamFirewallConfigStatus200CrsXssActionEnumKey;
+					active: false | true;
+				};
+		  }
+		| undefined;
+	firewallEnabled: false | true;
+	id: string;
+	ips: {
+		action: UpdateTeamFirewallConfigStatus200IpsActionEnumKey;
+		hostname: string;
+		id: string;
+		ip: string;
+		notes?: string | undefined;
+	}[];
+	logHeaders?: (string[] | "*") | undefined;
+	managedRules?:
+		| {
+				ai_bots?:
+					| {
+							action?: UpdateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey | undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				bot_protection?:
+					| {
+							action?:
+								| UpdateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				owasp?:
+					| {
+							action?: UpdateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey | undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				traffic_sources?:
+					| {
+							action?:
+								| UpdateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				vercel_ruleset?:
+					| {
+							action?:
+								| UpdateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+		  }
+		| undefined;
+	ownerId: string;
+	projectKey: string;
+	rules: (
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: UpdateTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey | null)
+												| undefined;
+											algo: UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey;
+						type: UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: true;
+				validationErrors: unknown;
+		  }
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: UpdateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key | null)
+												| undefined;
+											algo: UpdateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key;
+						type: UpdateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: false;
+				validationErrors: string[];
+		  }
+	)[];
+	rulesets?:
+		| (
+				| {
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: UpdateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey;
+								type: UpdateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						action?:
+							| {
+									mitigate?:
+										| {
+												action: UpdateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey;
+												actionDuration?: (string | null) | undefined;
+												bypassSystem?: ((false | true) | null) | undefined;
+												logHeaders?: (string[] | "*") | undefined;
+												rateLimit?:
+													| ({
+															action?:
+																| (UpdateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey | null)
+																| undefined;
+															algo: UpdateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey;
+															keys: string[];
+															limit: number;
+															window: number;
+													  } | null)
+													| undefined;
+												redirect?:
+													| ({
+															location: string;
+															permanent: false | true;
+													  } | null)
+													| undefined;
+										  }
+										| undefined;
+							  }
+							| undefined;
+				  }[]
+				| {
+						[key: string]: {
+							action: ActionEnum46Key;
+							actionDuration?: (string | null) | undefined;
+							bypassSystem?: ((false | true) | null) | undefined;
+							logHeaders?: (string[] | "*") | undefined;
+							rateLimit?:
+								| ({
+										action?: (ActionEnum47Key | null) | undefined;
+										algo: AlgoEnum20Key;
+										keys: string[];
+										limit: number;
+										window: number;
+								  } | null)
+								| undefined;
+							redirect?:
+								| ({
+										location: string;
+										permanent: false | true;
+								  } | null)
+								| undefined;
+						};
+				  }
+		  )
+		| undefined;
+	updatedAt: string;
+	version: number;
+};
+
+export type UpdateTeamFirewallConfigStatus400 = unknown;
+
+export type UpdateTeamFirewallConfigStatus401 = unknown;
+
+export type UpdateTeamFirewallConfigStatus402 = unknown;
+
+export type UpdateTeamFirewallConfigStatus403 = unknown;
+
+export type UpdateTeamFirewallConfigStatus404 = unknown;
+
+export type UpdateTeamFirewallConfigStatus410 = unknown;
+
+export type UpdateTeamFirewallConfigStatus500 = unknown;
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnumKey =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnumKey =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateActionEnum = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateActionEnumKey =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum2 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum2Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum2)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum2];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum2 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum2Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum2)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum2];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateActionEnum2 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum2Key =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum2)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum2];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum3 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum3Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum3)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum3];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum3 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum3Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum3)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum3];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum4 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum4Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum4)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum4];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum4 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum4Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum4)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum4];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum5 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum5Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum5)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum5];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum5 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum5Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum5)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum5];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateActionEnum3 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum3Key =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum3)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum3];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitActionKey =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum6 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum6Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum6)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum6];
+
+export const updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum6 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum6Key =
+	(typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum6)[keyof typeof updateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum6];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateActionEnum4 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum4Key =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum4)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateActionEnum4];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2Key =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2];
+
+export const updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction2 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAction2Key =
+	(typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction2)[keyof typeof updateTeamFirewallConfigRequestValueActionMitigateRateLimitAction2];
+
+export const updateTeamFirewallConfigRequestIdEnum = {
+	sd: "sd",
+	ma: "ma",
+	lfi: "lfi",
+	rfi: "rfi",
+	rce: "rce",
+	php: "php",
+	gen: "gen",
+	xss: "xss",
+	sqli: "sqli",
+	sf: "sf",
+	java: "java",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestIdEnumKey =
+	(typeof updateTeamFirewallConfigRequestIdEnum)[keyof typeof updateTeamFirewallConfigRequestIdEnum];
+
+export const updateTeamFirewallConfigRequestValueActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionEnumKey =
+	(typeof updateTeamFirewallConfigRequestValueActionEnum)[keyof typeof updateTeamFirewallConfigRequestValueActionEnum];
+
+export const updateTeamFirewallConfigRequestValueActionEnum2 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	bypass: "bypass",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionEnum2Key =
+	(typeof updateTeamFirewallConfigRequestValueActionEnum2)[keyof typeof updateTeamFirewallConfigRequestValueActionEnum2];
+
+export const updateTeamFirewallConfigRequestValueActionEnum3 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	bypass: "bypass",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionEnum3Key =
+	(typeof updateTeamFirewallConfigRequestValueActionEnum3)[keyof typeof updateTeamFirewallConfigRequestValueActionEnum3];
+
+export const updateTeamFirewallConfigRequestIdEnum2 = {
+	ai_bots: "ai_bots",
+	bot_filter: "bot_filter",
+	bot_protection: "bot_protection",
+	traffic_sources: "traffic_sources",
+	vercel_ruleset: "vercel_ruleset",
+	owasp: "owasp",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestIdEnum2Key =
+	(typeof updateTeamFirewallConfigRequestIdEnum2)[keyof typeof updateTeamFirewallConfigRequestIdEnum2];
+
+export const updateTeamFirewallConfigRequestValueActionEnum4 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestValueActionEnum4Key =
+	(typeof updateTeamFirewallConfigRequestValueActionEnum4)[keyof typeof updateTeamFirewallConfigRequestValueActionEnum4];
+
+export const updateTeamFirewallConfigRequestIdEnum3 = {
+	ai_bots: "ai_bots",
+	bot_filter: "bot_filter",
+	bot_protection: "bot_protection",
+	traffic_sources: "traffic_sources",
+	vercel_ruleset: "vercel_ruleset",
+	owasp: "owasp",
+} as const;
+
+export type UpdateTeamFirewallConfigRequestIdEnum3Key =
+	(typeof updateTeamFirewallConfigRequestIdEnum3)[keyof typeof updateTeamFirewallConfigRequestIdEnum3];
+
+export const actionEnum45 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type ActionEnum45Key = (typeof actionEnum45)[keyof typeof actionEnum45];
+
+export type UpdateTeamFirewallConfigBody =
+	| {
+			action: "rulesets.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnumKey;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnumKey;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action?:
+					| {
+							mitigate?:
+								| {
+										action: UpdateTeamFirewallConfigRequestValueActionMitigateActionEnumKey;
+								  }
+								| undefined;
+					  }
+					| undefined;
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rulesets.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum2Key;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum2Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action?:
+					| {
+							mitigate?:
+								| {
+										action: UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum2Key;
+								  }
+								| undefined;
+					  }
+					| undefined;
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rulesets.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "rulesets.priority";
+			id: string;
+			value: number;
+	  }
+	| {
+			action: "conditions.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum3Key;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum3Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "conditions.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum4Key;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum4Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "conditions.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "firewallEnabled";
+			id?: null | undefined;
+			value: boolean;
+	  }
+	| {
+			action: "rules.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum5Key;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum5Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action: {
+					mitigate?:
+						| {
+								action: UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum3Key;
+								rateLimit?:
+									| ({
+											algo: UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnumKey;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitActionKey | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rules.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsTypeEnum6Key;
+						op: UpdateTeamFirewallConfigRequestValueConditionGroupConditionsOpEnum6Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action: {
+					mitigate?:
+						| {
+								action: UpdateTeamFirewallConfigRequestValueActionMitigateActionEnum4Key;
+								rateLimit?:
+									| ({
+											algo: UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAlgoEnum2Key;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (UpdateTeamFirewallConfigRequestValueActionMitigateRateLimitAction2Key | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rules.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "rules.priority";
+			id: string;
+			value: number;
+	  }
+	| {
+			action: "crs.update";
+			id: UpdateTeamFirewallConfigRequestIdEnumKey;
+			value: {
+				active: boolean;
+				action: UpdateTeamFirewallConfigRequestValueActionEnumKey;
+			};
+	  }
+	| {
+			action: "crs.disable";
+			id?: null | undefined;
+			value?: null | undefined;
+	  }
+	| {
+			action: "ip.insert";
+			id?: null | undefined;
+			value: {
+				hostname: string;
+				ip: string;
+				notes?: string | undefined;
+				action: UpdateTeamFirewallConfigRequestValueActionEnum2Key;
+			};
+	  }
+	| {
+			action: "ip.update";
+			id: string;
+			value: {
+				hostname: string;
+				ip: string;
+				notes?: string | undefined;
+				action: UpdateTeamFirewallConfigRequestValueActionEnum3Key;
+			};
+	  }
+	| {
+			action: "ip.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "managedRules.update";
+			id: UpdateTeamFirewallConfigRequestIdEnum2Key;
+			value: {
+				action?: UpdateTeamFirewallConfigRequestValueActionEnum4Key | undefined;
+				active: boolean;
+			};
+	  }
+	| {
+			action: "managedRuleGroup.update";
+			id: UpdateTeamFirewallConfigRequestIdEnum3Key;
+			value: {
+				[key: string]: {
+					active: boolean;
+					action?: ActionEnum45Key | undefined;
+				};
+			};
+	  }
+	| {
+			action: "botId.toggle";
+			id?: null | undefined;
+			/**
+			 * @description Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans).
+			 */
+			value: boolean;
+	  }
+	| {
+			action: "logHeaders.update";
+			id?: null | undefined;
+			value: null;
+	  };
+
+export type UpdateTeamFirewallConfigOptions = {
+	body: UpdateTeamFirewallConfigBody;
+	path?: never | undefined;
+	query?: UpdateTeamFirewallConfigQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type UpdateTeamFirewallConfigResponses = {
+	"200": UpdateTeamFirewallConfigStatus200;
+	"400": UpdateTeamFirewallConfigStatus400;
+	"401": UpdateTeamFirewallConfigStatus401;
+	"402": UpdateTeamFirewallConfigStatus402;
+	"403": UpdateTeamFirewallConfigStatus403;
+	"404": UpdateTeamFirewallConfigStatus404;
+	"410": UpdateTeamFirewallConfigStatus410;
+	"500": UpdateTeamFirewallConfigStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateTeamFirewallConfigResponse = UpdateTeamFirewallConfigStatus200;
+
+export type GetTeamFirewallConfigProjectsQuery = {
+	projectIds: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const methodEnum5 = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type MethodEnum5Key = (typeof methodEnum5)[keyof typeof methodEnum5];
+
+export const typeEnum199 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type TypeEnum199Key = (typeof typeEnum199)[keyof typeof typeEnum199];
+
+export const opEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type OpEnumKey = (typeof opEnum)[keyof typeof opEnum];
+
+export const typeEnum200 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type TypeEnum200Key = (typeof typeEnum200)[keyof typeof typeEnum200];
+
+export const actionEnum48 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum48Key = (typeof actionEnum48)[keyof typeof actionEnum48];
+
+export const actionEnum49 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum49Key = (typeof actionEnum49)[keyof typeof actionEnum49];
+
+export const actionEnum50 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum50Key = (typeof actionEnum50)[keyof typeof actionEnum50];
+
+export const actionEnum51 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum51Key = (typeof actionEnum51)[keyof typeof actionEnum51];
+
+export const actionEnum52 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum52Key = (typeof actionEnum52)[keyof typeof actionEnum52];
+
+export const actionEnum53 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum53Key = (typeof actionEnum53)[keyof typeof actionEnum53];
+
+export const actionEnum54 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum54Key = (typeof actionEnum54)[keyof typeof actionEnum54];
+
+export const actionEnum55 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum55Key = (typeof actionEnum55)[keyof typeof actionEnum55];
+
+export const actionEnum56 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum56Key = (typeof actionEnum56)[keyof typeof actionEnum56];
+
+export const actionEnum57 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum57Key = (typeof actionEnum57)[keyof typeof actionEnum57];
+
+export const actionEnum58 = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum58Key = (typeof actionEnum58)[keyof typeof actionEnum58];
+
+export const actionEnum59 = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum59Key = (typeof actionEnum59)[keyof typeof actionEnum59];
+
+export const actionEnum60 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum60Key = (typeof actionEnum60)[keyof typeof actionEnum60];
+
+export const actionEnum61 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum61Key = (typeof actionEnum61)[keyof typeof actionEnum61];
+
+export const actionEnum62 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum62Key = (typeof actionEnum62)[keyof typeof actionEnum62];
+
+export const actionEnum63 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum63Key = (typeof actionEnum63)[keyof typeof actionEnum63];
+
+export const actionEnum64 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActionEnum64Key = (typeof actionEnum64)[keyof typeof actionEnum64];
+
+export const actionEnum65 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum65Key = (typeof actionEnum65)[keyof typeof actionEnum65];
+
+export const actionEnum66 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum66Key = (typeof actionEnum66)[keyof typeof actionEnum66];
+
+export const algoEnum21 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum21Key = (typeof algoEnum21)[keyof typeof algoEnum21];
+
+export const opEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type OpEnum2Key = (typeof opEnum2)[keyof typeof opEnum2];
+
+export const typeEnum201 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type TypeEnum201Key = (typeof typeEnum201)[keyof typeof typeEnum201];
+
+export const actionEnum67 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum67Key = (typeof actionEnum67)[keyof typeof actionEnum67];
+
+export const actionEnum68 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum68Key = (typeof actionEnum68)[keyof typeof actionEnum68];
+
+export const algoEnum22 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum22Key = (typeof algoEnum22)[keyof typeof algoEnum22];
+
+export const opEnum3 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type OpEnum3Key = (typeof opEnum3)[keyof typeof opEnum3];
+
+export const typeEnum202 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type TypeEnum202Key = (typeof typeEnum202)[keyof typeof typeEnum202];
+
+export const opEnum4 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type OpEnum4Key = (typeof opEnum4)[keyof typeof opEnum4];
+
+export const typeEnum203 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type TypeEnum203Key = (typeof typeEnum203)[keyof typeof typeEnum203];
+
+export const actionEnum69 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum69Key = (typeof actionEnum69)[keyof typeof actionEnum69];
+
+export const actionEnum70 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum70Key = (typeof actionEnum70)[keyof typeof actionEnum70];
+
+export const algoEnum23 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum23Key = (typeof algoEnum23)[keyof typeof algoEnum23];
+
+export const actionEnum71 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum71Key = (typeof actionEnum71)[keyof typeof actionEnum71];
+
+export const actionEnum72 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum72Key = (typeof actionEnum72)[keyof typeof actionEnum72];
+
+export const algoEnum24 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum24Key = (typeof algoEnum24)[keyof typeof algoEnum24];
+
+export type GetTeamFirewallConfigProjectsStatus200 = {
+	[key: string]: {
+		avatarDarkModeUrl?: (string | null) | undefined;
+		avatarUrl: string | null;
+		config: {
+			botIdEnabled?: (false | true) | undefined;
+			botIdRoutes?:
+				| {
+						id: string;
+						method: MethodEnum5Key;
+						path: string;
+				  }[]
+				| undefined;
+			changes: {
+				/**
+				 * @description Who made the change. Unset on changes recorded without a creator.
+				 */
+				creator?:
+					| {
+							/**
+							 * @description The principal's ID; for an integration, its configuration ID.
+							 */
+							id: string;
+							type: TypeEnum199Key;
+							/**
+							 * @description The display name of an app or integration creator, when available.
+							 */
+							name?: string | undefined;
+					  }
+					| undefined;
+			}[];
+			conditions?:
+				| {
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: OpEnumKey;
+								type: TypeEnum200Key;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+				  }[]
+				| undefined;
+			crs?:
+				| {
+						gen: {
+							action: ActionEnum48Key;
+							active: false | true;
+						};
+						java: {
+							action: ActionEnum49Key;
+							active: false | true;
+						};
+						lfi: {
+							action: ActionEnum50Key;
+							active: false | true;
+						};
+						ma: {
+							action: ActionEnum51Key;
+							active: false | true;
+						};
+						php: {
+							action: ActionEnum52Key;
+							active: false | true;
+						};
+						rce: {
+							action: ActionEnum53Key;
+							active: false | true;
+						};
+						rfi: {
+							action: ActionEnum54Key;
+							active: false | true;
+						};
+						sd: {
+							action: ActionEnum55Key;
+							active: false | true;
+						};
+						sf: {
+							action: ActionEnum56Key;
+							active: false | true;
+						};
+						sqli: {
+							action: ActionEnum57Key;
+							active: false | true;
+						};
+						xss: {
+							action: ActionEnum58Key;
+							active: false | true;
+						};
+				  }
+				| undefined;
+			firewallEnabled: false | true;
+			id: string;
+			ips: {
+				action: ActionEnum59Key;
+				hostname: string;
+				id: string;
+				ip: string;
+				notes?: string | undefined;
+			}[];
+			logHeaders?: (string[] | "*") | undefined;
+			managedRules?:
+				| {
+						ai_bots?:
+							| {
+									action?: ActionEnum60Key | undefined;
+									active: false | true;
+									updatedAt?: string | undefined;
+									userId?: string | undefined;
+									username?: string | undefined;
+							  }
+							| undefined;
+						bot_protection?:
+							| {
+									action?: ActionEnum61Key | undefined;
+									active: false | true;
+									updatedAt?: string | undefined;
+									userId?: string | undefined;
+									username?: string | undefined;
+							  }
+							| undefined;
+						owasp?:
+							| {
+									action?: ActionEnum62Key | undefined;
+									active: false | true;
+									updatedAt?: string | undefined;
+									userId?: string | undefined;
+									username?: string | undefined;
+							  }
+							| undefined;
+						traffic_sources?:
+							| {
+									action?: ActionEnum63Key | undefined;
+									active: false | true;
+									updatedAt?: string | undefined;
+									userId?: string | undefined;
+									username?: string | undefined;
+							  }
+							| undefined;
+						vercel_ruleset?:
+							| {
+									action?: ActionEnum64Key | undefined;
+									active: false | true;
+									updatedAt?: string | undefined;
+									userId?: string | undefined;
+									username?: string | undefined;
+							  }
+							| undefined;
+				  }
+				| undefined;
+			ownerId: string;
+			projectKey: string;
+			rules: (
+				| {
+						action: {
+							mitigate?:
+								| {
+										action: ActionEnum65Key;
+										actionDuration?: (string | null) | undefined;
+										bypassSystem?: ((false | true) | null) | undefined;
+										logHeaders?: (string[] | "*") | undefined;
+										rateLimit?:
+											| ({
+													action?: (ActionEnum66Key | null) | undefined;
+													algo: AlgoEnum21Key;
+													keys: string[];
+													limit: number;
+													window: number;
+											  } | null)
+											| undefined;
+										redirect?:
+											| ({
+													location: string;
+													permanent: false | true;
+											  } | null)
+											| undefined;
+								  }
+								| undefined;
+						};
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: OpEnum2Key;
+								type: TypeEnum201Key;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						valid: true;
+						validationErrors: unknown;
+				  }
+				| {
+						action: {
+							mitigate?:
+								| {
+										action: ActionEnum67Key;
+										actionDuration?: (string | null) | undefined;
+										bypassSystem?: ((false | true) | null) | undefined;
+										logHeaders?: (string[] | "*") | undefined;
+										rateLimit?:
+											| ({
+													action?: (ActionEnum68Key | null) | undefined;
+													algo: AlgoEnum22Key;
+													keys: string[];
+													limit: number;
+													window: number;
+											  } | null)
+											| undefined;
+										redirect?:
+											| ({
+													location: string;
+													permanent: false | true;
+											  } | null)
+											| undefined;
+								  }
+								| undefined;
+						};
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: OpEnum3Key;
+								type: TypeEnum202Key;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						valid: false;
+						validationErrors: string[];
+				  }
+			)[];
+			rulesets?:
+				| (
+						| {
+								active: false | true;
+								conditionGroup: {
+									conditions: {
+										key?: string | undefined;
+										neg?: (false | true) | undefined;
+										op: OpEnum4Key;
+										type: TypeEnum203Key;
+										value?: (string | number | string[]) | undefined;
+									}[];
+								}[];
+								description?: string | undefined;
+								id: string;
+								name: string;
+								action?:
+									| {
+											mitigate?:
+												| {
+														action: ActionEnum69Key;
+														actionDuration?: (string | null) | undefined;
+														bypassSystem?: ((false | true) | null) | undefined;
+														logHeaders?: (string[] | "*") | undefined;
+														rateLimit?:
+															| ({
+																	action?: (ActionEnum70Key | null) | undefined;
+																	algo: AlgoEnum23Key;
+																	keys: string[];
+																	limit: number;
+																	window: number;
+															  } | null)
+															| undefined;
+														redirect?:
+															| ({
+																	location: string;
+																	permanent: false | true;
+															  } | null)
+															| undefined;
+												  }
+												| undefined;
+									  }
+									| undefined;
+						  }[]
+						| {
+								[key: string]: {
+									action: ActionEnum71Key;
+									actionDuration?: (string | null) | undefined;
+									bypassSystem?: ((false | true) | null) | undefined;
+									logHeaders?: (string[] | "*") | undefined;
+									rateLimit?:
+										| ({
+												action?: (ActionEnum72Key | null) | undefined;
+												algo: AlgoEnum24Key;
+												keys: string[];
+												limit: number;
+												window: number;
+										  } | null)
+										| undefined;
+									redirect?:
+										| ({
+												location: string;
+												permanent: false | true;
+										  } | null)
+										| undefined;
+								};
+						  }
+				  )
+				| undefined;
+			updatedAt: string;
+			version: number;
+		} | null;
+		id: string;
+		name: string;
+		slug: string;
+	};
+};
+
+export type GetTeamFirewallConfigProjectsStatus400 = unknown;
+
+export type GetTeamFirewallConfigProjectsStatus401 = unknown;
+
+export type GetTeamFirewallConfigProjectsStatus403 = unknown;
+
+export type GetTeamFirewallConfigProjectsStatus404 = unknown;
+
+export type GetTeamFirewallConfigProjectsStatus410 = unknown;
+
+export type GetTeamFirewallConfigProjectsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: GetTeamFirewallConfigProjectsQuery;
+	headers?: never | undefined;
+};
+
+export type GetTeamFirewallConfigProjectsResponses = {
+	"200": GetTeamFirewallConfigProjectsStatus200;
+	"400": GetTeamFirewallConfigProjectsStatus400;
+	"401": GetTeamFirewallConfigProjectsStatus401;
+	"403": GetTeamFirewallConfigProjectsStatus403;
+	"404": GetTeamFirewallConfigProjectsStatus404;
+	"410": GetTeamFirewallConfigProjectsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetTeamFirewallConfigProjectsResponse = GetTeamFirewallConfigProjectsStatus200;
+
+export type GetTeamFirewallConfigPath = {
+	configVersion: string;
+};
+
+export type GetTeamFirewallConfigQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const getTeamFirewallConfigStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type GetTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey =
+	(typeof getTeamFirewallConfigStatus200BotIdRoutesMethodEnum)[keyof typeof getTeamFirewallConfigStatus200BotIdRoutesMethodEnum];
+
+export const getTeamFirewallConfigStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey =
+	(typeof getTeamFirewallConfigStatus200ChangesCreatorTypeEnum)[keyof typeof getTeamFirewallConfigStatus200ChangesCreatorTypeEnum];
+
+export const getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey =
+	(typeof getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum)[keyof typeof getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum];
+
+export const getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum)[keyof typeof getTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum];
+
+export const getTeamFirewallConfigStatus200CrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsGenActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsGenActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsGenActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsJavaActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsJavaActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsJavaActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsLfiActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsLfiActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsLfiActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsMaActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsMaActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsMaActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsPhpActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsPhpActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsPhpActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsRceActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsRceActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsRceActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsRfiActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsRfiActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsRfiActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsSdActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsSdActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsSdActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsSfActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsSfActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsSfActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsSqliActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsSqliActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsSqliActionEnum];
+
+export const getTeamFirewallConfigStatus200CrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200CrsXssActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200CrsXssActionEnum)[keyof typeof getTeamFirewallConfigStatus200CrsXssActionEnum];
+
+export const getTeamFirewallConfigStatus200IpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200IpsActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200IpsActionEnum)[keyof typeof getTeamFirewallConfigStatus200IpsActionEnum];
+
+export const getTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum)[keyof typeof getTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum];
+
+export const getTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum)[keyof typeof getTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum];
+
+export const getTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum)[keyof typeof getTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum];
+
+export const getTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum)[keyof typeof getTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum];
+
+export const getTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type GetTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum)[keyof typeof getTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateActionEnum)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateActionEnum];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum];
+
+export const getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum)[keyof typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum];
+
+export const getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum)[keyof typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateActionEnum2)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateActionEnum2];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2];
+
+export const getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2)[keyof typeof getTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2];
+
+export const getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key =
+	(typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2)[keyof typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2];
+
+export const getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key =
+	(typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2)[keyof typeof getTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2];
+
+export const getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum)[keyof typeof getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum];
+
+export const getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum)[keyof typeof getTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum];
+
+export const getTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum)[keyof typeof getTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum];
+
+export const getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum)[keyof typeof getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum];
+
+export const getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type GetTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof getTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum73 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum73Key = (typeof actionEnum73)[keyof typeof actionEnum73];
+
+export const actionEnum74 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum74Key = (typeof actionEnum74)[keyof typeof actionEnum74];
+
+export const algoEnum25 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum25Key = (typeof algoEnum25)[keyof typeof algoEnum25];
+
+export type GetTeamFirewallConfigStatus200 = {
+	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: GetTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: GetTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
+	conditions?:
+		| {
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: GetTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey;
+						type: GetTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+		  }[]
+		| undefined;
+	crs?:
+		| {
+				gen: {
+					action: GetTeamFirewallConfigStatus200CrsGenActionEnumKey;
+					active: false | true;
+				};
+				java: {
+					action: GetTeamFirewallConfigStatus200CrsJavaActionEnumKey;
+					active: false | true;
+				};
+				lfi: {
+					action: GetTeamFirewallConfigStatus200CrsLfiActionEnumKey;
+					active: false | true;
+				};
+				ma: {
+					action: GetTeamFirewallConfigStatus200CrsMaActionEnumKey;
+					active: false | true;
+				};
+				php: {
+					action: GetTeamFirewallConfigStatus200CrsPhpActionEnumKey;
+					active: false | true;
+				};
+				rce: {
+					action: GetTeamFirewallConfigStatus200CrsRceActionEnumKey;
+					active: false | true;
+				};
+				rfi: {
+					action: GetTeamFirewallConfigStatus200CrsRfiActionEnumKey;
+					active: false | true;
+				};
+				sd: {
+					action: GetTeamFirewallConfigStatus200CrsSdActionEnumKey;
+					active: false | true;
+				};
+				sf: {
+					action: GetTeamFirewallConfigStatus200CrsSfActionEnumKey;
+					active: false | true;
+				};
+				sqli: {
+					action: GetTeamFirewallConfigStatus200CrsSqliActionEnumKey;
+					active: false | true;
+				};
+				xss: {
+					action: GetTeamFirewallConfigStatus200CrsXssActionEnumKey;
+					active: false | true;
+				};
+		  }
+		| undefined;
+	firewallEnabled: false | true;
+	id: string;
+	ips: {
+		action: GetTeamFirewallConfigStatus200IpsActionEnumKey;
+		hostname: string;
+		id: string;
+		ip: string;
+		notes?: string | undefined;
+	}[];
+	logHeaders?: (string[] | "*") | undefined;
+	managedRules?:
+		| {
+				ai_bots?:
+					| {
+							action?: GetTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey | undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				bot_protection?:
+					| {
+							action?:
+								| GetTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				owasp?:
+					| {
+							action?: GetTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey | undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				traffic_sources?:
+					| {
+							action?:
+								| GetTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				vercel_ruleset?:
+					| {
+							action?:
+								| GetTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+		  }
+		| undefined;
+	ownerId: string;
+	projectKey: string;
+	rules: (
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: GetTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey | null)
+												| undefined;
+											algo: GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: GetTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey;
+						type: GetTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: true;
+				validationErrors: unknown;
+		  }
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: GetTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key | null)
+												| undefined;
+											algo: GetTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: GetTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key;
+						type: GetTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: false;
+				validationErrors: string[];
+		  }
+	)[];
+	rulesets?:
+		| (
+				| {
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: GetTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey;
+								type: GetTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						action?:
+							| {
+									mitigate?:
+										| {
+												action: GetTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey;
+												actionDuration?: (string | null) | undefined;
+												bypassSystem?: ((false | true) | null) | undefined;
+												logHeaders?: (string[] | "*") | undefined;
+												rateLimit?:
+													| ({
+															action?:
+																| (GetTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey | null)
+																| undefined;
+															algo: GetTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey;
+															keys: string[];
+															limit: number;
+															window: number;
+													  } | null)
+													| undefined;
+												redirect?:
+													| ({
+															location: string;
+															permanent: false | true;
+													  } | null)
+													| undefined;
+										  }
+										| undefined;
+							  }
+							| undefined;
+				  }[]
+				| {
+						[key: string]: {
+							action: ActionEnum73Key;
+							actionDuration?: (string | null) | undefined;
+							bypassSystem?: ((false | true) | null) | undefined;
+							logHeaders?: (string[] | "*") | undefined;
+							rateLimit?:
+								| ({
+										action?: (ActionEnum74Key | null) | undefined;
+										algo: AlgoEnum25Key;
+										keys: string[];
+										limit: number;
+										window: number;
+								  } | null)
+								| undefined;
+							redirect?:
+								| ({
+										location: string;
+										permanent: false | true;
+								  } | null)
+								| undefined;
+						};
+				  }
+		  )
+		| undefined;
+	updatedAt: string;
+	version: number;
+};
+
+export type GetTeamFirewallConfigStatus400 = unknown;
+
+export type GetTeamFirewallConfigStatus401 = unknown;
+
+export type GetTeamFirewallConfigStatus403 = unknown;
+
+export type GetTeamFirewallConfigStatus404 = unknown;
+
+export type GetTeamFirewallConfigStatus410 = unknown;
+
+export type GetTeamFirewallConfigOptions = {
+	body?: never | undefined;
+	path: GetTeamFirewallConfigPath;
+	query?: GetTeamFirewallConfigQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetTeamFirewallConfigResponses = {
+	"200": GetTeamFirewallConfigStatus200;
+	"400": GetTeamFirewallConfigStatus400;
+	"401": GetTeamFirewallConfigStatus401;
+	"403": GetTeamFirewallConfigStatus403;
+	"404": GetTeamFirewallConfigStatus404;
+	"410": GetTeamFirewallConfigStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetTeamFirewallConfigResponse = GetTeamFirewallConfigStatus200;
+
+export type ModifyTeamFirewallConfigDraftPath = {
+	configVersion: string;
+};
+
+export type ModifyTeamFirewallConfigDraftQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const modifyTeamFirewallConfigDraftStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200BotIdRoutesMethodEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200BotIdRoutesMethodEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200BotIdRoutesMethodEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ChangesCreatorTypeEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ChangesCreatorTypeEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ChangesCreatorTypeEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsOpEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsOpEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsOpEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsTypeEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsTypeEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsGenActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsGenActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsGenActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsJavaActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsJavaActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsJavaActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsLfiActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsLfiActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsLfiActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsMaActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsMaActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsMaActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsPhpActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsPhpActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsPhpActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsRceActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsRceActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsRceActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsRfiActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsRfiActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsRfiActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsSdActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsSdActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsSdActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsSfActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsSfActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsSfActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsSqliActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsSqliActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsSqliActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200CrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200CrsXssActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200CrsXssActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200CrsXssActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200IpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200IpsActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200IpsActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200IpsActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ManagedRulesAiBotsActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesAiBotsActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesAiBotsActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ManagedRulesBotProtectionActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesBotProtectionActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesBotProtectionActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ManagedRulesOwaspActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesOwaspActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesOwaspActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ManagedRulesTrafficSourcesActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesTrafficSourcesActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesTrafficSourcesActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200ManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200ManagedRulesVercelRulesetActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesVercelRulesetActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200ManagedRulesVercelRulesetActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum2)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum2];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum2)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum2];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum2)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum2];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum2)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum2];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum2)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum2];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsOpEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsOpEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsOpEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsTypeEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsTypeEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitActionEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitActionEnum];
+
+export const modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof modifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum76 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum76Key = (typeof actionEnum76)[keyof typeof actionEnum76];
+
+export const actionEnum77 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum77Key = (typeof actionEnum77)[keyof typeof actionEnum77];
+
+export const algoEnum26 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum26Key = (typeof algoEnum26)[keyof typeof algoEnum26];
+
+export type ModifyTeamFirewallConfigDraftStatus200 = {
+	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: ModifyTeamFirewallConfigDraftStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: ModifyTeamFirewallConfigDraftStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
+	conditions?:
+		| {
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ModifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsOpEnumKey;
+						type: ModifyTeamFirewallConfigDraftStatus200ConditionsConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+		  }[]
+		| undefined;
+	crs?:
+		| {
+				gen: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsGenActionEnumKey;
+					active: false | true;
+				};
+				java: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsJavaActionEnumKey;
+					active: false | true;
+				};
+				lfi: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsLfiActionEnumKey;
+					active: false | true;
+				};
+				ma: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsMaActionEnumKey;
+					active: false | true;
+				};
+				php: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsPhpActionEnumKey;
+					active: false | true;
+				};
+				rce: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsRceActionEnumKey;
+					active: false | true;
+				};
+				rfi: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsRfiActionEnumKey;
+					active: false | true;
+				};
+				sd: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsSdActionEnumKey;
+					active: false | true;
+				};
+				sf: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsSfActionEnumKey;
+					active: false | true;
+				};
+				sqli: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsSqliActionEnumKey;
+					active: false | true;
+				};
+				xss: {
+					action: ModifyTeamFirewallConfigDraftStatus200CrsXssActionEnumKey;
+					active: false | true;
+				};
+		  }
+		| undefined;
+	firewallEnabled: false | true;
+	id: string;
+	ips: {
+		action: ModifyTeamFirewallConfigDraftStatus200IpsActionEnumKey;
+		hostname: string;
+		id: string;
+		ip: string;
+		notes?: string | undefined;
+	}[];
+	logHeaders?: (string[] | "*") | undefined;
+	managedRules?:
+		| {
+				ai_bots?:
+					| {
+							action?:
+								| ModifyTeamFirewallConfigDraftStatus200ManagedRulesAiBotsActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				bot_protection?:
+					| {
+							action?:
+								| ModifyTeamFirewallConfigDraftStatus200ManagedRulesBotProtectionActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				owasp?:
+					| {
+							action?:
+								| ModifyTeamFirewallConfigDraftStatus200ManagedRulesOwaspActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				traffic_sources?:
+					| {
+							action?:
+								| ModifyTeamFirewallConfigDraftStatus200ManagedRulesTrafficSourcesActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				vercel_ruleset?:
+					| {
+							action?:
+								| ModifyTeamFirewallConfigDraftStatus200ManagedRulesVercelRulesetActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+		  }
+		| undefined;
+	ownerId: string;
+	projectKey: string;
+	rules: (
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnumKey;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnumKey | null)
+												| undefined;
+											algo: ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnumKey;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnumKey;
+						type: ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: true;
+				validationErrors: unknown;
+		  }
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateActionEnum2Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitActionEnum2Key | null)
+												| undefined;
+											algo: ModifyTeamFirewallConfigDraftStatus200RulesActionMitigateRateLimitAlgoEnum2Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsOpEnum2Key;
+						type: ModifyTeamFirewallConfigDraftStatus200RulesConditionGroupConditionsTypeEnum2Key;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: false;
+				validationErrors: string[];
+		  }
+	)[];
+	rulesets?:
+		| (
+				| {
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: ModifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsOpEnumKey;
+								type: ModifyTeamFirewallConfigDraftStatus200RulesetsConditionGroupConditionsTypeEnumKey;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						action?:
+							| {
+									mitigate?:
+										| {
+												action: ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateActionEnumKey;
+												actionDuration?: (string | null) | undefined;
+												bypassSystem?: ((false | true) | null) | undefined;
+												logHeaders?: (string[] | "*") | undefined;
+												rateLimit?:
+													| ({
+															action?:
+																| (ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitActionEnumKey | null)
+																| undefined;
+															algo: ModifyTeamFirewallConfigDraftStatus200RulesetsActionMitigateRateLimitAlgoEnumKey;
+															keys: string[];
+															limit: number;
+															window: number;
+													  } | null)
+													| undefined;
+												redirect?:
+													| ({
+															location: string;
+															permanent: false | true;
+													  } | null)
+													| undefined;
+										  }
+										| undefined;
+							  }
+							| undefined;
+				  }[]
+				| {
+						[key: string]: {
+							action: ActionEnum76Key;
+							actionDuration?: (string | null) | undefined;
+							bypassSystem?: ((false | true) | null) | undefined;
+							logHeaders?: (string[] | "*") | undefined;
+							rateLimit?:
+								| ({
+										action?: (ActionEnum77Key | null) | undefined;
+										algo: AlgoEnum26Key;
+										keys: string[];
+										limit: number;
+										window: number;
+								  } | null)
+								| undefined;
+							redirect?:
+								| ({
+										location: string;
+										permanent: false | true;
+								  } | null)
+								| undefined;
+						};
+				  }
+		  )
+		| undefined;
+	updatedAt: string;
+	version: number;
+};
+
+export type ModifyTeamFirewallConfigDraftStatus400 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus401 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus402 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus403 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus404 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus410 = unknown;
+
+export type ModifyTeamFirewallConfigDraftStatus500 = unknown;
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum2 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum2 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum2 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum3 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum3Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum3)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum3];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum3 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum3Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum3)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum3];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum4 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum4Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum4)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum4];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum4 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum4Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum4)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum4];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum5 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum5Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum5)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum5];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum5 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum5Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum5)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum5];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum3 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum3Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum3)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum3];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitActionKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum6 = {
+	host: "host",
+	path: "path",
+	method: "method",
+	header: "header",
+	query: "query",
+	cookie: "cookie",
+	target_path: "target_path",
+	route: "route",
+	raw_path: "raw_path",
+	ip_address: "ip_address",
+	region: "region",
+	protocol: "protocol",
+	scheme: "scheme",
+	environment: "environment",
+	domain_environment: "domain_environment",
+	user_agent: "user_agent",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	geo_city: "geo_city",
+	geo_as_number: "geo_as_number",
+	ja4_digest: "ja4_digest",
+	ja3_digest: "ja3_digest",
+	rate_limit_api_id: "rate_limit_api_id",
+	server_action: "server_action",
+	bot_name: "bot_name",
+	bot_category: "bot_category",
+	bot_status: "bot_status",
+	bot_protection: "bot_protection",
+	shared_condition: "shared_condition",
+	traffic_source: "traffic_source",
+	ruleset: "ruleset",
+	response_code: "response_code",
+	response_header: "response_header",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum6Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum6)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum6];
+
+export const modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum6 = {
+	re: "re",
+	eq: "eq",
+	neq: "neq",
+	ex: "ex",
+	nex: "nex",
+	inc: "inc",
+	ninc: "ninc",
+	pre: "pre",
+	suf: "suf",
+	sub: "sub",
+	gt: "gt",
+	gte: "gte",
+	lt: "lt",
+	lte: "lte",
+	list: "list",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum6Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum6)[keyof typeof modifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum6];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum4 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	bypass: "bypass",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum4Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum4)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum4];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction2 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction2];
+
+export const modifyTeamFirewallConfigDraftRequestIdEnum = {
+	sd: "sd",
+	ma: "ma",
+	lfi: "lfi",
+	rfi: "rfi",
+	rce: "rce",
+	php: "php",
+	gen: "gen",
+	xss: "xss",
+	sqli: "sqli",
+	sf: "sf",
+	java: "java",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestIdEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestIdEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestIdEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionEnumKey =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionEnum)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionEnum];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionEnum2 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	bypass: "bypass",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionEnum3 = {
+	deny: "deny",
+	challenge: "challenge",
+	log: "log",
+	bypass: "bypass",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionEnum3Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionEnum3)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionEnum3];
+
+export const modifyTeamFirewallConfigDraftRequestIdEnum2 = {
+	ai_bots: "ai_bots",
+	bot_filter: "bot_filter",
+	bot_protection: "bot_protection",
+	traffic_sources: "traffic_sources",
+	vercel_ruleset: "vercel_ruleset",
+	owasp: "owasp",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestIdEnum2Key =
+	(typeof modifyTeamFirewallConfigDraftRequestIdEnum2)[keyof typeof modifyTeamFirewallConfigDraftRequestIdEnum2];
+
+export const modifyTeamFirewallConfigDraftRequestValueActionEnum4 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestValueActionEnum4Key =
+	(typeof modifyTeamFirewallConfigDraftRequestValueActionEnum4)[keyof typeof modifyTeamFirewallConfigDraftRequestValueActionEnum4];
+
+export const modifyTeamFirewallConfigDraftRequestIdEnum3 = {
+	ai_bots: "ai_bots",
+	bot_filter: "bot_filter",
+	bot_protection: "bot_protection",
+	traffic_sources: "traffic_sources",
+	vercel_ruleset: "vercel_ruleset",
+	owasp: "owasp",
+} as const;
+
+export type ModifyTeamFirewallConfigDraftRequestIdEnum3Key =
+	(typeof modifyTeamFirewallConfigDraftRequestIdEnum3)[keyof typeof modifyTeamFirewallConfigDraftRequestIdEnum3];
+
+export const actionEnum75 = {
+	log: "log",
+	challenge: "challenge",
+	deny: "deny",
+} as const;
+
+export type ActionEnum75Key = (typeof actionEnum75)[keyof typeof actionEnum75];
+
+export type ModifyTeamFirewallConfigDraftBody =
+	| {
+			action: "rulesets.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnumKey;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnumKey;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action?:
+					| {
+							mitigate?:
+								| {
+										action: ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnumKey;
+								  }
+								| undefined;
+					  }
+					| undefined;
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rulesets.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum2Key;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum2Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action?:
+					| {
+							mitigate?:
+								| {
+										action: ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum2Key;
+								  }
+								| undefined;
+					  }
+					| undefined;
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rulesets.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "rulesets.priority";
+			id: string;
+			value: number;
+	  }
+	| {
+			action: "conditions.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum3Key;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum3Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "conditions.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum4Key;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum4Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "conditions.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "firewallEnabled";
+			id?: null | undefined;
+			value: boolean;
+	  }
+	| {
+			action: "rules.insert";
+			id?: null | undefined;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum5Key;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum5Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action: {
+					mitigate?:
+						| {
+								action: ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum3Key;
+								rateLimit?:
+									| ({
+											algo: ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnumKey;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitActionKey | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rules.update";
+			id: string;
+			value: {
+				/**
+				 * @maxLength 160
+				 */
+				name: string;
+				/**
+				 * @maxLength 256
+				 */
+				description?: string | undefined;
+				active: boolean;
+				conditionGroup: {
+					conditions: {
+						type: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsTypeEnum6Key;
+						op: ModifyTeamFirewallConfigDraftRequestValueConditionGroupConditionsOpEnum6Key;
+						neg?: boolean | undefined;
+						key?: string | undefined;
+						value?: (string | string[] | number) | undefined;
+					}[];
+				}[];
+				action: {
+					mitigate?:
+						| {
+								action: ModifyTeamFirewallConfigDraftRequestValueActionMitigateActionEnum4Key;
+								rateLimit?:
+									| ({
+											algo: ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAlgoEnum2Key;
+											window: number;
+											limit: number;
+											keys: string[];
+											action?:
+												| (ModifyTeamFirewallConfigDraftRequestValueActionMitigateRateLimitAction2Key | null)
+												| undefined;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: boolean;
+									  } | null)
+									| undefined;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: (boolean | null) | undefined;
+								logHeaders?: ("*" | string[]) | undefined;
+						  }
+						| undefined;
+				};
+				valid?: boolean | undefined;
+				validationErrors?: (string[] | null) | undefined;
+			};
+	  }
+	| {
+			action: "rules.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "rules.priority";
+			id: string;
+			value: number;
+	  }
+	| {
+			action: "crs.update";
+			id: ModifyTeamFirewallConfigDraftRequestIdEnumKey;
+			value: {
+				active: boolean;
+				action: ModifyTeamFirewallConfigDraftRequestValueActionEnumKey;
+			};
+	  }
+	| {
+			action: "crs.disable";
+			id?: null | undefined;
+			value?: null | undefined;
+	  }
+	| {
+			action: "ip.insert";
+			id?: null | undefined;
+			value: {
+				hostname: string;
+				ip: string;
+				notes?: string | undefined;
+				action: ModifyTeamFirewallConfigDraftRequestValueActionEnum2Key;
+			};
+	  }
+	| {
+			action: "ip.update";
+			id: string;
+			value: {
+				hostname: string;
+				ip: string;
+				notes?: string | undefined;
+				action: ModifyTeamFirewallConfigDraftRequestValueActionEnum3Key;
+			};
+	  }
+	| {
+			action: "ip.remove";
+			id: string;
+			value?: null | undefined;
+	  }
+	| {
+			action: "managedRules.update";
+			id: ModifyTeamFirewallConfigDraftRequestIdEnum2Key;
+			value: {
+				action?: ModifyTeamFirewallConfigDraftRequestValueActionEnum4Key | undefined;
+				active: boolean;
+			};
+	  }
+	| {
+			action: "managedRuleGroup.update";
+			id: ModifyTeamFirewallConfigDraftRequestIdEnum3Key;
+			value: {
+				[key: string]: {
+					active: boolean;
+					action?: ActionEnum75Key | undefined;
+				};
+			};
+	  }
+	| {
+			action: "botId.toggle";
+			id?: null | undefined;
+			/**
+			 * @description Set to true for Deep Analysis (requires Pro or Enterprise) or false for Basic BotID (available on all plans).
+			 */
+			value: boolean;
+	  }
+	| {
+			action: "logHeaders.update";
+			id?: null | undefined;
+			value: null;
+	  };
+
+export type ModifyTeamFirewallConfigDraftOptions = {
+	body: ModifyTeamFirewallConfigDraftBody;
+	path: ModifyTeamFirewallConfigDraftPath;
+	query?: ModifyTeamFirewallConfigDraftQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ModifyTeamFirewallConfigDraftResponses = {
+	"200": ModifyTeamFirewallConfigDraftStatus200;
+	"400": ModifyTeamFirewallConfigDraftStatus400;
+	"401": ModifyTeamFirewallConfigDraftStatus401;
+	"402": ModifyTeamFirewallConfigDraftStatus402;
+	"403": ModifyTeamFirewallConfigDraftStatus403;
+	"404": ModifyTeamFirewallConfigDraftStatus404;
+	"410": ModifyTeamFirewallConfigDraftStatus410;
+	"500": ModifyTeamFirewallConfigDraftStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ModifyTeamFirewallConfigDraftResponse = ModifyTeamFirewallConfigDraftStatus200;
+
+export type DeleteTeamFirewallConfigPath = {
+	configVersion: string;
+};
+
+export type DeleteTeamFirewallConfigQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type DeleteTeamFirewallConfigStatus204 = void;
+
+export type DeleteTeamFirewallConfigStatus400 = unknown;
+
+export type DeleteTeamFirewallConfigStatus401 = unknown;
+
+export type DeleteTeamFirewallConfigStatus402 = unknown;
+
+export type DeleteTeamFirewallConfigStatus403 = unknown;
+
+export type DeleteTeamFirewallConfigStatus404 = unknown;
+
+export type DeleteTeamFirewallConfigStatus410 = unknown;
+
+export type DeleteTeamFirewallConfigStatus500 = unknown;
+
+export type DeleteTeamFirewallConfigOptions = {
+	body?: never | undefined;
+	path: DeleteTeamFirewallConfigPath;
+	query?: DeleteTeamFirewallConfigQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type DeleteTeamFirewallConfigResponses = {
+	"204": DeleteTeamFirewallConfigStatus204;
+	"400": DeleteTeamFirewallConfigStatus400;
+	"401": DeleteTeamFirewallConfigStatus401;
+	"402": DeleteTeamFirewallConfigStatus402;
+	"403": DeleteTeamFirewallConfigStatus403;
+	"404": DeleteTeamFirewallConfigStatus404;
+	"410": DeleteTeamFirewallConfigStatus410;
+	"500": DeleteTeamFirewallConfigStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteTeamFirewallConfigResponse = DeleteTeamFirewallConfigStatus204;
+
+export type ActivateTeamFirewallConfigPath = {
+	configVersion: string;
+};
+
+export type ActivateTeamFirewallConfigQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const activateTeamFirewallConfigStatus200BotIdRoutesMethodEnum = {
+	"*": "*",
+	DELETE: "DELETE",
+	GET: "GET",
+	HEAD: "HEAD",
+	OPTIONS: "OPTIONS",
+	PATCH: "PATCH",
+	POST: "POST",
+	PUT: "PUT",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey =
+	(typeof activateTeamFirewallConfigStatus200BotIdRoutesMethodEnum)[keyof typeof activateTeamFirewallConfigStatus200BotIdRoutesMethodEnum];
+
+export const activateTeamFirewallConfigStatus200ChangesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ChangesCreatorTypeEnum)[keyof typeof activateTeamFirewallConfigStatus200ChangesCreatorTypeEnum];
+
+export const activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum)[keyof typeof activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnum];
+
+export const activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum)[keyof typeof activateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnum];
+
+export const activateTeamFirewallConfigStatus200CrsGenActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsGenActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsGenActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsGenActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsJavaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsJavaActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsJavaActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsJavaActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsLfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsLfiActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsLfiActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsLfiActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsMaActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsMaActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsMaActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsMaActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsPhpActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsPhpActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsPhpActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsPhpActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsRceActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsRceActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsRceActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsRceActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsRfiActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsRfiActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsRfiActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsRfiActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsSdActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsSdActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsSdActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsSdActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsSfActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsSfActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsSfActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsSfActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsSqliActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsSqliActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsSqliActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsSqliActionEnum];
+
+export const activateTeamFirewallConfigStatus200CrsXssActionEnum = {
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200CrsXssActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200CrsXssActionEnum)[keyof typeof activateTeamFirewallConfigStatus200CrsXssActionEnum];
+
+export const activateTeamFirewallConfigStatus200IpsActionEnum = {
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200IpsActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200IpsActionEnum)[keyof typeof activateTeamFirewallConfigStatus200IpsActionEnum];
+
+export const activateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum)[keyof typeof activateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnum];
+
+export const activateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum)[keyof typeof activateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnum];
+
+export const activateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum)[keyof typeof activateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnum];
+
+export const activateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum)[keyof typeof activateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnum];
+
+export const activateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum)[keyof typeof activateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnum];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum];
+
+export const activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum];
+
+export const activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2];
+
+export const activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key =
+	(typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2)[keyof typeof activateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2];
+
+export const activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2 = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key =
+	(typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2)[keyof typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2];
+
+export const activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2 = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key =
+	(typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2)[keyof typeof activateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2];
+
+export const activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum = {
+	eq: "eq",
+	ex: "ex",
+	gt: "gt",
+	gte: "gte",
+	inc: "inc",
+	list: "list",
+	lt: "lt",
+	lte: "lte",
+	neq: "neq",
+	nex: "nex",
+	ninc: "ninc",
+	pre: "pre",
+	re: "re",
+	sub: "sub",
+	suf: "suf",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnum];
+
+export const activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum = {
+	bot_category: "bot_category",
+	bot_name: "bot_name",
+	bot_protection: "bot_protection",
+	bot_status: "bot_status",
+	cookie: "cookie",
+	domain_environment: "domain_environment",
+	environment: "environment",
+	geo_as_number: "geo_as_number",
+	geo_city: "geo_city",
+	geo_continent: "geo_continent",
+	geo_country: "geo_country",
+	geo_country_region: "geo_country_region",
+	header: "header",
+	host: "host",
+	ip_address: "ip_address",
+	ja3_digest: "ja3_digest",
+	ja4_digest: "ja4_digest",
+	method: "method",
+	path: "path",
+	protocol: "protocol",
+	query: "query",
+	rate_limit_api_id: "rate_limit_api_id",
+	raw_path: "raw_path",
+	region: "region",
+	response_code: "response_code",
+	response_header: "response_header",
+	route: "route",
+	ruleset: "ruleset",
+	scheme: "scheme",
+	server_action: "server_action",
+	shared_condition: "shared_condition",
+	target_path: "target_path",
+	traffic_source: "traffic_source",
+	trusted_source: "trusted_source",
+	user_agent: "user_agent",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnum];
+
+export const activateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnum];
+
+export const activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnum];
+
+export const activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type ActivateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey =
+	(typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof activateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnum];
+
+export const actionEnum78 = {
+	allow: "allow",
+	bypass: "bypass",
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+	redirect: "redirect",
+} as const;
+
+export type ActionEnum78Key = (typeof actionEnum78)[keyof typeof actionEnum78];
+
+export const actionEnum79 = {
+	challenge: "challenge",
+	deny: "deny",
+	log: "log",
+	rate_limit: "rate_limit",
+} as const;
+
+export type ActionEnum79Key = (typeof actionEnum79)[keyof typeof actionEnum79];
+
+export const algoEnum27 = {
+	fixed_window: "fixed_window",
+	token_bucket: "token_bucket",
+} as const;
+
+export type AlgoEnum27Key = (typeof algoEnum27)[keyof typeof algoEnum27];
+
+export type ActivateTeamFirewallConfigStatus200 = {
+	botIdEnabled?: (false | true) | undefined;
+	botIdRoutes?:
+		| {
+				id: string;
+				method: ActivateTeamFirewallConfigStatus200BotIdRoutesMethodEnumKey;
+				path: string;
+		  }[]
+		| undefined;
+	changes: {
+		/**
+		 * @description Who made the change. Unset on changes recorded without a creator.
+		 */
+		creator?:
+			| {
+					/**
+					 * @description The principal's ID; for an integration, its configuration ID.
+					 */
+					id: string;
+					type: ActivateTeamFirewallConfigStatus200ChangesCreatorTypeEnumKey;
+					/**
+					 * @description The display name of an app or integration creator, when available.
+					 */
+					name?: string | undefined;
+			  }
+			| undefined;
+	}[];
+	conditions?:
+		| {
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ActivateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsOpEnumKey;
+						type: ActivateTeamFirewallConfigStatus200ConditionsConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+		  }[]
+		| undefined;
+	crs?:
+		| {
+				gen: {
+					action: ActivateTeamFirewallConfigStatus200CrsGenActionEnumKey;
+					active: false | true;
+				};
+				java: {
+					action: ActivateTeamFirewallConfigStatus200CrsJavaActionEnumKey;
+					active: false | true;
+				};
+				lfi: {
+					action: ActivateTeamFirewallConfigStatus200CrsLfiActionEnumKey;
+					active: false | true;
+				};
+				ma: {
+					action: ActivateTeamFirewallConfigStatus200CrsMaActionEnumKey;
+					active: false | true;
+				};
+				php: {
+					action: ActivateTeamFirewallConfigStatus200CrsPhpActionEnumKey;
+					active: false | true;
+				};
+				rce: {
+					action: ActivateTeamFirewallConfigStatus200CrsRceActionEnumKey;
+					active: false | true;
+				};
+				rfi: {
+					action: ActivateTeamFirewallConfigStatus200CrsRfiActionEnumKey;
+					active: false | true;
+				};
+				sd: {
+					action: ActivateTeamFirewallConfigStatus200CrsSdActionEnumKey;
+					active: false | true;
+				};
+				sf: {
+					action: ActivateTeamFirewallConfigStatus200CrsSfActionEnumKey;
+					active: false | true;
+				};
+				sqli: {
+					action: ActivateTeamFirewallConfigStatus200CrsSqliActionEnumKey;
+					active: false | true;
+				};
+				xss: {
+					action: ActivateTeamFirewallConfigStatus200CrsXssActionEnumKey;
+					active: false | true;
+				};
+		  }
+		| undefined;
+	firewallEnabled: false | true;
+	id: string;
+	ips: {
+		action: ActivateTeamFirewallConfigStatus200IpsActionEnumKey;
+		hostname: string;
+		id: string;
+		ip: string;
+		notes?: string | undefined;
+	}[];
+	logHeaders?: (string[] | "*") | undefined;
+	managedRules?:
+		| {
+				ai_bots?:
+					| {
+							action?:
+								| ActivateTeamFirewallConfigStatus200ManagedRulesAiBotsActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				bot_protection?:
+					| {
+							action?:
+								| ActivateTeamFirewallConfigStatus200ManagedRulesBotProtectionActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				owasp?:
+					| {
+							action?:
+								| ActivateTeamFirewallConfigStatus200ManagedRulesOwaspActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				traffic_sources?:
+					| {
+							action?:
+								| ActivateTeamFirewallConfigStatus200ManagedRulesTrafficSourcesActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+				vercel_ruleset?:
+					| {
+							action?:
+								| ActivateTeamFirewallConfigStatus200ManagedRulesVercelRulesetActionEnumKey
+								| undefined;
+							active: false | true;
+							updatedAt?: string | undefined;
+							userId?: string | undefined;
+							username?: string | undefined;
+					  }
+					| undefined;
+		  }
+		| undefined;
+	ownerId: string;
+	projectKey: string;
+	rules: (
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: ActivateTeamFirewallConfigStatus200RulesActionMitigateActionEnumKey;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnumKey | null)
+												| undefined;
+											algo: ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnumKey;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnumKey;
+						type: ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnumKey;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: true;
+				validationErrors: unknown;
+		  }
+		| {
+				action: {
+					mitigate?:
+						| {
+								action: ActivateTeamFirewallConfigStatus200RulesActionMitigateActionEnum2Key;
+								actionDuration?: (string | null) | undefined;
+								bypassSystem?: ((false | true) | null) | undefined;
+								logHeaders?: (string[] | "*") | undefined;
+								rateLimit?:
+									| ({
+											action?:
+												| (ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitActionEnum2Key | null)
+												| undefined;
+											algo: ActivateTeamFirewallConfigStatus200RulesActionMitigateRateLimitAlgoEnum2Key;
+											keys: string[];
+											limit: number;
+											window: number;
+									  } | null)
+									| undefined;
+								redirect?:
+									| ({
+											location: string;
+											permanent: false | true;
+									  } | null)
+									| undefined;
+						  }
+						| undefined;
+				};
+				active: false | true;
+				conditionGroup: {
+					conditions: {
+						key?: string | undefined;
+						neg?: (false | true) | undefined;
+						op: ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsOpEnum2Key;
+						type: ActivateTeamFirewallConfigStatus200RulesConditionGroupConditionsTypeEnum2Key;
+						value?: (string | number | string[]) | undefined;
+					}[];
+				}[];
+				description?: string | undefined;
+				id: string;
+				name: string;
+				valid: false;
+				validationErrors: string[];
+		  }
+	)[];
+	rulesets?:
+		| (
+				| {
+						active: false | true;
+						conditionGroup: {
+							conditions: {
+								key?: string | undefined;
+								neg?: (false | true) | undefined;
+								op: ActivateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsOpEnumKey;
+								type: ActivateTeamFirewallConfigStatus200RulesetsConditionGroupConditionsTypeEnumKey;
+								value?: (string | number | string[]) | undefined;
+							}[];
+						}[];
+						description?: string | undefined;
+						id: string;
+						name: string;
+						action?:
+							| {
+									mitigate?:
+										| {
+												action: ActivateTeamFirewallConfigStatus200RulesetsActionMitigateActionEnumKey;
+												actionDuration?: (string | null) | undefined;
+												bypassSystem?: ((false | true) | null) | undefined;
+												logHeaders?: (string[] | "*") | undefined;
+												rateLimit?:
+													| ({
+															action?:
+																| (ActivateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitActionEnumKey | null)
+																| undefined;
+															algo: ActivateTeamFirewallConfigStatus200RulesetsActionMitigateRateLimitAlgoEnumKey;
+															keys: string[];
+															limit: number;
+															window: number;
+													  } | null)
+													| undefined;
+												redirect?:
+													| ({
+															location: string;
+															permanent: false | true;
+													  } | null)
+													| undefined;
+										  }
+										| undefined;
+							  }
+							| undefined;
+				  }[]
+				| {
+						[key: string]: {
+							action: ActionEnum78Key;
+							actionDuration?: (string | null) | undefined;
+							bypassSystem?: ((false | true) | null) | undefined;
+							logHeaders?: (string[] | "*") | undefined;
+							rateLimit?:
+								| ({
+										action?: (ActionEnum79Key | null) | undefined;
+										algo: AlgoEnum27Key;
+										keys: string[];
+										limit: number;
+										window: number;
+								  } | null)
+								| undefined;
+							redirect?:
+								| ({
+										location: string;
+										permanent: false | true;
+								  } | null)
+								| undefined;
+						};
+				  }
+		  )
+		| undefined;
+	updatedAt: string;
+	version: number;
+};
+
+export type ActivateTeamFirewallConfigStatus400 = unknown;
+
+export type ActivateTeamFirewallConfigStatus401 = unknown;
+
+export type ActivateTeamFirewallConfigStatus402 = unknown;
+
+export type ActivateTeamFirewallConfigStatus403 = unknown;
+
+export type ActivateTeamFirewallConfigStatus404 = unknown;
+
+export type ActivateTeamFirewallConfigStatus410 = unknown;
+
+export type ActivateTeamFirewallConfigStatus500 = unknown;
+
+export type ActivateTeamFirewallConfigOptions = {
+	body?: never | undefined;
+	path: ActivateTeamFirewallConfigPath;
+	query?: ActivateTeamFirewallConfigQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ActivateTeamFirewallConfigResponses = {
+	"200": ActivateTeamFirewallConfigStatus200;
+	"400": ActivateTeamFirewallConfigStatus400;
+	"401": ActivateTeamFirewallConfigStatus401;
+	"402": ActivateTeamFirewallConfigStatus402;
+	"403": ActivateTeamFirewallConfigStatus403;
+	"404": ActivateTeamFirewallConfigStatus404;
+	"410": ActivateTeamFirewallConfigStatus410;
+	"500": ActivateTeamFirewallConfigStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ActivateTeamFirewallConfigResponse = ActivateTeamFirewallConfigStatus200;
+
 export type CreateSecurityFirewallConfigByConfigVersionActivatePath = {
 	/**
 	 * @description The deployed configVersion for the firewall configuration
@@ -140655,7 +151553,7 @@ export const createSecurityFirewallConfigByConfigVersionActivateStatus200Ruleset
 export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200RulesetsActionMitigateRateLimitAlgoEnumKey =
 	(typeof createSecurityFirewallConfigByConfigVersionActivateStatus200RulesetsActionMitigateRateLimitAlgoEnum)[keyof typeof createSecurityFirewallConfigByConfigVersionActivateStatus200RulesetsActionMitigateRateLimitAlgoEnum];
 
-export const actionEnum34 = {
+export const actionEnum80 = {
 	allow: "allow",
 	bypass: "bypass",
 	challenge: "challenge",
@@ -140665,23 +151563,23 @@ export const actionEnum34 = {
 	redirect: "redirect",
 } as const;
 
-export type ActionEnum34Key = (typeof actionEnum34)[keyof typeof actionEnum34];
+export type ActionEnum80Key = (typeof actionEnum80)[keyof typeof actionEnum80];
 
-export const actionEnum35 = {
+export const actionEnum81 = {
 	challenge: "challenge",
 	deny: "deny",
 	log: "log",
 	rate_limit: "rate_limit",
 } as const;
 
-export type ActionEnum35Key = (typeof actionEnum35)[keyof typeof actionEnum35];
+export type ActionEnum81Key = (typeof actionEnum81)[keyof typeof actionEnum81];
 
-export const algoEnum16 = {
+export const algoEnum28 = {
 	fixed_window: "fixed_window",
 	token_bucket: "token_bucket",
 } as const;
 
-export type AlgoEnum16Key = (typeof algoEnum16)[keyof typeof algoEnum16];
+export type AlgoEnum28Key = (typeof algoEnum28)[keyof typeof algoEnum28];
 
 export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200 = {
 	botIdEnabled?: (false | true) | undefined;
@@ -140984,14 +151882,14 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateStatus200 = {
 				  }[]
 				| {
 						[key: string]: {
-							action: ActionEnum34Key;
+							action: ActionEnum80Key;
 							actionDuration?: (string | null) | undefined;
 							bypassSystem?: ((false | true) | null) | undefined;
 							logHeaders?: (string[] | "*") | undefined;
 							rateLimit?:
 								| ({
-										action?: (ActionEnum35Key | null) | undefined;
-										algo: AlgoEnum16Key;
+										action?: (ActionEnum81Key | null) | undefined;
+										algo: AlgoEnum28Key;
 										keys: string[];
 										limit: number;
 										window: number;
@@ -141067,41 +151965,39 @@ export type GetActiveAttackStatusQuery = {
 	slug?: string | undefined;
 };
 
-export type GetActiveAttackStatusStatus200 =
-	| object
-	| {
-			anomalies: {
-				affectedHostMap: {
-					[key: string]: {
-						anomalyAlerts?:
-							| {
-									[key: string]: {
-										at_minute: string;
-										avg_requests: number;
-										stddev_requests: number;
-										total_requests_minute: number;
-										zscore: number;
-									};
-							  }
-							| undefined;
-						ddosAlerts?:
-							| {
-									[key: string]: {
-										atMinute: string;
-										totalReqs: number;
-									};
-							  }
-							| undefined;
-					};
-				};
-				atMinute: number;
-				endTime: number | null;
-				ownerId: string;
-				projectId: string;
-				startTime: number;
-				state?: string | undefined;
-			}[];
-	  };
+export type GetActiveAttackStatusStatus200 = {
+	anomalies: {
+		affectedHostMap: {
+			[key: string]: {
+				anomalyAlerts?:
+					| {
+							[key: string]: {
+								at_minute: string;
+								avg_requests: number;
+								stddev_requests: number;
+								total_requests_minute: number;
+								zscore: number;
+							};
+					  }
+					| undefined;
+				ddosAlerts?:
+					| {
+							[key: string]: {
+								atMinute: string;
+								totalReqs: number;
+							};
+					  }
+					| undefined;
+			};
+		};
+		atMinute: number;
+		endTime: number | null;
+		ownerId: string;
+		projectId: string;
+		startTime: number;
+		state?: string | undefined;
+	}[];
+};
 
 export type GetActiveAttackStatusStatus400 = unknown;
 
@@ -141315,46 +152211,44 @@ export type AddBypassIpStatus410 = unknown;
 
 export type AddBypassIpStatus500 = unknown;
 
-export type AddBypassIpBody =
-	| ((
-			| {
-					/**
-					 * @maxLength 2544
-					 * @pattern ([a-z]+[a-z.]+)$
-					 */
-					domain: string;
-			  }
-			| {
-					/**
-					 * @description If the specified bypass will apply to all domains for a project.
-					 */
-					projectScope: boolean;
-			  }
-	  ) & {
+export type AddBypassIpBody = (
+	| {
 			/**
 			 * @maxLength 2544
 			 * @pattern ([a-z]+[a-z.]+)$
 			 */
-			domain?: string | undefined;
+			domain: string;
+	  }
+	| {
 			/**
 			 * @description If the specified bypass will apply to all domains for a project.
 			 */
-			projectScope?: boolean | undefined;
-			sourceIp?: string | undefined;
-			allSources?: boolean | undefined;
-			/**
-			 * @description Time to live in milliseconds
-			 */
-			ttl?: number | undefined;
-			/**
-			 * @maxLength 500
-			 */
-			note?: string | undefined;
-	  })
-	| undefined;
+			projectScope: boolean;
+	  }
+) & {
+	/**
+	 * @maxLength 2544
+	 * @pattern ([a-z]+[a-z.]+)$
+	 */
+	domain?: string | undefined;
+	/**
+	 * @description If the specified bypass will apply to all domains for a project.
+	 */
+	projectScope?: boolean | undefined;
+	sourceIp?: string | undefined;
+	allSources?: boolean | undefined;
+	/**
+	 * @description Time to live in milliseconds
+	 */
+	ttl?: number | undefined;
+	/**
+	 * @maxLength 500
+	 */
+	note?: string | undefined;
+};
 
 export type AddBypassIpOptions = {
-	body?: AddBypassIpBody | undefined;
+	body: AddBypassIpBody;
 	path?: never | undefined;
 	query: AddBypassIpQuery;
 	headers?: never | undefined;
@@ -141408,36 +152302,34 @@ export type RemoveBypassIpStatus410 = unknown;
 
 export type RemoveBypassIpStatus500 = unknown;
 
-export type RemoveBypassIpBody =
-	| ((
-			| {
-					/**
-					 * @maxLength 2544
-					 * @pattern ([a-z]+[a-z.]+)$
-					 */
-					domain: string;
-			  }
-			| {
-					projectScope: boolean;
-			  }
-	  ) & {
+export type RemoveBypassIpBody = (
+	| {
 			/**
 			 * @maxLength 2544
 			 * @pattern ([a-z]+[a-z.]+)$
 			 */
-			domain?: string | undefined;
-			projectScope?: boolean | undefined;
-			sourceIp?: string | undefined;
-			allSources?: boolean | undefined;
-			/**
-			 * @maxLength 500
-			 */
-			note?: string | undefined;
-	  })
-	| undefined;
+			domain: string;
+	  }
+	| {
+			projectScope: boolean;
+	  }
+) & {
+	/**
+	 * @maxLength 2544
+	 * @pattern ([a-z]+[a-z.]+)$
+	 */
+	domain?: string | undefined;
+	projectScope?: boolean | undefined;
+	sourceIp?: string | undefined;
+	allSources?: boolean | undefined;
+	/**
+	 * @maxLength 500
+	 */
+	note?: string | undefined;
+};
 
 export type RemoveBypassIpOptions = {
-	body?: RemoveBypassIpBody | undefined;
+	body: RemoveBypassIpBody;
 	path?: never | undefined;
 	query: RemoveBypassIpQuery;
 	headers?: never | undefined;
@@ -141794,6 +152686,3620 @@ export type GenerateFirewallRuleResponses = {
  * @description Union of all possible responses
  */
 export type GenerateFirewallRuleResponse = GenerateFirewallRuleStatus200;
+
+export type GetPageIntegrityConfigQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const getPageIntegrityConfigStatus200EnabledForPathsMatchEnum = {
+	equals: "equals",
+	"path-to-regexp": "path-to-regexp",
+	regex: "regex",
+} as const;
+
+export type GetPageIntegrityConfigStatus200EnabledForPathsMatchEnumKey =
+	(typeof getPageIntegrityConfigStatus200EnabledForPathsMatchEnum)[keyof typeof getPageIntegrityConfigStatus200EnabledForPathsMatchEnum];
+
+export const getPageIntegrityConfigStatus200EnforcementScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type GetPageIntegrityConfigStatus200EnforcementScopeEnumKey =
+	(typeof getPageIntegrityConfigStatus200EnforcementScopeEnum)[keyof typeof getPageIntegrityConfigStatus200EnforcementScopeEnum];
+
+export const getPageIntegrityConfigStatus200EnforcementWarningsDirectiveEnum = {
+	"default-src": "default-src",
+	"script-src": "script-src",
+} as const;
+
+export type GetPageIntegrityConfigStatus200EnforcementWarningsDirectiveEnumKey =
+	(typeof getPageIntegrityConfigStatus200EnforcementWarningsDirectiveEnum)[keyof typeof getPageIntegrityConfigStatus200EnforcementWarningsDirectiveEnum];
+
+export const getPageIntegrityConfigStatus200ModeEnum = {
+	enforce: "enforce",
+	"report-only": "report-only",
+} as const;
+
+export type GetPageIntegrityConfigStatus200ModeEnumKey =
+	(typeof getPageIntegrityConfigStatus200ModeEnum)[keyof typeof getPageIntegrityConfigStatus200ModeEnum];
+
+export const getPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum = {
+	allow: "allow",
+	block: "block",
+} as const;
+
+export type GetPageIntegrityConfigStatus200NewResourceBlockingPolicyEnumKey =
+	(typeof getPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum)[keyof typeof getPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum];
+
+export const getPageIntegrityConfigStatus200RuntimeFindingsDirectiveEnum = {
+	"default-src": "default-src",
+	"script-src": "script-src",
+} as const;
+
+export type GetPageIntegrityConfigStatus200RuntimeFindingsDirectiveEnumKey =
+	(typeof getPageIntegrityConfigStatus200RuntimeFindingsDirectiveEnum)[keyof typeof getPageIntegrityConfigStatus200RuntimeFindingsDirectiveEnum];
+
+export const getPageIntegrityConfigStatus200RuntimeFindingsPageIntegrityModeEnum = {
+	enforce: "enforce",
+	"report-only": "report-only",
+} as const;
+
+export type GetPageIntegrityConfigStatus200RuntimeFindingsPageIntegrityModeEnumKey =
+	(typeof getPageIntegrityConfigStatus200RuntimeFindingsPageIntegrityModeEnum)[keyof typeof getPageIntegrityConfigStatus200RuntimeFindingsPageIntegrityModeEnum];
+
+export const getPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnumKey =
+	(typeof getPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum)[keyof typeof getPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum];
+
+export const getPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type GetPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnumKey =
+	(typeof getPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum)[keyof typeof getPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum];
+
+export const getPageIntegrityConfigStatus200UpdaterTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type GetPageIntegrityConfigStatus200UpdaterTypeEnumKey =
+	(typeof getPageIntegrityConfigStatus200UpdaterTypeEnum)[keyof typeof getPageIntegrityConfigStatus200UpdaterTypeEnum];
+
+export type GetPageIntegrityConfigStatus200 = {
+	allowUnsafeScriptSrcKeywords: false | true;
+	compiledPathRegexes?: string[] | undefined;
+	computedConnectSrc: string;
+	computedScriptSrc: string;
+	connectSrcNormalizationRules: {
+		defaults: {
+			disabled: false | true;
+			id: string;
+			justification: string | null;
+		}[];
+		/**
+		 * @description Ids of the disabled defaults — duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping.
+		 */
+		disabledDefaults: string[];
+		userRules: {
+			justification: string | null;
+			pattern: string;
+		}[];
+	};
+	enabled: false | true;
+	enabledForPaths: {
+		match: GetPageIntegrityConfigStatus200EnabledForPathsMatchEnumKey;
+		value: string;
+	}[];
+	enforcementScope: GetPageIntegrityConfigStatus200EnforcementScopeEnumKey;
+	enforcementWarnings: {
+		directive: GetPageIntegrityConfigStatus200EnforcementWarningsDirectiveEnumKey | null;
+		firstSeen: number;
+		lastSeen: number;
+		observationCount: number;
+		reason: "strict_dynamic";
+		sampleDeploymentId: string | null;
+		samplePath: string | null;
+		type: "strict_dynamic_detected";
+	}[];
+	enforcePercentage: number;
+	mode: GetPageIntegrityConfigStatus200ModeEnumKey;
+	newResourceBlockingPolicy: GetPageIntegrityConfigStatus200NewResourceBlockingPolicyEnumKey;
+	notifications?:
+		| {
+				/**
+				 * @description When true, automatically subscribe all team owners to notifications.
+				 */
+				autosubscribeOwners: false | true;
+				/**
+				 * @description When false, suppress the `page-integrity-new-connect-src` notification for this project. Connect-src inventory collection and the dashboard are unaffected, and other notification types are not affected by this field. Absent means true.
+				 */
+				connectSrcEnabled?: (false | true) | undefined;
+				/**
+				 * @description When true, notify recipients on Page Integrity events for this project.
+				 */
+				enabled: false | true;
+				/**
+				 * @description Per-user notification preferences.
+				 */
+				userPreferences: {
+					/**
+					 * @description Whether this user is subscribed to Page Integrity events for the project. `true` is an explicit opt-in (overrides default-no for non-owners). `false` is an explicit opt-out (overrides autosubscribe-owners). Channel choice (email / push / in-app) lives in the user's team-level Knock preferences, not here.
+					 */
+					subscribed: false | true;
+					userId: string;
+				}[];
+		  }
+		| undefined;
+	omitScriptNonce: false | true;
+	runtimeFindings: {
+		directive: GetPageIntegrityConfigStatus200RuntimeFindingsDirectiveEnumKey | null;
+		enforcementSkipped: false | true;
+		firstSeen: number;
+		lastNotifiedAt: number;
+		lastSeen: number;
+		observationCount: number;
+		ownerId: string;
+		pageIntegrityMode: GetPageIntegrityConfigStatus200RuntimeFindingsPageIntegrityModeEnumKey;
+		PK: string;
+		reason: "strict_dynamic";
+		sampleDeploymentId: string | null;
+		samplePath: string | null;
+		SK: string;
+		type: "strict_dynamic_detected";
+	}[];
+	scriptApprovalRules: {
+		rules: {
+			approvedRowCount: number;
+			createdAt: number;
+			createdBy: string;
+			creator: {
+				/**
+				 * @description The ID of the actor.
+				 */
+				id: string;
+				/**
+				 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				 */
+				name?: string | undefined;
+				/**
+				 * @description The type of the actor.
+				 */
+				type: GetPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnumKey;
+			};
+			justification: string;
+			pattern: string;
+			reconciliationStatus: string;
+			scope: GetPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnumKey;
+		}[];
+	};
+	updatedAt?: number | undefined;
+	updatedBy?: string | undefined;
+	updater?:
+		| {
+				/**
+				 * @description The ID of the actor.
+				 */
+				id: string;
+				/**
+				 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				 */
+				name?: string | undefined;
+				/**
+				 * @description The type of the actor.
+				 */
+				type: GetPageIntegrityConfigStatus200UpdaterTypeEnumKey;
+		  }
+		| undefined;
+};
+
+export type GetPageIntegrityConfigStatus400 = unknown;
+
+export type GetPageIntegrityConfigStatus401 = unknown;
+
+export type GetPageIntegrityConfigStatus403 = unknown;
+
+export type GetPageIntegrityConfigStatus404 = unknown;
+
+export type GetPageIntegrityConfigStatus410 = unknown;
+
+export type GetPageIntegrityConfigOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: GetPageIntegrityConfigQuery;
+	headers?: never | undefined;
+};
+
+export type GetPageIntegrityConfigResponses = {
+	"200": GetPageIntegrityConfigStatus200;
+	"400": GetPageIntegrityConfigStatus400;
+	"401": GetPageIntegrityConfigStatus401;
+	"403": GetPageIntegrityConfigStatus403;
+	"404": GetPageIntegrityConfigStatus404;
+	"410": GetPageIntegrityConfigStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetPageIntegrityConfigResponse = GetPageIntegrityConfigStatus200;
+
+export type PutPageIntegrityConfigQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const putPageIntegrityConfigStatus200EnabledForPathsMatchEnum = {
+	equals: "equals",
+	"path-to-regexp": "path-to-regexp",
+	regex: "regex",
+} as const;
+
+export type PutPageIntegrityConfigStatus200EnabledForPathsMatchEnumKey =
+	(typeof putPageIntegrityConfigStatus200EnabledForPathsMatchEnum)[keyof typeof putPageIntegrityConfigStatus200EnabledForPathsMatchEnum];
+
+export const putPageIntegrityConfigStatus200EnforcementScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type PutPageIntegrityConfigStatus200EnforcementScopeEnumKey =
+	(typeof putPageIntegrityConfigStatus200EnforcementScopeEnum)[keyof typeof putPageIntegrityConfigStatus200EnforcementScopeEnum];
+
+export const putPageIntegrityConfigStatus200ModeEnum = {
+	enforce: "enforce",
+	"report-only": "report-only",
+} as const;
+
+export type PutPageIntegrityConfigStatus200ModeEnumKey =
+	(typeof putPageIntegrityConfigStatus200ModeEnum)[keyof typeof putPageIntegrityConfigStatus200ModeEnum];
+
+export const putPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum = {
+	allow: "allow",
+	block: "block",
+} as const;
+
+export type PutPageIntegrityConfigStatus200NewResourceBlockingPolicyEnumKey =
+	(typeof putPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum)[keyof typeof putPageIntegrityConfigStatus200NewResourceBlockingPolicyEnum];
+
+export const putPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type PutPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnumKey =
+	(typeof putPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum)[keyof typeof putPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnum];
+
+export const putPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type PutPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnumKey =
+	(typeof putPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum)[keyof typeof putPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnum];
+
+export const putPageIntegrityConfigStatus200UpdaterTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type PutPageIntegrityConfigStatus200UpdaterTypeEnumKey =
+	(typeof putPageIntegrityConfigStatus200UpdaterTypeEnum)[keyof typeof putPageIntegrityConfigStatus200UpdaterTypeEnum];
+
+export type PutPageIntegrityConfigStatus200 = {
+	allowUnsafeScriptSrcKeywords: false | true;
+	compiledPathRegexes?: string[] | undefined;
+	computedScriptSrc: string;
+	connectSrcNormalizationRules: {
+		defaults: {
+			disabled: false | true;
+			id: string;
+			justification: string | null;
+		}[];
+		/**
+		 * @description Ids of the disabled defaults — duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping.
+		 */
+		disabledDefaults: string[];
+		userRules: {
+			justification: string | null;
+			pattern: string;
+		}[];
+	};
+	enabled: false | true;
+	enabledForPaths: {
+		match: PutPageIntegrityConfigStatus200EnabledForPathsMatchEnumKey;
+		value: string;
+	}[];
+	enforcementScope: PutPageIntegrityConfigStatus200EnforcementScopeEnumKey;
+	enforcePercentage: number;
+	mode: PutPageIntegrityConfigStatus200ModeEnumKey;
+	newResourceBlockingPolicy: PutPageIntegrityConfigStatus200NewResourceBlockingPolicyEnumKey;
+	notifications?:
+		| {
+				[key: string]: unknown;
+		  }
+		| undefined;
+	omitScriptNonce: false | true;
+	scriptApprovalRules: {
+		reconciliation: {
+			alreadyApproved: number;
+			approved: number;
+			awaitingContent: number;
+			leftForReview: number;
+			pattern: string;
+			skippedRejected: number;
+		}[];
+		rules: {
+			approvedRowCount: number;
+			createdAt: number;
+			createdBy: string;
+			creator: {
+				/**
+				 * @description The ID of the actor.
+				 */
+				id: string;
+				/**
+				 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				 */
+				name?: string | undefined;
+				/**
+				 * @description The type of the actor.
+				 */
+				type: PutPageIntegrityConfigStatus200ScriptApprovalRulesRulesCreatorTypeEnumKey;
+			};
+			justification: string;
+			pattern: string;
+			reconciliationStatus: string;
+			scope: PutPageIntegrityConfigStatus200ScriptApprovalRulesRulesScopeEnumKey;
+		}[];
+	};
+	updatedAt: number;
+	updatedBy: string;
+	updater: {
+		/**
+		 * @description The ID of the actor.
+		 */
+		id: string;
+		/**
+		 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		 */
+		name?: string | undefined;
+		/**
+		 * @description The type of the actor.
+		 */
+		type: PutPageIntegrityConfigStatus200UpdaterTypeEnumKey;
+	};
+};
+
+export type PutPageIntegrityConfigStatus400 = unknown;
+
+export type PutPageIntegrityConfigStatus401 = unknown;
+
+export type PutPageIntegrityConfigStatus402 = unknown;
+
+export type PutPageIntegrityConfigStatus403 = unknown;
+
+export type PutPageIntegrityConfigStatus404 = unknown;
+
+export type PutPageIntegrityConfigStatus409 = unknown;
+
+export type PutPageIntegrityConfigStatus410 = unknown;
+
+export const putPageIntegrityConfigRequestModeEnum = {
+	enforce: "enforce",
+	"report-only": "report-only",
+} as const;
+
+export type PutPageIntegrityConfigRequestModeEnumKey =
+	(typeof putPageIntegrityConfigRequestModeEnum)[keyof typeof putPageIntegrityConfigRequestModeEnum];
+
+export const putPageIntegrityConfigRequestEnforcementScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type PutPageIntegrityConfigRequestEnforcementScopeEnumKey =
+	(typeof putPageIntegrityConfigRequestEnforcementScopeEnum)[keyof typeof putPageIntegrityConfigRequestEnforcementScopeEnum];
+
+export const putPageIntegrityConfigRequestNewResourceBlockingPolicyEnum = {
+	allow: "allow",
+	block: "block",
+} as const;
+
+export type PutPageIntegrityConfigRequestNewResourceBlockingPolicyEnumKey =
+	(typeof putPageIntegrityConfigRequestNewResourceBlockingPolicyEnum)[keyof typeof putPageIntegrityConfigRequestNewResourceBlockingPolicyEnum];
+
+export const putPageIntegrityConfigRequestEnabledForPathsMatchEnum = {
+	equals: "equals",
+	"path-to-regexp": "path-to-regexp",
+	regex: "regex",
+} as const;
+
+export type PutPageIntegrityConfigRequestEnabledForPathsMatchEnumKey =
+	(typeof putPageIntegrityConfigRequestEnabledForPathsMatchEnum)[keyof typeof putPageIntegrityConfigRequestEnabledForPathsMatchEnum];
+
+export const putPageIntegrityConfigRequestScriptApprovalRulesRulesScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type PutPageIntegrityConfigRequestScriptApprovalRulesRulesScopeEnumKey =
+	(typeof putPageIntegrityConfigRequestScriptApprovalRulesRulesScopeEnum)[keyof typeof putPageIntegrityConfigRequestScriptApprovalRulesRulesScopeEnum];
+
+export type PutPageIntegrityConfigBody = {
+	enabled: boolean;
+	mode: PutPageIntegrityConfigRequestModeEnumKey;
+	enforcementScope?: PutPageIntegrityConfigRequestEnforcementScopeEnumKey | undefined;
+	/**
+	 * @minimum 0
+	 * @maximum 100
+	 * @default 0
+	 */
+	enforcePercentage?: number | undefined;
+	/**
+	 * @default 'allow'
+	 */
+	newResourceBlockingPolicy?:
+		| PutPageIntegrityConfigRequestNewResourceBlockingPolicyEnumKey
+		| undefined;
+	/**
+	 * @default false
+	 */
+	allowUnsafeScriptSrcKeywords?: boolean | undefined;
+	/**
+	 * @default false
+	 */
+	omitScriptNonce?: boolean | undefined;
+	enabledForPaths: {
+		match: PutPageIntegrityConfigRequestEnabledForPathsMatchEnumKey;
+		/**
+		 * @maxLength 500
+		 */
+		value: string;
+	}[];
+	notifications?:
+		| {
+				enabled: boolean;
+				autosubscribeOwners?: boolean | undefined;
+				connectSrcEnabled?: boolean | undefined;
+				userPreferences?:
+					| {
+							userId: string;
+							subscribed: boolean;
+					  }[]
+					| undefined;
+		  }
+		| undefined;
+	connectSrcNormalizationRules?:
+		| {
+				userRules?:
+					| {
+							/**
+							 * @maxLength 500
+							 */
+							pattern: string;
+							/**
+							 * @maxLength 500
+							 */
+							justification: string;
+					  }[]
+					| undefined;
+				disabledDefaults?: string[] | undefined;
+		  }
+		| undefined;
+	scriptApprovalRules?:
+		| {
+				rules: {
+					/**
+					 * @maxLength 500
+					 */
+					pattern: string;
+					/**
+					 * @maxLength 500
+					 */
+					justification: string;
+					scope?: PutPageIntegrityConfigRequestScriptApprovalRulesRulesScopeEnumKey | undefined;
+				}[];
+		  }
+		| undefined;
+};
+
+export type PutPageIntegrityConfigOptions = {
+	body: PutPageIntegrityConfigBody;
+	path?: never | undefined;
+	query: PutPageIntegrityConfigQuery;
+	headers?: never | undefined;
+};
+
+export type PutPageIntegrityConfigResponses = {
+	"200": PutPageIntegrityConfigStatus200;
+	"400": PutPageIntegrityConfigStatus400;
+	"401": PutPageIntegrityConfigStatus401;
+	"402": PutPageIntegrityConfigStatus402;
+	"403": PutPageIntegrityConfigStatus403;
+	"404": PutPageIntegrityConfigStatus404;
+	"409": PutPageIntegrityConfigStatus409;
+	"410": PutPageIntegrityConfigStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutPageIntegrityConfigResponse = PutPageIntegrityConfigStatus200;
+
+export const getPageIntegrityScriptSrcPreviewModeEnum = {
+	"report-only": "report-only",
+	enforce: "enforce",
+} as const;
+
+export type GetPageIntegrityScriptSrcPreviewModeEnumKey =
+	(typeof getPageIntegrityScriptSrcPreviewModeEnum)[keyof typeof getPageIntegrityScriptSrcPreviewModeEnum];
+
+export const getPageIntegrityScriptSrcPreviewNewResourceBlockingPolicyEnum = {
+	block: "block",
+	allow: "allow",
+} as const;
+
+export type GetPageIntegrityScriptSrcPreviewNewResourceBlockingPolicyEnumKey =
+	(typeof getPageIntegrityScriptSrcPreviewNewResourceBlockingPolicyEnum)[keyof typeof getPageIntegrityScriptSrcPreviewNewResourceBlockingPolicyEnum];
+
+export type GetPageIntegrityScriptSrcPreviewQuery = {
+	projectId: string;
+	mode?: GetPageIntegrityScriptSrcPreviewModeEnumKey | undefined;
+	newResourceBlockingPolicy?:
+		| GetPageIntegrityScriptSrcPreviewNewResourceBlockingPolicyEnumKey
+		| undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetPageIntegrityScriptSrcPreviewStatus200 = {
+	computedConnectSrc: string;
+	computedConnectSrcPreview: string;
+	computedScriptSrc: string;
+	computedScriptSrcPreview: string;
+};
+
+export type GetPageIntegrityScriptSrcPreviewStatus400 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewStatus401 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewStatus402 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewStatus403 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewStatus404 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewStatus410 = unknown;
+
+export type GetPageIntegrityScriptSrcPreviewOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: GetPageIntegrityScriptSrcPreviewQuery;
+	headers?: never | undefined;
+};
+
+export type GetPageIntegrityScriptSrcPreviewResponses = {
+	"200": GetPageIntegrityScriptSrcPreviewStatus200;
+	"400": GetPageIntegrityScriptSrcPreviewStatus400;
+	"401": GetPageIntegrityScriptSrcPreviewStatus401;
+	"402": GetPageIntegrityScriptSrcPreviewStatus402;
+	"403": GetPageIntegrityScriptSrcPreviewStatus403;
+	"404": GetPageIntegrityScriptSrcPreviewStatus404;
+	"410": GetPageIntegrityScriptSrcPreviewStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetPageIntegrityScriptSrcPreviewResponse = GetPageIntegrityScriptSrcPreviewStatus200;
+
+export type ClearPageIntegrityInventoryQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ClearPageIntegrityInventoryStatus200 = {
+	cleared: {
+		connectSrcNormalizationRules: false | true;
+	};
+	deleted: {
+		connectSrc: number;
+		connectSrcOrigin: number;
+		connectSrcUserNormalizationRules: number;
+		header: number;
+		script: number;
+	};
+	deletedCount: number;
+};
+
+export type ClearPageIntegrityInventoryStatus400 = unknown;
+
+export type ClearPageIntegrityInventoryStatus401 = unknown;
+
+export type ClearPageIntegrityInventoryStatus402 = unknown;
+
+export type ClearPageIntegrityInventoryStatus403 = unknown;
+
+export type ClearPageIntegrityInventoryStatus404 = unknown;
+
+export type ClearPageIntegrityInventoryStatus410 = unknown;
+
+export type ClearPageIntegrityInventoryOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ClearPageIntegrityInventoryQuery;
+	headers?: never | undefined;
+};
+
+export type ClearPageIntegrityInventoryResponses = {
+	"200": ClearPageIntegrityInventoryStatus200;
+	"400": ClearPageIntegrityInventoryStatus400;
+	"401": ClearPageIntegrityInventoryStatus401;
+	"402": ClearPageIntegrityInventoryStatus402;
+	"403": ClearPageIntegrityInventoryStatus403;
+	"404": ClearPageIntegrityInventoryStatus404;
+	"410": ClearPageIntegrityInventoryStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ClearPageIntegrityInventoryResponse = ClearPageIntegrityInventoryStatus200;
+
+export type DeletePageIntegrityResourceQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type DeletePageIntegrityResourceStatus200 =
+	| {
+			resourceUrl: string;
+			type: "script";
+	  }
+	| {
+			headerName: string;
+			type: "header";
+	  }
+	| {
+			resourceUrl: string;
+			type: "connectSrc";
+	  };
+
+export type DeletePageIntegrityResourceStatus400 = unknown;
+
+export type DeletePageIntegrityResourceStatus401 = unknown;
+
+export type DeletePageIntegrityResourceStatus402 = unknown;
+
+export type DeletePageIntegrityResourceStatus403 = unknown;
+
+export type DeletePageIntegrityResourceStatus404 = unknown;
+
+export type DeletePageIntegrityResourceStatus409 = unknown;
+
+export type DeletePageIntegrityResourceStatus410 = unknown;
+
+export const deletePageIntegrityResourceRequestTypeEnum4 = {
+	connectSrc: "connectSrc",
+	header: "header",
+	script: "script",
+} as const;
+
+export type DeletePageIntegrityResourceRequestTypeEnum4Key =
+	(typeof deletePageIntegrityResourceRequestTypeEnum4)[keyof typeof deletePageIntegrityResourceRequestTypeEnum4];
+
+export type DeletePageIntegrityResourceBody = (
+	| {
+			type: "script";
+			/**
+			 * @maxLength 2048
+			 */
+			resourceUrl: string;
+	  }
+	| {
+			type: "header";
+			/**
+			 * @maxLength 256
+			 */
+			headerName: string;
+	  }
+	| {
+			type: "connectSrc";
+			/**
+			 * @maxLength 2048
+			 */
+			resourceUrl: string;
+	  }
+) & {
+	type: DeletePageIntegrityResourceRequestTypeEnum4Key;
+	/**
+	 * @maxLength 2048
+	 */
+	resourceUrl?: string | undefined;
+	/**
+	 * @maxLength 256
+	 */
+	headerName?: string | undefined;
+};
+
+export type DeletePageIntegrityResourceOptions = {
+	body: DeletePageIntegrityResourceBody;
+	path?: never | undefined;
+	query: DeletePageIntegrityResourceQuery;
+	headers?: never | undefined;
+};
+
+export type DeletePageIntegrityResourceResponses = {
+	"200": DeletePageIntegrityResourceStatus200;
+	"400": DeletePageIntegrityResourceStatus400;
+	"401": DeletePageIntegrityResourceStatus401;
+	"402": DeletePageIntegrityResourceStatus402;
+	"403": DeletePageIntegrityResourceStatus403;
+	"404": DeletePageIntegrityResourceStatus404;
+	"409": DeletePageIntegrityResourceStatus409;
+	"410": DeletePageIntegrityResourceStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeletePageIntegrityResourceResponse = DeletePageIntegrityResourceStatus200;
+
+export const listPageIntegrityItemsKindEnum = {
+	script: "script",
+	header: "header",
+	connectSrc: "connectSrc",
+} as const;
+
+export type ListPageIntegrityItemsKindEnumKey =
+	(typeof listPageIntegrityItemsKindEnum)[keyof typeof listPageIntegrityItemsKindEnum];
+
+export const listPageIntegrityItemsEnvironmentEnum = {
+	production: "production",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsEnvironmentEnumKey =
+	(typeof listPageIntegrityItemsEnvironmentEnum)[keyof typeof listPageIntegrityItemsEnvironmentEnum];
+
+export const listPageIntegrityItemsApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsApprovalScopeEnumKey =
+	(typeof listPageIntegrityItemsApprovalScopeEnum)[keyof typeof listPageIntegrityItemsApprovalScopeEnum];
+
+export type ListPageIntegrityItemsQuery = {
+	projectId: string;
+	kind?: ListPageIntegrityItemsKindEnumKey | undefined;
+	/**
+	 * @maxLength 64
+	 */
+	status?: string | undefined;
+	environment?: ListPageIntegrityItemsEnvironmentEnumKey | undefined;
+	approvalScope?: ListPageIntegrityItemsApprovalScopeEnumKey | undefined;
+	/**
+	 * @maxLength 256
+	 */
+	q?: string | undefined;
+	/**
+	 * @maxLength 500
+	 */
+	approvalRuleKey?: string | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 200
+	 */
+	limit?: number | undefined;
+	/**
+	 * @maxLength 8192
+	 */
+	cursor?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const listPageIntegrityItemsStatus200ApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ApprovalScopeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ApprovalScopeEnum)[keyof typeof listPageIntegrityItemsStatus200ApprovalScopeEnum];
+
+export const listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200DecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200DecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200DecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200DecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200DecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200SourceEnum = {
+	"auto-imported": "auto-imported",
+	crawler: "crawler",
+	"csp-report": "csp-report",
+} as const;
+
+export type ListPageIntegrityItemsStatus200SourceEnumKey =
+	(typeof listPageIntegrityItemsStatus200SourceEnum)[keyof typeof listPageIntegrityItemsStatus200SourceEnum];
+
+export const listPageIntegrityItemsStatus200StatusEnum = {
+	approved: "approved",
+	pending: "pending",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200StatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200StatusEnum)[keyof typeof listPageIntegrityItemsStatus200StatusEnum];
+
+export const listPageIntegrityItemsStatus200ApprovedDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ApprovedDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ApprovedDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ApprovedDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200ApprovedDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ApprovedDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ApprovedDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ApprovedDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ApprovedModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ApprovedModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ApprovedModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ApprovedModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200PendingDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200PendingDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200PendingDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200PendingDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200PendingDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200PendingDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200PendingDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200PendingDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200RejectedDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200RejectedDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200RejectedDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200RejectedDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200RejectedDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200RejectedDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200RejectedDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200RejectedDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200RejectedModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200RejectedModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200RejectedModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200RejectedModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200AllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type ListPageIntegrityItemsStatus200AllowlistScopeEnumKey =
+	(typeof listPageIntegrityItemsStatus200AllowlistScopeEnum)[keyof typeof listPageIntegrityItemsStatus200AllowlistScopeEnum];
+
+export const listPageIntegrityItemsStatus200ApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ApprovalScopeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ApprovalScopeEnum2)[keyof typeof listPageIntegrityItemsStatus200ApprovalScopeEnum2];
+
+export const listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum2)[keyof typeof listPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum2];
+
+export const listPageIntegrityItemsStatus200DecisionHistoryStatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200DecisionHistoryStatusEnum2Key =
+	(typeof listPageIntegrityItemsStatus200DecisionHistoryStatusEnum2)[keyof typeof listPageIntegrityItemsStatus200DecisionHistoryStatusEnum2];
+
+export const listPageIntegrityItemsStatus200ModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ModifierTypeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ModifierTypeEnum2)[keyof typeof listPageIntegrityItemsStatus200ModifierTypeEnum2];
+
+export const listPageIntegrityItemsStatus200NormalizationRuleSourceEnum = {
+	default: "default",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200NormalizationRuleSourceEnumKey =
+	(typeof listPageIntegrityItemsStatus200NormalizationRuleSourceEnum)[keyof typeof listPageIntegrityItemsStatus200NormalizationRuleSourceEnum];
+
+export const listPageIntegrityItemsStatus200SourceEnum2 = {
+	"auto-imported": "auto-imported",
+	crawler: "crawler",
+	"csp-report": "csp-report",
+} as const;
+
+export type ListPageIntegrityItemsStatus200SourceEnum2Key =
+	(typeof listPageIntegrityItemsStatus200SourceEnum2)[keyof typeof listPageIntegrityItemsStatus200SourceEnum2];
+
+export const listPageIntegrityItemsStatus200StatusEnum2 = {
+	approved: "approved",
+	pending: "pending",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200StatusEnum2Key =
+	(typeof listPageIntegrityItemsStatus200StatusEnum2)[keyof typeof listPageIntegrityItemsStatus200StatusEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsApprovalScopeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsApprovalScopeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsApprovalScopeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ItemsModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsSourceEnum = {
+	"auto-imported": "auto-imported",
+	crawler: "crawler",
+	"csp-report": "csp-report",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsSourceEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsSourceEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsSourceEnum];
+
+export const listPageIntegrityItemsStatus200ItemsStatusEnum = {
+	approved: "approved",
+	pending: "pending",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsStatusEnum];
+
+export const listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ItemsApprovedModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsApprovedModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsApprovedModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsApprovedModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsPendingDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsPendingDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsPendingDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryActorTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryActorTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryActorTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryActorTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryStatusEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryStatusEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryStatusEnum];
+
+export const listPageIntegrityItemsStatus200ItemsRejectedModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsRejectedModifierTypeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsRejectedModifierTypeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsRejectedModifierTypeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsAllowlistScopeEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsAllowlistScopeEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsAllowlistScopeEnum];
+
+export const listPageIntegrityItemsStatus200ItemsApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsApprovalScopeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsApprovalScopeEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsApprovalScopeEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsModifierTypeEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsModifierTypeEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsModifierTypeEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsNormalizationRuleSourceEnum = {
+	default: "default",
+	user: "user",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsNormalizationRuleSourceEnumKey =
+	(typeof listPageIntegrityItemsStatus200ItemsNormalizationRuleSourceEnum)[keyof typeof listPageIntegrityItemsStatus200ItemsNormalizationRuleSourceEnum];
+
+export const listPageIntegrityItemsStatus200ItemsSourceEnum2 = {
+	"auto-imported": "auto-imported",
+	crawler: "crawler",
+	"csp-report": "csp-report",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsSourceEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsSourceEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsSourceEnum2];
+
+export const listPageIntegrityItemsStatus200ItemsStatusEnum2 = {
+	approved: "approved",
+	pending: "pending",
+	rejected: "rejected",
+} as const;
+
+export type ListPageIntegrityItemsStatus200ItemsStatusEnum2Key =
+	(typeof listPageIntegrityItemsStatus200ItemsStatusEnum2)[keyof typeof listPageIntegrityItemsStatus200ItemsStatusEnum2];
+
+export type ListPageIntegrityItemsStatus200 =
+	| (
+			| {
+					approvalRuleKey?: (string | null) | undefined;
+					approvalScope: ListPageIntegrityItemsStatus200ApprovalScopeEnumKey | null;
+					astHash: string | null;
+					contentHash: string | null;
+					decisionHistory: {
+						actor: {
+							/**
+							 * @description The ID of the actor.
+							 */
+							id: string;
+							/**
+							 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the actor.
+							 */
+							type: ListPageIntegrityItemsStatus200DecisionHistoryActorTypeEnumKey;
+						};
+						/**
+						 * @description Canonical key of the script-approval rule that granted this decision.
+						 */
+						approvalRuleKey?: string | undefined;
+						/**
+						 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+						 */
+						hash: string | null;
+						/**
+						 * @description Justification supplied by the caller.
+						 */
+						justification: string | null;
+						/**
+						 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+						 */
+						ruleCreatedAt?: number | undefined;
+						/**
+						 * @description Optional provenance for decisions automated by a standing script rule.
+						 */
+						source?: "script-approval-rule" | undefined;
+						/**
+						 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+						 */
+						status: ListPageIntegrityItemsStatus200DecisionHistoryStatusEnumKey;
+						/**
+						 * @description Epoch ms at which the action committed.
+						 */
+						timestamp: number;
+						/**
+						 * @description User who performed the action.
+						 */
+						userId: string;
+					}[];
+					firstSeen: number;
+					id: string;
+					justification: string | null;
+					kind: "script";
+					lastChecked: number;
+					lastSeen: number;
+					modifiedAt: number | null;
+					modifiedBy: string | null;
+					/**
+					 * @description Who last approved or rejected the item, when recorded.
+					 */
+					modifier?:
+						| {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200ModifierTypeEnumKey;
+						  }
+						| undefined;
+					seenInPreview: false | true;
+					seenInProduction: false | true;
+					/**
+					 * @description Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+					 */
+					seenOnPages: string[];
+					source: ListPageIntegrityItemsStatus200SourceEnumKey;
+					/**
+					 * @description Static capability signals extracted from a script body at scan time.
+					 */
+					staticSignals: {
+						destinationHosts: string[];
+						hasDynamicDestinations: false | true;
+						inputCapture: string[];
+						networkApis: string[];
+						/**
+						 * @description Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
+						 */
+						obfuscation?:
+							| {
+									computedMemberRatio: number;
+									encodedExecutionDensity: number;
+									hexIdentifierRatio: number;
+									highEntropyLiteralRatio: number;
+									indirectExecutionChain: number;
+									stringArrayIndirection: number;
+							  }
+							| undefined;
+						targetingKeywords: string[];
+					} | null;
+					status: ListPageIntegrityItemsStatus200StatusEnumKey;
+			  }
+			| {
+					approved: {
+						decisionHistory: {
+							actor: {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200ApprovedDecisionHistoryActorTypeEnumKey;
+							};
+							/**
+							 * @description Canonical key of the script-approval rule that granted this decision.
+							 */
+							approvalRuleKey?: string | undefined;
+							/**
+							 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+							 */
+							hash: string | null;
+							/**
+							 * @description Justification supplied by the caller.
+							 */
+							justification: string | null;
+							/**
+							 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+							 */
+							ruleCreatedAt?: number | undefined;
+							/**
+							 * @description Optional provenance for decisions automated by a standing script rule.
+							 */
+							source?: "script-approval-rule" | undefined;
+							/**
+							 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+							 */
+							status: ListPageIntegrityItemsStatus200ApprovedDecisionHistoryStatusEnumKey;
+							/**
+							 * @description Epoch ms at which the action committed.
+							 */
+							timestamp: number;
+							/**
+							 * @description User who performed the action.
+							 */
+							userId: string;
+						}[];
+						hash: string;
+						modifiedAt: number | null;
+						modifiedBy: string | null;
+						/**
+						 * @description Who last approved or rejected the item, when recorded.
+						 */
+						modifier?:
+							| {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ApprovedModifierTypeEnumKey;
+							  }
+							| undefined;
+						value: string | null;
+					}[];
+					headerName: string;
+					id: string;
+					kind: "header";
+					pending: {
+						decisionHistory: {
+							actor: {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200PendingDecisionHistoryActorTypeEnumKey;
+							};
+							/**
+							 * @description Canonical key of the script-approval rule that granted this decision.
+							 */
+							approvalRuleKey?: string | undefined;
+							/**
+							 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+							 */
+							hash: string | null;
+							/**
+							 * @description Justification supplied by the caller.
+							 */
+							justification: string | null;
+							/**
+							 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+							 */
+							ruleCreatedAt?: number | undefined;
+							/**
+							 * @description Optional provenance for decisions automated by a standing script rule.
+							 */
+							source?: "script-approval-rule" | undefined;
+							/**
+							 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+							 */
+							status: ListPageIntegrityItemsStatus200PendingDecisionHistoryStatusEnumKey;
+							/**
+							 * @description Epoch ms at which the action committed.
+							 */
+							timestamp: number;
+							/**
+							 * @description User who performed the action.
+							 */
+							userId: string;
+						}[];
+						firstSeen: number;
+						hash: string;
+						lastSeen: number;
+						observationCount: number;
+						sampleDeploymentId: string | null;
+						samplePath: string | null;
+						value: string | null;
+					}[];
+					rejected: {
+						decisionHistory: {
+							actor: {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200RejectedDecisionHistoryActorTypeEnumKey;
+							};
+							/**
+							 * @description Canonical key of the script-approval rule that granted this decision.
+							 */
+							approvalRuleKey?: string | undefined;
+							/**
+							 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+							 */
+							hash: string | null;
+							/**
+							 * @description Justification supplied by the caller.
+							 */
+							justification: string | null;
+							/**
+							 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+							 */
+							ruleCreatedAt?: number | undefined;
+							/**
+							 * @description Optional provenance for decisions automated by a standing script rule.
+							 */
+							source?: "script-approval-rule" | undefined;
+							/**
+							 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+							 */
+							status: ListPageIntegrityItemsStatus200RejectedDecisionHistoryStatusEnumKey;
+							/**
+							 * @description Epoch ms at which the action committed.
+							 */
+							timestamp: number;
+							/**
+							 * @description User who performed the action.
+							 */
+							userId: string;
+						}[];
+						hash: string;
+						modifiedAt: number | null;
+						modifiedBy: string | null;
+						/**
+						 * @description Who last approved or rejected the item, when recorded.
+						 */
+						modifier?:
+							| {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200RejectedModifierTypeEnumKey;
+							  }
+							| undefined;
+						value: string | null;
+					}[];
+			  }
+			| {
+					allowlistedValue: string | null;
+					allowlistScope?:
+						| (ListPageIntegrityItemsStatus200AllowlistScopeEnumKey | null)
+						| undefined;
+					approvalScope: ListPageIntegrityItemsStatus200ApprovalScopeEnum2Key | null;
+					decisionHistory: {
+						actor: {
+							/**
+							 * @description The ID of the actor.
+							 */
+							id: string;
+							/**
+							 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the actor.
+							 */
+							type: ListPageIntegrityItemsStatus200DecisionHistoryActorTypeEnum2Key;
+						};
+						/**
+						 * @description Canonical key of the script-approval rule that granted this decision.
+						 */
+						approvalRuleKey?: string | undefined;
+						/**
+						 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+						 */
+						hash: string | null;
+						/**
+						 * @description Justification supplied by the caller.
+						 */
+						justification: string | null;
+						/**
+						 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+						 */
+						ruleCreatedAt?: number | undefined;
+						/**
+						 * @description Optional provenance for decisions automated by a standing script rule.
+						 */
+						source?: "script-approval-rule" | undefined;
+						/**
+						 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+						 */
+						status: ListPageIntegrityItemsStatus200DecisionHistoryStatusEnum2Key;
+						/**
+						 * @description Epoch ms at which the action committed.
+						 */
+						timestamp: number;
+						/**
+						 * @description User who performed the action.
+						 */
+						userId: string;
+					}[];
+					firstSeen: number;
+					id: string;
+					/**
+					 * @description Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows.
+					 */
+					initiatingScripts: string[];
+					justification: string | null;
+					kind: "connectSrc";
+					lastSeen: number;
+					modifiedAt: number | null;
+					modifiedBy: string | null;
+					/**
+					 * @description Who last approved or rejected the item, when recorded.
+					 */
+					modifier?:
+						| {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200ModifierTypeEnum2Key;
+						  }
+						| undefined;
+					/**
+					 * @description Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized".
+					 */
+					normalization: {
+						/**
+						 * @description Host of the domain rule applied, or null if only the generic sanitizer ran.
+						 */
+						appliedDomain: string | null;
+						/**
+						 * @description Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied.
+						 */
+						justification: string | null;
+						/**
+						 * @description True when the stored URL differs from the observed URL.
+						 */
+						normalized: false | true;
+						/**
+						 * @description Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped.
+						 */
+						pathPattern?: (string | null) | undefined;
+						/**
+						 * @description Source of the applied domain rule, or null when no domain rule matched.
+						 */
+						ruleSource: ListPageIntegrityItemsStatus200NormalizationRuleSourceEnumKey | null;
+					} | null;
+					seenInPreview: false | true;
+					seenInProduction: false | true;
+					/**
+					 * @description Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+					 */
+					seenOnPages: string[];
+					source: ListPageIntegrityItemsStatus200SourceEnum2Key;
+					status: ListPageIntegrityItemsStatus200StatusEnum2Key;
+			  }
+	  )[]
+	| {
+			items: (
+				| {
+						approvalRuleKey?: (string | null) | undefined;
+						approvalScope: ListPageIntegrityItemsStatus200ItemsApprovalScopeEnumKey | null;
+						astHash: string | null;
+						contentHash: string | null;
+						decisionHistory: {
+							actor: {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnumKey;
+							};
+							/**
+							 * @description Canonical key of the script-approval rule that granted this decision.
+							 */
+							approvalRuleKey?: string | undefined;
+							/**
+							 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+							 */
+							hash: string | null;
+							/**
+							 * @description Justification supplied by the caller.
+							 */
+							justification: string | null;
+							/**
+							 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+							 */
+							ruleCreatedAt?: number | undefined;
+							/**
+							 * @description Optional provenance for decisions automated by a standing script rule.
+							 */
+							source?: "script-approval-rule" | undefined;
+							/**
+							 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+							 */
+							status: ListPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnumKey;
+							/**
+							 * @description Epoch ms at which the action committed.
+							 */
+							timestamp: number;
+							/**
+							 * @description User who performed the action.
+							 */
+							userId: string;
+						}[];
+						firstSeen: number;
+						id: string;
+						justification: string | null;
+						kind: "script";
+						lastChecked: number;
+						lastSeen: number;
+						modifiedAt: number | null;
+						modifiedBy: string | null;
+						/**
+						 * @description Who last approved or rejected the item, when recorded.
+						 */
+						modifier?:
+							| {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ItemsModifierTypeEnumKey;
+							  }
+							| undefined;
+						seenInPreview: false | true;
+						seenInProduction: false | true;
+						/**
+						 * @description Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+						 */
+						seenOnPages: string[];
+						source: ListPageIntegrityItemsStatus200ItemsSourceEnumKey;
+						/**
+						 * @description Static capability signals extracted from a script body at scan time.
+						 */
+						staticSignals: {
+							destinationHosts: string[];
+							hasDynamicDestinations: false | true;
+							inputCapture: string[];
+							networkApis: string[];
+							/**
+							 * @description Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
+							 */
+							obfuscation?:
+								| {
+										computedMemberRatio: number;
+										encodedExecutionDensity: number;
+										hexIdentifierRatio: number;
+										highEntropyLiteralRatio: number;
+										indirectExecutionChain: number;
+										stringArrayIndirection: number;
+								  }
+								| undefined;
+							targetingKeywords: string[];
+						} | null;
+						status: ListPageIntegrityItemsStatus200ItemsStatusEnumKey;
+				  }
+				| {
+						approved: {
+							decisionHistory: {
+								actor: {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryActorTypeEnumKey;
+								};
+								/**
+								 * @description Canonical key of the script-approval rule that granted this decision.
+								 */
+								approvalRuleKey?: string | undefined;
+								/**
+								 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+								 */
+								hash: string | null;
+								/**
+								 * @description Justification supplied by the caller.
+								 */
+								justification: string | null;
+								/**
+								 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+								 */
+								ruleCreatedAt?: number | undefined;
+								/**
+								 * @description Optional provenance for decisions automated by a standing script rule.
+								 */
+								source?: "script-approval-rule" | undefined;
+								/**
+								 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+								 */
+								status: ListPageIntegrityItemsStatus200ItemsApprovedDecisionHistoryStatusEnumKey;
+								/**
+								 * @description Epoch ms at which the action committed.
+								 */
+								timestamp: number;
+								/**
+								 * @description User who performed the action.
+								 */
+								userId: string;
+							}[];
+							hash: string;
+							modifiedAt: number | null;
+							modifiedBy: string | null;
+							/**
+							 * @description Who last approved or rejected the item, when recorded.
+							 */
+							modifier?:
+								| {
+										/**
+										 * @description The ID of the actor.
+										 */
+										id: string;
+										/**
+										 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+										 */
+										name?: string | undefined;
+										/**
+										 * @description The type of the actor.
+										 */
+										type: ListPageIntegrityItemsStatus200ItemsApprovedModifierTypeEnumKey;
+								  }
+								| undefined;
+							value: string | null;
+						}[];
+						headerName: string;
+						id: string;
+						kind: "header";
+						pending: {
+							decisionHistory: {
+								actor: {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ItemsPendingDecisionHistoryActorTypeEnumKey;
+								};
+								/**
+								 * @description Canonical key of the script-approval rule that granted this decision.
+								 */
+								approvalRuleKey?: string | undefined;
+								/**
+								 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+								 */
+								hash: string | null;
+								/**
+								 * @description Justification supplied by the caller.
+								 */
+								justification: string | null;
+								/**
+								 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+								 */
+								ruleCreatedAt?: number | undefined;
+								/**
+								 * @description Optional provenance for decisions automated by a standing script rule.
+								 */
+								source?: "script-approval-rule" | undefined;
+								/**
+								 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+								 */
+								status: ListPageIntegrityItemsStatus200ItemsPendingDecisionHistoryStatusEnumKey;
+								/**
+								 * @description Epoch ms at which the action committed.
+								 */
+								timestamp: number;
+								/**
+								 * @description User who performed the action.
+								 */
+								userId: string;
+							}[];
+							firstSeen: number;
+							hash: string;
+							lastSeen: number;
+							observationCount: number;
+							sampleDeploymentId: string | null;
+							samplePath: string | null;
+							value: string | null;
+						}[];
+						rejected: {
+							decisionHistory: {
+								actor: {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryActorTypeEnumKey;
+								};
+								/**
+								 * @description Canonical key of the script-approval rule that granted this decision.
+								 */
+								approvalRuleKey?: string | undefined;
+								/**
+								 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+								 */
+								hash: string | null;
+								/**
+								 * @description Justification supplied by the caller.
+								 */
+								justification: string | null;
+								/**
+								 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+								 */
+								ruleCreatedAt?: number | undefined;
+								/**
+								 * @description Optional provenance for decisions automated by a standing script rule.
+								 */
+								source?: "script-approval-rule" | undefined;
+								/**
+								 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+								 */
+								status: ListPageIntegrityItemsStatus200ItemsRejectedDecisionHistoryStatusEnumKey;
+								/**
+								 * @description Epoch ms at which the action committed.
+								 */
+								timestamp: number;
+								/**
+								 * @description User who performed the action.
+								 */
+								userId: string;
+							}[];
+							hash: string;
+							modifiedAt: number | null;
+							modifiedBy: string | null;
+							/**
+							 * @description Who last approved or rejected the item, when recorded.
+							 */
+							modifier?:
+								| {
+										/**
+										 * @description The ID of the actor.
+										 */
+										id: string;
+										/**
+										 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+										 */
+										name?: string | undefined;
+										/**
+										 * @description The type of the actor.
+										 */
+										type: ListPageIntegrityItemsStatus200ItemsRejectedModifierTypeEnumKey;
+								  }
+								| undefined;
+							value: string | null;
+						}[];
+				  }
+				| {
+						allowlistedValue: string | null;
+						allowlistScope?:
+							| (ListPageIntegrityItemsStatus200ItemsAllowlistScopeEnumKey | null)
+							| undefined;
+						approvalScope: ListPageIntegrityItemsStatus200ItemsApprovalScopeEnum2Key | null;
+						decisionHistory: {
+							actor: {
+								/**
+								 * @description The ID of the actor.
+								 */
+								id: string;
+								/**
+								 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+								 */
+								name?: string | undefined;
+								/**
+								 * @description The type of the actor.
+								 */
+								type: ListPageIntegrityItemsStatus200ItemsDecisionHistoryActorTypeEnum2Key;
+							};
+							/**
+							 * @description Canonical key of the script-approval rule that granted this decision.
+							 */
+							approvalRuleKey?: string | undefined;
+							/**
+							 * @description For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+							 */
+							hash: string | null;
+							/**
+							 * @description Justification supplied by the caller.
+							 */
+							justification: string | null;
+							/**
+							 * @description Creation time of the rule, snapshotted so deleted rules remain auditable.
+							 */
+							ruleCreatedAt?: number | undefined;
+							/**
+							 * @description Optional provenance for decisions automated by a standing script rule.
+							 */
+							source?: "script-approval-rule" | undefined;
+							/**
+							 * @description Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+							 */
+							status: ListPageIntegrityItemsStatus200ItemsDecisionHistoryStatusEnum2Key;
+							/**
+							 * @description Epoch ms at which the action committed.
+							 */
+							timestamp: number;
+							/**
+							 * @description User who performed the action.
+							 */
+							userId: string;
+						}[];
+						firstSeen: number;
+						id: string;
+						/**
+						 * @description Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows.
+						 */
+						initiatingScripts: string[];
+						justification: string | null;
+						kind: "connectSrc";
+						lastSeen: number;
+						modifiedAt: number | null;
+						modifiedBy: string | null;
+						/**
+						 * @description Who last approved or rejected the item, when recorded.
+						 */
+						modifier?:
+							| {
+									/**
+									 * @description The ID of the actor.
+									 */
+									id: string;
+									/**
+									 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+									 */
+									name?: string | undefined;
+									/**
+									 * @description The type of the actor.
+									 */
+									type: ListPageIntegrityItemsStatus200ItemsModifierTypeEnum2Key;
+							  }
+							| undefined;
+						/**
+						 * @description Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized".
+						 */
+						normalization: {
+							/**
+							 * @description Host of the domain rule applied, or null if only the generic sanitizer ran.
+							 */
+							appliedDomain: string | null;
+							/**
+							 * @description Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied.
+							 */
+							justification: string | null;
+							/**
+							 * @description True when the stored URL differs from the observed URL.
+							 */
+							normalized: false | true;
+							/**
+							 * @description Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped.
+							 */
+							pathPattern?: (string | null) | undefined;
+							/**
+							 * @description Source of the applied domain rule, or null when no domain rule matched.
+							 */
+							ruleSource: ListPageIntegrityItemsStatus200ItemsNormalizationRuleSourceEnumKey | null;
+						} | null;
+						seenInPreview: false | true;
+						seenInProduction: false | true;
+						/**
+						 * @description Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+						 */
+						seenOnPages: string[];
+						source: ListPageIntegrityItemsStatus200ItemsSourceEnum2Key;
+						status: ListPageIntegrityItemsStatus200ItemsStatusEnum2Key;
+				  }
+			)[];
+			pagination: {
+				count: number;
+				next: string | null;
+				total: number;
+			};
+	  };
+
+export type ListPageIntegrityItemsStatus400 = unknown;
+
+export type ListPageIntegrityItemsStatus401 = unknown;
+
+export type ListPageIntegrityItemsStatus402 = unknown;
+
+export type ListPageIntegrityItemsStatus403 = unknown;
+
+export type ListPageIntegrityItemsStatus404 = unknown;
+
+export type ListPageIntegrityItemsStatus410 = unknown;
+
+export type ListPageIntegrityItemsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ListPageIntegrityItemsQuery;
+	headers?: never | undefined;
+};
+
+export type ListPageIntegrityItemsResponses = {
+	"200": ListPageIntegrityItemsStatus200;
+	"400": ListPageIntegrityItemsStatus400;
+	"401": ListPageIntegrityItemsStatus401;
+	"402": ListPageIntegrityItemsStatus402;
+	"403": ListPageIntegrityItemsStatus403;
+	"404": ListPageIntegrityItemsStatus404;
+	"410": ListPageIntegrityItemsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListPageIntegrityItemsResponse = ListPageIntegrityItemsStatus200;
+
+export type ListSuggestedConnectSrcPatternsQuery = {
+	projectId: string;
+	url?: string | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 100
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListSuggestedConnectSrcPatternsStatus200 = {
+	suggestions: {
+		alternatives?:
+			| {
+					apex: string;
+					count: number;
+					host: string;
+					lossy: false | true;
+					pathSegmentsWildcarded: number;
+					pattern: string;
+					pinnedPath: string;
+					subLabelsWildcarded: number;
+			  }[]
+			| undefined;
+		apex: string;
+		count: number;
+		host: string;
+		lossy: false | true;
+		pathSegmentsWildcarded: number;
+		pattern: string;
+		pinnedPath: string;
+		sampleUrl: string;
+		subLabelsWildcarded: number;
+	}[];
+};
+
+export type ListSuggestedConnectSrcPatternsStatus400 = unknown;
+
+export type ListSuggestedConnectSrcPatternsStatus401 = unknown;
+
+export type ListSuggestedConnectSrcPatternsStatus402 = unknown;
+
+export type ListSuggestedConnectSrcPatternsStatus403 = unknown;
+
+export type ListSuggestedConnectSrcPatternsStatus404 = unknown;
+
+export type ListSuggestedConnectSrcPatternsStatus410 = unknown;
+
+export type ListSuggestedConnectSrcPatternsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ListSuggestedConnectSrcPatternsQuery;
+	headers?: never | undefined;
+};
+
+export type ListSuggestedConnectSrcPatternsResponses = {
+	"200": ListSuggestedConnectSrcPatternsStatus200;
+	"400": ListSuggestedConnectSrcPatternsStatus400;
+	"401": ListSuggestedConnectSrcPatternsStatus401;
+	"402": ListSuggestedConnectSrcPatternsStatus402;
+	"403": ListSuggestedConnectSrcPatternsStatus403;
+	"404": ListSuggestedConnectSrcPatternsStatus404;
+	"410": ListSuggestedConnectSrcPatternsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListSuggestedConnectSrcPatternsResponse = ListSuggestedConnectSrcPatternsStatus200;
+
+export type ListSuggestedScriptApprovalPatternsQuery = {
+	projectId: string;
+	url?: string | undefined;
+	/**
+	 * @minimum 1
+	 * @maximum 100
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListSuggestedScriptApprovalPatternsStatus200 = {
+	suggestions:
+		| {
+				alreadyApproved: number;
+				approved: number;
+				awaitingContent: number;
+				eligiblePending: number;
+				leftForReview: number;
+				pattern: string;
+				rejected: number;
+		  }[]
+		| {
+				count: number;
+				pattern: string;
+				sampleUrls: string[];
+		  }[];
+};
+
+export type ListSuggestedScriptApprovalPatternsStatus400 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsStatus401 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsStatus402 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsStatus403 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsStatus404 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsStatus410 = unknown;
+
+export type ListSuggestedScriptApprovalPatternsOptions = {
+	body?: never | undefined;
+	path?: never | undefined;
+	query: ListSuggestedScriptApprovalPatternsQuery;
+	headers?: never | undefined;
+};
+
+export type ListSuggestedScriptApprovalPatternsResponses = {
+	"200": ListSuggestedScriptApprovalPatternsStatus200;
+	"400": ListSuggestedScriptApprovalPatternsStatus400;
+	"401": ListSuggestedScriptApprovalPatternsStatus401;
+	"402": ListSuggestedScriptApprovalPatternsStatus402;
+	"403": ListSuggestedScriptApprovalPatternsStatus403;
+	"404": ListSuggestedScriptApprovalPatternsStatus404;
+	"410": ListSuggestedScriptApprovalPatternsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListSuggestedScriptApprovalPatternsResponse =
+	ListSuggestedScriptApprovalPatternsStatus200;
+
+export type ApprovePageIntegrityItemQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const approvePageIntegrityItemStatus200ApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200ApprovalScopeEnumKey =
+	(typeof approvePageIntegrityItemStatus200ApprovalScopeEnum)[keyof typeof approvePageIntegrityItemStatus200ApprovalScopeEnum];
+
+export const approvePageIntegrityItemStatus200ModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200ModifierTypeEnumKey =
+	(typeof approvePageIntegrityItemStatus200ModifierTypeEnum)[keyof typeof approvePageIntegrityItemStatus200ModifierTypeEnum];
+
+export const approvePageIntegrityItemStatus200StatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200StatusEnumKey =
+	(typeof approvePageIntegrityItemStatus200StatusEnum)[keyof typeof approvePageIntegrityItemStatus200StatusEnum];
+
+export const approvePageIntegrityItemStatus200ModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200ModifierTypeEnum2Key =
+	(typeof approvePageIntegrityItemStatus200ModifierTypeEnum2)[keyof typeof approvePageIntegrityItemStatus200ModifierTypeEnum2];
+
+export const approvePageIntegrityItemStatus200StatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200StatusEnum2Key =
+	(typeof approvePageIntegrityItemStatus200StatusEnum2)[keyof typeof approvePageIntegrityItemStatus200StatusEnum2];
+
+export const approvePageIntegrityItemStatus200AllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200AllowlistScopeEnumKey =
+	(typeof approvePageIntegrityItemStatus200AllowlistScopeEnum)[keyof typeof approvePageIntegrityItemStatus200AllowlistScopeEnum];
+
+export const approvePageIntegrityItemStatus200ApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200ApprovalScopeEnum2Key =
+	(typeof approvePageIntegrityItemStatus200ApprovalScopeEnum2)[keyof typeof approvePageIntegrityItemStatus200ApprovalScopeEnum2];
+
+export const approvePageIntegrityItemStatus200ModifierTypeEnum3 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200ModifierTypeEnum3Key =
+	(typeof approvePageIntegrityItemStatus200ModifierTypeEnum3)[keyof typeof approvePageIntegrityItemStatus200ModifierTypeEnum3];
+
+export const approvePageIntegrityItemStatus200StatusEnum3 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type ApprovePageIntegrityItemStatus200StatusEnum3Key =
+	(typeof approvePageIntegrityItemStatus200StatusEnum3)[keyof typeof approvePageIntegrityItemStatus200StatusEnum3];
+
+export type ApprovePageIntegrityItemStatus200 =
+	| {
+			approvalScope?: ApprovePageIntegrityItemStatus200ApprovalScopeEnumKey | undefined;
+			id: string;
+			justification: string | null;
+			kind: "script";
+			modifiedBy: string;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: ApprovePageIntegrityItemStatus200ModifierTypeEnumKey;
+				  }
+				| undefined;
+			status: ApprovePageIntegrityItemStatus200StatusEnumKey;
+	  }
+	| {
+			hash: string;
+			id: string;
+			justification?: (string | null) | undefined;
+			kind: "header";
+			modifiedBy: string | null;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: ApprovePageIntegrityItemStatus200ModifierTypeEnum2Key;
+				  }
+				| undefined;
+			status: ApprovePageIntegrityItemStatus200StatusEnum2Key;
+	  }
+	| {
+			allowlistScope: ApprovePageIntegrityItemStatus200AllowlistScopeEnumKey;
+			approvalScope?: ApprovePageIntegrityItemStatus200ApprovalScopeEnum2Key | undefined;
+			id: string;
+			justification: string | null;
+			kind: "connectSrc";
+			modifiedBy: string;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: ApprovePageIntegrityItemStatus200ModifierTypeEnum3Key;
+				  }
+				| undefined;
+			status: ApprovePageIntegrityItemStatus200StatusEnum3Key;
+	  };
+
+export type ApprovePageIntegrityItemStatus400 = unknown;
+
+export type ApprovePageIntegrityItemStatus401 = unknown;
+
+export type ApprovePageIntegrityItemStatus402 = unknown;
+
+export type ApprovePageIntegrityItemStatus403 = unknown;
+
+export type ApprovePageIntegrityItemStatus404 = unknown;
+
+export type ApprovePageIntegrityItemStatus410 = unknown;
+
+export const approvePageIntegrityItemRequestScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ApprovePageIntegrityItemRequestScopeEnumKey =
+	(typeof approvePageIntegrityItemRequestScopeEnum)[keyof typeof approvePageIntegrityItemRequestScopeEnum];
+
+export const approvePageIntegrityItemRequestAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type ApprovePageIntegrityItemRequestAllowlistScopeEnumKey =
+	(typeof approvePageIntegrityItemRequestAllowlistScopeEnum)[keyof typeof approvePageIntegrityItemRequestAllowlistScopeEnum];
+
+export const approvePageIntegrityItemRequestScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type ApprovePageIntegrityItemRequestScopeEnum2Key =
+	(typeof approvePageIntegrityItemRequestScopeEnum2)[keyof typeof approvePageIntegrityItemRequestScopeEnum2];
+
+export type ApprovePageIntegrityItemBody =
+	| {
+			kind: "script";
+			/**
+			 * @maxLength 2048
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			scope?: ApprovePageIntegrityItemRequestScopeEnumKey | undefined;
+	  }
+	| {
+			kind: "header";
+			/**
+			 * @maxLength 256
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			/**
+			 * @maxLength 128
+			 */
+			hash: string;
+	  }
+	| {
+			kind: "connectSrc";
+			/**
+			 * @maxLength 2048
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			allowlistScope?: ApprovePageIntegrityItemRequestAllowlistScopeEnumKey | undefined;
+			scope?: ApprovePageIntegrityItemRequestScopeEnum2Key | undefined;
+	  };
+
+export type ApprovePageIntegrityItemOptions = {
+	body: ApprovePageIntegrityItemBody;
+	path?: never | undefined;
+	query: ApprovePageIntegrityItemQuery;
+	headers?: never | undefined;
+};
+
+export type ApprovePageIntegrityItemResponses = {
+	"200": ApprovePageIntegrityItemStatus200;
+	"400": ApprovePageIntegrityItemStatus400;
+	"401": ApprovePageIntegrityItemStatus401;
+	"402": ApprovePageIntegrityItemStatus402;
+	"403": ApprovePageIntegrityItemStatus403;
+	"404": ApprovePageIntegrityItemStatus404;
+	"410": ApprovePageIntegrityItemStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ApprovePageIntegrityItemResponse = ApprovePageIntegrityItemStatus200;
+
+export type RejectPageIntegrityItemQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const rejectPageIntegrityItemStatus200ApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type RejectPageIntegrityItemStatus200ApprovalScopeEnumKey =
+	(typeof rejectPageIntegrityItemStatus200ApprovalScopeEnum)[keyof typeof rejectPageIntegrityItemStatus200ApprovalScopeEnum];
+
+export const rejectPageIntegrityItemStatus200ModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type RejectPageIntegrityItemStatus200ModifierTypeEnumKey =
+	(typeof rejectPageIntegrityItemStatus200ModifierTypeEnum)[keyof typeof rejectPageIntegrityItemStatus200ModifierTypeEnum];
+
+export const rejectPageIntegrityItemStatus200StatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type RejectPageIntegrityItemStatus200StatusEnumKey =
+	(typeof rejectPageIntegrityItemStatus200StatusEnum)[keyof typeof rejectPageIntegrityItemStatus200StatusEnum];
+
+export const rejectPageIntegrityItemStatus200ModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type RejectPageIntegrityItemStatus200ModifierTypeEnum2Key =
+	(typeof rejectPageIntegrityItemStatus200ModifierTypeEnum2)[keyof typeof rejectPageIntegrityItemStatus200ModifierTypeEnum2];
+
+export const rejectPageIntegrityItemStatus200StatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type RejectPageIntegrityItemStatus200StatusEnum2Key =
+	(typeof rejectPageIntegrityItemStatus200StatusEnum2)[keyof typeof rejectPageIntegrityItemStatus200StatusEnum2];
+
+export const rejectPageIntegrityItemStatus200AllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type RejectPageIntegrityItemStatus200AllowlistScopeEnumKey =
+	(typeof rejectPageIntegrityItemStatus200AllowlistScopeEnum)[keyof typeof rejectPageIntegrityItemStatus200AllowlistScopeEnum];
+
+export const rejectPageIntegrityItemStatus200ApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type RejectPageIntegrityItemStatus200ApprovalScopeEnum2Key =
+	(typeof rejectPageIntegrityItemStatus200ApprovalScopeEnum2)[keyof typeof rejectPageIntegrityItemStatus200ApprovalScopeEnum2];
+
+export const rejectPageIntegrityItemStatus200ModifierTypeEnum3 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type RejectPageIntegrityItemStatus200ModifierTypeEnum3Key =
+	(typeof rejectPageIntegrityItemStatus200ModifierTypeEnum3)[keyof typeof rejectPageIntegrityItemStatus200ModifierTypeEnum3];
+
+export const rejectPageIntegrityItemStatus200StatusEnum3 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type RejectPageIntegrityItemStatus200StatusEnum3Key =
+	(typeof rejectPageIntegrityItemStatus200StatusEnum3)[keyof typeof rejectPageIntegrityItemStatus200StatusEnum3];
+
+export type RejectPageIntegrityItemStatus200 =
+	| {
+			approvalScope?: RejectPageIntegrityItemStatus200ApprovalScopeEnumKey | undefined;
+			id: string;
+			justification: string | null;
+			kind: "script";
+			modifiedBy: string;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: RejectPageIntegrityItemStatus200ModifierTypeEnumKey;
+				  }
+				| undefined;
+			status: RejectPageIntegrityItemStatus200StatusEnumKey;
+	  }
+	| {
+			hash: string;
+			id: string;
+			justification?: (string | null) | undefined;
+			kind: "header";
+			modifiedBy: string | null;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: RejectPageIntegrityItemStatus200ModifierTypeEnum2Key;
+				  }
+				| undefined;
+			status: RejectPageIntegrityItemStatus200StatusEnum2Key;
+	  }
+	| {
+			allowlistScope: RejectPageIntegrityItemStatus200AllowlistScopeEnumKey;
+			approvalScope?: RejectPageIntegrityItemStatus200ApprovalScopeEnum2Key | undefined;
+			id: string;
+			justification: string | null;
+			kind: "connectSrc";
+			modifiedBy: string;
+			modifier?:
+				| {
+						/**
+						 * @description The ID of the actor.
+						 */
+						id: string;
+						/**
+						 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+						 */
+						name?: string | undefined;
+						/**
+						 * @description The type of the actor.
+						 */
+						type: RejectPageIntegrityItemStatus200ModifierTypeEnum3Key;
+				  }
+				| undefined;
+			status: RejectPageIntegrityItemStatus200StatusEnum3Key;
+	  };
+
+export type RejectPageIntegrityItemStatus400 = unknown;
+
+export type RejectPageIntegrityItemStatus401 = unknown;
+
+export type RejectPageIntegrityItemStatus402 = unknown;
+
+export type RejectPageIntegrityItemStatus403 = unknown;
+
+export type RejectPageIntegrityItemStatus404 = unknown;
+
+export type RejectPageIntegrityItemStatus409 = unknown;
+
+export type RejectPageIntegrityItemStatus410 = unknown;
+
+export const rejectPageIntegrityItemRequestAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type RejectPageIntegrityItemRequestAllowlistScopeEnumKey =
+	(typeof rejectPageIntegrityItemRequestAllowlistScopeEnum)[keyof typeof rejectPageIntegrityItemRequestAllowlistScopeEnum];
+
+export type RejectPageIntegrityItemBody =
+	| {
+			kind: "script";
+			/**
+			 * @maxLength 2048
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+	  }
+	| {
+			kind: "header";
+			/**
+			 * @maxLength 256
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+			/**
+			 * @maxLength 128
+			 */
+			hash: string;
+	  }
+	| {
+			kind: "connectSrc";
+			/**
+			 * @maxLength 2048
+			 */
+			id: string;
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+			allowlistScope?: RejectPageIntegrityItemRequestAllowlistScopeEnumKey | undefined;
+	  };
+
+export type RejectPageIntegrityItemOptions = {
+	body: RejectPageIntegrityItemBody;
+	path?: never | undefined;
+	query: RejectPageIntegrityItemQuery;
+	headers?: never | undefined;
+};
+
+export type RejectPageIntegrityItemResponses = {
+	"200": RejectPageIntegrityItemStatus200;
+	"400": RejectPageIntegrityItemStatus400;
+	"401": RejectPageIntegrityItemStatus401;
+	"402": RejectPageIntegrityItemStatus402;
+	"403": RejectPageIntegrityItemStatus403;
+	"404": RejectPageIntegrityItemStatus404;
+	"409": RejectPageIntegrityItemStatus409;
+	"410": RejectPageIntegrityItemStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type RejectPageIntegrityItemResponse = RejectPageIntegrityItemStatus200;
+
+export type BatchApprovePageIntegrityItemsQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnumKey =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnumKey =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsStatusEnumKey =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum2Key =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum2)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum2];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsStatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsStatusEnum2Key =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum2)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum2];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsAllowlistScopeEnumKey =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsAllowlistScopeEnum)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsAllowlistScopeEnum];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum2Key =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum2)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum2];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum3 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum3Key =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum3)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum3];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsStatusEnum3 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsStatusEnum3Key =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum3)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsStatusEnum3];
+
+export const batchApprovePageIntegrityItemsStatus200ResultsErrorCodeEnum = {
+	conflict: "conflict",
+	internal_server_error: "internal_server_error",
+	invalid_state: "invalid_state",
+	not_found: "not_found",
+} as const;
+
+export type BatchApprovePageIntegrityItemsStatus200ResultsErrorCodeEnumKey =
+	(typeof batchApprovePageIntegrityItemsStatus200ResultsErrorCodeEnum)[keyof typeof batchApprovePageIntegrityItemsStatus200ResultsErrorCodeEnum];
+
+export type BatchApprovePageIntegrityItemsStatus200 = {
+	failed: number;
+	/**
+	 * @description Index-aligned with the request's items.
+	 */
+	results: (
+		| {
+				approvalScope?:
+					| BatchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnumKey
+					| undefined;
+				id: string;
+				justification: string | null;
+				kind: "script";
+				modifiedBy: string;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier: {
+					/**
+					 * @description The ID of the actor.
+					 */
+					id: string;
+					/**
+					 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the actor.
+					 */
+					type: BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnumKey;
+				};
+				status: BatchApprovePageIntegrityItemsStatus200ResultsStatusEnumKey;
+		  }
+		| {
+				hash: string;
+				id: string;
+				justification?: (string | null) | undefined;
+				kind: "header";
+				modifiedBy: string | null;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier?:
+					| {
+							/**
+							 * @description The ID of the actor.
+							 */
+							id: string;
+							/**
+							 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the actor.
+							 */
+							type: BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum2Key;
+					  }
+					| undefined;
+				status: BatchApprovePageIntegrityItemsStatus200ResultsStatusEnum2Key;
+		  }
+		| {
+				allowlistScope: BatchApprovePageIntegrityItemsStatus200ResultsAllowlistScopeEnumKey;
+				approvalScope?:
+					| BatchApprovePageIntegrityItemsStatus200ResultsApprovalScopeEnum2Key
+					| undefined;
+				id: string;
+				justification: string | null;
+				kind: "connectSrc";
+				modifiedBy: string;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier: {
+					/**
+					 * @description The ID of the actor.
+					 */
+					id: string;
+					/**
+					 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the actor.
+					 */
+					type: BatchApprovePageIntegrityItemsStatus200ResultsModifierTypeEnum3Key;
+				};
+				status: BatchApprovePageIntegrityItemsStatus200ResultsStatusEnum3Key;
+		  }
+		| {
+				error: {
+					code: BatchApprovePageIntegrityItemsStatus200ResultsErrorCodeEnumKey;
+					message: string;
+				};
+				id: string;
+		  }
+	)[];
+	succeeded: number;
+};
+
+export type BatchApprovePageIntegrityItemsStatus400 = unknown;
+
+export type BatchApprovePageIntegrityItemsStatus401 = unknown;
+
+export type BatchApprovePageIntegrityItemsStatus402 = unknown;
+
+export type BatchApprovePageIntegrityItemsStatus403 = unknown;
+
+export type BatchApprovePageIntegrityItemsStatus404 = unknown;
+
+export type BatchApprovePageIntegrityItemsStatus410 = unknown;
+
+export const batchApprovePageIntegrityItemsRequestScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchApprovePageIntegrityItemsRequestScopeEnumKey =
+	(typeof batchApprovePageIntegrityItemsRequestScopeEnum)[keyof typeof batchApprovePageIntegrityItemsRequestScopeEnum];
+
+export const batchApprovePageIntegrityItemsRequestItemsAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type BatchApprovePageIntegrityItemsRequestItemsAllowlistScopeEnumKey =
+	(typeof batchApprovePageIntegrityItemsRequestItemsAllowlistScopeEnum)[keyof typeof batchApprovePageIntegrityItemsRequestItemsAllowlistScopeEnum];
+
+export const batchApprovePageIntegrityItemsRequestScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchApprovePageIntegrityItemsRequestScopeEnum2Key =
+	(typeof batchApprovePageIntegrityItemsRequestScopeEnum2)[keyof typeof batchApprovePageIntegrityItemsRequestScopeEnum2];
+
+export type BatchApprovePageIntegrityItemsBody =
+	| {
+			kind: "script";
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+			}[];
+			scope?: BatchApprovePageIntegrityItemsRequestScopeEnumKey | undefined;
+	  }
+	| {
+			kind: "header";
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			items: {
+				/**
+				 * @maxLength 256
+				 */
+				id: string;
+				/**
+				 * @maxLength 128
+				 */
+				hash: string;
+			}[];
+	  }
+	| {
+			kind: "connectSrc";
+			/**
+			 * @maxLength 1024
+			 */
+			justification: string;
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+				allowlistScope?:
+					| BatchApprovePageIntegrityItemsRequestItemsAllowlistScopeEnumKey
+					| undefined;
+			}[];
+			scope?: BatchApprovePageIntegrityItemsRequestScopeEnum2Key | undefined;
+	  };
+
+export type BatchApprovePageIntegrityItemsOptions = {
+	body: BatchApprovePageIntegrityItemsBody;
+	path?: never | undefined;
+	query: BatchApprovePageIntegrityItemsQuery;
+	headers?: never | undefined;
+};
+
+export type BatchApprovePageIntegrityItemsResponses = {
+	"200": BatchApprovePageIntegrityItemsStatus200;
+	"400": BatchApprovePageIntegrityItemsStatus400;
+	"401": BatchApprovePageIntegrityItemsStatus401;
+	"402": BatchApprovePageIntegrityItemsStatus402;
+	"403": BatchApprovePageIntegrityItemsStatus403;
+	"404": BatchApprovePageIntegrityItemsStatus404;
+	"410": BatchApprovePageIntegrityItemsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type BatchApprovePageIntegrityItemsResponse = BatchApprovePageIntegrityItemsStatus200;
+
+export type BatchRejectPageIntegrityItemsQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnumKey =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnumKey =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsStatusEnum = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsStatusEnumKey =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum2 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum2Key =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum2)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum2];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsStatusEnum2 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsStatusEnum2Key =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum2)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum2];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsAllowlistScopeEnumKey =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsAllowlistScopeEnum)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsAllowlistScopeEnum];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum2 = {
+	all: "all",
+	preview: "preview",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum2Key =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum2)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum2];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum3 = {
+	app: "app",
+	integration: "integration",
+	project: "project",
+	system: "system",
+	user: "user",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum3Key =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum3)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum3];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsStatusEnum3 = {
+	approved: "approved",
+	rejected: "rejected",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsStatusEnum3Key =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum3)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsStatusEnum3];
+
+export const batchRejectPageIntegrityItemsStatus200ResultsErrorCodeEnum = {
+	conflict: "conflict",
+	internal_server_error: "internal_server_error",
+	invalid_state: "invalid_state",
+	not_found: "not_found",
+} as const;
+
+export type BatchRejectPageIntegrityItemsStatus200ResultsErrorCodeEnumKey =
+	(typeof batchRejectPageIntegrityItemsStatus200ResultsErrorCodeEnum)[keyof typeof batchRejectPageIntegrityItemsStatus200ResultsErrorCodeEnum];
+
+export type BatchRejectPageIntegrityItemsStatus200 = {
+	failed: number;
+	/**
+	 * @description Index-aligned with the request's items.
+	 */
+	results: (
+		| {
+				approvalScope?:
+					| BatchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnumKey
+					| undefined;
+				id: string;
+				justification: string | null;
+				kind: "script";
+				modifiedBy: string;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier: {
+					/**
+					 * @description The ID of the actor.
+					 */
+					id: string;
+					/**
+					 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the actor.
+					 */
+					type: BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnumKey;
+				};
+				status: BatchRejectPageIntegrityItemsStatus200ResultsStatusEnumKey;
+		  }
+		| {
+				hash: string;
+				id: string;
+				justification?: (string | null) | undefined;
+				kind: "header";
+				modifiedBy: string | null;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier?:
+					| {
+							/**
+							 * @description The ID of the actor.
+							 */
+							id: string;
+							/**
+							 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+							 */
+							name?: string | undefined;
+							/**
+							 * @description The type of the actor.
+							 */
+							type: BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum2Key;
+					  }
+					| undefined;
+				status: BatchRejectPageIntegrityItemsStatus200ResultsStatusEnum2Key;
+		  }
+		| {
+				allowlistScope: BatchRejectPageIntegrityItemsStatus200ResultsAllowlistScopeEnumKey;
+				approvalScope?:
+					| BatchRejectPageIntegrityItemsStatus200ResultsApprovalScopeEnum2Key
+					| undefined;
+				id: string;
+				justification: string | null;
+				kind: "connectSrc";
+				modifiedBy: string;
+				/**
+				 * @description Who made the decision.
+				 */
+				modifier: {
+					/**
+					 * @description The ID of the actor.
+					 */
+					id: string;
+					/**
+					 * @description The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+					 */
+					name?: string | undefined;
+					/**
+					 * @description The type of the actor.
+					 */
+					type: BatchRejectPageIntegrityItemsStatus200ResultsModifierTypeEnum3Key;
+				};
+				status: BatchRejectPageIntegrityItemsStatus200ResultsStatusEnum3Key;
+		  }
+		| {
+				error: {
+					code: BatchRejectPageIntegrityItemsStatus200ResultsErrorCodeEnumKey;
+					message: string;
+				};
+				id: string;
+		  }
+	)[];
+	succeeded: number;
+};
+
+export type BatchRejectPageIntegrityItemsStatus400 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus401 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus402 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus403 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus404 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus409 = unknown;
+
+export type BatchRejectPageIntegrityItemsStatus410 = unknown;
+
+export const batchRejectPageIntegrityItemsRequestItemsAllowlistScopeEnum = {
+	origin: "origin",
+	url: "url",
+} as const;
+
+export type BatchRejectPageIntegrityItemsRequestItemsAllowlistScopeEnumKey =
+	(typeof batchRejectPageIntegrityItemsRequestItemsAllowlistScopeEnum)[keyof typeof batchRejectPageIntegrityItemsRequestItemsAllowlistScopeEnum];
+
+export type BatchRejectPageIntegrityItemsBody =
+	| {
+			kind: "script";
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+			}[];
+	  }
+	| {
+			kind: "header";
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+			items: {
+				/**
+				 * @maxLength 256
+				 */
+				id: string;
+				/**
+				 * @maxLength 128
+				 */
+				hash: string;
+			}[];
+	  }
+	| {
+			kind: "connectSrc";
+			/**
+			 * @maxLength 1024
+			 */
+			justification?: string | undefined;
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+				allowlistScope?: BatchRejectPageIntegrityItemsRequestItemsAllowlistScopeEnumKey | undefined;
+			}[];
+	  };
+
+export type BatchRejectPageIntegrityItemsOptions = {
+	body: BatchRejectPageIntegrityItemsBody;
+	path?: never | undefined;
+	query: BatchRejectPageIntegrityItemsQuery;
+	headers?: never | undefined;
+};
+
+export type BatchRejectPageIntegrityItemsResponses = {
+	"200": BatchRejectPageIntegrityItemsStatus200;
+	"400": BatchRejectPageIntegrityItemsStatus400;
+	"401": BatchRejectPageIntegrityItemsStatus401;
+	"402": BatchRejectPageIntegrityItemsStatus402;
+	"403": BatchRejectPageIntegrityItemsStatus403;
+	"404": BatchRejectPageIntegrityItemsStatus404;
+	"409": BatchRejectPageIntegrityItemsStatus409;
+	"410": BatchRejectPageIntegrityItemsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type BatchRejectPageIntegrityItemsResponse = BatchRejectPageIntegrityItemsStatus200;
+
+export type BatchDeletePageIntegrityItemsQuery = {
+	projectId: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export const batchDeletePageIntegrityItemsStatus200ResultsErrorCodeEnum = {
+	conflict: "conflict",
+	internal_server_error: "internal_server_error",
+	invalid_state: "invalid_state",
+	not_found: "not_found",
+} as const;
+
+export type BatchDeletePageIntegrityItemsStatus200ResultsErrorCodeEnumKey =
+	(typeof batchDeletePageIntegrityItemsStatus200ResultsErrorCodeEnum)[keyof typeof batchDeletePageIntegrityItemsStatus200ResultsErrorCodeEnum];
+
+export type BatchDeletePageIntegrityItemsStatus200 = {
+	failed: number;
+	/**
+	 * @description Index-aligned with the request's items; `error` is set when the item failed.
+	 */
+	results: {
+		error?:
+			| {
+					code: BatchDeletePageIntegrityItemsStatus200ResultsErrorCodeEnumKey;
+					message: string;
+			  }
+			| undefined;
+		id: string;
+	}[];
+	succeeded: number;
+};
+
+export type BatchDeletePageIntegrityItemsStatus400 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus401 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus402 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus403 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus404 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus409 = unknown;
+
+export type BatchDeletePageIntegrityItemsStatus410 = unknown;
+
+export type BatchDeletePageIntegrityItemsBody =
+	| {
+			kind: "script";
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+			}[];
+	  }
+	| {
+			kind: "header";
+			items: {
+				/**
+				 * @maxLength 256
+				 */
+				id: string;
+			}[];
+	  }
+	| {
+			kind: "connectSrc";
+			items: {
+				/**
+				 * @maxLength 2048
+				 */
+				id: string;
+			}[];
+	  };
+
+export type BatchDeletePageIntegrityItemsOptions = {
+	body: BatchDeletePageIntegrityItemsBody;
+	path?: never | undefined;
+	query: BatchDeletePageIntegrityItemsQuery;
+	headers?: never | undefined;
+};
+
+export type BatchDeletePageIntegrityItemsResponses = {
+	"200": BatchDeletePageIntegrityItemsStatus200;
+	"400": BatchDeletePageIntegrityItemsStatus400;
+	"401": BatchDeletePageIntegrityItemsStatus401;
+	"402": BatchDeletePageIntegrityItemsStatus402;
+	"403": BatchDeletePageIntegrityItemsStatus403;
+	"404": BatchDeletePageIntegrityItemsStatus404;
+	"409": BatchDeletePageIntegrityItemsStatus409;
+	"410": BatchDeletePageIntegrityItemsStatus410;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type BatchDeletePageIntegrityItemsResponse = BatchDeletePageIntegrityItemsStatus200;
 
 export type CreateSpeedInsightsToggleQuery = {
 	projectId: string;
@@ -144632,6 +159138,8 @@ export type RequestAccessToTeamStatus410 = unknown;
 
 export type RequestAccessToTeamStatus429 = unknown;
 
+export type RequestAccessToTeamStatus502 = unknown;
+
 export type RequestAccessToTeamStatus503 = unknown;
 
 export const requestAccessToTeamRequestJoinedFromOriginEnum = {
@@ -144697,6 +159205,7 @@ export type RequestAccessToTeamResponses = {
 	"404": RequestAccessToTeamStatus404;
 	"410": RequestAccessToTeamStatus410;
 	"429": RequestAccessToTeamStatus429;
+	"502": RequestAccessToTeamStatus502;
 	"503": RequestAccessToTeamStatus503;
 };
 
@@ -145002,7 +159511,7 @@ export type UpdateTeamMemberBody = {
 	 */
 	role?: string | undefined;
 	/**
-	 * @description The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member.
+	 * @description The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. For confirmed Directory Sync members, omit this field or send the unchanged permission set.
 	 * @example ["CreateProject","FullProductionDeployment"]
 	 */
 	teamPermissions?: UpdateTeamMemberRequestTeamPermissionsEnumKey[] | undefined;
@@ -145015,7 +159524,7 @@ export type UpdateTeamMemberBody = {
 				 */
 				projectId: string;
 				/**
-				 * @description The project role of the member that will be added. \"null\" will remove this project level role.
+				 * @description The project role of the member that will be added. "null" will remove this project level role.
 				 * @example ADMIN
 				 */
 				role: UpdateTeamMemberRequestProjectsRoleEnumKey | null;
@@ -145382,7 +159891,6 @@ export type PatchTeamBody = {
 	 */
 	description?: string | undefined;
 	/**
-	 * @description
 	 * Format: `regex`
 	 * @example example.com
 	 */
@@ -146779,7 +161287,7 @@ export type CreateRepositoryBody =
 			/**
 			 * @description Single Docker repository name component.
 			 * @maxLength 255
-			 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+			 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 			 * @example nginx
 			 */
 			name: string;
@@ -147710,14 +162218,14 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -147778,14 +162286,14 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -147852,14 +162360,14 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -147926,14 +162434,14 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -147994,14 +162502,14 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath 
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148062,14 +162570,14 @@ export type UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath 
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148138,14 +162646,14 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidPath
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148224,14 +162732,14 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148247,7 +162755,7 @@ export type CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsQuery = {
 	/**
 	 * @description Source repository to mount the blob from.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\\/(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*\\/[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9](?:[a-z0-9_-]{0,46}[a-z0-9])?\/(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*\/[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 */
 	from?: string | undefined;
 };
@@ -148300,14 +162808,14 @@ export type ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePa
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148375,14 +162883,14 @@ export type HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath 
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148443,14 +162951,14 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePath =
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148513,14 +163021,14 @@ export type DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferencePat
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148581,14 +163089,14 @@ export type GetByTeamSlugByProjectSlugByRepositoryNameTagsListPath = {
 	/**
 	 * @description Single Docker repository project slug component.
 	 * @maxLength 100
-	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^(?=[a-z0-9._-]{1,100}(?![a-z0-9._-]))[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example project-slug
 	 */
 	projectSlug: string;
 	/**
 	 * @description Single Docker repository name component.
 	 * @maxLength 255
-	 * @pattern ^[a-z0-9]+(?:(?:\\.|_|__|-+)[a-z0-9]+)*$
+	 * @pattern ^[a-z0-9]+(?:(?:\.|_|__|-+)[a-z0-9]+)*$
 	 * @example nginx
 	 */
 	repositoryName: string;
@@ -148903,15 +163411,15 @@ export type ListVercelCiInvocationsSourceEnumKey =
 
 export type ListVercelCiInvocationsQuery = {
 	/**
-	 * @description Repository provider (e.g., \"github\").
+	 * @description Repository provider (e.g., "github").
 	 */
 	provider?: ListVercelCiInvocationsProviderEnumKey | undefined;
 	/**
-	 * @description Repository slug (e.g., \"vercel/next.js\").
+	 * @description Repository slug (e.g., "vercel/next.js").
 	 */
 	repository?: string | undefined;
 	/**
-	 * @description Branch name (e.g., \"main\").
+	 * @description Branch name (e.g., "main").
 	 */
 	branchName?: string | undefined;
 	/**
@@ -151248,7 +165756,7 @@ export type GetVercelCiTaskLogsLevelEnumKey =
 
 export type GetVercelCiTaskLogsQuery = {
 	/**
-	 * @description Only return tasks with one of these names (e.g., \"web#test\").
+	 * @description Only return tasks with one of these names (e.g., "web#test").
 	 */
 	task?: string[] | undefined;
 	/**
@@ -151956,7 +166464,6 @@ export type AggregatePageviewsStatus200 = {
 				utmTerm?: string | undefined;
 				visitorId?: string | undefined;
 				/**
-				 * @description
 				 * Format: `date-time`
 				 */
 				timestamp: string;
@@ -152180,7 +166687,6 @@ export type AggregateEventsStatus200 = {
 				utmTerm?: string | undefined;
 				visitorId?: string | undefined;
 				/**
-				 * @description
 				 * Format: `date-time`
 				 */
 				timestamp: string;
@@ -152842,7 +167348,6 @@ export type CreateWebhookRequestEventsEnumKey =
 
 export type CreateWebhookBody = {
 	/**
-	 * @description
 	 * Format: `uri`
 	 */
 	url: string;
@@ -154495,12 +169000,13 @@ export const patchUrlProtectionBypassRequestScopeAccessEnum = {
 export type PatchUrlProtectionBypassRequestScopeAccessEnumKey =
 	(typeof patchUrlProtectionBypassRequestScopeAccessEnum)[keyof typeof patchUrlProtectionBypassRequestScopeAccessEnum];
 
-export const accessEnum4 = {
+export const patchUrlProtectionBypassRequestScopeAccessEnum2 = {
 	denied: "denied",
 	granted: "granted",
 } as const;
 
-export type AccessEnum4Key = (typeof accessEnum4)[keyof typeof accessEnum4];
+export type PatchUrlProtectionBypassRequestScopeAccessEnum2Key =
+	(typeof patchUrlProtectionBypassRequestScopeAccessEnum2)[keyof typeof patchUrlProtectionBypassRequestScopeAccessEnum2];
 
 export const patchUrlProtectionBypassRequestOverrideActionEnum = {
 	create: "create",
@@ -154572,7 +169078,7 @@ export type PatchUrlProtectionBypassBody =
 						/**
 						 * @description Invitation status for the user scoped bypass.
 						 */
-						access?: AccessEnum4Key | undefined;
+						access?: PatchUrlProtectionBypassRequestScopeAccessEnum2Key | undefined;
 					};
 			  }
 			| {
