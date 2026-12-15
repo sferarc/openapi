@@ -170,7 +170,7 @@ export const getApplicationsQuerySchema = z.object({
 /**
  * client id
  */
-export const getConsentPathClientIdSchema = z.string().describe("client id");
+export const getConsentPathClientIdSchema = z.string();
 
 export const getConsentStatus200Schema = consentRepresentationSchema;
 
@@ -183,7 +183,7 @@ export const getConsentPathSchema = z.object({
 /**
  * client id
  */
-export const createConsentPathClientIdSchema = z.string().describe("client id");
+export const createConsentPathClientIdSchema = z.string();
 
 export const createConsentStatus200Schema = consentRepresentationSchema;
 
@@ -196,7 +196,7 @@ export const createConsentPathSchema = z.object({
 /**
  * client id
  */
-export const updateConsentPathClientIdSchema = z.string().describe("client id");
+export const updateConsentPathClientIdSchema = z.string();
 
 export const updateConsentStatus200Schema = consentRepresentationSchema;
 
@@ -209,7 +209,7 @@ export const updateConsentPathSchema = z.object({
 /**
  * client id
  */
-export const deleteConsentPathClientIdSchema = z.string().describe("client id");
+export const deleteConsentPathClientIdSchema = z.string();
 
 export const deleteConsentStatus204Schema = z.void();
 
@@ -235,7 +235,7 @@ export const getCredentialsQuerySchema = z.object({
 /**
  * Credential ID
  */
-export const deleteCredentialPathCredentialIdSchema = z.string().describe("Credential ID");
+export const deleteCredentialPathCredentialIdSchema = z.string();
 
 export const deleteCredentialStatus204Schema = z.void();
 
@@ -248,7 +248,7 @@ export const deleteCredentialPathSchema = z.object({
 /**
  * Credential ID
  */
-export const updateCredentialLabelPathCredentialIdSchema = z.string().describe("Credential ID");
+export const updateCredentialLabelPathCredentialIdSchema = z.string();
 
 export const updateCredentialLabelStatus204Schema = z.void();
 
@@ -275,7 +275,7 @@ export const getDevicesResponseSchema = getDevicesStatus200Schema;
 /**
  * Session ID
  */
-export const deleteSessionPathSessionIdSchema = z.string().describe("Session ID");
+export const deleteSessionPathSessionIdSchema = z.string();
 
 export const deleteSessionStatus204Schema = z.void();
 
@@ -292,14 +292,12 @@ export const getLinkedAccountsResponseSchema = getLinkedAccountsStatus200Schema;
 /**
  * Provider ID
  */
-export const buildLinkingUriPathProviderIdSchema = z.string().describe("Provider ID");
+export const buildLinkingUriPathProviderIdSchema = z.string();
 
 /**
  * Redirect URI to return to after account linking
  */
-export const buildLinkingUriQueryRedirectUriSchema = z
-	.string()
-	.describe("Redirect URI to return to after account linking");
+export const buildLinkingUriQueryRedirectUriSchema = z.string();
 
 export const buildLinkingUriStatus200Schema = accountLinkUriRepresentationSchema;
 
@@ -316,7 +314,7 @@ export const buildLinkingUriQuerySchema = z.object({
 /**
  * Provider ID
  */
-export const deleteLinkedProviderPathProviderIdSchema = z.string().describe("Provider ID");
+export const deleteLinkedProviderPathProviderIdSchema = z.string();
 
 export const deleteLinkedProviderStatus204Schema = z.void();
 
