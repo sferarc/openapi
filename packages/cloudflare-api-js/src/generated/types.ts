@@ -246,7 +246,13 @@ export type AaaApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AaaMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -286,7 +292,13 @@ export type AaaApiResponseCommonFailure3 = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AaaMessages3;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code?: number | undefined;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -1398,7 +1410,6 @@ export type AaaMechanisms = {
 export type AaaPerPage = number
 
 /**
- * @description
  * Format: `date-time`
  */
 export type AaaTimestamp = string
@@ -1420,7 +1431,6 @@ export type AaaPolicies = {
    */
   alert_type?: AaaAlertTypeKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -1453,7 +1463,6 @@ export type AaaPolicies = {
    */
   mechanisms?: AaaMechanisms | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -1666,7 +1675,6 @@ export type AaaUnsubscribeEmail = {
    */
   readonly account_id?: AaaAccountId | undefined;
   /**
-   * @description
    * Format: `email`
    */
   email?: string | undefined;
@@ -1695,7 +1703,6 @@ export type AaaUnsubscribeEmailPost = {
    */
   readonly account_id?: AaaAccountId | undefined;
   /**
-   * @description
    * Format: `email`
    */
   email?: string | undefined;
@@ -2140,7 +2147,6 @@ export type AbuseReportsDMCACounterNotice = {
   counter_notice_response?: string | undefined;
   country: string;
   /**
-   * @description
    * Format: `email`
    */
   email: string;
@@ -2804,23 +2810,7 @@ export type AbuseReportsThreatReport = AbuseReportsBaseReportFields & {
   owner_notification: AbuseReportsThreatReportOwnerNotificationEnumKey;
 }
 
-export type AbuseReportsSubmitReportRequest = AbuseReportsDMCAReport & {
-  act: 'abuse_dmca';
-} | AbuseReportsTrademarkReport & {
-  act: 'abuse_trademark';
-} | AbuseReportsGeneralReport & {
-  act: 'abuse_general';
-} | AbuseReportsPhishingReport & {
-  act: 'abuse_phishing';
-} | AbuseReportsCSAMReport & {
-  act: 'abuse_children';
-} | AbuseReportsThreatReport & {
-  act: 'abuse_threat';
-} | AbuseReportsRegistrarWhoisReport & {
-  act: 'abuse_registrar_whois';
-} | AbuseReportsNCSEIReport & {
-  act: 'abuse_ncsei';
-}
+export type AbuseReportsSubmitReportRequest = AbuseReportsDMCAReport | AbuseReportsTrademarkReport | AbuseReportsGeneralReport | AbuseReportsPhishingReport | AbuseReportsCSAMReport | AbuseReportsThreatReport | AbuseReportsRegistrarWhoisReport | AbuseReportsNCSEIReport
 
 export type AbuseReportsSubmitReportResponse = {
   /**
@@ -3040,7 +3030,6 @@ export type AccessAppUid = string
 export type AccessConnection = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type AccessTimestamp = string
@@ -3089,7 +3078,6 @@ export type AccessAccessRequests = {
    */
   connection?: AccessConnection | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -3469,7 +3457,17 @@ export type AccessApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AccessMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -4503,7 +4501,6 @@ export type AccessAppPolicyRequest = {
 
 export type AccessBasePolicyResp = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -4544,7 +4541,6 @@ export type AccessBasePolicyResp = {
    */
   require?: AccessRequire2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6346,7 +6342,6 @@ export type AccessBasicAppResponseProps2 = {
    */
   readonly aud?: AccessAud2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6362,7 +6357,6 @@ export type AccessBasicAppResponseProps2 = {
    */
   scim_config?: AccessScimConfig2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6519,7 +6513,6 @@ export type AccessSamlSaasApp2 = {
    */
   consumer_service_url?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6592,7 +6585,6 @@ export type AccessSamlSaasApp2 = {
    */
   sso_endpoint?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6666,7 +6658,6 @@ export type AccessOidcSaasApp2 = {
    */
   client_secret?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -6753,7 +6744,6 @@ export type AccessOidcSaasApp2 = {
    */
   scopes?: AccessOidcSaasApp2ScopesEnumKey[] | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -7506,7 +7496,6 @@ export type AccessCertificates = {
   associated_hostnames?: AccessAssociatedHostnames | undefined;
   created_at?: AccessCreatedAt | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -7545,13 +7534,11 @@ export type AccessCertificates3 = {
    */
   associated_hostnames?: AccessAssociatedHostnames | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   created_at?: AccessTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -7571,7 +7558,6 @@ export type AccessCertificates3 = {
    */
   name?: AccessName7 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -7726,7 +7712,6 @@ export type AccessCreateResponse2 = AccessApiResponseSingle & {
      */
     client_secret?: AccessClientSecret | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -7756,7 +7741,6 @@ export type AccessCreateResponse2 = AccessApiResponseSingle & {
      */
     tags?: (AccessTags | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -8400,7 +8384,6 @@ export type AccessOrganizations2 = {
    */
   auth_domain?: AccessAuthDomain2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -8437,7 +8420,6 @@ export type AccessOrganizations2 = {
    */
   ui_read_only_toggle_reason?: AccessUiReadOnlyToggleReason | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -8698,7 +8680,6 @@ export type AccessGroups2 = {
 
 export type AccessGroups3 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -8727,7 +8708,6 @@ export type AccessGroups3 = {
    */
   require?: AccessRequire | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9201,13 +9181,11 @@ export type AccessJitRequestEventTypeKey = (typeof accessJitRequestEventType)[ke
 
 export type AccessJitRequestEvent = {
   /**
-   * @description
    * Format: `email`
    */
   actor_email?: string | undefined;
   actor_idp?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   actor_uuid?: string | undefined;
@@ -9216,7 +9194,6 @@ export type AccessJitRequestEvent = {
   session_duration_seconds?: number | undefined;
   success?: boolean | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9249,13 +9226,11 @@ export type AccessJitRequestLog = {
    */
   approver_emails?: string[] | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   created_at?: AccessTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9266,7 +9241,6 @@ export type AccessJitRequestLog = {
   knock_request_id?: string | undefined;
   purpose_justification?: string | undefined;
   /**
-   * @description
    * Format: `email`
    */
   requester_email?: string | undefined;
@@ -9322,7 +9296,6 @@ export type AccessLastSeenIdentityResponse = AccessApiResponseSingle & {
      */
     passkeys?: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at?: string | undefined;
@@ -9331,7 +9304,6 @@ export type AccessLastSeenIdentityResponse = AccessApiResponseSingle & {
        */
       id?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       last_used_at?: string | undefined;
@@ -9457,7 +9429,6 @@ export type AccessPolicies = {
    */
   approval_required?: AccessApprovalRequired2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9512,7 +9483,6 @@ export type AccessPolicies = {
    */
   require?: AccessRequire3 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9908,7 +9878,6 @@ export type AccessSeats = {
    */
   access_seat?: AccessAccessSeat | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9925,7 +9894,6 @@ export type AccessSeats = {
    */
   seat_uid?: AccessSeatUid | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -9984,7 +9952,6 @@ export type AccessServiceTokens2 = {
    */
   client_id?: AccessClientId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10000,14 +9967,12 @@ export type AccessServiceTokens2 = {
    */
   enabled?: AccessEnabled | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   expires_at?: AccessTimestamp | undefined;
   id?: string & AccessUuid | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10042,7 +10007,6 @@ export type AccessServiceTokens2 = {
    */
   tags?: (AccessTags | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10095,7 +10059,6 @@ export type AccessUsers2 = {
    */
   active_device_count?: AccessActiveDeviceCount | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10139,7 +10102,6 @@ export type AccessUsers2 = {
    */
   uid?: AccessUid | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10219,7 +10181,6 @@ export type AccessServiceTokens = {
    */
   enabled?: AccessEnabled | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10367,7 +10328,6 @@ export type AccessResponses = {
    */
   idp_resource_id?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10429,17 +10389,14 @@ export type AccessScimGroupsResponse = AccessApiResponseCollection & {
 
 export type AccessScimMeta = {
   /**
-   * @description
    * Format: `date-time`
    */
   created?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   lastModified?: string | undefined;
   /**
-   * @description
    * Format: `uri`
    */
   location?: string | undefined;
@@ -10836,7 +10793,6 @@ export type AddressingCanDelete = boolean
 export type AddressingCanModifyIps = boolean
 
 /**
- * @description
  * Format: `date-time`
  */
 export type AddressingTimestamp = string
@@ -10875,7 +10831,6 @@ export type AddressingAddressMaps = {
    */
   readonly can_modify_ips?: AddressingCanModifyIps | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10903,7 +10858,6 @@ export type AddressingAddressMaps = {
    */
   id?: AddressingAddressMapIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10917,7 +10871,6 @@ export type AddressingIp = string
 
 export type AddressingAddressMapsIp = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -10954,7 +10907,6 @@ export type AddressingAddressMapsMembership = {
    */
   readonly can_delete?: AddressingCanDelete2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11099,7 +11051,17 @@ export type AddressingApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AddressingMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -11392,7 +11354,6 @@ export type AddressingIpamBgpPrefixes = {
    */
   cidr?: AddressingCidr | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11404,7 +11365,6 @@ export type AddressingIpamBgpPrefixes = {
    */
   id?: AddressingBgpPrefixIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11425,7 +11385,6 @@ export type AddressingIpamDelegations = {
    */
   cidr?: AddressingCidr | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11443,7 +11402,6 @@ export type AddressingIpamDelegations = {
    */
   readonly id?: AddressingDelegationIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11531,7 +11489,6 @@ export type AddressingIpamPrefixes = {
    */
   cidr?: AddressingCidr | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11566,7 +11523,6 @@ export type AddressingIpamPrefixes = {
    */
   loa_document_id?: (AddressingLoaDocumentIdentifier | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11688,7 +11644,6 @@ export type AddressingLoaDocument = {
    */
   auto_generated?: AddressingAutoGenerated | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -11740,7 +11695,6 @@ export type AddressingLoaUploadResponse = AddressingApiResponseSingle & {
      */
     auto_generated?: AddressingAutoGenerated | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -12392,7 +12346,17 @@ export type AdvancedDdosProtectionApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AdvancedDdosProtectionMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -13823,7 +13787,17 @@ export type AlexandriaApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: AlexandriaMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -14194,23 +14168,6 @@ export type AlexandriaApplicationReferencesResponse = AlexandriaApiResponseCommo
 }
 
 /**
- * @description Tags as key-value pairs. An empty value makes a key-only tag.
- */
-export type AlexandriaApplicationTags = {
-  [key: string]: string;
-}
-
-export type AlexandriaApplicationTagsResponse = AlexandriaApiResponseCommon & {
-  result: {
-    /**
-     * @description Tags as key-value pairs. An empty value makes a key-only tag.
-     * @example {"env":"prod","vc":""}
-     */
-    tags: AlexandriaApplicationTags;
-  };
-}
-
-/**
  * @description Returns the list of applications.
  */
 export type AlexandriaApplications = AlexandriaApplicationListItem[]
@@ -14377,14 +14334,6 @@ export type AlexandriaLookupApplicationsRequest = {
   lookup: string;
 }
 
-export type AlexandriaSetApplicationTagsRequest = {
-  /**
-   * @description Tags as key-value pairs. An empty value makes a key-only tag.
-   * @example {"env":"prod","vc":""}
-   */
-  tags: AlexandriaApplicationTags;
-}
-
 /**
  * @description Update the network matchers for the application. The service preserves omitted
  * matcher lists; send an empty array to clear a list. The resulting application must
@@ -14520,7 +14469,6 @@ export type AnalyticsSqlClickHouseJsonQueryResponse = {
     type: string;
   }[];
   /**
-   * @description
    * Format: `int64`
    * @minimum 0
    */
@@ -14815,7 +14763,6 @@ export const apiShieldAction = {
 export type ApiShieldActionKey = (typeof apiShieldAction)[keyof typeof apiShieldAction]
 
 /**
- * @description
  * Format: `date-time`
  */
 export type ApiShieldTimestamp = string
@@ -15182,7 +15129,17 @@ export type ApiShieldApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ApiShieldMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -15881,7 +15838,6 @@ export type ApiShieldOperationFeatureThresholds = {
      */
     readonly data_points?: ApiShieldDataPoints | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -15931,7 +15887,6 @@ export type ApiShieldParameterSchemasDefinition = {
 export type ApiShieldOperationFeatureParameterSchemas = {
   parameter_schemas: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -15950,7 +15905,6 @@ export type ApiShieldOperationFeatureApiRouting = {
    */
   api_routing?: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -15966,7 +15920,6 @@ export type ApiShieldOperationFeatureApiRouting = {
 export type ApiShieldOperationFeatureConfidenceIntervals = {
   confidence_intervals?: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -16010,7 +15963,6 @@ export type ApiShieldOperationFeatureSchemaInfo = {
      */
     active_schema?: {
       /**
-       * @description
        * Format: `date-time`
        * @example 2014-01-01T05:20:00.12345Z
        */
@@ -16634,7 +16586,17 @@ export type ApiVersioningApiResponseCommonFailure = {
    * @description Errors that caused the request to fail. Contains at least one entry.
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ApiVersioningMessages;
+  errors: {
+    /**
+     * @description Numeric code identifying the error or message.
+     * @minimum 1000
+     */
+    code: number;
+    /**
+     * @description Human-readable description of the error or message.
+     */
+    message: string;
+  }[];
   /**
    * @description Informational messages about the request.
    * @example []
@@ -16703,7 +16665,13 @@ export type ArgoAnalyticsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ArgoAnalyticsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -16742,7 +16710,13 @@ export type ArgoConfigApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ArgoConfigMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -17699,7 +17673,13 @@ export type BillSubsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: BillSubsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -18049,7 +18029,6 @@ export type BillSubsBillingResponseSingle = BillSubsApiResponseSingle & {
      */
     country?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-03-01T12:21:59.3456Z
      */
@@ -18059,7 +18038,6 @@ export type BillSubsBillingResponseSingle = BillSubsApiResponseSingle & {
      */
     device_data?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-03-01T12:21:59.3456Z
      */
@@ -18091,7 +18069,6 @@ export type BillSubsBillingResponseSingle = BillSubsApiResponseSingle & {
      */
     last_name?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-03-01T12:21:59.3456Z
      */
@@ -19336,17 +19313,14 @@ export type BillingSpendPoliciesPolicyCurrentStateStatusEnumKey = (typeof billin
  */
 export type BillingSpendPoliciesPolicyCurrentState = {
   /**
-   * @description
    * Format: `int64`
    */
   balance_cents: number | null;
   /**
-   * @description
    * Format: `date-time`
    */
   billing_period_end: string | null;
   /**
-   * @description
    * Format: `date-time`
    */
   billing_period_start: string | null;
@@ -19355,19 +19329,16 @@ export type BillingSpendPoliciesPolicyCurrentState = {
    */
   enforcement: {
     /**
-     * @description
      * Format: `int64`
      */
     applied_generation: number;
     delivery_status: BillingSpendPoliciesPolicyCurrentStateEnforcementDeliveryStatusEnumKey;
     /**
-     * @description
      * Format: `int64`
      */
     desired_generation: number;
     desired_state: BillingSpendPoliciesPolicyCurrentStateEnforcementDesiredStateEnumKey;
     /**
-     * @description
      * Format: `date-time`
      */
     expires_at: string | null;
@@ -19492,7 +19463,6 @@ export type BillingSpendPoliciesPolicyActivityEvent = {
    */
   id: string;
   /**
-   * @description
    * Format: `date-time`
    */
   occurred_at: string;
@@ -19504,7 +19474,6 @@ export type BillingSpendPoliciesPolicyActivityEvent = {
    */
   policy_id: BillingSpendPoliciesPolicyId;
   /**
-   * @description
    * Format: `int64`
    * @minimum 1
    */
@@ -19796,7 +19765,17 @@ export type BotManagementApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: BotManagementMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -20191,7 +20170,6 @@ export type BotManagementConfigSingle = BotManagementBotFightModeConfig | BotMan
 export type BotManagementMetricRequests = {
   metric: string;
   /**
-   * @description
    * Format: `int64`
    */
   requests: number;
@@ -20227,7 +20205,6 @@ export type BotManagementFeedbackTypeKey = (typeof botManagementFeedbackType)[ke
 
 export type BotManagementFeedbackReport = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at?: string | undefined;
@@ -20237,17 +20214,14 @@ export type BotManagementFeedbackReport = {
    */
   expression: string;
   /**
-   * @description
    * Format: `date-time`
    */
   first_request_seen_at: string;
   /**
-   * @description
    * Format: `date-time`
    */
   last_request_seen_at: string;
   /**
-   * @description
    * Format: `int64`
    */
   requests: number;
@@ -20309,7 +20283,17 @@ export type BotnetFeedApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: BotnetFeedMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -20331,7 +20315,6 @@ export type BotnetFeedAsn = number
 export type BotnetFeedIdentifier = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type BotnetFeedTimestamp = string
@@ -20379,12 +20362,10 @@ export type BrandProtectionApiLogoMatch = {
 
 export type BrandProtectionApiQuery = {
   /**
-   * @description
    * Format: `date-time`
    */
   max_time?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   min_time?: (string | null) | undefined;
@@ -20678,7 +20659,6 @@ export type BrexExtensionEventsSearchRequest = {
   fields?: BrexExtensionEventFieldKey[] | undefined;
   filters?: BrexExtensionEventFilter[] | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   from: string;
@@ -20698,7 +20678,6 @@ export type BrexExtensionEventsSearchRequest = {
    */
   page?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   to: string;
@@ -21039,7 +21018,6 @@ export type BuildsBuildTriggerMetadataResponse = {
 export type BuildsBuildUuid = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type BuildsCreatedOn = string
@@ -21052,7 +21030,6 @@ export type BuildsCreatedOn = string
 export type BuildsDeployHookName = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type BuildsModifiedOn = string
@@ -21067,7 +21044,6 @@ export const buildsBuildStatus = {
 export type BuildsBuildStatusKey = (typeof buildsBuildStatus)[keyof typeof buildsBuildStatus]
 
 /**
- * @description
  * Format: `date-time`
  */
 export type BuildsStoppedOn = string | null
@@ -21089,7 +21065,6 @@ export type BuildsBranchIncludes = string[]
 export type BuildsBuildCachingEnabled = boolean
 
 /**
- * @description
  * Format: `date-time`
  */
 export type BuildsDeletedOn = string | null
@@ -21128,17 +21103,14 @@ export type BuildsRepoId = string
 
 export type BuildsUpsertRepoConnectionResponse = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   deleted_on?: (BuildsDeletedOn | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: BuildsModifiedOn | undefined;
@@ -21199,7 +21171,6 @@ export type BuildsBuildResponse = {
    */
   build_uuid?: BuildsBuildUuid | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
@@ -21213,12 +21184,10 @@ export type BuildsBuildResponse = {
     deploy_hook_name?: BuildsDeployHookName | undefined;
   } | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   initializing_on?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: BuildsModifiedOn | undefined;
@@ -21231,24 +21200,20 @@ export type BuildsBuildResponse = {
   preview_url?: string | undefined;
   pull_request?: ({
     /**
-     * @description
      * Format: `date-time`
      */
     closed_on?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on?: BuildsCreatedOn | undefined;
     /**
-     * @description
      * Format: `uri`
      * @example https://github.com/cloudflare/workers-sdk/pull/123
      */
     pull_request_url?: string | undefined;
   } | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   running_on?: (string | null) | undefined;
@@ -21257,7 +21222,6 @@ export type BuildsBuildResponse = {
    */
   status?: BuildsBuildStatusKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   stopped_on?: (BuildsStoppedOn | null) | undefined;
@@ -21287,12 +21251,10 @@ export type BuildsBuildResponse = {
      */
     build_command?: BuildsBuildCommand | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on?: BuildsCreatedOn | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     deleted_on?: (BuildsDeletedOn | null) | undefined;
@@ -21307,7 +21269,6 @@ export type BuildsBuildResponse = {
      */
     external_script_id?: BuildsExternalScriptId | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on?: BuildsModifiedOn | undefined;
@@ -21420,7 +21381,6 @@ export type BuildsCanceledBuildResponse = {
    */
   build_uuid?: BuildsBuildUuid | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   stopped_on?: (BuildsStoppedOn | null) | undefined;
@@ -21795,11 +21755,7 @@ export type BuildsCreateWorkerGitRepositoryGrantInput = {
   repo_name: BuildsRepoName;
 }
 
-export type BuildsCreateWorkerGitRepositoryInput = BuildsCreateWorkerGitRepositoryFunfettiInput & {
-  provider_type: 'github' | 'gitlab';
-} | BuildsCreateWorkerGitRepositoryGrantInput & {
-  provider_type: 'gitlab_internal' | 'origin';
-}
+export type BuildsCreateWorkerGitRepositoryInput = BuildsCreateWorkerGitRepositoryFunfettiInput | BuildsCreateWorkerGitRepositoryGrantInput
 
 /**
  * @description Request body for creating a Worker build configuration.
@@ -21839,7 +21795,6 @@ export type BuildsDeployHookResponse = {
    */
   branch?: BuildsBranch | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
@@ -21862,7 +21817,6 @@ export type BuildsDeployHookResponse = {
    */
   external_script_id?: BuildsExternalScriptId | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: BuildsModifiedOn | undefined;
@@ -21875,7 +21829,6 @@ export type BuildsDetailedDeployHookResponse = {
    */
   branch?: BuildsBranch | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
@@ -21899,13 +21852,11 @@ export type BuildsDetailedDeployHookResponse = {
   external_script_id?: BuildsExternalScriptId | undefined;
   latest_build?: ({
     /**
-     * @description
      * Format: `date-time`
      */
     created_on?: BuildsCreatedOn | undefined;
   } | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: BuildsModifiedOn | undefined;
@@ -21914,7 +21865,6 @@ export type BuildsDetailedDeployHookResponse = {
 export type BuildsEnvironmentVariablesResponse = {
   [key: string]: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: BuildsCreatedOn;
@@ -22126,7 +22076,6 @@ export type BuildsTriggerDeployHookResponse = {
    */
   build_uuid?: BuildsBuildUuid | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
@@ -22169,12 +22118,10 @@ export type BuildsTriggerResponse = {
    */
   build_token_uuid?: BuildsBuildTokenUuid | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: BuildsCreatedOn | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   deleted_on?: (BuildsDeletedOn | null) | undefined;
@@ -22189,7 +22136,6 @@ export type BuildsTriggerResponse = {
    */
   external_script_id?: BuildsExternalScriptId | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: BuildsModifiedOn | undefined;
@@ -22594,7 +22540,13 @@ export type CachePurgeApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CachePurgeMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -23587,7 +23539,13 @@ export type CacheApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CacheMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -23645,7 +23603,13 @@ export type CacheAutoOriginTlsKexFailureResponse = {
   /**
    * @example []
    */
-  errors: CacheMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -23747,7 +23711,17 @@ export type CallsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CallsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -24016,7 +23990,6 @@ export type CcAccountUsageResources = {
   instances: number;
   memory_mib: number;
   /**
-   * @description
    * Format: `float`
    */
   vcpus: number;
@@ -25863,7 +25836,17 @@ export type CcV4BaseErrorResponse = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CcMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -25973,7 +25956,13 @@ export type ClientSideSecurityApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ClientSideSecurityMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -25998,7 +25987,6 @@ export type ClientSideSecurityId = string
 
 export type ClientSideSecurityConnection = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-08-18T10:51:10.09615Z
    */
@@ -26012,7 +26000,6 @@ export type ClientSideSecurityConnection = {
    */
   first_page_url?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-08-18T10:51:08Z
    */
@@ -26028,7 +26015,6 @@ export type ClientSideSecurityConnection = {
    */
   readonly id: ClientSideSecurityId;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-09-02T09:57:54Z
    */
@@ -26080,13 +26066,11 @@ export type ClientSideSecurityCookie = {
    */
   domain_attribute?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-10-02T09:57:54Z
    */
   expires_attribute?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-08-18T10:51:08Z
    */
@@ -26106,7 +26090,6 @@ export type ClientSideSecurityCookie = {
    */
   readonly id: ClientSideSecurityId;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-09-02T09:57:54Z
    */
@@ -26316,7 +26299,6 @@ export type ClientSideSecurityObfuscationScore = number | null
 
 export type ClientSideSecurityScript = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-08-18T10:51:10.09615Z
    */
@@ -26347,7 +26329,6 @@ export type ClientSideSecurityScript = {
    */
   first_page_url?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-08-18T10:51:08Z
    */
@@ -26375,7 +26356,6 @@ export type ClientSideSecurityScript = {
    */
   js_integrity_score?: (ClientSideSecurityJsIntegrityScore | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2021-09-02T09:57:54Z
    */
@@ -26601,7 +26581,17 @@ export type CloudConnectorApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CloudConnectorMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -26900,7 +26890,6 @@ export type CloudflareK2K2MonitoredSubscriptionStartAtTypeEnumKey = (typeof clou
 
 export type CloudflareK2K2MonitoredSubscription = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -26910,7 +26899,6 @@ export type CloudflareK2K2MonitoredSubscription = {
   id: string;
   lag: CloudflareK2K2ConsumerLag;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_at: string;
@@ -26982,7 +26970,6 @@ export type CloudflareK2WorkersK2StreamId = string
 
 export type CloudflareK2K2Stream = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -27006,7 +26993,6 @@ export type CloudflareK2K2Stream = {
    */
   id: CloudflareK2WorkersK2StreamId;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_at: string;
@@ -27074,7 +27060,6 @@ export type CloudflareK2K2SubscriptionStartAtTypeEnumKey = (typeof cloudflareK2K
 
 export type CloudflareK2K2Subscription = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -27085,7 +27070,6 @@ export type CloudflareK2K2Subscription = {
    */
   id: CloudflareK2WorkersK2SubscriptionId;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_at: string;
@@ -27268,7 +27252,6 @@ export type CloudflarePipelinesParquetCompressionKey = (typeof cloudflarePipelin
 export type CloudflarePipelinesParquetFormat = {
   compression?: CloudflarePipelinesParquetCompressionKey | undefined;
   /**
-   * @description
    * Format: `int64`
    * @minimum 0
    */
@@ -27293,7 +27276,6 @@ export type CloudflarePipelinesJsonCompressionKey = (typeof cloudflarePipelinesJ
 
 export type CloudflarePipelinesPipelineEdge = {
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -27301,7 +27283,6 @@ export type CloudflarePipelinesPipelineEdge = {
   edge_type: string;
   key_type: string;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -27386,14 +27367,12 @@ export type CloudflarePipelinesPipelineExtended = {
 export type CloudflarePipelinesPipelineNode = {
   description: string;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
   node_id: number;
   operator: string;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -27543,11 +27522,7 @@ export type CloudflarePipelinesSinkParquetFormat = CloudflarePipelinesParquetFor
 /**
  * @description Defines the output data format of a sink.
  */
-export type CloudflarePipelinesSinkFormat = CloudflarePipelinesSinkJsonFormat & {
-  type: 'json';
-} | CloudflarePipelinesSinkParquetFormat & {
-  type: 'parquet';
-}
+export type CloudflarePipelinesSinkFormat = CloudflarePipelinesSinkJsonFormat | CloudflarePipelinesSinkParquetFormat
 
 export const cloudflarePipelinesSinkTypeEnum = {
   r2: 'r2',
@@ -27563,7 +27538,6 @@ export type CloudflarePipelinesSink = {
    */
   config?: (CloudflarePipelinesR2TablePublic | CloudflarePipelinesR2DataCatalogTablePublic) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -27582,7 +27556,6 @@ export type CloudflarePipelinesSink = {
    */
   latest: number;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_at: string;
@@ -28933,7 +28906,6 @@ export type CloudforceOneRequestsPriorityEdit = {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type CloudforceOneRequestsTime = string
@@ -29149,7 +29121,6 @@ export type CloudforceOneRequestsRequestReadableId = string
 
 export type CloudforceOneRequestsRequestItem = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T05:20:00Z
    */
@@ -29160,7 +29131,6 @@ export type CloudforceOneRequestsRequestItem = {
    */
   content: CloudforceOneRequestsRequestContent;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T05:20:00Z
    */
@@ -29177,7 +29147,6 @@ export type CloudforceOneRequestsRequestItem = {
    */
   message_tokens?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T05:20:00Z
    */
@@ -29211,7 +29180,6 @@ export type CloudforceOneRequestsRequestItem = {
    */
   tokens?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T05:20:00Z
    */
@@ -29473,7 +29441,13 @@ export type CloudforceOneWhoisApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CloudforceOneWhoisMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -29526,7 +29500,6 @@ export type CloudforceOneWhoisWhois = {
   billing_referral_url?: string | undefined;
   billing_street?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-02-17T22:07:54Z
    */
@@ -29544,7 +29517,6 @@ export type CloudforceOneWhoisWhois = {
    */
   domain: CloudforceOneWhoisDomainName;
   /**
-   * @description
    * Format: `date-time`
    * @example 2033-02-17T22:07:54Z
    */
@@ -29625,7 +29597,6 @@ export type CloudforceOneWhoisWhois = {
   technical_referral_url?: string | undefined;
   technical_street?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2024-01-09T16:45:28Z
    */
@@ -29972,7 +29943,6 @@ export type CloudforceOnePendingApproval = {
    */
   revision_number: number;
   /**
-   * @description
    * Format: `uuid`
    * @example 550e8400-e29b-41d4-a716-446655440000
    */
@@ -30068,7 +30038,6 @@ export type CloudforceOneRulePreview = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    * @example 550e8400-e29b-41d4-a716-446655440000
    */
@@ -30239,15 +30208,7 @@ export type CloudforceOneEmailRuleConditionGroup = {
   type: 'group';
 }
 
-export type CloudforceOneEmailRuleCondition = CloudforceOneEmailRuleScalarCondition & {
-  type: 'scalar';
-} | CloudforceOneEmailRuleArrayCondition & {
-  type: 'array';
-} | CloudforceOneEmailRuleHeaderCondition & {
-  type: 'header';
-} | CloudforceOneEmailRuleConditionGroup & {
-  type: 'group';
-}
+export type CloudforceOneEmailRuleCondition = CloudforceOneEmailRuleScalarCondition | CloudforceOneEmailRuleArrayCondition | CloudforceOneEmailRuleHeaderCondition | CloudforceOneEmailRuleConditionGroup
 
 export type CloudforceOneEmailRuleValidationResponse = {
   compiled_yara?: string | undefined;
@@ -30343,7 +30304,6 @@ export type CloudforceOneRule = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    * @example 550e8400-e29b-41d4-a716-446655440000
    */
@@ -30493,7 +30453,6 @@ export type CloudforceOneRuleApprovalDetailResponse = {
      */
     revision_number: number;
     /**
-     * @description
      * Format: `uuid`
      * @example 550e8400-e29b-41d4-a716-446655440000
      */
@@ -30615,7 +30574,6 @@ export type CloudforceOneRuleApprovalsListResponse = {
      */
     revision_number: number;
     /**
-     * @description
      * Format: `uuid`
      * @example 550e8400-e29b-41d4-a716-446655440000
      */
@@ -31201,7 +31159,13 @@ export type CustomIndicatorFeedsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CustomIndicatorFeedsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -31357,7 +31321,6 @@ export type CustomIndicatorFeedsEnqueueUpload = {
    */
   status: string;
   /**
-   * @description
    * Format: `int64`
    */
   upload_id: number;
@@ -31716,7 +31679,6 @@ export type CustomIndicatorFeedsUploadStatus = {
    */
   attempts: number;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at?: string | undefined;
@@ -31748,12 +31710,10 @@ export type CustomIndicatorFeedsUploadStatus = {
    */
   status: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at?: string | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   upload_id: number;
@@ -31825,7 +31785,17 @@ export type CustomPagesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: CustomPagesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -31859,7 +31829,6 @@ export type CustomPagesAssetName = string
 export type CustomPagesAssetUrl = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type CustomPagesTimestamp = string
@@ -31871,7 +31840,6 @@ export type CustomPagesCustomAsset = {
    */
   description?: CustomPagesAssetDescription | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -31921,7 +31889,6 @@ export type CustomPagesUrl = string
 
 export type CustomPagesCustomPage = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -31935,7 +31902,6 @@ export type CustomPagesCustomPage = {
    */
   id?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -32026,7 +31992,6 @@ export type CustomPagesPreviewTokenResult = CustomPagesApiResponseSingle & {
 
 export type CwsBasicAuthCredential = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -32037,7 +32002,6 @@ export type CwsBasicAuthCredential = {
    */
   readonly id: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -32051,7 +32015,6 @@ export type CwsBasicAuthCredential = {
 
 export type CwsBasicAuthSecretResponse = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -32143,7 +32106,6 @@ export type CwsJSONValue = ({
 
 export type CwsBundleDefinition = {
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -32161,14 +32123,12 @@ export type CwsBundleCategory = {
   definitions: CwsBundleDefinition[];
   description?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
   key: string;
   kind: string;
   /**
-   * @description
    * Format: `int64`
    */
   legacy_id?: number | undefined;
@@ -32180,7 +32140,6 @@ export type CwsBundleCategory = {
 
 export type CwsBundleScope = {
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -32190,13 +32149,11 @@ export type CwsBundleScope = {
 export type CwsBundleGroup = {
   description?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
   kind: string;
   /**
-   * @description
    * Format: `int64`
    */
   legacy_id?: number | undefined;
@@ -32232,13 +32189,11 @@ export type CwsCategoryNameAncestor = {
 
 export type CwsCategoryNameVariant = {
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
   key: string;
   /**
-   * @description
    * Format: `uuid`
    */
   parent_id?: string | undefined;
@@ -32264,27 +32219,22 @@ export type CwsCategoryVersion = {
   readonly bundle_format: 'v1';
   readonly bundle_hash: string;
   /**
-   * @description
    * Format: `int64`
    */
   readonly category_count: number;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
   /**
-   * @description
    * Format: `int64`
    */
   readonly definition_count: number;
   /**
-   * @description
    * Format: `int64`
    */
   readonly group_count: number;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -32298,27 +32248,22 @@ export type CwsCategoryVersionSummary = {
   readonly bundle_format: 'v1';
   readonly bundle_hash: string;
   /**
-   * @description
    * Format: `int64`
    */
   readonly category_count: number;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
   /**
-   * @description
    * Format: `int64`
    */
   readonly definition_count: number;
   /**
-   * @description
    * Format: `int64`
    */
   readonly group_count: number;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -32613,7 +32558,6 @@ export type CwsCreateWorkloadInputBody = {
 
 export type CwsDeletedResult = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -32639,7 +32583,6 @@ export type CwsDeployment = {
    */
   basic_auth_credential_ids: string[] | null;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -32689,7 +32632,6 @@ export type CwsDeployment = {
     [key: string]: string;
   };
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -32704,7 +32646,6 @@ export type CwsDomainACLDefaultActionEnumKey = (typeof cwsDomainACLDefaultAction
 
 export type CwsDomainACL = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -32729,7 +32670,6 @@ export type CwsDomainACL = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -32746,7 +32686,6 @@ export type CwsResourceReferenceResourceTypeEnumKey = (typeof cwsResourceReferen
 
 export type CwsResourceReference = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -32764,7 +32703,6 @@ export type CwsMessageSource = {
 
 export type CwsResponseMessage = {
   /**
-   * @description
    * Format: `int64`
    */
   code: number;
@@ -32840,18 +32778,15 @@ export type CwsJSONDocument = {
 
 export type CwsResultInfo = {
   /**
-   * @description
    * Format: `int64`
    */
   count: number;
   cursor?: string | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   per_page: number;
   /**
-   * @description
    * Format: `int64`
    */
   total_count: number;
@@ -32915,7 +32850,6 @@ export type CwsPageResponseDomainACL = {
 
 export type CwsPolicy = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -32966,7 +32900,6 @@ export type CwsPolicy = {
     [key: string]: string;
   };
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -32995,7 +32928,6 @@ export type CwsPolicySetPolicy = {
 
 export type CwsPolicySet = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33035,7 +32967,6 @@ export type CwsPolicySet = {
     [key: string]: string;
   };
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33051,7 +32982,6 @@ export type CwsPageResponsePolicySet = {
 
 export type CwsRegoMetadata = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33079,7 +33009,6 @@ export type CwsRegoMetadata = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33095,7 +33024,6 @@ export type CwsPageResponseRegoMetadata = {
 
 export type CwsRegoModule = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33123,7 +33051,6 @@ export type CwsRegoModule = {
    */
   rego_source: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33150,7 +33077,6 @@ export type CwsTenantStructure = {
    */
   application: CwsTenantStructureApplicationEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33174,7 +33100,6 @@ export type CwsTenantStructure = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33190,7 +33115,6 @@ export type CwsPageResponseTenantStructure = {
 
 export type CwsTenantStructureNode = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33223,7 +33147,6 @@ export type CwsTenantStructureNode = {
    */
   parent?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33239,7 +33162,6 @@ export type CwsPageResponseTenantStructureNode = {
 
 export type CwsWorkload = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -33273,7 +33195,6 @@ export type CwsWorkload = {
     [key: string]: string;
   };
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at: string;
@@ -33703,7 +33624,13 @@ export type D1ApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: D1Messages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -34290,7 +34217,6 @@ export type DigitalExperienceMonitoringAggregateTimePeriod = {
 export type DigitalExperienceMonitoringAggregateStat = {
   avgMs?: (number | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   deltaPct?: (number | null) | undefined;
@@ -34368,7 +34294,17 @@ export type DigitalExperienceMonitoringApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DigitalExperienceMonitoringMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -34742,12 +34678,10 @@ export type DigitalExperienceMonitoringDevice = {
   alwaysOn?: (boolean | null) | undefined;
   batteryCharging?: (boolean | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   batteryCycles?: (number | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   batteryPct?: (number | null) | undefined;
@@ -34758,7 +34692,6 @@ export type DigitalExperienceMonitoringDevice = {
   colo: DigitalExperienceMonitoringColo;
   connectionType?: (string | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   cpuPct?: (number | null) | undefined;
@@ -34779,23 +34712,19 @@ export type DigitalExperienceMonitoringDevice = {
    */
   deviceRegistration?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   diskReadBps?: (number | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   diskUsagePct?: (number | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   diskWriteBps?: (number | null) | undefined;
   dohSubdomain?: (string | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   estimatedLossPct?: (number | null) | undefined;
@@ -34803,7 +34732,6 @@ export type DigitalExperienceMonitoringDevice = {
   gatewayIpv4?: (DigitalExperienceMonitoringSchemasIpInfo | null) | undefined;
   gatewayIpv6?: (DigitalExperienceMonitoringSchemasIpInfo | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   handshakeLatencyMs?: (number | null) | undefined;
@@ -34816,12 +34744,10 @@ export type DigitalExperienceMonitoringDevice = {
    */
   mode: DigitalExperienceMonitoringMode;
   /**
-   * @description
    * Format: `int64`
    */
   networkRcvdBps?: (number | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   networkSentBps?: (number | null) | undefined;
@@ -34836,12 +34762,10 @@ export type DigitalExperienceMonitoringDevice = {
    */
   platform: DigitalExperienceMonitoringPlatform;
   /**
-   * @description
    * Format: `int64`
    */
   ramAvailableKb?: (number | null) | undefined;
   /**
-   * @description
    * Format: `float`
    */
   ramUsedPct?: (number | null) | undefined;
@@ -34875,7 +34799,6 @@ export type DigitalExperienceMonitoringDevice = {
    */
   version: DigitalExperienceMonitoringVersion;
   /**
-   * @description
    * Format: `int64`
    */
   wifiStrengthDbm?: (number | null) | undefined;
@@ -35441,12 +35364,10 @@ export type DigitalExperienceMonitoringGetCommandsQuotaResponse = {
 export type DigitalExperienceMonitoringGetCommandsResponse = {
   commands?: {
     /**
-     * @description
      * Format: `date-time`
      */
     completed_date?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_date?: string | undefined;
@@ -35560,7 +35481,6 @@ export type DigitalExperienceMonitoringTestStatPctOverTime = {
      */
     timestamp: string;
     /**
-     * @description
      * Format: `float`
      */
     value: number;
@@ -36058,7 +35978,6 @@ export type DigitalExperienceMonitoringTracerouteTestResultNetworkPathResponse =
     mile?: (DigitalExperienceMonitoringTracerouteTestResultNetworkPathResponseHopsMileEnumKey | null) | undefined;
     name?: (string | null) | undefined;
     /**
-     * @description
      * Format: `float`
      */
     packetLossPct?: (number | null) | undefined;
@@ -36233,7 +36152,6 @@ export type DlpAddinAuth = {
 
 export type DlpAddinAccountMapping = {
   /**
-   * @description
    * Format: `uuid`
    */
   addin_identifier_token: string;
@@ -36257,7 +36175,6 @@ export type DlpEntryTypeKey = (typeof dlpEntryType)[keyof typeof dlpEntryType]
  */
 export type DlpAttachedEntry = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -36383,7 +36300,6 @@ export type DlpPattern = {
 
 export type DlpCustomEntry = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36393,20 +36309,17 @@ export type DlpCustomEntry = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   pattern: DlpPattern;
   /**
-   * @description
    * Format: `uuid`
    * @deprecated
    */
   profile_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36439,7 +36352,6 @@ export type DlpCustomEntryUpdate = DlpCustomEntryUpdateType & {
 
 export type DlpCustomPromptTopicEntry = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36452,13 +36364,11 @@ export type DlpCustomPromptTopicEntry = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36506,13 +36416,11 @@ export type DlpPredefinedEntry = {
   deprecated?: boolean | undefined;
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    * @deprecated
    */
@@ -36522,24 +36430,20 @@ export type DlpPredefinedEntry = {
 
 export type DlpIntegrationEntry = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profile_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36553,7 +36457,6 @@ export type DlpExactDataEntry = {
    */
   case_sensitive: boolean;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36563,14 +36466,12 @@ export type DlpExactDataEntry = {
   description?: (string | null) | undefined;
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   secret: boolean;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36578,7 +36479,6 @@ export type DlpExactDataEntry = {
 
 export type DlpDocumentFingerprintEntry = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36588,13 +36488,11 @@ export type DlpDocumentFingerprintEntry = {
   description?: (string | null) | undefined;
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36602,24 +36500,20 @@ export type DlpDocumentFingerprintEntry = {
 
 export type DlpWordListEntry = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profile_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36647,12 +36541,10 @@ export type DlpEntry = DlpCustomEntry & {
  */
 export type DlpSensitivityLevelRef = {
   /**
-   * @description
    * Format: `uuid`
    */
   group_id: string;
   /**
-   * @description
    * Format: `uuid`
    */
   level_id: string;
@@ -36742,7 +36634,6 @@ export type DlpNewCustomEntry = {
 
 export type DlpNewCustomEntryWithId = DlpNewCustomEntry & {
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
@@ -36753,7 +36644,6 @@ export type DlpProfileEntryUpdate = DlpNewCustomEntryWithId | DlpNewCustomEntry
 export type DlpSharedEntryUpdate = {
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
@@ -36765,7 +36655,6 @@ export type DlpCustomProfileUpdate = {
    */
   ai_context_enabled?: boolean | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   allowed_match_count?: (number | null) | undefined;
@@ -36813,7 +36702,6 @@ export type DlpCustomProfileUpdate = {
 
 export type DlpCustomPromptTopic = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36823,13 +36711,11 @@ export type DlpCustomPromptTopic = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    * @deprecated
    */
@@ -36840,7 +36726,6 @@ export type DlpCustomPromptTopic = {
    */
   topic: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36859,7 +36744,6 @@ export type DlpCustomPromptTopicUpdate = {
 
 export type DlpDataClass = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -36867,14 +36751,12 @@ export type DlpDataClass = {
   description?: (string | null) | undefined;
   expression: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   sensitivity_levels: DlpSensitivityLevelRef[];
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36908,19 +36790,16 @@ export type DlpDataClassUpdate = {
 
 export type DlpDataTag = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36930,25 +36809,21 @@ export type DlpDataTagArray = DlpDataTag[]
 
 export type DlpDataTagCategory = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   tags: DlpDataTag[];
   /**
-   * @description
    * Format: `uuid`
    */
   template_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -36979,7 +36854,6 @@ export type DlpDataTagTemplate = {
 export type DlpDataTagCategoryTemplate = {
   description: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -37014,13 +36888,11 @@ export type DlpDatasetUploadStatusKey = (typeof dlpDatasetUploadStatus)[keyof ty
 
 export type DlpDatasetColumn = {
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
   header_name: string;
   /**
-   * @description
    * Format: `int64`
    */
   num_cells: number;
@@ -37029,13 +36901,11 @@ export type DlpDatasetColumn = {
 
 export type DlpDatasetUpload = {
   /**
-   * @description
    * Format: `int64`
    */
   num_cells: number;
   status: DlpDatasetUploadStatusKey;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
@@ -37045,7 +36915,6 @@ export type DlpDataset = {
   case_sensitive?: boolean | undefined;
   columns: DlpDatasetColumn[];
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -37054,19 +36923,16 @@ export type DlpDataset = {
    */
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
   encoding_version: number;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `int64`
    */
   num_cells: number;
@@ -37097,7 +36963,6 @@ export type DlpDatasetCreation = {
    */
   encoding_version: number;
   /**
-   * @description
    * Format: `int64`
    * @minimum 0
    */
@@ -37122,24 +36987,20 @@ export type DlpDatasetNewVersion = {
   case_sensitive?: boolean | undefined;
   columns?: DlpDatasetColumn[] | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
   encoding_version: number;
   /**
-   * @description
    * Format: `int64`
    * @minimum 0
    */
   max_cells: number;
   /**
-   * @description
    * Format: `password`
    */
   secret?: string | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
@@ -37186,7 +37047,6 @@ export type DlpPayloadLogSetting = {
    */
   public_key?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -37260,7 +37120,6 @@ export type DlpDlpSettingsUpdate = {
 
 export type DlpDocumentFingerprint = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -37269,30 +37128,25 @@ export type DlpDocumentFingerprint = {
    */
   description: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
   file_name?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   /**
-   * @description
    * Format: `int32`
    */
   match_percent: number;
   name: string;
   status: DlpDatasetUploadStatusKey;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
   /**
-   * @description
    * Format: `int64`
    */
   version?: (number | null) | undefined;
@@ -37302,36 +37156,30 @@ export type DlpDocumentFingerprintArray = DlpDocumentFingerprint[]
 
 export type DlpDocumentFingerprintUpload = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   description: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
   file_name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   /**
-   * @description
    * Format: `int32`
    */
   match_percent: number;
   name: string;
   status: DlpDatasetUploadStatusKey;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
@@ -37344,7 +37192,6 @@ export type DlpEmailRule = {
    */
   conditions: DlpEmailRuleCondition[];
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -37352,18 +37199,15 @@ export type DlpEmailRule = {
   enabled: boolean;
   name: string;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
   priority: number;
   /**
-   * @description
    * Format: `uuid`
    */
   rule_id: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -37386,7 +37230,6 @@ export type DlpEntryOfNewProfile = DlpNewCustomEntry | DlpNewWordListEntry
  */
 export type DlpEntryProfile = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -37423,7 +37266,6 @@ export type DlpEntryWithSharedProfiles = DlpEntryWithUploadStatus & {
 
 export type DlpIntegrationProfile = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -37436,19 +37278,16 @@ export type DlpIntegrationProfile = {
    */
   entries: DlpEntry[];
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly integration_id: string;
   name: string;
   shared_entries: DlpEntry[];
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -37573,7 +37412,6 @@ export type DlpLimits = {
 export type DlpNewSharedEntry = {
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
@@ -37636,7 +37474,6 @@ export type DlpNewCustomPromptTopic = {
   enabled: boolean;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profile_id?: string | undefined;
@@ -37668,7 +37505,6 @@ export type DlpNewDataTagCategory = {
    */
   tags?: DlpNewDataTag[] | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   template_id?: (string | null) | undefined;
@@ -37710,7 +37546,6 @@ export type DlpNewDataset = {
 
 export type DlpNewDatasetColumn = ({
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
@@ -37719,7 +37554,6 @@ export type DlpNewDatasetColumn = ({
 }) & {
   header_name: string;
   /**
-   * @description
    * Format: `int64`
    * @minimum 0
    */
@@ -37732,7 +37566,6 @@ export type DlpNewDocumentFingerprint = {
    */
   description?: string | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   match_percent: number;
@@ -37745,7 +37578,6 @@ export type DlpNewEntry = {
   name: string;
   pattern: DlpPattern;
   /**
-   * @description
    * Format: `uuid`
    */
   profile_id?: string | undefined;
@@ -37763,7 +37595,6 @@ export type DlpNewEntry = {
 export type DlpNewPredefinedEntry = {
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   entry_id: string;
@@ -37779,7 +37610,6 @@ export type DlpNewPredefinedEntry = {
 export type DlpPredefinedProfileEntryUpdate = {
   enabled: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -37791,7 +37621,6 @@ export type DlpPredefinedProfileUpdate = {
    */
   ai_context_enabled?: boolean | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    * @maximum 1000
@@ -37820,7 +37649,6 @@ export type DlpPredefinedProfileUpdate = {
 
 export type DlpNewPredefinedProfile = DlpPredefinedProfileUpdate & {
   /**
-   * @description
    * Format: `uuid`
    */
   profile_id: string;
@@ -37839,7 +37667,6 @@ export type DlpNewSensitivityGroup = {
   levels?: DlpNewSensitivityLevel[] | undefined;
   name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   template_id?: (string | null) | undefined;
@@ -37883,7 +37710,6 @@ export type DlpPredefinedProfile = {
    */
   ai_context_enabled?: boolean | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   allowed_match_count: number;
@@ -37926,7 +37752,6 @@ export type DlpPredefinedProfileConfig = {
    */
   ai_context_enabled?: boolean | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   allowed_match_count: number;
@@ -37969,7 +37794,6 @@ export type DlpPredefinedProfileConfigUpdate = {
    */
   ai_context_enabled?: boolean | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    * @maximum 1000
@@ -38056,12 +37880,10 @@ export type DlpValidatorReferences = {
  */
 export type DlpProximityWordValidator = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -38079,7 +37901,6 @@ export type DlpProximityWordValidator = {
    */
   referenced_by: DlpValidatorReferences;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -38182,19 +38003,16 @@ export type DlpRiskScoreIntegrationArray = DlpRiskScoreIntegration[]
 
 export type DlpSensitivityLevel = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -38202,25 +38020,21 @@ export type DlpSensitivityLevel = {
 
 export type DlpSensitivityGroup = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
   levels: DlpSensitivityLevel[];
   name: string;
   /**
-   * @description
    * Format: `uuid`
    */
   template_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -38251,7 +38065,6 @@ export type DlpSensitivityLevelTemplate = {
 export type DlpSensitivityGroupTemplate = {
   description: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -38290,7 +38103,6 @@ export type DlpUpdateAddinAccountMapping = {
 export type DlpUpdateDocumentFingerprint = {
   description?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   match_percent?: (number | null) | undefined;
@@ -38332,13 +38144,11 @@ export type DlpWorkerDefault = number | 'veto'
  */
 export type DlpWorkerValidator = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   default?: DlpWorkerDefault | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -38361,7 +38171,6 @@ export type DlpWorkerValidator = {
    */
   script_tag: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -38450,7 +38259,17 @@ export type DlpApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DlpMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -38510,13 +38329,11 @@ export type DlsGoodResponse = DlsResponse & {
 
 export type DlsRegionPublic = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_on: string;
   id: string;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on: string;
@@ -38529,7 +38346,6 @@ export type DlsRegionPublic = {
   region_key: string;
   version: number;
   /**
-   * @description
    * Format: `date-time`
    */
   version_created_on: string;
@@ -38688,7 +38504,17 @@ export type DlsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DlsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -38725,7 +38551,6 @@ export type DlsIdentifier = string
 export type DlsRegionKey = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type DlsTimestamp = string
@@ -38788,7 +38613,17 @@ export type DnsAnalyticsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnsAnalyticsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -39216,7 +39051,17 @@ export type DnsCustomNameserversApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnsCustomNameserversMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -39344,7 +39189,17 @@ export type DnsFirewallApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnsFirewallMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -40618,7 +40473,17 @@ export type DnsRecordsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnsRecordsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -41331,7 +41196,17 @@ export type DnsSettingsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnsSettingsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -41896,7 +41771,17 @@ export type DnssecApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: DnssecMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -42639,7 +42524,17 @@ export type EmailAuthApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: EmailAuthMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -42744,7 +42639,6 @@ export type EmailSecurityActionLogEntry = {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type EmailSecurityTimestamp = string
@@ -42774,7 +42668,6 @@ export type EmailSecurityAllowPolicy = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -42839,7 +42732,6 @@ export type EmailSecurityAllowPolicy = {
    */
   readonly last_modified: EmailSecurityTimestamp;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -42941,7 +42833,6 @@ export type EmailSecurityBlockedSender = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -42974,7 +42865,6 @@ export type EmailSecurityBlockedSender = {
    */
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43152,7 +43042,6 @@ export type EmailSecurityMessageDetails = {
     portion?: (string | null) | undefined;
     reason?: (string | null) | undefined;
     /**
-     * @description
      * Format: `double`
      */
     score?: (number | null) | undefined;
@@ -43256,20 +43145,17 @@ export type EmailSecurityBulkActionMessageDetail = {
   action_type: EmailSecurityBulkActionMessageDetailActionTypeEnumKey;
   alert_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   email_message_id?: (string | null) | undefined;
   message?: EmailSecurityMessageDetails | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   message_id: string;
   postfix_id: string;
   /**
-   * @description
    * Format: `date-time`
    */
   processed_at?: (string | null) | undefined;
@@ -43446,17 +43332,14 @@ export type EmailSecurityBulkJobDetail = {
   action_type: EmailSecurityBulkJobDetailActionTypeEnumKey;
   comment?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   completed_at?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
   /**
-   * @description
    * Format: `uuid`
    */
   job_id: string;
@@ -43473,7 +43356,6 @@ export type EmailSecurityBulkJobDetail = {
   messages_successful: number;
   search_params: EmailSecurityBulkSearchParams;
   /**
-   * @description
    * Format: `date-time`
    */
   started_at?: (string | null) | undefined;
@@ -43509,7 +43391,6 @@ export type EmailSecurityContentPolicyTargetKey = (typeof emailSecurityContentPo
  */
 export type EmailSecurityContentPolicy = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43534,7 +43415,6 @@ export type EmailSecurityContentPolicy = {
    */
   readonly id?: EmailSecurityContentPolicyId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43787,7 +43667,6 @@ export type EmailSecurityImpersonationRegistry = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43831,7 +43710,6 @@ export type EmailSecurityImpersonationRegistry = {
    */
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43888,7 +43766,6 @@ export type EmailSecuritySendingDomainRestriction = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43919,7 +43796,6 @@ export type EmailSecuritySendingDomainRestriction = {
    */
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43959,7 +43835,6 @@ export type EmailSecurityTrustedDomain = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -43995,7 +43870,6 @@ export type EmailSecurityTrustedDomain = {
    */
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -44204,7 +44078,6 @@ export type EmailSecurityDomainAuthorization = {
   authorized: boolean;
   status_message?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly timestamp: string;
@@ -44212,7 +44085,6 @@ export type EmailSecurityDomainAuthorization = {
 
 export type EmailSecurityEmailsProcessed = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly timestamp: string;
@@ -44256,7 +44128,6 @@ export type EmailSecurityDomain = {
   allowed_delivery_modes?: EmailSecurityDeliveryModeKey[] | undefined;
   authorization?: (EmailSecurityDomainAuthorization | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -44281,7 +44152,6 @@ export type EmailSecurityDomain = {
   id?: EmailSecurityDomainId | undefined;
   inbox_provider?: (EmailSecurityDomainInboxProviderEnumKey | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   integration_id?: (string | null) | undefined;
@@ -44299,7 +44169,6 @@ export type EmailSecurityDomain = {
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   lookback_hops?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -44348,7 +44217,6 @@ export type EmailSecurityFinding = {
   portion?: (string | null) | undefined;
   reason?: (string | null) | undefined;
   /**
-   * @description
    * Format: `double`
    */
   score?: (number | null) | undefined;
@@ -44420,7 +44288,6 @@ export type EmailSecurityTraceLine = {
    */
   lineno?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly logged_at?: (string | null) | undefined;
@@ -44537,7 +44404,6 @@ export type EmailSecurityPhishGuardReportTag = {
 export type EmailSecurityPhishGuardReport = {
   content: string;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at?: (string | null) | undefined;
@@ -44548,7 +44414,6 @@ export type EmailSecurityPhishGuardReport = {
   fields: {
     from?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly occurred_at?: string | undefined;
@@ -44574,7 +44439,6 @@ export type EmailSecurityPhishGuardReport = {
    */
   readonly ts?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at?: (string | null) | undefined;
@@ -44877,7 +44741,6 @@ export type EmailSecurityUrlIgnorePattern = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
@@ -44896,7 +44759,6 @@ export type EmailSecurityUrlIgnorePattern = {
    */
   readonly last_modified?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly modified_at?: string | undefined;
@@ -44966,7 +44828,17 @@ export type EmailSecurityApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: EmailSecurityMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -45106,11 +44978,7 @@ export type EmailSendingEmailBuilder = ({
    * @description File attachments and inline images.
    * @example [{"content":"JVBERi0xLjQK...","disposition":"attachment","filename":"report.pdf","type":"application/pdf"}]
    */
-  attachments?: (EmailSendingEmailInlineAttachment & {
-    disposition: 'inline';
-  } | EmailSendingEmailAttachment & {
-    disposition: 'attachment';
-  })[] | undefined;
+  attachments?: (EmailSendingEmailInlineAttachment | EmailSendingEmailAttachment)[] | undefined;
   /**
    * @description Blind carbon copy recipient(s). Optional. A single email string, a named address object, or an array of either.
    * @example ["bcc-recipient@example.com"]
@@ -47696,7 +47564,13 @@ export type FirewallApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: FirewallMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -49209,7 +49083,17 @@ export type FraudApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: FraudMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -49354,7 +49238,17 @@ export type GoogleTagGatewayApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: GoogleTagGatewayMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -49487,7 +49381,13 @@ export type HealthchecksApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: HealthchecksMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -49551,7 +49451,6 @@ export type HealthchecksDescription = string
 export type HealthchecksFailureReason = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type HealthchecksTimestamp = string
@@ -49702,7 +49601,6 @@ export type HealthchecksHealthchecks = {
    */
   consecutive_successes?: HealthchecksConsecutiveSuccesses | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -49733,7 +49631,6 @@ export type HealthchecksHealthchecks = {
    */
   interval?: HealthchecksInterval | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -49916,7 +49813,13 @@ export type HyperdriveApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: HyperdriveMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -50623,7 +50526,17 @@ export type IamApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: IamMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -53683,7 +53596,13 @@ export type ImagesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ImagesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -54321,12 +54240,10 @@ export type ImagesSourcingkitMigration = {
    */
   conflictBehaviour?: ImagesSourcingkitConflictBehaviourKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly createdAt?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly endedAt?: (string | null) | undefined;
@@ -54363,7 +54280,6 @@ export type ImagesSourcingkitMigration = {
    */
   sourceId?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly startedAt?: (string | null) | undefined;
@@ -54432,7 +54348,6 @@ export type ImagesSourcingkitMigrationLogTypeKey = (typeof imagesSourcingkitMigr
 
 export type ImagesSourcingkitMigrationLog = {
   /**
-   * @description
    * Format: `date-time`
    */
   createdAt?: (string | null) | undefined;
@@ -54455,7 +54370,6 @@ export type ImagesSourcingkitMigrationLogListResponse = ImagesApiResponseCommon 
 export type ImagesSourcingkitMigrationProgressResponse = ImagesApiResponseSingle & {
   result?: {
     /**
-     * @description
      * Format: `date-time`
      */
     endedAt?: (string | null) | undefined;
@@ -54504,7 +54418,6 @@ export type ImagesSourcingkitMigrationProgressResponse = ImagesApiResponseSingle
      */
     skippedUnsupportedContentTypeCount?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     startedAt?: (string | null) | undefined;
@@ -54676,7 +54589,6 @@ export type InfraBatchReplaceTargetTagsItem = {
 
 export type InfraNetwork = {
   /**
-   * @description
    * Format: `uuid`
    * @example 0191dce4-9ab4-7fce-b660-8e5dec5172da
    */
@@ -54714,7 +54626,6 @@ export type InfraDualStackHost = {
 export type InfraResolverNetwork = {
   resolver_ips?: (string[] | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    * @example 0191dce4-9ab4-7fce-b660-8e5dec5172da
    */
@@ -54740,7 +54651,6 @@ export type InfraServiceTypeKey = (typeof infraServiceType)[keyof typeof infraSe
 
 export type InfraServiceCommon = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2024-01-15T09:30:00Z
    */
@@ -54751,7 +54661,6 @@ export type InfraServiceCommon = {
    */
   name: string;
   /**
-   * @description
    * Format: `uuid`
    * @example 550e8400-e29b-41d4-a716-446655440000
    */
@@ -54762,7 +54671,6 @@ export type InfraServiceCommon = {
   tls_settings?: (InfraApiTlsSettings | null) | undefined;
   type: InfraServiceTypeKey;
   /**
-   * @description
    * Format: `date-time`
    * @example 2024-01-15T10:45:00Z
    */
@@ -54771,14 +54679,12 @@ export type InfraServiceCommon = {
 
 export type InfraHttpServiceConfig = InfraServiceCommon & {
   /**
-   * @description
    * Format: `int32`
    * @minimum 1
    * @example 8080
    */
   http_port?: (number | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 1
    * @example 8443
@@ -54799,7 +54705,6 @@ export type InfraTcpServiceConfig = InfraServiceCommon & {
    */
   app_protocol?: (InfraTcpServiceConfigAppProtocolEnumKey | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    * @minimum 1
    * @example 5432
@@ -54966,7 +54871,17 @@ export type InfraApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: InfraMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -55013,7 +54928,17 @@ export type IntelSinkholesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: IntelSinkholesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -55218,7 +55143,13 @@ export type IntelApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: IntelMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -55530,13 +55461,11 @@ export type IntelDomainHistory = {
       name?: string | undefined;
     }[] | undefined;
     /**
-     * @description
      * Format: `date`
      * @example 2021-04-30
      */
     end?: string | undefined;
     /**
-     * @description
      * Format: `date`
      * @example 2021-04-01
      */
@@ -55559,13 +55488,11 @@ export type IntelInheritedContentCategories = IntelCategoryWithSuperCategoryId[]
 export type IntelInheritedRiskTypes = IntelCategoryWithSuperCategoryId[]
 
 /**
- * @description
  * Format: `ipv4`
  */
 export type IntelIpv4 = string
 
 /**
- * @description
  * Format: `ipv6`
  */
 export type IntelIpv6 = string
@@ -55752,7 +55679,6 @@ export type KaminoEnvironment = {
   position: KaminoEnvironmentPosition;
   ref: string;
   /**
-   * @description
    * Format: `int64`
    */
   version: number | null;
@@ -55764,7 +55690,6 @@ export type KaminoEnvironmentsRequest = {
 
 export type KaminoMessage = {
   /**
-   * @description
    * Format: `int64`
    */
   code: number;
@@ -55826,7 +55751,6 @@ export type LexAvailableDestination = {
 
 export type LexV4Error2 = {
   /**
-   * @description
    * Format: `int32`
    */
   code: number;
@@ -55967,7 +55891,6 @@ export type LexDatasetSummaryListResponse = {
 
 export type LexV4Error = {
   /**
-   * @description
    * Format: `int32`
    */
   code: number;
@@ -56095,7 +56018,13 @@ export type ListsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ListsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -56631,7 +56560,6 @@ export type LoadBalancingAnalytics = {
    */
   pool?: object | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -56700,7 +56628,13 @@ export type LoadBalancingApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: LoadBalancingMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -56988,7 +56922,6 @@ export type LoadBalancingInterval = number
 export type LoadBalancingLatitude = number
 
 /**
- * @description
  * Format: `date-time`
  */
 export type LoadBalancingTimestamp = string
@@ -57466,7 +57399,6 @@ export type LoadBalancingLoadBalancer = {
    */
   country_pools?: LoadBalancingCountryPools | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -57500,7 +57432,6 @@ export type LoadBalancingLoadBalancer = {
    */
   location_strategy?: LoadBalancingLocationStrategy | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -57949,7 +57880,6 @@ export type LoadBalancingMonitorEditable = {
 
 export type LoadBalancingMonitor = LoadBalancingMonitorEditable & {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -57959,7 +57889,6 @@ export type LoadBalancingMonitor = LoadBalancingMonitorEditable & {
    */
   id?: LoadBalancingIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -58283,7 +58212,6 @@ export type LoadBalancingPool = {
    */
   check_regions?: (LoadBalancingCheckRegions | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -58333,7 +58261,6 @@ export type LoadBalancingPool = {
    */
   minimum_origins?: LoadBalancingMinimumOrigins | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -58591,7 +58518,17 @@ export type LogcontrolApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: LogcontrolMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -58681,7 +58618,6 @@ export type LogpullPrefix = string
 export type LogpullSecretAccessKey = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type LogpullTimestampRFC3339 = string
@@ -58718,7 +58654,17 @@ export type LogpushApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: LogpushMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -59439,7 +59385,13 @@ export type LogshareApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: LogshareMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -59541,7 +59493,17 @@ export type MagicTransitApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: MagicTransitMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -59971,7 +59933,13 @@ export type MagicVisibilityMnmApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: MagicVisibilityMnmMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -60327,7 +60295,13 @@ export type MagicVisibilityPcapsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: MagicVisibilityPcapsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -61065,7 +61039,13 @@ export type MagicApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: MagicMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -61470,7 +61450,6 @@ export type MagicSchemasIdentifier = string
 
 export type MagicBgpFilterProfile = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_on?: string | undefined;
@@ -61493,7 +61472,6 @@ export type MagicBgpFilterProfile = {
    */
   match_action: MagicBgpFilterMatchActionKey;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly modified_on?: string | undefined;
@@ -61554,7 +61532,6 @@ export type MagicBgpStatusWithStateStateEnumKey = (typeof magicBgpStatusWithStat
 export type MagicBgpStatusWithState = {
   bgp_state?: string | undefined;
   /**
-   * @description
    * Format: `ipv4`
    */
   cf_speaker_ip?: string | undefined;
@@ -61564,7 +61541,6 @@ export type MagicBgpStatusWithState = {
    */
   cf_speaker_port?: number | undefined;
   /**
-   * @description
    * Format: `ipv4`
    */
   customer_speaker_ip?: string | undefined;
@@ -61576,7 +61552,6 @@ export type MagicBgpStatusWithState = {
   state: MagicBgpStatusWithStateStateEnumKey;
   tcp_established: boolean;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -61608,7 +61583,6 @@ export type MagicCf1SiteLocation = {
 
 export type MagicCf1Site = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_on?: string | undefined;
@@ -61625,7 +61599,6 @@ export type MagicCf1Site = {
   readonly id?: MagicIdentifier | undefined;
   location?: MagicCf1SiteLocation | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly modified_on?: string | undefined;
@@ -61665,7 +61638,6 @@ export type MagicCf1SiteRamp = ({
   mconn: MagicCf1SiteManagedRamp;
 }) & {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_on: string;
@@ -61685,7 +61657,6 @@ export type MagicCf1SiteRamp = ({
   ipsec?: MagicCf1SiteManagedRamp | undefined;
   mconn?: MagicCf1SiteManagedRamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly modified_on: string;
@@ -62492,7 +62463,6 @@ export type MagicCustomerIpsecEndpoint = string
 
 export type MagicRedundancyGroup = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: string | undefined;
@@ -62507,7 +62477,6 @@ export type MagicRedundancyGroup = {
    */
   id?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   modified_on?: string | undefined;
@@ -63932,12 +63901,10 @@ export type ManagedDefenseVulnerabilityDiscoverySuccessResponse = {
 
 export type ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly published_at: string;
   /**
-   * @description
    * Format: `uuid`
    */
   revision_id: string;
@@ -63954,7 +63921,6 @@ export type ManagedDefenseVulnerabilityDiscoveryReportExternalLink = {
    */
   title: string;
   /**
-   * @description
    * Format: `uri`
    * @maxLength 2048
    */
@@ -64234,12 +64200,10 @@ export type ManagedDefenseVulnerabilityDiscoveryReportHotPath = {
  */
 export type ManagedDefenseVulnerabilityDiscoveryTelemetryWindow = {
   /**
-   * @description
    * Format: `date-time`
    */
   end: string;
   /**
-   * @description
    * Format: `date-time`
    */
   start: string;
@@ -64429,7 +64393,6 @@ export type ManagedDefenseVulnerabilityDiscoveryRepositoryReport = {
   limitations?: string[] | undefined;
   overall_severity: ManagedDefenseVulnerabilityDiscoveryRepositoryReportOverallSeverityEnumKey;
   /**
-   * @description
    * Format: `uuid`
    */
   repository_id: string;
@@ -64500,7 +64463,6 @@ export type ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepositoryScan
 
 export type ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepository = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -64514,7 +64476,6 @@ export type ManagedDefenseVulnerabilityDiscoveryConsolidatedCuratedReportResult 
   report: ManagedDefenseVulnerabilityDiscoveryReportDocumentV2 | null;
   repositories: ManagedDefenseVulnerabilityDiscoveryConsolidatedReportRepository[];
   /**
-   * @description
    * Format: `uuid`
    */
   scan_id: string;
@@ -64557,7 +64518,6 @@ export type ManagedDefenseVulnerabilityDiscoveryCreatedRepositorySourceEnumKey =
 
 export type ManagedDefenseVulnerabilityDiscoveryCreatedRepository = {
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -64581,7 +64541,6 @@ export type ManagedDefenseVulnerabilityDiscoveryCreatedRepository = {
 export type ManagedDefenseVulnerabilityDiscoveryUploadCredentials = {
   expires_in: 3600;
   /**
-   * @description
    * Format: `uri`
    * @maxLength 2048
    */
@@ -64637,7 +64596,6 @@ export type ManagedDefenseVulnerabilityDiscoveryCuratedReportResult = {
   publication: ManagedDefenseVulnerabilityDiscoveryCuratedReportPublication;
   report: ManagedDefenseVulnerabilityDiscoveryRepositoryReport;
   /**
-   * @description
    * Format: `uuid`
    */
   repository_id: string;
@@ -64699,12 +64657,10 @@ export type ManagedDefenseVulnerabilityDiscoveryRepositorySourceEnumKey = (typeo
 
 export type ManagedDefenseVulnerabilityDiscoveryRepository = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_at: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -64758,7 +64714,6 @@ export type ManagedDefenseVulnerabilityDiscoveryScanRepositoryStatusEnumKey = (t
 
 export type ManagedDefenseVulnerabilityDiscoveryScanRepository = {
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -64799,12 +64754,10 @@ export type ManagedDefenseVulnerabilityDiscoveryScanStatusEnumKey = (typeof mana
 
 export type ManagedDefenseVulnerabilityDiscoveryScan = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly completed_at: string | null;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -64819,13 +64772,11 @@ export type ManagedDefenseVulnerabilityDiscoveryScan = {
   phase: ManagedDefenseVulnerabilityDiscoveryScanPhaseEnumKey | null;
   repositories: ManagedDefenseVulnerabilityDiscoveryScanRepository[];
   /**
-   * @description
    * Format: `date-time`
    */
   readonly started_at: string | null;
   status: ManagedDefenseVulnerabilityDiscoveryScanStatusEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly submitted_at: string;
@@ -66970,11 +66921,7 @@ export type MonetizationMonetizationRuleInputOriginControlled = {
   scheme: 'origin_controlled';
 }
 
-export type MonetizationMonetizationRuleInput = MonetizationMonetizationRuleInputFixedPrice & {
-  scheme: 'exact' | 'upto';
-} | MonetizationMonetizationRuleInputOriginControlled & {
-  scheme: 'origin_controlled';
-}
+export type MonetizationMonetizationRuleInput = MonetizationMonetizationRuleInputFixedPrice | MonetizationMonetizationRuleInputOriginControlled
 
 export type MonetizationMonetizationRule = MonetizationMonetizationRuleInput & {
   /**
@@ -67150,7 +67097,6 @@ export type MoqCloudflareJwtTokenOperationsEnumKey = (typeof moqCloudflareJwtTok
 
 export type MoqCloudflareJwtToken = {
   /**
-   * @description
    * Format: `date-time`
    */
   created: string;
@@ -67202,9 +67148,7 @@ export type MoqCloudflareJwtIssuer = {
 /**
  * @description One arm of the discriminated-union token collection.
  */
-export type MoqIssuer = MoqCloudflareJwtIssuer & {
-  type: 'cloudflare_jwt';
-}
+export type MoqIssuer = MoqCloudflareJwtIssuer
 
 /**
  * @description A single upstream MOQT server publisher.
@@ -67264,12 +67208,10 @@ export type MoqRelay = {
    */
   config: MoqRelayConfig;
   /**
-   * @description
    * Format: `date-time`
    */
   created: string;
   /**
-   * @description
    * Format: `date-time`
    */
   modified: string;
@@ -67300,7 +67242,6 @@ export type MoqRelayCreateResponse = {
    */
   config: MoqRelayConfig;
   /**
-   * @description
    * Format: `date-time`
    */
   created: string;
@@ -67312,7 +67253,6 @@ export type MoqRelayCreateResponse = {
    */
   issuers: MoqIssuer[];
   /**
-   * @description
    * Format: `date-time`
    */
   modified: string;
@@ -67332,12 +67272,10 @@ export type MoqRelayCreateResponse = {
  */
 export type MoqRelayListItem = {
   /**
-   * @description
    * Format: `date-time`
    */
   created: string;
   /**
-   * @description
    * Format: `date-time`
    */
   modified: string;
@@ -67514,11 +67452,7 @@ export type MqHttpConsumerRequest = {
 /**
  * @description Request body for creating or updating a consumer
  */
-export type MqConsumerRequest = MqWorkerConsumerRequest & {
-  type: 'worker';
-} | MqHttpConsumerRequest & {
-  type: 'http_pull';
-}
+export type MqConsumerRequest = MqWorkerConsumerRequest | MqHttpConsumerRequest
 
 /**
  * @description A Resource identifier.
@@ -67534,7 +67468,6 @@ export type MqWorkerConsumerResponse = {
    */
   readonly consumer_id?: MqIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: string | undefined;
@@ -67589,7 +67522,6 @@ export type MqHttpConsumerResponse = {
    */
   readonly consumer_id?: MqIdentifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on?: string | undefined;
@@ -68107,7 +68039,6 @@ export type NetworkqualitySettingsResult = {
    */
   enabled: boolean;
   /**
-   * @description
    * Format: `date-time`
    * @example 2026-01-01T00:00:00Z
    */
@@ -68247,7 +68178,6 @@ export type NscMagicSettings = {
   conduit_name: string;
   description: string;
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -68277,7 +68207,6 @@ export type NscCni = {
    */
   cust_ip: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -68311,7 +68240,6 @@ export type NscCniCreate = {
 export type NscCniList = {
   items: NscCni[];
   /**
-   * @description
    * Format: `int32`
    */
   next?: (number | null) | undefined;
@@ -68340,13 +68268,11 @@ export type NscInterconnectPhysicalBody = {
    */
   site: NscCloudflareSite;
   /**
-   * @description
    * Format: `uuid`
    */
   slot_id: string;
   speed: string;
   /**
-   * @description
    * Format: `uuid`
    */
   virtual_port_reservation_id: string;
@@ -68362,7 +68288,6 @@ export type NscInterconnectGcpPartnerBody = {
    */
   speed?: NscApiBandwidthKey | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   virtual_port_reservation_id: string;
@@ -68379,7 +68304,6 @@ export type NscInterconnectCreatePhysicalBody = {
   type: string;
 } & {
   /**
-   * @description
    * Format: `uuid`
    */
   slot_id: string;
@@ -68409,7 +68333,6 @@ export type NscInterconnectCreate = NscInterconnectCreatePhysicalBody & {
 export type NscInterconnectList = {
   items: NscInterconnect[];
   /**
-   * @description
    * Format: `int32`
    */
   next?: (number | null) | undefined;
@@ -68417,7 +68340,6 @@ export type NscInterconnectList = {
 
 export type NscSettings = {
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -68426,7 +68348,6 @@ export type NscSettings = {
 
 export type NscSettingsRequest = {
   /**
-   * @description
    * Format: `int32`
    * @minimum 0
    */
@@ -68457,7 +68378,6 @@ export type NscSlotInfo = {
 export type NscSlotList = {
   items: NscSlotInfo[];
   /**
-   * @description
    * Format: `int32`
    */
   next?: (number | null) | undefined;
@@ -68511,7 +68431,13 @@ export type ObservatoryApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ObservatoryMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -68685,7 +68611,6 @@ export type ObservatorySchedule = {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type ObservatoryTimestamp = string
@@ -68800,7 +68725,6 @@ export type ObservatoryUuid = string
 
 export type ObservatoryPageTest = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -70331,7 +70255,6 @@ export type OrganizationsAccountTypeEnumKey = (typeof organizationsAccountTypeEn
 
 export type OrganizationsAccount = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_on: string;
@@ -70348,7 +70271,6 @@ export type OrganizationsAccount = {
   settings: {
     abuse_contact_email: string | null;
     /**
-     * @description
      * Format: `date-time`
      */
     access_approval_expiry: string | null;
@@ -70476,13 +70398,11 @@ export type OrganizationsLegacyAccount = {
   account_tag: string;
   account_type: OrganizationsLegacyAccountAccountTypeEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   created_on: string;
   settings: {
     /**
-     * @description
      * Format: `date-time`
      */
     access_approval_expiry: string | null;
@@ -70522,13 +70442,11 @@ export type OrganizationsTenantUnit = {
 
 export type OrganizationsLegacyTenant = {
   /**
-   * @description
    * Format: `date-time`
    */
   cdate: string;
   customer_id: string | null;
   /**
-   * @description
    * Format: `date-time`
    */
   edate: string;
@@ -70626,7 +70544,6 @@ export type OrganizationsMemberStatusEnumKey = (typeof organizationsMemberStatus
 
 export type OrganizationsMember = {
   /**
-   * @description
    * Format: `date-time`
    */
   create_time: string;
@@ -70645,7 +70562,6 @@ export type OrganizationsMember = {
   policies?: OrganizationsMemberPolicy[] | undefined;
   status: OrganizationsMemberStatusEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   update_time: string;
@@ -70737,7 +70653,6 @@ export type OrganizationsProfile = {
  */
 export type OrganizationsOrganization = {
   /**
-   * @description
    * Format: `date-time`
    */
   readonly create_time: string;
@@ -70792,7 +70707,6 @@ export type OrganizationsOrganizationInviteMemberStatusEnumKey = (typeof organiz
  */
 export type OrganizationsOrganizationInviteMember = {
   /**
-   * @description
    * Format: `date-time`
    */
   create_time: string;
@@ -70807,7 +70721,6 @@ export type OrganizationsOrganizationInviteMember = {
   } | null;
   status: OrganizationsOrganizationInviteMemberStatusEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   update_time: string;
@@ -70905,7 +70818,17 @@ export type PagesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: PagesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -70980,11 +70903,7 @@ export type PagesSecretTextEnvVar = {
  * @description Environment variables used for builds and Pages Functions.
  */
 export type PagesEnvVars = {
-  [key: string]: (PagesPlainTextEnvVar & {
-    type: 'plain_text';
-  } | PagesSecretTextEnvVar & {
-    type: 'secret_text';
-  }) | null;
+  [key: string]: (PagesPlainTextEnvVar | PagesSecretTextEnvVar) | null;
 } | null
 
 export const pagesStageNameEnum = {
@@ -71602,11 +71521,7 @@ export type PagesDeploymentConfigValuesRequest = {
    * @description Environment variables used for builds and Pages Functions.
    */
   env_vars?: {
-    [key: string]: (PagesPlainTextEnvVar & {
-      type: 'plain_text';
-    } | PagesSecretTextEnvVar & {
-      type: 'secret_text';
-    }) | null;
+    [key: string]: (PagesPlainTextEnvVar | PagesSecretTextEnvVar) | null;
   } | undefined;
   /**
    * @description Whether to fail open when the deployment config cannot be applied.
@@ -72297,12 +72212,10 @@ export type PayPerCrawlCrawlerEntry = {
   category?: string | undefined;
   category_id?: number | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   heuristic_id?: (number | null) | undefined;
   /**
-   * @description
    * Format: `uri`
    */
   info_url?: (string | null) | undefined;
@@ -72314,7 +72227,6 @@ export type PayPerCrawlCrawlerEntry = {
   testing_id?: (string | null) | undefined;
   user_agent?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   verified_id?: (number | null) | undefined;
@@ -72762,7 +72674,6 @@ export type PayPerCrawlPPUDeal = {
    */
   readonly cf_percentage_cut?: number | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -72965,7 +72876,6 @@ export type PayPerCrawlPPUPriceStatusEnumKey = (typeof payPerCrawlPPUPriceStatus
 
 export type PayPerCrawlPPUPrice = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -73257,7 +73167,6 @@ export type PayPerCrawlPPUPriceResponse = {
 
 export type PayPerCrawlPPUProposal = {
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -73511,15 +73420,7 @@ export type PayPerCrawlPPUPublisherPriceResumeRequest = {
   action: 'resume';
 }
 
-export type PayPerCrawlPPUPublisherPriceActionRequest = PayPerCrawlPPUPublisherPriceProposeRequest & {
-  action: 'propose';
-} | PayPerCrawlPPUPublisherPriceWithdrawRequest & {
-  action: 'withdraw';
-} | PayPerCrawlPPUPublisherPriceAcceptDefaultRequest & {
-  action: 'accept_default';
-} | PayPerCrawlPPUPublisherPriceResumeRequest & {
-  action: 'resume';
-}
+export type PayPerCrawlPPUPublisherPriceActionRequest = PayPerCrawlPPUPublisherPriceProposeRequest | PayPerCrawlPPUPublisherPriceWithdrawRequest | PayPerCrawlPPUPublisherPriceAcceptDefaultRequest | PayPerCrawlPPUPublisherPriceResumeRequest
 
 export type PayPerCrawlPPUPublisherSuggestedPricing = {
   /**
@@ -73717,7 +73618,6 @@ export type PayPerCrawlPPUUsageStatsDataPoint = {
    */
   unit_count: number;
   /**
-   * @description
    * Format: `int64`
    * @minimum 1
    */
@@ -73891,7 +73791,6 @@ export type PayPerCrawlRESTError = {
 
 export type PayPerCrawlSignatureLinkResponse = {
   /**
-   * @description
    * Format: `uri`
    */
   link?: string | undefined;
@@ -77208,7 +77107,17 @@ export type PrecursorApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: PrecursorMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -77343,7 +77252,17 @@ export type PublicIpApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: PublicIpMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -77888,12 +77807,10 @@ export type R2DataCatalogMaintenanceRunOperationStatusEnumKey = (typeof R2DataCa
 
 export type R2DataCatalogMaintenanceRunOperation = {
   /**
-   * @description
    * Format: `int64`
    */
   duration_ms: number;
   /**
-   * @description
    * Format: `int32`
    */
   error_code?: (number | null) | undefined;
@@ -77924,21 +77841,18 @@ export type R2DataCatalogMaintenanceRunRecordStatusEnumKey = (typeof R2DataCatal
 
 export type R2DataCatalogMaintenanceRunRecord = {
   /**
-   * @description
    * Format: `date-time`
    */
   completed_at?: (string | null) | undefined;
   configuration_type: R2DataCatalogMaintenanceRunRecordConfigurationTypeEnumKey;
   customer_message?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   duration_ms?: (number | null) | undefined;
   operation_results: R2DataCatalogMaintenanceRunOperation[];
   outcome?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   primary_error_code?: (number | null) | undefined;
@@ -77949,12 +77863,10 @@ export type R2DataCatalogMaintenanceRunRecord = {
    */
   request_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   run_id: number;
   /**
-   * @description
    * Format: `date-time`
    */
   started_at: string;
@@ -78039,7 +77951,6 @@ export type R2DataCatalogNextEligibleReasonKey = (typeof r2DataCatalogNextEligib
 
 export type R2DataCatalogQueueMaintenanceRequest = {
   /**
-   * @description
    * Format: `uuid`
    */
   request_id?: (string | null) | undefined;
@@ -78049,7 +77960,6 @@ export type R2DataCatalogQueueMaintenanceResponse = {
   message: string;
   queued: boolean;
   /**
-   * @description
    * Format: `uuid`
    */
   request_id?: (string | null) | undefined;
@@ -78371,7 +78281,6 @@ export type R2SlurperJobResponse = {
   source?: ({
     bucket?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     endpoint?: (string | null) | undefined;
@@ -78724,7 +78633,6 @@ export type R2LockRuleAgeCondition = {
  */
 export type R2LockRuleDateCondition = {
   /**
-   * @description
    * Format: `date-time`
    */
   date: string;
@@ -79207,7 +79115,6 @@ export type R2LifecycleAgeCondition = {
  */
 export type R2LifecycleDateCondition = {
   /**
-   * @description
    * Format: `date-time`
    */
   date: string;
@@ -79593,11 +79500,7 @@ export type R2StorageClassMigrationJob = {
  * Create Bucket Job, Get Bucket Job and List Bucket Jobs endpoints. A small operation can
  * already be `COMPLETED` when it is returned.
  */
-export type R2R2BucketJob = R2PrefixDeleteJob & {
-  jobType: 'prefixDelete';
-} | R2StorageClassMigrationJob & {
-  jobType: 'storageClassMigration';
-}
+export type R2R2BucketJob = R2PrefixDeleteJob | R2StorageClassMigrationJob
 
 export type R2R2BucketJobsResult = {
   /**
@@ -81514,7 +81417,6 @@ export type RealtimekitPeerParticipantDetails = {
    */
   role?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   session_id?: string | undefined;
@@ -81925,7 +81827,6 @@ export type RealtimekitPreset = {
       font_family?: string | undefined;
       google_font?: string | undefined;
       /**
-       * @description
        * Format: `uri`
        */
       logo?: string | undefined;
@@ -82430,7 +82331,6 @@ export type RealtimekitUpdatePreset = {
       font_family?: string | undefined;
       google_font?: string | undefined;
       /**
-       * @description
        * Format: `uri`
        */
       logo?: string | undefined;
@@ -82709,7 +82609,22 @@ export type RegistrarSandboxApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: RegistrarSandboxMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+    /**
+     * @description Location of the invalid value that caused the error.
+     */
+    source?: {
+      /**
+       * @description JSON Pointer to the invalid or missing request value.
+       */
+      pointer: string;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -83440,7 +83355,6 @@ export type RegistrarSandboxWorkflowStatus = {
     [key: string]: unknown;
   } | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -83471,7 +83385,6 @@ export type RegistrarSandboxWorkflowStatus = {
    */
   state: RegistrarSandboxWorkflowStatusStateEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -83522,7 +83435,22 @@ export type RegistrarApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: RegistrarMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+    /**
+     * @description Location of the invalid value that caused the error.
+     */
+    source?: {
+      /**
+       * @description JSON Pointer to the invalid or missing request value.
+       */
+      pointer: string;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -84515,7 +84443,6 @@ export type RegistrarWorkflowStatus = {
     [key: string]: unknown;
   } | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   created_at: string;
@@ -84546,7 +84473,6 @@ export type RegistrarWorkflowStatus = {
    */
   state: RegistrarWorkflowStatusStateEnumKey;
   /**
-   * @description
    * Format: `date-time`
    */
   updated_at: string;
@@ -85221,7 +85147,13 @@ export type RequestTracerApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: RequestTracerMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -85354,7 +85286,7 @@ export type ResourceSharingApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ResourceSharingV4Errors;
+  errors: ResourceSharingV4Error[];
   result: object | null;
   /**
    * @description Whether the API call was successful.
@@ -85968,9 +85900,11 @@ export type ResourceTaggingAccessApplicationId = string
 export type ResourceTaggingIdentifier = string
 
 /**
+ * @description Identifier.
+ * @minLength 32
  * @maxLength 32
  */
-export type ResourceTaggingAccountId = ResourceTaggingIdentifier
+export type ResourceTaggingAccountId = string
 
 export const resourceTaggingAccountResourceType = {
   access_application: 'access_application',
@@ -86091,7 +86025,17 @@ export type ResourceTaggingApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ResourceTaggingMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -86342,11 +86286,7 @@ export type ResourceTaggingSetTagsRequestAccountLevelBase = ResourceTaggingDelet
 /**
  * @description Request body schema for setting tags on account-level resources.
  */
-export type ResourceTaggingSetTagsRequestAccountLevel = ResourceTaggingSetTagsRequestAccountLevelWorkerVersion & {
-  resource_type: 'worker_version';
-} | ResourceTaggingSetTagsRequestAccountLevelBase & {
-  resource_type: 'access_application' | 'access_group' | 'access_service_token' | 'account' | 'account_ruleset' | 'ai_gateway' | 'ai_search_instance' | 'ai_search_namespace' | 'alerting_policy' | 'alerting_webhook' | 'app_library_application' | 'cloudflared_tunnel' | 'cws_deployment' | 'cws_policy' | 'cws_policy_set' | 'cws_workload' | 'd1_database' | 'device' | 'durable_object_namespace' | 'gateway_list' | 'gateway_rule' | 'image' | 'infrastructure_target' | 'kv_namespace' | 'load_balancer_monitor' | 'load_balancer_pool' | 'namespace_worker' | 'pages_project' | 'queue' | 'r2_bucket' | 'resource_share' | 'stream_live_input' | 'stream_video' | 'vectorize_index' | 'worker';
-}
+export type ResourceTaggingSetTagsRequestAccountLevel = ResourceTaggingSetTagsRequestAccountLevelWorkerVersion | ResourceTaggingSetTagsRequestAccountLevelBase
 
 /**
  * @description Request body schema for setting tags on zone-level resources with no extra requirements.
@@ -86373,11 +86313,7 @@ export type ResourceTaggingSetTagsRequestZoneLevelAccessApplicationPolicy = Reso
 /**
  * @description Request body schema for setting tags on zone-level resources.
  */
-export type ResourceTaggingSetTagsRequestZoneLevel = ResourceTaggingSetTagsRequestZoneLevelBase & {
-  resource_type: 'api_gateway_operation' | 'custom_certificate' | 'custom_hostname' | 'dns_record' | 'healthcheck' | 'load_balancer' | 'managed_client_certificate' | 'worker_route' | 'zone' | 'zone_ruleset';
-} | ResourceTaggingSetTagsRequestZoneLevelAccessApplicationPolicy & {
-  resource_type: 'access_application_policy';
-}
+export type ResourceTaggingSetTagsRequestZoneLevel = ResourceTaggingSetTagsRequestZoneLevelBase | ResourceTaggingSetTagsRequestZoneLevelAccessApplicationPolicy
 
 export type ResourceTaggingTagKeySummary = {
   /**
@@ -86483,9 +86419,10 @@ export type ResourceTaggingTaggedResourceObjectAccessApplication = {
 
 /**
  * @description Zone ID is required only for zone-level resources
+ * @minLength 32
  * @maxLength 32
  */
-export type ResourceTaggingZoneId = ResourceTaggingIdentifier
+export type ResourceTaggingZoneId = string
 
 /**
  * @description Base schema for access_application_policy resources (without type discriminator)
@@ -86538,6 +86475,9 @@ export type ResourceTaggingTaggedResourceObjectAccessApplicationPolicyBase = {
   readonly tags_updated_at?: ResourceTaggingTagsUpdatedAt | undefined;
   /**
    * @description Zone ID is required only for zone-level resources
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   zone_id: ResourceTaggingZoneId;
 }
@@ -86656,6 +86596,9 @@ export type ResourceTaggingTaggedResourceObjectZoneLevelBase = {
   readonly tags_updated_at?: ResourceTaggingTagsUpdatedAt | undefined;
   /**
    * @description Zone ID is required only for zone-level resources
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   zone_id: ResourceTaggingZoneId;
 }
@@ -86969,101 +86912,7 @@ export type ResourceTaggingTaggedResourceObjectZoneRuleset = {
   type: 'zone_ruleset';
 } & ResourceTaggingTaggedResourceObjectZoneLevelBase
 
-export type ResourceTaggingTaggedResourceObject = ResourceTaggingTaggedResourceObjectAccessApplication & {
-  type: 'access_application';
-} | ResourceTaggingTaggedResourceObjectAccessApplicationPolicy & {
-  type: 'access_application_policy';
-} | ResourceTaggingTaggedResourceObjectAccessGroup & {
-  type: 'access_group';
-} | ResourceTaggingTaggedResourceObjectAccessServiceToken & {
-  type: 'access_service_token';
-} | ResourceTaggingTaggedResourceObjectAccount & {
-  type: 'account';
-} | ResourceTaggingTaggedResourceObjectAccountRuleset & {
-  type: 'account_ruleset';
-} | ResourceTaggingTaggedResourceObjectAiGateway & {
-  type: 'ai_gateway';
-} | ResourceTaggingTaggedResourceObjectAiSearchInstance & {
-  type: 'ai_search_instance';
-} | ResourceTaggingTaggedResourceObjectAiSearchNamespace & {
-  type: 'ai_search_namespace';
-} | ResourceTaggingTaggedResourceObjectAlertingPolicy & {
-  type: 'alerting_policy';
-} | ResourceTaggingTaggedResourceObjectAlertingWebhook & {
-  type: 'alerting_webhook';
-} | ResourceTaggingTaggedResourceObjectApiGatewayOperation & {
-  type: 'api_gateway_operation';
-} | ResourceTaggingTaggedResourceObjectAppLibraryApplication & {
-  type: 'app_library_application';
-} | ResourceTaggingTaggedResourceObjectCloudflaredTunnel & {
-  type: 'cloudflared_tunnel';
-} | ResourceTaggingTaggedResourceObjectCustomCertificate & {
-  type: 'custom_certificate';
-} | ResourceTaggingTaggedResourceObjectCustomHostname & {
-  type: 'custom_hostname';
-} | ResourceTaggingTaggedResourceObjectCwsDeployment & {
-  type: 'cws_deployment';
-} | ResourceTaggingTaggedResourceObjectCwsPolicy & {
-  type: 'cws_policy';
-} | ResourceTaggingTaggedResourceObjectCwsPolicySet & {
-  type: 'cws_policy_set';
-} | ResourceTaggingTaggedResourceObjectCwsWorkload & {
-  type: 'cws_workload';
-} | ResourceTaggingTaggedResourceObjectD1Database & {
-  type: 'd1_database';
-} | ResourceTaggingTaggedResourceObjectDevice & {
-  type: 'device';
-} | ResourceTaggingTaggedResourceObjectDnsRecord & {
-  type: 'dns_record';
-} | ResourceTaggingTaggedResourceObjectDurableObjectNamespace & {
-  type: 'durable_object_namespace';
-} | ResourceTaggingTaggedResourceObjectGatewayList & {
-  type: 'gateway_list';
-} | ResourceTaggingTaggedResourceObjectGatewayRule & {
-  type: 'gateway_rule';
-} | ResourceTaggingTaggedResourceObjectHealthcheck & {
-  type: 'healthcheck';
-} | ResourceTaggingTaggedResourceObjectImage & {
-  type: 'image';
-} | ResourceTaggingTaggedResourceObjectInfrastructureTarget & {
-  type: 'infrastructure_target';
-} | ResourceTaggingTaggedResourceObjectKvNamespace & {
-  type: 'kv_namespace';
-} | ResourceTaggingTaggedResourceObjectLoadBalancer & {
-  type: 'load_balancer';
-} | ResourceTaggingTaggedResourceObjectLoadBalancerMonitor & {
-  type: 'load_balancer_monitor';
-} | ResourceTaggingTaggedResourceObjectLoadBalancerPool & {
-  type: 'load_balancer_pool';
-} | ResourceTaggingTaggedResourceObjectManagedClientCertificate & {
-  type: 'managed_client_certificate';
-} | ResourceTaggingTaggedResourceObjectNamespaceWorker & {
-  type: 'namespace_worker';
-} | ResourceTaggingTaggedResourceObjectPagesProject & {
-  type: 'pages_project';
-} | ResourceTaggingTaggedResourceObjectQueue & {
-  type: 'queue';
-} | ResourceTaggingTaggedResourceObjectR2Bucket & {
-  type: 'r2_bucket';
-} | ResourceTaggingTaggedResourceObjectResourceShare & {
-  type: 'resource_share';
-} | ResourceTaggingTaggedResourceObjectStreamLiveInput & {
-  type: 'stream_live_input';
-} | ResourceTaggingTaggedResourceObjectStreamVideo & {
-  type: 'stream_video';
-} | ResourceTaggingTaggedResourceObjectVectorizeIndex & {
-  type: 'vectorize_index';
-} | ResourceTaggingTaggedResourceObjectWorker & {
-  type: 'worker';
-} | ResourceTaggingTaggedResourceObjectWorkerRoute & {
-  type: 'worker_route';
-} | ResourceTaggingTaggedResourceObjectWorkerVersion & {
-  type: 'worker_version';
-} | ResourceTaggingTaggedResourceObjectZone & {
-  type: 'zone';
-} | ResourceTaggingTaggedResourceObjectZoneRuleset & {
-  type: 'zone_ruleset';
-}
+export type ResourceTaggingTaggedResourceObject = ResourceTaggingTaggedResourceObjectAccessApplication | ResourceTaggingTaggedResourceObjectAccessApplicationPolicy | ResourceTaggingTaggedResourceObjectAccessGroup | ResourceTaggingTaggedResourceObjectAccessServiceToken | ResourceTaggingTaggedResourceObjectAccount | ResourceTaggingTaggedResourceObjectAccountRuleset | ResourceTaggingTaggedResourceObjectAiGateway | ResourceTaggingTaggedResourceObjectAiSearchInstance | ResourceTaggingTaggedResourceObjectAiSearchNamespace | ResourceTaggingTaggedResourceObjectAlertingPolicy | ResourceTaggingTaggedResourceObjectAlertingWebhook | ResourceTaggingTaggedResourceObjectApiGatewayOperation | ResourceTaggingTaggedResourceObjectAppLibraryApplication | ResourceTaggingTaggedResourceObjectCloudflaredTunnel | ResourceTaggingTaggedResourceObjectCustomCertificate | ResourceTaggingTaggedResourceObjectCustomHostname | ResourceTaggingTaggedResourceObjectCwsDeployment | ResourceTaggingTaggedResourceObjectCwsPolicy | ResourceTaggingTaggedResourceObjectCwsPolicySet | ResourceTaggingTaggedResourceObjectCwsWorkload | ResourceTaggingTaggedResourceObjectD1Database | ResourceTaggingTaggedResourceObjectDevice | ResourceTaggingTaggedResourceObjectDnsRecord | ResourceTaggingTaggedResourceObjectDurableObjectNamespace | ResourceTaggingTaggedResourceObjectGatewayList | ResourceTaggingTaggedResourceObjectGatewayRule | ResourceTaggingTaggedResourceObjectHealthcheck | ResourceTaggingTaggedResourceObjectImage | ResourceTaggingTaggedResourceObjectInfrastructureTarget | ResourceTaggingTaggedResourceObjectKvNamespace | ResourceTaggingTaggedResourceObjectLoadBalancer | ResourceTaggingTaggedResourceObjectLoadBalancerMonitor | ResourceTaggingTaggedResourceObjectLoadBalancerPool | ResourceTaggingTaggedResourceObjectManagedClientCertificate | ResourceTaggingTaggedResourceObjectNamespaceWorker | ResourceTaggingTaggedResourceObjectPagesProject | ResourceTaggingTaggedResourceObjectQueue | ResourceTaggingTaggedResourceObjectR2Bucket | ResourceTaggingTaggedResourceObjectResourceShare | ResourceTaggingTaggedResourceObjectStreamLiveInput | ResourceTaggingTaggedResourceObjectStreamVideo | ResourceTaggingTaggedResourceObjectVectorizeIndex | ResourceTaggingTaggedResourceObjectWorker | ResourceTaggingTaggedResourceObjectWorkerRoute | ResourceTaggingTaggedResourceObjectWorkerVersion | ResourceTaggingTaggedResourceObjectZone | ResourceTaggingTaggedResourceObjectZoneRuleset
 
 export type ResourceTaggingTaggedResourceResponseCollection = ResourceTaggingApiResponseCommon & {
   result?: ResourceTaggingTaggedResourceObject[] | undefined;
@@ -87603,7 +87452,17 @@ export type RiskScoringApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: RiskScoringMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -90820,7 +90679,17 @@ export type RumApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: RumMessages2;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -90888,7 +90757,6 @@ export type RumCreateSiteRequest = {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type RumCreated = string
@@ -91004,14 +90872,12 @@ export type RumResultInfo = {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type RumTimestamp = string
 
 export type RumRule = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -91150,7 +91016,6 @@ export type RumSite = {
    */
   auto_install?: RumAutoInstall | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -91343,7 +91208,17 @@ export type SecondaryDnsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SecondaryDnsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -91786,7 +91661,17 @@ export type SecretsStoreApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SecretsStoreMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -92125,7 +92010,17 @@ export type SecurityCenterExternalApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SecurityCenterMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -92207,7 +92102,17 @@ export type SecurityCenterApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SecurityCenterMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -92382,7 +92287,6 @@ export type SecurityCenterIssue = {
   resolve_text?: string | undefined;
   severity?: SecurityCenterIssueSeverityEnumKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   since?: string | undefined;
@@ -92401,7 +92305,6 @@ export type SecurityCenterIssue = {
    */
   subject?: SecurityCenterSubject | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   timestamp?: string | undefined;
@@ -92880,7 +92783,13 @@ export type SmartshieldApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SmartshieldMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -93008,7 +92917,6 @@ export type SmartshieldDescription = string
 export type SmartshieldFailureReason = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type SmartshieldTimestamp = string
@@ -93158,7 +93066,6 @@ export type SmartshieldHealthchecks = {
    */
   consecutive_successes?: SmartshieldConsecutiveSuccesses | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -93189,7 +93096,6 @@ export type SmartshieldHealthchecks = {
    */
   interval?: SmartshieldInterval | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -94051,7 +93957,17 @@ export type SpectrumAnalyticsApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SpectrumAnalyticsMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -94143,7 +94059,6 @@ export type SpectrumAnalyticsMetricsEnumKey = (typeof spectrumAnalyticsMetricsEn
 export type SpectrumAnalyticsMetrics = SpectrumAnalyticsMetricsEnumKey[]
 
 /**
- * @description
  * Format: `date-time`
  */
 export type SpectrumAnalyticsTimestamp = string
@@ -94376,7 +94291,17 @@ export type SpectrumConfigApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SpectrumConfigMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -94409,7 +94334,6 @@ export type SpectrumConfigApiResponseSingleId = SpectrumConfigApiResponseCommon 
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type SpectrumConfigTimestamp = string
@@ -94849,7 +94773,13 @@ export type SpeedApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: SpeedMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -95512,7 +95442,17 @@ export type StreamApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: StreamMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -97660,7 +97600,13 @@ export type TeamsDevicesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: TeamsDevicesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -101258,7 +101204,17 @@ export type TlsCertificatesAndHostnamesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: TlsCertificatesAndHostnamesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -104844,7 +104800,19 @@ export type TunnelApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: TunnelMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    /**
+     * @description Optional error-specific context.
+     */
+    context?: {
+      [key: string]: unknown;
+    } | undefined;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -104861,7 +104829,17 @@ export type TunnelApiResponseCommonFailure2 = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: TunnelMessages2;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -105329,7 +105307,6 @@ export type TunnelConfigVersion2 = number
 export type TunnelIdentifier = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type TunnelTimestamp = string
@@ -105356,7 +105333,6 @@ export type TunnelConfiguration = {
    */
   config?: TunnelConfig | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -106495,7 +106471,13 @@ export type TurnstileApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: TurnstileMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -107165,7 +107147,13 @@ export type VectorizeApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: VectorizeMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -107747,7 +107735,17 @@ export type VulnScannerApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: VulnScannerMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -107826,15 +107824,7 @@ export type VulnScannerBolaBodyResponseJson = {
 /**
  * @description HTTP response body preview.
  */
-export type VulnScannerBolaBodyResponse = VulnScannerBolaBodyResponseNotFound & {
-  kind: 'not_found';
-} | VulnScannerBolaBodyResponseBytes & {
-  kind: 'bytes';
-} | VulnScannerBolaBodyResponseText & {
-  kind: 'text';
-} | VulnScannerBolaBodyResponseJson & {
-  kind: 'json';
-}
+export type VulnScannerBolaBodyResponse = VulnScannerBolaBodyResponseNotFound | VulnScannerBolaBodyResponseBytes | VulnScannerBolaBodyResponseText | VulnScannerBolaBodyResponseJson
 
 export const vulnScannerBolaCredentialRole = {
   owner: 'owner',
@@ -108159,9 +108149,7 @@ export type VulnScannerCreateCredentialSetRequest = {
  * @description Create a new vulnerability scan. The `scan_type` discriminator
  * selects the scan variant and its required context fields.
  */
-export type VulnScannerCreateScanRequest = VulnScannerCreateBolaScanRequest & {
-  scan_type: 'bola';
-}
+export type VulnScannerCreateScanRequest = VulnScannerCreateBolaScanRequest
 
 export type VulnScannerZoneTarget = {
   type: 'zone';
@@ -108178,9 +108166,7 @@ export type VulnScannerZoneTarget = {
  * @description Identifies the Cloudflare asset to scan. Uses a `type` discriminator.
  * Currently the service supports only `zone` targets.
  */
-export type VulnScannerTargetType = VulnScannerZoneTarget & {
-  type: 'zone';
-}
+export type VulnScannerTargetType = VulnScannerZoneTarget
 
 export type VulnScannerCreateTargetEnvironmentRequest = {
   /**
@@ -108519,7 +108505,13 @@ export type WadPublicApiResponseCommonFailure = {
   /**
    * @example [{"code":10100,"message":"Unknown error occured, please try again"}]
    */
-  errors: WadPublicMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -108536,7 +108528,13 @@ export type WadPublicApiResponseCommonFailure2 = {
   /**
    * @example [{"code":10000,"message":"Authentication error"}]
    */
-  errors: WadPublicMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -108553,7 +108551,13 @@ export type WadPublicApiResponseCommonFailure3 = {
   /**
    * @example [{"code":13900,"message":"internal server error"}]
    */
-  errors: WadPublicMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -108950,7 +108954,13 @@ export type WafManagedRulesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: WafManagedRulesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -109342,7 +109352,17 @@ export type WaitingroomApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: WaitingroomMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -109547,7 +109567,6 @@ export type WaitingroomEventDetailsNewUsersPerMinute = number
 export type WaitingroomEventDetailsQueueingMethod = string
 
 /**
- * @description
  * Format: `date-time`
  */
 export type WaitingroomTimestamp = string
@@ -109592,7 +109611,6 @@ export type WaitingroomEventDetailsTotalActiveUsers = number
 
 export type WaitingroomEventDetailsResult = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -109626,7 +109644,6 @@ export type WaitingroomEventDetailsResult = {
    */
   id?: WaitingroomEventId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -109722,7 +109739,6 @@ export type WaitingroomEventTurnstileModeKey = (typeof waitingroomEventTurnstile
 
 export type WaitingroomEventResult = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -109757,7 +109773,6 @@ export type WaitingroomEventResult = {
    */
   id?: WaitingroomEventId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -110426,7 +110441,6 @@ export type WaitingroomWaitingroom = {
    */
   cookie_suffix?: WaitingroomCookieSuffix | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -110574,7 +110588,6 @@ export type WaitingroomWaitingroom = {
    */
   json_response_enabled?: WaitingroomJsonResponseEnabled | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -110711,7 +110724,6 @@ export type WaitingroomRuleResult = {
    */
   id?: WaitingroomRuleId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -110876,7 +110888,13 @@ export type Web3ApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: Web3Messages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -110914,7 +110932,6 @@ export type Web3ApiResponseSingleId = Web3ApiResponseCommon & {
 }
 
 /**
- * @description
  * Format: `date-time`
  */
 export type Web3Timestamp = string
@@ -110955,7 +110972,6 @@ export type Web3TargetKey = (typeof web3Target)[keyof typeof web3Target]
 
 export type Web3Web3Hostname = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -110978,7 +110994,6 @@ export type Web3Web3Hostname = {
    */
   readonly id?: Web3Identifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -111053,7 +111068,6 @@ export type Web3ContentListEntry = {
    */
   content?: Web3ContentListEntryContent | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -111071,7 +111085,6 @@ export type Web3ContentListEntry = {
    */
   readonly id?: Web3Identifier | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -111238,7 +111251,13 @@ export type WorkersKvApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: WorkersKvMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -112038,7 +112057,6 @@ export type WorkersObservabilityQuery = {
    */
   adhoc: boolean;
   /**
-   * @description
    * Format: `date-time`
    */
   created: string;
@@ -112130,11 +112148,21 @@ export type WorkersObservabilityQuery = {
     } | undefined;
   };
   /**
-   * @description
    * Format: `date-time`
    */
   updated: string;
   updatedBy: string;
+}
+
+export type WorkersObservabilitySpanLink = {
+  /**
+   * @description Span ID of the linked span.
+   */
+  spanId: string;
+  /**
+   * @description Trace ID of the linked span.
+   */
+  traceId: string;
 }
 
 export const workersObservabilityTelemetryEventmetadataSpanStatusEnum = {
@@ -112438,6 +112466,10 @@ export type WorkersObservabilityTelemetryEvent = {
    * @description The dataset this event belongs to (e.g. cloudflare-workers).
    */
   dataset: string;
+  /**
+   * @description Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail.
+   */
+  links?: WorkersObservabilitySpanLink[] | undefined;
   /**
    * @description Raw log payload. May be a string or a structured object depending on how the log was emitted.
    */
@@ -113017,7 +113049,17 @@ export type WorkersApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: WorkersMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -114237,85 +114279,7 @@ export type WorkersBindingKindWorkerLoader = {
 /**
  * @description A binding to allow the Worker to communicate with resources.
  */
-export type WorkersBindingItem = WorkersBindingKindAi & {
-  type: 'ai';
-} | WorkersBindingKindAiSearch & {
-  type: 'ai_search';
-} | WorkersBindingKindAiSearchNamespace & {
-  type: 'ai_search_namespace';
-} | WorkersBindingKindMessaging & {
-  type: 'messaging';
-} | WorkersBindingKindAnalyticsEngine & {
-  type: 'analytics_engine';
-} | WorkersBindingKindArtifacts & {
-  type: 'artifacts';
-} | WorkersBindingKindAssets & {
-  type: 'assets';
-} | WorkersBindingKindBrowser & {
-  type: 'browser';
-} | WorkersBindingKindD1 & {
-  type: 'd1';
-} | WorkersBindingKindDataBlob & {
-  type: 'data_blob';
-} | WorkersBindingKindDispatchNamespace & {
-  type: 'dispatch_namespace';
-} | WorkersBindingKindDurableObjectNamespace & {
-  type: 'durable_object_namespace';
-} | WorkersBindingKindHyperdrive & {
-  type: 'hyperdrive';
-} | WorkersBindingKindInherit & {
-  type: 'inherit';
-} | WorkersBindingKindImages & {
-  type: 'images';
-} | WorkersBindingKindJson & {
-  type: 'json';
-} | WorkersBindingKindKvNamespace & {
-  type: 'kv_namespace';
-} | WorkersBindingKindMedia & {
-  type: 'media';
-} | WorkersBindingKindMtlsCertificate & {
-  type: 'mtls_certificate';
-} | WorkersBindingKindPlainText & {
-  type: 'plain_text';
-} | WorkersBindingKindPipelines & {
-  type: 'pipelines';
-} | WorkersBindingKindK2 & {
-  type: 'k2';
-} | WorkersBindingKindQueue & {
-  type: 'queue';
-} | WorkersBindingKindRatelimit & {
-  type: 'ratelimit';
-} | WorkersBindingKindR2Bucket & {
-  type: 'r2_bucket';
-} | WorkersBindingKindSecretText & {
-  type: 'secret_text';
-} | WorkersBindingKindSendEmail & {
-  type: 'send_email';
-} | WorkersBindingKindService & {
-  type: 'service';
-} | WorkersBindingKindTextBlob & {
-  type: 'text_blob';
-} | WorkersBindingKindVectorize & {
-  type: 'vectorize';
-} | WorkersBindingKindVersionMetadata & {
-  type: 'version_metadata';
-} | WorkersBindingKindSecretsStoreSecret & {
-  type: 'secrets_store_secret';
-} | WorkersBindingKindFlagship & {
-  type: 'flagship';
-} | WorkersBindingKindSecretKey & {
-  type: 'secret_key';
-} | WorkersBindingKindWorkflow & {
-  type: 'workflow';
-} | WorkersBindingKindWasmModule & {
-  type: 'wasm_module';
-} | WorkersBindingKindVpcService & {
-  type: 'vpc_service';
-} | WorkersBindingKindVpcNetwork & {
-  type: 'vpc_network';
-} | WorkersBindingKindWorkerLoader & {
-  type: 'worker_loader';
-}
+export type WorkersBindingItem = WorkersBindingKindAi | WorkersBindingKindAiSearch | WorkersBindingKindAiSearchNamespace | WorkersBindingKindMessaging | WorkersBindingKindAnalyticsEngine | WorkersBindingKindArtifacts | WorkersBindingKindAssets | WorkersBindingKindBrowser | WorkersBindingKindD1 | WorkersBindingKindDataBlob | WorkersBindingKindDispatchNamespace | WorkersBindingKindDurableObjectNamespace | WorkersBindingKindHyperdrive | WorkersBindingKindInherit | WorkersBindingKindImages | WorkersBindingKindJson | WorkersBindingKindKvNamespace | WorkersBindingKindMedia | WorkersBindingKindMtlsCertificate | WorkersBindingKindPlainText | WorkersBindingKindPipelines | WorkersBindingKindK2 | WorkersBindingKindQueue | WorkersBindingKindRatelimit | WorkersBindingKindR2Bucket | WorkersBindingKindSecretText | WorkersBindingKindSendEmail | WorkersBindingKindService | WorkersBindingKindTextBlob | WorkersBindingKindVectorize | WorkersBindingKindVersionMetadata | WorkersBindingKindSecretsStoreSecret | WorkersBindingKindFlagship | WorkersBindingKindSecretKey | WorkersBindingKindWorkflow | WorkersBindingKindWasmModule | WorkersBindingKindVpcService | WorkersBindingKindVpcNetwork | WorkersBindingKindWorkerLoader
 
 /**
  * @description List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
@@ -114630,11 +114594,7 @@ export type WorkersDurableObjectExportVariants = WorkersDurableObjectExport | Wo
  * transfer. The server validates the exact per-(type, state) field
  * combinations; fields not listed for a variant are rejected.
  */
-export type WorkersExportConfig = WorkersWorkerExport & {
-  type: 'worker';
-} | WorkersDurableObjectExportVariants & {
-  type: 'durable-object';
-}
+export type WorkersExportConfig = WorkersWorkerExport | WorkersDurableObjectExportVariants
 
 /**
  * @description Declarative exports for the Worker, keyed by export name. Worker
@@ -116217,7 +116177,6 @@ export type WorkersDeployment = {
     readonly 'workers/triggered_by'?: string | undefined;
   } | undefined;
   /**
-   * @description
    * Format: `email`
    */
   readonly author_email?: string | undefined;
@@ -116226,12 +116185,10 @@ export type WorkersDeployment = {
    */
   code_update_strategy?: (WorkersCodeUpdateStrategy | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_on: string;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id: string;
@@ -117387,11 +117344,7 @@ export type WorkersScriptName2 = string
 /**
  * @description A secret value accessible through a binding.
  */
-export type WorkersSecret = WorkersBindingKindSecretText & {
-  type: 'secret_text';
-} | WorkersBindingKindSecretKey & {
-  type: 'secret_key';
-}
+export type WorkersSecret = WorkersBindingKindSecretText | WorkersBindingKindSecretKey
 
 /**
  * @description JSON Merge Patch (RFC 7396) request body for bulk secret changes.
@@ -117875,7 +117828,17 @@ export type ZarazApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZarazMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -118330,13 +118293,7 @@ export type ZarazZarazConfigBase = {
    * @description Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included.
    */
   variables: {
-    [key: string]: ZarazStringVariable & {
-      type: 'string';
-    } | ZarazSecretVariable & {
-      type: 'secret';
-    } | ZarazWorkerVariable & {
-      type: 'worker';
-    };
+    [key: string]: ZarazStringVariable | ZarazSecretVariable | ZarazWorkerVariable;
   };
   /**
    * @description Zaraz internal version of the config.
@@ -118595,7 +118552,13 @@ export type ZeroTrustGatewayApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZeroTrustGatewayMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -118616,7 +118579,6 @@ export type ZeroTrustGatewayApiResponseSingle = ZeroTrustGatewayApiResponseCommo
 export type ZeroTrustGatewayAppTypeId = number
 
 /**
- * @description
  * Format: `date-time`
  */
 export type ZeroTrustGatewayTimestamp = string
@@ -118637,7 +118599,6 @@ export type ZeroTrustGatewayApplication = {
    */
   application_type_id?: ZeroTrustGatewayAppTypeId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -118655,7 +118616,6 @@ export type ZeroTrustGatewayApplication = {
 
 export type ZeroTrustGatewayApplicationType = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -118684,7 +118644,6 @@ export type ZeroTrustGatewayAppTypes = ZeroTrustGatewayApplication | ZeroTrustGa
 export type ZeroTrustGatewayApprovedApps = number[]
 
 /**
- * @description
  * Format: `date-time`
  */
 export type ZeroTrustGatewayReadOnlyTimestamp = string
@@ -118705,7 +118664,6 @@ export type ZeroTrustGatewayApplicationsReviewStatusResponseContent = {
    */
   approved_apps?: ZeroTrustGatewayApprovedApps | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -118719,7 +118677,6 @@ export type ZeroTrustGatewayApplicationsReviewStatusResponseContent = {
    */
   unapproved_apps?: ZeroTrustGatewayUnapprovedApps | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119000,13 +118957,11 @@ export type ZeroTrustGatewayCertificates = {
    */
   readonly certificate?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   readonly created_at?: ZeroTrustGatewayReadOnlyTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119051,13 +119006,11 @@ export type ZeroTrustGatewayCertificates = {
    */
   readonly type?: ZeroTrustGatewayTypeKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   readonly updated_at?: ZeroTrustGatewayReadOnlyTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119160,7 +119113,6 @@ export type ZeroTrustGatewayCsvOperationStatusEnumKey = (typeof zeroTrustGateway
 
 export type ZeroTrustGatewayCsvOperation = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119191,7 +119143,6 @@ export type ZeroTrustGatewayCsvOperation = {
    */
   status?: ZeroTrustGatewayCsvOperationStatusEnumKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119223,7 +119174,6 @@ export type ZeroTrustGatewayCustomCertificateSettings = {
    */
   id?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly updated_at?: string | undefined;
@@ -119819,13 +119769,11 @@ export type ZeroTrustGatewayGatewayAccount = ZeroTrustGatewayApiResponseSingle &
 export type ZeroTrustGatewayGatewayAccountConfig = ZeroTrustGatewayApiResponseSingle & {
   result?: ZeroTrustGatewayGatewayAccountSettings & {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
     readonly created_at?: ZeroTrustGatewayReadOnlyTimestamp | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -119901,7 +119849,6 @@ export type ZeroTrustGatewayValue = string
  */
 export type ZeroTrustGatewayItems = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -119976,7 +119923,6 @@ export type ZeroTrustGatewayLists = {
    */
   readonly count?: ZeroTrustGatewayCount | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120007,7 +119953,6 @@ export type ZeroTrustGatewayLists = {
    */
   type?: ZeroTrustGatewayType2Key | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120065,7 +120010,6 @@ export type ZeroTrustGatewayLocations = {
    */
   client_default?: ZeroTrustGatewayClientDefault | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120136,7 +120080,6 @@ export type ZeroTrustGatewayLocations = {
    */
   networks?: (ZeroTrustGatewayIpv4Networks | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120183,7 +120126,6 @@ export type ZeroTrustGatewayOperationStatusEnumKey = (typeof zeroTrustGatewayOpe
 
 export type ZeroTrustGatewayOperation = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120217,7 +120159,6 @@ export type ZeroTrustGatewayOperation = {
    */
   status?: ZeroTrustGatewayOperationStatusEnumKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120241,7 +120182,6 @@ export type ZeroTrustGatewayPacfile = {
    */
   contents?: ZeroTrustGatewayContents | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120266,7 +120206,6 @@ export type ZeroTrustGatewayPacfile = {
    */
   slug?: ZeroTrustGatewaySlug | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120414,7 +120353,6 @@ export type ZeroTrustGatewaySubdomain2 = string
 
 export type ZeroTrustGatewayProxyEndpointIdentity = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120439,7 +120377,6 @@ export type ZeroTrustGatewayProxyEndpointIdentity = {
    */
   readonly subdomain?: ZeroTrustGatewaySubdomain2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120461,7 +120398,6 @@ export type ZeroTrustGatewayProxyEndpointIdentityCreate = {
 
 export type ZeroTrustGatewayProxyEndpointIp = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120490,7 +120426,6 @@ export type ZeroTrustGatewayProxyEndpointIp = {
    */
   readonly subdomain?: ZeroTrustGatewaySubdomain2 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -120511,10 +120446,12 @@ export type ZeroTrustGatewayProxyEndpointIpCreate = {
 }
 
 export type ZeroTrustGatewayProxyEndpoints = ZeroTrustGatewayProxyEndpointIp & {
+  /**
+   * @description The proxy endpoint kind
+   * @example ip
+   */
   kind: 'ip';
-} | ZeroTrustGatewayProxyEndpointIdentity & {
-  kind: 'identity';
-}
+} | ZeroTrustGatewayProxyEndpointIdentity
 
 /**
  * @description Provide the Base64-encoded HPKE public key that encrypts SSH session logs. See https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/use-cases/ssh/ssh-infrastructure-access/#enable-ssh-command-logging.
@@ -120562,7 +120499,6 @@ export type ZeroTrustGatewayResponseCollection = ZeroTrustGatewayApiResponseColl
 export type ZeroTrustGatewayResponseCollection10 = ZeroTrustGatewayApiResponseCollection & {
   result?: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -120587,7 +120523,6 @@ export type ZeroTrustGatewayResponseCollection10 = ZeroTrustGatewayApiResponseCo
      */
     slug?: ZeroTrustGatewaySlug | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -121124,7 +121059,6 @@ export type ZeroTrustGatewayRules = {
    */
   action: ZeroTrustGatewayActionKey;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -121212,7 +121146,6 @@ export type ZeroTrustGatewayRules = {
    */
   traffic: ZeroTrustGatewayTraffic;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -121252,7 +121185,6 @@ export type ZeroTrustGatewayUuid5 = string
 
 export type ZeroTrustGatewaySettings = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -121269,7 +121201,6 @@ export type ZeroTrustGatewaySettings = {
    */
   seed_id?: ZeroTrustGatewayUuid5 | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -121311,7 +121242,6 @@ export type ZeroTrustGatewaySingleResponse8 = ZeroTrustGatewayApiResponseSingle 
 export type ZeroTrustGatewaySingleResponseWithListItems = ZeroTrustGatewayApiResponseSingle & {
   result?: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -121342,7 +121272,6 @@ export type ZeroTrustGatewaySingleResponseWithListItems = ZeroTrustGatewayApiRes
      */
     type?: ZeroTrustGatewayType2Key | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -121382,7 +121311,17 @@ export type ZoneActivationApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZoneActivationMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -121432,7 +121371,13 @@ export type ZoneAnalyticsApiApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZoneAnalyticsApiMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -123033,7 +122978,13 @@ export type ZonesApiResponseCommonFailure = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZonesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -123050,7 +123001,17 @@ export type ZonesApiResponseCommonFailure2 = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZonesMessages2;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
   /**
    * @example []
    */
@@ -123067,7 +123028,13 @@ export type ZonesApiResponseCommonFailure3 = {
   /**
    * @example [{"code":7003,"message":"No route for the URI"}]
    */
-  errors: ZonesMessages;
+  errors: {
+    /**
+     * @minimum 1000
+     */
+    code: number;
+    message: string;
+  }[];
   /**
    * @example []
    */
@@ -125429,7 +125396,6 @@ export type EmailSecurityAllowPolicyWritable = {
    */
   comments?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -125494,7 +125460,6 @@ export type EmailSecurityAllowPolicyWritable = {
    */
   readonly last_modified?: EmailSecurityTimestamp | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -125924,7 +125889,6 @@ export type WorkersDeploymentWritable = {
     readonly 'workers/triggered_by'?: string | undefined;
   } | undefined;
   /**
-   * @description
    * Format: `email`
    */
   readonly author_email?: string | undefined;
@@ -125933,12 +125897,10 @@ export type WorkersDeploymentWritable = {
    */
   code_update_strategy?: (WorkersCodeUpdateStrategy | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    */
   readonly created_on?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   readonly id?: string | undefined;
@@ -129469,7 +129431,6 @@ export type RadarGetAiBotsSummaryByUserAgentStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -129482,12 +129443,10 @@ export type RadarGetAiBotsSummaryByUserAgentStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -129784,7 +129743,6 @@ export type RadarGetAiBotsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -129797,12 +129755,10 @@ export type RadarGetAiBotsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -130105,7 +130061,6 @@ export type RadarGetAiBotsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -130118,12 +130073,10 @@ export type RadarGetAiBotsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -130362,7 +130315,6 @@ export type RadarGetAiBotsTimeseriesGroupByUserAgentStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -130375,12 +130327,10 @@ export type RadarGetAiBotsTimeseriesGroupByUserAgentStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -130720,7 +130670,6 @@ export type RadarGetAiBotsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -130733,12 +130682,10 @@ export type RadarGetAiBotsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -130940,7 +130887,6 @@ export type RadarGetAiInferenceSummaryByModelStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -130953,12 +130899,10 @@ export type RadarGetAiInferenceSummaryByModelStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -131162,7 +131106,6 @@ export type RadarGetAiInferenceSummaryByTaskStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -131175,12 +131118,10 @@ export type RadarGetAiInferenceSummaryByTaskStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -131413,7 +131354,6 @@ export type RadarGetAiInferenceSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -131426,12 +131366,10 @@ export type RadarGetAiInferenceSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -131660,7 +131598,6 @@ export type RadarGetAiInferenceTimeseriesGroupByModelStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -131673,12 +131610,10 @@ export type RadarGetAiInferenceTimeseriesGroupByModelStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -131911,7 +131846,6 @@ export type RadarGetAiInferenceTimeseriesGroupByTaskStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -131924,12 +131858,10 @@ export type RadarGetAiInferenceTimeseriesGroupByTaskStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -132204,7 +132136,6 @@ export type RadarGetAiInferenceTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -132217,12 +132148,10 @@ export type RadarGetAiInferenceTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -132419,7 +132348,6 @@ export type RadarGetAiMarkdownForAgentsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -132432,12 +132360,10 @@ export type RadarGetAiMarkdownForAgentsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -132666,7 +132592,6 @@ export type RadarGetAiMarkdownForAgentsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -132679,12 +132604,10 @@ export type RadarGetAiMarkdownForAgentsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -133525,7 +133448,6 @@ export type RadarGetAnnotationsOutagesStatus200 = {
        */
       description: string | null;
       /**
-       * @description
        * Format: `date-time`
        */
       endDate: string | null;
@@ -133598,7 +133520,6 @@ export type RadarGetAnnotationsOutagesStatus200 = {
        */
       scope: string | null;
       /**
-       * @description
        * Format: `date-time`
        */
       startDate: string;
@@ -133790,7 +133711,6 @@ export type RadarGetAnnotationByIdStatus200 = {
        */
       description: string | null;
       /**
-       * @description
        * Format: `date-time`
        */
       endDate: string | null;
@@ -133863,7 +133783,6 @@ export type RadarGetAnnotationByIdStatus200 = {
        */
       scope: string | null;
       /**
-       * @description
        * Format: `date-time`
        */
       startDate: string;
@@ -134152,7 +134071,6 @@ export type RadarGetDnsAs112TimeseriesByDnssecStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -134165,12 +134083,10 @@ export type RadarGetDnsAs112TimeseriesByDnssecStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -134525,7 +134441,6 @@ export type RadarGetDnsAs112TimeseriesByEdnsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -134538,12 +134453,10 @@ export type RadarGetDnsAs112TimeseriesByEdnsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -134898,7 +134811,6 @@ export type RadarGetDnsAs112TimeseriesByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -134911,12 +134823,10 @@ export type RadarGetDnsAs112TimeseriesByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -135258,7 +135168,6 @@ export type RadarGetDnsAs112TimeseriesByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -135271,12 +135180,10 @@ export type RadarGetDnsAs112TimeseriesByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -135551,7 +135458,6 @@ export type RadarGetDnsAs112TimeseriesByQueryTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -135564,12 +135470,10 @@ export type RadarGetDnsAs112TimeseriesByQueryTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -135893,7 +135797,6 @@ export type RadarGetDnsAs112TimeseriesByResponseCodesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -135906,12 +135809,10 @@ export type RadarGetDnsAs112TimeseriesByResponseCodesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -136281,7 +136182,6 @@ export type RadarGetDnsAs112SummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -136294,12 +136194,10 @@ export type RadarGetDnsAs112SummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -136671,7 +136569,6 @@ export type RadarGetDnsAs112TimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -136684,12 +136581,10 @@ export type RadarGetDnsAs112TimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -137056,7 +136951,6 @@ export type RadarGetDnsAs112TimeseriesGroupByDnssecStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -137069,12 +136963,10 @@ export type RadarGetDnsAs112TimeseriesGroupByDnssecStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -137447,7 +137339,6 @@ export type RadarGetDnsAs112TimeseriesGroupByEdnsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -137460,12 +137351,10 @@ export type RadarGetDnsAs112TimeseriesGroupByEdnsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -137838,7 +137727,6 @@ export type RadarGetDnsAs112TimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -137851,12 +137739,10 @@ export type RadarGetDnsAs112TimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -138216,7 +138102,6 @@ export type RadarGetDnsAs112TimeseriesGroupByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -138229,12 +138114,10 @@ export type RadarGetDnsAs112TimeseriesGroupByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -138517,7 +138400,6 @@ export type RadarGetDnsAs112TimeseriesGroupByQueryTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -138530,12 +138412,10 @@ export type RadarGetDnsAs112TimeseriesGroupByQueryTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -138888,7 +138768,6 @@ export type RadarGetDnsAs112TimeseriesGroupByResponseCodesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -138901,12 +138780,10 @@ export type RadarGetDnsAs112TimeseriesGroupByResponseCodesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -139305,7 +139182,6 @@ export type RadarGetDnsAs112TimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -139318,12 +139194,10 @@ export type RadarGetDnsAs112TimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -139536,7 +139410,6 @@ export type RadarGetDnsAs112TopLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -139549,12 +139422,10 @@ export type RadarGetDnsAs112TopLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -139787,7 +139658,6 @@ export type RadarGetDnsAs112TopLocationsByDnssecStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -139800,12 +139670,10 @@ export type RadarGetDnsAs112TopLocationsByDnssecStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -140038,7 +139906,6 @@ export type RadarGetDnsAs112TopLocationsByEdnsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -140051,12 +139918,10 @@ export type RadarGetDnsAs112TopLocationsByEdnsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -140305,7 +140170,6 @@ export type RadarGetAttacksLayer3SummaryByBitrateStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -140318,12 +140182,10 @@ export type RadarGetAttacksLayer3SummaryByBitrateStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -140595,7 +140457,6 @@ export type RadarGetAttacksLayer3SummaryByDurationStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -140608,12 +140469,10 @@ export type RadarGetAttacksLayer3SummaryByDurationStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -140896,7 +140755,6 @@ export type RadarGetAttacksLayer3SummaryByIndustryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -140909,12 +140767,10 @@ export type RadarGetAttacksLayer3SummaryByIndustryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -141148,7 +141004,6 @@ export type RadarGetAttacksLayer3SummaryByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -141161,12 +141016,10 @@ export type RadarGetAttacksLayer3SummaryByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -141407,7 +141260,6 @@ export type RadarGetAttacksLayer3SummaryByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -141420,12 +141272,10 @@ export type RadarGetAttacksLayer3SummaryByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -141696,7 +141546,6 @@ export type RadarGetAttacksLayer3SummaryByVectorStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -141709,12 +141558,10 @@ export type RadarGetAttacksLayer3SummaryByVectorStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -141965,7 +141812,6 @@ export type RadarGetAttacksLayer3SummaryByVerticalStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -141978,12 +141824,10 @@ export type RadarGetAttacksLayer3SummaryByVerticalStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -142253,7 +142097,6 @@ export type RadarGetAttacksLayer3SummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -142266,12 +142109,10 @@ export type RadarGetAttacksLayer3SummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -142571,7 +142412,6 @@ export type RadarGetAttacksLayer3TimeseriesByBytesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -142584,12 +142424,10 @@ export type RadarGetAttacksLayer3TimeseriesByBytesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -142868,7 +142706,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByBitrateStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -142881,12 +142718,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByBitrateStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -143175,7 +143010,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByDurationStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -143188,12 +143022,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByDurationStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -143488,7 +143320,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIndustryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -143501,12 +143332,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIndustryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -143782,7 +143611,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -143795,12 +143623,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -144073,7 +143899,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -144086,12 +143911,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -144384,7 +144207,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVectorStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -144397,12 +144219,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVectorStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -144695,7 +144515,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVerticalStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -144708,12 +144527,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVerticalStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -145025,7 +144842,6 @@ export type RadarGetAttacksLayer3TimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -145038,12 +144854,10 @@ export type RadarGetAttacksLayer3TimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -145325,7 +145139,6 @@ export type RadarGetAttacksLayer3TopAttacksStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -145338,12 +145151,10 @@ export type RadarGetAttacksLayer3TopAttacksStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -145584,7 +145395,6 @@ export type RadarGetAttacksLayer3TopIndustriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -145597,12 +145407,10 @@ export type RadarGetAttacksLayer3TopIndustriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -145842,7 +145650,6 @@ export type RadarGetAttacksLayer3TopOriginLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -145855,12 +145662,10 @@ export type RadarGetAttacksLayer3TopOriginLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -146105,7 +145910,6 @@ export type RadarGetAttacksLayer3TopTargetLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -146118,12 +145922,10 @@ export type RadarGetAttacksLayer3TopTargetLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -146368,7 +146170,6 @@ export type RadarGetAttacksLayer3TopVerticalsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -146381,12 +146182,10 @@ export type RadarGetAttacksLayer3TopVerticalsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -146646,7 +146445,6 @@ export type RadarGetAttacksLayer7SummaryByHttpMethodStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -146659,12 +146457,10 @@ export type RadarGetAttacksLayer7SummaryByHttpMethodStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -146962,7 +146758,6 @@ export type RadarGetAttacksLayer7SummaryByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -146975,12 +146770,10 @@ export type RadarGetAttacksLayer7SummaryByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -147298,7 +147091,6 @@ export type RadarGetAttacksLayer7SummaryByIndustryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -147311,12 +147103,10 @@ export type RadarGetAttacksLayer7SummaryByIndustryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -147615,7 +147405,6 @@ export type RadarGetAttacksLayer7SummaryByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -147628,12 +147417,10 @@ export type RadarGetAttacksLayer7SummaryByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -147950,7 +147737,6 @@ export type RadarGetAttacksLayer7SummaryByManagedRulesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -147963,12 +147749,10 @@ export type RadarGetAttacksLayer7SummaryByManagedRulesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -148268,7 +148052,6 @@ export type RadarGetAttacksLayer7SummaryByMitigationProductStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -148281,12 +148064,10 @@ export type RadarGetAttacksLayer7SummaryByMitigationProductStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -148602,7 +148383,6 @@ export type RadarGetAttacksLayer7SummaryByVerticalStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -148615,12 +148395,10 @@ export type RadarGetAttacksLayer7SummaryByVerticalStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -148970,7 +148748,6 @@ export type RadarGetAttacksLayer7SummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -148983,12 +148760,10 @@ export type RadarGetAttacksLayer7SummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -149350,7 +149125,6 @@ export type RadarGetAttacksLayer7TimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -149363,12 +149137,10 @@ export type RadarGetAttacksLayer7TimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -149664,7 +149436,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpMethodStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -149677,12 +149448,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpMethodStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -150022,7 +149791,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -150035,12 +149803,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -150400,7 +150166,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIndustryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -150413,12 +150178,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIndustryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -150759,7 +150522,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -150772,12 +150534,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -151136,7 +150896,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByManagedRulesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -151149,12 +150908,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByManagedRulesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -151496,7 +151253,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByMitigationProductStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -151509,12 +151265,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByMitigationProductStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -151872,7 +151626,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupByVerticalStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -151885,12 +151638,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupByVerticalStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -152282,7 +152033,6 @@ export type RadarGetAttacksLayer7TimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -152295,12 +152045,10 @@ export type RadarGetAttacksLayer7TimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -152624,7 +152372,6 @@ export type RadarGetAttacksLayer7TopOriginAsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -152637,12 +152384,10 @@ export type RadarGetAttacksLayer7TopOriginAsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -152915,7 +152660,6 @@ export type RadarGetAttacksLayer7TopAttacksStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -152928,12 +152672,10 @@ export type RadarGetAttacksLayer7TopAttacksStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -153259,7 +153001,6 @@ export type RadarGetAttacksLayer7TopIndustriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -153272,12 +153013,10 @@ export type RadarGetAttacksLayer7TopIndustriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -153603,7 +153342,6 @@ export type RadarGetAttacksLayer7TopOriginLocationStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -153616,12 +153354,10 @@ export type RadarGetAttacksLayer7TopOriginLocationStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -153852,7 +153588,6 @@ export type RadarGetAttacksLayer7TopTargetLocationStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -153865,12 +153600,10 @@ export type RadarGetAttacksLayer7TopTargetLocationStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -154192,7 +153925,6 @@ export type RadarGetAttacksLayer7TopVerticalsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -154205,12 +153937,10 @@ export type RadarGetAttacksLayer7TopVerticalsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -154626,7 +154356,6 @@ export type RadarGetBgpIpsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -154639,12 +154368,10 @@ export type RadarGetBgpIpsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -154810,7 +154537,6 @@ export type RadarGetBgpIpsTopAsesQuery = {
 export type RadarGetBgpIpsTopAsesStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2026-04-18T16:00:00Z
      */
@@ -156456,7 +156182,6 @@ export type RadarGetBgpTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -156469,12 +156194,10 @@ export type RadarGetBgpTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -156502,7 +156225,6 @@ export type RadarGetBgpTimeseriesStatus200 = {
         startTime: string;
       }[];
       /**
-       * @description
        * Format: `date-time`
        */
       lastUpdated: string;
@@ -157204,7 +156926,6 @@ export type RadarGetCrawlersSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -157217,12 +156938,10 @@ export type RadarGetCrawlersSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -157528,7 +157247,6 @@ export type RadarGetCrawlersTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -157541,12 +157259,10 @@ export type RadarGetCrawlersTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -157830,7 +157546,6 @@ export type RadarGetBotsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -157843,12 +157558,10 @@ export type RadarGetBotsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -158138,7 +157851,6 @@ export type RadarGetBotsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -158151,12 +157863,10 @@ export type RadarGetBotsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -158462,7 +158172,6 @@ export type RadarGetBotsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -158475,12 +158184,10 @@ export type RadarGetBotsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -159115,7 +158822,6 @@ export type RadarGetCtSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -159128,12 +158834,10 @@ export type RadarGetCtSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -159519,7 +159223,6 @@ export type RadarGetCtTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -159532,12 +159235,10 @@ export type RadarGetCtTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -159937,7 +159638,6 @@ export type RadarGetCtTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -159950,12 +159650,10 @@ export type RadarGetCtTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -160526,7 +160224,6 @@ export type RadarGetCvesSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -160539,12 +160236,10 @@ export type RadarGetCvesSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -160818,7 +160513,6 @@ export type RadarGetCvesTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -160831,12 +160525,10 @@ export type RadarGetCvesTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -161133,7 +160825,6 @@ export type RadarGetCvesTimeseriesGroupsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -161146,12 +160837,10 @@ export type RadarGetCvesTimeseriesGroupsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -161715,7 +161404,6 @@ export type RadarGetDnsSummaryByCacheHitStatusStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -161728,12 +161416,10 @@ export type RadarGetDnsSummaryByCacheHitStatusStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -162103,7 +161789,6 @@ export type RadarGetDnsSummaryByDnssecStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -162116,12 +161801,10 @@ export type RadarGetDnsSummaryByDnssecStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -162503,7 +162186,6 @@ export type RadarGetDnsSummaryByDnssecAwarenessStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -162516,12 +162198,10 @@ export type RadarGetDnsSummaryByDnssecAwarenessStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -162891,7 +162571,6 @@ export type RadarGetDnsSummaryByDnssecE2EVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -162904,12 +162583,10 @@ export type RadarGetDnsSummaryByDnssecE2EVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -163279,7 +162956,6 @@ export type RadarGetDnsSummaryByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -163292,12 +162968,10 @@ export type RadarGetDnsSummaryByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -163667,7 +163341,6 @@ export type RadarGetDnsSummaryByMatchingAnswerStatusStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -163680,12 +163353,10 @@ export type RadarGetDnsSummaryByMatchingAnswerStatusStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -164042,7 +163713,6 @@ export type RadarGetDnsSummaryByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -164055,12 +163725,10 @@ export type RadarGetDnsSummaryByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -164350,7 +164018,6 @@ export type RadarGetDnsSummaryByQueryTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -164363,12 +164030,10 @@ export type RadarGetDnsSummaryByQueryTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -164707,7 +164372,6 @@ export type RadarGetDnsSummaryByResponseCodeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -164720,12 +164384,10 @@ export type RadarGetDnsSummaryByResponseCodeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -165087,7 +164749,6 @@ export type RadarGetDnsSummaryByResponseTtlStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -165100,12 +164761,10 @@ export type RadarGetDnsSummaryByResponseTtlStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -165615,7 +165274,6 @@ export type RadarGetDnsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -165628,12 +165286,10 @@ export type RadarGetDnsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -166098,7 +165754,6 @@ export type RadarGetDnsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -166111,12 +165766,10 @@ export type RadarGetDnsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -166498,7 +166151,6 @@ export type RadarGetDnsTimeseriesGroupByCacheHitStatusStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -166511,12 +166163,10 @@ export type RadarGetDnsTimeseriesGroupByCacheHitStatusStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -166904,7 +166554,6 @@ export type RadarGetDnsTimeseriesGroupByDnssecStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -166917,12 +166566,10 @@ export type RadarGetDnsTimeseriesGroupByDnssecStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -167312,7 +166959,6 @@ export type RadarGetDnsTimeseriesGroupByDnssecAwarenessStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -167325,12 +166971,10 @@ export type RadarGetDnsTimeseriesGroupByDnssecAwarenessStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -167718,7 +167362,6 @@ export type RadarGetDnsTimeseriesGroupByDnssecE2EVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -167731,12 +167374,10 @@ export type RadarGetDnsTimeseriesGroupByDnssecE2EVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -168124,7 +167765,6 @@ export type RadarGetDnsTimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -168137,12 +167777,10 @@ export type RadarGetDnsTimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -168530,7 +168168,6 @@ export type RadarGetDnsTimeseriesGroupByMatchingAnswerStatusStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -168543,12 +168180,10 @@ export type RadarGetDnsTimeseriesGroupByMatchingAnswerStatusStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -168923,7 +168558,6 @@ export type RadarGetDnsTimeseriesGroupByProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -168936,12 +168570,10 @@ export type RadarGetDnsTimeseriesGroupByProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -169239,7 +168871,6 @@ export type RadarGetDnsTimeseriesGroupByQueryTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -169252,12 +168883,10 @@ export type RadarGetDnsTimeseriesGroupByQueryTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -169625,7 +169254,6 @@ export type RadarGetDnsTimeseriesGroupByResponseCodeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -169638,12 +169266,10 @@ export type RadarGetDnsTimeseriesGroupByResponseCodeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -170034,7 +169660,6 @@ export type RadarGetDnsTimeseriesGroupByResponseTtlStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -170047,12 +169672,10 @@ export type RadarGetDnsTimeseriesGroupByResponseTtlStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -170569,7 +170192,6 @@ export type RadarGetDnsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -170582,12 +170204,10 @@ export type RadarGetDnsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -171031,7 +170651,6 @@ export type RadarGetDnsTopAsesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -171044,12 +170663,10 @@ export type RadarGetDnsTopAsesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -171503,7 +171120,6 @@ export type RadarGetDnsTopLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -171516,12 +171132,10 @@ export type RadarGetDnsTopLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -171786,7 +171400,6 @@ export type RadarGetEmailRoutingSummaryByArcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -171799,12 +171412,10 @@ export type RadarGetEmailRoutingSummaryByArcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -172080,7 +171691,6 @@ export type RadarGetEmailRoutingSummaryByDkimStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -172093,12 +171703,10 @@ export type RadarGetEmailRoutingSummaryByDkimStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -172374,7 +171982,6 @@ export type RadarGetEmailRoutingSummaryByDmarcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -172387,12 +171994,10 @@ export type RadarGetEmailRoutingSummaryByDmarcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -172669,7 +172274,6 @@ export type RadarGetEmailRoutingSummaryByEncryptedStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -172682,12 +172286,10 @@ export type RadarGetEmailRoutingSummaryByEncryptedStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -172958,7 +172560,6 @@ export type RadarGetEmailRoutingSummaryByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -172971,12 +172572,10 @@ export type RadarGetEmailRoutingSummaryByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -173246,7 +172845,6 @@ export type RadarGetEmailRoutingSummaryBySpfStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -173259,12 +172857,10 @@ export type RadarGetEmailRoutingSummaryBySpfStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -173576,7 +173172,6 @@ export type RadarGetEmailRoutingSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -173589,12 +173184,10 @@ export type RadarGetEmailRoutingSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -173881,7 +173474,6 @@ export type RadarGetEmailRoutingTimeseriesGroupByArcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -173894,12 +173486,10 @@ export type RadarGetEmailRoutingTimeseriesGroupByArcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -174188,7 +173778,6 @@ export type RadarGetEmailRoutingTimeseriesGroupByDkimStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -174201,12 +173790,10 @@ export type RadarGetEmailRoutingTimeseriesGroupByDkimStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -174495,7 +174082,6 @@ export type RadarGetEmailRoutingTimeseriesGroupByDmarcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -174508,12 +174094,10 @@ export type RadarGetEmailRoutingTimeseriesGroupByDmarcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -174803,7 +174387,6 @@ export type RadarGetEmailRoutingTimeseriesGroupByEncryptedStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -174816,12 +174399,10 @@ export type RadarGetEmailRoutingTimeseriesGroupByEncryptedStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -175110,7 +174691,6 @@ export type RadarGetEmailRoutingTimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -175123,12 +174703,10 @@ export type RadarGetEmailRoutingTimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -175416,7 +174994,6 @@ export type RadarGetEmailRoutingTimeseriesGroupBySpfStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -175429,12 +175006,10 @@ export type RadarGetEmailRoutingTimeseriesGroupBySpfStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -175759,7 +175334,6 @@ export type RadarGetEmailRoutingTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -175772,12 +175346,10 @@ export type RadarGetEmailRoutingTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -176027,7 +175599,6 @@ export type RadarGetEmailSecuritySummaryByArcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -176040,12 +175611,10 @@ export type RadarGetEmailSecuritySummaryByArcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -176311,7 +175880,6 @@ export type RadarGetEmailSecuritySummaryByDkimStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -176324,12 +175892,10 @@ export type RadarGetEmailSecuritySummaryByDkimStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -176595,7 +176161,6 @@ export type RadarGetEmailSecuritySummaryByDmarcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -176608,12 +176173,10 @@ export type RadarGetEmailSecuritySummaryByDmarcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -176892,7 +176455,6 @@ export type RadarGetEmailSecuritySummaryByMaliciousStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -176905,12 +176467,10 @@ export type RadarGetEmailSecuritySummaryByMaliciousStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -177183,7 +176743,6 @@ export type RadarGetEmailSecuritySummaryBySpamStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -177196,12 +176755,10 @@ export type RadarGetEmailSecuritySummaryBySpamStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -177461,7 +177018,6 @@ export type RadarGetEmailSecuritySummaryBySpfStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -177474,12 +177030,10 @@ export type RadarGetEmailSecuritySummaryBySpfStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -177758,7 +177312,6 @@ export type RadarGetEmailSecuritySummaryBySpoofStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -177771,12 +177324,10 @@ export type RadarGetEmailSecuritySummaryBySpoofStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -178049,7 +177600,6 @@ export type RadarGetEmailSecuritySummaryByThreatCategoryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -178062,12 +177612,10 @@ export type RadarGetEmailSecuritySummaryByThreatCategoryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -178338,7 +177886,6 @@ export type RadarGetEmailSecuritySummaryByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -178351,12 +177898,10 @@ export type RadarGetEmailSecuritySummaryByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -178667,7 +178212,6 @@ export type RadarGetEmailSecuritySummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -178680,12 +178224,10 @@ export type RadarGetEmailSecuritySummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -178962,7 +178504,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByArcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -178975,12 +178516,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByArcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -179259,7 +178798,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByDkimStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -179272,12 +178810,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByDkimStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -179556,7 +179092,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByDmarcStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -179569,12 +179104,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByDmarcStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -179866,7 +179399,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByMaliciousStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -179879,12 +179411,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByMaliciousStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -180175,7 +179705,6 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpamStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -180188,12 +179717,10 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpamStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -180471,7 +179998,6 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpfStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -180484,12 +180010,10 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpfStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -180781,7 +180305,6 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpoofStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -180794,12 +180317,10 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpoofStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -181090,7 +180611,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByThreatCategoryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -181103,12 +180623,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByThreatCategoryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -181387,7 +180905,6 @@ export type RadarGetEmailSecurityTimeseriesGroupByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -181400,12 +180917,10 @@ export type RadarGetEmailSecurityTimeseriesGroupByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -181724,7 +181239,6 @@ export type RadarGetEmailSecurityTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -181737,12 +181251,10 @@ export type RadarGetEmailSecurityTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -182023,7 +181535,6 @@ export type RadarGetEmailSecurityTopTldsByMessagesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -182036,12 +181547,10 @@ export type RadarGetEmailSecurityTopTldsByMessagesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -182338,7 +181847,6 @@ export type RadarGetEmailSecurityTopTldsByMaliciousStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -182351,12 +181859,10 @@ export type RadarGetEmailSecurityTopTldsByMaliciousStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -182653,7 +182159,6 @@ export type RadarGetEmailSecurityTopTldsBySpamStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -182666,12 +182171,10 @@ export type RadarGetEmailSecurityTopTldsBySpamStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -182968,7 +182471,6 @@ export type RadarGetEmailSecurityTopTldsBySpoofStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -182981,12 +182483,10 @@ export type RadarGetEmailSecurityTopTldsBySpoofStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -184577,7 +184077,6 @@ export type RadarGetHttpSummaryByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -184590,12 +184089,10 @@ export type RadarGetHttpSummaryByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -184917,7 +184414,6 @@ export type RadarGetHttpSummaryByDeviceTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -184930,12 +184426,10 @@ export type RadarGetHttpSummaryByDeviceTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -185264,7 +184758,6 @@ export type RadarGetHttpSummaryByHttpProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -185277,12 +184770,10 @@ export type RadarGetHttpSummaryByHttpProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -185604,7 +185095,6 @@ export type RadarGetHttpSummaryByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -185617,12 +185107,10 @@ export type RadarGetHttpSummaryByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -185951,7 +185439,6 @@ export type RadarGetHttpSummaryByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -185964,12 +185451,10 @@ export type RadarGetHttpSummaryByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -186287,7 +185772,6 @@ export type RadarGetHttpSummaryByOperatingSystemStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -186300,12 +185784,10 @@ export type RadarGetHttpSummaryByOperatingSystemStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -186640,7 +186122,6 @@ export type RadarGetHttpSummaryByPostQuantumStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -186653,12 +186134,10 @@ export type RadarGetHttpSummaryByPostQuantumStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -186978,7 +186457,6 @@ export type RadarGetHttpSummaryByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -186991,12 +186469,10 @@ export type RadarGetHttpSummaryByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -187419,7 +186895,6 @@ export type RadarGetHttpSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -187432,12 +186907,10 @@ export type RadarGetHttpSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -187852,7 +187325,6 @@ export type RadarGetHttpTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -187865,12 +187337,10 @@ export type RadarGetHttpTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -188205,7 +187675,6 @@ export type RadarGetHttpTimeseriesGroupByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -188218,12 +187687,10 @@ export type RadarGetHttpTimeseriesGroupByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -188582,7 +188049,6 @@ export type RadarGetHttpTimeseriesGroupByBrowsersStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -188595,12 +188061,10 @@ export type RadarGetHttpTimeseriesGroupByBrowsersStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -188947,7 +188411,6 @@ export type RadarGetHttpTimeseriesGroupByBrowserFamiliesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -188960,12 +188423,10 @@ export type RadarGetHttpTimeseriesGroupByBrowserFamiliesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -189308,7 +188769,6 @@ export type RadarGetHttpTimeseriesGroupByDeviceTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -189321,12 +188781,10 @@ export type RadarGetHttpTimeseriesGroupByDeviceTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -189669,7 +189127,6 @@ export type RadarGetHttpTimeseriesGroupByHttpProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -189682,12 +189139,10 @@ export type RadarGetHttpTimeseriesGroupByHttpProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -190028,7 +189483,6 @@ export type RadarGetHttpTimeseriesGroupByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -190041,12 +189495,10 @@ export type RadarGetHttpTimeseriesGroupByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -190389,7 +189841,6 @@ export type RadarGetHttpTimeseriesGroupByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -190402,12 +189853,10 @@ export type RadarGetHttpTimeseriesGroupByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -190744,7 +190193,6 @@ export type RadarGetHttpTimeseriesGroupByOperatingSystemStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -190757,12 +190205,10 @@ export type RadarGetHttpTimeseriesGroupByOperatingSystemStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -191118,7 +190564,6 @@ export type RadarGetHttpTimeseriesGroupByPostQuantumStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -191131,12 +190576,10 @@ export type RadarGetHttpTimeseriesGroupByPostQuantumStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -191475,7 +190918,6 @@ export type RadarGetHttpTimeseriesGroupByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -191488,12 +190930,10 @@ export type RadarGetHttpTimeseriesGroupByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -191933,7 +191373,6 @@ export type RadarGetHttpTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -191946,12 +191385,10 @@ export type RadarGetHttpTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -192296,7 +191733,6 @@ export type RadarGetHttpTopAsesByHttpRequestsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -192309,12 +191745,10 @@ export type RadarGetHttpTopAsesByHttpRequestsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -192666,7 +192100,6 @@ export type RadarGetHttpTopAsesByOperatingSystemStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -192679,12 +192112,10 @@ export type RadarGetHttpTopAsesByOperatingSystemStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -193020,7 +192451,6 @@ export type RadarGetHttpTopBrowsersStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -193033,12 +192463,10 @@ export type RadarGetHttpTopBrowsersStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -193354,7 +192782,6 @@ export type RadarGetHttpTopBrowserFamiliesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -193367,12 +192794,10 @@ export type RadarGetHttpTopBrowserFamiliesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -193716,7 +193141,6 @@ export type RadarGetHttpTopLocationsByHttpRequestsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -193729,12 +193153,10 @@ export type RadarGetHttpTopLocationsByHttpRequestsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -194086,7 +193508,6 @@ export type RadarGetHttpTopLocationsByOperatingSystemStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -194099,12 +193520,10 @@ export type RadarGetHttpTopLocationsByOperatingSystemStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -194318,7 +193737,6 @@ export type RadarGetLeakedCredentialChecksSummaryByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -194331,12 +193749,10 @@ export type RadarGetLeakedCredentialChecksSummaryByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -194555,7 +193971,6 @@ export type RadarGetLeakedCredentialChecksSummaryByCompromisedStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -194568,12 +193983,10 @@ export type RadarGetLeakedCredentialChecksSummaryByCompromisedStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -194838,7 +194251,6 @@ export type RadarGetLeakedCredentialChecksSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -194851,12 +194263,10 @@ export type RadarGetLeakedCredentialChecksSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -195092,7 +194502,6 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -195105,12 +194514,10 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -195348,7 +194755,6 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByCompromisedStatus200 
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -195361,12 +194767,10 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByCompromisedStatus200 
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -195677,7 +195081,6 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -195690,12 +195093,10 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -195912,7 +195313,6 @@ export type RadarGetNetflowsSummaryDeprecatedStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -195925,12 +195325,10 @@ export type RadarGetNetflowsSummaryDeprecatedStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -196205,7 +195603,6 @@ export type RadarGetNetflowsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -196218,12 +195615,10 @@ export type RadarGetNetflowsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -196505,7 +195900,6 @@ export type RadarGetNetflowsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -196518,12 +195912,10 @@ export type RadarGetNetflowsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -196827,7 +196219,6 @@ export type RadarGetNetflowsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -196840,12 +196231,10 @@ export type RadarGetNetflowsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -197082,7 +196471,6 @@ export type RadarGetNetflowsTopAsesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -197095,12 +196483,10 @@ export type RadarGetNetflowsTopAsesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -197342,7 +196728,6 @@ export type RadarGetNetflowsTopLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -197355,12 +196740,10 @@ export type RadarGetNetflowsTopLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -197696,7 +197079,6 @@ export type RadarGetOriginsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -197709,12 +197091,10 @@ export type RadarGetOriginsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -197973,7 +197353,6 @@ export type RadarGetOriginsTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -197986,12 +197365,10 @@ export type RadarGetOriginsTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -198279,7 +197656,6 @@ export type RadarGetOriginsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -198292,12 +197668,10 @@ export type RadarGetOriginsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -198580,7 +197954,6 @@ export type RadarGetOriginPostQuantumSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -198593,12 +197966,10 @@ export type RadarGetOriginPostQuantumSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -198815,7 +198186,6 @@ export type RadarGetOriginPostQuantumTimeseriesGroupsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -198828,12 +198198,10 @@ export type RadarGetOriginPostQuantumTimeseriesGroupsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -199134,7 +198502,6 @@ export type RadarGetQualityIndexSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -199147,12 +198514,10 @@ export type RadarGetQualityIndexSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -199422,7 +198787,6 @@ export type RadarGetQualityIndexTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -199435,12 +198799,10 @@ export type RadarGetQualityIndexTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -199669,7 +199031,6 @@ export type RadarGetQualitySpeedHistogramStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -199682,12 +199043,10 @@ export type RadarGetQualitySpeedHistogramStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -199883,7 +199242,6 @@ export type RadarGetQualitySpeedSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -199896,12 +199254,10 @@ export type RadarGetQualitySpeedSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -200166,7 +199522,6 @@ export type RadarGetQualitySpeedTopAsesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -200179,12 +199534,10 @@ export type RadarGetQualitySpeedTopAsesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -200455,7 +199808,6 @@ export type RadarGetQualitySpeedTopLocationsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -200468,12 +199820,10 @@ export type RadarGetQualitySpeedTopLocationsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -200961,7 +200311,6 @@ export type RadarGetRankingInternetServicesTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -200974,12 +200323,10 @@ export type RadarGetRankingInternetServicesTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -201173,7 +200520,6 @@ export type RadarGetRankingTopInternetServicesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -201186,12 +200532,10 @@ export type RadarGetRankingTopInternetServicesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -201230,7 +200574,6 @@ export type RadarGetRankingTopInternetServicesStatus200 = {
       normalization: RadarGetRankingTopInternetServicesStatus200ResultMetaNormalizationEnumKey;
       top_0: {
         /**
-         * @description
          * Format: `date`
          */
         date: string;
@@ -201451,7 +200794,6 @@ export type RadarGetRankingDomainTimeseriesStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -201464,12 +200806,10 @@ export type RadarGetRankingDomainTimeseriesStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -201682,7 +201022,6 @@ export type RadarGetRankingTopDomainsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -201695,12 +201034,10 @@ export type RadarGetRankingTopDomainsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -201739,7 +201076,6 @@ export type RadarGetRankingTopDomainsStatus200 = {
       normalization: RadarGetRankingTopDomainsStatus200ResultMetaNormalizationEnumKey;
       top_0: {
         /**
-         * @description
          * Format: `date`
          */
         date: string;
@@ -201928,7 +201264,6 @@ export type RadarGetRobotsTxtTopDomainCategoriesByFilesParsedStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -201941,12 +201276,10 @@ export type RadarGetRobotsTxtTopDomainCategoriesByFilesParsedStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -202160,7 +201493,6 @@ export type RadarGetRobotsTxtTopUserAgentsByDirectiveStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -202173,12 +201505,10 @@ export type RadarGetRobotsTxtTopUserAgentsByDirectiveStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -202594,7 +201924,6 @@ export type RadarGetTcpResetsTimeoutsSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -202607,12 +201936,10 @@ export type RadarGetTcpResetsTimeoutsSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -202872,7 +202199,6 @@ export type RadarGetTcpResetsTimeoutsTimeseriesGroupStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -202885,12 +202211,10 @@ export type RadarGetTcpResetsTimeoutsTimeseriesGroupStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -203237,7 +202561,6 @@ export type RadarGetTldsPerformanceSummaryStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -203250,12 +202573,10 @@ export type RadarGetTldsPerformanceSummaryStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -203522,7 +202843,6 @@ export type RadarGetTldsPerformanceTimeseriesGroupsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -203535,12 +202855,10 @@ export type RadarGetTldsPerformanceTimeseriesGroupsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -203854,7 +203172,6 @@ export type RadarGetTrafficAnomaliesStatus200 = {
         name: string | null;
       } | null;
       /**
-       * @description
        * Format: `date-time`
        */
       endDate: string | null;
@@ -203884,7 +203201,6 @@ export type RadarGetTrafficAnomaliesStatus200 = {
        */
       outageId: string | null;
       /**
-       * @description
        * Format: `date-time`
        * @example 2023-08-02T23:15:00Z
        */
@@ -204089,7 +203405,6 @@ export type RadarGetTrafficAnomalyByUuidStatus200 = {
         name: string | null;
       } | null;
       /**
-       * @description
        * Format: `date-time`
        */
       endDate: string | null;
@@ -204119,7 +203434,6 @@ export type RadarGetTrafficAnomalyByUuidStatus200 = {
        */
       outageId: string | null;
       /**
-       * @description
        * Format: `date-time`
        * @example 2023-08-02T23:15:00Z
        */
@@ -204295,7 +203609,6 @@ export type RadarGetVerifiedBotsTopByHttpRequestsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -204308,12 +203621,10 @@ export type RadarGetVerifiedBotsTopByHttpRequestsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -204543,7 +203854,6 @@ export type RadarGetVerifiedBotsTopCategoriesByHttpRequestsStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -204556,12 +203866,10 @@ export type RadarGetVerifiedBotsTopCategoriesByHttpRequestsStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -208115,7 +207423,6 @@ export type McpPortalsApiListPortalsStatus200 = {
      */
     code_mode?: McpPortalsApiListPortalsStatus200ResultCodeModeEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -208141,7 +207448,6 @@ export type McpPortalsApiListPortalsStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -208190,7 +207496,6 @@ export type McpPortalsApiListPortalsStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiListPortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly created_at?: string | undefined;
@@ -208248,17 +207553,14 @@ export type McpPortalsApiListPortalsStatus200 = {
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_successful_sync?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_synced?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly modified_at?: string | undefined;
@@ -208460,7 +207762,6 @@ export type McpPortalsApiCreatePortalsStatus201 = {
      */
     code_mode?: McpPortalsApiCreatePortalsStatus201ResultCodeModeEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -208486,7 +207787,6 @@ export type McpPortalsApiCreatePortalsStatus201 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -208535,7 +207835,6 @@ export type McpPortalsApiCreatePortalsStatus201 = {
        */
       readonly authentication_status?: McpPortalsApiCreatePortalsStatus201ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly created_at?: string | undefined;
@@ -208593,17 +207892,14 @@ export type McpPortalsApiCreatePortalsStatus201 = {
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_successful_sync?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_synced?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly modified_at?: string | undefined;
@@ -208907,7 +208203,6 @@ export type McpPortalsApiDeletePortalsStatus200 = {
      */
     code_mode?: McpPortalsApiDeletePortalsStatus200ResultCodeModeEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -208933,7 +208228,6 @@ export type McpPortalsApiDeletePortalsStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -209057,7 +208351,6 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
      */
     code_mode?: McpPortalsApiFetchGatewaysStatus200ResultCodeModeEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -209083,7 +208376,6 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -209132,7 +208424,6 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiFetchGatewaysStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly created_at?: string | undefined;
@@ -209190,17 +208481,14 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_successful_sync?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_synced?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly modified_at?: string | undefined;
@@ -209413,7 +208701,6 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
      */
     code_mode?: McpPortalsApiUpdatePortalsStatus200ResultCodeModeEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -209439,7 +208726,6 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -209488,7 +208774,6 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiUpdatePortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly created_at?: string | undefined;
@@ -209546,17 +208831,14 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
        */
       is_shared_oauth_callback_enabled?: boolean | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_successful_sync?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly last_synced?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       readonly modified_at?: string | undefined;
@@ -209862,7 +209144,6 @@ export type McpPortalsApiEffectiveRedirectUriStatus200ResultSourceEnumKey = (typ
 export type McpPortalsApiEffectiveRedirectUriStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     redirect_uri: string;
@@ -209994,7 +209275,6 @@ export type McpPortalsApiListServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiListServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -210048,17 +209328,14 @@ export type McpPortalsApiListServersStatus200 = {
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_successful_sync?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_synced?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -210246,7 +209523,6 @@ export type McpPortalsApiCreateServersStatus201 = {
      */
     readonly authentication_status?: McpPortalsApiCreateServersStatus201ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -210300,17 +209576,14 @@ export type McpPortalsApiCreateServersStatus201 = {
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_successful_sync?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_synced?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -210620,7 +209893,6 @@ export type McpPortalsApiDeleteServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiDeleteServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -210674,17 +209946,14 @@ export type McpPortalsApiDeleteServersStatus200 = {
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_successful_sync?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_synced?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -210883,7 +210152,6 @@ export type McpPortalsApiFetchServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiFetchServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -210937,17 +210205,14 @@ export type McpPortalsApiFetchServersStatus200 = {
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_successful_sync?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_synced?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -211146,7 +210411,6 @@ export type McpPortalsApiUpdateServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiUpdateServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at?: string | undefined;
@@ -211200,17 +210464,14 @@ export type McpPortalsApiUpdateServersStatus200 = {
      */
     is_shared_oauth_callback_enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_successful_sync?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_synced?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at?: string | undefined;
@@ -214398,7 +213659,6 @@ export type AccessJitRequestLogsGetPath = {
    */
   accountId: AccessIdentifier;
   /**
-   * @description
    * Format: `uuid`
    */
   knockRequestId: string;
@@ -222567,13 +221827,11 @@ export type AigConfigListAccountProviderQuery = {
 export type AigConfigListAccountProviderStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     base_url: string;
     beta?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -222586,7 +221844,6 @@ export type AigConfigListAccountProviderStatus200 = {
      */
     headers?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -222594,7 +221851,6 @@ export type AigConfigListAccountProviderStatus200 = {
     link?: string | undefined;
     logo?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -222646,13 +221902,11 @@ export type AigConfigCreateAccountProviderPath = {
 export type AigConfigCreateAccountProviderStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     base_url: string;
     beta?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -222665,7 +221919,6 @@ export type AigConfigCreateAccountProviderStatus200 = {
      */
     headers?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -222673,7 +221926,6 @@ export type AigConfigCreateAccountProviderStatus200 = {
     link?: string | undefined;
     logo?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -222704,7 +221956,6 @@ export type AigConfigCreateAccountProviderStatus400 = {
 
 export type AigConfigCreateAccountProviderBody = {
   /**
-   * @description
    * Format: `uri`
    */
   base_url: string;
@@ -222804,7 +222055,6 @@ export type AigConfigListAccountProviderCostStatus200ResultModelRuleEnumKey = (t
 export type AigConfigListAccountProviderCostStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     account_provider_id: string;
@@ -222819,13 +222069,11 @@ export type AigConfigListAccountProviderCostStatus200 = {
      */
     cost_type?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     enable?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -222835,7 +222083,6 @@ export type AigConfigListAccountProviderCostStatus200 = {
      */
     model_rule?: AigConfigListAccountProviderCostStatus200ResultModelRuleEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -222891,7 +222138,6 @@ export type AigConfigCreateAccountProviderCostStatus200ResultModelRuleEnumKey = 
 export type AigConfigCreateAccountProviderCostStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     account_provider_id: string;
@@ -222906,13 +222152,11 @@ export type AigConfigCreateAccountProviderCostStatus200 = {
      */
     cost_type?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     enable?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -222922,7 +222166,6 @@ export type AigConfigCreateAccountProviderCostStatus200 = {
      */
     model_rule?: AigConfigCreateAccountProviderCostStatus200ResultModelRuleEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223013,7 +222256,6 @@ export type AigConfigDeleteAccountProviderCostPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223030,7 +222272,6 @@ export type AigConfigDeleteAccountProviderCostStatus200ResultModelRuleEnumKey = 
 export type AigConfigDeleteAccountProviderCostStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     account_provider_id: string;
@@ -223045,13 +222286,11 @@ export type AigConfigDeleteAccountProviderCostStatus200 = {
      */
     cost_type?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     enable?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223061,7 +222300,6 @@ export type AigConfigDeleteAccountProviderCostStatus200 = {
      */
     model_rule?: AigConfigDeleteAccountProviderCostStatus200ResultModelRuleEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223108,7 +222346,6 @@ export type AigConfigFetchAccountProviderCostPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223125,7 +222362,6 @@ export type AigConfigFetchAccountProviderCostStatus200ResultModelRuleEnumKey = (
 export type AigConfigFetchAccountProviderCostStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     account_provider_id: string;
@@ -223140,13 +222376,11 @@ export type AigConfigFetchAccountProviderCostStatus200 = {
      */
     cost_type?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     enable?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223156,7 +222390,6 @@ export type AigConfigFetchAccountProviderCostStatus200 = {
      */
     model_rule?: AigConfigFetchAccountProviderCostStatus200ResultModelRuleEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223203,7 +222436,6 @@ export type AigConfigUpdateAccountProviderCostPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223220,7 +222452,6 @@ export type AigConfigUpdateAccountProviderCostStatus200ResultModelRuleEnumKey = 
 export type AigConfigUpdateAccountProviderCostStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     account_provider_id: string;
@@ -223235,13 +222466,11 @@ export type AigConfigUpdateAccountProviderCostStatus200 = {
      */
     cost_type?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     enable?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223251,7 +222480,6 @@ export type AigConfigUpdateAccountProviderCostStatus200 = {
      */
     model_rule?: AigConfigUpdateAccountProviderCostStatus200ResultModelRuleEnumKey | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223351,7 +222579,6 @@ export type AigConfigDeleteAccountProviderPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223360,13 +222587,11 @@ export type AigConfigDeleteAccountProviderPath = {
 export type AigConfigDeleteAccountProviderStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     base_url: string;
     beta?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -223379,7 +222604,6 @@ export type AigConfigDeleteAccountProviderStatus200 = {
      */
     headers?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223387,7 +222611,6 @@ export type AigConfigDeleteAccountProviderStatus200 = {
     link?: string | undefined;
     logo?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223438,7 +222661,6 @@ export type AigConfigFetchAccountProviderPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223447,13 +222669,11 @@ export type AigConfigFetchAccountProviderPath = {
 export type AigConfigFetchAccountProviderStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     base_url: string;
     beta?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -223466,7 +222686,6 @@ export type AigConfigFetchAccountProviderStatus200 = {
      */
     headers?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223474,7 +222693,6 @@ export type AigConfigFetchAccountProviderStatus200 = {
     link?: string | undefined;
     logo?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223525,7 +222743,6 @@ export type AigConfigUpdateAccountProviderPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   id: string;
@@ -223534,13 +222751,11 @@ export type AigConfigUpdateAccountProviderPath = {
 export type AigConfigUpdateAccountProviderStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uri`
      */
     base_url: string;
     beta?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -223553,7 +222768,6 @@ export type AigConfigUpdateAccountProviderStatus200 = {
      */
     headers?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -223561,7 +222775,6 @@ export type AigConfigUpdateAccountProviderStatus200 = {
     link?: string | undefined;
     logo?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -223606,7 +222819,6 @@ export type AigConfigUpdateAccountProviderStatus404 = {
 
 export type AigConfigUpdateAccountProviderBody = {
   /**
-   * @description
    * Format: `uri`
    */
   base_url?: string | undefined;
@@ -223688,7 +222900,6 @@ export type AigConfigListEvaluatorsQuery = {
 export type AigConfigListEvaluatorsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -223697,7 +222908,6 @@ export type AigConfigListEvaluatorsStatus200 = {
     id: string;
     mandatory: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -224079,7 +223289,6 @@ export type AigConfigListGatewayStatus200 = {
     cache_ttl: number | null;
     collect_logs: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -224170,7 +223379,6 @@ export type AigConfigListGatewayStatus200 = {
      */
     logpush_public_key?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -224180,7 +223388,7 @@ export type AigConfigListGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
-       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -224192,7 +223400,6 @@ export type AigConfigListGatewayStatus200 = {
         [key: string]: string;
       };
       /**
-       * @description
        * Format: `uri`
        * @maxLength 2048
        */
@@ -224646,7 +223853,6 @@ export type AigConfigCreateGatewayStatus200 = {
     cache_ttl: number | null;
     collect_logs: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -224737,7 +223943,6 @@ export type AigConfigCreateGatewayStatus200 = {
      */
     logpush_public_key?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -224747,7 +223952,7 @@ export type AigConfigCreateGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
-       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -224759,7 +223964,6 @@ export type AigConfigCreateGatewayStatus200 = {
         [key: string]: string;
       };
       /**
-       * @description
        * Format: `uri`
        * @maxLength 2048
        */
@@ -225250,7 +224454,7 @@ export type AigConfigCreateGatewayBody = {
   multiprovider_enabled?: boolean | undefined;
   otel?: ({
     /**
-     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
      * @maxLength 256
      */
     authorization?: string | undefined;
@@ -225262,7 +224466,6 @@ export type AigConfigCreateGatewayBody = {
       [key: string]: string;
     };
     /**
-     * @description
      * Format: `uri`
      * @maxLength 2048
      */
@@ -225855,7 +225058,6 @@ export type AigConfigListDatasetStatus200ResultFiltersOperatorEnumKey = (typeof 
 export type AigConfigListDatasetStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -225875,7 +225077,6 @@ export type AigConfigListDatasetStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -225957,7 +225158,6 @@ export type AigConfigCreateDatasetStatus200ResultFiltersOperatorEnumKey = (typeo
 export type AigConfigCreateDatasetStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -225977,7 +225177,6 @@ export type AigConfigCreateDatasetStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226101,7 +225300,6 @@ export type AigConfigDeleteDatasetStatus200ResultFiltersOperatorEnumKey = (typeo
 export type AigConfigDeleteDatasetStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226121,7 +225319,6 @@ export type AigConfigDeleteDatasetStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226207,7 +225404,6 @@ export type AigConfigFetchDatasetStatus200ResultFiltersOperatorEnumKey = (typeof
 export type AigConfigFetchDatasetStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226227,7 +225423,6 @@ export type AigConfigFetchDatasetStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226313,7 +225508,6 @@ export type AigConfigUpdateDatasetStatus200ResultFiltersOperatorEnumKey = (typeo
 export type AigConfigUpdateDatasetStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226333,7 +225527,6 @@ export type AigConfigUpdateDatasetStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226492,7 +225685,6 @@ export type AigConfigListEvaluationsStatus200ResultDatasetsFiltersOperatorEnumKe
 export type AigConfigListEvaluationsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226500,7 +225692,6 @@ export type AigConfigListEvaluationsStatus200 = {
       account_id: string;
       account_tag: string;
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226520,7 +225711,6 @@ export type AigConfigListEvaluationsStatus200 = {
       gateway_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226536,7 +225726,6 @@ export type AigConfigListEvaluationsStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226544,7 +225733,6 @@ export type AigConfigListEvaluationsStatus200 = {
     processed: boolean;
     results: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226552,7 +225740,6 @@ export type AigConfigListEvaluationsStatus200 = {
       evaluation_type_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226639,7 +225826,6 @@ export type AigConfigCreateEvaluationsStatus200ResultDatasetsFiltersOperatorEnum
 export type AigConfigCreateEvaluationsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226647,7 +225833,6 @@ export type AigConfigCreateEvaluationsStatus200 = {
       account_id: string;
       account_tag: string;
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226667,7 +225852,6 @@ export type AigConfigCreateEvaluationsStatus200 = {
       gateway_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226683,7 +225867,6 @@ export type AigConfigCreateEvaluationsStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226691,7 +225874,6 @@ export type AigConfigCreateEvaluationsStatus200 = {
     processed: boolean;
     results: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226699,7 +225881,6 @@ export type AigConfigCreateEvaluationsStatus200 = {
       evaluation_type_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226797,7 +225978,6 @@ export type AigConfigDeleteEvaluationsStatus200ResultDatasetsFiltersOperatorEnum
 export type AigConfigDeleteEvaluationsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226805,7 +225985,6 @@ export type AigConfigDeleteEvaluationsStatus200 = {
       account_id: string;
       account_tag: string;
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226825,7 +226004,6 @@ export type AigConfigDeleteEvaluationsStatus200 = {
       gateway_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226841,7 +226019,6 @@ export type AigConfigDeleteEvaluationsStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -226849,7 +226026,6 @@ export type AigConfigDeleteEvaluationsStatus200 = {
     processed: boolean;
     results: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226857,7 +226033,6 @@ export type AigConfigDeleteEvaluationsStatus200 = {
       evaluation_type_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226948,7 +226123,6 @@ export type AigConfigFetchEvaluationsStatus200ResultDatasetsFiltersOperatorEnumK
 export type AigConfigFetchEvaluationsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -226956,7 +226130,6 @@ export type AigConfigFetchEvaluationsStatus200 = {
       account_id: string;
       account_tag: string;
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -226976,7 +226149,6 @@ export type AigConfigFetchEvaluationsStatus200 = {
       gateway_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -226992,7 +226164,6 @@ export type AigConfigFetchEvaluationsStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -227000,7 +226171,6 @@ export type AigConfigFetchEvaluationsStatus200 = {
     processed: boolean;
     results: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -227008,7 +226178,6 @@ export type AigConfigFetchEvaluationsStatus200 = {
       evaluation_type_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -227306,13 +226475,11 @@ export type AigConfigListGatewayLogsQuery = {
    */
   direction?: AigConfigListGatewayLogsDirectionEnumKey | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @deprecated
    */
   start_date?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @deprecated
    */
@@ -227401,7 +226568,6 @@ export type AigConfigListGatewayLogsStatus200 = {
     collect_log_payload?: (boolean | null) | undefined;
     cost?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -227498,7 +226664,6 @@ export type AigConfigGetGatewayLogDetailStatus200 = {
     collect_log_payload?: (boolean | null) | undefined;
     cost?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -231055,7 +230220,6 @@ export type AigConfigListProvidersStatus200 = {
      */
     last_used_at?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -231174,7 +230338,6 @@ export type AigConfigCreateProvidersStatus200 = {
      */
     last_used_at?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -231343,7 +230506,6 @@ export type AigConfigDeleteProvidersStatus200 = {
      */
     last_used_at?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -231466,7 +230628,6 @@ export type AigConfigFetchProvidersStatus200 = {
      */
     last_used_at?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -231589,7 +230750,6 @@ export type AigConfigUpdateProvidersStatus200 = {
      */
     last_used_at?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -231826,7 +230986,6 @@ export type AigConfigListGatewayDynamicRoutesStatus200 = {
     routes: {
       account_tag: string;
       /**
-       * @description
        * Format: `date-time`
        */
       created_at: string;
@@ -231911,7 +231070,6 @@ export type AigConfigListGatewayDynamicRoutesStatus200 = {
       gateway_id: string;
       id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       modified_at: string;
@@ -231987,7 +231145,6 @@ export type AigConfigPostGatewayDynamicRouteStatus200ResultVersionActiveEnumKey 
 export type AigConfigPostGatewayDynamicRouteStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232072,7 +231229,6 @@ export type AigConfigPostGatewayDynamicRouteStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -232231,7 +231387,6 @@ export type AigConfigDeleteGatewayDynamicRouteStatus200ResultElementsPropertiesL
 export type AigConfigDeleteGatewayDynamicRouteStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232311,7 +231466,6 @@ export type AigConfigDeleteGatewayDynamicRouteStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -232383,7 +231537,6 @@ export type AigConfigGetGatewayDynamicRouteStatus200ResultVersionActiveEnumKey =
 export type AigConfigGetGatewayDynamicRouteStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232468,7 +231621,6 @@ export type AigConfigGetGatewayDynamicRouteStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -232548,7 +231700,6 @@ export type AigConfigUpdateGatewayDynamicRouteStatus200 = {
   route: {
     account_tag: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232633,7 +231784,6 @@ export type AigConfigUpdateGatewayDynamicRouteStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -232663,7 +231813,6 @@ export type AigConfigUpdateGatewayDynamicRouteStatus400 = {
   route: {
     account_tag: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232743,7 +231892,6 @@ export type AigConfigUpdateGatewayDynamicRouteStatus400 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -232881,7 +232029,6 @@ export type AigConfigPostGatewayDynamicRouteDeploymentStatus200ResultElementsPro
 export type AigConfigPostGatewayDynamicRouteDeploymentStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -232961,7 +232108,6 @@ export type AigConfigPostGatewayDynamicRouteDeploymentStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -233118,7 +232264,6 @@ export type AigConfigPostGatewayDynamicRouteVersionStatus200ResultElementsProper
 export type AigConfigPostGatewayDynamicRouteVersionStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -233198,7 +232343,6 @@ export type AigConfigPostGatewayDynamicRouteVersionStatus200 = {
     gateway_id: string;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -233436,7 +232580,6 @@ export type AigConfigGetGatewayDynamicRouteVersionStatus200 = {
     id: string;
     is_valid?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -233856,7 +232999,6 @@ export type AigConfigDeleteGatewayStatus200 = {
     cache_ttl: number | null;
     collect_logs: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -233947,7 +233089,6 @@ export type AigConfigDeleteGatewayStatus200 = {
      */
     logpush_public_key?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -233957,7 +233098,7 @@ export type AigConfigDeleteGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
-       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -233969,7 +233110,6 @@ export type AigConfigDeleteGatewayStatus200 = {
         [key: string]: string;
       };
       /**
-       * @description
        * Format: `uri`
        * @maxLength 2048
        */
@@ -234446,7 +233586,6 @@ export type AigConfigFetchGatewayStatus200 = {
     cache_ttl: number | null;
     collect_logs: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -234537,7 +233676,6 @@ export type AigConfigFetchGatewayStatus200 = {
      */
     logpush_public_key?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -234547,7 +233685,7 @@ export type AigConfigFetchGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
-       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -234559,7 +233697,6 @@ export type AigConfigFetchGatewayStatus200 = {
         [key: string]: string;
       };
       /**
-       * @description
        * Format: `uri`
        * @maxLength 2048
        */
@@ -235036,7 +234173,6 @@ export type AigConfigUpdateGatewayStatus200 = {
     cache_ttl: number | null;
     collect_logs: boolean;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -235127,7 +234263,6 @@ export type AigConfigUpdateGatewayStatus200 = {
      */
     logpush_public_key?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -235137,7 +234272,7 @@ export type AigConfigUpdateGatewayStatus200 = {
     multiprovider_enabled?: boolean | undefined;
     otel?: ({
       /**
-       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+       * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
        * @maxLength 256
        */
       authorization?: string | undefined;
@@ -235149,7 +234284,6 @@ export type AigConfigUpdateGatewayStatus200 = {
         [key: string]: string;
       };
       /**
-       * @description
        * Format: `uri`
        * @maxLength 2048
        */
@@ -235639,7 +234773,7 @@ export type AigConfigUpdateGatewayBody = {
   multiprovider_enabled?: boolean | undefined;
   otel?: ({
     /**
-     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+     * @description Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
      * @maxLength 256
      */
     authorization?: string | undefined;
@@ -235651,7 +234785,6 @@ export type AigConfigUpdateGatewayBody = {
       [key: string]: string;
     };
     /**
-     * @description
      * Format: `uri`
      * @maxLength 2048
      */
@@ -236054,7 +235187,6 @@ export type AiSearchListInstancesStatus200 = {
     chunk_overlap: number | null;
     chunk_size: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -236084,7 +235216,6 @@ export type AiSearchListInstancesStatus200 = {
       [key: string]: unknown;
     } | null;
     /**
-     * @description
      * Format: `date-time`
      */
     last_activity: string | null;
@@ -236100,7 +235231,6 @@ export type AiSearchListInstancesStatus200 = {
       [key: string]: unknown;
     } | null;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -236453,7 +235583,6 @@ export type AiSearchCreateInstanceStatus201 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -236517,7 +235646,6 @@ export type AiSearchCreateInstanceStatus201 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -236537,7 +235665,6 @@ export type AiSearchCreateInstanceStatus201 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -236809,7 +235936,6 @@ export type AiSearchCreateInstanceStatus201 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -237338,7 +236464,6 @@ export type AiSearchCreateInstanceBody = {
    */
   sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   token_id?: string | undefined;
@@ -237516,7 +236641,6 @@ export type AiSearchDeleteInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -237580,7 +236704,6 @@ export type AiSearchDeleteInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -237600,7 +236723,6 @@ export type AiSearchDeleteInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -237872,7 +236994,6 @@ export type AiSearchDeleteInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -238066,7 +237187,6 @@ export type AiSearchFetchInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -238130,7 +237250,6 @@ export type AiSearchFetchInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -238150,7 +237269,6 @@ export type AiSearchFetchInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -238422,7 +237540,6 @@ export type AiSearchFetchInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -238607,7 +237724,6 @@ export type AiSearchUpdateInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -238671,7 +237787,6 @@ export type AiSearchUpdateInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -238691,7 +237806,6 @@ export type AiSearchUpdateInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -238963,7 +238077,6 @@ export type AiSearchUpdateInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -239481,7 +238594,6 @@ export type AiSearchUpdateInstanceBody = {
   system_prompt_index_summarization?: (string | null) | undefined;
   system_prompt_rewrite_query?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   token_id?: string | undefined;
@@ -240753,7 +239865,6 @@ export type AiSearchStatsStatus200 = {
       [key: string]: unknown;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     last_activity?: string | undefined;
@@ -240835,7 +239946,6 @@ export type AiSearchListNamespacesStatus200ResultPublicEndpointParamsRateLimitTe
 export type AiSearchListNamespacesStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string | null;
@@ -240963,7 +240073,6 @@ export type AiSearchCreateNamespaceStatus201ResultPublicEndpointParamsRateLimitT
 export type AiSearchCreateNamespaceStatus201 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string | null;
@@ -241338,7 +240447,6 @@ export type AiSearchNamespaceListInstancesStatus200 = {
     chunk_overlap: number | null;
     chunk_size: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -241368,7 +240476,6 @@ export type AiSearchNamespaceListInstancesStatus200 = {
       [key: string]: unknown;
     } | null;
     /**
-     * @description
      * Format: `date-time`
      */
     last_activity: string | null;
@@ -241384,7 +240491,6 @@ export type AiSearchNamespaceListInstancesStatus200 = {
       [key: string]: unknown;
     } | null;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -241740,7 +240846,6 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -241804,7 +240909,6 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -241824,7 +240928,6 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -242096,7 +241199,6 @@ export type AiSearchNamespaceCreateInstanceStatus201 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -242625,7 +241727,6 @@ export type AiSearchNamespaceCreateInstanceBody = {
    */
   sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   token_id?: string | undefined;
@@ -242806,7 +241907,6 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -242870,7 +241970,6 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -242890,7 +241989,6 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -243162,7 +242260,6 @@ export type AiSearchNamespaceDeleteInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -243359,7 +242456,6 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -243423,7 +242519,6 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -243443,7 +242538,6 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -243715,7 +242809,6 @@ export type AiSearchNamespaceFetchInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -243988,7 +243081,6 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
      */
     chunk_size?: number | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -244052,7 +243144,6 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
       use_ocr?: boolean | undefined;
     } | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_activity?: (string | null) | undefined;
@@ -244072,7 +243163,6 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
       worker_domain?: string | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -244344,7 +243434,6 @@ export type AiSearchNamespaceUpdateInstanceStatus200 = {
      */
     sync_interval?: (900 | 1800 | 3600 | 7200 | 14400 | 21600 | 43200 | 86400) | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     token_id?: string | undefined;
@@ -244862,7 +243951,6 @@ export type AiSearchNamespaceUpdateInstanceBody = {
   system_prompt_index_summarization?: (string | null) | undefined;
   system_prompt_rewrite_query?: (string | null) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   token_id?: string | undefined;
@@ -245385,7 +244473,6 @@ export type AiSearchNamespaceInstanceListItemsStatus200 = {
     readonly checksum: string;
     readonly chunks_count: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -245394,7 +244481,6 @@ export type AiSearchNamespaceInstanceListItemsStatus200 = {
     readonly id: string;
     readonly key: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_seen_at: string;
@@ -245522,7 +244608,6 @@ export type AiSearchNamespaceInstanceUploadItemStatus200 = {
     readonly checksum: string;
     readonly chunks_count: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -245531,7 +244616,6 @@ export type AiSearchNamespaceInstanceUploadItemStatus200 = {
     readonly id: string;
     readonly key: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_seen_at: string;
@@ -245732,7 +244816,6 @@ export type AiSearchNamespaceInstanceCreateOrUpdateItemStatus200 = {
     readonly checksum: string;
     readonly chunks_count: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -245741,7 +244824,6 @@ export type AiSearchNamespaceInstanceCreateOrUpdateItemStatus200 = {
     readonly id: string;
     readonly key: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_seen_at: string;
@@ -245987,7 +245069,6 @@ export type AiSearchNamespaceInstanceGetItemStatus200 = {
     readonly checksum: string;
     readonly chunks_count: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -245996,7 +245077,6 @@ export type AiSearchNamespaceInstanceGetItemStatus200 = {
     readonly id: string;
     readonly key: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_seen_at: string;
@@ -246096,7 +245176,6 @@ export type AiSearchNamespaceInstanceSyncItemStatus200 = {
     readonly checksum: string;
     readonly chunks_count: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -246105,7 +245184,6 @@ export type AiSearchNamespaceInstanceSyncItemStatus200 = {
     readonly id: string;
     readonly key: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly last_seen_at: string;
@@ -246461,7 +245539,6 @@ export type AiSearchNamespaceInstanceLogsItemStatus200 = {
     message: string | null;
     processingTimeMs: number | null;
     /**
-     * @description
      * Format: `date-time`
      */
     timestamp: string;
@@ -247463,7 +246540,6 @@ export type AiSearchNamespaceStatsStatus200 = {
       [key: string]: unknown;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     last_activity?: string | undefined;
@@ -247580,7 +246656,6 @@ export type AiSearchFetchNamespaceStatus200ResultPublicEndpointParamsRateLimitTe
 export type AiSearchFetchNamespaceStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string | null;
@@ -247705,7 +246780,6 @@ export type AiSearchUpdateNamespaceStatus200ResultPublicEndpointParamsRateLimitT
 export type AiSearchUpdateNamespaceStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string | null;
@@ -248666,7 +247740,6 @@ export type AiSearchListTokensStatus200 = {
   result: {
     cf_api_id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -248676,7 +247749,6 @@ export type AiSearchListTokensStatus200 = {
      */
     enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -248685,7 +247757,6 @@ export type AiSearchListTokensStatus200 = {
      */
     readonly legacy?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -248738,7 +247809,6 @@ export type AiSearchCreateTokensStatus201 = {
   result: {
     cf_api_id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -248748,7 +247818,6 @@ export type AiSearchCreateTokensStatus201 = {
      */
     enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -248757,7 +247826,6 @@ export type AiSearchCreateTokensStatus201 = {
      */
     readonly legacy?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -248817,7 +247885,6 @@ export type AiSearchDeleteTokensPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    * @example 62af0db3-c410-40b2-9ee3-0e93f6dd1de0
    */
@@ -248879,7 +247946,6 @@ export type AiSearchFetchTokensPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    * @example 62af0db3-c410-40b2-9ee3-0e93f6dd1de0
    */
@@ -248890,7 +247956,6 @@ export type AiSearchFetchTokensStatus200 = {
   result: {
     cf_api_id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -248900,7 +247965,6 @@ export type AiSearchFetchTokensStatus200 = {
      */
     enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -248909,7 +247973,6 @@ export type AiSearchFetchTokensStatus200 = {
      */
     readonly legacy?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -248960,7 +248023,6 @@ export type AiSearchUpdateTokensPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    * @example 62af0db3-c410-40b2-9ee3-0e93f6dd1de0
    */
@@ -248971,7 +248033,6 @@ export type AiSearchUpdateTokensStatus200 = {
   result: {
     cf_api_id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly created_at: string;
@@ -248981,7 +248042,6 @@ export type AiSearchUpdateTokensStatus200 = {
      */
     enabled?: boolean | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -248990,7 +248050,6 @@ export type AiSearchUpdateTokensStatus200 = {
      */
     readonly legacy?: boolean | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     readonly modified_at: string;
@@ -249105,19 +248164,16 @@ export type WorkersAiListFinetunesPath = {
 export type WorkersAiListFinetunesStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     description?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
     model: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -249164,19 +248220,16 @@ export type WorkersAiCreateFinetunePath = {
 export type WorkersAiCreateFinetuneStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     description?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
     model: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -249245,19 +248298,16 @@ export type WorkersAiListPublicFinetunesQuery = {
 export type WorkersAiListPublicFinetunesStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     description?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
     model: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -249309,7 +248359,6 @@ export type WorkersAiDeleteFinetunePath = {
 export type WorkersAiDeleteFinetuneStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -250842,23 +249891,19 @@ export type WorkersAiAiGatewayWebSearchStatus200 = {
   items: {
     description?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     faviconUrl?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     imageUrl?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     lastModifiedDate?: string | undefined;
     title: string;
     /**
-     * @description
      * Format: `uri`
      */
     url: string;
@@ -251688,7 +250733,6 @@ export type NotificationPoliciesShowEmailUnsubscribeDetailsPath = {
 
 export type NotificationPoliciesShowEmailUnsubscribeDetailsQuery = {
   /**
-   * @description
    * Format: `email`
    */
   email: string;
@@ -251733,7 +250777,6 @@ export type NotificationPoliciesUnsubscribeEmailFromNotificationPolicyPath = {
 
 export type NotificationPoliciesUnsubscribeEmailFromNotificationPolicyQuery = {
   /**
-   * @description
    * Format: `email`
    */
   email: string;
@@ -252718,7 +251761,6 @@ export type ArtifactsNamespacesListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252734,7 +251776,6 @@ export type ArtifactsNamespacesListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252745,7 +251786,6 @@ export type ArtifactsNamespacesListStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -252757,7 +251797,6 @@ export type ArtifactsNamespacesListStatus200 = {
      */
     repo_count: number;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -252812,7 +251851,6 @@ export type ArtifactsNamespacesListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252828,7 +251866,6 @@ export type ArtifactsNamespacesListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252849,7 +251886,6 @@ export type ArtifactsNamespacesListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252865,7 +251901,6 @@ export type ArtifactsNamespacesListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252886,7 +251921,6 @@ export type ArtifactsNamespacesListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252902,7 +251936,6 @@ export type ArtifactsNamespacesListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252923,7 +251956,6 @@ export type ArtifactsNamespacesListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252939,7 +251971,6 @@ export type ArtifactsNamespacesListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -252996,7 +252027,6 @@ export type ArtifactsNamespacesCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253012,7 +252042,6 @@ export type ArtifactsNamespacesCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253023,7 +252052,6 @@ export type ArtifactsNamespacesCreateStatus201 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -253035,7 +252063,6 @@ export type ArtifactsNamespacesCreateStatus201 = {
      */
     repo_count: number;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -253090,7 +252117,6 @@ export type ArtifactsNamespacesCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253106,7 +252132,6 @@ export type ArtifactsNamespacesCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253127,7 +252152,6 @@ export type ArtifactsNamespacesCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253143,7 +252167,6 @@ export type ArtifactsNamespacesCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253164,7 +252187,6 @@ export type ArtifactsNamespacesCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253180,7 +252202,6 @@ export type ArtifactsNamespacesCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253201,7 +252222,6 @@ export type ArtifactsNamespacesCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253217,7 +252237,6 @@ export type ArtifactsNamespacesCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253238,7 +252257,6 @@ export type ArtifactsNamespacesCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253254,7 +252272,6 @@ export type ArtifactsNamespacesCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253275,7 +252292,6 @@ export type ArtifactsNamespacesCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253291,7 +252307,6 @@ export type ArtifactsNamespacesCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253379,7 +252394,6 @@ export type ArtifactsNamespacesDeleteStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253395,7 +252409,6 @@ export type ArtifactsNamespacesDeleteStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253416,7 +252429,6 @@ export type ArtifactsNamespacesDeleteStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253432,7 +252444,6 @@ export type ArtifactsNamespacesDeleteStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253453,7 +252464,6 @@ export type ArtifactsNamespacesDeleteStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253469,7 +252479,6 @@ export type ArtifactsNamespacesDeleteStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253490,7 +252499,6 @@ export type ArtifactsNamespacesDeleteStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253506,7 +252514,6 @@ export type ArtifactsNamespacesDeleteStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253527,7 +252534,6 @@ export type ArtifactsNamespacesDeleteStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253543,7 +252549,6 @@ export type ArtifactsNamespacesDeleteStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253564,7 +252569,6 @@ export type ArtifactsNamespacesDeleteStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253580,7 +252584,6 @@ export type ArtifactsNamespacesDeleteStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253646,7 +252649,6 @@ export type ArtifactsNamespacesGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253662,7 +252664,6 @@ export type ArtifactsNamespacesGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253673,7 +252674,6 @@ export type ArtifactsNamespacesGetStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -253685,7 +252685,6 @@ export type ArtifactsNamespacesGetStatus200 = {
      */
     repo_count: number;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -253740,7 +252739,6 @@ export type ArtifactsNamespacesGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253756,7 +252754,6 @@ export type ArtifactsNamespacesGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253777,7 +252774,6 @@ export type ArtifactsNamespacesGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253793,7 +252789,6 @@ export type ArtifactsNamespacesGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253814,7 +252809,6 @@ export type ArtifactsNamespacesGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253830,7 +252824,6 @@ export type ArtifactsNamespacesGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253851,7 +252844,6 @@ export type ArtifactsNamespacesGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253867,7 +252859,6 @@ export type ArtifactsNamespacesGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253888,7 +252879,6 @@ export type ArtifactsNamespacesGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253904,7 +252894,6 @@ export type ArtifactsNamespacesGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -253995,7 +252984,6 @@ export type ArtifactsReposListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254011,7 +252999,6 @@ export type ArtifactsReposListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254022,7 +253009,6 @@ export type ArtifactsReposListStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -254033,7 +253019,6 @@ export type ArtifactsReposListStatus200 = {
     description: string | null;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     last_push_at: string | null;
@@ -254042,7 +253027,6 @@ export type ArtifactsReposListStatus200 = {
     remote: string;
     source: string | null;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -254097,7 +253081,6 @@ export type ArtifactsReposListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254113,7 +253096,6 @@ export type ArtifactsReposListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254134,7 +253116,6 @@ export type ArtifactsReposListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254150,7 +253131,6 @@ export type ArtifactsReposListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254171,7 +253151,6 @@ export type ArtifactsReposListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254187,7 +253166,6 @@ export type ArtifactsReposListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254208,7 +253186,6 @@ export type ArtifactsReposListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254224,7 +253201,6 @@ export type ArtifactsReposListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254279,7 +253255,6 @@ export type ArtifactsReposCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254295,7 +253270,6 @@ export type ArtifactsReposCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254362,7 +253336,6 @@ export type ArtifactsReposCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254378,7 +253351,6 @@ export type ArtifactsReposCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254399,7 +253371,6 @@ export type ArtifactsReposCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254415,7 +253386,6 @@ export type ArtifactsReposCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254436,7 +253406,6 @@ export type ArtifactsReposCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254452,7 +253421,6 @@ export type ArtifactsReposCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254473,7 +253441,6 @@ export type ArtifactsReposCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254489,7 +253456,6 @@ export type ArtifactsReposCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254510,7 +253476,6 @@ export type ArtifactsReposCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254526,7 +253491,6 @@ export type ArtifactsReposCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254547,7 +253511,6 @@ export type ArtifactsReposCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254563,7 +253526,6 @@ export type ArtifactsReposCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254652,7 +253614,6 @@ export type ArtifactsReposDeleteStatus202 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254668,7 +253629,6 @@ export type ArtifactsReposDeleteStatus202 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254730,7 +253690,6 @@ export type ArtifactsReposDeleteStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254746,7 +253705,6 @@ export type ArtifactsReposDeleteStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254767,7 +253725,6 @@ export type ArtifactsReposDeleteStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254783,7 +253740,6 @@ export type ArtifactsReposDeleteStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254804,7 +253760,6 @@ export type ArtifactsReposDeleteStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254820,7 +253775,6 @@ export type ArtifactsReposDeleteStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254841,7 +253795,6 @@ export type ArtifactsReposDeleteStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254857,7 +253810,6 @@ export type ArtifactsReposDeleteStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254878,7 +253830,6 @@ export type ArtifactsReposDeleteStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254894,7 +253845,6 @@ export type ArtifactsReposDeleteStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254955,7 +253905,6 @@ export type ArtifactsReposGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254971,7 +253920,6 @@ export type ArtifactsReposGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -254982,7 +253930,6 @@ export type ArtifactsReposGetStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -254993,7 +253940,6 @@ export type ArtifactsReposGetStatus200 = {
     description: string | null;
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     last_push_at: string | null;
@@ -255002,7 +253948,6 @@ export type ArtifactsReposGetStatus200 = {
     remote: string;
     source: string | null;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -255057,7 +254002,6 @@ export type ArtifactsReposGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255073,7 +254017,6 @@ export type ArtifactsReposGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255094,7 +254037,6 @@ export type ArtifactsReposGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255110,7 +254052,6 @@ export type ArtifactsReposGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255131,7 +254072,6 @@ export type ArtifactsReposGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255147,7 +254087,6 @@ export type ArtifactsReposGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255168,7 +254107,6 @@ export type ArtifactsReposGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255184,7 +254122,6 @@ export type ArtifactsReposGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255205,7 +254142,6 @@ export type ArtifactsReposGetStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255221,7 +254157,6 @@ export type ArtifactsReposGetStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255242,7 +254177,6 @@ export type ArtifactsReposGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255258,7 +254192,6 @@ export type ArtifactsReposGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255327,7 +254260,6 @@ export type ArtifactsReposBlobGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255343,7 +254275,6 @@ export type ArtifactsReposBlobGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255364,7 +254295,6 @@ export type ArtifactsReposBlobGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255380,7 +254310,6 @@ export type ArtifactsReposBlobGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255401,7 +254330,6 @@ export type ArtifactsReposBlobGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255417,7 +254345,6 @@ export type ArtifactsReposBlobGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255438,7 +254365,6 @@ export type ArtifactsReposBlobGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255454,7 +254380,6 @@ export type ArtifactsReposBlobGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255475,7 +254400,6 @@ export type ArtifactsReposBlobGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255491,7 +254415,6 @@ export type ArtifactsReposBlobGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255512,7 +254435,6 @@ export type ArtifactsReposBlobGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255528,7 +254450,6 @@ export type ArtifactsReposBlobGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255606,7 +254527,6 @@ export type ArtifactsReposCommitGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255622,7 +254542,6 @@ export type ArtifactsReposCommitGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255711,7 +254630,6 @@ export type ArtifactsReposCommitGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255727,7 +254645,6 @@ export type ArtifactsReposCommitGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255748,7 +254665,6 @@ export type ArtifactsReposCommitGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255764,7 +254680,6 @@ export type ArtifactsReposCommitGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255785,7 +254700,6 @@ export type ArtifactsReposCommitGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255801,7 +254715,6 @@ export type ArtifactsReposCommitGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255822,7 +254735,6 @@ export type ArtifactsReposCommitGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255838,7 +254750,6 @@ export type ArtifactsReposCommitGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255859,7 +254770,6 @@ export type ArtifactsReposCommitGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255875,7 +254785,6 @@ export type ArtifactsReposCommitGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255955,7 +254864,6 @@ export type ArtifactsReposFileGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255971,7 +254879,6 @@ export type ArtifactsReposFileGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -255992,7 +254899,6 @@ export type ArtifactsReposFileGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256008,7 +254914,6 @@ export type ArtifactsReposFileGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256029,7 +254934,6 @@ export type ArtifactsReposFileGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256045,7 +254949,6 @@ export type ArtifactsReposFileGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256066,7 +254969,6 @@ export type ArtifactsReposFileGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256082,7 +254984,6 @@ export type ArtifactsReposFileGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256103,7 +255004,6 @@ export type ArtifactsReposFileGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256119,7 +255019,6 @@ export type ArtifactsReposFileGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256140,7 +255039,6 @@ export type ArtifactsReposFileGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256156,7 +255054,6 @@ export type ArtifactsReposFileGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256225,7 +255122,6 @@ export type ArtifactsReposForkStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256241,7 +255137,6 @@ export type ArtifactsReposForkStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256313,7 +255208,6 @@ export type ArtifactsReposForkStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256329,7 +255223,6 @@ export type ArtifactsReposForkStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256350,7 +255243,6 @@ export type ArtifactsReposForkStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256366,7 +255258,6 @@ export type ArtifactsReposForkStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256387,7 +255278,6 @@ export type ArtifactsReposForkStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256403,7 +255293,6 @@ export type ArtifactsReposForkStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256424,7 +255313,6 @@ export type ArtifactsReposForkStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256440,7 +255328,6 @@ export type ArtifactsReposForkStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256461,7 +255348,6 @@ export type ArtifactsReposForkStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256477,7 +255363,6 @@ export type ArtifactsReposForkStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256498,7 +255383,6 @@ export type ArtifactsReposForkStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256514,7 +255398,6 @@ export type ArtifactsReposForkStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256535,7 +255418,6 @@ export type ArtifactsReposForkStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256551,7 +255433,6 @@ export type ArtifactsReposForkStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256572,7 +255453,6 @@ export type ArtifactsReposForkStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256588,7 +255468,6 @@ export type ArtifactsReposForkStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256673,7 +255552,6 @@ export type ArtifactsReposImportStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256689,7 +255567,6 @@ export type ArtifactsReposImportStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256756,7 +255633,6 @@ export type ArtifactsReposImportStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256772,7 +255648,6 @@ export type ArtifactsReposImportStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256793,7 +255668,6 @@ export type ArtifactsReposImportStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256809,7 +255683,6 @@ export type ArtifactsReposImportStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256830,7 +255703,6 @@ export type ArtifactsReposImportStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256846,7 +255718,6 @@ export type ArtifactsReposImportStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256867,7 +255738,6 @@ export type ArtifactsReposImportStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256883,7 +255753,6 @@ export type ArtifactsReposImportStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256904,7 +255773,6 @@ export type ArtifactsReposImportStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256920,7 +255788,6 @@ export type ArtifactsReposImportStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256941,7 +255808,6 @@ export type ArtifactsReposImportStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256957,7 +255823,6 @@ export type ArtifactsReposImportStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256978,7 +255843,6 @@ export type ArtifactsReposImportStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -256994,7 +255858,6 @@ export type ArtifactsReposImportStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257015,7 +255878,6 @@ export type ArtifactsReposImportStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257031,7 +255893,6 @@ export type ArtifactsReposImportStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257052,7 +255913,6 @@ export type ArtifactsReposImportStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257068,7 +255928,6 @@ export type ArtifactsReposImportStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257089,7 +255948,6 @@ export type ArtifactsReposImportStatus502 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257105,7 +255963,6 @@ export type ArtifactsReposImportStatus502 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257126,7 +255983,6 @@ export type ArtifactsReposImportStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257142,7 +255998,6 @@ export type ArtifactsReposImportStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257163,7 +256018,6 @@ export type ArtifactsReposImportStatus504 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257179,7 +256033,6 @@ export type ArtifactsReposImportStatus504 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257214,7 +256067,6 @@ export type ArtifactsReposImportBody = {
   depth?: number | undefined;
   read_only?: boolean | undefined;
   /**
-   * @description
    * Format: `uri`
    */
   url: string;
@@ -257292,7 +256144,6 @@ export type ArtifactsReposLogGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257308,7 +256159,6 @@ export type ArtifactsReposLogGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257397,7 +256247,6 @@ export type ArtifactsReposLogGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257413,7 +256262,6 @@ export type ArtifactsReposLogGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257434,7 +256282,6 @@ export type ArtifactsReposLogGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257450,7 +256297,6 @@ export type ArtifactsReposLogGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257471,7 +256317,6 @@ export type ArtifactsReposLogGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257487,7 +256332,6 @@ export type ArtifactsReposLogGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257508,7 +256352,6 @@ export type ArtifactsReposLogGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257524,7 +256367,6 @@ export type ArtifactsReposLogGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257545,7 +256387,6 @@ export type ArtifactsReposLogGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257561,7 +256402,6 @@ export type ArtifactsReposLogGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257634,7 +256474,6 @@ export type ArtifactsReposRawGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257650,7 +256489,6 @@ export type ArtifactsReposRawGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257671,7 +256509,6 @@ export type ArtifactsReposRawGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257687,7 +256524,6 @@ export type ArtifactsReposRawGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257708,7 +256544,6 @@ export type ArtifactsReposRawGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257724,7 +256559,6 @@ export type ArtifactsReposRawGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257745,7 +256579,6 @@ export type ArtifactsReposRawGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257761,7 +256594,6 @@ export type ArtifactsReposRawGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257782,7 +256614,6 @@ export type ArtifactsReposRawGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257798,7 +256629,6 @@ export type ArtifactsReposRawGetStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257819,7 +256649,6 @@ export type ArtifactsReposRawGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257835,7 +256664,6 @@ export type ArtifactsReposRawGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257878,6 +256706,382 @@ export type ArtifactsReposRawGetResponses = {
  */
 export type ArtifactsReposRawGetResponse = ArtifactsReposRawGetStatus200
 
+export type ArtifactsReposRefsListPath = {
+  /**
+   * @description Cloudflare account ID.
+   */
+  accountId: string;
+  /**
+   * @description Artifacts namespace name.
+   * @minLength 2
+   * @maxLength 63
+   * @pattern ^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$
+   */
+  namespace: string;
+  /**
+   * @description Repository name.
+   * @pattern ^[a-zA-Z0-9][a-zA-Z0-9._-]*$
+   */
+  name: string;
+}
+
+export type ArtifactsReposRefsListQuery = {
+  /**
+   * @description Optional ref prefix filter starting with `refs/` (up to 256 UTF-8 bytes), e.g. `refs/heads/` or `refs/tags/`.
+   * @minLength 5
+   * @maxLength 256
+   */
+  prefix?: string | undefined;
+  /**
+   * @description Maximum number of refs to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  limit?: number | undefined;
+  /**
+   * @description Opaque pagination cursor returned in `result_info.cursor` of the previous page.
+   * @minLength 1
+   * @maxLength 16384
+   */
+  cursor?: string | undefined;
+}
+
+export const artifactsReposRefsListStatus200ResultRefsKindEnum = {
+  branch: 'branch',
+  tag: 'tag',
+  other: 'other',
+} as const;
+
+export type ArtifactsReposRefsListStatus200ResultRefsKindEnumKey = (typeof artifactsReposRefsListStatus200ResultRefsKindEnum)[keyof typeof artifactsReposRefsListStatus200ResultRefsKindEnum]
+
+export type ArtifactsReposRefsListStatus200 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: {
+    /**
+     * @description Repository symbolic HEAD target and stored object hash.
+     */
+    head: {
+      /**
+       * @description Stored object SHA-1 without tag peeling, or null when the HEAD target does not exist.
+       * @pattern ^[0-9a-f]{40}$
+       */
+      hash: string | null;
+      /**
+       * @description Full symbolic HEAD target ref name, e.g. refs/heads/main.
+       */
+      target: string;
+    };
+    /**
+     * @description Page of repository refs in ascending UTF-8 code-point order.
+     */
+    refs: {
+      /**
+       * @description 40-character lowercase SHA-1 object hash stored by the ref.
+       * @pattern ^[0-9a-f]{40}$
+       */
+      hash: string;
+      /**
+       * @description Coarse Git ref classification.
+       */
+      kind: ArtifactsReposRefsListStatus200ResultRefsKindEnumKey;
+      /**
+       * @description Full Git ref name, e.g. refs/heads/main or refs/tags/v1.0.0.
+       */
+      name: string;
+      /**
+       * @description 40-character lowercase SHA-1 of the target commit when an annotated tag peels to a commit within peel limits; omitted for lightweight tags, tags targeting non-commit objects (trees or blobs), or unpeelable tags.
+       * @pattern ^[0-9a-f]{40}$
+       */
+      peeled_hash?: string | undefined;
+      /**
+       * @description Display ref name with refs/heads/ or refs/tags/ stripped; equals name otherwise.
+       */
+      short_name: string;
+    }[];
+  };
+  result_info?: {
+    /**
+     * @description Number of entries returned on this page.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    /**
+     * @description Opaque pagination cursor for the next page; omitted on the final page.
+     */
+    cursor?: string | undefined;
+    /**
+     * @description Requested maximum number of entries per page.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+  } | undefined;
+  success: true;
+}
+
+export type ArtifactsReposRefsListStatus400 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListStatus401 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListStatus403 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListStatus404 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListStatus500 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListStatus503 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposRefsListOptions = {
+  body?: never | undefined;
+  path: ArtifactsReposRefsListPath;
+  query?: ArtifactsReposRefsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ArtifactsReposRefsListResponses = {
+  '200': ArtifactsReposRefsListStatus200;
+  '400': ArtifactsReposRefsListStatus400;
+  '401': ArtifactsReposRefsListStatus401;
+  '403': ArtifactsReposRefsListStatus403;
+  '404': ArtifactsReposRefsListStatus404;
+  '500': ArtifactsReposRefsListStatus500;
+  '503': ArtifactsReposRefsListStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ArtifactsReposRefsListResponse = ArtifactsReposRefsListStatus200
+
 export type ArtifactsReposShallowForkPath = {
   /**
    * @description Cloudflare account ID.
@@ -257905,7 +257109,6 @@ export type ArtifactsReposShallowForkStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -257921,7 +257124,6 @@ export type ArtifactsReposShallowForkStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258003,7 +257205,6 @@ export type ArtifactsReposShallowForkStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258019,7 +257220,6 @@ export type ArtifactsReposShallowForkStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258101,7 +257301,6 @@ export type ArtifactsReposShallowForkStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258117,7 +257316,6 @@ export type ArtifactsReposShallowForkStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258138,7 +257336,6 @@ export type ArtifactsReposShallowForkStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258154,7 +257351,6 @@ export type ArtifactsReposShallowForkStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258175,7 +257371,6 @@ export type ArtifactsReposShallowForkStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258191,7 +257386,6 @@ export type ArtifactsReposShallowForkStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258212,7 +257406,6 @@ export type ArtifactsReposShallowForkStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258228,7 +257421,6 @@ export type ArtifactsReposShallowForkStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258249,7 +257441,6 @@ export type ArtifactsReposShallowForkStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258265,7 +257456,6 @@ export type ArtifactsReposShallowForkStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258286,7 +257476,6 @@ export type ArtifactsReposShallowForkStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258302,7 +257491,6 @@ export type ArtifactsReposShallowForkStatus413 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258323,7 +257511,6 @@ export type ArtifactsReposShallowForkStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258339,7 +257526,6 @@ export type ArtifactsReposShallowForkStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258360,7 +257546,6 @@ export type ArtifactsReposShallowForkStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258376,7 +257561,6 @@ export type ArtifactsReposShallowForkStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258397,7 +257581,6 @@ export type ArtifactsReposShallowForkStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258413,7 +257596,6 @@ export type ArtifactsReposShallowForkStatus503 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258553,7 +257735,6 @@ export type ArtifactsRepoTokensListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258569,7 +257750,6 @@ export type ArtifactsRepoTokensListStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258580,12 +257760,10 @@ export type ArtifactsRepoTokensListStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     /**
-     * @description
      * Format: `date-time`
      */
     expires_at: string;
@@ -258643,7 +257821,6 @@ export type ArtifactsRepoTokensListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258659,7 +257836,6 @@ export type ArtifactsRepoTokensListStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258680,7 +257856,6 @@ export type ArtifactsRepoTokensListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258696,7 +257871,6 @@ export type ArtifactsRepoTokensListStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258717,7 +257891,6 @@ export type ArtifactsRepoTokensListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258733,7 +257906,6 @@ export type ArtifactsRepoTokensListStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258754,7 +257926,6 @@ export type ArtifactsRepoTokensListStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258770,7 +257941,6 @@ export type ArtifactsRepoTokensListStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258791,7 +257961,6 @@ export type ArtifactsRepoTokensListStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258807,7 +257976,6 @@ export type ArtifactsRepoTokensListStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258828,7 +257996,6 @@ export type ArtifactsRepoTokensListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258844,7 +258011,6 @@ export type ArtifactsRepoTokensListStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258878,6 +258044,409 @@ export type ArtifactsRepoTokensListResponses = {
  * @description Union of all possible responses
  */
 export type ArtifactsRepoTokensListResponse = ArtifactsRepoTokensListStatus200
+
+export type ArtifactsReposTreeListPath = {
+  /**
+   * @description Cloudflare account ID.
+   */
+  accountId: string;
+  /**
+   * @description Artifacts namespace name.
+   * @minLength 2
+   * @maxLength 63
+   * @pattern ^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$
+   */
+  namespace: string;
+  /**
+   * @description Repository name.
+   * @pattern ^[a-zA-Z0-9][a-zA-Z0-9._-]*$
+   */
+  name: string;
+}
+
+export const artifactsReposTreeListRecursiveEnum = {
+  true: 'true',
+  false: 'false',
+  '1': '1',
+  '0': '0',
+} as const;
+
+export type ArtifactsReposTreeListRecursiveEnumKey = (typeof artifactsReposTreeListRecursiveEnum)[keyof typeof artifactsReposTreeListRecursiveEnum]
+
+export type ArtifactsReposTreeListQuery = {
+  /**
+   * @description Git ref, branch, tag, or commit hash. Defaults to HEAD.
+   * @minLength 1
+   */
+  ref?: string | undefined;
+  /**
+   * @description Optional directory path relative to the repository root.
+   */
+  path?: string | undefined;
+  /**
+   * @description When true, recursively expands subdirectories up to max_depth.
+   */
+  recursive?: ArtifactsReposTreeListRecursiveEnumKey | undefined;
+  /**
+   * @description Maximum number of entries returned per page (1–1000, default 1000).
+   * @minimum 1
+   * @maximum 1000
+   * @default 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Maximum directory depth when recursive=true (1–64, default 64).
+   * @minimum 1
+   * @maximum 64
+   * @default 64
+   */
+  max_depth?: number | undefined;
+  /**
+   * @description Opaque cursor from the previous page’s `result_info.cursor`. Repeat the original `ref`, `path`, `recursive`, and `max_depth` or the request returns 400. An omitted ref and `HEAD` are equivalent. Pagination stays on the original tree snapshot even if the branch moves.
+   * @minLength 1
+   * @maxLength 8192
+   */
+  cursor?: string | undefined;
+}
+
+export const artifactsReposTreeListStatus200ResultEntriesTypeEnum = {
+  tree: 'tree',
+  blob: 'blob',
+  symlink: 'symlink',
+  gitlink: 'gitlink',
+  exec: 'exec',
+} as const;
+
+export type ArtifactsReposTreeListStatus200ResultEntriesTypeEnumKey = (typeof artifactsReposTreeListStatus200ResultEntriesTypeEnum)[keyof typeof artifactsReposTreeListStatus200ResultEntriesTypeEnum]
+
+export type ArtifactsReposTreeListStatus200 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: {
+    /**
+     * @description Entries under the resolved tree for this page.
+     */
+    entries: {
+      /**
+       * @pattern ^[0-9a-f]{40}$
+       */
+      hash: string;
+      mode: string;
+      name: string;
+      /**
+       * @description Path relative to the resolved directory (equals name at the top level).
+       */
+      path: string;
+      /**
+       * @description Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.
+       * @minimum 0
+       * @maximum 9007199254740991
+       */
+      size?: number | undefined;
+      type: ArtifactsReposTreeListStatus200ResultEntriesTypeEnumKey;
+    }[];
+    /**
+     * @description Present and true when this page hit a backfill cutoff, skipped a missing subtree, or omitted optional blob sizes (such as loose blobs or entries beyond the per-request size lookup cap). Because missing subtrees and loose-blob size omissions are persistent, callers should not retry automatically in a loop.
+     */
+    incomplete?: boolean | undefined;
+    /**
+     * @description Normalized directory path relative to the repository root (empty string for root).
+     */
+    path: string;
+    /**
+     * @description 40-character lowercase SHA-1 hash of the resolved tree object.
+     * @pattern ^[0-9a-f]{40}$
+     */
+    tree_hash: string;
+    /**
+     * @description True when more entries remain (see result_info.cursor) or recursive traversal stopped at max_depth.
+     */
+    truncated: boolean;
+  };
+  result_info?: {
+    /**
+     * @description Number of entries returned on this page.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    count: number;
+    /**
+     * @description Opaque pagination cursor for the next page; omitted on the final page.
+     */
+    cursor?: string | undefined;
+    /**
+     * @description Requested maximum number of entries per page.
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    per_page: number;
+  } | undefined;
+  success: true;
+}
+
+export type ArtifactsReposTreeListStatus400 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus401 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus403 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus404 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus500 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus503 = {
+  errors: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  messages: {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    code: number;
+    /**
+     * Format: `uri`
+     */
+    documentation_url?: string | undefined;
+    message: string;
+    source?: {
+      pointer?: string | undefined;
+    } | undefined;
+  }[];
+  result: object | null;
+  success: false;
+}
+
+export type ArtifactsReposTreeListStatus200Headers = {
+  'cache-control'?: string | undefined;
+}
+
+export type ArtifactsReposTreeListOptions = {
+  body?: never | undefined;
+  path: ArtifactsReposTreeListPath;
+  query?: ArtifactsReposTreeListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ArtifactsReposTreeListResponses = {
+  '200': ArtifactsReposTreeListStatus200;
+  '400': ArtifactsReposTreeListStatus400;
+  '401': ArtifactsReposTreeListStatus401;
+  '403': ArtifactsReposTreeListStatus403;
+  '404': ArtifactsReposTreeListStatus404;
+  '500': ArtifactsReposTreeListStatus500;
+  '503': ArtifactsReposTreeListStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ArtifactsReposTreeListResponse = ArtifactsReposTreeListStatus200
 
 export type ArtifactsReposTreeGetPath = {
   /**
@@ -258921,7 +258490,6 @@ export type ArtifactsReposTreeGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258937,7 +258505,6 @@ export type ArtifactsReposTreeGetStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -258953,6 +258520,12 @@ export type ArtifactsReposTreeGetStatus200 = {
     hash: string;
     mode: string;
     name: string;
+    /**
+     * @description Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+    size?: number | undefined;
     type: ArtifactsReposTreeGetStatus200ResultTypeEnumKey;
   }[];
   result_info?: ({
@@ -259005,7 +258578,6 @@ export type ArtifactsReposTreeGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259021,7 +258593,6 @@ export type ArtifactsReposTreeGetStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259042,7 +258613,6 @@ export type ArtifactsReposTreeGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259058,7 +258628,6 @@ export type ArtifactsReposTreeGetStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259079,7 +258648,6 @@ export type ArtifactsReposTreeGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259095,7 +258663,6 @@ export type ArtifactsReposTreeGetStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259116,7 +258683,6 @@ export type ArtifactsReposTreeGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259132,7 +258698,6 @@ export type ArtifactsReposTreeGetStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259153,7 +258718,6 @@ export type ArtifactsReposTreeGetStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259169,7 +258733,6 @@ export type ArtifactsReposTreeGetStatus422 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259190,7 +258753,6 @@ export type ArtifactsReposTreeGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259206,7 +258768,6 @@ export type ArtifactsReposTreeGetStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259274,7 +258835,6 @@ export type ArtifactsTokensCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259290,7 +258850,6 @@ export type ArtifactsTokensCreateStatus201 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259301,7 +258860,6 @@ export type ArtifactsTokensCreateStatus201 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     expires_at: string;
@@ -259359,7 +258917,6 @@ export type ArtifactsTokensCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259375,7 +258932,6 @@ export type ArtifactsTokensCreateStatus400 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259396,7 +258952,6 @@ export type ArtifactsTokensCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259412,7 +258967,6 @@ export type ArtifactsTokensCreateStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259433,7 +258987,6 @@ export type ArtifactsTokensCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259449,7 +259002,6 @@ export type ArtifactsTokensCreateStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259470,7 +259022,6 @@ export type ArtifactsTokensCreateStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259486,7 +259037,6 @@ export type ArtifactsTokensCreateStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259507,7 +259057,6 @@ export type ArtifactsTokensCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259523,7 +259072,6 @@ export type ArtifactsTokensCreateStatus409 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259544,7 +259092,6 @@ export type ArtifactsTokensCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259560,7 +259107,6 @@ export type ArtifactsTokensCreateStatus429 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259581,7 +259127,6 @@ export type ArtifactsTokensCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259597,7 +259142,6 @@ export type ArtifactsTokensCreateStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259687,7 +259231,6 @@ export type ArtifactsTokensRevokeStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259703,7 +259246,6 @@ export type ArtifactsTokensRevokeStatus200 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259765,7 +259307,6 @@ export type ArtifactsTokensRevokeStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259781,7 +259322,6 @@ export type ArtifactsTokensRevokeStatus401 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259802,7 +259342,6 @@ export type ArtifactsTokensRevokeStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259818,7 +259357,6 @@ export type ArtifactsTokensRevokeStatus403 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259839,7 +259377,6 @@ export type ArtifactsTokensRevokeStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259855,7 +259392,6 @@ export type ArtifactsTokensRevokeStatus404 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259876,7 +259412,6 @@ export type ArtifactsTokensRevokeStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -259892,7 +259427,6 @@ export type ArtifactsTokensRevokeStatus500 = {
      */
     code: number;
     /**
-     * @description
      * Format: `uri`
      */
     documentation_url?: string | undefined;
@@ -263193,7 +262727,6 @@ export type BotnetThreatFeedGetDayReportPath = {
 
 export type BotnetThreatFeedGetDayReportQuery = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -263207,7 +262740,6 @@ export type BotnetThreatFeedGetDayReportStatus200 = BotnetFeedApiResponseCommon 
      */
     cidr?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -263255,7 +262787,6 @@ export type BotnetThreatFeedGetFullReportStatus200 = BotnetFeedApiResponseCommon
      */
     cidr?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2014-01-01T05:20:00.12345Z
      */
@@ -265782,7 +265313,6 @@ export type DeleteWatermarkStatus200 = {
   result: {
     deleted: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -266463,7 +265993,6 @@ export type BrapiPostAccessibilityTreeBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -266474,7 +266003,6 @@ export type BrapiPostAccessibilityTreeBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -266821,7 +266349,6 @@ export type BrapiPostContentBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -266832,7 +266359,6 @@ export type BrapiPostContentBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -267097,6 +266623,44 @@ export type BrapiPostCrawlStatus429Headers = {
   'Retry-After': number;
 }
 
+export const brapiPostCrawlRequestFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiPostCrawlRequestFormatsEnumKey = (typeof brapiPostCrawlRequestFormatsEnum)[keyof typeof brapiPostCrawlRequestFormatsEnum]
+
+export const brapiPostCrawlRequestPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostCrawlRequestPdfOptionsFormatEnumKey = (typeof brapiPostCrawlRequestPdfOptionsFormatEnum)[keyof typeof brapiPostCrawlRequestPdfOptionsFormatEnum]
+
+export const brapiPostCrawlRequestFormatsEnum2 = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+} as const;
+
+export type BrapiPostCrawlRequestFormatsEnum2Key = (typeof brapiPostCrawlRequestFormatsEnum2)[keyof typeof brapiPostCrawlRequestFormatsEnum2]
+
 export type BrapiPostCrawlBody = {
   /**
    * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
@@ -267111,7 +266675,6 @@ export type BrapiPostCrawlBody = {
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -267122,7 +266685,6 @@ export type BrapiPostCrawlBody = {
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -267195,12 +266757,22 @@ export type BrapiPostCrawlBody = {
    * @default 100000
    */
   depth?: number | undefined;
+  /**
+   * @description CSS selectors to extract when `formats` includes `scrape`.
+   */
+  elements?: {
+    /**
+     * @minLength 1
+     * @maxLength 500
+     */
+    selector: string;
+  }[] | undefined;
   emulateMediaType?: string | undefined;
   /**
-   * @description Formats to return. Default is `html`.
+   * @description Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.
    * @default ["html"]
    */
-  formats?: ('html' | 'markdown' | 'json')[] | undefined;
+  formats?: BrapiPostCrawlRequestFormatsEnumKey[] | undefined;
   /**
    * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
    * @default {}
@@ -267218,6 +266790,7 @@ export type BrapiPostCrawlBody = {
      */
     waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
   } | undefined;
+  interestingOnly?: boolean | undefined;
   /**
    * @description Options for JSON extraction.
    */
@@ -267288,6 +266861,89 @@ export type BrapiPostCrawlBody = {
      */
     includeSubdomains?: boolean | undefined;
   } | undefined;
+  pdfOptions?: {
+    /**
+     * @description Whether to show the header and footer.
+     * @default false
+     */
+    displayHeaderFooter?: boolean | undefined;
+    /**
+     * @description HTML template for the print footer.
+     */
+    footerTemplate?: string | undefined;
+    /**
+     * @description Paper format. Takes priority over width and height if set.
+     * @default 'letter'
+     */
+    format?: BrapiPostCrawlRequestPdfOptionsFormatEnumKey | undefined;
+    /**
+     * @description HTML template for the print header.
+     */
+    headerTemplate?: string | undefined;
+    /**
+     * @description Sets the height of paper. Can be a number or string with unit.
+     */
+    height?: (string | number) | undefined;
+    /**
+     * @description Whether to print in landscape orientation.
+     * @default false
+     */
+    landscape?: boolean | undefined;
+    /**
+     * @description Set the PDF margins. Useful when setting header and footer.
+     */
+    margin?: {
+      bottom?: (string | number) | undefined;
+      left?: (string | number) | undefined;
+      right?: (string | number) | undefined;
+      top?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Hides default white background and allows generating pdfs with transparency.
+     * @default false
+     */
+    omitBackground?: boolean | undefined;
+    /**
+     * @description Generate document outline.
+     * @default false
+     */
+    outline?: boolean | undefined;
+    /**
+     * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+     */
+    pageRanges?: string | undefined;
+    /**
+     * @description Give CSS @page size priority over other size declarations.
+     * @default false
+     */
+    preferCSSPageSize?: boolean | undefined;
+    /**
+     * @description Set to true to print background graphics.
+     * @default false
+     */
+    printBackground?: boolean | undefined;
+    /**
+     * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+     * @minimum 0.1
+     * @maximum 2
+     * @default 1
+     */
+    scale?: number | undefined;
+    /**
+     * @description Generate tagged (accessible) PDF.
+     * @default true
+     */
+    tagged?: boolean | undefined;
+    /**
+     * @description Timeout in milliseconds.
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @description Sets the width of paper. Can be a number or string with unit.
+     */
+    width?: (string | number) | undefined;
+  } | undefined;
   /**
    * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
    */
@@ -267301,6 +266957,28 @@ export type BrapiPostCrawlBody = {
    * @default true
    */
   render?: true | undefined;
+  root?: string | undefined;
+  screenshotOptions?: {
+    captureBeyondViewport?: boolean | undefined;
+    clip?: {
+      height: number;
+      scale?: number | undefined;
+      width: number;
+      x: number;
+      y: number;
+    } | undefined;
+    fromSurface?: boolean | undefined;
+    fullPage?: boolean | undefined;
+    omitBackground?: boolean | undefined;
+    optimizeForSpeed?: boolean | undefined;
+    quality?: number | undefined;
+    /**
+     * @default png
+     */
+    type?: ('png' | 'jpeg' | 'webp') | undefined;
+  } | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
   setExtraHTTPHeaders?: {
     [key: string]: string;
   } | undefined;
@@ -267364,10 +267042,10 @@ export type BrapiPostCrawlBody = {
    */
   depth?: number | undefined;
   /**
-   * @description Formats to return. Default is `html`.
+   * @description Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow.
    * @default ["html"]
    */
-  formats?: ('html' | 'markdown' | 'json')[] | undefined;
+  formats?: BrapiPostCrawlRequestFormatsEnum2Key[] | undefined;
   /**
    * @description Options for JSON extraction.
    */
@@ -267698,6 +267376,7 @@ export type BrapiGetCrawlResultStatus200 = {
      * @description List of crawl job records.
      */
     records: {
+      accessibilityTree?: BrapiSerializedAXNode & object | undefined;
       /**
        * @description HTML content of the crawled URL. Null if unreadable or too large to inline.
        */
@@ -267712,6 +267391,10 @@ export type BrapiGetCrawlResultStatus200 = {
       json?: (({
         [key: string]: BrapiCrawlJsonValue;
       } | null) | (BrapiCrawlJsonValue[] | null) | (string | null)) | undefined;
+      /**
+       * @description Links found on the page that the crawler can follow. Null if unreadable or too large to inline.
+       */
+      links?: (string[] | null) | undefined;
       /**
        * @description Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
        */
@@ -267761,6 +267444,52 @@ export type BrapiGetCrawlResultStatus200 = {
        * @description Result of processing the URL. Absent for older records.
        */
       outcome?: BrapiGetCrawlResultStatus200ResultRecordsOutcomeEnumKey | undefined;
+      /**
+       * @description PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable.
+       */
+      pdf?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Elements matched by the requested selectors.
+       */
+      scrape?: ({
+        results: {
+          attributes: {
+            name: string;
+            value: string;
+          }[];
+          height?: number | undefined;
+          html: string;
+          left: number;
+          text?: string | undefined;
+          top: number;
+          width?: number | undefined;
+        }[];
+        selector: string;
+      }[] | null) | undefined;
+      /**
+       * @description Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable.
+       */
+      screenshot?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
       /**
        * @description Current status of the crawled URL.
        */
@@ -267880,6 +267609,11 @@ export const brapiGetCrawlRecordAssetFormatEnum = {
   html: 'html',
   markdown: 'markdown',
   json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
 } as const;
 
 export type BrapiGetCrawlRecordAssetFormatEnumKey = (typeof brapiGetCrawlRecordAssetFormatEnum)[keyof typeof brapiGetCrawlRecordAssetFormatEnum]
@@ -267905,7 +267639,7 @@ export type BrapiGetCrawlRecordAssetPath = {
 }
 
 /**
- * @description JSON content.
+ * @description JSON content or capture payload.
  */
 export type BrapiGetCrawlRecordAssetStatus200 = string
 
@@ -268098,6 +267832,14 @@ export type BrapiPostDevtoolsAcquireBody = {
      * @description Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com.
      */
     allowedDomains?: string[] | undefined;
+    /**
+     * @description Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains.
+     */
+    deniedDomainSets?: string[] | undefined;
+    /**
+     * @description Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains.
+     */
+    deniedDomains?: string[] | undefined;
   } | undefined;
 } | undefined
 
@@ -268698,7 +268440,6 @@ export type BrapiPutDevtoolsJsonNewPath = {
 
 export type BrapiPutDevtoolsJsonNewQuery = {
   /**
-   * @description
    * Format: `uri`
    */
   url?: string | undefined;
@@ -269546,7 +269287,6 @@ export type BrapiPostJsonBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -269557,7 +269297,6 @@ export type BrapiPostJsonBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -269922,7 +269661,6 @@ export type BrapiPostLinksBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -269933,7 +269671,6 @@ export type BrapiPostLinksBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -270286,7 +270023,6 @@ export type BrapiPostMarkdownBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -270297,7 +270033,6 @@ export type BrapiPostMarkdownBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -270603,7 +270338,6 @@ export type BrapiPostPdfBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -270614,7 +270348,6 @@ export type BrapiPostPdfBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -271281,7 +271014,6 @@ export type BrapiPostScrapeBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -271292,7 +271024,6 @@ export type BrapiPostScrapeBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -271597,7 +271328,6 @@ export type BrapiPostScreenshotBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -271608,7 +271338,6 @@ export type BrapiPostScreenshotBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -272557,7 +272286,6 @@ export type BrapiPostSnapshotBody = ({
     id?: string | undefined;
     type?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -272568,7 +272296,6 @@ export type BrapiPostSnapshotBody = ({
   addStyleTag?: {
     content?: string | undefined;
     /**
-     * @description
      * Format: `uri`
      */
     url?: string | undefined;
@@ -274656,7 +274383,6 @@ export type AccountSubscriptionsBulkCreateSubscriptionStatus400 = BillSubsApiRes
 export type AccountSubscriptionsBulkCreateSubscriptionBody = {
   coupon_code?: string | undefined;
   /**
-   * @description
    * Format: `int64`
    */
   payment_hold_id?: number | undefined;
@@ -275097,13 +274823,11 @@ export type CloudflareTunnelListCloudflareTunnelsQuery = {
    */
   readonly uuid?: TunnelTunnelId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
   was_active_at?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
@@ -275137,7 +274861,7 @@ export type CloudflareTunnelListCloudflareTunnelsQuery = {
 
 export type CloudflareTunnelListCloudflareTunnelsStatus200 = TunnelCfdTunnelResponseCollection
 
-export type CloudflareTunnelListCloudflareTunnelsStatus400 = TunnelCfdTunnelResponseCollection & TunnelApiResponseCommonFailure
+export type CloudflareTunnelListCloudflareTunnelsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelListCloudflareTunnelsOptions = {
   body?: never | undefined;
@@ -275167,7 +274891,7 @@ export type CloudflareTunnelCreateACloudflareTunnelPath = {
 
 export type CloudflareTunnelCreateACloudflareTunnelStatus200 = TunnelCfdTunnelResponseSingle
 
-export type CloudflareTunnelCreateACloudflareTunnelStatus400 = TunnelCfdTunnelResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelCreateACloudflareTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelCreateACloudflareTunnelBody = {
   /**
@@ -275224,7 +274948,7 @@ export type CloudflareTunnelDeleteACloudflareTunnelPath = {
 
 export type CloudflareTunnelDeleteACloudflareTunnelStatus200 = TunnelCfdTunnelResponseSingle
 
-export type CloudflareTunnelDeleteACloudflareTunnelStatus400 = TunnelCfdTunnelResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelDeleteACloudflareTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelDeleteACloudflareTunnelOptions = {
   body?: never | undefined;
@@ -275262,7 +274986,7 @@ export type CloudflareTunnelGetACloudflareTunnelPath = {
 
 export type CloudflareTunnelGetACloudflareTunnelStatus200 = TunnelCfdTunnelResponseSingle
 
-export type CloudflareTunnelGetACloudflareTunnelStatus400 = TunnelCfdTunnelResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetACloudflareTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetACloudflareTunnelOptions = {
   body?: never | undefined;
@@ -275300,7 +275024,7 @@ export type CloudflareTunnelUpdateACloudflareTunnelPath = {
 
 export type CloudflareTunnelUpdateACloudflareTunnelStatus200 = TunnelCfdTunnelResponseSingle
 
-export type CloudflareTunnelUpdateACloudflareTunnelStatus400 = TunnelCfdTunnelResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelUpdateACloudflareTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelUpdateACloudflareTunnelBody = {
   /**
@@ -275485,7 +275209,7 @@ export type CloudflareTunnelCleanUpCloudflareTunnelConnectionsQuery = {
 
 export type CloudflareTunnelCleanUpCloudflareTunnelConnectionsStatus200 = TunnelEmptyResponse
 
-export type CloudflareTunnelCleanUpCloudflareTunnelConnectionsStatus400 = TunnelEmptyResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelCleanUpCloudflareTunnelConnectionsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelCleanUpCloudflareTunnelConnectionsOptions = {
   body?: never | undefined;
@@ -275523,7 +275247,7 @@ export type CloudflareTunnelListCloudflareTunnelConnectionsPath = {
 
 export type CloudflareTunnelListCloudflareTunnelConnectionsStatus200 = TunnelTunnelConnectionsResponse
 
-export type CloudflareTunnelListCloudflareTunnelConnectionsStatus400 = TunnelTunnelConnectionsResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelListCloudflareTunnelConnectionsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelListCloudflareTunnelConnectionsOptions = {
   body?: never | undefined;
@@ -275569,7 +275293,7 @@ export type CloudflareTunnelGetCloudflareTunnelConnectorPath = {
 
 export type CloudflareTunnelGetCloudflareTunnelConnectorStatus200 = TunnelTunnelClientResponse
 
-export type CloudflareTunnelGetCloudflareTunnelConnectorStatus400 = TunnelTunnelClientResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetCloudflareTunnelConnectorStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetCloudflareTunnelConnectorOptions = {
   body?: never | undefined;
@@ -275607,7 +275331,7 @@ export type CloudflareTunnelGetACloudflareTunnelManagementTokenPath = {
 
 export type CloudflareTunnelGetACloudflareTunnelManagementTokenStatus200 = TunnelTunnelResponseToken
 
-export type CloudflareTunnelGetACloudflareTunnelManagementTokenStatus400 = TunnelTunnelResponseToken & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetACloudflareTunnelManagementTokenStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetACloudflareTunnelManagementTokenBody = {
   resources: TunnelManagementResourcesKey[];
@@ -275649,7 +275373,7 @@ export type CloudflareTunnelGetACloudflareTunnelTokenPath = {
 
 export type CloudflareTunnelGetACloudflareTunnelTokenStatus200 = TunnelTunnelResponseToken
 
-export type CloudflareTunnelGetACloudflareTunnelTokenStatus400 = TunnelTunnelResponseToken & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetACloudflareTunnelTokenStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetACloudflareTunnelTokenOptions = {
   body?: never | undefined;
@@ -278130,7 +277854,6 @@ export type PostEventCreateBody = {
    */
   datasetId?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278184,7 +277907,6 @@ export type PostEventCreateBody = {
    */
   source?: {
     /**
-     * @description
      * Format: `uuid`
      */
     resourceId: string;
@@ -278335,7 +278057,6 @@ export type PostEventCreateBulkBody = {
      */
     datasetId?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -278509,7 +278230,6 @@ export type GetGroupListPath = {
 
 export type GetGroupListStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278523,7 +278243,6 @@ export type GetGroupListStatus200 = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278571,7 +278290,6 @@ export type PostGroupCreatePath = {
 
 export type PostGroupCreateStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278585,7 +278303,6 @@ export type PostGroupCreateStatus200 = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278692,7 +278409,6 @@ export type GetGroupReadPath = {
 
 export type GetGroupReadStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278711,13 +278427,11 @@ export type GetGroupReadStatus200 = {
      */
     accountTag?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
     createdAt?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -278732,7 +278446,6 @@ export type GetGroupReadStatus200 = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278784,7 +278497,6 @@ export type PutGroupUpdatePath = {
 
 export type PutGroupUpdateStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278798,7 +278510,6 @@ export type PutGroupUpdateStatus200 = {
    */
   name: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278869,13 +278580,11 @@ export type GetGroupMemberListStatus200 = {
    */
   accountTag?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
   createdAt?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -278935,13 +278644,11 @@ export type PostGroupMemberCreateStatus200 = {
    */
   accountTag?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
   createdAt?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -279792,7 +279499,6 @@ export type GetIndicatorListLegacyQuery = {
 export type GetIndicatorListLegacyStatus200 = {
   indicators: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -279833,7 +279539,6 @@ export type GetIndicatorListLegacyStatus200 = {
      */
     sources: {
       /**
-       * @description
        * Format: `uuid`
        */
       resourceId: string;
@@ -279859,7 +279564,6 @@ export type GetIndicatorListLegacyStatus200 = {
      */
     tlp?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -280007,7 +279711,6 @@ export type PostIndicatorCreatePath = {
 
 export type PostIndicatorCreateStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -280058,7 +279761,6 @@ export type PostIndicatorCreateStatus200 = {
    */
   tlp?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -280268,7 +279970,6 @@ export type GetIndicatorReadPath = {
 
 export type GetIndicatorReadStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -280319,7 +280020,6 @@ export type GetIndicatorReadStatus200 = {
    */
   tlp?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -280379,7 +280079,6 @@ export type PatchIndicatorUpdatePath = {
 
 export type PatchIndicatorUpdateStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -280430,7 +280129,6 @@ export type PatchIndicatorUpdateStatus200 = {
    */
   tlp?: (string | null) | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -281017,7 +280715,6 @@ export type GetPermissionListStatus200SubjectTypeEnumKey = (typeof getPermission
 
 export type GetPermissionListStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -281044,7 +280741,6 @@ export type GetPermissionListStatus200 = {
    */
   subjectType: GetPermissionListStatus200SubjectTypeEnumKey;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -281124,7 +280820,6 @@ export type PostPermissionCreateStatus200SubjectTypeEnumKey = (typeof postPermis
 
 export type PostPermissionCreateStatus200 = {
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -281151,7 +280846,6 @@ export type PostPermissionCreateStatus200 = {
    */
   subjectType: PostPermissionCreateStatus200SubjectTypeEnumKey;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -281441,7 +281135,6 @@ export type GetDatasetTagIndicatorsListStatus200 = {
   failedShardCount?: number | undefined;
   indicators: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -281492,7 +281185,6 @@ export type GetDatasetTagIndicatorsListStatus200 = {
      */
     tlp?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -283420,7 +283112,6 @@ export type GetIndicatorListStatus200 = {
     indicators: {
       items: {
         /**
-         * @description
          * Format: `date-time`
          * @example 2022-04-01T00:00:00Z
          */
@@ -283461,7 +283152,6 @@ export type GetIndicatorListStatus200 = {
          */
         sources: {
           /**
-           * @description
            * Format: `uuid`
            */
           resourceId: string;
@@ -283487,7 +283177,6 @@ export type GetIndicatorListStatus200 = {
          */
         tlp?: (string | null) | undefined;
         /**
-         * @description
          * Format: `date-time`
          * @example 2022-04-01T00:00:00Z
          */
@@ -287842,7 +287531,6 @@ export type GetTagIndicatorsListStatus200 = {
   failedShardCount?: number | undefined;
   indicators: {
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -287893,7 +287581,6 @@ export type GetTagIndicatorsListStatus200 = {
      */
     tlp?: (string | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2022-04-01T00:00:00Z
      */
@@ -288495,7 +288182,6 @@ export type PatchEventUpdateBulkBody = {
      */
     category?: string | undefined;
     /**
-     * @description
      * Format: `date-time`
      * @example 2025-12-19T00:00:00Z
      */
@@ -288855,7 +288541,6 @@ export type PatchEventUpdateBody = {
    */
   category?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2025-12-19T00:00:00Z
    */
@@ -288866,7 +288551,6 @@ export type PatchEventUpdateBody = {
    */
   datasetId: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -289047,7 +288731,6 @@ export type PostEventUpdateBody = {
    */
   category?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2025-12-19T00:00:00Z
    */
@@ -289058,7 +288741,6 @@ export type PostEventUpdateBody = {
    */
   datasetId: string;
   /**
-   * @description
    * Format: `date-time`
    * @example 2022-04-01T00:00:00Z
    */
@@ -291999,7 +291681,6 @@ export type CloudforceOneValidateRuleBody = {
    */
   content: string;
   /**
-   * @description
    * Format: `uuid`
    */
   excludeRuleId?: string | undefined;
@@ -292985,7 +292666,6 @@ export type PostDomainTrialStatus200 = {
      */
     domain_id: number;
     /**
-     * @description
      * Format: `date-time`
      */
     first_seen: string;
@@ -294609,7 +294289,6 @@ export type GetBrandProtectionUrlInfoQuery = {
    */
   url?: string | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   url_id?: string | undefined;
@@ -294630,7 +294309,6 @@ export type GetBrandProtectionUrlInfoStatus200 = {
     submitted_at: string;
     url: string;
     /**
-     * @description
      * Format: `uuid`
      */
     url_id: string;
@@ -294688,7 +294366,6 @@ export type PostBrandProtectionUrlSubmitStatus201 = {
     skipped_urls: {
       url: string;
       /**
-       * @description
        * Format: `uuid`
        */
       url_id: string;
@@ -294696,7 +294373,6 @@ export type PostBrandProtectionUrlSubmitStatus201 = {
     submitted_urls: {
       url: string;
       /**
-       * @description
        * Format: `uuid`
        */
       url_id: string;
@@ -294817,7 +294493,6 @@ export type PostCollectionCreateStatus201 = {
     columns: {
       default_value: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       id: string;
@@ -294830,14 +294505,12 @@ export type PostCollectionCreateStatus201 = {
       type: PostCollectionCreateStatus201ResultColumnsTypeEnumKey;
     }[];
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
     created_by: string;
     description?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -294850,7 +294523,6 @@ export type PostCollectionCreateStatus201 = {
     status: PostCollectionCreateStatus201ResultStatusEnumKey;
     tags?: string[] | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     updated_at: string;
@@ -295170,7 +294842,6 @@ export type PostColumnAddStatus200ResultTypeEnumKey = (typeof postColumnAddStatu
 export type PostColumnAddStatus200 = {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -296873,7 +296544,6 @@ export type PostPirInterestBacktestCreateStatus400 = unknown
 
 export type PostPirInterestBacktestCreateBody = {
   /**
-   * @description
    * Format: `date-time`
    */
   as_of?: string | undefined;
@@ -296983,7 +296653,6 @@ export type PostPirInterestEvaluationCreateStatus400 = unknown
 
 export type PostPirInterestEvaluationCreateBody = {
   /**
-   * @description
    * Format: `date-time`
    */
   as_of?: string | undefined;
@@ -297372,7 +297041,6 @@ export type GetPirAllMatchAggregatesStatus200 = {
       } | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -297645,7 +297313,6 @@ export type DeletePirDeletePath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -297678,7 +297345,6 @@ export type GetPirGetPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -297711,7 +297377,6 @@ export type PutPirUpdatePath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -298045,7 +297710,6 @@ export type GetPirMatchesListPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -298108,7 +297772,6 @@ export type PatchPirMatchesTriagePath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -298173,7 +297836,6 @@ export type GetPirMatchAggregatesPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -298381,7 +298043,6 @@ export type GetPirMatchSeriesPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   priorityId: string;
@@ -299264,7 +298925,6 @@ export type GetRequestQuotaPath = {
 export type GetRequestQuotaStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     anniversary_date: string;
@@ -299283,12 +298943,10 @@ export type GetRequestQuotaStatus200 = {
      */
     annual_used: number;
     /**
-     * @description
      * Format: `date-time`
      */
     quarter_end: string;
     /**
-     * @description
      * Format: `date-time`
      */
     quarter_start: string;
@@ -300862,17 +300520,14 @@ export type SearchThreatIntelligenceStatus200 = {
     count: number;
     items: ({
       /**
-       * @description
        * Format: `uuid`
        */
       article_id: string;
       /**
-       * @description
        * Format: `uuid`
        */
       feed_id: string;
       /**
-       * @description
        * Format: `date-time`
        */
       published_at: string | null;
@@ -300880,7 +300535,6 @@ export type SearchThreatIntelligenceStatus200 = {
       type: 'article';
     } | {
       /**
-       * @description
        * Format: `uuid`
        */
       actor_id: string;
@@ -300894,7 +300548,6 @@ export type SearchThreatIntelligenceStatus200 = {
     } | {
       description: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       tag_id: string;
@@ -300902,12 +300555,10 @@ export type SearchThreatIntelligenceStatus200 = {
       value: string;
     } | {
       /**
-       * @description
        * Format: `uuid`
        */
       dataset_id: string;
       /**
-       * @description
        * Format: `uuid`
        */
       event_id: string;
@@ -300915,12 +300566,10 @@ export type SearchThreatIntelligenceStatus200 = {
       type: 'event';
     } | {
       /**
-       * @description
        * Format: `uuid`
        */
       dataset_id: string;
       /**
-       * @description
        * Format: `uuid`
        */
       indicator_id: string;
@@ -300928,7 +300577,6 @@ export type SearchThreatIntelligenceStatus200 = {
       tags: {
         category_name?: string | undefined;
         /**
-         * @description
          * Format: `uuid`
          */
         uuid: string;
@@ -301281,13 +300929,11 @@ export type RssArticleListStatus200 = {
       event_id: string | null;
       feed_display_name: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       feed_id: string;
       fetched_at: string;
       /**
-       * @description
        * Format: `uuid`
        */
       id: string;
@@ -301339,7 +300985,6 @@ export type RssArticleListStatus200 = {
            */
           band: RssArticleListStatus200ResultArticlesRelevancePirsBandEnumKey;
           /**
-           * @description
            * Format: `uuid`
            */
           pir_id: string;
@@ -301364,12 +301009,10 @@ export type RssArticleListStatus200 = {
       tags: {
         applied_by: RssArticleListStatus200ResultArticlesTagsAppliedByEnumKey;
         /**
-         * @description
          * Format: `uuid`
          */
         categoryId: string | null;
         /**
-         * @description
          * Format: `uuid`
          */
         uuid: string;
@@ -301804,13 +301447,11 @@ export type RssArticleGetStatus200 = {
     content_r2_key: string | null;
     feed_display_name: string | null;
     /**
-     * @description
      * Format: `uuid`
      */
     feed_id: string;
     fetched_at: string;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -301953,7 +301594,6 @@ export type RssArticleGetStatus200 = {
          */
         band: RssArticleGetStatus200ResultRelevancePirsBandEnumKey;
         /**
-         * @description
          * Format: `uuid`
          */
         pir_id: string;
@@ -301982,12 +301622,10 @@ export type RssArticleGetStatus200 = {
     tags: {
       applied_by: RssArticleGetStatus200ResultTagsAppliedByEnumKey;
       /**
-       * @description
        * Format: `uuid`
        */
       categoryId: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       uuid: string;
@@ -302067,13 +301705,11 @@ export type RssArticleMarkReadStatus200 = {
     content_r2_key: string | null;
     feed_display_name: string | null;
     /**
-     * @description
      * Format: `uuid`
      */
     feed_id: string;
     fetched_at: string;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -302103,12 +301739,10 @@ export type RssArticleMarkReadStatus200 = {
     tags: {
       applied_by: RssArticleMarkReadStatus200ResultTagsAppliedByEnumKey;
       /**
-       * @description
        * Format: `uuid`
        */
       categoryId: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       uuid: string;
@@ -302382,7 +302016,6 @@ export type RssArticleReprocessStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     article_id: string;
@@ -302806,12 +302439,10 @@ export type RssArticleSkillRunStatus200 = {
     tags: {
       applied_by: RssArticleSkillRunStatus200ResultTagsAppliedByEnumKey;
       /**
-       * @description
        * Format: `uuid`
        */
       categoryId: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       uuid: string;
@@ -302819,7 +302450,6 @@ export type RssArticleSkillRunStatus200 = {
     }[];
   } | {
     /**
-     * @description
      * Format: `uuid`
      */
     article_id: string;
@@ -302830,13 +302460,11 @@ export type RssArticleSkillRunStatus200 = {
           fetched_at: string;
           published_at: string;
           /**
-           * @description
            * Format: `uuid`
            */
           source_article_id: string;
           source_feed_category?: (string | null) | undefined;
           /**
-           * @description
            * Format: `uuid`
            */
           source_feed_id: string;
@@ -302865,7 +302493,6 @@ export type RssArticleSkillRunStatus200 = {
           skill_version: '1.1.0';
         };
         /**
-         * @description
          * Format: `uuid`
          */
         target_indicator_id: string;
@@ -302875,7 +302502,6 @@ export type RssArticleSkillRunStatus200 = {
       generated_at: string;
       schema_version: '1.1.0';
       /**
-       * @description
        * Format: `uuid`
        */
       source_article_id: string;
@@ -302911,7 +302537,6 @@ export type RssArticleSkillRunStatus200 = {
     output_schema: string;
     persisted: true;
     /**
-     * @description
      * Format: `uuid`
      */
     skill_id: string;
@@ -302995,12 +302620,10 @@ export type RssArticleTagGenerateStatus200 = {
     tags: {
       applied_by: RssArticleTagGenerateStatus200ResultTagsAppliedByEnumKey;
       /**
-       * @description
        * Format: `uuid`
        */
       categoryId: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       uuid: string;
@@ -303060,12 +302683,10 @@ export type RssArticleTagAddStatus201 = {
   result: {
     applied_by: RssArticleTagAddStatus201ResultAppliedByEnumKey;
     /**
-     * @description
      * Format: `uuid`
      */
     categoryId: string | null;
     /**
-     * @description
      * Format: `uuid`
      */
     uuid: string;
@@ -303139,12 +302760,10 @@ export type RssArticleTagRemoveStatus200 = {
   result: {
     applied_by: RssArticleTagRemoveStatus200ResultAppliedByEnumKey;
     /**
-     * @description
      * Format: `uuid`
      */
     categoryId: string | null;
     /**
-     * @description
      * Format: `uuid`
      */
     uuid: string;
@@ -303334,7 +302953,6 @@ export type RssFeedListStatus200 = {
       display_name: string | null;
       enabled: boolean;
       /**
-       * @description
        * Format: `uuid`
        */
       id: string;
@@ -303480,7 +303098,6 @@ export type RssFeedCreateStatus201 = {
     display_name: string | null;
     enabled: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -303706,7 +303323,6 @@ export type RssFeedPollStatus200 = {
     feeds: {
       feed_enabled?: boolean | undefined;
       /**
-       * @description
        * Format: `uuid`
        */
       feed_id: string;
@@ -303774,7 +303390,6 @@ export type RssFeedDeleteStatus200 = {
     display_name: string | null;
     enabled: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -303874,7 +303489,6 @@ export type RssFeedUpdateStatus200 = {
     display_name: string | null;
     enabled: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -304062,7 +303676,6 @@ export type RssFeedSkillsGetStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     feed_id: string;
@@ -304138,7 +303751,6 @@ export type RssFeedSkillsSetStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     feed_id: string;
@@ -304237,6 +303849,12 @@ export type RssArticleIndicatorListQuery = {
    */
   article_id?: string | undefined;
   /**
+   * @description Exact indicator value filter, for example `evil.example` or a full URL. Unlike `search`, it matches the whole value only.
+   * @minLength 1
+   * @maxLength 2048
+   */
+  value?: string | undefined;
+  /**
    * @description NFC-normalized and trimmed, case-insensitive literal substring search of indicator values. Requires 3–500 Unicode code points; the upper code-point bound is described here because OpenAPI string length cannot precisely express it without imposing UTF-16 semantics.
    */
   search?: string | undefined;
@@ -304259,7 +303877,7 @@ export type RssArticleIndicatorListQuery = {
    */
   include_total?: boolean | undefined;
   /**
-   * @description Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`.
+   * @description Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`.
    * @minLength 1
    */
   cursor?: string | undefined;
@@ -304272,7 +303890,6 @@ export type RssArticleIndicatorListStatus200 = {
   result: {
     indicators: {
       /**
-       * @description
        * Format: `uuid`
        */
       article_id: string;
@@ -304281,17 +303898,26 @@ export type RssArticleIndicatorListStatus200 = {
        * @description Threat Events dataset identifier for navigating from this indicator. Null when the account feeds dataset mapping is unavailable.
        */
       dataset_id: string | null;
+      /**
+       * @description Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded.
+       */
+      event: {
+        id: string;
+        published_at: string;
+      } | null;
       feed_display_name: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       feed_id: string;
       /**
-       * @description
        * Format: `uuid`
        */
       id: string;
+      /**
+       * @description Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded.
+       */
+      observed_at: string | null;
       type: string;
       value: string;
     }[];
@@ -304375,22 +304001,18 @@ export type SearchThreatSignalsStatus200 = {
     count: number;
     results: {
       /**
-       * @description
        * Format: `uuid`
        */
       article_id: string;
       /**
-       * @description
        * Format: `uuid`
        */
       dataset_id: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       event_id: string | null;
       /**
-       * @description
        * Format: `uuid`
        */
       feed_id: string;
@@ -305099,7 +304721,6 @@ export type ListCnisQuery = {
    */
   tunnel_id?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   cursor?: (number | null) | undefined;
@@ -305311,7 +304932,6 @@ export type ListInterconnectsQuery = {
    */
   type?: (string | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   cursor?: (number | null) | undefined;
@@ -305670,7 +305290,6 @@ export type ListSlotsQuery = {
    */
   occupied?: (boolean | null) | undefined;
   /**
-   * @description
    * Format: `int32`
    */
   cursor?: (number | null) | undefined;
@@ -305706,7 +305325,6 @@ export type ListSlotsResponse = ListSlotsStatus200
 
 export type GetSlotPath = {
   /**
-   * @description
    * Format: `uuid`
    */
   slot: string;
@@ -305833,7 +305451,6 @@ export type ConnectivityServicesPostResponse = ConnectivityServicesPostStatus200
 export type ConnectivityServicesDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   serviceId: string;
@@ -305863,7 +305480,6 @@ export type ConnectivityServicesDeleteResponse = ConnectivityServicesDeleteStatu
 export type ConnectivityServicesGetPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   serviceId: string;
@@ -305895,7 +305511,6 @@ export type ConnectivityServicesGetResponse = ConnectivityServicesGetStatus200
 export type ConnectivityServicesPutPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   serviceId: string;
@@ -311278,13 +310893,11 @@ export type D1ListInsightsDatabasesStatus200 = D1ApiResponseCommon & {
      */
     query_window?: {
       /**
-       * @description
        * Format: `date-time`
        * @example 2026-10-01T00:00:00Z
        */
       from?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        * @example 2026-10-02T00:00:00Z
        */
@@ -311388,13 +311001,11 @@ export type D1ListInsightsQueriesStatus200 = D1ApiResponseCommon & {
      */
     query_window?: {
       /**
-       * @description
        * Format: `date-time`
        * @example 2026-10-01T00:00:00Z
        */
       from?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        * @example 2026-10-02T00:00:00Z
        */
@@ -320482,7 +320093,6 @@ export type DlpCustomPromptTopicsCreateResponse = DlpCustomPromptTopicsCreateSta
 export type DlpCustomPromptTopicsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -320514,7 +320124,6 @@ export type DlpCustomPromptTopicsDeleteResponse = DlpCustomPromptTopicsDeleteSta
 export type DlpCustomPromptTopicsGetPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -320546,7 +320155,6 @@ export type DlpCustomPromptTopicsGetResponse = DlpCustomPromptTopicsGetStatus200
 export type DlpCustomPromptTopicsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -320642,7 +320250,6 @@ export type DlpDataClassesCreateResponse = DlpDataClassesCreateStatus200
 export type DlpDataClassesDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   dataClassId: string;
@@ -320674,7 +320281,6 @@ export type DlpDataClassesDeleteResponse = DlpDataClassesDeleteStatus200
 export type DlpDataClassesReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   dataClassId: string;
@@ -320706,7 +320312,6 @@ export type DlpDataClassesReadResponse = DlpDataClassesReadStatus200
 export type DlpDataClassesUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   dataClassId: string;
@@ -320802,7 +320407,6 @@ export type DlpDataTagCategoriesCreateResponse = DlpDataTagCategoriesCreateStatu
 export type DlpDataTagCategoriesDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
@@ -320834,7 +320438,6 @@ export type DlpDataTagCategoriesDeleteResponse = DlpDataTagCategoriesDeleteStatu
 export type DlpDataTagCategoriesReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
@@ -320866,7 +320469,6 @@ export type DlpDataTagCategoriesReadResponse = DlpDataTagCategoriesReadStatus200
 export type DlpDataTagCategoriesUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
@@ -320903,7 +320505,6 @@ export type DlpDataTagCategoriesUpdateResponse = DlpDataTagCategoriesUpdateStatu
 export type DlpDataTagsListPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
@@ -320935,7 +320536,6 @@ export type DlpDataTagsListResponse = DlpDataTagsListStatus200
 export type DlpDataTagsCreatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
@@ -320972,12 +320572,10 @@ export type DlpDataTagsCreateResponse = DlpDataTagsCreateStatus200
 export type DlpDataTagsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   tagId: string;
@@ -321009,12 +320607,10 @@ export type DlpDataTagsDeleteResponse = DlpDataTagsDeleteStatus200
 export type DlpDataTagsReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   tagId: string;
@@ -321046,12 +320642,10 @@ export type DlpDataTagsReadResponse = DlpDataTagsReadStatus200
 export type DlpDataTagsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   categoryId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   tagId: string;
@@ -321115,7 +320709,6 @@ export type DlpDataTagCategoryTemplatesListResponse = DlpDataTagCategoryTemplate
 export type DlpDataTagCategoryTemplateReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   templateId: string;
@@ -321206,7 +320799,6 @@ export type DlpDatasetsCreateResponse = DlpDatasetsCreateStatus200
 export type DlpDatasetsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
@@ -321236,7 +320828,6 @@ export type DlpDatasetsDeleteResponse = DlpDatasetsDeleteStatus200
 export type DlpDatasetsReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
@@ -321268,7 +320859,6 @@ export type DlpDatasetsReadResponse = DlpDatasetsReadStatus200
 export type DlpDatasetsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
@@ -321305,7 +320895,6 @@ export type DlpDatasetsUpdateResponse = DlpDatasetsUpdateStatus200
 export type DlpDatasetsCreateVersionPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
@@ -321337,12 +320926,10 @@ export type DlpDatasetsCreateVersionResponse = DlpDatasetsCreateVersionStatus200
 export type DlpDatasetsUploadVersionPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
@@ -321379,12 +320966,10 @@ export type DlpDatasetsUploadVersionResponse = DlpDatasetsUploadVersionStatus200
 export type DlpDatasetsDefineColumnsPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
@@ -321421,17 +321006,14 @@ export type DlpDatasetsDefineColumnsResponse = DlpDatasetsDefineColumnsStatus200
 export type DlpDatasetsUploadDatasetColumnPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   datasetId: string;
   /**
-   * @description
    * Format: `int64`
    */
   version: number;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -321527,7 +321109,6 @@ export type DlpDocumentFingerprintsCreateResponse = DlpDocumentFingerprintsCreat
 export type DlpDocumentFingerprintsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   documentFingerprintId: string;
@@ -321557,7 +321138,6 @@ export type DlpDocumentFingerprintsDeleteResponse = DlpDocumentFingerprintsDelet
 export type DlpDocumentFingerprintsReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   documentFingerprintId: string;
@@ -321589,7 +321169,6 @@ export type DlpDocumentFingerprintsReadResponse = DlpDocumentFingerprintsReadSta
 export type DlpDocumentFingerprintsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   documentFingerprintId: string;
@@ -321626,7 +321205,6 @@ export type DlpDocumentFingerprintsUpdateResponse = DlpDocumentFingerprintsUpdat
 export type DlpDocumentFingerprintsUploadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   documentFingerprintId: string;
@@ -321818,7 +321396,6 @@ export type DlpEmailScannerCreateRuleResponse = DlpEmailScannerCreateRuleStatus2
 export type DlpEmailScannerDeleteRulePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   ruleId: string;
@@ -321850,7 +321427,6 @@ export type DlpEmailScannerDeleteRuleResponse = DlpEmailScannerDeleteRuleStatus2
 export type DlpEmailScannerGetRulePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   ruleId: string;
@@ -321882,7 +321458,6 @@ export type DlpEmailScannerGetRuleResponse = DlpEmailScannerGetRuleStatus200
 export type DlpEmailScannerUpdateRulePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   ruleId: string;
@@ -321978,7 +321553,6 @@ export type DlpEntriesCreateEntryResponse = DlpEntriesCreateEntryStatus200
 export type DlpEntriesUpdateCustomEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322047,7 +321621,6 @@ export type DlpEntriesCreateIntegrationEntryResponse = DlpEntriesCreateIntegrati
 export type DlpEntriesDeleteIntegrationEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322079,7 +321652,6 @@ export type DlpEntriesDeleteIntegrationEntryResponse = DlpEntriesDeleteIntegrati
 export type DlpEntriesUpdateIntegrationEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322148,7 +321720,6 @@ export type DlpEntriesCreatePredefinedEntryResponse = DlpEntriesCreatePredefined
 export type DlpEntriesDeletePredefinedEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322180,7 +321751,6 @@ export type DlpEntriesDeletePredefinedEntryResponse = DlpEntriesDeletePredefined
 export type DlpEntriesUpdatePredefinedEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322217,7 +321787,6 @@ export type DlpEntriesUpdatePredefinedEntryResponse = DlpEntriesUpdatePredefined
 export type DlpEntriesDeleteEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322249,7 +321818,6 @@ export type DlpEntriesDeleteEntryResponse = DlpEntriesDeleteEntryStatus200
 export type DlpEntriesGetDlpEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322281,7 +321849,6 @@ export type DlpEntriesGetDlpEntryResponse = DlpEntriesGetDlpEntryStatus200
 export type DlpEntriesUpdateEntryPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   entryId: string;
@@ -322538,7 +322105,6 @@ export type DlpProfilesCreateCustomProfilesResponse = DlpProfilesCreateCustomPro
 export type DlpProfilesDeleteCustomProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322570,7 +322136,6 @@ export type DlpProfilesDeleteCustomProfileResponse = DlpProfilesDeleteCustomProf
 export type DlpProfilesGetCustomProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322602,7 +322167,6 @@ export type DlpProfilesGetCustomProfileResponse = DlpProfilesGetCustomProfileSta
 export type DlpProfilesUpdateCustomProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322639,7 +322203,6 @@ export type DlpProfilesUpdateCustomProfileResponse = DlpProfilesUpdateCustomProf
 export type DlpProfilesDeleteIntegrationProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322684,7 +322247,6 @@ export type DlpProfilesDeleteIntegrationProfileResponse = DlpProfilesDeleteInteg
 export type DlpProfilesListIntegrationProfileReferencesPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322752,7 +322314,6 @@ export type DlpProfilesCreatePredefinedProfileResponse = DlpProfilesCreatePredef
 export type DlpProfilesDeletePredefinedProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322784,7 +322345,6 @@ export type DlpProfilesDeletePredefinedProfileResponse = DlpProfilesDeletePredef
 export type DlpProfilesGetPredefinedProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322816,7 +322376,6 @@ export type DlpProfilesGetPredefinedProfileResponse = DlpProfilesGetPredefinedPr
 export type DlpProfilesUpdatePredefinedProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322853,7 +322412,6 @@ export type DlpProfilesUpdatePredefinedProfileResponse = DlpProfilesUpdatePredef
 export type DlpProfilesGetPredefinedProfileConfigPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322885,7 +322443,6 @@ export type DlpProfilesGetPredefinedProfileConfigResponse = DlpProfilesGetPredef
 export type DlpProfilesCreatePredefinedProfileConfigPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322922,7 +322479,6 @@ export type DlpProfilesCreatePredefinedProfileConfigResponse = DlpProfilesCreate
 export type DlpProfilesUpdatePredefinedProfileConfigPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -322959,7 +322515,6 @@ export type DlpProfilesUpdatePredefinedProfileConfigResponse = DlpProfilesUpdate
 export type DlpProfilesGetDlpProfilePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   profileId: string;
@@ -323077,7 +322632,6 @@ export type DlpSensitivityGroupTemplatesListResponse = DlpSensitivityGroupTempla
 export type DlpSensitivityGroupTemplateReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   templateId: string;
@@ -323109,7 +322663,6 @@ export type DlpSensitivityGroupTemplateReadResponse = DlpSensitivityGroupTemplat
 export type DlpSensitivityGroupsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323141,7 +322694,6 @@ export type DlpSensitivityGroupsDeleteResponse = DlpSensitivityGroupsDeleteStatu
 export type DlpSensitivityGroupsReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323173,7 +322725,6 @@ export type DlpSensitivityGroupsReadResponse = DlpSensitivityGroupsReadStatus200
 export type DlpSensitivityGroupsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323210,7 +322761,6 @@ export type DlpSensitivityGroupsUpdateResponse = DlpSensitivityGroupsUpdateStatu
 export type DlpSensitivityGroupsGetLevelOrderPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323246,7 +322796,6 @@ export type DlpSensitivityGroupsGetLevelOrderResponse = DlpSensitivityGroupsGetL
 export type DlpSensitivityGroupsPutLevelOrderPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323287,7 +322836,6 @@ export type DlpSensitivityGroupsPutLevelOrderResponse = DlpSensitivityGroupsPutL
 export type DlpSensitivityLevelsListPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323319,7 +322867,6 @@ export type DlpSensitivityLevelsListResponse = DlpSensitivityLevelsListStatus200
 export type DlpSensitivityLevelsCreatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
@@ -323356,12 +322903,10 @@ export type DlpSensitivityLevelsCreateResponse = DlpSensitivityLevelsCreateStatu
 export type DlpSensitivityLevelsDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityLevelId: string;
@@ -323393,12 +322938,10 @@ export type DlpSensitivityLevelsDeleteResponse = DlpSensitivityLevelsDeleteStatu
 export type DlpSensitivityLevelsReadPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityLevelId: string;
@@ -323430,12 +322973,10 @@ export type DlpSensitivityLevelsReadResponse = DlpSensitivityLevelsReadStatus200
 export type DlpSensitivityLevelsUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityGroupId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   sensitivityLevelId: string;
@@ -323699,7 +323240,6 @@ export type DlpValidatorsCreateProximityWordsValidatorResponse = DlpValidatorsCr
 export type DlpValidatorsDeleteProximityWordsValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323731,7 +323271,6 @@ export type DlpValidatorsDeleteProximityWordsValidatorResponse = DlpValidatorsDe
 export type DlpValidatorsGetProximityWordsValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323767,7 +323306,6 @@ export type DlpValidatorsGetProximityWordsValidatorResponse = DlpValidatorsGetPr
 export type DlpValidatorsUpdateProximityWordsValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323870,7 +323408,6 @@ export type DlpValidatorsCreateWorkerValidatorResponse = DlpValidatorsCreateWork
 export type DlpValidatorsDeleteWorkerValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323902,7 +323439,6 @@ export type DlpValidatorsDeleteWorkerValidatorResponse = DlpValidatorsDeleteWork
 export type DlpValidatorsGetWorkerValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323937,7 +323473,6 @@ export type DlpValidatorsGetWorkerValidatorResponse = DlpValidatorsGetWorkerVali
 export type DlpValidatorsUpdateWorkerValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -323977,7 +323512,6 @@ export type DlpValidatorsUpdateWorkerValidatorResponse = DlpValidatorsUpdateWork
 export type DlpValidatorsGetWorkerValidatorStatusPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -324009,7 +323543,6 @@ export type DlpValidatorsGetWorkerValidatorStatusResponse = DlpValidatorsGetWork
 export type DlpValidatorsGetValidatorPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   validatorId: string;
@@ -325724,7 +325257,6 @@ export type EmailSecurityDeleteBulkJobPath = {
 export type EmailSecurityDeleteBulkJobStatus200 = EmailSecurityApiResponseSingle & {
   result: {
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -335772,10 +335304,12 @@ export const zeroTrustGatewayProxyEndpointsCreateProxyEndpointRequestKindEnum = 
 export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointRequestKindEnumKey = (typeof zeroTrustGatewayProxyEndpointsCreateProxyEndpointRequestKindEnum)[keyof typeof zeroTrustGatewayProxyEndpointsCreateProxyEndpointRequestKindEnum]
 
 export type ZeroTrustGatewayProxyEndpointsCreateProxyEndpointBody = (ZeroTrustGatewayProxyEndpointIpCreate & {
-  kind?: 'ip' | undefined;
-} | ZeroTrustGatewayProxyEndpointIdentityCreate & {
-  kind?: 'identity' | undefined;
-}) & {
+  /**
+   * @description The proxy endpoint kind
+   * @example ip
+   */
+  kind: 'ip';
+} | ZeroTrustGatewayProxyEndpointIdentityCreate) & {
   /**
    * @description The proxy endpoint kind.
    * @default 'ip'
@@ -340561,7 +340095,6 @@ export type CustomIndicatorFeedsGetUploadStatusPath = {
    */
   feedId: CustomIndicatorFeedsFeedId;
   /**
-   * @description
    * Format: `int64`
    */
   uploadId: number;
@@ -350630,7 +350163,6 @@ export type GetAccountVulnerabilityDiscoveryRepositoryPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   repoId: string;
@@ -350685,12 +350217,10 @@ export type GetAccountRepositoryVulnerabilityDiscoveryReportPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   repoId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   scanId: string;
@@ -350736,7 +350266,6 @@ export type CreateAccountVulnerabilityDiscoveryRepositoryTokenPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   repoId: string;
@@ -350819,7 +350348,6 @@ export type ListAccountVulnerabilityDiscoveryScansQuery = {
    */
   status?: (ListAccountVulnerabilityDiscoveryScansStatusKey | ListAccountVulnerabilityDiscoveryScansStatusEnumKey[]) | undefined;
   /**
-   * @description
    * Format: `uuid`
    */
   repo?: string | undefined;
@@ -350912,7 +350440,6 @@ export type GetAccountVulnerabilityDiscoveryScanPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   scanId: string;
@@ -350952,7 +350479,6 @@ export type GetAccountVulnerabilityDiscoveryConsolidatedReportPath = {
    */
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   scanId: string;
@@ -357759,7 +357285,6 @@ export type GetV4AccountsByAccountIdPipelinesV1SinksStatus200 = {
      */
     config?: (CloudflarePipelinesR2TablePublic | CloudflarePipelinesR2DataCatalogTablePublic) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -357773,7 +357298,6 @@ export type GetV4AccountsByAccountIdPipelinesV1SinksStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -357862,7 +357386,6 @@ export type PostV4AccountsByAccountIdPipelinesV1SinksStatus200 = {
   result: {
     config?: (CloudflarePipelinesR2Table | CloudflarePipelinesR2DataCatalogTable) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -357876,7 +357399,6 @@ export type PostV4AccountsByAccountIdPipelinesV1SinksStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -358152,7 +357674,6 @@ export type GetV4AccountsByAccountIdPipelinesV1StreamsQuery = {
 export type GetV4AccountsByAccountIdPipelinesV1StreamsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -358192,7 +357713,6 @@ export type GetV4AccountsByAccountIdPipelinesV1StreamsStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -358279,7 +357799,6 @@ export type PostV4AccountsByAccountIdPipelinesV1StreamsPath = {
 export type PostV4AccountsByAccountIdPipelinesV1StreamsStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -358319,7 +357838,6 @@ export type PostV4AccountsByAccountIdPipelinesV1StreamsStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -358484,7 +358002,6 @@ export type GetV4AccountsByAccountIdPipelinesV1StreamsByStreamIdPath = {
 export type GetV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -358524,7 +358041,6 @@ export type GetV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -358596,7 +358112,6 @@ export type PatchV4AccountsByAccountIdPipelinesV1StreamsByStreamIdPath = {
 export type PatchV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus200 = {
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at: string;
@@ -358636,7 +358151,6 @@ export type PatchV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_at: string;
@@ -362803,11 +362317,7 @@ export type R2CreateBucketJobStatus409 = R2V4ResponseFailure
 
 export type R2CreateBucketJobStatus429 = R2V4ResponseFailure
 
-export type R2CreateBucketJobBody = R2CreatePrefixDeleteJobRequest & {
-  jobType: 'prefixDelete';
-} | R2CreateStorageClassMigrationJobRequest & {
-  jobType: 'storageClassMigration';
-}
+export type R2CreateBucketJobBody = R2CreatePrefixDeleteJobRequest | R2CreateStorageClassMigrationJobRequest
 
 export type R2CreateBucketJobOptions = {
   body: R2CreateBucketJobBody;
@@ -363489,8 +362999,11 @@ export type R2DeleteObjectPath = {
   bucketName: R2BucketName;
   /**
    * @description The key (name) of the object to delete. May contain slashes for path-like keys.
-   * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-   * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+   * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+   * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+   * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+   * or `..` can't be used on this route. Percent-encode other reserved characters,
+   * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
    *
    * @example path/to/my-object.txt
    */
@@ -363558,8 +363071,11 @@ export type R2GetObjectPath = {
   bucketName: R2BucketName;
   /**
    * @description The key (name) of the object to retrieve. May contain slashes for path-like keys.
-   * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-   * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+   * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+   * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+   * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+   * or `..` can't be used on this route. Percent-encode other reserved characters,
+   * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
    *
    * @example path/to/my-object.txt
    */
@@ -363662,8 +363178,11 @@ export type R2PutObjectPath = {
   bucketName: R2BucketName;
   /**
    * @description The key (name) to assign to the object. May contain slashes for path-like keys.
-   * Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded
-   * (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+   * A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the
+   * same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes
+   * encoded, because URL parsing resolves those segments, and a key that is exactly `.`
+   * or `..` can't be used on this route. Percent-encode other reserved characters,
+   * including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
    *
    * @example path/to/my-object.txt
    */
@@ -364044,12 +363563,10 @@ export type GetAppsQuery = {
 export type GetAppsStatus200 = {
   data?: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id?: string | undefined;
@@ -364095,12 +363612,10 @@ export type CreateAppStatus200 = {
   data?: {
     app?: {
       /**
-       * @description
        * Format: `date-time`
        */
       created_at?: string | undefined;
       /**
-       * @description
        * Format: `uuid`
        */
       id?: string | undefined;
@@ -364153,12 +363668,10 @@ export type GetAppPath = {
 export type GetAppStatus200 = {
   data?: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id?: string | undefined;
@@ -364194,7 +363707,6 @@ export type UpdateAppPath = {
    */
   accountId: RealtimekitAccountIdentifier;
   /**
-   * @description
    * Format: `uuid`
    */
   appId: string;
@@ -364203,12 +363715,10 @@ export type UpdateAppPath = {
 export type UpdateAppStatus200 = {
   data: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_at?: string | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     id?: string | undefined;
@@ -367480,7 +366990,6 @@ export type GetV2LivestreamsessionSessionMeetingIdActiveLivestreamPath = {
    */
   appId: RealtimekitAppId;
   /**
-   * @description
    * Format: `uuid`
    */
   sessionId: string;
@@ -367696,7 +367205,6 @@ export type GetSessionSummaryPath = {
    */
   appId: RealtimekitAppId;
   /**
-   * @description
    * Format: `uuid`
    */
   sessionId: string;
@@ -367739,7 +367247,6 @@ export type PostSessionsSessionIdSummaryPath = {
    */
   appId: RealtimekitAppId;
   /**
-   * @description
    * Format: `uuid`
    */
   sessionId: string;
@@ -367748,7 +367255,6 @@ export type PostSessionsSessionIdSummaryPath = {
 export type PostSessionsSessionIdSummaryStatus200 = {
   data?: {
     /**
-     * @description
      * Format: `uuid`
      */
     session_id?: string | undefined;
@@ -370573,58 +370079,6 @@ export type GetResourceLibraryApplicationReferencesResponses = {
  * @description Union of all possible responses
  */
 export type GetResourceLibraryApplicationReferencesResponse = GetResourceLibraryApplicationReferencesStatus200
-
-export type SetResourceLibraryApplicationTagsPath = {
-  /**
-   * @description Account ID.
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  accountId: string;
-  /**
-   * @description Application ID.
-   *
-   * Format: `int64`
-   * @minimum 0
-   * @maximum 4294967295
-   * @example 498
-   */
-  id: AlexandriaApplicationId;
-}
-
-export type SetResourceLibraryApplicationTagsStatus200 = AlexandriaApplicationTagsResponse
-
-export type SetResourceLibraryApplicationTagsStatus400 = AlexandriaApiResponseCommonFailure
-
-export type SetResourceLibraryApplicationTagsStatus403 = AlexandriaApiResponseCommonFailure
-
-export type SetResourceLibraryApplicationTagsStatus404 = AlexandriaApiResponseCommonFailure
-
-export type SetResourceLibraryApplicationTagsStatus422 = AlexandriaApiResponseCommonFailure
-
-export type SetResourceLibraryApplicationTagsStatus502 = AlexandriaApiResponseCommonFailure
-
-export type SetResourceLibraryApplicationTagsBody = AlexandriaSetApplicationTagsRequest
-
-export type SetResourceLibraryApplicationTagsOptions = {
-  body: SetResourceLibraryApplicationTagsBody;
-  path: SetResourceLibraryApplicationTagsPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type SetResourceLibraryApplicationTagsResponses = {
-  '200': SetResourceLibraryApplicationTagsStatus200;
-  '400': SetResourceLibraryApplicationTagsStatus400;
-  '403': SetResourceLibraryApplicationTagsStatus403;
-  '404': SetResourceLibraryApplicationTagsStatus404;
-  '422': SetResourceLibraryApplicationTagsStatus422;
-  '502': SetResourceLibraryApplicationTagsStatus502;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type SetResourceLibraryApplicationTagsResponse = SetResourceLibraryApplicationTagsStatus200
 
 export type GetResourceLibraryCategoriesPath = {
   /**
@@ -380673,6 +380127,12 @@ export type AccountSubscriptionsCreateCancelReasonResponses = {
 export type AccountSubscriptionsCreateCancelReasonResponse = AccountSubscriptionsCreateCancelReasonStatus200
 
 export type TagsDeletePath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380734,6 +380194,12 @@ export type TagsDeleteResponses = {
 export type TagsDeleteResponse = TagsDeleteStatus204
 
 export type TagsGetPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380790,6 +380256,12 @@ export type TagsGetResponses = {
 export type TagsGetResponse = TagsGetStatus200
 
 export type TagsSetPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380848,6 +380320,12 @@ export type TagsSetResponses = {
 export type TagsSetResponse = TagsSetStatus200
 
 export type TagsListKeysPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380884,6 +380362,12 @@ export type TagsListKeysResponses = {
 export type TagsListKeysResponse = TagsListKeysStatus200
 
 export type TagsListPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380958,6 +380442,12 @@ export type TagsListResponses = {
 export type TagsListResponse = TagsListStatus200
 
 export type TagsListKeySummaryPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
 }
 
@@ -380994,6 +380484,12 @@ export type TagsListKeySummaryResponses = {
 export type TagsListKeySummaryResponse = TagsListKeySummaryStatus200
 
 export type TagsListValuesPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
   accountId: ResourceTaggingAccountId;
   /**
    * @description The tag key to retrieve values for.
@@ -381119,7 +380615,7 @@ export type TunnelRouteListTunnelRoutesQuery = {
 
 export type TunnelRouteListTunnelRoutesStatus200 = TunnelTeamnetResponseCollection
 
-export type TunnelRouteListTunnelRoutesStatus400 = TunnelTeamnetResponseCollection & TunnelApiResponseCommonFailure
+export type TunnelRouteListTunnelRoutesStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteListTunnelRoutesOptions = {
   body?: never | undefined;
@@ -381149,7 +380645,7 @@ export type TunnelRouteCreateATunnelRoutePath = {
 
 export type TunnelRouteCreateATunnelRouteStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteCreateATunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteCreateATunnelRouteStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteCreateATunnelRouteBody = Omit<NonNullable<{
   /**
@@ -381228,7 +380724,7 @@ export type TunnelRouteGetTunnelRouteByIpQuery = {
 
 export type TunnelRouteGetTunnelRouteByIpStatus200 = TunnelTeamnetResponseSingle
 
-export type TunnelRouteGetTunnelRouteByIpStatus400 = TunnelTeamnetResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteGetTunnelRouteByIpStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteGetTunnelRouteByIpOptions = {
   body?: never | undefined;
@@ -381286,7 +380782,7 @@ export type TunnelRouteDeleteATunnelRouteWithCidrQuery = {
 
 export type TunnelRouteDeleteATunnelRouteWithCidrStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteDeleteATunnelRouteWithCidrStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteDeleteATunnelRouteWithCidrStatus400 = TunnelApiResponseCommonFailure
 
 /**
  * @deprecated
@@ -381324,7 +380820,7 @@ export type TunnelRouteUpdateATunnelRouteWithCidrPath = {
 
 export type TunnelRouteUpdateATunnelRouteWithCidrStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteUpdateATunnelRouteWithCidrStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteUpdateATunnelRouteWithCidrStatus400 = TunnelApiResponseCommonFailure
 
 /**
  * @deprecated
@@ -381362,7 +380858,7 @@ export type TunnelRouteCreateATunnelRouteWithCidrPath = {
 
 export type TunnelRouteCreateATunnelRouteWithCidrStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteCreateATunnelRouteWithCidrStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteCreateATunnelRouteWithCidrStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteCreateATunnelRouteWithCidrBody = Omit<NonNullable<{
   /**
@@ -381426,7 +380922,7 @@ export type TunnelRouteDeleteATunnelRoutePath = {
 
 export type TunnelRouteDeleteATunnelRouteStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteDeleteATunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteDeleteATunnelRouteStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteDeleteATunnelRouteOptions = {
   body?: never | undefined;
@@ -381462,7 +380958,7 @@ export type TunnelRouteGetTunnelRoutePath = {
 
 export type TunnelRouteGetTunnelRouteStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteGetTunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteGetTunnelRouteStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteGetTunnelRouteOptions = {
   body?: never | undefined;
@@ -381498,7 +380994,7 @@ export type TunnelRouteUpdateATunnelRoutePath = {
 
 export type TunnelRouteUpdateATunnelRouteStatus200 = TunnelRouteResponseSingle
 
-export type TunnelRouteUpdateATunnelRouteStatus400 = TunnelRouteResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelRouteUpdateATunnelRouteStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelRouteUpdateATunnelRouteBody = Omit<NonNullable<{
   /**
@@ -381598,7 +381094,7 @@ export type TunnelVirtualNetworkListVirtualNetworksQuery = {
 
 export type TunnelVirtualNetworkListVirtualNetworksStatus200 = TunnelVnetResponseCollection
 
-export type TunnelVirtualNetworkListVirtualNetworksStatus400 = TunnelVnetResponseCollection & TunnelApiResponseCommonFailure
+export type TunnelVirtualNetworkListVirtualNetworksStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelVirtualNetworkListVirtualNetworksOptions = {
   body?: never | undefined;
@@ -381628,7 +381124,7 @@ export type TunnelVirtualNetworkCreateAVirtualNetworkPath = {
 
 export type TunnelVirtualNetworkCreateAVirtualNetworkStatus200 = TunnelVnetResponseSingle
 
-export type TunnelVirtualNetworkCreateAVirtualNetworkStatus400 = TunnelVnetResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelVirtualNetworkCreateAVirtualNetworkStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelVirtualNetworkCreateAVirtualNetworkBody = {
   /**
@@ -381693,7 +381189,7 @@ export type TunnelVirtualNetworkDeletePath = {
 
 export type TunnelVirtualNetworkDeleteStatus200 = TunnelVnetResponseSingle
 
-export type TunnelVirtualNetworkDeleteStatus400 = TunnelVnetResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelVirtualNetworkDeleteStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelVirtualNetworkDeleteOptions = {
   body?: never | undefined;
@@ -381730,7 +381226,7 @@ export type TunnelVirtualNetworkGetPath = {
 
 export type TunnelVirtualNetworkGetStatus200 = TunnelVnetResponseSingle
 
-export type TunnelVirtualNetworkGetStatus400 = TunnelVnetResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelVirtualNetworkGetStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelVirtualNetworkGetOptions = {
   body?: never | undefined;
@@ -381767,7 +381263,7 @@ export type TunnelVirtualNetworkUpdatePath = {
 
 export type TunnelVirtualNetworkUpdateStatus200 = TunnelVnetResponseSingle
 
-export type TunnelVirtualNetworkUpdateStatus400 = TunnelVnetResponseSingle & TunnelApiResponseCommonFailure
+export type TunnelVirtualNetworkUpdateStatus400 = TunnelApiResponseCommonFailure
 
 export type TunnelVirtualNetworkUpdateBody = {
   /**
@@ -382555,13 +382051,11 @@ export type CloudflareTunnelListAllTunnelsQuery = {
    */
   readonly uuid?: TunnelTunnelId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
   was_active_at?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
@@ -382600,7 +382094,7 @@ export type CloudflareTunnelListAllTunnelsQuery = {
 
 export type CloudflareTunnelListAllTunnelsStatus200 = TunnelTunnelResponseCollection
 
-export type CloudflareTunnelListAllTunnelsStatus400 = TunnelTunnelResponseCollection & TunnelApiResponseCommonFailure
+export type CloudflareTunnelListAllTunnelsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelListAllTunnelsOptions = {
   body?: never | undefined;
@@ -389896,7 +389390,7 @@ export type CloudflareTunnelWarpDeviceHostnameListQuery = {
 
 export type CloudflareTunnelWarpDeviceHostnameListStatus200 = TunnelHostnameRecordResponseCollection
 
-export type CloudflareTunnelWarpDeviceHostnameListStatus400 = TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpDeviceHostnameListStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpDeviceHostnameListOptions = {
   body?: never | undefined;
@@ -389934,7 +389428,7 @@ export type CloudflareTunnelWarpDeviceHostnameCreatePath = {
 
 export type CloudflareTunnelWarpDeviceHostnameCreateStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpDeviceHostnameCreateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpDeviceHostnameCreateStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpDeviceHostnameCreateBody = TunnelPostHostnameRecordBody
 
@@ -389981,7 +389475,7 @@ export type CloudflareTunnelWarpDeviceHostnameDeletePath = {
 
 export type CloudflareTunnelWarpDeviceHostnameDeleteStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpDeviceHostnameDeleteStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpDeviceHostnameDeleteStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpDeviceHostnameDeleteOptions = {
   body?: never | undefined;
@@ -390026,7 +389520,7 @@ export type CloudflareTunnelWarpDeviceHostnameGetPath = {
 
 export type CloudflareTunnelWarpDeviceHostnameGetStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpDeviceHostnameGetStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpDeviceHostnameGetStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpDeviceHostnameGetOptions = {
   body?: never | undefined;
@@ -390071,7 +389565,7 @@ export type CloudflareTunnelWarpDeviceHostnameUpdatePath = {
 
 export type CloudflareTunnelWarpDeviceHostnameUpdateStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpDeviceHostnameUpdateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpDeviceHostnameUpdateStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpDeviceHostnameUpdateBody = TunnelPatchHostnameRecordBody
 
@@ -390128,13 +389622,11 @@ export type CloudflareTunnelListWarpConnectorTunnelsQuery = {
    */
   readonly uuid?: TunnelTunnelId | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
   was_active_at?: string | undefined;
   /**
-   * @description
    * Format: `date-time`
    * @example 2009-11-10T23:00:00Z
    */
@@ -390168,7 +389660,7 @@ export type CloudflareTunnelListWarpConnectorTunnelsQuery = {
 
 export type CloudflareTunnelListWarpConnectorTunnelsStatus200 = TunnelWarpConnectorResponseCollection
 
-export type CloudflareTunnelListWarpConnectorTunnelsStatus400 = TunnelWarpConnectorResponseCollection & TunnelApiResponseCommonFailure
+export type CloudflareTunnelListWarpConnectorTunnelsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelListWarpConnectorTunnelsOptions = {
   body?: never | undefined;
@@ -390198,7 +389690,7 @@ export type CloudflareTunnelCreateAWarpConnectorTunnelPath = {
 
 export type CloudflareTunnelCreateAWarpConnectorTunnelStatus200 = TunnelWarpConnectorResponseSingle
 
-export type CloudflareTunnelCreateAWarpConnectorTunnelStatus400 = TunnelWarpConnectorResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelCreateAWarpConnectorTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelCreateAWarpConnectorTunnelBody = {
   /**
@@ -390248,7 +389740,7 @@ export type CloudflareTunnelDeleteAWarpConnectorTunnelPath = {
 
 export type CloudflareTunnelDeleteAWarpConnectorTunnelStatus200 = TunnelWarpConnectorResponseSingle
 
-export type CloudflareTunnelDeleteAWarpConnectorTunnelStatus400 = TunnelWarpConnectorResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelDeleteAWarpConnectorTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelDeleteAWarpConnectorTunnelOptions = {
   body?: never | undefined;
@@ -390286,7 +389778,7 @@ export type CloudflareTunnelGetAWarpConnectorTunnelPath = {
 
 export type CloudflareTunnelGetAWarpConnectorTunnelStatus200 = TunnelWarpConnectorResponseSingle
 
-export type CloudflareTunnelGetAWarpConnectorTunnelStatus400 = TunnelWarpConnectorResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetAWarpConnectorTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetAWarpConnectorTunnelOptions = {
   body?: never | undefined;
@@ -390324,7 +389816,7 @@ export type CloudflareTunnelUpdateAWarpConnectorTunnelPath = {
 
 export type CloudflareTunnelUpdateAWarpConnectorTunnelStatus200 = TunnelWarpConnectorResponseSingle
 
-export type CloudflareTunnelUpdateAWarpConnectorTunnelStatus400 = TunnelWarpConnectorResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelUpdateAWarpConnectorTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelUpdateAWarpConnectorTunnelBody = {
   /**
@@ -390453,7 +389945,7 @@ export type CloudflareTunnelListWarpConnectorTunnelConnectionsPath = {
 
 export type CloudflareTunnelListWarpConnectorTunnelConnectionsStatus200 = TunnelTunnelWarpConnectorConnectionsResponse
 
-export type CloudflareTunnelListWarpConnectorTunnelConnectionsStatus400 = TunnelTunnelWarpConnectorConnectionsResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelListWarpConnectorTunnelConnectionsStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelListWarpConnectorTunnelConnectionsOptions = {
   body?: never | undefined;
@@ -390499,7 +389991,7 @@ export type CloudflareTunnelGetWarpConnectorTunnelConnectorPath = {
 
 export type CloudflareTunnelGetWarpConnectorTunnelConnectorStatus200 = TunnelTunnelWarpConnectorClientResponse
 
-export type CloudflareTunnelGetWarpConnectorTunnelConnectorStatus400 = TunnelTunnelWarpConnectorClientResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetWarpConnectorTunnelConnectorStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetWarpConnectorTunnelConnectorOptions = {
   body?: never | undefined;
@@ -390537,7 +390029,7 @@ export type CloudflareTunnelManualFailoverWarpConnectorTunnelPath = {
 
 export type CloudflareTunnelManualFailoverWarpConnectorTunnelStatus200 = TunnelEmptyResponse
 
-export type CloudflareTunnelManualFailoverWarpConnectorTunnelStatus400 = TunnelEmptyResponse & TunnelApiResponseCommonFailure
+export type CloudflareTunnelManualFailoverWarpConnectorTunnelStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelManualFailoverWarpConnectorTunnelBody = {
   /**
@@ -390614,7 +390106,7 @@ export type CloudflareTunnelWarpConnectorHostnameListQuery = {
 
 export type CloudflareTunnelWarpConnectorHostnameListStatus200 = TunnelHostnameRecordResponseCollection
 
-export type CloudflareTunnelWarpConnectorHostnameListStatus400 = TunnelHostnameRecordResponseCollection & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpConnectorHostnameListStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpConnectorHostnameListOptions = {
   body?: never | undefined;
@@ -390652,7 +390144,7 @@ export type CloudflareTunnelWarpConnectorHostnameCreatePath = {
 
 export type CloudflareTunnelWarpConnectorHostnameCreateStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpConnectorHostnameCreateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpConnectorHostnameCreateStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpConnectorHostnameCreateBody = TunnelPostHostnameRecordBody
 
@@ -390699,7 +390191,7 @@ export type CloudflareTunnelWarpConnectorHostnameDeletePath = {
 
 export type CloudflareTunnelWarpConnectorHostnameDeleteStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpConnectorHostnameDeleteStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpConnectorHostnameDeleteStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpConnectorHostnameDeleteOptions = {
   body?: never | undefined;
@@ -390744,7 +390236,7 @@ export type CloudflareTunnelWarpConnectorHostnameGetPath = {
 
 export type CloudflareTunnelWarpConnectorHostnameGetStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpConnectorHostnameGetStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpConnectorHostnameGetStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpConnectorHostnameGetOptions = {
   body?: never | undefined;
@@ -390789,7 +390281,7 @@ export type CloudflareTunnelWarpConnectorHostnameUpdatePath = {
 
 export type CloudflareTunnelWarpConnectorHostnameUpdateStatus200 = TunnelHostnameRecordResponseSingle
 
-export type CloudflareTunnelWarpConnectorHostnameUpdateStatus400 = TunnelHostnameRecordResponseSingle & TunnelApiResponseCommonFailure
+export type CloudflareTunnelWarpConnectorHostnameUpdateStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelWarpConnectorHostnameUpdateBody = TunnelPatchHostnameRecordBody
 
@@ -390829,7 +390321,7 @@ export type CloudflareTunnelGetAWarpConnectorTunnelTokenPath = {
 
 export type CloudflareTunnelGetAWarpConnectorTunnelTokenStatus200 = TunnelTunnelResponseToken
 
-export type CloudflareTunnelGetAWarpConnectorTunnelTokenStatus400 = TunnelTunnelResponseToken & TunnelApiResponseCommonFailure
+export type CloudflareTunnelGetAWarpConnectorTunnelTokenStatus400 = TunnelApiResponseCommonFailure
 
 export type CloudflareTunnelGetAWarpConnectorTunnelTokenOptions = {
   body?: never | undefined;
@@ -392592,11 +392084,24 @@ export type DurableObjectsNamespaceExportQuery = {
    * @description The jurisdiction of a Durable Object selected by name.
    */
   jurisdiction?: DurableObjectsNamespaceExportJurisdictionEnumKey | undefined;
+  /**
+   * @description Export as of this point-in-time recovery bookmark, from getCurrentBookmark() or getBookmarkForTime(). The bookmark must be at most 30 days old. Do not use with timestamp.
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{8}-[0-9a-f]{32}$
+   */
+  bookmark?: string | undefined;
+  /**
+   * @description Export the newest state in durable storage at or before this time (RFC 3339). The time must be at most 30 days ago. Do not use with bookmark.
+   *
+   * Format: `date-time`
+   */
+  timestamp?: string | undefined;
 }
 
 export type DurableObjectsNamespaceExportStatus200 = Blob
 
 export type DurableObjectsNamespaceExportStatus400 = WorkersApiResponseCommonFailure
+
+export type DurableObjectsNamespaceExportStatus409 = WorkersApiResponseCommonFailure
 
 export type DurableObjectsNamespaceExportStatus503 = WorkersApiResponseCommonFailure
 
@@ -392610,6 +392115,7 @@ export type DurableObjectsNamespaceExportOptions = {
 export type DurableObjectsNamespaceExportResponses = {
   '200': DurableObjectsNamespaceExportStatus200;
   '400': DurableObjectsNamespaceExportStatus400;
+  '409': DurableObjectsNamespaceExportStatus409;
   '503': DurableObjectsNamespaceExportStatus503;
 }
 
@@ -400747,21 +400253,7 @@ export type CreateWorkerStatus200 = WorkersApiResponseCommon & {
 }
 
 export type CreateWorkerStatus400 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerNameInvalid & {
-    code: 10016;
-  } | WorkersErrorWorkerInvalid & {
-    code: 10021;
-  } | WorkersErrorWorkerTagLengthLimit & {
-    code: 100102;
-  } | WorkersErrorWorkerNameSubdomainLengthLimit & {
-    code: 100132;
-  } | WorkersErrorWorkerTagInvalid & {
-    code: 100134;
-  } | WorkersErrorWorkerObservabilitySamplingRateInvalid & {
-    code: 100308;
-  } | WorkersErrorWorkerNamePreviewLengthLimit & {
-    code: 100315;
-  })[];
+  errors: (WorkersErrorWorkerNameInvalid | WorkersErrorWorkerInvalid | WorkersErrorWorkerTagLengthLimit | WorkersErrorWorkerNameSubdomainLengthLimit | WorkersErrorWorkerTagInvalid | WorkersErrorWorkerObservabilitySamplingRateInvalid | WorkersErrorWorkerNamePreviewLengthLimit)[];
 }
 
 export type CreateWorkerStatus401 = WorkersApiResponseCommonFailure & {
@@ -400769,17 +400261,11 @@ export type CreateWorkerStatus401 = WorkersApiResponseCommonFailure & {
 }
 
 export type CreateWorkerStatus403 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerLimit & {
-    code: 10037;
-  } | WorkersErrorWorkerTagLimit & {
-    code: 100103;
-  })[];
+  errors: (WorkersErrorWorkerLimit | WorkersErrorWorkerTagLimit)[];
 }
 
 export type CreateWorkerStatus409 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerNameConflict & {
-    code: 10040;
-  })[];
+  errors: WorkersErrorWorkerNameConflict[];
 }
 
 export type CreateWorkerStatus500 = WorkersApiResponseCommonFailure & {
@@ -400842,9 +400328,7 @@ export type DeleteWorkerQuery = {
 export type DeleteWorkerStatus200 = WorkersApiResponseCommon
 
 export type DeleteWorkerStatus400 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorMissingParam & {
-    code: 10003;
-  })[];
+  errors: WorkersErrorMissingParam[];
 }
 
 export type DeleteWorkerStatus401 = WorkersApiResponseCommonFailure & {
@@ -400897,9 +400381,7 @@ export type GetWorkerStatus200 = WorkersApiResponseCommon & {
 }
 
 export type GetWorkerStatus400 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorMissingParam & {
-    code: 10003;
-  })[];
+  errors: WorkersErrorMissingParam[];
 }
 
 export type GetWorkerStatus404 = WorkersApiResponseCommonFailure & {
@@ -400947,23 +400429,7 @@ export type EditWorkerStatus200 = WorkersApiResponseCommon & {
 }
 
 export type EditWorkerStatus400 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorMissingParam & {
-    code: 10003;
-  } | WorkersErrorWorkerNameInvalid & {
-    code: 10016;
-  } | WorkersErrorWorkerInvalid & {
-    code: 10021;
-  } | WorkersErrorWorkerTagLengthLimit & {
-    code: 100102;
-  } | WorkersErrorWorkerTagInvalid & {
-    code: 100134;
-  } | WorkersErrorWorkerNameSubdomainLengthLimit & {
-    code: 100132;
-  } | WorkersErrorWorkerNamePreviewLengthLimit & {
-    code: 100315;
-  } | WorkersErrorWorkerObservabilitySamplingRateInvalid & {
-    code: 100308;
-  })[];
+  errors: (WorkersErrorMissingParam | WorkersErrorWorkerNameInvalid | WorkersErrorWorkerInvalid | WorkersErrorWorkerTagLengthLimit | WorkersErrorWorkerTagInvalid | WorkersErrorWorkerNameSubdomainLengthLimit | WorkersErrorWorkerNamePreviewLengthLimit | WorkersErrorWorkerObservabilitySamplingRateInvalid)[];
 }
 
 export type EditWorkerStatus401 = WorkersApiResponseCommonFailure & {
@@ -400971,11 +400437,7 @@ export type EditWorkerStatus401 = WorkersApiResponseCommonFailure & {
 }
 
 export type EditWorkerStatus403 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerLimit & {
-    code: 10037;
-  } | WorkersErrorWorkerTagLimit & {
-    code: 100103;
-  })[];
+  errors: (WorkersErrorWorkerLimit | WorkersErrorWorkerTagLimit)[];
 }
 
 export type EditWorkerStatus404 = WorkersApiResponseCommonFailure & {
@@ -400983,9 +400445,7 @@ export type EditWorkerStatus404 = WorkersApiResponseCommonFailure & {
 }
 
 export type EditWorkerStatus409 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerNameConflict & {
-    code: 10040;
-  })[];
+  errors: WorkersErrorWorkerNameConflict[];
 }
 
 export type EditWorkerStatus500 = WorkersApiResponseCommonFailure & {
@@ -401037,23 +400497,7 @@ export type UpdateWorkerStatus200 = WorkersApiResponseCommon & {
 }
 
 export type UpdateWorkerStatus400 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorMissingParam & {
-    code: 10003;
-  } | WorkersErrorWorkerNameInvalid & {
-    code: 10016;
-  } | WorkersErrorWorkerInvalid & {
-    code: 10021;
-  } | WorkersErrorWorkerTagLengthLimit & {
-    code: 100102;
-  } | WorkersErrorWorkerTagInvalid & {
-    code: 100134;
-  } | WorkersErrorWorkerNameSubdomainLengthLimit & {
-    code: 100132;
-  } | WorkersErrorWorkerNamePreviewLengthLimit & {
-    code: 100315;
-  } | WorkersErrorWorkerObservabilitySamplingRateInvalid & {
-    code: 100308;
-  })[];
+  errors: (WorkersErrorMissingParam | WorkersErrorWorkerNameInvalid | WorkersErrorWorkerInvalid | WorkersErrorWorkerTagLengthLimit | WorkersErrorWorkerTagInvalid | WorkersErrorWorkerNameSubdomainLengthLimit | WorkersErrorWorkerNamePreviewLengthLimit | WorkersErrorWorkerObservabilitySamplingRateInvalid)[];
 }
 
 export type UpdateWorkerStatus401 = WorkersApiResponseCommonFailure & {
@@ -401061,11 +400505,7 @@ export type UpdateWorkerStatus401 = WorkersApiResponseCommonFailure & {
 }
 
 export type UpdateWorkerStatus403 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerLimit & {
-    code: 10037;
-  } | WorkersErrorWorkerTagLimit & {
-    code: 100103;
-  })[];
+  errors: (WorkersErrorWorkerLimit | WorkersErrorWorkerTagLimit)[];
 }
 
 export type UpdateWorkerStatus404 = WorkersApiResponseCommonFailure & {
@@ -401073,9 +400513,7 @@ export type UpdateWorkerStatus404 = WorkersApiResponseCommonFailure & {
 }
 
 export type UpdateWorkerStatus409 = WorkersApiResponseCommonFailure & {
-  errors: (WorkersErrorWorkerNameConflict & {
-    code: 10040;
-  })[];
+  errors: WorkersErrorWorkerNameConflict[];
 }
 
 export type UpdateWorkerStatus500 = WorkersApiResponseCommonFailure & {
@@ -402268,12 +401706,10 @@ export type WorListWorkflowsStatus200 = {
   result: {
     class_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -402285,7 +401721,6 @@ export type WorListWorkflowsStatus200 = {
      */
     jurisdiction?: (WorListWorkflowsStatus200ResultJurisdictionEnumKey | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
@@ -402305,7 +401740,6 @@ export type WorListWorkflowsStatus200 = {
     script_deleted?: boolean | undefined;
     script_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     triggered_on: string | null;
@@ -402377,7 +401811,6 @@ export type WorListConcurrencyKeysStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -402467,7 +401900,6 @@ export type WorCreateConcurrencyKeyStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -402686,7 +402118,6 @@ export type WorGetConcurrencyKeyStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -402716,7 +402147,6 @@ export type WorGetConcurrencyKeyStatus200 = {
      */
     referencing_workflows: {
       /**
-       * @description
        * Format: `uuid`
        */
       version_id: string;
@@ -402804,7 +402234,6 @@ export type WorUpdateConcurrencyKeyStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -403150,12 +402579,10 @@ export type WorGetWorkflowDetailsStatus200 = {
   result: {
     class_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -403167,7 +402594,6 @@ export type WorGetWorkflowDetailsStatus200 = {
      */
     jurisdiction?: (WorGetWorkflowDetailsStatus200ResultJurisdictionEnumKey | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
@@ -403187,7 +402613,6 @@ export type WorGetWorkflowDetailsStatus200 = {
     script_deleted?: boolean | undefined;
     script_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     triggered_on: string | null;
@@ -403271,12 +402696,10 @@ export type WorCreateOrModifyWorkflowStatus200 = {
   result: {
     class_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -403286,7 +402709,6 @@ export type WorCreateOrModifyWorkflowStatus200 = {
      */
     jurisdiction?: (WorCreateOrModifyWorkflowStatus200ResultJurisdictionEnumKey | null) | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
@@ -403299,12 +402721,10 @@ export type WorCreateOrModifyWorkflowStatus200 = {
     script_name: string;
     terminator_running: number;
     /**
-     * @description
      * Format: `date-time`
      */
     triggered_on: string | null;
     /**
-     * @description
      * Format: `uuid`
      */
     version_id: string;
@@ -403509,6 +402929,16 @@ export const worListWorkflowInstancesStatus200ResultTriggerSourceEnum = {
 
 export type WorListWorkflowInstancesStatus200ResultTriggerSourceEnumKey = (typeof worListWorkflowInstancesStatus200ResultTriggerSourceEnum)[keyof typeof worListWorkflowInstancesStatus200ResultTriggerSourceEnum]
 
+export const worListWorkflowInstancesStatus200ResultTriggerSourceEnum2 = {
+  unknown: 'unknown',
+  api: 'api',
+  binding: 'binding',
+  event: 'event',
+  cron: 'cron',
+} as const;
+
+export type WorListWorkflowInstancesStatus200ResultTriggerSourceEnum2Key = (typeof worListWorkflowInstancesStatus200ResultTriggerSourceEnum2)[keyof typeof worListWorkflowInstancesStatus200ResultTriggerSourceEnum2]
+
 export type WorListWorkflowInstancesStatus200 = {
   errors: {
     code: number;
@@ -403520,12 +402950,10 @@ export type WorListWorkflowInstancesStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
     /**
-     * @description
      * Format: `date-time`
      */
     ended_on: string | null;
@@ -403536,24 +402964,41 @@ export type WorListWorkflowInstancesStatus200 = {
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
     /**
-     * @description
      * Format: `date-time`
      */
     started_on: string | null;
     status: WorListWorkflowInstancesStatus200ResultStatusEnumKey;
-    trigger_source?: WorListWorkflowInstancesStatus200ResultTriggerSourceEnumKey | undefined;
+    trigger?: {
+      /**
+       * @description Describes the event that created the instance, for an event trigger.
+       */
+      event?: {
+        /**
+         * @description Lists the fields of the event source that trigger filters match on, named as in trigger filters.
+         * @example {"namespace":"default","repo_name":"my-repo"}
+         */
+        source: {
+          [key: string]: string | number | boolean;
+        };
+        /**
+         * @description Specifies the type of the event that created the instance.
+         * @maxLength 128
+         * @example cf.artifacts.repo.pushed
+         */
+        type: string;
+      } | undefined;
+      source: WorListWorkflowInstancesStatus200ResultTriggerSourceEnumKey;
+    } | undefined;
+    trigger_source?: WorListWorkflowInstancesStatus200ResultTriggerSourceEnum2Key | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     version_id: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -403668,12 +403113,10 @@ export type WorCreateNewWorkflowInstanceStatus200 = {
     status: WorCreateNewWorkflowInstanceStatus200ResultStatusEnumKey;
     trigger_source?: WorCreateNewWorkflowInstanceStatus200ResultTriggerSourceEnumKey | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     version_id: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -403819,12 +403262,10 @@ export type WorBatchCreateWorkflowInstanceStatus200 = {
     status: WorBatchCreateWorkflowInstanceStatus200ResultStatusEnumKey;
     trigger_source?: WorBatchCreateWorkflowInstanceStatus200ResultTriggerSourceEnumKey | undefined;
     /**
-     * @description
      * Format: `uuid`
      */
     version_id: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -404330,7 +403771,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
   }[];
   result: {
     /**
-     * @description
      * Format: `date-time`
      */
     end: string | null;
@@ -404341,7 +403781,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
     output: string | number;
     params: object;
     /**
-     * @description
      * Format: `date-time`
      */
     queued: string;
@@ -404357,7 +403796,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
       scheduledTime: number;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     start: string | null;
@@ -404370,7 +403808,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
     steps: ({
       attempts: {
         /**
-         * @description
          * Format: `date-time`
          */
         end: string | null;
@@ -404379,7 +403816,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
           name: string;
         } | null;
         /**
-         * @description
          * Format: `date-time`
          */
         start: string;
@@ -404404,14 +403840,12 @@ export type WorDescribeWorkflowInstanceStatus200 = {
         timeout: string | number;
       };
       /**
-       * @description
        * Format: `date-time`
        */
       end: string | null;
       name: string;
       output: string | null;
       /**
-       * @description
        * Format: `date-time`
        */
       start: string;
@@ -404419,7 +403853,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
       type: WorDescribeWorkflowInstanceStatus200ResultStepsTypeEnumKey;
     } | {
       /**
-       * @description
        * Format: `date-time`
        */
       end: string;
@@ -404430,7 +403863,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
       finished: boolean;
       name: string;
       /**
-       * @description
        * Format: `date-time`
        */
       start: string;
@@ -404442,7 +403874,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
       type: 'termination';
     } | {
       /**
-       * @description
        * Format: `date-time`
        */
       end?: string | undefined;
@@ -404455,7 +403886,6 @@ export type WorDescribeWorkflowInstanceStatus200 = {
       name: string;
       output?: string | undefined;
       /**
-       * @description
        * Format: `date-time`
        */
       start: string;
@@ -404463,10 +403893,27 @@ export type WorDescribeWorkflowInstanceStatus200 = {
     })[];
     success: boolean | null;
     trigger: {
+      /**
+       * @description Describes the event that created the instance, for an event trigger.
+       */
+      event?: {
+        /**
+         * @description Lists the fields of the event source that trigger filters match on, named as in trigger filters.
+         * @example {"namespace":"default","repo_name":"my-repo"}
+         */
+        source: {
+          [key: string]: string | number | boolean;
+        };
+        /**
+         * @description Specifies the type of the event that created the instance.
+         * @maxLength 128
+         * @example cf.artifacts.repo.pushed
+         */
+        type: string;
+      } | undefined;
       source: WorDescribeWorkflowInstanceStatus200ResultTriggerSourceEnumKey;
     };
     /**
-     * @description
      * Format: `uuid`
      */
     versionId: string;
@@ -405059,7 +404506,6 @@ export type WorListWorkflowVersionsStatus200 = {
       limit?: number | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -405079,7 +404525,6 @@ export type WorListWorkflowVersionsStatus200 = {
     } | undefined;
     has_dag: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -405095,12 +404540,10 @@ export type WorListWorkflowVersionsStatus200 = {
       steps?: number | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -405151,7 +404594,6 @@ export type WorDescribeWorkflowVersionsPath = {
    */
   workflowName: string;
   /**
-   * @description
    * Format: `uuid`
    */
   versionId: string;
@@ -405185,7 +404627,6 @@ export type WorDescribeWorkflowVersionsStatus200 = {
       limit?: number | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -405205,7 +404646,6 @@ export type WorDescribeWorkflowVersionsStatus200 = {
     } | undefined;
     has_dag: boolean;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
@@ -405221,12 +404661,10 @@ export type WorDescribeWorkflowVersionsStatus200 = {
       steps?: number | undefined;
     } | undefined;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -405288,7 +404726,6 @@ export type WorDescribeWorkflowVersionsDagPath = {
    */
   workflowName: string;
   /**
-   * @description
    * Format: `uuid`
    */
   versionId: string;
@@ -405307,23 +404744,19 @@ export type WorDescribeWorkflowVersionsDagStatus200 = {
   result: {
     class_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
     dag: object | null;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -405374,7 +404807,6 @@ export type WorDescribeWorkflowVersionsGraphPath = {
    */
   workflowName: string;
   /**
-   * @description
    * Format: `uuid`
    */
   versionId: string;
@@ -405425,7 +404857,6 @@ export type WorDescribeWorkflowVersionsGraphStatus200 = {
   result: {
     class_name: string;
     /**
-     * @description
      * Format: `date-time`
      */
     created_on: string;
@@ -405551,10 +404982,21 @@ export type WorDescribeWorkflowVersionsGraphStatus200 = {
           };
           name: string;
           /**
-           * @description Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).
+           * @description Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included.
            */
           options: {
             allow_failure: boolean | null;
+            /**
+             * @description The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto ("auto").
+             */
+            cache?: (({
+              mode: 'off';
+            } | {
+              key: string | null;
+              mode: 'manual';
+            } | {
+              mode: 'auto';
+            }) | null) | undefined;
             command: string | null;
             image: string | null;
             instance_size: string | null;
@@ -405705,17 +405147,14 @@ export type WorDescribeWorkflowVersionsGraphStatus200 = {
       };
     } | null;
     /**
-     * @description
      * Format: `uuid`
      */
     id: string;
     /**
-     * @description
      * Format: `date-time`
      */
     modified_on: string;
     /**
-     * @description
      * Format: `uuid`
      */
     workflow_id: string;
@@ -406017,7 +405456,7 @@ export type ZeroTrustNetworksRouteHostnameListQuery = {
 
 export type ZeroTrustNetworksRouteHostnameListStatus200 = TunnelHostnameRouteResponseCollection
 
-export type ZeroTrustNetworksRouteHostnameListStatus400 = TunnelHostnameRouteResponseCollection & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksRouteHostnameListStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksRouteHostnameListOptions = {
   body?: never | undefined;
@@ -406047,7 +405486,7 @@ export type ZeroTrustNetworksRouteHostnameCreatePath = {
 
 export type ZeroTrustNetworksRouteHostnameCreateStatus200 = TunnelHostnameRouteResponseSingle
 
-export type ZeroTrustNetworksRouteHostnameCreateStatus400 = TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksRouteHostnameCreateStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksRouteHostnameCreateBody = {
   /**
@@ -406106,7 +405545,7 @@ export type ZeroTrustNetworksRouteHostnameDeletePath = {
 
 export type ZeroTrustNetworksRouteHostnameDeleteStatus200 = TunnelHostnameRouteResponseSingle
 
-export type ZeroTrustNetworksRouteHostnameDeleteStatus400 = TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksRouteHostnameDeleteStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksRouteHostnameDeleteOptions = {
   body?: never | undefined;
@@ -406143,7 +405582,7 @@ export type ZeroTrustNetworksRouteHostnameGetPath = {
 
 export type ZeroTrustNetworksRouteHostnameGetStatus200 = TunnelHostnameRouteResponseSingle
 
-export type ZeroTrustNetworksRouteHostnameGetStatus400 = TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksRouteHostnameGetStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksRouteHostnameGetOptions = {
   body?: never | undefined;
@@ -406180,7 +405619,7 @@ export type ZeroTrustNetworksRouteHostnameUpdatePath = {
 
 export type ZeroTrustNetworksRouteHostnameUpdateStatus200 = TunnelHostnameRouteResponseSingle
 
-export type ZeroTrustNetworksRouteHostnameUpdateStatus400 = TunnelHostnameRouteResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksRouteHostnameUpdateStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksRouteHostnameUpdateBody = {
   /**
@@ -406306,7 +405745,7 @@ export type ZeroTrustNetworksSubnetsListQuery = {
 
 export type ZeroTrustNetworksSubnetsListStatus200 = TunnelSubnetResponseCollection
 
-export type ZeroTrustNetworksSubnetsListStatus400 = TunnelSubnetResponseCollection & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetsListStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetsListOptions = {
   body?: never | undefined;
@@ -406341,7 +405780,7 @@ export type ZeroTrustNetworksSubnetGetCloudflareSourcePath = {
 
 export type ZeroTrustNetworksSubnetGetCloudflareSourceStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetGetCloudflareSourceStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetGetCloudflareSourceStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetGetCloudflareSourceOptions = {
   body?: never | undefined;
@@ -406376,7 +405815,7 @@ export type ZeroTrustNetworksSubnetUpdateCloudflareSourcePath = {
 
 export type ZeroTrustNetworksSubnetUpdateCloudflareSourceStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetUpdateCloudflareSourceStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetUpdateCloudflareSourceStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetUpdateCloudflareSourceBody = {
   /**
@@ -406430,7 +405869,7 @@ export type ZeroTrustNetworksSubnetGetInitialResolvedIpPath = {
 
 export type ZeroTrustNetworksSubnetGetInitialResolvedIpStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetGetInitialResolvedIpStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetGetInitialResolvedIpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetGetInitialResolvedIpOptions = {
   body?: never | undefined;
@@ -406465,7 +405904,7 @@ export type ZeroTrustNetworksSubnetUpdateInitialResolvedIpPath = {
 
 export type ZeroTrustNetworksSubnetUpdateInitialResolvedIpStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetUpdateInitialResolvedIpStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetUpdateInitialResolvedIpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetUpdateInitialResolvedIpBody = {
   /**
@@ -406514,7 +405953,7 @@ export type ZeroTrustNetworksSubnetCreateWarpPath = {
 
 export type ZeroTrustNetworksSubnetCreateWarpStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetCreateWarpStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetCreateWarpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetCreateWarpBody = {
   /**
@@ -406575,7 +406014,7 @@ export type ZeroTrustNetworksSubnetDeleteWarpPath = {
 
 export type ZeroTrustNetworksSubnetDeleteWarpStatus200 = TunnelSubnetResponseSingleNullable
 
-export type ZeroTrustNetworksSubnetDeleteWarpStatus400 = TunnelSubnetResponseSingleNullable & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetDeleteWarpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetDeleteWarpOptions = {
   body?: never | undefined;
@@ -406612,7 +406051,7 @@ export type ZeroTrustNetworksSubnetGetWarpPath = {
 
 export type ZeroTrustNetworksSubnetGetWarpStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetGetWarpStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetGetWarpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetGetWarpOptions = {
   body?: never | undefined;
@@ -406649,7 +406088,7 @@ export type ZeroTrustNetworksSubnetUpdateWarpPath = {
 
 export type ZeroTrustNetworksSubnetUpdateWarpStatus200 = TunnelSubnetResponseSingle
 
-export type ZeroTrustNetworksSubnetUpdateWarpStatus400 = TunnelSubnetResponseSingle & TunnelApiResponseCommonFailure
+export type ZeroTrustNetworksSubnetUpdateWarpStatus400 = TunnelApiResponseCommonFailure
 
 export type ZeroTrustNetworksSubnetUpdateWarpBody = {
   /**
@@ -407023,7 +406462,6 @@ export type DlpZtRiskScoreIntegrationGetByReferenceIdResponse = DlpZtRiskScoreIn
 export type DlpZtRiskScoreIntegrationDeletePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   integrationId: string;
@@ -407055,7 +406493,6 @@ export type DlpZtRiskScoreIntegrationDeleteResponse = DlpZtRiskScoreIntegrationD
 export type DlpZtRiskScoreIntegrationGetPath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   integrationId: string;
@@ -407087,7 +406524,6 @@ export type DlpZtRiskScoreIntegrationGetResponse = DlpZtRiskScoreIntegrationGetS
 export type DlpZtRiskScoreIntegrationUpdatePath = {
   accountId: string;
   /**
-   * @description
    * Format: `uuid`
    */
   integrationId: string;
@@ -409125,7 +408561,6 @@ export type RadarGetDnsAs112TopLocationsByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -409138,12 +408573,10 @@ export type RadarGetDnsAs112TopLocationsByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -411909,7 +411342,6 @@ export type RadarGetHttpTopAsesByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -411922,12 +411354,10 @@ export type RadarGetHttpTopAsesByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -412279,7 +411709,6 @@ export type RadarGetHttpTopAsesByBrowserFamilyStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -412292,12 +411721,10 @@ export type RadarGetHttpTopAsesByBrowserFamilyStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -412649,7 +412076,6 @@ export type RadarGetHttpTopAsesByDeviceTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -412662,12 +412088,10 @@ export type RadarGetHttpTopAsesByDeviceTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -413019,7 +412443,6 @@ export type RadarGetHttpTopAsesByHttpProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -413032,12 +412455,10 @@ export type RadarGetHttpTopAsesByHttpProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -413389,7 +412810,6 @@ export type RadarGetHttpTopAsesByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -413402,12 +412822,10 @@ export type RadarGetHttpTopAsesByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -413759,7 +413177,6 @@ export type RadarGetHttpTopAsesByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -413772,12 +413189,10 @@ export type RadarGetHttpTopAsesByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -414129,7 +413544,6 @@ export type RadarGetHttpTopAsesByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -414142,12 +413556,10 @@ export type RadarGetHttpTopAsesByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -414499,7 +413911,6 @@ export type RadarGetHttpTopLocationsByBotClassStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -414512,12 +413923,10 @@ export type RadarGetHttpTopLocationsByBotClassStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -414869,7 +414278,6 @@ export type RadarGetHttpTopLocationsByBrowserFamilyStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -414882,12 +414290,10 @@ export type RadarGetHttpTopLocationsByBrowserFamilyStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -415239,7 +414645,6 @@ export type RadarGetHttpTopLocationsByDeviceTypeStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -415252,12 +414657,10 @@ export type RadarGetHttpTopLocationsByDeviceTypeStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -415609,7 +415012,6 @@ export type RadarGetHttpTopLocationsByHttpProtocolStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -415622,12 +415024,10 @@ export type RadarGetHttpTopLocationsByHttpProtocolStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -415979,7 +415379,6 @@ export type RadarGetHttpTopLocationsByHttpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -415992,12 +415391,10 @@ export type RadarGetHttpTopLocationsByHttpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -416349,7 +415746,6 @@ export type RadarGetHttpTopLocationsByIpVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -416362,12 +415758,10 @@ export type RadarGetHttpTopLocationsByIpVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -416719,7 +416113,6 @@ export type RadarGetHttpTopLocationsByTlsVersionStatus200 = {
            */
           description: string;
           /**
-           * @description
            * Format: `date-time`
            */
           endDate: string;
@@ -416732,12 +416125,10 @@ export type RadarGetHttpTopLocationsByTlsVersionStatus200 = {
            */
           isInstantaneous: boolean;
           /**
-           * @description
            * Format: `uri`
            */
           linkedUrl: string;
           /**
-           * @description
            * Format: `date-time`
            */
           startDate: string;
@@ -429123,12 +428514,10 @@ export type EmailSendingSubdomainsGetSendingSubdomainReputationComplaintsPath = 
 
 export type EmailSendingSubdomainsGetSendingSubdomainReputationComplaintsQuery = {
   /**
-   * @description
    * Format: `date-time`
    */
   start_at: string;
   /**
-   * @description
    * Format: `date-time`
    */
   end_at: string;
@@ -446418,13 +445807,11 @@ export type SpeedListPageTrendQuery = {
    */
   deviceType: ObservatoryDeviceTypeKey;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
   start: ObservatoryTimestamp;
   /**
-   * @description
    * Format: `date-time`
    * @example 2014-01-01T05:20:00.12345Z
    */
@@ -447438,6 +446825,9 @@ export type ZoneSubscriptionUpdateZoneSubscriptionsResponse = ZoneSubscriptionUp
 export type TagsZoneDeletePath = {
   /**
    * @description Zone ID is required only for zone-level resources
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   zoneId: ResourceTaggingZoneId;
 }
@@ -447504,6 +446894,9 @@ export type TagsZoneDeleteResponse = TagsZoneDeleteStatus204
 export type TagsZoneGetPath = {
   /**
    * @description Zone ID is required only for zone-level resources
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   zoneId: ResourceTaggingZoneId;
 }
@@ -447565,6 +446958,9 @@ export type TagsZoneGetResponse = TagsZoneGetStatus200
 export type TagsZoneSetPath = {
   /**
    * @description Zone ID is required only for zone-level resources
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   zoneId: ResourceTaggingZoneId;
 }
@@ -458260,6 +457656,9 @@ export type GeneratedDeleteAccountOrZoneAccountOrZoneIdTagsPath = {
   accountOrZone: GeneratedDeleteAccountOrZoneAccountOrZoneIdTagsAccountOrZoneEnumKey;
   /**
    * @description The account ID or zone ID, as selected by ${account_or_zone}.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   accountOrZoneId: ResourceTaggingAccountId;
 }
@@ -458335,6 +457734,9 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdTagsPath = {
   accountOrZone: GeneratedGetAccountOrZoneAccountOrZoneIdTagsAccountOrZoneEnumKey;
   /**
    * @description The account ID or zone ID, as selected by ${account_or_zone}.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   accountOrZoneId: ResourceTaggingAccountId;
 }
@@ -458405,6 +457807,9 @@ export type GeneratedPutAccountOrZoneAccountOrZoneIdTagsPath = {
   accountOrZone: GeneratedPutAccountOrZoneAccountOrZoneIdTagsAccountOrZoneEnumKey;
   /**
    * @description The account ID or zone ID, as selected by ${account_or_zone}.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
    */
   accountOrZoneId: ResourceTaggingAccountId;
 }
