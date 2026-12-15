@@ -4828,8 +4828,7 @@ export type PostAccountUserResourceResponses = {
  * @description Union of all possible responses
  */
 export type PostAccountUserResourceResponse =
-	| PostAccountUserResourceStatus200
-	| PostAccountUserResourceStatus204;
+	PostAccountUserResourceStatus200 | PostAccountUserResourceStatus204;
 
 export type DeleteAccountUserResourcePath = {
 	/**

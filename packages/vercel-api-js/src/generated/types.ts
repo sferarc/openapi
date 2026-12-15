@@ -26030,8 +26030,7 @@ export type GetAiGatewayVirtualModelConfigQuery = {
 };
 
 export type GetAiGatewayVirtualModelConfigStatus200 =
-	| AiGatewayVirtualModelConfig
-	| AiGatewayVirtualModelConfigList;
+	AiGatewayVirtualModelConfig | AiGatewayVirtualModelConfigList;
 
 export type GetAiGatewayVirtualModelConfigStatus400 = unknown;
 
@@ -37532,8 +37531,7 @@ export type GetDeploymentEventsStatus200StreamJson = (
 )[];
 
 export type GetDeploymentEventsStatus200 =
-	| GetDeploymentEventsStatus200Json
-	| GetDeploymentEventsStatus200StreamJson;
+	GetDeploymentEventsStatus200Json | GetDeploymentEventsStatus200StreamJson;
 
 export type GetDeploymentEventsStatus400 = unknown;
 
@@ -51640,10 +51638,7 @@ export type GetDomainPriceStatus200 = {
 };
 
 export type GetDomainPriceStatus400 =
-	| BadRequest
-	| DomainTooShort
-	| TldNotSupported
-	| HttpApiDecodeError;
+	BadRequest | DomainTooShort | TldNotSupported | HttpApiDecodeError;
 
 export type GetDomainPriceStatus401 = Unauthorized;
 
@@ -51695,10 +51690,7 @@ export type GetBulkPriceStatus200 = {
 };
 
 export type GetBulkPriceStatus400 =
-	| BadRequest
-	| DomainTooShort
-	| TldNotSupported
-	| HttpApiDecodeError;
+	BadRequest | DomainTooShort | TldNotSupported | HttpApiDecodeError;
 
 export type GetBulkPriceStatus401 = Unauthorized;
 
@@ -52673,10 +52665,7 @@ export type UpdateDomainAutoRenewQuery = {
 export type UpdateDomainAutoRenewStatus204 = void;
 
 export type UpdateDomainAutoRenewStatus400 =
-	| DomainAlreadyRenewing
-	| DomainNotRenewable
-	| DomainNotRegistered
-	| HttpApiDecodeError;
+	DomainAlreadyRenewing | DomainNotRenewable | DomainNotRegistered | HttpApiDecodeError;
 
 export type UpdateDomainAutoRenewStatus401 = Unauthorized;
 
@@ -52791,9 +52780,7 @@ export type GetDomainContactVerificationQuery = {
 export type GetDomainContactVerificationStatus200 = ContactVerified | ContactPendingVerification;
 
 export type GetDomainContactVerificationStatus400 =
-	| BoughtTooRecently
-	| DomainNotRegistered
-	| HttpApiDecodeError;
+	BoughtTooRecently | DomainNotRegistered | HttpApiDecodeError;
 
 export type GetDomainContactVerificationStatus401 = Unauthorized;
 
@@ -129989,8 +129976,7 @@ export type RunSessionCommandStatus200XNdjson = (
 )[];
 
 export type RunSessionCommandStatus200 =
-	| RunSessionCommandStatus200Json
-	| RunSessionCommandStatus200XNdjson;
+	RunSessionCommandStatus200Json | RunSessionCommandStatus200XNdjson;
 
 export type RunSessionCommandStatus400 = unknown;
 
