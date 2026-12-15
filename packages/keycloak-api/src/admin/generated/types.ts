@@ -2686,8 +2686,7 @@ export type POSTAdminRealmsRealmAuthenticationConfigStatus201 = unknown;
 export type POSTAdminRealmsRealmAuthenticationConfigStatus409 = unknown;
 
 export type POSTAdminRealmsRealmAuthenticationConfigBody =
-	| AuthenticatorConfigRepresentation
-	| undefined;
+	AuthenticatorConfigRepresentation | undefined;
 
 /**
  * @deprecated
@@ -2782,8 +2781,7 @@ export type PUTAdminRealmsRealmAuthenticationConfigIdPath = {
 export type PUTAdminRealmsRealmAuthenticationConfigIdStatus204 = void;
 
 export type PUTAdminRealmsRealmAuthenticationConfigIdBody =
-	| AuthenticatorConfigRepresentation
-	| undefined;
+	AuthenticatorConfigRepresentation | undefined;
 
 export type PUTAdminRealmsRealmAuthenticationConfigIdOptions = {
 	body?: PUTAdminRealmsRealmAuthenticationConfigIdBody | undefined;
@@ -2842,8 +2840,7 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsPath = {
 export type POSTAdminRealmsRealmAuthenticationExecutionsStatus201 = unknown;
 
 export type POSTAdminRealmsRealmAuthenticationExecutionsBody =
-	| AuthenticationExecutionRepresentation
-	| undefined;
+	AuthenticationExecutionRepresentation | undefined;
 
 export type POSTAdminRealmsRealmAuthenticationExecutionsOptions = {
 	body?: POSTAdminRealmsRealmAuthenticationExecutionsBody | undefined;
@@ -2936,8 +2933,7 @@ export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigStatus2
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigStatus409 = unknown;
 
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigBody =
-	| AuthenticatorConfigRepresentation
-	| undefined;
+	AuthenticatorConfigRepresentation | undefined;
 
 export type POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigOptions = {
 	body?: POSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigBody | undefined;
@@ -3093,8 +3089,7 @@ export type POSTAdminRealmsRealmAuthenticationFlowsStatus201 = unknown;
 export type POSTAdminRealmsRealmAuthenticationFlowsStatus409 = unknown;
 
 export type POSTAdminRealmsRealmAuthenticationFlowsBody =
-	| AuthenticationFlowRepresentation
-	| undefined;
+	AuthenticationFlowRepresentation | undefined;
 
 export type POSTAdminRealmsRealmAuthenticationFlowsOptions = {
 	body?: POSTAdminRealmsRealmAuthenticationFlowsBody | undefined;
@@ -3200,8 +3195,7 @@ export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsStatus204 =
 export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsStatus409 = unknown;
 
 export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsBody =
-	| AuthenticationExecutionInfoRepresentation
-	| undefined;
+	AuthenticationExecutionInfoRepresentation | undefined;
 
 export type PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsOptions = {
 	body?: PUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsBody | undefined;
@@ -3339,8 +3333,7 @@ export type PUTAdminRealmsRealmAuthenticationFlowsIdStatus204 = void;
 export type PUTAdminRealmsRealmAuthenticationFlowsIdStatus409 = unknown;
 
 export type PUTAdminRealmsRealmAuthenticationFlowsIdBody =
-	| AuthenticationFlowRepresentation
-	| undefined;
+	AuthenticationFlowRepresentation | undefined;
 
 export type PUTAdminRealmsRealmAuthenticationFlowsIdOptions = {
 	body?: PUTAdminRealmsRealmAuthenticationFlowsIdBody | undefined;
@@ -3578,8 +3571,7 @@ export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasPath = {
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasStatus204 = void;
 
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasBody =
-	| RequiredActionProviderRepresentation
-	| undefined;
+	RequiredActionProviderRepresentation | undefined;
 
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasOptions = {
 	body?: PUTAdminRealmsRealmAuthenticationRequiredActionsAliasBody | undefined;
@@ -3673,8 +3665,7 @@ export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPath = {
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigStatus204 = void;
 
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigBody =
-	| RequiredActionConfigRepresentation
-	| undefined;
+	RequiredActionConfigRepresentation | undefined;
 
 export type PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigOptions = {
 	body?: PUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigBody | undefined;
@@ -3916,8 +3907,7 @@ export type PUTAdminRealmsRealmClientPoliciesPoliciesPath = {
 export type PUTAdminRealmsRealmClientPoliciesPoliciesStatus200 = unknown;
 
 export type PUTAdminRealmsRealmClientPoliciesPoliciesBody =
-	| ClientPoliciesRepresentation
-	| undefined;
+	ClientPoliciesRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientPoliciesPoliciesOptions = {
 	body?: PUTAdminRealmsRealmClientPoliciesPoliciesBody | undefined;
@@ -3976,8 +3966,7 @@ export type PUTAdminRealmsRealmClientPoliciesProfilesPath = {
 export type PUTAdminRealmsRealmClientPoliciesProfilesStatus200 = unknown;
 
 export type PUTAdminRealmsRealmClientPoliciesProfilesBody =
-	| ClientProfilesRepresentation
-	| undefined;
+	ClientProfilesRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientPoliciesProfilesOptions = {
 	body?: PUTAdminRealmsRealmClientPoliciesProfilesBody | undefined;
@@ -4352,8 +4341,7 @@ export type POSTAdminRealmsRealmClientsInitialAccessStatus201 =
 	ClientInitialAccessCreatePresentation;
 
 export type POSTAdminRealmsRealmClientsInitialAccessBody =
-	| ClientInitialAccessCreatePresentation
-	| undefined;
+	ClientInitialAccessCreatePresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsInitialAccessOptions = {
 	body?: POSTAdminRealmsRealmClientsInitialAccessBody | undefined;
@@ -5173,8 +5161,7 @@ export type POSTAdminRealmsRealmGroupsResponses = {
  * @description Union of all possible responses
  */
 export type POSTAdminRealmsRealmGroupsResponse =
-	| POSTAdminRealmsRealmGroupsStatus201
-	| POSTAdminRealmsRealmGroupsStatus204;
+	POSTAdminRealmsRealmGroupsStatus201 | POSTAdminRealmsRealmGroupsStatus204;
 
 export type GETAdminRealmsRealmGroupsCountPath = {
 	/**
@@ -5321,8 +5308,7 @@ export type POSTAdminRealmsRealmIdentityProviderInstancesStatus400 = unknown;
 export type POSTAdminRealmsRealmIdentityProviderInstancesStatus409 = unknown;
 
 export type POSTAdminRealmsRealmIdentityProviderInstancesBody =
-	| IdentityProviderRepresentation
-	| undefined;
+	IdentityProviderRepresentation | undefined;
 
 export type POSTAdminRealmsRealmIdentityProviderInstancesOptions = {
 	body?: POSTAdminRealmsRealmIdentityProviderInstancesBody | undefined;
@@ -5388,8 +5374,7 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasStatus400 = unknown
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasStatus409 = unknown;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasBody =
-	| IdentityProviderRepresentation
-	| undefined;
+	IdentityProviderRepresentation | undefined;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasOptions = {
 	body?: PUTAdminRealmsRealmIdentityProviderInstancesAliasBody | undefined;
@@ -5511,8 +5496,7 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissio
 	ManagementPermissionReference;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsBody | undefined;
@@ -5599,8 +5583,7 @@ export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPath = {
 export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersStatus200 = unknown;
 
 export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersBody =
-	| IdentityProviderMapperRepresentation
-	| undefined;
+	IdentityProviderMapperRepresentation | undefined;
 
 export type POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersOptions = {
 	body?: POSTAdminRealmsRealmIdentityProviderInstancesAliasMappersBody | undefined;
@@ -5663,8 +5646,7 @@ export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPath = {
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdStatus204 = void;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdBody =
-	| IdentityProviderMapperRepresentation
-	| undefined;
+	IdentityProviderMapperRepresentation | undefined;
 
 export type PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdOptions = {
 	body?: PUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdBody | undefined;
@@ -6661,8 +6643,7 @@ export type PUTAdminRealmsRealmUsersManagementPermissionsStatus200 = ManagementP
 export type PUTAdminRealmsRealmUsersManagementPermissionsStatus403 = unknown;
 
 export type PUTAdminRealmsRealmUsersManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmUsersManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmUsersManagementPermissionsBody | undefined;
@@ -7236,8 +7217,7 @@ export type PUTAdminRealmsRealmClientScopesClientScopeIdStatus403 = unknown;
 export type PUTAdminRealmsRealmClientScopesClientScopeIdStatus409 = unknown;
 
 export type PUTAdminRealmsRealmClientScopesClientScopeIdBody =
-	| ClientScopeRepresentation
-	| undefined;
+	ClientScopeRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientScopesClientScopeIdOptions = {
 	body?: PUTAdminRealmsRealmClientScopesClientScopeIdBody | undefined;
@@ -7306,8 +7286,7 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModel
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsStatus204 = void;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsBody =
-	| ProtocolMapperRepresentation[]
-	| undefined;
+	ProtocolMapperRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsOptions = {
 	body?: POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsBody | undefined;
@@ -7367,8 +7346,7 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsSt
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsStatus409 = unknown;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsOptions = {
 	body?: POSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsBody | undefined;
@@ -7435,8 +7413,7 @@ export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdP
 export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdStatus204 = void;
 
 export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdOptions = {
 	body?: PUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdBody | undefined;
@@ -7587,8 +7564,7 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientStatus204 = void;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientOptions = {
 	body?: POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientBody | undefined;
@@ -7620,8 +7596,7 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsC
 	void;
 
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientOptions = {
 	body?: DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientBody | undefined;
@@ -7751,8 +7726,7 @@ export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPath 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmStatus204 = void;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmOptions = {
 	body?: POSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmBody | undefined;
@@ -7782,8 +7756,7 @@ export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPat
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmStatus204 = void;
 
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmBody | undefined;
@@ -7913,8 +7886,7 @@ export type PUTAdminRealmsRealmClientTemplatesClientScopeIdStatus403 = unknown;
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdStatus409 = unknown;
 
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdBody =
-	| ClientScopeRepresentation
-	| undefined;
+	ClientScopeRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdOptions = {
 	body?: PUTAdminRealmsRealmClientTemplatesClientScopeIdBody | undefined;
@@ -7984,8 +7956,7 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddMo
 	void;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsBody =
-	| ProtocolMapperRepresentation[]
-	| undefined;
+	ProtocolMapperRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsOptions = {
 	body?: POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsBody | undefined;
@@ -8047,8 +8018,7 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
 	unknown;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsOptions = {
 	body?: POSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsBody | undefined;
@@ -8115,8 +8085,7 @@ export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModels
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdStatus204 = void;
 
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdOptions = {
 	body?: PUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdBody | undefined;
@@ -8271,8 +8240,7 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
 	void;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientOptions = {
 	body?: POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientBody | undefined;
@@ -8304,8 +8272,7 @@ export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClien
 	void;
 
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientOptions = {
 	body?:
@@ -8441,8 +8408,7 @@ export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPa
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmStatus204 = void;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmOptions = {
 	body?: POSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmBody | undefined;
@@ -8472,8 +8438,7 @@ export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealm
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmStatus204 = void;
 
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmBody | undefined;
@@ -8701,8 +8666,7 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPath = {
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerStatus204 = void;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerBody =
-	| ResourceServerRepresentation
-	| undefined;
+	ResourceServerRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerBody | undefined;
@@ -8735,8 +8699,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPath =
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportStatus204 = void;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportBody =
-	| ResourceServerRepresentation
-	| undefined;
+	ResourceServerRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportBody | undefined;
@@ -8827,8 +8790,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPa
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionStatus201 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionBody =
-	| PolicyRepresentation
-	| undefined;
+	PolicyRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionBody | undefined;
@@ -8868,8 +8830,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEv
 	unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluateBody =
-	| PolicyEvaluationRequest
-	| undefined;
+	PolicyEvaluationRequest | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluateOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluateBody | undefined;
@@ -9037,8 +8998,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPath =
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyStatus201 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyBody =
-	| PolicyRepresentation
-	| undefined;
+	PolicyRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyBody | undefined;
@@ -9078,8 +9038,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvalua
 	unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluateBody =
-	| PolicyEvaluationRequest
-	| undefined;
+	PolicyEvaluationRequest | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluateOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluateBody | undefined;
@@ -9270,8 +9229,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceStat
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceStatus400 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceBody =
-	| Omit<NonNullable<ResourceRepresentation>, "owner">
-	| undefined;
+	Omit<NonNullable<ResourceRepresentation>, "owner"> | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceBody | undefined;
@@ -9458,8 +9416,7 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	unknown;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdBody =
-	| Omit<NonNullable<ResourceRepresentation>, "owner">
-	| undefined;
+	Omit<NonNullable<ResourceRepresentation>, "owner"> | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdBody | undefined;
@@ -9792,8 +9749,7 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePath = 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeStatus200 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeBody =
-	| ScopeRepresentation
-	| undefined;
+	ScopeRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeBody | undefined;
@@ -9904,8 +9860,7 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdP
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdStatus200 = unknown;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdBody =
-	| ScopeRepresentation
-	| undefined;
+	ScopeRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdBody | undefined;
@@ -10109,8 +10064,7 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPath = 
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadStatus200 = Blob;
 
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadBody =
-	| KeyStoreConfig
-	| undefined;
+	KeyStoreConfig | undefined;
 
 /**
  * @deprecated
@@ -10183,8 +10137,7 @@ export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDown
 	Blob;
 
 export type POSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadBody =
-	| KeyStoreConfig
-	| undefined;
+	KeyStoreConfig | undefined;
 
 /**
  * @deprecated
@@ -10875,8 +10828,7 @@ export type PUTAdminRealmsRealmClientsClientUuidManagementPermissionsStatus200 =
 	ManagementPermissionReference;
 
 export type PUTAdminRealmsRealmClientsClientUuidManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidManagementPermissionsBody | undefined;
@@ -11152,8 +11104,7 @@ export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPath = 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsStatus204 = void;
 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsBody =
-	| ProtocolMapperRepresentation[]
-	| undefined;
+	ProtocolMapperRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsBody | undefined;
@@ -11219,8 +11170,7 @@ export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsStatus201 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsStatus409 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsBody | undefined;
@@ -11293,8 +11243,7 @@ export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPath = {
 export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdStatus204 = void;
 
 export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdBody =
-	| ProtocolMapperRepresentation
-	| undefined;
+	ProtocolMapperRepresentation | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdBody | undefined;
@@ -11735,8 +11684,7 @@ export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus40
 export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus404 = unknown;
 
 export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesBody | undefined;
@@ -11779,8 +11727,7 @@ export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus
 export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus404 = unknown;
 
 export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesOptions = {
 	body?: DELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesBody | undefined;
@@ -12013,8 +11960,7 @@ export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissio
 	unknown;
 
 export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsBody | undefined;
@@ -12175,8 +12121,7 @@ export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPath 
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientStatus204 = void;
 
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientBody | undefined;
@@ -12210,8 +12155,7 @@ export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPat
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientStatus204 = void;
 
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientOptions = {
 	body?: DELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientBody | undefined;
@@ -12346,8 +12290,7 @@ export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPath = {
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmStatus204 = void;
 
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmOptions = {
 	body?: POSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmBody | undefined;
@@ -12380,8 +12323,7 @@ export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPath = {
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmStatus204 = void;
 
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmBody | undefined;
@@ -12836,8 +12778,7 @@ export type PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsStatus200 =
 	ManagementPermissionReference;
 
 export type PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmGroupsGroupIdManagementPermissionsBody | undefined;
@@ -12979,8 +12920,7 @@ export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPath = {
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdStatus204 = void;
 
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdOptions = {
 	body?: POSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdBody | undefined;
@@ -13014,8 +12954,7 @@ export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPath =
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdStatus204 = void;
 
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdOptions = {
 	body?: DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdBody | undefined;
@@ -13155,8 +13094,7 @@ export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmStatus404 = unknow
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmStatus500 = unknown;
 
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmOptions = {
 	body?: POSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmBody | undefined;
@@ -13198,8 +13136,7 @@ export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmStatus404 = unkn
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmStatus500 = unknown;
 
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmBody | undefined;
@@ -13679,8 +13616,7 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdStatus403 = unknow
 export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdStatus409 = unknown;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdBody =
-	| GroupRepresentation
-	| undefined;
+	GroupRepresentation | undefined;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdOptions = {
 	body?: PUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdBody | undefined;
@@ -13819,8 +13755,7 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenStatus404
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenStatus409 = unknown;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenBody =
-	| GroupRepresentation
-	| undefined;
+	GroupRepresentation | undefined;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenOptions = {
 	body?: POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenBody | undefined;
@@ -14058,8 +13993,7 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
 	void;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdOptions =
 	{
@@ -14099,8 +14033,7 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsCli
 	void;
 
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdOptions =
 	{
@@ -14258,8 +14191,7 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmStatus500 = unknown;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmOptions = {
 	body?: POSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmBody | undefined;
@@ -14306,8 +14238,7 @@ export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRea
 	unknown;
 
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmBody | undefined;
@@ -14535,8 +14466,7 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasStatus403
 export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasStatus404 = unknown;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasBody =
-	| OrganizationIdentityProviderLinkRepresentation
-	| undefined;
+	OrganizationIdentityProviderLinkRepresentation | undefined;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasOptions = {
 	body?: PUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasBody | undefined;
@@ -15197,8 +15127,7 @@ export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeSt
 export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeStatus404 = unknown;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeBody =
-	| MembershipTypeKey
-	| undefined;
+	MembershipTypeKey | undefined;
 
 export type PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeOptions = {
 	body?: PUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeBody | undefined;
@@ -15591,8 +15520,7 @@ export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsStatus200 =
 export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsStatus403 = unknown;
 
 export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsBody | undefined;
@@ -16022,8 +15950,7 @@ export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsStatus403 = unk
 export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsStatus404 = unknown;
 
 export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsBody =
-	| ManagementPermissionReference
-	| undefined;
+	ManagementPermissionReference | undefined;
 
 export type PUTAdminRealmsRealmRolesRoleNameManagementPermissionsOptions = {
 	body?: PUTAdminRealmsRealmRolesRoleNameManagementPermissionsBody | undefined;
@@ -16631,8 +16558,7 @@ export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderStatus403 = 
 export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderStatus409 = unknown;
 
 export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderBody =
-	| FederatedIdentityRepresentation
-	| undefined;
+	FederatedIdentityRepresentation | undefined;
 
 export type POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderOptions = {
 	body?: POSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderBody | undefined;
@@ -17116,8 +17042,7 @@ export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPath = {
 export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdStatus204 = void;
 
 export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdOptions = {
 	body?: POSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdBody | undefined;
@@ -17151,8 +17076,7 @@ export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPath = {
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdStatus204 = void;
 
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdOptions = {
 	body?: DELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdBody | undefined;
@@ -17333,8 +17257,7 @@ export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmStatus404 = unknow
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmStatus500 = unknown;
 
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmBody =
-	| RoleRepresentation[]
-	| undefined;
+	RoleRepresentation[] | undefined;
 
 export type DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmOptions = {
 	body?: DELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmBody | undefined;

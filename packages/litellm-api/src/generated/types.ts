@@ -31902,8 +31902,7 @@ export type ImageEditApiOpenaiDeploymentsModelImagesEditsPostStatus200 = {
 export type ImageEditApiOpenaiDeploymentsModelImagesEditsPostStatus422 = HTTPValidationError;
 
 export type ImageEditApiOpenaiDeploymentsModelImagesEditsPostBody =
-	| BodyImageEditApiOpenaiDeploymentsModelImagesEditsPost
-	| undefined;
+	BodyImageEditApiOpenaiDeploymentsModelImagesEditsPost | undefined;
 
 export type ImageEditApiOpenaiDeploymentsModelImagesEditsPostOptions = {
 	body?: ImageEditApiOpenaiDeploymentsModelImagesEditsPostBody | undefined;
@@ -34031,8 +34030,7 @@ export type TestModelConnectionHealthTestConnectionPostStatus200 = {
 export type TestModelConnectionHealthTestConnectionPostStatus422 = HTTPValidationError;
 
 export type TestModelConnectionHealthTestConnectionPostBody =
-	| BodyTestModelConnectionHealthTestConnectionPost
-	| undefined;
+	BodyTestModelConnectionHealthTestConnectionPost | undefined;
 
 export type TestModelConnectionHealthTestConnectionPostOptions = {
 	body?: TestModelConnectionHealthTestConnectionPostBody | undefined;
@@ -39862,8 +39860,7 @@ export type RejectBudgetIncreaseRequestManagementV1CustomerBudgetIncreaseRequest
 	HTTPValidationError;
 
 export type RejectBudgetIncreaseRequestManagementV1CustomerBudgetIncreaseRequestsRequestIdRejectPutBody =
-	| (BudgetIncreaseRejection | null)
-	| undefined;
+	(BudgetIncreaseRejection | null) | undefined;
 
 export type RejectBudgetIncreaseRequestManagementV1CustomerBudgetIncreaseRequestsRequestIdRejectPutOptions =
 	{
@@ -44781,9 +44778,7 @@ export type UpdateMonitoringAlertsMonitoringPatchStatus200 = AlertMonitoring;
 export type UpdateMonitoringAlertsMonitoringPatchStatus422 = HTTPValidationError;
 
 export type UpdateMonitoringAlertsMonitoringPatchBody =
-	| AlertMonitoringUpdate
-	| ModelDeprecationMonitoringUpdate
-	| AlertThresholdsUpdate;
+	AlertMonitoringUpdate | ModelDeprecationMonitoringUpdate | AlertThresholdsUpdate;
 
 export type UpdateMonitoringAlertsMonitoringPatchOptions = {
 	body: UpdateMonitoringAlertsMonitoringPatchBody;
@@ -55496,8 +55491,7 @@ export type ReplaceSkillMetadataSkillHubSkillsNamePutPath = {
 };
 
 export type ReplaceSkillMetadataSkillHubSkillsNamePutStatus200 =
-	| SkillHubSkill
-	| SkillHubPendingSkill;
+	SkillHubSkill | SkillHubPendingSkill;
 
 export type ReplaceSkillMetadataSkillHubSkillsNamePutStatus422 = HTTPValidationError;
 
@@ -55638,8 +55632,7 @@ export type PublishSkillSkillHubSkillsNamePublishPostStatus200 = SkillHubSkill;
 export type PublishSkillSkillHubSkillsNamePublishPostStatus422 = HTTPValidationError;
 
 export type PublishSkillSkillHubSkillsNamePublishPostBody =
-	| (SkillHubPublication | null)
-	| undefined;
+	(SkillHubPublication | null) | undefined;
 
 export type PublishSkillSkillHubSkillsNamePublishPostOptions = {
 	body?: PublishSkillSkillHubSkillsNamePublishPostBody | undefined;
@@ -55668,8 +55661,7 @@ export type UnpublishSkillSkillHubSkillsNameUnpublishPostStatus200 = SkillHubSki
 export type UnpublishSkillSkillHubSkillsNameUnpublishPostStatus422 = HTTPValidationError;
 
 export type UnpublishSkillSkillHubSkillsNameUnpublishPostBody =
-	| (SkillHubPublication | null)
-	| undefined;
+	(SkillHubPublication | null) | undefined;
 
 export type UnpublishSkillSkillHubSkillsNameUnpublishPostOptions = {
 	body?: UnpublishSkillSkillHubSkillsNameUnpublishPostBody | undefined;
@@ -55694,8 +55686,7 @@ export type ReplaceSkillArchiveSkillHubSkillsNameUploadPutPath = {
 };
 
 export type ReplaceSkillArchiveSkillHubSkillsNameUploadPutStatus200 =
-	| SkillHubSkill
-	| SkillHubPendingSkill;
+	SkillHubSkill | SkillHubPendingSkill;
 
 export type ReplaceSkillArchiveSkillHubSkillsNameUploadPutStatus422 = HTTPValidationError;
 
@@ -55999,8 +55990,7 @@ export type ApproveSubmissionSkillHubSubmissionsSubmissionIdApprovePutStatus422 
 	HTTPValidationError;
 
 export type ApproveSubmissionSkillHubSubmissionsSubmissionIdApprovePutBody =
-	| (SkillHubSubmissionRevision | null)
-	| undefined;
+	(SkillHubSubmissionRevision | null) | undefined;
 
 export type ApproveSubmissionSkillHubSubmissionsSubmissionIdApprovePutOptions = {
 	body?: ApproveSubmissionSkillHubSubmissionsSubmissionIdApprovePutBody | undefined;
@@ -56057,8 +56047,7 @@ export type RejectSubmissionSkillHubSubmissionsSubmissionIdRejectPutStatus200 =
 export type RejectSubmissionSkillHubSubmissionsSubmissionIdRejectPutStatus422 = HTTPValidationError;
 
 export type RejectSubmissionSkillHubSubmissionsSubmissionIdRejectPutBody =
-	| (SkillHubRejection | null)
-	| undefined;
+	(SkillHubRejection | null) | undefined;
 
 export type RejectSubmissionSkillHubSubmissionsSubmissionIdRejectPutOptions = {
 	body?: RejectSubmissionSkillHubSubmissionsSubmissionIdRejectPutBody | undefined;
@@ -56113,8 +56102,7 @@ export type StartSkillScanSkillHubSubmissionsSubmissionIdScanPostStatus200 = Ski
 export type StartSkillScanSkillHubSubmissionsSubmissionIdScanPostStatus422 = HTTPValidationError;
 
 export type StartSkillScanSkillHubSubmissionsSubmissionIdScanPostBody =
-	| (SkillScanRequest | null)
-	| undefined;
+	(SkillScanRequest | null) | undefined;
 
 export type StartSkillScanSkillHubSubmissionsSubmissionIdScanPostOptions = {
 	body?: StartSkillScanSkillHubSubmissionsSubmissionIdScanPostBody | undefined;

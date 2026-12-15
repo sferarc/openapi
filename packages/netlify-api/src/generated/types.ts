@@ -16773,8 +16773,7 @@ export type CreateSiteDatabaseBranchResponses = {
  * @description Union of all possible responses
  */
 export type CreateSiteDatabaseBranchResponse =
-	| CreateSiteDatabaseBranchStatus200
-	| CreateSiteDatabaseBranchStatus201;
+	CreateSiteDatabaseBranchStatus200 | CreateSiteDatabaseBranchStatus201;
 
 export type ListSiteDatabaseBranchesPath = {
 	site_id: string;
