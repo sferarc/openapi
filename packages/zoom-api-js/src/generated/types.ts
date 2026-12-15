@@ -34374,13 +34374,11 @@ export type WebinarRegistrantGetStatus200 = {
 	language?: WebinarRegistrantGetStatus200LanguageEnumKey | undefined;
 }) & {
 		/**
-		 * @description
 		 * Format: `date-time`
 		 * @example 2022-03-26T06:44:14Z
 		 */
 		create_time?: string | undefined;
 		/**
-		 * @description
 		 * Format: `string`
 		 * @example https://example.com/j/11111
 		 */
