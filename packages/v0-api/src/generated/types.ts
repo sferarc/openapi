@@ -3308,7 +3308,6 @@ export type ChatsInitBody = {
 			 */
 			zip: {
 				/**
-				 * @description
 				 * Format: `uri`
 				 */
 				url: string;

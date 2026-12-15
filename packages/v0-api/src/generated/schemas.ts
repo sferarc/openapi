@@ -5,931 +5,1522 @@ import * as z from "zod";
 /**
  * Detailed representation of a chat, including its messages, files, versions, and model configuration.
  */
-export const chatDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the chat."),
-		object: z.enum(["chat"]).describe("Fixed value identifying this object as a chat."),
-		shareable: z.boolean().describe("Indicates whether the chat can be shared via public link."),
-		privacy: z
-			.enum(["private", "public", "team", "team-edit", "unlisted"])
-			.describe("Defines the visibility of the chat—private, team-only, or public."),
-		name: z.string().optional().describe("An optional name assigned to the chat by the user."),
-		title: z
-			.string()
-			.optional()
-			.describe("Deprecated title field preserved for backward compatibility."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the chat was created."),
-		updatedAt: z.string().optional().describe("The ISO timestamp of the last update to the chat."),
-		favorite: z.boolean().describe("Indicates whether the chat is marked as a favorite."),
-		authorId: z.string().describe("The ID of the user who created the chat."),
-		projectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the v0 project associated with this chat."),
-		vercelProjectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the linked Vercel project, if connected."),
-		webUrl: z.string().describe("Web URL to view this chat in the browser."),
-		apiUrl: z.string().describe("API URL to access this chat via the API."),
-		latestVersion: z
-			.strictObject({
-				id: z.string().describe("A unique identifier for the version."),
-				object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-				status: z
-					.enum(["completed", "failed", "pending"])
-					.describe("The current status of the version generation process."),
-				demoUrl: z
-					.string()
-					.optional()
-					.describe("Optional URL for previewing the generated output."),
-				screenshotUrl: z
-					.string()
-					.optional()
-					.describe("URL to retrieve a screenshot of this version."),
-				createdAt: z.iso
-					.datetime({ offset: true })
-					.describe("The date and time when the version was created, in ISO 8601 format."),
-				updatedAt: z.iso
-					.datetime({ offset: true })
-					.optional()
-					.describe("The date and time when the version was last updated, in ISO 8601 format."),
-				files: z
-					.array(
-						z.strictObject({
-							object: z.enum(["file"]).describe("Fixed value identifying this object as a file."),
-							name: z.string().describe("The name of the file, including its extension."),
-							content: z.string().describe("The full contents of the file as a raw string."),
-							locked: z
-								.boolean()
-								.describe(
-									"Whether the file is locked to prevent AI from overwriting it during new version generation.",
-								),
-						}),
-					)
-					.describe("A list of files that were generated or included in this version."),
-			})
-			.optional()
-			.describe("Full details of the most recent generated version, if available."),
-		metadata: z
-			.record(z.string(), z.string())
-			.describe("Arbitrary key-value data associated with this chat."),
-		url: z.string().describe("The canonical URL to access this chat."),
-		messages: z
-			.array(
+export const chatDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the chat.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a chat.
+	 */
+	object: z.enum(["chat"]),
+	/**
+	 * Indicates whether the chat can be shared via public link.
+	 */
+	shareable: z.boolean(),
+	/**
+	 * Defines the visibility of the chat—private, team-only, or public.
+	 */
+	privacy: z.enum(["private", "public", "team", "team-edit", "unlisted"]),
+	/**
+	 * An optional name assigned to the chat by the user.
+	 */
+	name: z.string().optional(),
+	/**
+	 * Deprecated title field preserved for backward compatibility.
+	 * @deprecated
+	 */
+	title: z.string().optional(),
+	/**
+	 * The ISO timestamp representing when the chat was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the last update to the chat.
+	 */
+	updatedAt: z.string().optional(),
+	/**
+	 * Indicates whether the chat is marked as a favorite.
+	 */
+	favorite: z.boolean(),
+	/**
+	 * The ID of the user who created the chat.
+	 */
+	authorId: z.string(),
+	/**
+	 * Optional ID of the v0 project associated with this chat.
+	 */
+	projectId: z.string().optional(),
+	/**
+	 * Optional ID of the linked Vercel project, if connected.
+	 */
+	vercelProjectId: z.string().optional(),
+	/**
+	 * Web URL to view this chat in the browser.
+	 */
+	webUrl: z.string(),
+	/**
+	 * API URL to access this chat via the API.
+	 */
+	apiUrl: z.string(),
+	/**
+	 * Full details of the most recent generated version, if available.
+	 */
+	latestVersion: z
+		.strictObject({
+			/**
+			 * A unique identifier for the version.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a version.
+			 */
+			object: z.enum(["version"]),
+			/**
+			 * The current status of the version generation process.
+			 */
+			status: z.enum(["completed", "failed", "pending"]),
+			/**
+			 * Optional URL for previewing the generated output.
+			 */
+			demoUrl: z.string().optional(),
+			/**
+			 * URL to retrieve a screenshot of this version.
+			 */
+			screenshotUrl: z.string().optional(),
+			/**
+			 * The date and time when the version was created, in ISO 8601 format.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The date and time when the version was last updated, in ISO 8601 format.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+			/**
+			 * A list of files that were generated or included in this version.
+			 */
+			files: z.array(
 				z.strictObject({
-					id: z.string().describe("A unique identifier for the message."),
-					object: z.enum(["message"]).describe("Fixed value identifying this object as a message."),
-					content: z.string().describe("The main text content of the message."),
-					experimental_content: z
-						.array(
-							z.union([
-								z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
-								z.tuple(
-									[
-										z.literal(1),
-										z.strictObject({
-											toJSONSchema: z.string(),
-											def: z.string(),
-											type: z.string(),
-											check: z.string(),
-											with: z.string(),
-											clone: z.string(),
-											brand: z.string(),
-											register: z.string(),
-											parse: z.string(),
-											safeParse: z.string(),
-											parseAsync: z.string(),
-											safeParseAsync: z.string(),
-											spa: z.string(),
-											encode: z.string(),
-											decode: z.string(),
-											encodeAsync: z.string(),
-											decodeAsync: z.string(),
-											safeEncode: z.string(),
-											safeDecode: z.string(),
-											safeEncodeAsync: z.string(),
-											safeDecodeAsync: z.string(),
-											refine: z.string(),
-											superRefine: z.string(),
-											overwrite: z.string(),
-											optional: z.string(),
-											exactOptional: z.string(),
-											nullable: z.string(),
-											nullish: z.string(),
-											nonoptional: z.string(),
-											array: z.string(),
-											or: z.string(),
-											and: z.string(),
-											transform: z.string(),
-											default: z.string(),
-											prefault: z.string(),
-											catch: z.string(),
-											pipe: z.string(),
-											readonly: z.string(),
-											describe: z.string(),
-											meta: z.string(),
-											isOptional: z.string(),
-											isNullable: z.string(),
-											apply: z.string(),
-											keyof: z.string(),
-											catchall: z.string(),
-											passthrough: z.string(),
-											loose: z.string(),
-											strict: z.string(),
-											strip: z.string(),
-											extend: z.string(),
-											safeExtend: z.string(),
-											merge: z.string(),
-											pick: z.string(),
-											omit: z.string(),
-											partial: z.string(),
-											required: z.string(),
-										}),
-									],
-									z.unknown(),
-								),
-							]),
-						)
-						.optional()
-						.describe(
-							"The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.",
-						),
-					createdAt: z
-						.string()
-						.describe("The ISO timestamp representing when the message was created."),
-					updatedAt: z.iso
-						.datetime({ offset: true })
-						.optional()
-						.describe("The ISO timestamp representing when the message was last updated."),
-					type: z
-						.enum([
-							"added-environment-variables",
-							"added-integration",
-							"answered-questions",
-							"auto-fix-with-v0",
-							"cloned-repo",
-							"deleted-file",
-							"design-mode",
-							"edited-file",
-							"fix-cve",
-							"fix-with-v0",
-							"forked-block",
-							"forked-chat",
-							"manual-commit",
-							"message",
-							"moved-file",
-							"open-in-v0",
-							"pull-changes",
-							"refinement",
-							"renamed-file",
-							"replace-src",
-							"reverted-block",
-							"sync-git",
-						])
-						.describe(
-							"Indicates the format or category of the message, such as plain text or code.",
-						),
-					role: z
-						.enum(["assistant", "user"])
-						.describe("Specifies whether the message was sent by the user or the assistant."),
-					finishReason: z
-						.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
-						.optional()
-						.describe("The reason why the message generation finished."),
-					apiUrl: z.string().describe("API URL to access this message via the API."),
-					authorId: z.string().nullable().describe("The ID of the user who sent the message."),
-					parentId: z.string().nullish().describe("The ID of the parent message."),
-					attachments: z
-						.array(
-							z.strictObject({
-								url: z.string().describe("The URL where the attachment file can be accessed."),
-								name: z.string().optional().describe("The original filename of the attachment."),
-								contentType: z
-									.string()
-									.optional()
-									.describe(
-										"The MIME type of the attachment file (e.g., image/png, application/pdf).",
-									),
-								imageDimensions: z
-									.strictObject({
-										width: z.int().max(65535).gt(0),
-										height: z.int().max(65535).gt(0),
-									})
-									.optional(),
-								size: z.number().describe("The size of the attachment file in bytes."),
-								content: z
-									.string()
-									.optional()
-									.describe("The base64-encoded content of the attachment file, if available."),
-								type: z
-									.enum(["figma", "screenshot", "zip"])
-									.optional()
-									.describe("Optional v0-specific attachment type for enhanced processing."),
-							}),
-						)
-						.optional(),
+					/**
+					 * Fixed value identifying this object as a file.
+					 */
+					object: z.enum(["file"]),
+					/**
+					 * The name of the file, including its extension.
+					 */
+					name: z.string(),
+					/**
+					 * The full contents of the file as a raw string.
+					 */
+					content: z.string(),
+					/**
+					 * Whether the file is locked to prevent AI from overwriting it during new version generation.
+					 */
+					locked: z.boolean(),
 				}),
-			)
-			.describe("All messages exchanged in the chat, including user and assistant entries."),
-		files: z
-			.array(
-				z.strictObject({
-					lang: z
-						.string()
-						.describe("Programming language used in the file (e.g., JavaScript, Python)."),
-					meta: z
-						.record(z.string(), z.string())
-						.describe("A key-value map of metadata associated with the file (e.g., path, type)."),
-					source: z
-						.string()
-						.describe("The origin or identifier of the file source (e.g., path or upload label)."),
-				}),
-			)
-			.optional()
-			.describe("Optional array of files associated with the chat context."),
-		demo: z
-			.string()
-			.optional()
-			.describe("Deprecated demo URL used for previewing the chat result."),
-		text: z.string().describe("The main user prompt or instruction that started the chat."),
-		modelConfiguration: z
-			.strictObject({
-				modelId: z
-					.union([
-						z.enum([
-							"v0-auto",
-							"v0-opus-4.7",
-							"v0-opus-4.7-fast",
-							"v0-mini",
-							"v0-pro",
-							"v0-max",
-							"v0-max-fast",
-						]),
-						z
-							.string()
-							.min(3)
-							.max(200)
-							.regex(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/),
-					])
-					.optional()
-					.default("v0-pro")
-					.describe(
-						"Model to use for the generation. `v0-auto` is deprecated and falls back to `v0-pro`.",
-					),
-				imageGenerations: z
-					.boolean()
-					.optional()
-					.default(false)
-					.describe("Enables image generations to generate up to 5 images per version."),
-				thinking: z
-					.boolean()
-					.optional()
-					.default(false)
-					.describe("Enables thinking to generate a response in multiple steps."),
-				thinkingEffort: z
-					.union([
-						z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
-						z.null().nullable(),
-					])
-					.optional(),
-				fast: z.boolean().optional(),
-			})
-			.optional()
-			.describe("The configuration used to generate responses in this chat."),
-		permissions: z.strictObject({
-			write: z.boolean().describe("If true, the user has write access to the chat."),
+			),
+		})
+		.optional(),
+	/**
+	 * Arbitrary key-value data associated with this chat.
+	 */
+	metadata: z.record(z.string(), z.string()),
+	/**
+	 * The canonical URL to access this chat.
+	 * @deprecated
+	 */
+	url: z.string(),
+	/**
+	 * All messages exchanged in the chat, including user and assistant entries.
+	 */
+	messages: z.array(
+		z.strictObject({
+			/**
+			 * A unique identifier for the message.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a message.
+			 */
+			object: z.enum(["message"]),
+			/**
+			 * The main text content of the message.
+			 */
+			content: z.string(),
+			/**
+			 * The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
+			 */
+			experimental_content: z
+				.array(
+					z.union([
+						z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
+						z.tuple(
+							[
+								z.literal(1),
+								z.strictObject({
+									toJSONSchema: z.string(),
+									def: z.string(),
+									type: z.string(),
+									check: z.string(),
+									with: z.string(),
+									clone: z.string(),
+									brand: z.string(),
+									register: z.string(),
+									parse: z.string(),
+									safeParse: z.string(),
+									parseAsync: z.string(),
+									safeParseAsync: z.string(),
+									spa: z.string(),
+									encode: z.string(),
+									decode: z.string(),
+									encodeAsync: z.string(),
+									decodeAsync: z.string(),
+									safeEncode: z.string(),
+									safeDecode: z.string(),
+									safeEncodeAsync: z.string(),
+									safeDecodeAsync: z.string(),
+									refine: z.string(),
+									superRefine: z.string(),
+									overwrite: z.string(),
+									optional: z.string(),
+									exactOptional: z.string(),
+									nullable: z.string(),
+									nullish: z.string(),
+									nonoptional: z.string(),
+									array: z.string(),
+									or: z.string(),
+									and: z.string(),
+									transform: z.string(),
+									default: z.string(),
+									prefault: z.string(),
+									catch: z.string(),
+									pipe: z.string(),
+									readonly: z.string(),
+									describe: z.string(),
+									meta: z.string(),
+									isOptional: z.string(),
+									isNullable: z.string(),
+									apply: z.string(),
+									keyof: z.string(),
+									catchall: z.string(),
+									passthrough: z.string(),
+									loose: z.string(),
+									strict: z.string(),
+									strip: z.string(),
+									extend: z.string(),
+									safeExtend: z.string(),
+									merge: z.string(),
+									pick: z.string(),
+									omit: z.string(),
+									partial: z.string(),
+									required: z.string(),
+								}),
+							],
+							z.unknown(),
+						),
+					]),
+				)
+				.optional(),
+			/**
+			 * The ISO timestamp representing when the message was created.
+			 */
+			createdAt: z.string(),
+			/**
+			 * The ISO timestamp representing when the message was last updated.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+			/**
+			 * Indicates the format or category of the message, such as plain text or code.
+			 */
+			type: z.enum([
+				"added-environment-variables",
+				"added-integration",
+				"answered-questions",
+				"auto-fix-with-v0",
+				"cloned-repo",
+				"deleted-file",
+				"design-mode",
+				"edited-file",
+				"fix-cve",
+				"fix-with-v0",
+				"forked-block",
+				"forked-chat",
+				"manual-commit",
+				"message",
+				"moved-file",
+				"open-in-v0",
+				"pull-changes",
+				"refinement",
+				"renamed-file",
+				"replace-src",
+				"reverted-block",
+				"sync-git",
+			]),
+			/**
+			 * Specifies whether the message was sent by the user or the assistant.
+			 */
+			role: z.enum(["assistant", "user"]),
+			/**
+			 * The reason why the message generation finished.
+			 */
+			finishReason: z
+				.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
+				.optional(),
+			/**
+			 * API URL to access this message via the API.
+			 */
+			apiUrl: z.string(),
+			/**
+			 * The ID of the user who sent the message.
+			 */
+			authorId: z.string().nullable(),
+			/**
+			 * The ID of the parent message.
+			 */
+			parentId: z.string().nullish(),
+			attachments: z
+				.array(
+					z.strictObject({
+						/**
+						 * The URL where the attachment file can be accessed.
+						 */
+						url: z.string(),
+						/**
+						 * The original filename of the attachment.
+						 */
+						name: z.string().optional(),
+						/**
+						 * The MIME type of the attachment file (e.g., image/png, application/pdf).
+						 */
+						contentType: z.string().optional(),
+						imageDimensions: z
+							.strictObject({
+								width: z.int().max(65535).gt(0),
+								height: z.int().max(65535).gt(0),
+							})
+							.optional(),
+						/**
+						 * The size of the attachment file in bytes.
+						 */
+						size: z.number(),
+						/**
+						 * The base64-encoded content of the attachment file, if available.
+						 */
+						content: z.string().optional(),
+						/**
+						 * Optional v0-specific attachment type for enhanced processing.
+						 */
+						type: z.enum(["figma", "screenshot", "zip"]).optional(),
+					}),
+				)
+				.optional(),
 		}),
-	})
-	.describe(
-		"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-	);
+	),
+	/**
+	 * Optional array of files associated with the chat context.
+	 */
+	files: z
+		.array(
+			z.strictObject({
+				/**
+				 * Programming language used in the file (e.g., JavaScript, Python).
+				 */
+				lang: z.string(),
+				/**
+				 * A key-value map of metadata associated with the file (e.g., path, type).
+				 */
+				meta: z.record(z.string(), z.string()),
+				/**
+				 * The origin or identifier of the file source (e.g., path or upload label).
+				 */
+				source: z.string(),
+			}),
+		)
+		.optional(),
+	/**
+	 * Deprecated demo URL used for previewing the chat result.
+	 * @deprecated
+	 */
+	demo: z.string().optional(),
+	/**
+	 * The main user prompt or instruction that started the chat.
+	 */
+	text: z.string(),
+	/**
+	 * The configuration used to generate responses in this chat.
+	 */
+	modelConfiguration: z
+		.strictObject({
+			/**
+			 * Model to use for the generation. `v0-auto` is deprecated and falls back to `v0-pro`.
+			 */
+			modelId: z
+				.union([
+					z.enum([
+						"v0-auto",
+						"v0-opus-4.7",
+						"v0-opus-4.7-fast",
+						"v0-mini",
+						"v0-pro",
+						"v0-max",
+						"v0-max-fast",
+					]),
+					z
+						.string()
+						.min(3)
+						.max(200)
+						.regex(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/),
+				])
+				.optional()
+				.default("v0-pro"),
+			/**
+			 * Enables image generations to generate up to 5 images per version.
+			 */
+			imageGenerations: z.boolean().optional().default(false),
+			/**
+			 * Enables thinking to generate a response in multiple steps.
+			 */
+			thinking: z.boolean().optional().default(false),
+			thinkingEffort: z
+				.union([
+					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
+					z.null().nullable(),
+				])
+				.optional(),
+			fast: z.boolean().optional(),
+		})
+		.optional(),
+	permissions: z.strictObject({
+		/**
+		 * If true, the user has write access to the chat.
+		 */
+		write: z.boolean(),
+	}),
+});
 
 /**
  * Summary of a chat, including metadata like privacy, author, latest version, and URLs.
  */
-export const chatSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the chat."),
-		object: z.enum(["chat"]).describe("Fixed value identifying this object as a chat."),
-		shareable: z.boolean().describe("Indicates whether the chat can be shared via public link."),
-		privacy: z
-			.enum(["private", "public", "team", "team-edit", "unlisted"])
-			.describe("Defines the visibility of the chat—private, team-only, or public."),
-		name: z.string().optional().describe("An optional name assigned to the chat by the user."),
-		title: z
-			.string()
-			.optional()
-			.describe("Deprecated title field preserved for backward compatibility."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the chat was created."),
-		updatedAt: z.string().optional().describe("The ISO timestamp of the last update to the chat."),
-		favorite: z.boolean().describe("Indicates whether the chat is marked as a favorite."),
-		authorId: z.string().describe("The ID of the user who created the chat."),
-		projectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the v0 project associated with this chat."),
-		vercelProjectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the linked Vercel project, if connected."),
-		webUrl: z.string().describe("Web URL to view this chat in the browser."),
-		apiUrl: z.string().describe("API URL to access this chat via the API."),
-		latestVersion: z
-			.strictObject({
-				id: z.string().describe("A unique identifier for the version."),
-				object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-				status: z
-					.enum(["completed", "failed", "pending"])
-					.describe("The current status of the version generation process."),
-				demoUrl: z
-					.string()
-					.optional()
-					.describe("Optional URL for previewing the generated output."),
-				screenshotUrl: z
-					.string()
-					.optional()
-					.describe("URL to retrieve a screenshot of this version."),
-				createdAt: z.iso
-					.datetime({ offset: true })
-					.describe("The date and time when the version was created, in ISO 8601 format."),
-				updatedAt: z.iso
-					.datetime({ offset: true })
-					.optional()
-					.describe("The date and time when the version was last updated, in ISO 8601 format."),
-			})
-			.optional()
-			.describe("The most recent generated version of the chat, if available."),
-		metadata: z
-			.record(z.string(), z.string())
-			.describe("Arbitrary key-value data associated with this chat."),
-	})
-	.describe(
-		"Summary of a chat, including metadata like privacy, author, latest version, and URLs.",
-	);
+export const chatSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the chat.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a chat.
+	 */
+	object: z.enum(["chat"]),
+	/**
+	 * Indicates whether the chat can be shared via public link.
+	 */
+	shareable: z.boolean(),
+	/**
+	 * Defines the visibility of the chat—private, team-only, or public.
+	 */
+	privacy: z.enum(["private", "public", "team", "team-edit", "unlisted"]),
+	/**
+	 * An optional name assigned to the chat by the user.
+	 */
+	name: z.string().optional(),
+	/**
+	 * Deprecated title field preserved for backward compatibility.
+	 * @deprecated
+	 */
+	title: z.string().optional(),
+	/**
+	 * The ISO timestamp representing when the chat was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the last update to the chat.
+	 */
+	updatedAt: z.string().optional(),
+	/**
+	 * Indicates whether the chat is marked as a favorite.
+	 */
+	favorite: z.boolean(),
+	/**
+	 * The ID of the user who created the chat.
+	 */
+	authorId: z.string(),
+	/**
+	 * Optional ID of the v0 project associated with this chat.
+	 */
+	projectId: z.string().optional(),
+	/**
+	 * Optional ID of the linked Vercel project, if connected.
+	 */
+	vercelProjectId: z.string().optional(),
+	/**
+	 * Web URL to view this chat in the browser.
+	 */
+	webUrl: z.string(),
+	/**
+	 * API URL to access this chat via the API.
+	 */
+	apiUrl: z.string(),
+	/**
+	 * The most recent generated version of the chat, if available.
+	 */
+	latestVersion: z
+		.strictObject({
+			/**
+			 * A unique identifier for the version.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a version.
+			 */
+			object: z.enum(["version"]),
+			/**
+			 * The current status of the version generation process.
+			 */
+			status: z.enum(["completed", "failed", "pending"]),
+			/**
+			 * Optional URL for previewing the generated output.
+			 */
+			demoUrl: z.string().optional(),
+			/**
+			 * URL to retrieve a screenshot of this version.
+			 */
+			screenshotUrl: z.string().optional(),
+			/**
+			 * The date and time when the version was created, in ISO 8601 format.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The date and time when the version was last updated, in ISO 8601 format.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+		})
+		.optional(),
+	/**
+	 * Arbitrary key-value data associated with this chat.
+	 */
+	metadata: z.record(z.string(), z.string()),
+});
 
 export const deploymentDetailSchema = z.strictObject({
-	id: z.string().describe("A unique identifier for the deployment."),
-	object: z.enum(["deployment"]).describe("Fixed value identifying this object as a deployment."),
-	inspectorUrl: z.string().describe("URL to the deployment inspector."),
-	chatId: z.string().describe("The ID of the chat that this deployment is scoped to."),
-	projectId: z
-		.string()
-		.optional()
-		.describe("The ID of the project that this deployment is scoped to."),
-	versionId: z.string().describe("The ID of the version that this deployment is scoped to."),
-	apiUrl: z.url().describe("The API endpoint URL for accessing this deployment programmatically."),
-	webUrl: z.url().describe("The web URL where the deployment can be viewed or managed."),
+	/**
+	 * A unique identifier for the deployment.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a deployment.
+	 */
+	object: z.enum(["deployment"]),
+	/**
+	 * URL to the deployment inspector.
+	 */
+	inspectorUrl: z.string(),
+	/**
+	 * The ID of the chat that this deployment is scoped to.
+	 */
+	chatId: z.string(),
+	/**
+	 * The ID of the project that this deployment is scoped to.
+	 */
+	projectId: z.string().optional(),
+	/**
+	 * The ID of the version that this deployment is scoped to.
+	 */
+	versionId: z.string(),
+	/**
+	 * The API endpoint URL for accessing this deployment programmatically.
+	 */
+	apiUrl: z.url(),
+	/**
+	 * The web URL where the deployment can be viewed or managed.
+	 */
+	webUrl: z.url(),
 });
 
 export const deploymentSummarySchema = z.strictObject({
-	id: z.string().describe("A unique identifier for the deployment."),
-	object: z.enum(["deployment"]).describe("Fixed value identifying this object as a deployment."),
-	inspectorUrl: z.string().describe("URL to the deployment inspector."),
-	chatId: z.string().describe("The ID of the chat that this deployment is scoped to."),
-	projectId: z
-		.string()
-		.optional()
-		.describe("The ID of the project that this deployment is scoped to."),
-	versionId: z.string().describe("The ID of the version that this deployment is scoped to."),
-	apiUrl: z.url().describe("The API endpoint URL for accessing this deployment programmatically."),
-	webUrl: z.url().describe("The web URL where the deployment can be viewed or managed."),
+	/**
+	 * A unique identifier for the deployment.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a deployment.
+	 */
+	object: z.enum(["deployment"]),
+	/**
+	 * URL to the deployment inspector.
+	 */
+	inspectorUrl: z.string(),
+	/**
+	 * The ID of the chat that this deployment is scoped to.
+	 */
+	chatId: z.string(),
+	/**
+	 * The ID of the project that this deployment is scoped to.
+	 */
+	projectId: z.string().optional(),
+	/**
+	 * The ID of the version that this deployment is scoped to.
+	 */
+	versionId: z.string(),
+	/**
+	 * The API endpoint URL for accessing this deployment programmatically.
+	 */
+	apiUrl: z.url(),
+	/**
+	 * The web URL where the deployment can be viewed or managed.
+	 */
+	webUrl: z.url(),
 });
 
 /**
  * Detailed information for an environment variable including its value.
  */
-export const environmentVariableDetailSchemaSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the environment variable."),
-		object: z.enum(["environment_variable"]).describe("The object type."),
-		key: z.string().describe("The name of the environment variable."),
-		value: z.string().describe("The value of the environment variable."),
-		decrypted: z.boolean().describe("Whether the value is decrypted or encrypted."),
-		createdAt: z.number().describe("The timestamp when the environment variable was created."),
-		updatedAt: z
-			.number()
-			.optional()
-			.describe("The timestamp when the environment variable was last updated."),
-	})
-	.describe("Detailed information for an environment variable including its value.");
+export const environmentVariableDetailSchemaSchema = z.strictObject({
+	/**
+	 * A unique identifier for the environment variable.
+	 */
+	id: z.string(),
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["environment_variable"]),
+	/**
+	 * The name of the environment variable.
+	 */
+	key: z.string(),
+	/**
+	 * The value of the environment variable.
+	 */
+	value: z.string(),
+	/**
+	 * Whether the value is decrypted or encrypted.
+	 */
+	decrypted: z.boolean(),
+	/**
+	 * The timestamp when the environment variable was created.
+	 */
+	createdAt: z.number(),
+	/**
+	 * The timestamp when the environment variable was last updated.
+	 */
+	updatedAt: z.number().optional(),
+});
 
 /**
  * Summary information for an environment variable.
  */
-export const environmentVariableSummarySchemaSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the environment variable."),
-		object: z.enum(["environment_variable"]).describe("The object type."),
-		key: z.string().describe("The name of the environment variable."),
-		value: z.string().describe("The value of the environment variable."),
-		decrypted: z.boolean().describe("Whether the value is decrypted or encrypted."),
-		createdAt: z.number().describe("The timestamp when the environment variable was created."),
-		updatedAt: z
-			.number()
-			.optional()
-			.describe("The timestamp when the environment variable was last updated."),
-	})
-	.describe("Summary information for an environment variable.");
+export const environmentVariableSummarySchemaSchema = z.strictObject({
+	/**
+	 * A unique identifier for the environment variable.
+	 */
+	id: z.string(),
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["environment_variable"]),
+	/**
+	 * The name of the environment variable.
+	 */
+	key: z.string(),
+	/**
+	 * The value of the environment variable.
+	 */
+	value: z.string(),
+	/**
+	 * Whether the value is decrypted or encrypted.
+	 */
+	decrypted: z.boolean(),
+	/**
+	 * The timestamp when the environment variable was created.
+	 */
+	createdAt: z.number(),
+	/**
+	 * The timestamp when the environment variable was last updated.
+	 */
+	updatedAt: z.number().optional(),
+});
 
 /**
  * List response containing environment variables.
  */
-export const environmentVariablesListSchemaSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					id: z.string().describe("A unique identifier for the environment variable."),
-					object: z.enum(["environment_variable"]).describe("The object type."),
-					key: z.string().describe("The name of the environment variable."),
-					value: z.string().describe("The value of the environment variable."),
-					decrypted: z.boolean().describe("Whether the value is decrypted or encrypted."),
-					createdAt: z
-						.number()
-						.describe("The timestamp when the environment variable was created."),
-					updatedAt: z
-						.number()
-						.optional()
-						.describe("The timestamp when the environment variable was last updated."),
-				}),
-			)
-			.describe("Array of environment variable details."),
-	})
-	.describe("List response containing environment variables.");
+export const environmentVariablesListSchemaSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of environment variable details.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * A unique identifier for the environment variable.
+			 */
+			id: z.string(),
+			/**
+			 * The object type.
+			 */
+			object: z.enum(["environment_variable"]),
+			/**
+			 * The name of the environment variable.
+			 */
+			key: z.string(),
+			/**
+			 * The value of the environment variable.
+			 */
+			value: z.string(),
+			/**
+			 * Whether the value is decrypted or encrypted.
+			 */
+			decrypted: z.boolean(),
+			/**
+			 * The timestamp when the environment variable was created.
+			 */
+			createdAt: z.number(),
+			/**
+			 * The timestamp when the environment variable was last updated.
+			 */
+			updatedAt: z.number().optional(),
+		}),
+	),
+});
 
 /**
  * Detailed representation of a file, including its content and lock status.
  */
-export const fileDetailSchema = z
-	.strictObject({
-		object: z.enum(["file"]).describe("Fixed value identifying this object as a file."),
-		name: z.string().describe("The name of the file, including its extension."),
-		content: z.string().describe("The full contents of the file as a raw string."),
-		locked: z
-			.boolean()
-			.describe(
-				"Whether the file is locked to prevent AI from overwriting it during new version generation.",
-			),
-	})
-	.describe("Detailed representation of a file, including its content and lock status.");
+export const fileDetailSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this object as a file.
+	 */
+	object: z.enum(["file"]),
+	/**
+	 * The name of the file, including its extension.
+	 */
+	name: z.string(),
+	/**
+	 * The full contents of the file as a raw string.
+	 */
+	content: z.string(),
+	/**
+	 * Whether the file is locked to prevent AI from overwriting it during new version generation.
+	 */
+	locked: z.boolean(),
+});
 
 /**
  * Basic metadata about a file, such as its type and name.
  */
-export const fileSummarySchema = z
-	.strictObject({
-		object: z.enum(["file"]).describe("Fixed value identifying this object as a file."),
-		name: z.string().describe("The name of the file, including its extension."),
-	})
-	.describe("Basic metadata about a file, such as its type and name.");
+export const fileSummarySchema = z.strictObject({
+	/**
+	 * Fixed value identifying this object as a file.
+	 */
+	object: z.enum(["file"]),
+	/**
+	 * The name of the file, including its extension.
+	 */
+	name: z.string(),
+});
 
 /**
  * Full configuration details for a webhook, including its scope and subscription.
  */
-export const hookDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the webhook."),
-		object: z.enum(["hook"]).describe("Fixed value identifying this object as a webhook."),
-		name: z.string().describe("A user-defined name to label the webhook."),
-		events: z
-			.array(
-				z.enum([
-					"chat.created",
-					"chat.deleted",
-					"chat.updated",
-					"message.created",
-					"message.deleted",
-					"message.finished",
-					"message.updated",
-				]),
-			)
-			.describe("List of event types this webhook is subscribed to."),
-		chatId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the chat that this webhook is scoped to."),
-		url: z.string().describe("Target URL that receives event payloads for this webhook."),
-	})
-	.describe("Full configuration details for a webhook, including its scope and subscription.");
+export const hookDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the webhook.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a webhook.
+	 */
+	object: z.enum(["hook"]),
+	/**
+	 * A user-defined name to label the webhook.
+	 */
+	name: z.string(),
+	/**
+	 * List of event types this webhook is subscribed to.
+	 */
+	events: z.array(
+		z.enum([
+			"chat.created",
+			"chat.deleted",
+			"chat.updated",
+			"message.created",
+			"message.deleted",
+			"message.finished",
+			"message.updated",
+		]),
+	),
+	/**
+	 * Optional ID of the chat that this webhook is scoped to.
+	 */
+	chatId: z.string().optional(),
+	/**
+	 * Target URL that receives event payloads for this webhook.
+	 */
+	url: z.string(),
+});
 
 /**
  * Detailed record of a webhook event, including its type, status, and timestamp.
  */
-export const hookEventDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the webhook event log entry."),
-		object: z
-			.enum(["hook_event"])
-			.describe("Fixed value identifying this object as a webhook event."),
-		event: z
-			.enum([
-				"chat.created",
-				"chat.deleted",
-				"chat.updated",
-				"message.created",
-				"message.deleted",
-				"message.finished",
-				"message.updated",
-			])
-			.describe("The type of event that triggered the webhook."),
-		status: z
-			.enum(["error", "pending", "success"])
-			.optional()
-			.default("pending")
-			.describe("The delivery status of the webhook (e.g., delivered, failed)."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("Timestamp of when the webhook event was triggered."),
-	})
-	.describe("Detailed record of a webhook event, including its type, status, and timestamp.");
+export const hookEventDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the webhook event log entry.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a webhook event.
+	 */
+	object: z.enum(["hook_event"]),
+	/**
+	 * The type of event that triggered the webhook.
+	 */
+	event: z.enum([
+		"chat.created",
+		"chat.deleted",
+		"chat.updated",
+		"message.created",
+		"message.deleted",
+		"message.finished",
+		"message.updated",
+	]),
+	/**
+	 * The delivery status of the webhook (e.g., delivered, failed).
+	 */
+	status: z.enum(["error", "pending", "success"]).optional().default("pending"),
+	/**
+	 * Timestamp of when the webhook event was triggered.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+});
 
 /**
  * Summary of a webhook, including its ID and display name.
  */
-export const hookSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the webhook."),
-		object: z.enum(["hook"]).describe("Fixed value identifying this object as a webhook."),
-		name: z.string().describe("A user-defined name to label the webhook."),
-	})
-	.describe("Summary of a webhook, including its ID and display name.");
+export const hookSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the webhook.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a webhook.
+	 */
+	object: z.enum(["hook"]),
+	/**
+	 * A user-defined name to label the webhook.
+	 */
+	name: z.string(),
+});
 
 /**
  * Detailed information about an integration connection to a project.
  */
-export const integrationConnectionDetailSchemaSchema = z
-	.strictObject({
-		object: z.enum(["integration_connection"]).describe("The object type."),
-		id: z
-			.string()
-			.describe(
-				"The unique ID of the integration connection (format: {projectId}_{integrationId}).",
-			),
-		connected: z.boolean().describe("Whether the integration is connected to the project."),
-		integration: z
-			.strictObject({
-				id: z.string().describe("The ID of the integration."),
-				object: z.enum(["integration"]).describe("The object type."),
-				slug: z.string().describe("The slug of the integration."),
-				name: z.string().describe("The name of the integration."),
-			})
-			.describe("Information about the connected integration."),
-		metadata: z
-			.record(z.string(), z.unknown())
-			.optional()
-			.describe("Additional metadata about the integration connection."),
-	})
-	.describe("Detailed information about an integration connection to a project.");
+export const integrationConnectionDetailSchemaSchema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["integration_connection"]),
+	/**
+	 * The unique ID of the integration connection (format: {projectId}_{integrationId}).
+	 */
+	id: z.string(),
+	/**
+	 * Whether the integration is connected to the project.
+	 */
+	connected: z.boolean(),
+	/**
+	 * Information about the connected integration.
+	 */
+	integration: z.strictObject({
+		/**
+		 * The ID of the integration.
+		 */
+		id: z.string(),
+		/**
+		 * The object type.
+		 */
+		object: z.enum(["integration"]),
+		/**
+		 * The slug of the integration.
+		 */
+		slug: z.string(),
+		/**
+		 * The name of the integration.
+		 */
+		name: z.string(),
+	}),
+	/**
+	 * Additional metadata about the integration connection.
+	 */
+	metadata: z.record(z.string(), z.unknown()).optional(),
+});
 
 /**
  * List response containing integration connections.
  */
-export const integrationConnectionListSchemaSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					object: z.enum(["integration_connection"]).describe("The object type."),
-					id: z
-						.string()
-						.describe(
-							"The unique ID of the integration connection (format: {projectId}_{integrationId}).",
-						),
-					connected: z.boolean().describe("Whether the integration is connected to the project."),
-					integration: z
-						.strictObject({
-							id: z.string().describe("The ID of the integration."),
-							object: z.enum(["integration"]).describe("The object type."),
-							slug: z.string().describe("The slug of the integration."),
-							name: z.string().describe("The name of the integration."),
-						})
-						.describe("Information about the connected integration."),
-				}),
-			)
-			.describe("Array of integration connection summaries."),
-	})
-	.describe("List response containing integration connections.");
+export const integrationConnectionListSchemaSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of integration connection summaries.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * The object type.
+			 */
+			object: z.enum(["integration_connection"]),
+			/**
+			 * The unique ID of the integration connection (format: {projectId}_{integrationId}).
+			 */
+			id: z.string(),
+			/**
+			 * Whether the integration is connected to the project.
+			 */
+			connected: z.boolean(),
+			/**
+			 * Information about the connected integration.
+			 */
+			integration: z.strictObject({
+				/**
+				 * The ID of the integration.
+				 */
+				id: z.string(),
+				/**
+				 * The object type.
+				 */
+				object: z.enum(["integration"]),
+				/**
+				 * The slug of the integration.
+				 */
+				slug: z.string(),
+				/**
+				 * The name of the integration.
+				 */
+				name: z.string(),
+			}),
+		}),
+	),
+});
 
 /**
  * Summary information about an integration connection to a project.
  */
-export const integrationConnectionSummarySchemaSchema = z
-	.strictObject({
-		object: z.enum(["integration_connection"]).describe("The object type."),
-		id: z
-			.string()
-			.describe(
-				"The unique ID of the integration connection (format: {projectId}_{integrationId}).",
-			),
-		connected: z.boolean().describe("Whether the integration is connected to the project."),
-		integration: z
-			.strictObject({
-				id: z.string().describe("The ID of the integration."),
-				object: z.enum(["integration"]).describe("The object type."),
-				slug: z.string().describe("The slug of the integration."),
-				name: z.string().describe("The name of the integration."),
-			})
-			.describe("Information about the connected integration."),
-	})
-	.describe("Summary information about an integration connection to a project.");
+export const integrationConnectionSummarySchemaSchema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["integration_connection"]),
+	/**
+	 * The unique ID of the integration connection (format: {projectId}_{integrationId}).
+	 */
+	id: z.string(),
+	/**
+	 * Whether the integration is connected to the project.
+	 */
+	connected: z.boolean(),
+	/**
+	 * Information about the connected integration.
+	 */
+	integration: z.strictObject({
+		/**
+		 * The ID of the integration.
+		 */
+		id: z.string(),
+		/**
+		 * The object type.
+		 */
+		object: z.enum(["integration"]),
+		/**
+		 * The slug of the integration.
+		 */
+		slug: z.string(),
+		/**
+		 * The name of the integration.
+		 */
+		name: z.string(),
+	}),
+});
 
 /**
  * Detailed information about an integration.
  */
-export const integrationDetailSchemaSchema = z
-	.strictObject({
-		id: z.string().describe("The ID of the integration."),
-		object: z.enum(["integration"]).describe("The object type."),
-		slug: z.string().describe("The slug of the integration."),
-		name: z.string().describe("The name of the integration."),
-		description: z.string().describe("A short description of the integration."),
-		iconUrl: z.string().describe("URL to the integration icon."),
-	})
-	.describe("Detailed information about an integration.");
+export const integrationDetailSchemaSchema = z.strictObject({
+	/**
+	 * The ID of the integration.
+	 */
+	id: z.string(),
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["integration"]),
+	/**
+	 * The slug of the integration.
+	 */
+	slug: z.string(),
+	/**
+	 * The name of the integration.
+	 */
+	name: z.string(),
+	/**
+	 * A short description of the integration.
+	 */
+	description: z.string(),
+	/**
+	 * URL to the integration icon.
+	 */
+	iconUrl: z.string(),
+});
 
 /**
  * List of available integrations.
  */
-export const integrationListSchemaSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					id: z.string().describe("The ID of the integration."),
-					object: z.enum(["integration"]).describe("The object type."),
-					slug: z.string().describe("The slug of the integration."),
-					name: z.string().describe("The name of the integration."),
-					description: z.string().describe("A short description of the integration."),
-					iconUrl: z.string().describe("URL to the integration icon."),
-				}),
-			)
-			.describe("Array of integration details."),
-	})
-	.describe("List of available integrations.");
+export const integrationListSchemaSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of integration details.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * The ID of the integration.
+			 */
+			id: z.string(),
+			/**
+			 * The object type.
+			 */
+			object: z.enum(["integration"]),
+			/**
+			 * The slug of the integration.
+			 */
+			slug: z.string(),
+			/**
+			 * The name of the integration.
+			 */
+			name: z.string(),
+			/**
+			 * A short description of the integration.
+			 */
+			description: z.string(),
+			/**
+			 * URL to the integration icon.
+			 */
+			iconUrl: z.string(),
+		}),
+	),
+});
 
 /**
  * Basic information about an integration.
  */
-export const integrationSummarySchemaSchema = z
-	.strictObject({
-		id: z.string().describe("The ID of the integration."),
-		object: z.enum(["integration"]).describe("The object type."),
-		slug: z.string().describe("The slug of the integration."),
-		name: z.string().describe("The name of the integration."),
-	})
-	.describe("Basic information about an integration.");
+export const integrationSummarySchemaSchema = z.strictObject({
+	/**
+	 * The ID of the integration.
+	 */
+	id: z.string(),
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["integration"]),
+	/**
+	 * The slug of the integration.
+	 */
+	slug: z.string(),
+	/**
+	 * The name of the integration.
+	 */
+	name: z.string(),
+});
 
 /**
  * Detailed message object extending MessageSummary with chat metadata.
  */
-export const messageDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the message."),
-		object: z.enum(["message"]).describe("Fixed value identifying this object as a message."),
-		content: z.string().describe("The main text content of the message."),
-		experimental_content: z
-			.array(
-				z.union([
-					z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
-					z.tuple(
-						[
-							z.literal(1),
-							z.strictObject({
-								toJSONSchema: z.string(),
-								def: z.string(),
-								type: z.string(),
-								check: z.string(),
-								with: z.string(),
-								clone: z.string(),
-								brand: z.string(),
-								register: z.string(),
-								parse: z.string(),
-								safeParse: z.string(),
-								parseAsync: z.string(),
-								safeParseAsync: z.string(),
-								spa: z.string(),
-								encode: z.string(),
-								decode: z.string(),
-								encodeAsync: z.string(),
-								decodeAsync: z.string(),
-								safeEncode: z.string(),
-								safeDecode: z.string(),
-								safeEncodeAsync: z.string(),
-								safeDecodeAsync: z.string(),
-								refine: z.string(),
-								superRefine: z.string(),
-								overwrite: z.string(),
-								optional: z.string(),
-								exactOptional: z.string(),
-								nullable: z.string(),
-								nullish: z.string(),
-								nonoptional: z.string(),
-								array: z.string(),
-								or: z.string(),
-								and: z.string(),
-								transform: z.string(),
-								default: z.string(),
-								prefault: z.string(),
-								catch: z.string(),
-								pipe: z.string(),
-								readonly: z.string(),
-								describe: z.string(),
-								meta: z.string(),
-								isOptional: z.string(),
-								isNullable: z.string(),
-								apply: z.string(),
-								keyof: z.string(),
-								catchall: z.string(),
-								passthrough: z.string(),
-								loose: z.string(),
-								strict: z.string(),
-								strip: z.string(),
-								extend: z.string(),
-								safeExtend: z.string(),
-								merge: z.string(),
-								pick: z.string(),
-								omit: z.string(),
-								partial: z.string(),
-								required: z.string(),
-							}),
-						],
-						z.unknown(),
-					),
-				]),
-			)
-			.optional()
-			.describe(
-				"The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.",
-			),
-		createdAt: z.string().describe("The ISO timestamp representing when the message was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp representing when the message was last updated."),
-		type: z
-			.enum([
-				"added-environment-variables",
-				"added-integration",
-				"answered-questions",
-				"auto-fix-with-v0",
-				"cloned-repo",
-				"deleted-file",
-				"design-mode",
-				"edited-file",
-				"fix-cve",
-				"fix-with-v0",
-				"forked-block",
-				"forked-chat",
-				"manual-commit",
-				"message",
-				"moved-file",
-				"open-in-v0",
-				"pull-changes",
-				"refinement",
-				"renamed-file",
-				"replace-src",
-				"reverted-block",
-				"sync-git",
-			])
-			.describe("Indicates the format or category of the message, such as plain text or code."),
-		role: z
-			.enum(["assistant", "user"])
-			.describe("Specifies whether the message was sent by the user or the assistant."),
-		finishReason: z
-			.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
-			.optional()
-			.describe("The reason why the message generation finished."),
-		apiUrl: z.string().describe("API URL to access this message via the API."),
-		authorId: z.string().nullable().describe("The ID of the user who sent the message."),
-		parentId: z.string().nullish().describe("The ID of the parent message."),
-		attachments: z
-			.array(
-				z.strictObject({
-					url: z.string().describe("The URL where the attachment file can be accessed."),
-					name: z.string().optional().describe("The original filename of the attachment."),
-					contentType: z
-						.string()
-						.optional()
-						.describe("The MIME type of the attachment file (e.g., image/png, application/pdf)."),
-					imageDimensions: z
-						.strictObject({
-							width: z.int().max(65535).gt(0),
-							height: z.int().max(65535).gt(0),
-						})
-						.optional(),
-					size: z.number().describe("The size of the attachment file in bytes."),
-					content: z
-						.string()
-						.optional()
-						.describe("The base64-encoded content of the attachment file, if available."),
-					type: z
-						.enum(["figma", "screenshot", "zip"])
-						.optional()
-						.describe("Optional v0-specific attachment type for enhanced processing."),
-				}),
-			)
-			.optional(),
-		chatId: z.string().describe("The ID of the chat to which this message belongs."),
-	})
-	.describe("Detailed message object extending MessageSummary with chat metadata.");
+export const messageDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the message.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a message.
+	 */
+	object: z.enum(["message"]),
+	/**
+	 * The main text content of the message.
+	 */
+	content: z.string(),
+	/**
+	 * The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
+	 */
+	experimental_content: z
+		.array(
+			z.union([
+				z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
+				z.tuple(
+					[
+						z.literal(1),
+						z.strictObject({
+							toJSONSchema: z.string(),
+							def: z.string(),
+							type: z.string(),
+							check: z.string(),
+							with: z.string(),
+							clone: z.string(),
+							brand: z.string(),
+							register: z.string(),
+							parse: z.string(),
+							safeParse: z.string(),
+							parseAsync: z.string(),
+							safeParseAsync: z.string(),
+							spa: z.string(),
+							encode: z.string(),
+							decode: z.string(),
+							encodeAsync: z.string(),
+							decodeAsync: z.string(),
+							safeEncode: z.string(),
+							safeDecode: z.string(),
+							safeEncodeAsync: z.string(),
+							safeDecodeAsync: z.string(),
+							refine: z.string(),
+							superRefine: z.string(),
+							overwrite: z.string(),
+							optional: z.string(),
+							exactOptional: z.string(),
+							nullable: z.string(),
+							nullish: z.string(),
+							nonoptional: z.string(),
+							array: z.string(),
+							or: z.string(),
+							and: z.string(),
+							transform: z.string(),
+							default: z.string(),
+							prefault: z.string(),
+							catch: z.string(),
+							pipe: z.string(),
+							readonly: z.string(),
+							describe: z.string(),
+							meta: z.string(),
+							isOptional: z.string(),
+							isNullable: z.string(),
+							apply: z.string(),
+							keyof: z.string(),
+							catchall: z.string(),
+							passthrough: z.string(),
+							loose: z.string(),
+							strict: z.string(),
+							strip: z.string(),
+							extend: z.string(),
+							safeExtend: z.string(),
+							merge: z.string(),
+							pick: z.string(),
+							omit: z.string(),
+							partial: z.string(),
+							required: z.string(),
+						}),
+					],
+					z.unknown(),
+				),
+			]),
+		)
+		.optional(),
+	/**
+	 * The ISO timestamp representing when the message was created.
+	 */
+	createdAt: z.string(),
+	/**
+	 * The ISO timestamp representing when the message was last updated.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * Indicates the format or category of the message, such as plain text or code.
+	 */
+	type: z.enum([
+		"added-environment-variables",
+		"added-integration",
+		"answered-questions",
+		"auto-fix-with-v0",
+		"cloned-repo",
+		"deleted-file",
+		"design-mode",
+		"edited-file",
+		"fix-cve",
+		"fix-with-v0",
+		"forked-block",
+		"forked-chat",
+		"manual-commit",
+		"message",
+		"moved-file",
+		"open-in-v0",
+		"pull-changes",
+		"refinement",
+		"renamed-file",
+		"replace-src",
+		"reverted-block",
+		"sync-git",
+	]),
+	/**
+	 * Specifies whether the message was sent by the user or the assistant.
+	 */
+	role: z.enum(["assistant", "user"]),
+	/**
+	 * The reason why the message generation finished.
+	 */
+	finishReason: z
+		.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
+		.optional(),
+	/**
+	 * API URL to access this message via the API.
+	 */
+	apiUrl: z.string(),
+	/**
+	 * The ID of the user who sent the message.
+	 */
+	authorId: z.string().nullable(),
+	/**
+	 * The ID of the parent message.
+	 */
+	parentId: z.string().nullish(),
+	attachments: z
+		.array(
+			z.strictObject({
+				/**
+				 * The URL where the attachment file can be accessed.
+				 */
+				url: z.string(),
+				/**
+				 * The original filename of the attachment.
+				 */
+				name: z.string().optional(),
+				/**
+				 * The MIME type of the attachment file (e.g., image/png, application/pdf).
+				 */
+				contentType: z.string().optional(),
+				imageDimensions: z
+					.strictObject({
+						width: z.int().max(65535).gt(0),
+						height: z.int().max(65535).gt(0),
+					})
+					.optional(),
+				/**
+				 * The size of the attachment file in bytes.
+				 */
+				size: z.number(),
+				/**
+				 * The base64-encoded content of the attachment file, if available.
+				 */
+				content: z.string().optional(),
+				/**
+				 * Optional v0-specific attachment type for enhanced processing.
+				 */
+				type: z.enum(["figma", "screenshot", "zip"]).optional(),
+			}),
+		)
+		.optional(),
+	/**
+	 * The ID of the chat to which this message belongs.
+	 */
+	chatId: z.string(),
+});
 
 /**
  * Summary of a single message within a chat, including role, content, type, timestamp, and API URL.
  */
-export const messageSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the message."),
-		object: z.enum(["message"]).describe("Fixed value identifying this object as a message."),
-		content: z.string().describe("The main text content of the message."),
-		experimental_content: z
-			.array(
-				z.union([
-					z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
-					z.tuple(
-						[
-							z.literal(1),
-							z.strictObject({
-								toJSONSchema: z.string(),
-								def: z.string(),
-								type: z.string(),
-								check: z.string(),
-								with: z.string(),
-								clone: z.string(),
-								brand: z.string(),
-								register: z.string(),
-								parse: z.string(),
-								safeParse: z.string(),
-								parseAsync: z.string(),
-								safeParseAsync: z.string(),
-								spa: z.string(),
-								encode: z.string(),
-								decode: z.string(),
-								encodeAsync: z.string(),
-								decodeAsync: z.string(),
-								safeEncode: z.string(),
-								safeDecode: z.string(),
-								safeEncodeAsync: z.string(),
-								safeDecodeAsync: z.string(),
-								refine: z.string(),
-								superRefine: z.string(),
-								overwrite: z.string(),
-								optional: z.string(),
-								exactOptional: z.string(),
-								nullable: z.string(),
-								nullish: z.string(),
-								nonoptional: z.string(),
-								array: z.string(),
-								or: z.string(),
-								and: z.string(),
-								transform: z.string(),
-								default: z.string(),
-								prefault: z.string(),
-								catch: z.string(),
-								pipe: z.string(),
-								readonly: z.string(),
-								describe: z.string(),
-								meta: z.string(),
-								isOptional: z.string(),
-								isNullable: z.string(),
-								apply: z.string(),
-								keyof: z.string(),
-								catchall: z.string(),
-								passthrough: z.string(),
-								loose: z.string(),
-								strict: z.string(),
-								strip: z.string(),
-								extend: z.string(),
-								safeExtend: z.string(),
-								merge: z.string(),
-								pick: z.string(),
-								omit: z.string(),
-								partial: z.string(),
-								required: z.string(),
-							}),
-						],
-						z.unknown(),
-					),
-				]),
-			)
-			.optional()
-			.describe(
-				"The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.",
-			),
-		createdAt: z.string().describe("The ISO timestamp representing when the message was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp representing when the message was last updated."),
-		type: z
-			.enum([
+export const messageSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the message.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a message.
+	 */
+	object: z.enum(["message"]),
+	/**
+	 * The main text content of the message.
+	 */
+	content: z.string(),
+	/**
+	 * The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
+	 */
+	experimental_content: z
+		.array(
+			z.union([
+				z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
+				z.tuple(
+					[
+						z.literal(1),
+						z.strictObject({
+							toJSONSchema: z.string(),
+							def: z.string(),
+							type: z.string(),
+							check: z.string(),
+							with: z.string(),
+							clone: z.string(),
+							brand: z.string(),
+							register: z.string(),
+							parse: z.string(),
+							safeParse: z.string(),
+							parseAsync: z.string(),
+							safeParseAsync: z.string(),
+							spa: z.string(),
+							encode: z.string(),
+							decode: z.string(),
+							encodeAsync: z.string(),
+							decodeAsync: z.string(),
+							safeEncode: z.string(),
+							safeDecode: z.string(),
+							safeEncodeAsync: z.string(),
+							safeDecodeAsync: z.string(),
+							refine: z.string(),
+							superRefine: z.string(),
+							overwrite: z.string(),
+							optional: z.string(),
+							exactOptional: z.string(),
+							nullable: z.string(),
+							nullish: z.string(),
+							nonoptional: z.string(),
+							array: z.string(),
+							or: z.string(),
+							and: z.string(),
+							transform: z.string(),
+							default: z.string(),
+							prefault: z.string(),
+							catch: z.string(),
+							pipe: z.string(),
+							readonly: z.string(),
+							describe: z.string(),
+							meta: z.string(),
+							isOptional: z.string(),
+							isNullable: z.string(),
+							apply: z.string(),
+							keyof: z.string(),
+							catchall: z.string(),
+							passthrough: z.string(),
+							loose: z.string(),
+							strict: z.string(),
+							strip: z.string(),
+							extend: z.string(),
+							safeExtend: z.string(),
+							merge: z.string(),
+							pick: z.string(),
+							omit: z.string(),
+							partial: z.string(),
+							required: z.string(),
+						}),
+					],
+					z.unknown(),
+				),
+			]),
+		)
+		.optional(),
+	/**
+	 * The ISO timestamp representing when the message was created.
+	 */
+	createdAt: z.string(),
+	/**
+	 * The ISO timestamp representing when the message was last updated.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * Indicates the format or category of the message, such as plain text or code.
+	 */
+	type: z.enum([
+		"added-environment-variables",
+		"added-integration",
+		"answered-questions",
+		"auto-fix-with-v0",
+		"cloned-repo",
+		"deleted-file",
+		"design-mode",
+		"edited-file",
+		"fix-cve",
+		"fix-with-v0",
+		"forked-block",
+		"forked-chat",
+		"manual-commit",
+		"message",
+		"moved-file",
+		"open-in-v0",
+		"pull-changes",
+		"refinement",
+		"renamed-file",
+		"replace-src",
+		"reverted-block",
+		"sync-git",
+	]),
+	/**
+	 * Specifies whether the message was sent by the user or the assistant.
+	 */
+	role: z.enum(["assistant", "user"]),
+	/**
+	 * The reason why the message generation finished.
+	 */
+	finishReason: z
+		.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
+		.optional(),
+	/**
+	 * API URL to access this message via the API.
+	 */
+	apiUrl: z.string(),
+	/**
+	 * The ID of the user who sent the message.
+	 */
+	authorId: z.string().nullable(),
+	/**
+	 * The ID of the parent message.
+	 */
+	parentId: z.string().nullish(),
+	attachments: z
+		.array(
+			z.strictObject({
+				/**
+				 * The URL where the attachment file can be accessed.
+				 */
+				url: z.string(),
+				/**
+				 * The original filename of the attachment.
+				 */
+				name: z.string().optional(),
+				/**
+				 * The MIME type of the attachment file (e.g., image/png, application/pdf).
+				 */
+				contentType: z.string().optional(),
+				imageDimensions: z
+					.strictObject({
+						width: z.int().max(65535).gt(0),
+						height: z.int().max(65535).gt(0),
+					})
+					.optional(),
+				/**
+				 * The size of the attachment file in bytes.
+				 */
+				size: z.number(),
+				/**
+				 * The base64-encoded content of the attachment file, if available.
+				 */
+				content: z.string().optional(),
+				/**
+				 * Optional v0-specific attachment type for enhanced processing.
+				 */
+				type: z.enum(["figma", "screenshot", "zip"]).optional(),
+			}),
+		)
+		.optional(),
+});
+
+/**
+ * List response containing multiple message summaries with cursor-based pagination.
+ */
+export const messageSummaryListSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of message summaries in this page of results.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * A unique identifier for the message.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a message.
+			 */
+			object: z.enum(["message"]),
+			/**
+			 * The main text content of the message.
+			 */
+			content: z.string(),
+			/**
+			 * The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.
+			 */
+			experimental_content: z
+				.array(
+					z.union([
+						z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
+						z.tuple(
+							[
+								z.literal(1),
+								z.strictObject({
+									toJSONSchema: z.string(),
+									def: z.string(),
+									type: z.string(),
+									check: z.string(),
+									with: z.string(),
+									clone: z.string(),
+									brand: z.string(),
+									register: z.string(),
+									parse: z.string(),
+									safeParse: z.string(),
+									parseAsync: z.string(),
+									safeParseAsync: z.string(),
+									spa: z.string(),
+									encode: z.string(),
+									decode: z.string(),
+									encodeAsync: z.string(),
+									decodeAsync: z.string(),
+									safeEncode: z.string(),
+									safeDecode: z.string(),
+									safeEncodeAsync: z.string(),
+									safeDecodeAsync: z.string(),
+									refine: z.string(),
+									superRefine: z.string(),
+									overwrite: z.string(),
+									optional: z.string(),
+									exactOptional: z.string(),
+									nullable: z.string(),
+									nullish: z.string(),
+									nonoptional: z.string(),
+									array: z.string(),
+									or: z.string(),
+									and: z.string(),
+									transform: z.string(),
+									default: z.string(),
+									prefault: z.string(),
+									catch: z.string(),
+									pipe: z.string(),
+									readonly: z.string(),
+									describe: z.string(),
+									meta: z.string(),
+									isOptional: z.string(),
+									isNullable: z.string(),
+									apply: z.string(),
+									keyof: z.string(),
+									catchall: z.string(),
+									passthrough: z.string(),
+									loose: z.string(),
+									strict: z.string(),
+									strip: z.string(),
+									extend: z.string(),
+									safeExtend: z.string(),
+									merge: z.string(),
+									pick: z.string(),
+									omit: z.string(),
+									partial: z.string(),
+									required: z.string(),
+								}),
+							],
+							z.unknown(),
+						),
+					]),
+				)
+				.optional(),
+			/**
+			 * The ISO timestamp representing when the message was created.
+			 */
+			createdAt: z.string(),
+			/**
+			 * The ISO timestamp representing when the message was last updated.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+			/**
+			 * Indicates the format or category of the message, such as plain text or code.
+			 */
+			type: z.enum([
 				"added-environment-variables",
 				"added-integration",
 				"answered-questions",
@@ -952,696 +1543,795 @@ export const messageSummarySchema = z
 				"replace-src",
 				"reverted-block",
 				"sync-git",
-			])
-			.describe("Indicates the format or category of the message, such as plain text or code."),
-		role: z
-			.enum(["assistant", "user"])
-			.describe("Specifies whether the message was sent by the user or the assistant."),
-		finishReason: z
-			.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
-			.optional()
-			.describe("The reason why the message generation finished."),
-		apiUrl: z.string().describe("API URL to access this message via the API."),
-		authorId: z.string().nullable().describe("The ID of the user who sent the message."),
-		parentId: z.string().nullish().describe("The ID of the parent message."),
-		attachments: z
-			.array(
-				z.strictObject({
-					url: z.string().describe("The URL where the attachment file can be accessed."),
-					name: z.string().optional().describe("The original filename of the attachment."),
-					contentType: z
-						.string()
-						.optional()
-						.describe("The MIME type of the attachment file (e.g., image/png, application/pdf)."),
-					imageDimensions: z
-						.strictObject({
-							width: z.int().max(65535).gt(0),
-							height: z.int().max(65535).gt(0),
-						})
-						.optional(),
-					size: z.number().describe("The size of the attachment file in bytes."),
-					content: z
-						.string()
-						.optional()
-						.describe("The base64-encoded content of the attachment file, if available."),
-					type: z
-						.enum(["figma", "screenshot", "zip"])
-						.optional()
-						.describe("Optional v0-specific attachment type for enhanced processing."),
-				}),
-			)
-			.optional(),
-	})
-	.describe(
-		"Summary of a single message within a chat, including role, content, type, timestamp, and API URL.",
-	);
-
-/**
- * List response containing multiple message summaries with cursor-based pagination.
- */
-export const messageSummaryListSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					id: z.string().describe("A unique identifier for the message."),
-					object: z.enum(["message"]).describe("Fixed value identifying this object as a message."),
-					content: z.string().describe("The main text content of the message."),
-					experimental_content: z
-						.array(
-							z.union([
-								z.tuple([z.literal(0), z.array(z.unknown())], z.unknown()),
-								z.tuple(
-									[
-										z.literal(1),
-										z.strictObject({
-											toJSONSchema: z.string(),
-											def: z.string(),
-											type: z.string(),
-											check: z.string(),
-											with: z.string(),
-											clone: z.string(),
-											brand: z.string(),
-											register: z.string(),
-											parse: z.string(),
-											safeParse: z.string(),
-											parseAsync: z.string(),
-											safeParseAsync: z.string(),
-											spa: z.string(),
-											encode: z.string(),
-											decode: z.string(),
-											encodeAsync: z.string(),
-											decodeAsync: z.string(),
-											safeEncode: z.string(),
-											safeDecode: z.string(),
-											safeEncodeAsync: z.string(),
-											safeDecodeAsync: z.string(),
-											refine: z.string(),
-											superRefine: z.string(),
-											overwrite: z.string(),
-											optional: z.string(),
-											exactOptional: z.string(),
-											nullable: z.string(),
-											nullish: z.string(),
-											nonoptional: z.string(),
-											array: z.string(),
-											or: z.string(),
-											and: z.string(),
-											transform: z.string(),
-											default: z.string(),
-											prefault: z.string(),
-											catch: z.string(),
-											pipe: z.string(),
-											readonly: z.string(),
-											describe: z.string(),
-											meta: z.string(),
-											isOptional: z.string(),
-											isNullable: z.string(),
-											apply: z.string(),
-											keyof: z.string(),
-											catchall: z.string(),
-											passthrough: z.string(),
-											loose: z.string(),
-											strict: z.string(),
-											strip: z.string(),
-											extend: z.string(),
-											safeExtend: z.string(),
-											merge: z.string(),
-											pick: z.string(),
-											omit: z.string(),
-											partial: z.string(),
-											required: z.string(),
-										}),
-									],
-									z.unknown(),
-								),
-							]),
-						)
-						.optional()
-						.describe(
-							"The parsed content of the message as an array structure containing AST nodes. This is an experimental field that may change.",
-						),
-					createdAt: z
-						.string()
-						.describe("The ISO timestamp representing when the message was created."),
-					updatedAt: z.iso
-						.datetime({ offset: true })
-						.optional()
-						.describe("The ISO timestamp representing when the message was last updated."),
-					type: z
-						.enum([
-							"added-environment-variables",
-							"added-integration",
-							"answered-questions",
-							"auto-fix-with-v0",
-							"cloned-repo",
-							"deleted-file",
-							"design-mode",
-							"edited-file",
-							"fix-cve",
-							"fix-with-v0",
-							"forked-block",
-							"forked-chat",
-							"manual-commit",
-							"message",
-							"moved-file",
-							"open-in-v0",
-							"pull-changes",
-							"refinement",
-							"renamed-file",
-							"replace-src",
-							"reverted-block",
-							"sync-git",
-						])
-						.describe(
-							"Indicates the format or category of the message, such as plain text or code.",
-						),
-					role: z
-						.enum(["assistant", "user"])
-						.describe("Specifies whether the message was sent by the user or the assistant."),
-					finishReason: z
-						.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
-						.optional()
-						.describe("The reason why the message generation finished."),
-					apiUrl: z.string().describe("API URL to access this message via the API."),
-					authorId: z.string().nullable().describe("The ID of the user who sent the message."),
-					parentId: z.string().nullish().describe("The ID of the parent message."),
-					attachments: z
-						.array(
-							z.strictObject({
-								url: z.string().describe("The URL where the attachment file can be accessed."),
-								name: z.string().optional().describe("The original filename of the attachment."),
-								contentType: z
-									.string()
-									.optional()
-									.describe(
-										"The MIME type of the attachment file (e.g., image/png, application/pdf).",
-									),
-								imageDimensions: z
-									.strictObject({
-										width: z.int().max(65535).gt(0),
-										height: z.int().max(65535).gt(0),
-									})
-									.optional(),
-								size: z.number().describe("The size of the attachment file in bytes."),
-								content: z
-									.string()
-									.optional()
-									.describe("The base64-encoded content of the attachment file, if available."),
-								type: z
-									.enum(["figma", "screenshot", "zip"])
-									.optional()
-									.describe("Optional v0-specific attachment type for enhanced processing."),
-							}),
-						)
-						.optional(),
-				}),
-			)
-			.describe("Array of message summaries in this page of results."),
-		pagination: z
-			.strictObject({
-				hasMore: z
-					.boolean()
-					.describe("Indicates if there are more results available beyond this page."),
-				nextCursor: z.string().optional().describe("Cursor for fetching the next page of results."),
-				nextUrl: z.string().optional().describe("API URL for retrieving the next page of results."),
-			})
-			.describe("Pagination metadata for navigating through multiple pages of results."),
-	})
-	.describe("List response containing multiple message summaries with cursor-based pagination.");
+			]),
+			/**
+			 * Specifies whether the message was sent by the user or the assistant.
+			 */
+			role: z.enum(["assistant", "user"]),
+			/**
+			 * The reason why the message generation finished.
+			 */
+			finishReason: z
+				.enum(["content-filter", "error", "length", "other", "stop", "tool-calls"])
+				.optional(),
+			/**
+			 * API URL to access this message via the API.
+			 */
+			apiUrl: z.string(),
+			/**
+			 * The ID of the user who sent the message.
+			 */
+			authorId: z.string().nullable(),
+			/**
+			 * The ID of the parent message.
+			 */
+			parentId: z.string().nullish(),
+			attachments: z
+				.array(
+					z.strictObject({
+						/**
+						 * The URL where the attachment file can be accessed.
+						 */
+						url: z.string(),
+						/**
+						 * The original filename of the attachment.
+						 */
+						name: z.string().optional(),
+						/**
+						 * The MIME type of the attachment file (e.g., image/png, application/pdf).
+						 */
+						contentType: z.string().optional(),
+						imageDimensions: z
+							.strictObject({
+								width: z.int().max(65535).gt(0),
+								height: z.int().max(65535).gt(0),
+							})
+							.optional(),
+						/**
+						 * The size of the attachment file in bytes.
+						 */
+						size: z.number(),
+						/**
+						 * The base64-encoded content of the attachment file, if available.
+						 */
+						content: z.string().optional(),
+						/**
+						 * Optional v0-specific attachment type for enhanced processing.
+						 */
+						type: z.enum(["figma", "screenshot", "zip"]).optional(),
+					}),
+				)
+				.optional(),
+		}),
+	),
+	/**
+	 * Pagination metadata for navigating through multiple pages of results.
+	 */
+	pagination: z.strictObject({
+		/**
+		 * Indicates if there are more results available beyond this page.
+		 */
+		hasMore: z.boolean(),
+		/**
+		 * Cursor for fetching the next page of results.
+		 */
+		nextCursor: z.string().optional(),
+		/**
+		 * API URL for retrieving the next page of results.
+		 */
+		nextUrl: z.string().optional(),
+	}),
+});
 
 /**
  * User preference for notification delivery methods.
  */
-export const notificationPreferenceSchemaSchema = z
-	.strictObject({
-		liveActivity: z.boolean().describe("Whether the user wants to receive live activities."),
-		pushNotifications: z
-			.boolean()
-			.describe("Whether the user wants to receive push notifications."),
-	})
-	.describe("User preference for notification delivery methods.");
+export const notificationPreferenceSchemaSchema = z.strictObject({
+	/**
+	 * Whether the user wants to receive live activities.
+	 */
+	liveActivity: z.boolean(),
+	/**
+	 * Whether the user wants to receive push notifications.
+	 */
+	pushNotifications: z.boolean(),
+});
 
 /**
  * Detailed information about a marketplace or store product.
  */
-export const productDetailSchemaSchema = z
-	.strictObject({
-		object: z.enum(["product"]).describe("The object type."),
-		id: z.string().describe("The unique ID of the product."),
-		slug: z.string().describe("The URL-friendly slug of the product."),
-		name: z.string().describe("The name of the product."),
-		description: z.string().describe("A short description of the product."),
-		iconUrl: z.string().describe("URL to the product icon."),
-		v0Availability: z
-			.enum(["in-review", "published"])
-			.optional()
-			.describe(
-				"The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.",
-			),
-		iconBackgroundColor: z.string().optional().describe("Background color for the product icon."),
-	})
-	.describe("Detailed information about a marketplace or store product.");
+export const productDetailSchemaSchema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["product"]),
+	/**
+	 * The unique ID of the product.
+	 */
+	id: z.string(),
+	/**
+	 * The URL-friendly slug of the product.
+	 */
+	slug: z.string(),
+	/**
+	 * The name of the product.
+	 */
+	name: z.string(),
+	/**
+	 * A short description of the product.
+	 */
+	description: z.string(),
+	/**
+	 * URL to the product icon.
+	 */
+	iconUrl: z.string(),
+	/**
+	 * The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
+	 */
+	v0Availability: z.enum(["in-review", "published"]).optional(),
+	/**
+	 * Background color for the product icon.
+	 */
+	iconBackgroundColor: z.string().optional(),
+});
 
 /**
  * List of available marketplace and store products.
  */
-export const productListSchemaSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					object: z.enum(["product"]).describe("The object type."),
-					id: z.string().describe("The unique ID of the product."),
-					slug: z.string().describe("The URL-friendly slug of the product."),
-					name: z.string().describe("The name of the product."),
-					description: z.string().describe("A short description of the product."),
-					iconUrl: z.string().describe("URL to the product icon."),
-					v0Availability: z
-						.enum(["in-review", "published"])
-						.optional()
-						.describe(
-							"The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.",
-						),
-				}),
-			)
-			.describe("Array of product summaries."),
-	})
-	.describe("List of available marketplace and store products.");
+export const productListSchemaSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of product summaries.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * The object type.
+			 */
+			object: z.enum(["product"]),
+			/**
+			 * The unique ID of the product.
+			 */
+			id: z.string(),
+			/**
+			 * The URL-friendly slug of the product.
+			 */
+			slug: z.string(),
+			/**
+			 * The name of the product.
+			 */
+			name: z.string(),
+			/**
+			 * A short description of the product.
+			 */
+			description: z.string(),
+			/**
+			 * URL to the product icon.
+			 */
+			iconUrl: z.string(),
+			/**
+			 * The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
+			 */
+			v0Availability: z.enum(["in-review", "published"]).optional(),
+		}),
+	),
+});
 
 /**
  * Summary information about a marketplace or store product.
  */
-export const productSummarySchemaSchema = z
-	.strictObject({
-		object: z.enum(["product"]).describe("The object type."),
-		id: z.string().describe("The unique ID of the product."),
-		slug: z.string().describe("The URL-friendly slug of the product."),
-		name: z.string().describe("The name of the product."),
-		description: z.string().describe("A short description of the product."),
-		iconUrl: z.string().describe("URL to the product icon."),
-		v0Availability: z
-			.enum(["in-review", "published"])
-			.optional()
-			.describe(
-				"The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.",
-			),
-	})
-	.describe("Summary information about a marketplace or store product.");
+export const productSummarySchemaSchema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["product"]),
+	/**
+	 * The unique ID of the product.
+	 */
+	id: z.string(),
+	/**
+	 * The URL-friendly slug of the product.
+	 */
+	slug: z.string(),
+	/**
+	 * The name of the product.
+	 */
+	name: z.string(),
+	/**
+	 * A short description of the product.
+	 */
+	description: z.string(),
+	/**
+	 * URL to the product icon.
+	 */
+	iconUrl: z.string(),
+	/**
+	 * The product's availability in v0. 'in-review' products only appear for teams with the review view and should be rendered as such.
+	 */
+	v0Availability: z.enum(["in-review", "published"]).optional(),
+});
 
 /**
  * Full representation of a project, including its associated chats.
  */
-export const projectDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the project."),
-		object: z.enum(["project"]).describe("Fixed value identifying this object as a project."),
-		name: z.string().describe("The name of the project as defined by the user."),
-		privacy: z
-			.enum(["private", "team"])
-			.describe("The privacy setting for the project - either private or team."),
-		vercelProjectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the linked Vercel project, if connected."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the project was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp of the most recent update, if available."),
-		apiUrl: z.url().describe("The API endpoint URL for accessing this project programmatically."),
-		webUrl: z.url().describe("The web URL where the project can be viewed or managed."),
-		description: z.string().optional().describe("The description of the project."),
-		instructions: z.string().optional().describe("The instructions for the project."),
-		chats: z
-			.array(
-				z.strictObject({
-					id: z.string().describe("A unique identifier for the chat."),
-					object: z.enum(["chat"]).describe("Fixed value identifying this object as a chat."),
-					shareable: z
-						.boolean()
-						.describe("Indicates whether the chat can be shared via public link."),
-					privacy: z
-						.enum(["private", "public", "team", "team-edit", "unlisted"])
-						.describe("Defines the visibility of the chat—private, team-only, or public."),
-					name: z
-						.string()
-						.optional()
-						.describe("An optional name assigned to the chat by the user."),
-					title: z
-						.string()
-						.optional()
-						.describe("Deprecated title field preserved for backward compatibility."),
-					createdAt: z.iso
-						.datetime({ offset: true })
-						.describe("The ISO timestamp representing when the chat was created."),
-					updatedAt: z
-						.string()
-						.optional()
-						.describe("The ISO timestamp of the last update to the chat."),
-					favorite: z.boolean().describe("Indicates whether the chat is marked as a favorite."),
-					authorId: z.string().describe("The ID of the user who created the chat."),
-					projectId: z
-						.string()
-						.optional()
-						.describe("Optional ID of the v0 project associated with this chat."),
-					vercelProjectId: z
-						.string()
-						.optional()
-						.describe("Optional ID of the linked Vercel project, if connected."),
-					webUrl: z.string().describe("Web URL to view this chat in the browser."),
-					apiUrl: z.string().describe("API URL to access this chat via the API."),
-					latestVersion: z
-						.strictObject({
-							id: z.string().describe("A unique identifier for the version."),
-							object: z
-								.enum(["version"])
-								.describe("Fixed value identifying this object as a version."),
-							status: z
-								.enum(["completed", "failed", "pending"])
-								.describe("The current status of the version generation process."),
-							demoUrl: z
-								.string()
-								.optional()
-								.describe("Optional URL for previewing the generated output."),
-							screenshotUrl: z
-								.string()
-								.optional()
-								.describe("URL to retrieve a screenshot of this version."),
-							createdAt: z.iso
-								.datetime({ offset: true })
-								.describe("The date and time when the version was created, in ISO 8601 format."),
-							updatedAt: z.iso
-								.datetime({ offset: true })
-								.optional()
-								.describe(
-									"The date and time when the version was last updated, in ISO 8601 format.",
-								),
-						})
-						.optional()
-						.describe("The most recent generated version of the chat, if available."),
-					metadata: z
-						.record(z.string(), z.string())
-						.describe("Arbitrary key-value data associated with this chat."),
-				}),
-			)
-			.describe("List of all chats that are associated with this project."),
-	})
-	.describe("Full representation of a project, including its associated chats.");
+export const projectDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the project.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a project.
+	 */
+	object: z.enum(["project"]),
+	/**
+	 * The name of the project as defined by the user.
+	 */
+	name: z.string(),
+	/**
+	 * The privacy setting for the project - either private or team.
+	 */
+	privacy: z.enum(["private", "team"]),
+	/**
+	 * Optional ID of the linked Vercel project, if connected.
+	 */
+	vercelProjectId: z.string().optional(),
+	/**
+	 * The ISO timestamp representing when the project was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the most recent update, if available.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The API endpoint URL for accessing this project programmatically.
+	 */
+	apiUrl: z.url(),
+	/**
+	 * The web URL where the project can be viewed or managed.
+	 */
+	webUrl: z.url(),
+	/**
+	 * The description of the project.
+	 */
+	description: z.string().optional(),
+	/**
+	 * The instructions for the project.
+	 */
+	instructions: z.string().optional(),
+	/**
+	 * List of all chats that are associated with this project.
+	 */
+	chats: z.array(
+		z.strictObject({
+			/**
+			 * A unique identifier for the chat.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a chat.
+			 */
+			object: z.enum(["chat"]),
+			/**
+			 * Indicates whether the chat can be shared via public link.
+			 */
+			shareable: z.boolean(),
+			/**
+			 * Defines the visibility of the chat—private, team-only, or public.
+			 */
+			privacy: z.enum(["private", "public", "team", "team-edit", "unlisted"]),
+			/**
+			 * An optional name assigned to the chat by the user.
+			 */
+			name: z.string().optional(),
+			/**
+			 * Deprecated title field preserved for backward compatibility.
+			 * @deprecated
+			 */
+			title: z.string().optional(),
+			/**
+			 * The ISO timestamp representing when the chat was created.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The ISO timestamp of the last update to the chat.
+			 */
+			updatedAt: z.string().optional(),
+			/**
+			 * Indicates whether the chat is marked as a favorite.
+			 */
+			favorite: z.boolean(),
+			/**
+			 * The ID of the user who created the chat.
+			 */
+			authorId: z.string(),
+			/**
+			 * Optional ID of the v0 project associated with this chat.
+			 */
+			projectId: z.string().optional(),
+			/**
+			 * Optional ID of the linked Vercel project, if connected.
+			 */
+			vercelProjectId: z.string().optional(),
+			/**
+			 * Web URL to view this chat in the browser.
+			 */
+			webUrl: z.string(),
+			/**
+			 * API URL to access this chat via the API.
+			 */
+			apiUrl: z.string(),
+			/**
+			 * The most recent generated version of the chat, if available.
+			 */
+			latestVersion: z
+				.strictObject({
+					/**
+					 * A unique identifier for the version.
+					 */
+					id: z.string(),
+					/**
+					 * Fixed value identifying this object as a version.
+					 */
+					object: z.enum(["version"]),
+					/**
+					 * The current status of the version generation process.
+					 */
+					status: z.enum(["completed", "failed", "pending"]),
+					/**
+					 * Optional URL for previewing the generated output.
+					 */
+					demoUrl: z.string().optional(),
+					/**
+					 * URL to retrieve a screenshot of this version.
+					 */
+					screenshotUrl: z.string().optional(),
+					/**
+					 * The date and time when the version was created, in ISO 8601 format.
+					 */
+					createdAt: z.iso.datetime({ offset: true }),
+					/**
+					 * The date and time when the version was last updated, in ISO 8601 format.
+					 */
+					updatedAt: z.iso.datetime({ offset: true }).optional(),
+				})
+				.optional(),
+			/**
+			 * Arbitrary key-value data associated with this chat.
+			 */
+			metadata: z.record(z.string(), z.string()),
+		}),
+	),
+});
 
 /**
  * Summary of a project, including metadata, timestamps, and optional Vercel linkage.
  */
-export const projectSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the project."),
-		object: z.enum(["project"]).describe("Fixed value identifying this object as a project."),
-		name: z.string().describe("The name of the project as defined by the user."),
-		privacy: z
-			.enum(["private", "team"])
-			.describe("The privacy setting for the project - either private or team."),
-		vercelProjectId: z
-			.string()
-			.optional()
-			.describe("Optional ID of the linked Vercel project, if connected."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the project was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp of the most recent update, if available."),
-		apiUrl: z.url().describe("The API endpoint URL for accessing this project programmatically."),
-		webUrl: z.url().describe("The web URL where the project can be viewed or managed."),
-	})
-	.describe("Summary of a project, including metadata, timestamps, and optional Vercel linkage.");
+export const projectSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the project.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a project.
+	 */
+	object: z.enum(["project"]),
+	/**
+	 * The name of the project as defined by the user.
+	 */
+	name: z.string(),
+	/**
+	 * The privacy setting for the project - either private or team.
+	 */
+	privacy: z.enum(["private", "team"]),
+	/**
+	 * Optional ID of the linked Vercel project, if connected.
+	 */
+	vercelProjectId: z.string().optional(),
+	/**
+	 * The ISO timestamp representing when the project was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the most recent update, if available.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The API endpoint URL for accessing this project programmatically.
+	 */
+	apiUrl: z.url(),
+	/**
+	 * The web URL where the project can be viewed or managed.
+	 */
+	webUrl: z.url(),
+});
 
 /**
  * Basic information about a workspace or identity context for projects and chats.
  */
-export const scopeSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the scope (e.g., user or team workspace)."),
-		object: z.enum(["scope"]).describe("Fixed value identifying this object as a scope."),
-		name: z.string().optional().describe("An optional human-readable name for the scope."),
-	})
-	.describe("Basic information about a workspace or identity context for projects and chats.");
+export const scopeSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the scope (e.g., user or team workspace).
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a scope.
+	 */
+	object: z.enum(["scope"]),
+	/**
+	 * An optional human-readable name for the scope.
+	 */
+	name: z.string().optional(),
+});
 
 /**
  * Generic result returned from a search query, representing either a chat or a project.
  */
-export const searchResultItemSchema = z
-	.strictObject({
-		id: z.string().describe("The unique ID of the item returned in the search result."),
-		object: z
-			.enum(["chat", "project"])
-			.describe("Type of item returned, either 'chat' or 'project'."),
-		name: z.string().describe("The display name of the item."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the item was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp of the last update to the item."),
-		apiUrl: z.string().describe("API endpoint for accessing the item programmatically."),
-		webUrl: z.string().describe("Web URL for viewing the item in the interface."),
-	})
-	.describe(
-		"Generic result returned from a search query, representing either a chat or a project.",
-	);
+export const searchResultItemSchema = z.strictObject({
+	/**
+	 * The unique ID of the item returned in the search result.
+	 */
+	id: z.string(),
+	/**
+	 * Type of item returned, either 'chat' or 'project'.
+	 */
+	object: z.enum(["chat", "project"]),
+	/**
+	 * The display name of the item.
+	 */
+	name: z.string(),
+	/**
+	 * The ISO timestamp representing when the item was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the last update to the item.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * API endpoint for accessing the item programmatically.
+	 */
+	apiUrl: z.string(),
+	/**
+	 * Web URL for viewing the item in the interface.
+	 */
+	webUrl: z.string(),
+});
 
 export const userDetailSchemaSchema = z.strictObject({
-	id: z.string().describe("A unique identifier for the user."),
-	object: z.enum(["user"]).describe("Fixed value identifying this object as a user."),
-	name: z.string().optional().describe("Optional full name of the user."),
-	email: z.string().describe("The user's email address."),
-	avatar: z.string().describe("URL to the user's avatar image."),
-	createdAt: z.iso
-		.datetime({ offset: true })
-		.describe("The ISO timestamp representing when the user was created."),
-	updatedAt: z.iso
-		.datetime({ offset: true })
-		.optional()
-		.describe("The ISO timestamp of the last update to the user."),
+	/**
+	 * A unique identifier for the user.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a user.
+	 */
+	object: z.enum(["user"]),
+	/**
+	 * Optional full name of the user.
+	 */
+	name: z.string().optional(),
+	/**
+	 * The user's email address.
+	 */
+	email: z.string(),
+	/**
+	 * URL to the user's avatar image.
+	 */
+	avatar: z.string(),
+	/**
+	 * The ISO timestamp representing when the user was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the last update to the user.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
 });
 
 /**
  * Response schema for updating user preferences.
  */
-export const userPreferencesPostResponseSchemaSchema = z
-	.strictObject({
-		object: z.enum(["user_preferences"]).describe("Object type identifier."),
-		preferences: z
-			.union([
-				z.strictObject({
-					notifications: z
-						.strictObject({
-							liveActivity: z
-								.boolean()
-								.describe("Whether the user wants to receive live activities."),
-							pushNotifications: z
-								.boolean()
-								.describe("Whether the user wants to receive push notifications."),
-						})
-						.describe("The user's preferred method for receiving notifications."),
-				}),
-				z.null().nullable(),
-			])
-			.describe("The updated preferences if successful, or null if failed."),
-	})
-	.describe("Response schema for updating user preferences.");
+export const userPreferencesPostResponseSchemaSchema = z.strictObject({
+	/**
+	 * Object type identifier.
+	 */
+	object: z.enum(["user_preferences"]),
+	/**
+	 * The updated preferences if successful, or null if failed.
+	 */
+	preferences: z.union([
+		z.strictObject({
+			/**
+			 * The user's preferred method for receiving notifications.
+			 */
+			notifications: z.strictObject({
+				/**
+				 * Whether the user wants to receive live activities.
+				 */
+				liveActivity: z.boolean(),
+				/**
+				 * Whether the user wants to receive push notifications.
+				 */
+				pushNotifications: z.boolean(),
+			}),
+		}),
+		z.null().nullable(),
+	]),
+});
 
 /**
  * Response schema for retrieving user preferences.
  */
-export const userPreferencesResponseSchemaSchema = z
-	.strictObject({
-		object: z.enum(["user_preferences"]).describe("Object type identifier."),
-		preferences: z
-			.union([
-				z.strictObject({
-					notifications: z
-						.strictObject({
-							liveActivity: z
-								.boolean()
-								.describe("Whether the user wants to receive live activities."),
-							pushNotifications: z
-								.boolean()
-								.describe("Whether the user wants to receive push notifications."),
-						})
-						.describe("The user's preferred method for receiving notifications."),
-				}),
-				z.null().nullable(),
-			])
-			.describe("The user's current preferences, or null if errored."),
-	})
-	.describe("Response schema for retrieving user preferences.");
+export const userPreferencesResponseSchemaSchema = z.strictObject({
+	/**
+	 * Object type identifier.
+	 */
+	object: z.enum(["user_preferences"]),
+	/**
+	 * The user's current preferences, or null if errored.
+	 */
+	preferences: z.union([
+		z.strictObject({
+			/**
+			 * The user's preferred method for receiving notifications.
+			 */
+			notifications: z.strictObject({
+				/**
+				 * Whether the user wants to receive live activities.
+				 */
+				liveActivity: z.boolean(),
+				/**
+				 * Whether the user wants to receive push notifications.
+				 */
+				pushNotifications: z.boolean(),
+			}),
+		}),
+		z.null().nullable(),
+	]),
+});
 
 /**
  * User preferences configuration including notification settings.
  */
-export const userPreferencesSchemaSchema = z
-	.strictObject({
-		notifications: z
-			.strictObject({
-				liveActivity: z.boolean().describe("Whether the user wants to receive live activities."),
-				pushNotifications: z
-					.boolean()
-					.describe("Whether the user wants to receive push notifications."),
-			})
-			.describe("The user's preferred method for receiving notifications."),
-	})
-	.describe("User preferences configuration including notification settings.");
+export const userPreferencesSchemaSchema = z.strictObject({
+	/**
+	 * The user's preferred method for receiving notifications.
+	 */
+	notifications: z.strictObject({
+		/**
+		 * Whether the user wants to receive live activities.
+		 */
+		liveActivity: z.boolean(),
+		/**
+		 * Whether the user wants to receive push notifications.
+		 */
+		pushNotifications: z.boolean(),
+	}),
+});
 
 /**
  * Details of the authenticated user, including profile and contact information.
  */
-export const userSummarySchemaSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the user."),
-		object: z.enum(["user"]).describe("Fixed value identifying this object as a user."),
-		name: z.string().optional().describe("Optional full name of the user."),
-		email: z.string().describe("The user's email address."),
-		avatar: z.string().describe("URL to the user's avatar image."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp representing when the user was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp of the last update to the user."),
-	})
-	.describe("Details of the authenticated user, including profile and contact information.");
+export const userSummarySchemaSchema = z.strictObject({
+	/**
+	 * A unique identifier for the user.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a user.
+	 */
+	object: z.enum(["user"]),
+	/**
+	 * Optional full name of the user.
+	 */
+	name: z.string().optional(),
+	/**
+	 * The user's email address.
+	 */
+	email: z.string(),
+	/**
+	 * URL to the user's avatar image.
+	 */
+	avatar: z.string(),
+	/**
+	 * The ISO timestamp representing when the user was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp of the last update to the user.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+});
 
 export const vercelProjectDetailSchema = z.strictObject({
-	id: z.string().describe("A unique identifier for the linked Vercel project."),
-	object: z
-		.enum(["vercel_project"])
-		.describe("Fixed value identifying this object as a Vercel project."),
-	name: z.string().describe("The name of the Vercel project."),
+	/**
+	 * A unique identifier for the linked Vercel project.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a Vercel project.
+	 */
+	object: z.enum(["vercel_project"]),
+	/**
+	 * The name of the Vercel project.
+	 */
+	name: z.string(),
 });
 
 /**
  * Basic metadata about a Vercel project connected to a v0 project.
  */
-export const vercelProjectSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the linked Vercel project."),
-		object: z
-			.enum(["vercel_project"])
-			.describe("Fixed value identifying this object as a Vercel project."),
-		name: z.string().describe("The name of the Vercel project."),
-	})
-	.describe("Basic metadata about a Vercel project connected to a v0 project.");
+export const vercelProjectSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the linked Vercel project.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a Vercel project.
+	 */
+	object: z.enum(["vercel_project"]),
+	/**
+	 * The name of the Vercel project.
+	 */
+	name: z.string(),
+});
 
 /**
  * Detailed version data including file contents.
  */
-export const versionDetailSchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the version."),
-		object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-		status: z
-			.enum(["completed", "failed", "pending"])
-			.describe("The current status of the version generation process."),
-		demoUrl: z.string().optional().describe("Optional URL for previewing the generated output."),
-		screenshotUrl: z.string().optional().describe("URL to retrieve a screenshot of this version."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The date and time when the version was created, in ISO 8601 format."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The date and time when the version was last updated, in ISO 8601 format."),
-		files: z
-			.array(
-				z.strictObject({
-					object: z.enum(["file"]).describe("Fixed value identifying this object as a file."),
-					name: z.string().describe("The name of the file, including its extension."),
-					content: z.string().describe("The full contents of the file as a raw string."),
-					locked: z
-						.boolean()
-						.describe(
-							"Whether the file is locked to prevent AI from overwriting it during new version generation.",
-						),
-				}),
-			)
-			.describe("A list of files that were generated or included in this version."),
-	})
-	.describe("Detailed version data including file contents.");
+export const versionDetailSchema = z.strictObject({
+	/**
+	 * A unique identifier for the version.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a version.
+	 */
+	object: z.enum(["version"]),
+	/**
+	 * The current status of the version generation process.
+	 */
+	status: z.enum(["completed", "failed", "pending"]),
+	/**
+	 * Optional URL for previewing the generated output.
+	 */
+	demoUrl: z.string().optional(),
+	/**
+	 * URL to retrieve a screenshot of this version.
+	 */
+	screenshotUrl: z.string().optional(),
+	/**
+	 * The date and time when the version was created, in ISO 8601 format.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The date and time when the version was last updated, in ISO 8601 format.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * A list of files that were generated or included in this version.
+	 */
+	files: z.array(
+		z.strictObject({
+			/**
+			 * Fixed value identifying this object as a file.
+			 */
+			object: z.enum(["file"]),
+			/**
+			 * The name of the file, including its extension.
+			 */
+			name: z.string(),
+			/**
+			 * The full contents of the file as a raw string.
+			 */
+			content: z.string(),
+			/**
+			 * Whether the file is locked to prevent AI from overwriting it during new version generation.
+			 */
+			locked: z.boolean(),
+		}),
+	),
+});
 
 /**
  * Summary of a generated version of a chat, including its status and optional demo link.
  */
-export const versionSummarySchema = z
-	.strictObject({
-		id: z.string().describe("A unique identifier for the version."),
-		object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-		status: z
-			.enum(["completed", "failed", "pending"])
-			.describe("The current status of the version generation process."),
-		demoUrl: z.string().optional().describe("Optional URL for previewing the generated output."),
-		screenshotUrl: z.string().optional().describe("URL to retrieve a screenshot of this version."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The date and time when the version was created, in ISO 8601 format."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The date and time when the version was last updated, in ISO 8601 format."),
-	})
-	.describe(
-		"Summary of a generated version of a chat, including its status and optional demo link.",
-	);
+export const versionSummarySchema = z.strictObject({
+	/**
+	 * A unique identifier for the version.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a version.
+	 */
+	object: z.enum(["version"]),
+	/**
+	 * The current status of the version generation process.
+	 */
+	status: z.enum(["completed", "failed", "pending"]),
+	/**
+	 * Optional URL for previewing the generated output.
+	 */
+	demoUrl: z.string().optional(),
+	/**
+	 * URL to retrieve a screenshot of this version.
+	 */
+	screenshotUrl: z.string().optional(),
+	/**
+	 * The date and time when the version was created, in ISO 8601 format.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The date and time when the version was last updated, in ISO 8601 format.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+});
 
 /**
  * List response containing multiple version summaries with cursor-based pagination.
  */
-export const versionSummaryListSchema = z
-	.strictObject({
-		object: z.enum(["list"]).describe("Fixed value identifying this as a list response."),
-		data: z
-			.array(
-				z.strictObject({
-					id: z.string().describe("A unique identifier for the version."),
-					object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-					status: z
-						.enum(["completed", "failed", "pending"])
-						.describe("The current status of the version generation process."),
-					demoUrl: z
-						.string()
-						.optional()
-						.describe("Optional URL for previewing the generated output."),
-					screenshotUrl: z
-						.string()
-						.optional()
-						.describe("URL to retrieve a screenshot of this version."),
-					createdAt: z.iso
-						.datetime({ offset: true })
-						.describe("The date and time when the version was created, in ISO 8601 format."),
-					updatedAt: z.iso
-						.datetime({ offset: true })
-						.optional()
-						.describe("The date and time when the version was last updated, in ISO 8601 format."),
-				}),
-			)
-			.describe("Array of version summaries in this page of results."),
-		pagination: z
-			.strictObject({
-				hasMore: z
-					.boolean()
-					.describe("Indicates if there are more results available beyond this page."),
-				nextCursor: z.string().optional().describe("Cursor for fetching the next page of results."),
-				nextUrl: z.string().optional().describe("API URL for retrieving the next page of results."),
-			})
-			.describe("Pagination metadata for navigating through multiple pages of results."),
-	})
-	.describe("List response containing multiple version summaries with cursor-based pagination.");
+export const versionSummaryListSchema = z.strictObject({
+	/**
+	 * Fixed value identifying this as a list response.
+	 */
+	object: z.enum(["list"]),
+	/**
+	 * Array of version summaries in this page of results.
+	 */
+	data: z.array(
+		z.strictObject({
+			/**
+			 * A unique identifier for the version.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a version.
+			 */
+			object: z.enum(["version"]),
+			/**
+			 * The current status of the version generation process.
+			 */
+			status: z.enum(["completed", "failed", "pending"]),
+			/**
+			 * Optional URL for previewing the generated output.
+			 */
+			demoUrl: z.string().optional(),
+			/**
+			 * URL to retrieve a screenshot of this version.
+			 */
+			screenshotUrl: z.string().optional(),
+			/**
+			 * The date and time when the version was created, in ISO 8601 format.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The date and time when the version was last updated, in ISO 8601 format.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+		}),
+	),
+	/**
+	 * Pagination metadata for navigating through multiple pages of results.
+	 */
+	pagination: z.strictObject({
+		/**
+		 * Indicates if there are more results available beyond this page.
+		 */
+		hasMore: z.boolean(),
+		/**
+		 * Cursor for fetching the next page of results.
+		 */
+		nextCursor: z.string().optional(),
+		/**
+		 * API URL for retrieving the next page of results.
+		 */
+		nextUrl: z.string().optional(),
+	}),
+});
 
 export const unauthorizedErrorSchema = z.strictObject({
 	error: z.strictObject({
@@ -1699,9 +2389,10 @@ export const internalServerErrorSchema = z.strictObject({
 	}),
 });
 
-export const chatsCreateStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsCreateStatus200Schema = chatDetailSchema;
 
 export const chatsCreateStatus401Schema = unauthorizedErrorSchema;
 
@@ -1733,44 +2424,46 @@ export const chatsCreateErrorSchema = z.union([
 ]);
 
 export const chatsCreateBodySchema = z.strictObject({
-	message: z
-		.string()
-		.describe(
-			"Creates a new chat using a user message, optional system context, and model configuration. Useful for prompting the model within the scope of a specific project.",
-		),
+	/**
+	 * Creates a new chat using a user message, optional system context, and model configuration. Useful for prompting the model within the scope of a specific project.
+	 */
+	message: z.string(),
+	/**
+	 * A list of files or assets to be included in the conversation context. Useful when the chat or task requires referencing documents, images, or other resources.
+	 */
 	attachments: z
 		.array(
 			z.strictObject({
-				url: z
-					.string()
-					.describe("The URL or data URI of the file or asset to include with the message."),
+				/**
+				 * The URL or data URI of the file or asset to include with the message.
+				 */
+				url: z.string(),
 			}),
 		)
-		.optional()
-		.describe(
-			"A list of files or assets to be included in the conversation context. Useful when the chat or task requires referencing documents, images, or other resources.",
-		),
-	system: z
-		.string()
-		.optional()
-		.describe(
-			"Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.",
-		),
+		.optional(),
+	/**
+	 * Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.
+	 */
+	system: z.string().optional(),
+	/**
+	 * Determines the privacy setting of the chat. This can control whether the chat is visible only to the user, to team members, or is public.
+	 */
 	chatPrivacy: z
 		.enum(["private", "public", "team", "team-edit", "unlisted"])
 		.optional()
-		.default("private")
-		.describe(
-			"Determines the privacy setting of the chat. This can control whether the chat is visible only to the user, to team members, or is public.",
-		),
-	projectId: z
-		.string()
-		.optional()
-		.describe(
-			"Associates the chat with a specific project in your workspace. Helps organize and group related chats under a common project context.",
-		),
+		.default("private"),
+	/**
+	 * Associates the chat with a specific project in your workspace. Helps organize and group related chats under a common project context.
+	 */
+	projectId: z.string().optional(),
+	/**
+	 * Settings that control how the model behaves in the chat.
+	 */
 	modelConfiguration: z
 		.strictObject({
+			/**
+			 * Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.
+			 */
 			modelId: z
 				.union([
 					z.enum(["v0-auto", "v0-mini", "v0-pro", "v0-max", "v0-max-fast"]),
@@ -1781,20 +2474,15 @@ export const chatsCreateBodySchema = z.strictObject({
 						.regex(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/),
 				])
 				.optional()
-				.default("v0-pro")
-				.describe(
-					"Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.",
-				),
-			imageGenerations: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables image generations to generate up to 5 images per version."),
-			thinking: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables thinking to generate a response in multiple steps."),
+				.default("v0-pro"),
+			/**
+			 * Enables image generations to generate up to 5 images per version.
+			 */
+			imageGenerations: z.boolean().optional().default(false),
+			/**
+			 * Enables thinking to generate a response in multiple steps.
+			 */
+			thinking: z.boolean().optional().default(false),
 			thinkingEffort: z
 				.union([
 					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
@@ -1803,195 +2491,214 @@ export const chatsCreateBodySchema = z.strictObject({
 				.optional(),
 			fast: z.boolean().optional(),
 		})
-		.optional()
-		.describe("Settings that control how the model behaves in the chat."),
-	responseMode: z
-		.enum(["async", "experimental_stream", "sync"])
-		.optional()
-		.default("sync")
-		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
-		),
-	designSystemId: z
-		.string()
-		.nullish()
-		.describe(
-			"The ID of a design system to apply to this chat. Design systems provide consistent styling and components for generated UI.",
-		),
-	mcpServerIds: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.",
-		),
-	attachedSkillIds: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"Array of skill IDs (from skills.sh) to attach to this chat. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.",
-		),
+		.optional(),
+	/**
+	 * Controls how the response is delivered.
+	 *
+	 * - `"sync"`: The response is returned immediately with the HTTP request.
+	 * - `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.
+	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
+	 */
+	responseMode: z.enum(["async", "experimental_stream", "sync"]).optional().default("sync"),
+	/**
+	 * The ID of a design system to apply to this chat. Design systems provide consistent styling and components for generated UI.
+	 */
+	designSystemId: z.string().nullish(),
+	/**
+	 * Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.
+	 */
+	mcpServerIds: z.array(z.string()).optional(),
+	/**
+	 * Array of skill IDs (from skills.sh) to attach to this chat. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.
+	 */
+	attachedSkillIds: z.array(z.string()).optional(),
+	/**
+	 * Skills to force-attach to this chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.
+	 */
 	skills: z
 		.array(
 			z.discriminatedUnion("type", [
 				z.strictObject({
-					type: z.enum(["remote"]).describe("Discriminator: a skills.sh skill."),
-					id: z.string().describe("Skill ID from skills.sh."),
+					/**
+					 * Discriminator: a skills.sh skill.
+					 */
+					type: z.enum(["remote"]),
+					/**
+					 * Skill ID from skills.sh.
+					 */
+					id: z.string(),
 				}),
 				z.strictObject({
-					type: z.enum(["memory"]).describe("Discriminator: a user- or team-scoped memory skill."),
-					scope: z
-						.enum(["user", "team"])
-						.describe("Whether the skill lives in user or team memory."),
-					skillName: z.string().describe("Name of the memory skill to attach."),
+					/**
+					 * Discriminator: a user- or team-scoped memory skill.
+					 */
+					type: z.enum(["memory"]),
+					/**
+					 * Whether the skill lives in user or team memory.
+					 */
+					scope: z.enum(["user", "team"]),
+					/**
+					 * Name of the memory skill to attach.
+					 */
+					skillName: z.string(),
 				}),
 				z.strictObject({
-					type: z.enum(["project"]).describe("Discriminator: a skill defined in the project repo."),
-					skillName: z.string().describe("Name of the project skill to attach."),
+					/**
+					 * Discriminator: a skill defined in the project repo.
+					 */
+					type: z.enum(["project"]),
+					/**
+					 * Name of the project skill to attach.
+					 */
+					skillName: z.string(),
 				}),
 			]),
 		)
-		.optional()
-		.describe(
-			"Skills to force-attach to this chat. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.",
-		),
-	metadata: z
-		.record(z.string().min(1).max(40), z.string().max(500))
-		.optional()
-		.default({})
-		.describe(
-			"Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.",
-		),
+		.optional(),
+	/**
+	 * Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.
+	 */
+	metadata: z.record(z.string().min(1).max(40), z.string().max(500)).optional().default({}),
 });
 
 /**
  * Specifies the maximum number of chat records to return in a single response. Useful for paginating results when there are many chats.
  */
-export const chatsFindQueryLimitSchema = z
-	.number()
-	.max(60)
-	.optional()
-	.default(60)
-	.describe(
-		"Specifies the maximum number of chat records to return in a single response. Useful for paginating results when there are many chats.",
-	);
+export const chatsFindQueryLimitSchema = z.number().max(60).optional().default(60);
 
 /**
  * Determines the starting point for pagination. Used in conjunction with limit to retrieve a specific page of chat results.
  */
-export const chatsFindQueryOffsetSchema = z
-	.number()
-	.optional()
-	.default(0)
-	.describe(
-		"Determines the starting point for pagination. Used in conjunction with limit to retrieve a specific page of chat results.",
-	);
+export const chatsFindQueryOffsetSchema = z.number().optional().default(0);
 
 /**
  * Filters chats by their "favorite" status. Accepts `"true"` or `"false"` (as strings, not booleans).
  * - `"true"`: returns only chats marked as favorites.
  * - `"false"`: returns only non-favorite chats.
  */
-export const chatsFindQueryIsFavoriteSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe(
-		'Filters chats by their "favorite" status. Accepts `"true"` or `"false"` (as strings, not booleans).\n\n- `"true"`: returns only chats marked as favorites.\n- `"false"`: returns only non-favorite chats.',
-	);
+export const chatsFindQueryIsFavoriteSchema = z.enum(["true", "false"]).optional();
 
 /**
  * Filters chats by the linked Vercel project ID. Only returns chats associated with the specified Vercel project.
  */
-export const chatsFindQueryVercelProjectIdSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Filters chats by the linked Vercel project ID. Only returns chats associated with the specified Vercel project.",
-	);
+export const chatsFindQueryVercelProjectIdSchema = z.string().optional();
 
 /**
  * Filters chats by the Git branch name. Only returns chats that have an active Git connection with the specified branch as the head.
  */
-export const chatsFindQueryBranchSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Filters chats by the Git branch name. Only returns chats that have an active Git connection with the specified branch as the head.",
-	);
+export const chatsFindQueryBranchSchema = z.string().optional();
 
 /**
  * Filters chats by metadata. Returns chats matching every supplied key-value pair.
  */
 export const chatsFindQueryMetadataSchema = z
 	.record(z.string().min(1).max(40), z.string().max(500))
-	.optional()
-	.describe("Filters chats by metadata. Returns chats matching every supplied key-value pair.");
+	.optional();
 
 export const chatsFindStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
 	data: z.array(
 		z.strictObject({
-			id: z.string().describe("A unique identifier for the chat."),
-			object: z.enum(["chat"]).describe("Fixed value identifying this object as a chat."),
-			shareable: z.boolean().describe("Indicates whether the chat can be shared via public link."),
-			privacy: z
-				.enum(["private", "public", "team", "team-edit", "unlisted"])
-				.describe("Defines the visibility of the chat—private, team-only, or public."),
-			name: z.string().optional().describe("An optional name assigned to the chat by the user."),
-			title: z
-				.string()
-				.optional()
-				.describe("Deprecated title field preserved for backward compatibility."),
-			createdAt: z.iso
-				.datetime({ offset: true })
-				.describe("The ISO timestamp representing when the chat was created."),
-			updatedAt: z
-				.string()
-				.optional()
-				.describe("The ISO timestamp of the last update to the chat."),
-			favorite: z.boolean().describe("Indicates whether the chat is marked as a favorite."),
-			authorId: z.string().describe("The ID of the user who created the chat."),
-			projectId: z
-				.string()
-				.optional()
-				.describe("Optional ID of the v0 project associated with this chat."),
-			vercelProjectId: z
-				.string()
-				.optional()
-				.describe("Optional ID of the linked Vercel project, if connected."),
-			webUrl: z.string().describe("Web URL to view this chat in the browser."),
-			apiUrl: z.string().describe("API URL to access this chat via the API."),
+			/**
+			 * A unique identifier for the chat.
+			 */
+			id: z.string(),
+			/**
+			 * Fixed value identifying this object as a chat.
+			 */
+			object: z.enum(["chat"]),
+			/**
+			 * Indicates whether the chat can be shared via public link.
+			 */
+			shareable: z.boolean(),
+			/**
+			 * Defines the visibility of the chat—private, team-only, or public.
+			 */
+			privacy: z.enum(["private", "public", "team", "team-edit", "unlisted"]),
+			/**
+			 * An optional name assigned to the chat by the user.
+			 */
+			name: z.string().optional(),
+			/**
+			 * Deprecated title field preserved for backward compatibility.
+			 * @deprecated
+			 */
+			title: z.string().optional(),
+			/**
+			 * The ISO timestamp representing when the chat was created.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The ISO timestamp of the last update to the chat.
+			 */
+			updatedAt: z.string().optional(),
+			/**
+			 * Indicates whether the chat is marked as a favorite.
+			 */
+			favorite: z.boolean(),
+			/**
+			 * The ID of the user who created the chat.
+			 */
+			authorId: z.string(),
+			/**
+			 * Optional ID of the v0 project associated with this chat.
+			 */
+			projectId: z.string().optional(),
+			/**
+			 * Optional ID of the linked Vercel project, if connected.
+			 */
+			vercelProjectId: z.string().optional(),
+			/**
+			 * Web URL to view this chat in the browser.
+			 */
+			webUrl: z.string(),
+			/**
+			 * API URL to access this chat via the API.
+			 */
+			apiUrl: z.string(),
+			/**
+			 * The most recent generated version of the chat, if available.
+			 */
 			latestVersion: z
 				.strictObject({
-					id: z.string().describe("A unique identifier for the version."),
-					object: z.enum(["version"]).describe("Fixed value identifying this object as a version."),
-					status: z
-						.enum(["completed", "failed", "pending"])
-						.describe("The current status of the version generation process."),
-					demoUrl: z
-						.string()
-						.optional()
-						.describe("Optional URL for previewing the generated output."),
-					screenshotUrl: z
-						.string()
-						.optional()
-						.describe("URL to retrieve a screenshot of this version."),
-					createdAt: z.iso
-						.datetime({ offset: true })
-						.describe("The date and time when the version was created, in ISO 8601 format."),
-					updatedAt: z.iso
-						.datetime({ offset: true })
-						.optional()
-						.describe("The date and time when the version was last updated, in ISO 8601 format."),
-					darkScreenshotUrl: z
-						.string()
-						.optional()
-						.describe("URL to retrieve a dark mode screenshot of this version."),
+					/**
+					 * A unique identifier for the version.
+					 */
+					id: z.string(),
+					/**
+					 * Fixed value identifying this object as a version.
+					 */
+					object: z.enum(["version"]),
+					/**
+					 * The current status of the version generation process.
+					 */
+					status: z.enum(["completed", "failed", "pending"]),
+					/**
+					 * Optional URL for previewing the generated output.
+					 */
+					demoUrl: z.string().optional(),
+					/**
+					 * URL to retrieve a screenshot of this version.
+					 */
+					screenshotUrl: z.string().optional(),
+					/**
+					 * The date and time when the version was created, in ISO 8601 format.
+					 */
+					createdAt: z.iso.datetime({ offset: true }),
+					/**
+					 * The date and time when the version was last updated, in ISO 8601 format.
+					 */
+					updatedAt: z.iso.datetime({ offset: true }).optional(),
+					/**
+					 * URL to retrieve a dark mode screenshot of this version.
+					 */
+					darkScreenshotUrl: z.string().optional(),
 				})
-				.optional()
-				.describe("The most recent generated version of the chat, if available."),
-			metadata: z
-				.record(z.string(), z.string())
-				.describe("Arbitrary key-value data associated with this chat."),
+				.optional(),
+			/**
+			 * Arbitrary key-value data associated with this chat.
+			 */
+			metadata: z.record(z.string(), z.string()),
 		}),
 	),
 });
@@ -2034,9 +2741,10 @@ export const chatsFindQuerySchema = z.object({
 	metadata: chatsFindQueryMetadataSchema,
 });
 
-export const chatsInitStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsInitStatus200Schema = chatDetailSchema;
 
 export const chatsInitStatus401Schema = unauthorizedErrorSchema;
 
@@ -2069,142 +2777,115 @@ export const chatsInitErrorSchema = z.union([
 
 export const chatsInitBodySchema = z
 	.strictObject({
-		name: z
-			.string()
-			.optional()
-			.describe(
-				"A user-defined name for the chat. Helps identify or describe the purpose of the chat session in the UI or API responses.",
-			),
+		/**
+		 * A user-defined name for the chat. Helps identify or describe the purpose of the chat session in the UI or API responses.
+		 */
+		name: z.string().optional(),
+		/**
+		 * Controls the visibility of the chat. Defines whether the chat is private, shared with a team, or publicly accessible.
+		 */
 		chatPrivacy: z
 			.enum(["public", "private", "team-edit", "team", "unlisted"])
 			.optional()
-			.default("private")
-			.describe(
-				"Controls the visibility of the chat. Defines whether the chat is private, shared with a team, or publicly accessible.",
-			),
-		projectId: z
-			.string()
-			.optional()
-			.describe(
-				"Associates the chat with a specific project. Useful for organizing and grouping chats in a workspace.",
-			),
-		metadata: z
-			.record(z.string().min(1).max(40), z.string().max(500))
-			.optional()
-			.default({})
-			.describe(
-				"Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.",
-			),
+			.default("private"),
+		/**
+		 * Associates the chat with a specific project. Useful for organizing and grouping chats in a workspace.
+		 */
+		projectId: z.string().optional(),
+		/**
+		 * Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs.
+		 */
+		metadata: z.record(z.string().min(1).max(40), z.string().max(500)).optional().default({}),
 	})
 	.and(
 		z.discriminatedUnion("type", [
 			z.strictObject({
-				type: z
-					.enum(["files"])
-					.describe(
-						"Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.",
-					),
-				files: z
-					.array(
-						z.union([
-							z.strictObject({
-								name: z.string(),
-								url: z.string(),
-								locked: z
-									.boolean()
-									.optional()
-									.describe(
-										"Whether to lock this file to prevent AI from overwriting it during generation",
-									),
-							}),
-							z.strictObject({
-								name: z.string(),
-								content: z.string(),
-								locked: z
-									.boolean()
-									.optional()
-									.describe(
-										"Whether to lock this file to prevent AI from overwriting it during generation",
-									),
-							}),
-						]),
-					)
-					.describe(
-						"An array of inline file objects used to initialize the chat. Each object must contain a file `name` and its `content`.",
-					),
+				/**
+				 * Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
+				 */
+				type: z.enum(["files"]),
+				/**
+				 * An array of inline file objects used to initialize the chat. Each object must contain a file `name` and its `content`.
+				 */
+				files: z.array(
+					z.union([
+						z.strictObject({
+							name: z.string(),
+							url: z.string(),
+							/**
+							 * Whether to lock this file to prevent AI from overwriting it during generation
+							 */
+							locked: z.boolean().optional(),
+						}),
+						z.strictObject({
+							name: z.string(),
+							content: z.string(),
+							/**
+							 * Whether to lock this file to prevent AI from overwriting it during generation
+							 */
+							locked: z.boolean().optional(),
+						}),
+					]),
+				),
 			}),
 			z.strictObject({
-				type: z
-					.enum(["repo"])
-					.describe(
-						"Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.",
-					),
-				repo: z
-					.strictObject({
-						url: z.string(),
-						branch: z.string().max(250).optional(),
-					})
-					.describe(
-						"Specifies a repository source for initialization. Supports both public and private GitHub repositories. For private repositories, ensure your GitHub account is connected through Vercel.",
-					),
-				lockAllFiles: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether to lock all files in the repository to prevent AI from overwriting them during generation",
-					),
+				/**
+				 * Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
+				 */
+				type: z.enum(["repo"]),
+				/**
+				 * Specifies a repository source for initialization. Supports both public and private GitHub repositories. For private repositories, ensure your GitHub account is connected through Vercel.
+				 */
+				repo: z.strictObject({
+					url: z.string(),
+					branch: z.string().max(250).optional(),
+				}),
+				/**
+				 * Whether to lock all files in the repository to prevent AI from overwriting them during generation
+				 */
+				lockAllFiles: z.boolean().optional(),
 			}),
 			z.strictObject({
-				type: z
-					.enum(["registry"])
-					.describe(
-						"Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.",
-					),
-				registry: z
-					.strictObject({
-						url: z.string(),
-					})
-					.describe(
-						"Allows initialization from a predefined component or code registry. Includes the registry source and identifier for the desired component/module.",
-					),
-				lockAllFiles: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether to lock all files from the registry to prevent AI from overwriting them during generation",
-					),
+				/**
+				 * Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
+				 */
+				type: z.enum(["registry"]),
+				/**
+				 * Allows initialization from a predefined component or code registry. Includes the registry source and identifier for the desired component/module.
+				 */
+				registry: z.strictObject({
+					url: z.string(),
+				}),
+				/**
+				 * Whether to lock all files from the registry to prevent AI from overwriting them during generation
+				 */
+				lockAllFiles: z.boolean().optional(),
 			}),
 			z.strictObject({
-				type: z
-					.enum(["zip"])
-					.describe(
-						"Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.",
-					),
-				zip: z
-					.strictObject({
-						url: z.url(),
-					})
-					.describe(
-						"Provides a zipped bundle of files as the input source. Typically includes a base64-encoded archive or a remote URL reference.",
-					),
-				lockAllFiles: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether to lock all files from the zip archive to prevent AI from overwriting them during generation",
-					),
+				/**
+				 * Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
+				 */
+				type: z.enum(["zip"]),
+				/**
+				 * Provides a zipped bundle of files as the input source. Typically includes a base64-encoded archive or a remote URL reference.
+				 */
+				zip: z.strictObject({
+					url: z.url(),
+				}),
+				/**
+				 * Whether to lock all files from the zip archive to prevent AI from overwriting them during generation
+				 */
+				lockAllFiles: z.boolean().optional(),
 			}),
 			z.strictObject({
-				type: z
-					.enum(["template"])
-					.describe(
-						"Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.",
-					),
-				templateId: z
-					.string()
-					.describe(
-						"The ID of the template to initialize the chat from. This should be a valid template ID from the v0 template system.",
-					),
+				/**
+				 * Specifies the initialization method. For this endpoint, it defines the source of content being used to initialize the chat.
+				 */
+				type: z.enum(["template"]),
+				/**
+				 * The ID of the template to initialize the chat from. This should be a valid template ID from the v0 template system.
+				 */
+				templateId: z.string(),
 			}),
 		]),
 	);
@@ -2212,11 +2893,7 @@ export const chatsInitBodySchema = z
 /**
  * The unique identifier of the chat to delete. This must be passed as a path parameter in the URL.
  */
-export const chatsDeletePathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat to delete. This must be passed as a path parameter in the URL.",
-	);
+export const chatsDeletePathChatIdSchema = z.string();
 
 export const chatsDeleteStatus200Schema = z.strictObject({
 	id: z.string(),
@@ -2260,13 +2937,12 @@ export const chatsDeletePathSchema = z.object({
 /**
  * The unique identifier of the chat to retrieve. Must be provided as a path parameter.
  */
-export const chatsGetByIdPathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat to retrieve. Must be provided as a path parameter.");
+export const chatsGetByIdPathChatIdSchema = z.string();
 
-export const chatsGetByIdStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsGetByIdStatus200Schema = chatDetailSchema;
 
 export const chatsGetByIdStatus401Schema = unauthorizedErrorSchema;
 
@@ -2304,13 +2980,12 @@ export const chatsGetByIdPathSchema = z.object({
 /**
  * The unique identifier of the chat to update. Provided as a path parameter.
  */
-export const chatsUpdatePathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat to update. Provided as a path parameter.");
+export const chatsUpdatePathChatIdSchema = z.string();
 
-export const chatsUpdateStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsUpdateStatus200Schema = chatDetailSchema;
 
 export const chatsUpdateStatus401Schema = unauthorizedErrorSchema;
 
@@ -2342,23 +3017,23 @@ export const chatsUpdateErrorSchema = z.union([
 ]);
 
 export const chatsUpdateBodySchema = z.strictObject({
-	name: z
-		.string()
-		.optional()
-		.describe("A new name to assign to the chat. Helps with identification and organization."),
-	privacy: z
-		.enum(["private", "public", "team", "team-edit", "unlisted"])
-		.optional()
-		.describe("Sets the privacy level of the chat."),
+	/**
+	 * A new name to assign to the chat. Helps with identification and organization.
+	 */
+	name: z.string().optional(),
+	/**
+	 * Sets the privacy level of the chat.
+	 */
+	privacy: z.enum(["private", "public", "team", "team-edit", "unlisted"]).optional(),
+	/**
+	 * Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs. Metadata added will be merged with existing attributes. Pass `null` as the value to delete a specific key, or pass `null` instead of an object to delete all existing metadata.
+	 */
 	metadata: z
 		.union([
 			z.record(z.string().min(1).max(40), z.union([z.string().max(500), z.null().nullable()])),
 			z.null().nullable(),
 		])
-		.optional()
-		.describe(
-			"Arbitrary key-value data to attach to the chat. Useful for storing additional data about the chat, such as external user IDs. Metadata added will be merged with existing attributes. Pass `null` as the value to delete a specific key, or pass `null` instead of an object to delete all existing metadata.",
-		),
+		.optional(),
 });
 
 export const chatsUpdatePathSchema = z.object({
@@ -2368,9 +3043,7 @@ export const chatsUpdatePathSchema = z.object({
 /**
  * The unique identifier of the chat to update. Provided as a path parameter.
  */
-export const chatsFavoritePathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat to update. Provided as a path parameter.");
+export const chatsFavoritePathChatIdSchema = z.string();
 
 export const chatsFavoriteStatus200Schema = z.strictObject({
 	id: z.string(),
@@ -2408,11 +3081,13 @@ export const chatsFavoriteErrorSchema = z.union([
 ]);
 
 export const chatsFavoriteBodySchema = z.strictObject({
-	isFavorite: z
-		.boolean()
-		.describe(
-			'Specifies whether the chat should be marked as a favorite.\n\n- `"true"`: mark as favorite\n- `"false"`: remove from favorites',
-		),
+	/**
+	 * Specifies whether the chat should be marked as a favorite.
+	 *
+	 * - `"true"`: mark as favorite
+	 * - `"false"`: remove from favorites
+	 */
+	isFavorite: z.boolean(),
 });
 
 export const chatsFavoritePathSchema = z.object({
@@ -2422,13 +3097,12 @@ export const chatsFavoritePathSchema = z.object({
 /**
  * The unique identifier of the chat to fork. Provided as a path parameter.
  */
-export const chatsForkPathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat to fork. Provided as a path parameter.");
+export const chatsForkPathChatIdSchema = z.string();
 
-export const chatsForkStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsForkStatus200Schema = chatDetailSchema;
 
 export const chatsForkStatus401Schema = unauthorizedErrorSchema;
 
@@ -2460,20 +3134,17 @@ export const chatsForkErrorSchema = z.union([
 ]);
 
 export const chatsForkBodySchema = z.strictObject({
-	versionId: z
-		.string()
-		.max(32)
-		.optional()
-		.describe(
-			"The identifier of the specific chat version to fork from. If omitted, the latest version will be used.",
-		),
+	/**
+	 * The identifier of the specific chat version to fork from. If omitted, the latest version will be used.
+	 */
+	versionId: z.string().max(32).optional(),
+	/**
+	 * Determines the privacy setting of the forked chat. This can control whether the chat is visible only to the user, to team members, or is public.
+	 */
 	privacy: z
 		.enum(["private", "public", "team", "team-edit", "unlisted"])
 		.optional()
-		.default("private")
-		.describe(
-			"Determines the privacy setting of the forked chat. This can control whether the chat is visible only to the user, to team members, or is public.",
-		),
+		.default("private"),
 });
 
 export const chatsForkPathSchema = z.object({
@@ -2483,13 +3154,12 @@ export const chatsForkPathSchema = z.object({
 /**
  * The ID of the chat to retrieve the associated project for.
  */
-export const projectsGetByChatIdPathChatIdSchema = z
-	.string()
-	.describe("The ID of the chat to retrieve the associated project for.");
+export const projectsGetByChatIdPathChatIdSchema = z.string();
 
-export const projectsGetByChatIdStatus200Schema = projectDetailSchema.describe(
-	"Full representation of a project, including its associated chats.",
-);
+/**
+ * Full representation of a project, including its associated chats.
+ */
+export const projectsGetByChatIdStatus200Schema = projectDetailSchema;
 
 export const projectsGetByChatIdStatus401Schema = unauthorizedErrorSchema;
 
@@ -2527,32 +3197,17 @@ export const projectsGetByChatIdPathSchema = z.object({
 /**
  * The unique identifier of the chat to retrieve messages for. Provided as a path parameter.
  */
-export const chatsFindMessagesPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat to retrieve messages for. Provided as a path parameter.",
-	);
+export const chatsFindMessagesPathChatIdSchema = z.string();
 
 /**
  * Specifies the maximum number of message records to return in a single response. Useful for paginating results when there are many messages.
  */
-export const chatsFindMessagesQueryLimitSchema = z
-	.number()
-	.min(1)
-	.max(150)
-	.optional()
-	.default(20)
-	.describe(
-		"Specifies the maximum number of message records to return in a single response. Useful for paginating results when there are many messages.",
-	);
+export const chatsFindMessagesQueryLimitSchema = z.number().min(1).max(150).optional().default(20);
 
 /**
  * Base64 encoded cursor containing pagination data
  */
-export const chatsFindMessagesQueryCursorSchema = z
-	.string()
-	.optional()
-	.describe("Base64 encoded cursor containing pagination data");
+export const chatsFindMessagesQueryCursorSchema = z.string().optional();
 
 export const chatsFindMessagesStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -2605,15 +3260,12 @@ export const chatsFindMessagesQuerySchema = z.object({
 /**
  * The unique identifier of the chat to send the message to. Provided as a path parameter.
  */
-export const chatsSendMessagePathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat to send the message to. Provided as a path parameter.",
-	);
+export const chatsSendMessagePathChatIdSchema = z.string();
 
-export const chatsSendMessageStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsSendMessageStatus200Schema = chatDetailSchema;
 
 export const chatsSendMessageStatus401Schema = unauthorizedErrorSchema;
 
@@ -2645,28 +3297,36 @@ export const chatsSendMessageErrorSchema = z.union([
 ]);
 
 export const chatsSendMessageBodySchema = z.strictObject({
-	message: z
-		.string()
-		.describe("The prompt or instruction to send to the model as part of the chat."),
+	/**
+	 * The prompt or instruction to send to the model as part of the chat.
+	 */
+	message: z.string(),
+	/**
+	 * A list of files or assets to include with the message.
+	 */
 	attachments: z
 		.array(
 			z.strictObject({
-				url: z
-					.string()
-					.describe("The URL or data URI of the file or asset to include with the message."),
+				/**
+				 * The URL or data URI of the file or asset to include with the message.
+				 */
+				url: z.string(),
 			}),
 		)
 		.optional()
-		.default([])
-		.describe("A list of files or assets to include with the message."),
-	system: z
-		.string()
-		.optional()
-		.describe(
-			"Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.",
-		),
+		.default([]),
+	/**
+	 * Provides system-level context or background for the chat. This is typically used to specify frameworks, tools, or development environments relevant to the task.
+	 */
+	system: z.string().optional(),
+	/**
+	 * Overrides for the model behavior.
+	 */
 	modelConfiguration: z
 		.strictObject({
+			/**
+			 * Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.
+			 */
 			modelId: z
 				.union([
 					z.enum(["v0-auto", "v0-mini", "v0-pro", "v0-max", "v0-max-fast"]),
@@ -2677,20 +3337,15 @@ export const chatsSendMessageBodySchema = z.strictObject({
 						.regex(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/),
 				])
 				.optional()
-				.default("v0-pro")
-				.describe(
-					"Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.",
-				),
-			imageGenerations: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables image generations to generate up to 5 images per version."),
-			thinking: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables thinking to generate a response in multiple steps."),
+				.default("v0-pro"),
+			/**
+			 * Enables image generations to generate up to 5 images per version.
+			 */
+			imageGenerations: z.boolean().optional().default(false),
+			/**
+			 * Enables thinking to generate a response in multiple steps.
+			 */
+			thinking: z.boolean().optional().default(false),
 			thinkingEffort: z
 				.union([
 					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
@@ -2699,59 +3354,74 @@ export const chatsSendMessageBodySchema = z.strictObject({
 				.optional(),
 			fast: z.boolean().optional(),
 		})
-		.optional()
-		.describe("Overrides for the model behavior."),
-	responseMode: z
-		.enum(["async", "experimental_stream", "sync"])
-		.optional()
-		.default("sync")
-		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
-		),
-	mcpServerIds: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.",
-		),
-	attachedSkillIds: z
-		.array(z.string())
-		.optional()
-		.describe(
-			"Array of skill IDs (from skills.sh) to attach to this message. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.",
-		),
+		.optional(),
+	/**
+	 * Controls how the response is delivered.
+	 *
+	 * - `"sync"`: The response is returned immediately with the HTTP request.
+	 * - `"async"`: Returns a message placeholder after startup checks, without waiting for generation. Use getById to poll for completion status and final output.
+	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
+	 */
+	responseMode: z.enum(["async", "experimental_stream", "sync"]).optional().default("sync"),
+	/**
+	 * Custom MCP server IDs to select for this request. If omitted, the request can succeed without enabled custom servers that have no saved permission. The response does not include a structured warning when these servers are withheld. Pass authorized IDs explicitly or save Manual or Enable in v0 web (Plugins → MCP, where available) as the same user in the same workspace. The server must be enabled, and a saved Disable takes precedence. Pass an empty array to skip all custom MCP servers for this request.
+	 */
+	mcpServerIds: z.array(z.string()).optional(),
+	/**
+	 * Array of skill IDs (from skills.sh) to attach to this message. Backwards-compatible alias for `skills` entries of type `remote`. Maximum 3 skills per chat.
+	 */
+	attachedSkillIds: z.array(z.string()).optional(),
+	/**
+	 * Skills to force-attach to this message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.
+	 */
 	skills: z
 		.array(
 			z.discriminatedUnion("type", [
 				z.strictObject({
-					type: z.enum(["remote"]).describe("Discriminator: a skills.sh skill."),
-					id: z.string().describe("Skill ID from skills.sh."),
+					/**
+					 * Discriminator: a skills.sh skill.
+					 */
+					type: z.enum(["remote"]),
+					/**
+					 * Skill ID from skills.sh.
+					 */
+					id: z.string(),
 				}),
 				z.strictObject({
-					type: z.enum(["memory"]).describe("Discriminator: a user- or team-scoped memory skill."),
-					scope: z
-						.enum(["user", "team"])
-						.describe("Whether the skill lives in user or team memory."),
-					skillName: z.string().describe("Name of the memory skill to attach."),
+					/**
+					 * Discriminator: a user- or team-scoped memory skill.
+					 */
+					type: z.enum(["memory"]),
+					/**
+					 * Whether the skill lives in user or team memory.
+					 */
+					scope: z.enum(["user", "team"]),
+					/**
+					 * Name of the memory skill to attach.
+					 */
+					skillName: z.string(),
 				}),
 				z.strictObject({
-					type: z.enum(["project"]).describe("Discriminator: a skill defined in the project repo."),
-					skillName: z.string().describe("Name of the project skill to attach."),
+					/**
+					 * Discriminator: a skill defined in the project repo.
+					 */
+					type: z.enum(["project"]),
+					/**
+					 * Name of the project skill to attach.
+					 */
+					skillName: z.string(),
 				}),
 			]),
 		)
-		.optional()
-		.describe(
-			"Skills to force-attach to this message. Supports skills.sh (`remote`), user/team memory (`memory`), and project (`project`) skills. Merged with `attachedSkillIds`. Maximum 3 skills per chat.",
-		),
+		.optional(),
+	/**
+	 * An optional action to perform. Use `fix-with-v0` to trigger automatic error fixing — the message should contain the error logs or context to fix.
+	 */
 	action: z
 		.strictObject({
 			type: z.enum(["fix-with-v0"]),
 		})
-		.optional()
-		.describe(
-			"An optional action to perform. Use `fix-with-v0` to trigger automatic error fixing — the message should contain the error logs or context to fix.",
-		),
+		.optional(),
 });
 
 export const chatsSendMessagePathSchema = z.object({
@@ -2761,22 +3431,17 @@ export const chatsSendMessagePathSchema = z.object({
 /**
  * The unique identifier of the chat containing the message. Provided as a path parameter.
  */
-export const chatsGetMessagePathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the message. Provided as a path parameter.",
-	);
+export const chatsGetMessagePathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the message to retrieve. Provided as a path parameter.
  */
-export const chatsGetMessagePathMessageIdSchema = z
-	.string()
-	.describe("The unique identifier of the message to retrieve. Provided as a path parameter.");
+export const chatsGetMessagePathMessageIdSchema = z.string();
 
-export const chatsGetMessageStatus200Schema = messageDetailSchema.describe(
-	"Detailed message object extending MessageSummary with chat metadata.",
-);
+/**
+ * Detailed message object extending MessageSummary with chat metadata.
+ */
+export const chatsGetMessageStatus200Schema = messageDetailSchema;
 
 export const chatsGetMessageStatus401Schema = unauthorizedErrorSchema;
 
@@ -2815,32 +3480,17 @@ export const chatsGetMessagePathSchema = z.object({
 /**
  * The unique identifier of the chat to retrieve versions for. Provided as a path parameter.
  */
-export const chatsFindVersionsPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat to retrieve versions for. Provided as a path parameter.",
-	);
+export const chatsFindVersionsPathChatIdSchema = z.string();
 
 /**
  * Specifies the maximum number of version records to return in a single response. Useful for paginating results when there are many versions.
  */
-export const chatsFindVersionsQueryLimitSchema = z
-	.number()
-	.min(1)
-	.max(150)
-	.optional()
-	.default(20)
-	.describe(
-		"Specifies the maximum number of version records to return in a single response. Useful for paginating results when there are many versions.",
-	);
+export const chatsFindVersionsQueryLimitSchema = z.number().min(1).max(150).optional().default(20);
 
 /**
  * Base64 encoded cursor containing pagination data
  */
-export const chatsFindVersionsQueryCursorSchema = z
-	.string()
-	.optional()
-	.describe("Base64 encoded cursor containing pagination data");
+export const chatsFindVersionsQueryCursorSchema = z.string().optional();
 
 export const chatsFindVersionsStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -2896,32 +3546,22 @@ export const chatsFindVersionsQuerySchema = z.object({
 /**
  * The unique identifier of the chat containing the version. Provided as a path parameter.
  */
-export const chatsGetVersionPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the version. Provided as a path parameter.",
-	);
+export const chatsGetVersionPathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the version to retrieve. Provided as a path parameter.
  */
-export const chatsGetVersionPathVersionIdSchema = z
-	.string()
-	.describe("The unique identifier of the version to retrieve. Provided as a path parameter.");
+export const chatsGetVersionPathVersionIdSchema = z.string();
 
 /**
  * When true, includes all default files (package.json, configuration files, etc.) that would be part of a ZIP download. When false or omitted, returns only the generated source files.
  */
-export const chatsGetVersionQueryIncludeDefaultFilesSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe(
-		"When true, includes all default files (package.json, configuration files, etc.) that would be part of a ZIP download. When false or omitted, returns only the generated source files.",
-	);
+export const chatsGetVersionQueryIncludeDefaultFilesSchema = z.enum(["true", "false"]).optional();
 
-export const chatsGetVersionStatus200Schema = versionDetailSchema.describe(
-	"Detailed version data including file contents.",
-);
+/**
+ * Detailed version data including file contents.
+ */
+export const chatsGetVersionStatus200Schema = versionDetailSchema;
 
 export const chatsGetVersionStatus401Schema = unauthorizedErrorSchema;
 
@@ -2964,24 +3604,17 @@ export const chatsGetVersionQuerySchema = z.object({
 /**
  * The unique identifier of the chat containing the version to update. Provided as a path parameter.
  */
-export const chatsUpdateVersionPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the version to update. Provided as a path parameter.",
-	);
+export const chatsUpdateVersionPathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the version (block) to update. Provided as a path parameter.
  */
-export const chatsUpdateVersionPathVersionIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the version (block) to update. Provided as a path parameter.",
-	);
+export const chatsUpdateVersionPathVersionIdSchema = z.string();
 
-export const chatsUpdateVersionStatus200Schema = versionDetailSchema.describe(
-	"Detailed version data including file contents.",
-);
+/**
+ * Detailed version data including file contents.
+ */
+export const chatsUpdateVersionStatus200Schema = versionDetailSchema;
 
 export const chatsUpdateVersionStatus401Schema = unauthorizedErrorSchema;
 
@@ -3013,22 +3646,25 @@ export const chatsUpdateVersionErrorSchema = z.union([
 ]);
 
 export const chatsUpdateVersionBodySchema = z.strictObject({
-	files: z
-		.array(
-			z.strictObject({
-				name: z
-					.string()
-					.describe('The full file path including extension (e.g., "components/test.tsx")'),
-				content: z.string().describe("The new content for the file"),
-				locked: z
-					.boolean()
-					.optional()
-					.describe(
-						"Whether to lock or unlock the file to prevent AI from overwriting it during generation",
-					),
-			}),
-		)
-		.describe("Array of files to update with their new content"),
+	/**
+	 * Array of files to update with their new content
+	 */
+	files: z.array(
+		z.strictObject({
+			/**
+			 * The full file path including extension (e.g., "components/test.tsx")
+			 */
+			name: z.string(),
+			/**
+			 * The new content for the file
+			 */
+			content: z.string(),
+			/**
+			 * Whether to lock or unlock the file to prevent AI from overwriting it during generation
+			 */
+			locked: z.boolean().optional(),
+		}),
+	),
 });
 
 export const chatsUpdateVersionPathSchema = z.object({
@@ -3039,18 +3675,12 @@ export const chatsUpdateVersionPathSchema = z.object({
 /**
  * The unique identifier of the chat containing the version. Provided as a path parameter.
  */
-export const chatsDownloadVersionPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the version. Provided as a path parameter.",
-	);
+export const chatsDownloadVersionPathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the version to download. Provided as a path parameter.
  */
-export const chatsDownloadVersionPathVersionIdSchema = z
-	.string()
-	.describe("The unique identifier of the version to download. Provided as a path parameter.");
+export const chatsDownloadVersionPathVersionIdSchema = z.string();
 
 /**
  * The archive format for the download. Choose "zip" for broad compatibility or "tarball" for Unix/Linux systems.
@@ -3058,27 +3688,19 @@ export const chatsDownloadVersionPathVersionIdSchema = z
 export const chatsDownloadVersionQueryFormatSchema = z
 	.enum(["zip", "tarball"])
 	.optional()
-	.default("zip")
-	.describe(
-		'The archive format for the download. Choose "zip" for broad compatibility or "tarball" for Unix/Linux systems.',
-	);
+	.default("zip");
 
 /**
  * When true, includes all default files (package.json, configuration files, etc.) that would be part of a complete deployment. When false or omitted, returns only the generated source files.
  */
 export const chatsDownloadVersionQueryIncludeDefaultFilesSchema = z
 	.enum(["true", "false"])
-	.optional()
-	.describe(
-		"When true, includes all default files (package.json, configuration files, etc.) that would be part of a complete deployment. When false or omitted, returns only the generated source files.",
-	);
+	.optional();
 
 /**
  * ZIP archive containing the version files
  */
-export const chatsDownloadVersionStatus200Schema = z
-	.instanceof(Blob)
-	.describe("ZIP archive containing the version files");
+export const chatsDownloadVersionStatus200Schema = z.instanceof(Blob);
 
 export const chatsDownloadVersionStatus401Schema = unauthorizedErrorSchema;
 
@@ -3122,20 +3744,17 @@ export const chatsDownloadVersionQuerySchema = z.object({
 /**
  * The unique identifier of the chat containing the version to delete files from.
  */
-export const chatsDeleteVersionFilesPathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat containing the version to delete files from.");
+export const chatsDeleteVersionFilesPathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the version (block) to delete files from.
  */
-export const chatsDeleteVersionFilesPathVersionIdSchema = z
-	.string()
-	.describe("The unique identifier of the version (block) to delete files from.");
+export const chatsDeleteVersionFilesPathVersionIdSchema = z.string();
 
-export const chatsDeleteVersionFilesStatus200Schema = versionDetailSchema.describe(
-	"Detailed version data including file contents.",
-);
+/**
+ * Detailed version data including file contents.
+ */
+export const chatsDeleteVersionFilesStatus200Schema = versionDetailSchema;
 
 export const chatsDeleteVersionFilesStatus401Schema = unauthorizedErrorSchema;
 
@@ -3167,9 +3786,10 @@ export const chatsDeleteVersionFilesErrorSchema = z.union([
 ]);
 
 export const chatsDeleteVersionFilesBodySchema = z.strictObject({
-	filePaths: z
-		.array(z.string())
-		.describe('Array of file paths to delete (e.g., ["components/test.tsx", "lib/utils.ts"])'),
+	/**
+	 * Array of file paths to delete (e.g., ["components/test.tsx", "lib/utils.ts"])
+	 */
+	filePaths: z.array(z.string()),
 });
 
 export const chatsDeleteVersionFilesPathSchema = z.object({
@@ -3180,25 +3800,17 @@ export const chatsDeleteVersionFilesPathSchema = z.object({
 /**
  * The unique identifier of the chat containing the message to resume. Provided as a path parameter.
  */
-export const chatsResumePathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the message to resume. Provided as a path parameter.",
-	);
+export const chatsResumePathChatIdSchema = z.string();
 
 /**
  * The identifier of the specific message to resume. Provided as a path parameter.
  */
-export const chatsResumePathMessageIdSchema = z
-	.string()
-	.describe("The identifier of the specific message to resume. Provided as a path parameter.");
+export const chatsResumePathMessageIdSchema = z.string();
 
 /**
  * A Server-Sent Events stream of chat and message delta events.
  */
-export const chatsResumeStatus200Schema = z
-	.string()
-	.describe("A Server-Sent Events stream of chat and message delta events.");
+export const chatsResumeStatus200Schema = z.string();
 
 export const chatsResumeStatus401Schema = unauthorizedErrorSchema;
 
@@ -3237,18 +3849,12 @@ export const chatsResumePathSchema = z.object({
 /**
  * The unique identifier of the chat containing the message to stop. Provided as a path parameter.
  */
-export const chatsStopPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the message to stop. Provided as a path parameter.",
-	);
+export const chatsStopPathChatIdSchema = z.string();
 
 /**
  * The identifier of the specific message to stop. Provided as a path parameter.
  */
-export const chatsStopPathMessageIdSchema = z
-	.string()
-	.describe("The identifier of the specific message to stop. Provided as a path parameter.");
+export const chatsStopPathMessageIdSchema = z.string();
 
 export const chatsStopStatus200Schema = z.strictObject({
 	success: z.literal(true),
@@ -3291,15 +3897,12 @@ export const chatsStopPathSchema = z.object({
 /**
  * The unique identifier of the chat containing the pending task. Provided as a path parameter.
  */
-export const chatsResolveTaskPathChatIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the chat containing the pending task. Provided as a path parameter.",
-	);
+export const chatsResolveTaskPathChatIdSchema = z.string();
 
-export const chatsResolveTaskStatus200Schema = chatDetailSchema.describe(
-	"Detailed representation of a chat, including its messages, files, versions, and model configuration.",
-);
+/**
+ * Detailed representation of a chat, including its messages, files, versions, and model configuration.
+ */
+export const chatsResolveTaskStatus200Schema = chatDetailSchema;
 
 export const chatsResolveTaskStatus401Schema = unauthorizedErrorSchema;
 
@@ -3340,157 +3943,158 @@ export const chatsResolveTaskErrorSchema = z.union([
 ]);
 
 export const chatsResolveTaskBodySchema = z.strictObject({
-	task: z
-		.discriminatedUnion("type", [
-			z.strictObject({
-				type: z.enum(["confirmed-steps"]),
-				connectedIntegrationNames: z
-					.array(z.string().max(2052))
-					.optional()
-					.default([])
-					.describe(
-						'Names of integrations that were successfully connected (e.g. "Neon"). Pass an empty array to skip.',
-					),
-				connectedNpmRegistryIds: z
-					.array(z.string().max(2052))
-					.optional()
-					.default([])
-					.describe(
-						"Deprecated. npm registry connections are no longer supported; this field is accepted for compatibility and ignored.",
-					),
-				connectedMcpPresetNames: z
-					.array(
-						z.enum([
-							"Linear",
-							"Notion",
-							"Context7",
-							"Sentry",
-							"Zapier",
-							"Glean",
-							"Hex",
-							"Sanity",
-							"Granola",
-							"PostHog",
-							"Contentful",
-							"Mobbin",
-							"Slack",
-							"Nitrosend",
-							"Datadog",
-							"Amplitude",
-						]),
-					)
-					.optional()
-					.default([])
-					.describe(
-						'Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.',
-					),
-				appliedScripts: z
-					.array(z.string().min(1))
-					.optional()
-					.default([])
-					.describe("Names of scripts that were applied."),
-				addedEnvVars: z
-					.array(z.string().min(1))
-					.optional()
-					.default([])
-					.describe("Names of environment variables that were added."),
-			}),
-			z.strictObject({
-				type: z.enum(["plan-exit-response"]),
-				status: z
-					.enum(["approved", "rejected", "request-changes"])
-					.describe("Whether the plan is approved, rejected, or needs changes."),
-				content: z.string().min(1).describe("Feedback or instructions for the agent."),
-			}),
-			z.strictObject({
-				type: z.enum(["answered-questions"]),
-				answers: z
-					.array(
-						z.strictObject({
-							questionId: z.string().min(1).describe("The ID of the question being answered."),
-							questionText: z.string().min(1).describe("The text of the question being answered."),
-							selectedLabels: z
-								.array(z.string().min(1))
-								.describe(
-									"The labels of the selected options. For single-select questions, pass one item.",
-								),
-							customText: z
-								.string()
-								.min(1)
-								.optional()
-								.describe(
-									'Free-form text input, used when the user selects "Other" or wants to add context.',
-								),
-						}),
-					)
-					.describe("Answers to the questions the agent asked."),
-			}),
-			z.strictObject({
-				type: z.enum(["confirmed-permissions"]),
-				permissions: z
-					.array(
-						z.strictObject({
-							type: z.enum(["ALLOW_DYNAMIC_TOOL_STRICT"]),
-							toolCallId: z
-								.string()
-								.min(1)
-								.optional()
-								.describe("The pending tool call ID. Pass it back unchanged when provided."),
-							toolName: z.string().min(1).describe("The name of the tool being permitted."),
-							input: z
-								.unknown()
-								.describe(
-									"The tool call input arguments. Pass the exact input from the stopped task.",
-								),
-							toolDisplayName: z
-								.union([z.string().min(1).max(100), z.null().nullable()])
-								.optional()
-								.describe(
-									"The tool's original human-readable name from the stopped task. Display-only; pass back unchanged. Capped at 100 characters, matching the cap applied when the name is ingested from the server.",
-								),
-							taskNameActive: z
-								.union([z.string().min(1), z.null().nullable()])
-								.optional()
-								.describe('Label shown while the tool is running (e.g. "Running migration").'),
-							taskNameComplete: z
-								.union([z.string().min(1), z.null().nullable()])
-								.optional()
-								.describe('Label shown after the tool completes (e.g. "Migration complete").'),
-							userMessage: z
-								.string()
-								.min(1)
-								.optional()
-								.describe("Optional message from the user about this permission."),
-						}),
-					)
-					.describe(
-						"The permissions to grant. Pass the suggestedPermissions from the stopped task.",
-					),
-				userMessage: z
-					.string()
-					.min(1)
-					.optional()
-					.describe("Optional message from the user about the permission grant."),
-			}),
-			z.strictObject({
-				type: z.enum(["vercel-connect-setup"]),
-			}),
-			z.strictObject({
-				type: z.enum(["vercel-connect-authorization"]),
-			}),
-		])
-		.describe(
-			"The task resolution data. Use this when the chat is waiting for user input on the matching task type.",
-		),
-	responseMode: z
-		.enum(["async", "experimental_stream", "sync"])
-		.optional()
-		.default("sync")
-		.describe(
-			'Controls how the response is delivered.\n\n- `"sync"`: The response is returned immediately with the HTTP request.\n- `"async"`: Returns message placeholders after validation and any required MCP approval checks, without waiting for the agent to finish. Use getById to poll for completion status and final output.\n- `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.',
-		),
+	/**
+	 * The task resolution data. Use this when the chat is waiting for user input on the matching task type.
+	 */
+	task: z.discriminatedUnion("type", [
+		z.strictObject({
+			type: z.enum(["confirmed-steps"]),
+			/**
+			 * Names of integrations that were successfully connected (e.g. "Neon"). Pass an empty array to skip.
+			 */
+			connectedIntegrationNames: z.array(z.string().max(2052)).optional().default([]),
+			/**
+			 * Deprecated. npm registry connections are no longer supported; this field is accepted for compatibility and ignored.
+			 */
+			connectedNpmRegistryIds: z.array(z.string().max(2052)).optional().default([]),
+			/**
+			 * Names of MCP presets that were connected (e.g. "Linear", "Sentry"). Pass an empty array to skip.
+			 */
+			connectedMcpPresetNames: z
+				.array(
+					z.enum([
+						"Linear",
+						"Notion",
+						"Context7",
+						"Sentry",
+						"Zapier",
+						"Glean",
+						"Hex",
+						"Sanity",
+						"Granola",
+						"PostHog",
+						"Contentful",
+						"Mobbin",
+						"Slack",
+						"Nitrosend",
+						"Datadog",
+						"Amplitude",
+					]),
+				)
+				.optional()
+				.default([]),
+			/**
+			 * Names of scripts that were applied.
+			 */
+			appliedScripts: z.array(z.string().min(1)).optional().default([]),
+			/**
+			 * Names of environment variables that were added.
+			 */
+			addedEnvVars: z.array(z.string().min(1)).optional().default([]),
+		}),
+		z.strictObject({
+			type: z.enum(["plan-exit-response"]),
+			/**
+			 * Whether the plan is approved, rejected, or needs changes.
+			 */
+			status: z.enum(["approved", "rejected", "request-changes"]),
+			/**
+			 * Feedback or instructions for the agent.
+			 */
+			content: z.string().min(1),
+		}),
+		z.strictObject({
+			type: z.enum(["answered-questions"]),
+			/**
+			 * Answers to the questions the agent asked.
+			 */
+			answers: z.array(
+				z.strictObject({
+					/**
+					 * The ID of the question being answered.
+					 */
+					questionId: z.string().min(1),
+					/**
+					 * The text of the question being answered.
+					 */
+					questionText: z.string().min(1),
+					/**
+					 * The labels of the selected options. For single-select questions, pass one item.
+					 */
+					selectedLabels: z.array(z.string().min(1)),
+					/**
+					 * Free-form text input, used when the user selects "Other" or wants to add context.
+					 */
+					customText: z.string().min(1).optional(),
+				}),
+			),
+		}),
+		z.strictObject({
+			type: z.enum(["confirmed-permissions"]),
+			/**
+			 * The permissions to grant. Pass the suggestedPermissions from the stopped task.
+			 */
+			permissions: z.array(
+				z.strictObject({
+					type: z.enum(["ALLOW_DYNAMIC_TOOL_STRICT"]),
+					/**
+					 * The pending tool call ID. Pass it back unchanged when provided.
+					 */
+					toolCallId: z.string().min(1).optional(),
+					/**
+					 * The name of the tool being permitted.
+					 */
+					toolName: z.string().min(1),
+					/**
+					 * The tool call input arguments. Pass the exact input from the stopped task.
+					 */
+					input: z.unknown(),
+					/**
+					 * The tool's original human-readable name from the stopped task. Display-only; pass back unchanged. Capped at 100 characters, matching the cap applied when the name is ingested from the server.
+					 */
+					toolDisplayName: z.union([z.string().min(1).max(100), z.null().nullable()]).optional(),
+					/**
+					 * Label shown while the tool is running (e.g. "Running migration").
+					 */
+					taskNameActive: z.union([z.string().min(1), z.null().nullable()]).optional(),
+					/**
+					 * Label shown after the tool completes (e.g. "Migration complete").
+					 */
+					taskNameComplete: z.union([z.string().min(1), z.null().nullable()]).optional(),
+					/**
+					 * Optional message from the user about this permission.
+					 */
+					userMessage: z.string().min(1).optional(),
+				}),
+			),
+			/**
+			 * Optional message from the user about the permission grant.
+			 */
+			userMessage: z.string().min(1).optional(),
+		}),
+		z.strictObject({
+			type: z.enum(["vercel-connect-setup"]),
+		}),
+		z.strictObject({
+			type: z.enum(["vercel-connect-authorization"]),
+		}),
+	]),
+	/**
+	 * Controls how the response is delivered.
+	 *
+	 * - `"sync"`: The response is returned immediately with the HTTP request.
+	 * - `"async"`: Returns message placeholders after validation and any required MCP approval checks, without waiting for the agent to finish. Use getById to poll for completion status and final output.
+	 * - `"experimental_stream"`: Returns content parts as Server-Sent Events for real-time streaming.
+	 */
+	responseMode: z.enum(["async", "experimental_stream", "sync"]).optional().default("sync"),
+	/**
+	 * Overrides for the model behavior.
+	 */
 	modelConfiguration: z
 		.strictObject({
+			/**
+			 * Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.
+			 */
 			modelId: z
 				.union([
 					z.enum(["v0-auto", "v0-mini", "v0-pro", "v0-max", "v0-max-fast"]),
@@ -3501,20 +4105,15 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 						.regex(/^[a-z0-9][a-z0-9._-]*\/[a-z0-9][a-z0-9._/-]*$/),
 				])
 				.optional()
-				.default("v0-pro")
-				.describe(
-					"Model to use for the generation. Use a v0 model ID, or an [AI Gateway](https://vercel.com/ai-gateway/models) model ID in `creator/model` format. Gateway models must support tool calling and Zero Data Retention, and are subject to team model policy; unsupported IDs are rejected. `v0-auto` is deprecated and falls back to `v0-pro`.",
-				),
-			imageGenerations: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables image generations to generate up to 5 images per version."),
-			thinking: z
-				.boolean()
-				.optional()
-				.default(false)
-				.describe("Enables thinking to generate a response in multiple steps."),
+				.default("v0-pro"),
+			/**
+			 * Enables image generations to generate up to 5 images per version.
+			 */
+			imageGenerations: z.boolean().optional().default(false),
+			/**
+			 * Enables thinking to generate a response in multiple steps.
+			 */
+			thinking: z.boolean().optional().default(false),
 			thinkingEffort: z
 				.union([
 					z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]),
@@ -3523,8 +4122,7 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 				.optional(),
 			fast: z.boolean().optional(),
 		})
-		.optional()
-		.describe("Overrides for the model behavior."),
+		.optional(),
 });
 
 export const chatsResolveTaskPathSchema = z.object({
@@ -3534,24 +4132,17 @@ export const chatsResolveTaskPathSchema = z.object({
 /**
  * The ID of the project to find deployments for
  */
-export const deploymentsFindQueryProjectIdSchema = z
-	.string()
-	.optional()
-	.describe("The ID of the project to find deployments for");
+export const deploymentsFindQueryProjectIdSchema = z.string().optional();
 
 /**
  * The ID of the chat to find deployments for
  */
-export const deploymentsFindQueryChatIdSchema = z
-	.string()
-	.describe("The ID of the chat to find deployments for");
+export const deploymentsFindQueryChatIdSchema = z.string();
 
 /**
  * The ID of the version to find deployments for
  */
-export const deploymentsFindQueryVersionIdSchema = z
-	.string()
-	.describe("The ID of the version to find deployments for");
+export const deploymentsFindQueryVersionIdSchema = z.string();
 
 export const deploymentsFindStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -3633,9 +4224,7 @@ export const deploymentsCreateBodySchema = z.strictObject({
 /**
  * Path parameter "deploymentId"
  */
-export const deploymentsGetByIdPathDeploymentIdSchema = z
-	.string()
-	.describe('Path parameter "deploymentId"');
+export const deploymentsGetByIdPathDeploymentIdSchema = z.string();
 
 export const deploymentsGetByIdStatus200Schema = deploymentDetailSchema;
 
@@ -3675,9 +4264,7 @@ export const deploymentsGetByIdPathSchema = z.object({
 /**
  * Path parameter "deploymentId"
  */
-export const deploymentsDeletePathDeploymentIdSchema = z
-	.string()
-	.describe('Path parameter "deploymentId"');
+export const deploymentsDeletePathDeploymentIdSchema = z.string();
 
 export const deploymentsDeleteStatus200Schema = z.strictObject({
 	id: z.string(),
@@ -3721,42 +4308,57 @@ export const deploymentsDeletePathSchema = z.object({
 /**
  * The unique identifier of the deployment to retrieve logs for. Provided as a path parameter.
  */
-export const deploymentsFindLogsPathDeploymentIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the deployment to retrieve logs for. Provided as a path parameter.",
-	);
+export const deploymentsFindLogsPathDeploymentIdSchema = z.string();
 
 /**
  * A UNIX timestamp (in seconds) used to filter logs. Returns only log entries generated after the specified time.
  */
-export const deploymentsFindLogsQuerySinceSchema = z
-	.number()
-	.optional()
-	.describe(
-		"A UNIX timestamp (in seconds) used to filter logs. Returns only log entries generated after the specified time.",
-	);
+export const deploymentsFindLogsQuerySinceSchema = z.number().optional();
 
 export const deploymentsFindLogsStatus200Schema = z.strictObject({
-	logs: z
-		.array(
-			z.strictObject({
-				createdAt: z.string().describe("Log creation timestamp."),
-				deploymentId: z.string().describe("Deployment ID."),
-				id: z.string().describe("Log entry ID."),
-				text: z.string().describe("Log message content."),
-				type: z.enum(["stderr", "stdout"]).describe("Output stream type."),
-				level: z
-					.enum(["error", "info", "warning"])
-					.optional()
-					.default("info")
-					.describe("Log severity level."),
-				object: z.enum(["deployment_log"]).describe("Object type identifier."),
-			}),
-		)
-		.describe("Array of log entries."),
-	nextSince: z.number().optional().describe("Timestamp for pagination."),
-	object: z.enum(["list"]).describe("Object type identifier."),
+	/**
+	 * Array of log entries.
+	 */
+	logs: z.array(
+		z.strictObject({
+			/**
+			 * Log creation timestamp.
+			 */
+			createdAt: z.string(),
+			/**
+			 * Deployment ID.
+			 */
+			deploymentId: z.string(),
+			/**
+			 * Log entry ID.
+			 */
+			id: z.string(),
+			/**
+			 * Log message content.
+			 */
+			text: z.string(),
+			/**
+			 * Output stream type.
+			 */
+			type: z.enum(["stderr", "stdout"]),
+			/**
+			 * Log severity level.
+			 */
+			level: z.enum(["error", "info", "warning"]).optional().default("info"),
+			/**
+			 * Object type identifier.
+			 */
+			object: z.enum(["deployment_log"]),
+		}),
+	),
+	/**
+	 * Timestamp for pagination.
+	 */
+	nextSince: z.number().optional(),
+	/**
+	 * Object type identifier.
+	 */
+	object: z.enum(["list"]),
 });
 
 export const deploymentsFindLogsStatus401Schema = unauthorizedErrorSchema;
@@ -3799,11 +4401,7 @@ export const deploymentsFindLogsQuerySchema = z.object({
 /**
  * The unique identifier of the deployment to inspect for errors. Provided as a path parameter.
  */
-export const deploymentsFindErrorsPathDeploymentIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the deployment to inspect for errors. Provided as a path parameter.",
-	);
+export const deploymentsFindErrorsPathDeploymentIdSchema = z.string();
 
 export const deploymentsFindErrorsStatus200Schema = z.strictObject({
 	fullErrorText: z.string().optional(),
@@ -3878,9 +4476,10 @@ export const hooksFindErrorSchema = z.union([
 	hooksFindStatus500Schema,
 ]);
 
-export const hooksCreateStatus200Schema = hookDetailSchema.describe(
-	"Full configuration details for a webhook, including its scope and subscription.",
-);
+/**
+ * Full configuration details for a webhook, including its scope and subscription.
+ */
+export const hooksCreateStatus200Schema = hookDetailSchema;
 
 export const hooksCreateStatus401Schema = unauthorizedErrorSchema;
 
@@ -3912,34 +4511,43 @@ export const hooksCreateErrorSchema = z.union([
 ]);
 
 export const hooksCreateBodySchema = z.strictObject({
-	name: z.string().describe("A human-readable name for the hook."),
-	events: z
-		.array(
-			z.enum([
-				"chat.created",
-				"chat.deleted",
-				"chat.updated",
-				"message.created",
-				"message.deleted",
-				"message.finished",
-				"message.updated",
-			]),
-		)
-		.describe("List of event types the hook should subscribe to."),
-	chatId: z.string().optional().describe("The ID of a chat to scope the hook to."),
-	url: z.url().describe("The target URL to receive the webhook payloads."),
+	/**
+	 * A human-readable name for the hook.
+	 */
+	name: z.string(),
+	/**
+	 * List of event types the hook should subscribe to.
+	 */
+	events: z.array(
+		z.enum([
+			"chat.created",
+			"chat.deleted",
+			"chat.updated",
+			"message.created",
+			"message.deleted",
+			"message.finished",
+			"message.updated",
+		]),
+	),
+	/**
+	 * The ID of a chat to scope the hook to.
+	 */
+	chatId: z.string().optional(),
+	/**
+	 * The target URL to receive the webhook payloads.
+	 */
+	url: z.url(),
 });
 
 /**
  * The unique identifier of the hook to retrieve.
  */
-export const hooksGetByIdPathHookIdSchema = z
-	.string()
-	.describe("The unique identifier of the hook to retrieve.");
+export const hooksGetByIdPathHookIdSchema = z.string();
 
-export const hooksGetByIdStatus200Schema = hookDetailSchema.describe(
-	"Full configuration details for a webhook, including its scope and subscription.",
-);
+/**
+ * Full configuration details for a webhook, including its scope and subscription.
+ */
+export const hooksGetByIdStatus200Schema = hookDetailSchema;
 
 export const hooksGetByIdStatus401Schema = unauthorizedErrorSchema;
 
@@ -3977,13 +4585,12 @@ export const hooksGetByIdPathSchema = z.object({
 /**
  * The ID of the webhook to update. Provided as a path parameter.
  */
-export const hooksUpdatePathHookIdSchema = z
-	.string()
-	.describe("The ID of the webhook to update. Provided as a path parameter.");
+export const hooksUpdatePathHookIdSchema = z.string();
 
-export const hooksUpdateStatus200Schema = hookDetailSchema.describe(
-	"Full configuration details for a webhook, including its scope and subscription.",
-);
+/**
+ * Full configuration details for a webhook, including its scope and subscription.
+ */
+export const hooksUpdateStatus200Schema = hookDetailSchema;
 
 export const hooksUpdateStatus401Schema = unauthorizedErrorSchema;
 
@@ -4015,7 +4622,13 @@ export const hooksUpdateErrorSchema = z.union([
 ]);
 
 export const hooksUpdateBodySchema = z.strictObject({
-	name: z.string().optional().describe("A new name for the hook."),
+	/**
+	 * A new name for the hook.
+	 */
+	name: z.string().optional(),
+	/**
+	 * Updated list of event types to subscribe to.
+	 */
 	events: z
 		.array(
 			z.enum([
@@ -4028,9 +4641,11 @@ export const hooksUpdateBodySchema = z.strictObject({
 				"message.updated",
 			]),
 		)
-		.optional()
-		.describe("Updated list of event types to subscribe to."),
-	url: z.url().optional().describe("A new URL to send webhook payloads to."),
+		.optional(),
+	/**
+	 * A new URL to send webhook payloads to.
+	 */
+	url: z.url().optional(),
 });
 
 export const hooksUpdatePathSchema = z.object({
@@ -4040,9 +4655,7 @@ export const hooksUpdatePathSchema = z.object({
 /**
  * The ID of the webhook to delete. Provided as a path parameter.
  */
-export const hooksDeletePathHookIdSchema = z
-	.string()
-	.describe("The ID of the webhook to delete. Provided as a path parameter.");
+export const hooksDeletePathHookIdSchema = z.string();
 
 export const hooksDeleteStatus200Schema = z.strictObject({
 	id: z.string(),
@@ -4151,8 +4764,14 @@ export const integrationsVercelProjectsCreateErrorSchema = z.union([
 ]);
 
 export const integrationsVercelProjectsCreateBodySchema = z.strictObject({
-	projectId: z.string().describe("The ID of the v0 project to link to the new Vercel project."),
-	name: z.string().describe("The name to assign to the new Vercel project."),
+	/**
+	 * The ID of the v0 project to link to the new Vercel project.
+	 */
+	projectId: z.string(),
+	/**
+	 * The name to assign to the new Vercel project.
+	 */
+	name: z.string(),
 });
 
 export const projectsFindStatus200Schema = z.strictObject({
@@ -4189,9 +4808,10 @@ export const projectsFindErrorSchema = z.union([
 	projectsFindStatus500Schema,
 ]);
 
-export const projectsCreateStatus200Schema = projectDetailSchema.describe(
-	"Full representation of a project, including its associated chats.",
-);
+/**
+ * Full representation of a project, including its associated chats.
+ */
+export const projectsCreateStatus200Schema = projectDetailSchema;
 
 export const projectsCreateStatus401Schema = unauthorizedErrorSchema;
 
@@ -4223,17 +4843,21 @@ export const projectsCreateErrorSchema = z.union([
 ]);
 
 export const projectsCreateBodySchema = z.strictObject({
-	name: z.string().max(255).describe("The name of the project."),
-	description: z
-		.string()
-		.max(1000)
-		.optional()
-		.describe("A brief summary of the project’s purpose."),
-	icon: z
-		.string()
-		.optional()
-		.default("icon-wand-sparkles")
-		.describe("An icon identifier to visually represent the project."),
+	/**
+	 * The name of the project.
+	 */
+	name: z.string().max(255),
+	/**
+	 * A brief summary of the project’s purpose.
+	 */
+	description: z.string().max(1000).optional(),
+	/**
+	 * An icon identifier to visually represent the project.
+	 */
+	icon: z.string().optional().default("icon-wand-sparkles"),
+	/**
+	 * A list of key-value pairs used to define runtime variables for the project.
+	 */
 	environmentVariables: z
 		.array(
 			z.strictObject({
@@ -4241,39 +4865,30 @@ export const projectsCreateBodySchema = z.strictObject({
 				value: z.string().max(1000),
 			}),
 		)
-		.optional()
-		.describe("A list of key-value pairs used to define runtime variables for the project."),
-	instructions: z
-		.string()
-		.max(2000)
-		.optional()
-		.describe(
-			"Guidance or goals that provide context for the model when working within the project.",
-		),
-	vercelProjectId: z
-		.string()
-		.optional()
-		.describe(
-			"The ID of an existing Vercel project to link to. If not provided, a new Vercel project will be created.",
-		),
-	privacy: z
-		.enum(["private", "team"])
-		.optional()
-		.describe(
-			'The privacy setting for the project. For user accounts, this is always "private". For team/enterprise accounts, this can be either "private" or "team".',
-		),
+		.optional(),
+	/**
+	 * Guidance or goals that provide context for the model when working within the project.
+	 */
+	instructions: z.string().max(2000).optional(),
+	/**
+	 * The ID of an existing Vercel project to link to. If not provided, a new Vercel project will be created.
+	 */
+	vercelProjectId: z.string().optional(),
+	/**
+	 * The privacy setting for the project. For user accounts, this is always "private". For team/enterprise accounts, this can be either "private" or "team".
+	 */
+	privacy: z.enum(["private", "team"]).optional(),
 });
 
 /**
  * The unique identifier of the project to retrieve.
  */
-export const projectsGetByIdPathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project to retrieve.");
+export const projectsGetByIdPathProjectIdSchema = z.string();
 
-export const projectsGetByIdStatus200Schema = projectDetailSchema.describe(
-	"Full representation of a project, including its associated chats.",
-);
+/**
+ * Full representation of a project, including its associated chats.
+ */
+export const projectsGetByIdStatus200Schema = projectDetailSchema;
 
 export const projectsGetByIdStatus401Schema = unauthorizedErrorSchema;
 
@@ -4311,13 +4926,12 @@ export const projectsGetByIdPathSchema = z.object({
 /**
  * The unique identifier of the project to update. Provided as a path parameter.
  */
-export const projectsUpdatePathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project to update. Provided as a path parameter.");
+export const projectsUpdatePathProjectIdSchema = z.string();
 
-export const projectsUpdateStatus200Schema = projectDetailSchema.describe(
-	"Full representation of a project, including its associated chats.",
-);
+/**
+ * Full representation of a project, including its associated chats.
+ */
+export const projectsUpdateStatus200Schema = projectDetailSchema;
 
 export const projectsUpdateStatus401Schema = unauthorizedErrorSchema;
 
@@ -4349,28 +4963,22 @@ export const projectsUpdateErrorSchema = z.union([
 ]);
 
 export const projectsUpdateBodySchema = z.strictObject({
-	name: z
-		.string()
-		.optional()
-		.describe("A new name to assign to the project. Helps with identification and organization."),
-	description: z
-		.string()
-		.optional()
-		.describe(
-			"A new description to assign to the project. Helps with identification and organization.",
-		),
-	instructions: z
-		.string()
-		.optional()
-		.describe(
-			"Guidance or goals that provide context for the model when working within the project.",
-		),
-	privacy: z
-		.enum(["private", "team"])
-		.optional()
-		.describe(
-			'The privacy setting for the project. For user accounts, this must be "private". For team/enterprise accounts, this can be either "private" or "team".',
-		),
+	/**
+	 * A new name to assign to the project. Helps with identification and organization.
+	 */
+	name: z.string().optional(),
+	/**
+	 * A new description to assign to the project. Helps with identification and organization.
+	 */
+	description: z.string().optional(),
+	/**
+	 * Guidance or goals that provide context for the model when working within the project.
+	 */
+	instructions: z.string().optional(),
+	/**
+	 * The privacy setting for the project. For user accounts, this must be "private". For team/enterprise accounts, this can be either "private" or "team".
+	 */
+	privacy: z.enum(["private", "team"]).optional(),
 });
 
 export const projectsUpdatePathSchema = z.object({
@@ -4380,11 +4988,7 @@ export const projectsUpdatePathSchema = z.object({
 /**
  * The unique identifier of the project to delete. This must be passed as a path parameter in the URL.
  */
-export const projectsDeletePathProjectIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the project to delete. This must be passed as a path parameter in the URL.",
-	);
+export const projectsDeletePathProjectIdSchema = z.string();
 
 /**
  * If true, deletes all the chats associated with the given project ID. Deleting is permanent. Defaults to false.
@@ -4392,15 +4996,21 @@ export const projectsDeletePathProjectIdSchema = z
 export const projectsDeleteQueryDeleteAllChatsSchema = z
 	.enum(["true", "false"])
 	.optional()
-	.default("false")
-	.describe(
-		"If true, deletes all the chats associated with the given project ID. Deleting is permanent. Defaults to false.",
-	);
+	.default("false");
 
 export const projectsDeleteStatus200Schema = z.strictObject({
-	id: z.string().describe("The unique identifier of the deleted project."),
-	object: z.enum(["project"]).describe("Fixed value identifying this object as a project."),
-	deleted: z.literal(true).describe("Confirmation that the project has been deleted."),
+	/**
+	 * The unique identifier of the deleted project.
+	 */
+	id: z.string(),
+	/**
+	 * Fixed value identifying this object as a project.
+	 */
+	object: z.enum(["project"]),
+	/**
+	 * Confirmation that the project has been deleted.
+	 */
+	deleted: z.literal(true),
 });
 
 export const projectsDeleteStatus401Schema = unauthorizedErrorSchema;
@@ -4443,9 +5053,7 @@ export const projectsDeleteQuerySchema = z.object({
 /**
  * The ID of the project to assign.
  */
-export const projectsAssignPathProjectIdSchema = z
-	.string()
-	.describe("The ID of the project to assign.");
+export const projectsAssignPathProjectIdSchema = z.string();
 
 export const projectsAssignStatus200Schema = z.strictObject({
 	object: z.enum(["project"]),
@@ -4483,7 +5091,10 @@ export const projectsAssignErrorSchema = z.union([
 ]);
 
 export const projectsAssignBodySchema = z.strictObject({
-	chatId: z.string().describe("The ID of the chat to assign the project to."),
+	/**
+	 * The ID of the chat to assign the project to.
+	 */
+	chatId: z.string(),
 });
 
 export const projectsAssignPathSchema = z.object({
@@ -4493,19 +5104,12 @@ export const projectsAssignPathSchema = z.object({
 /**
  * The unique identifier of the project whose environment variables should be retrieved.
  */
-export const projectsFindEnvVarsPathProjectIdSchema = z
-	.string()
-	.describe(
-		"The unique identifier of the project whose environment variables should be retrieved.",
-	);
+export const projectsFindEnvVarsPathProjectIdSchema = z.string();
 
 /**
  * Whether to return decrypted values. Defaults to false (encrypted).
  */
-export const projectsFindEnvVarsQueryDecryptedSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe("Whether to return decrypted values. Defaults to false (encrypted).");
+export const projectsFindEnvVarsQueryDecryptedSchema = z.enum(["true", "false"]).optional();
 
 export const projectsFindEnvVarsStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -4552,17 +5156,12 @@ export const projectsFindEnvVarsQuerySchema = z.object({
 /**
  * The unique identifier of the project where environment variables should be created.
  */
-export const projectsCreateEnvVarsPathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project where environment variables should be created.");
+export const projectsCreateEnvVarsPathProjectIdSchema = z.string();
 
 /**
  * Whether to return decrypted values. Defaults to false (encrypted).
  */
-export const projectsCreateEnvVarsQueryDecryptedSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe("Whether to return decrypted values. Defaults to false (encrypted).");
+export const projectsCreateEnvVarsQueryDecryptedSchema = z.enum(["true", "false"]).optional();
 
 export const projectsCreateEnvVarsStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -4599,20 +5198,25 @@ export const projectsCreateEnvVarsErrorSchema = z.union([
 ]);
 
 export const projectsCreateEnvVarsBodySchema = z.strictObject({
-	environmentVariables: z
-		.array(
-			z.strictObject({
-				key: z.string().min(1).describe("The name of the environment variable."),
-				value: z.string().describe("The value of the environment variable."),
-			}),
-		)
-		.describe("An array of environment variables to create with key and value fields."),
-	upsert: z
-		.boolean()
-		.optional()
-		.describe(
-			"Whether to overwrite existing environment variables with the same keys. Defaults to false.",
-		),
+	/**
+	 * An array of environment variables to create with key and value fields.
+	 */
+	environmentVariables: z.array(
+		z.strictObject({
+			/**
+			 * The name of the environment variable.
+			 */
+			key: z.string().min(1),
+			/**
+			 * The value of the environment variable.
+			 */
+			value: z.string(),
+		}),
+	),
+	/**
+	 * Whether to overwrite existing environment variables with the same keys. Defaults to false.
+	 */
+	upsert: z.boolean().optional(),
 });
 
 export const projectsCreateEnvVarsPathSchema = z.object({
@@ -4626,17 +5230,12 @@ export const projectsCreateEnvVarsQuerySchema = z.object({
 /**
  * The unique identifier of the project whose environment variables should be updated.
  */
-export const projectsUpdateEnvVarsPathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project whose environment variables should be updated.");
+export const projectsUpdateEnvVarsPathProjectIdSchema = z.string();
 
 /**
  * Whether to return decrypted values. Defaults to false (encrypted).
  */
-export const projectsUpdateEnvVarsQueryDecryptedSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe("Whether to return decrypted values. Defaults to false (encrypted).");
+export const projectsUpdateEnvVarsQueryDecryptedSchema = z.enum(["true", "false"]).optional();
 
 export const projectsUpdateEnvVarsStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -4673,14 +5272,21 @@ export const projectsUpdateEnvVarsErrorSchema = z.union([
 ]);
 
 export const projectsUpdateEnvVarsBodySchema = z.strictObject({
-	environmentVariables: z
-		.array(
-			z.strictObject({
-				id: z.string().describe("The unique identifier of the environment variable to update."),
-				value: z.string().describe("The new value of the environment variable."),
-			}),
-		)
-		.describe("An array of environment variables to update with id and value fields."),
+	/**
+	 * An array of environment variables to update with id and value fields.
+	 */
+	environmentVariables: z.array(
+		z.strictObject({
+			/**
+			 * The unique identifier of the environment variable to update.
+			 */
+			id: z.string(),
+			/**
+			 * The new value of the environment variable.
+			 */
+			value: z.string(),
+		}),
+	),
 });
 
 export const projectsUpdateEnvVarsPathSchema = z.object({
@@ -4694,9 +5300,7 @@ export const projectsUpdateEnvVarsQuerySchema = z.object({
 /**
  * The unique identifier of the project whose environment variables should be deleted.
  */
-export const projectsDeleteEnvVarsPathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project whose environment variables should be deleted.");
+export const projectsDeleteEnvVarsPathProjectIdSchema = z.string();
 
 export const projectsDeleteEnvVarsStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -4739,9 +5343,10 @@ export const projectsDeleteEnvVarsErrorSchema = z.union([
 ]);
 
 export const projectsDeleteEnvVarsBodySchema = z.strictObject({
-	environmentVariableIds: z
-		.array(z.string())
-		.describe("An array of environment variable IDs to delete."),
+	/**
+	 * An array of environment variable IDs to delete.
+	 */
+	environmentVariableIds: z.array(z.string()),
 });
 
 export const projectsDeleteEnvVarsPathSchema = z.object({
@@ -4751,30 +5356,24 @@ export const projectsDeleteEnvVarsPathSchema = z.object({
 /**
  * The unique identifier of the project that owns the environment variable.
  */
-export const projectsGetEnvVarPathProjectIdSchema = z
-	.string()
-	.describe("The unique identifier of the project that owns the environment variable.");
+export const projectsGetEnvVarPathProjectIdSchema = z.string();
 
 /**
  * The unique identifier of the environment variable to retrieve.
  */
-export const projectsGetEnvVarPathEnvironmentVariableIdSchema = z
-	.string()
-	.describe("The unique identifier of the environment variable to retrieve.");
+export const projectsGetEnvVarPathEnvironmentVariableIdSchema = z.string();
 
 /**
  * Whether to return decrypted values. Defaults to false (encrypted).
  */
-export const projectsGetEnvVarQueryDecryptedSchema = z
-	.enum(["true", "false"])
-	.optional()
-	.describe("Whether to return decrypted values. Defaults to false (encrypted).");
+export const projectsGetEnvVarQueryDecryptedSchema = z.enum(["true", "false"]).optional();
 
 export const projectsGetEnvVarStatus200Schema = z.strictObject({
 	object: z.enum(["environment_variable"]),
-	data: environmentVariableDetailSchemaSchema.describe(
-		"Detailed information for an environment variable including its value.",
-	),
+	/**
+	 * Detailed information for an environment variable including its value.
+	 */
+	data: environmentVariableDetailSchemaSchema,
 });
 
 export const projectsGetEnvVarStatus401Schema = unauthorizedErrorSchema;
@@ -4818,30 +5417,35 @@ export const projectsGetEnvVarQuerySchema = z.object({
 /**
  * The context or namespace to check rate limits for (e.g., a project slug or feature area).
  */
-export const rateLimitsFindQueryScopeSchema = z
-	.string()
-	.optional()
-	.describe(
-		"The context or namespace to check rate limits for (e.g., a project slug or feature area).",
-	);
+export const rateLimitsFindQueryScopeSchema = z.string().optional();
 
 export const rateLimitsFindStatus200Schema = z.strictObject({
 	remaining: z.number().optional(),
 	reset: z.number().optional(),
 	limit: z.number(),
+	/**
+	 * Daily message limit information for free users.
+	 */
 	dailyLimit: z
 		.strictObject({
-			limit: z.number().describe("The maximum number of daily messages allowed for free users."),
-			remaining: z.number().describe("The number of messages the user has remaining for the day."),
-			reset: z.number().describe("Unix timestamp (in milliseconds) when the daily limit resets."),
-			isWithinGracePeriod: z
-				.boolean()
-				.describe(
-					"Whether the user is within the 48-hour grace period for new users, during which usage tracking is disabled.",
-				),
+			/**
+			 * The maximum number of daily messages allowed for free users.
+			 */
+			limit: z.number(),
+			/**
+			 * The number of messages the user has remaining for the day.
+			 */
+			remaining: z.number(),
+			/**
+			 * Unix timestamp (in milliseconds) when the daily limit resets.
+			 */
+			reset: z.number(),
+			/**
+			 * Whether the user is within the 48-hour grace period for new users, during which usage tracking is disabled.
+			 */
+			isWithinGracePeriod: z.boolean(),
 		})
-		.optional()
-		.describe("Daily message limit information for free users."),
+		.optional(),
 });
 
 export const rateLimitsFindStatus401Schema = unauthorizedErrorSchema;
@@ -4877,9 +5481,10 @@ export const rateLimitsFindQuerySchema = z.object({
 	scope: rateLimitsFindQueryScopeSchema,
 });
 
-export const userGetStatus200Schema = userSummarySchemaSchema.describe(
-	"Details of the authenticated user, including profile and contact information.",
-);
+/**
+ * Details of the authenticated user, including profile and contact information.
+ */
+export const userGetStatus200Schema = userSummarySchemaSchema;
 
 export const userGetStatus401Schema = unauthorizedErrorSchema;
 
@@ -4913,10 +5518,7 @@ export const userGetErrorSchema = z.union([
 /**
  * Filters billing data by a specific scope, such as a project ID or slug.
  */
-export const userGetBillingQueryScopeSchema = z
-	.string()
-	.optional()
-	.describe("Filters billing data by a specific scope, such as a project ID or slug.");
+export const userGetBillingQueryScopeSchema = z.string().optional();
 
 export const userGetBillingStatus200Schema = z.discriminatedUnion("billingType", [
 	z.strictObject({
@@ -5070,20 +5672,17 @@ export const userGetScopesErrorSchema = z.union([
 /**
  * The unique identifier of the chat containing the version to restore.
  */
-export const chatsRestorePathChatIdSchema = z
-	.string()
-	.describe("The unique identifier of the chat containing the version to restore.");
+export const chatsRestorePathChatIdSchema = z.string();
 
 /**
  * The unique identifier of the version to restore.
  */
-export const chatsRestorePathVersionIdSchema = z
-	.string()
-	.describe("The unique identifier of the version to restore.");
+export const chatsRestorePathVersionIdSchema = z.string();
 
-export const chatsRestoreStatus200Schema = versionDetailSchema.describe(
-	"Detailed version data including file contents.",
-);
+/**
+ * Detailed version data including file contents.
+ */
+export const chatsRestoreStatus200Schema = versionDetailSchema;
 
 export const chatsRestoreStatus401Schema = unauthorizedErrorSchema;
 
@@ -5122,63 +5721,37 @@ export const chatsRestorePathSchema = z.object({
 /**
  * Query parameter "startDate"
  */
-export const reportsGetUsageQueryStartDateSchema = z.iso
-	.datetime({ offset: true })
-	.optional()
-	.describe('Query parameter "startDate"');
+export const reportsGetUsageQueryStartDateSchema = z.iso.datetime({ offset: true }).optional();
 
 /**
  * Query parameter "endDate"
  */
-export const reportsGetUsageQueryEndDateSchema = z.iso
-	.datetime({ offset: true })
-	.optional()
-	.describe('Query parameter "endDate"');
+export const reportsGetUsageQueryEndDateSchema = z.iso.datetime({ offset: true }).optional();
 
 /**
  * Query parameter "chatId"
  */
-export const reportsGetUsageQueryChatIdSchema = z
-	.string()
-	.optional()
-	.describe('Query parameter "chatId"');
+export const reportsGetUsageQueryChatIdSchema = z.string().optional();
 
 /**
  * Query parameter "messageId"
  */
-export const reportsGetUsageQueryMessageIdSchema = z
-	.string()
-	.optional()
-	.describe('Query parameter "messageId"');
+export const reportsGetUsageQueryMessageIdSchema = z.string().optional();
 
 /**
  * Query parameter "userId"
  */
-export const reportsGetUsageQueryUserIdSchema = z
-	.string()
-	.optional()
-	.describe('Query parameter "userId"');
+export const reportsGetUsageQueryUserIdSchema = z.string().optional();
 
 /**
  * Bounds the raw billing transactions scanned per ledger group and page. A page can contain more events than this value (large teams are scanned in parallel ledger groups), and a filtered page (chatId, userId, or messageId) can contain fewer or zero events while more data remains. Events are sorted newest-first within a page but not across pages on large teams. Always paginate with `pagination.hasMore` and `pagination.nextCursor` rather than stopping on an empty page.
  */
-export const reportsGetUsageQueryLimitSchema = z
-	.number()
-	.min(1)
-	.max(150)
-	.optional()
-	.default(20)
-	.describe(
-		"Bounds the raw billing transactions scanned per ledger group and page. A page can contain more events than this value (large teams are scanned in parallel ledger groups), and a filtered page (chatId, userId, or messageId) can contain fewer or zero events while more data remains. Events are sorted newest-first within a page but not across pages on large teams. Always paginate with `pagination.hasMore` and `pagination.nextCursor` rather than stopping on an empty page.",
-	);
+export const reportsGetUsageQueryLimitSchema = z.number().min(1).max(150).optional().default(20);
 
 /**
  * Base64 encoded cursor containing pagination data
  */
-export const reportsGetUsageQueryCursorSchema = z
-	.string()
-	.optional()
-	.describe("Base64 encoded cursor containing pagination data");
+export const reportsGetUsageQueryCursorSchema = z.string().optional();
 
 export const reportsGetUsageStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -5201,22 +5774,25 @@ export const reportsGetUsageStatus200Schema = z.strictObject({
 				.optional(),
 			promptCost: z.string().optional(),
 			completionCost: z.string().optional(),
-			costBreakdownStatus: z
-				.enum(["estimated", "unavailable"])
-				.optional()
-				.describe(
-					"Whether the cost components are estimated or unavailable. Unavailable components are omitted; totalCost remains authoritative.",
-				),
+			/**
+			 * Whether the cost components are estimated or unavailable. Unavailable components are omitted; totalCost remains authoritative.
+			 */
+			costBreakdownStatus: z.enum(["estimated", "unavailable"]).optional(),
 			totalCost: z.string(),
 			chatId: z.string().optional(),
 			messageId: z.string().optional(),
-			userId: z.string().optional().describe("Deprecated - use user object instead"),
-			user: userSummarySchemaSchema
-				.optional()
-				.describe("Details of the authenticated user, including profile and contact information."),
-			createdAt: z.iso
-				.datetime({ offset: true })
-				.describe("The ISO timestamp representing when the usage event was created."),
+			/**
+			 * Deprecated - use user object instead
+			 */
+			userId: z.string().optional(),
+			/**
+			 * Details of the authenticated user, including profile and contact information.
+			 */
+			user: userSummarySchemaSchema.optional(),
+			/**
+			 * The ISO timestamp representing when the usage event was created.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
 		}),
 	),
 	pagination: z.strictObject({
@@ -5225,11 +5801,10 @@ export const reportsGetUsageStatus200Schema = z.strictObject({
 		nextUrl: z.string().optional(),
 	}),
 	meta: z.strictObject({
-		totalCount: z
-			.number()
-			.describe(
-				"Number of events in THIS page only, counted after events are rolled up per message. Not a total across the query, and not a page size — do not use it to track progress or to decide whether to stop paginating. Use `pagination.hasMore` for that.",
-			),
+		/**
+		 * Number of events in THIS page only, counted after events are rolled up per message. Not a total across the query, and not a page size — do not use it to track progress or to decide whether to stop paginating. Use `pagination.hasMore` for that.
+		 */
+		totalCount: z.number(),
 	}),
 });
 
@@ -5275,37 +5850,22 @@ export const reportsGetUsageQuerySchema = z.object({
 /**
  * Inclusive start datetime filter.
  */
-export const reportsGetAIUsageQueryStartSchema = z.iso
-	.datetime({ offset: true })
-	.optional()
-	.describe("Inclusive start datetime filter.");
+export const reportsGetAIUsageQueryStartSchema = z.iso.datetime({ offset: true }).optional();
 
 /**
  * Exclusive end datetime filter.
  */
-export const reportsGetAIUsageQueryEndSchema = z.iso
-	.datetime({ offset: true })
-	.optional()
-	.describe("Exclusive end datetime filter.");
+export const reportsGetAIUsageQueryEndSchema = z.iso.datetime({ offset: true }).optional();
 
 /**
  * Opaque cursor returned by a previous request for forward pagination.
  */
-export const reportsGetAIUsageQueryCursorSchema = z
-	.string()
-	.optional()
-	.describe("Opaque cursor returned by a previous request for forward pagination.");
+export const reportsGetAIUsageQueryCursorSchema = z.string().optional();
 
 /**
  * Maximum number of rows to return.
  */
-export const reportsGetAIUsageQueryLimitSchema = z
-	.int()
-	.min(1)
-	.max(5000)
-	.optional()
-	.default(1000)
-	.describe("Maximum number of rows to return.");
+export const reportsGetAIUsageQueryLimitSchema = z.int().min(1).max(5000).optional().default(1000);
 
 export const reportsGetAIUsageStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -5378,18 +5938,12 @@ export const reportsGetAIUsageQuerySchema = z.object({
  */
 export const reportsGetUserActivityQueryStartDateSchema = z.iso
 	.datetime({ offset: true })
-	.optional()
-	.describe("Inclusive ISO timestamp lower bound for activity.");
+	.optional();
 
 /**
  * Exclusive ISO timestamp upper bound for activity. Pass the end of the last day (e.g. 23:59:59.999) to include it.
  */
-export const reportsGetUserActivityQueryEndDateSchema = z.iso
-	.datetime({ offset: true })
-	.optional()
-	.describe(
-		"Exclusive ISO timestamp upper bound for activity. Pass the end of the last day (e.g. 23:59:59.999) to include it.",
-	);
+export const reportsGetUserActivityQueryEndDateSchema = z.iso.datetime({ offset: true }).optional();
 
 export const reportsGetUserActivityStatus200Schema = z.strictObject({
 	object: z.enum(["list"]),
@@ -5398,31 +5952,59 @@ export const reportsGetUserActivityStatus200Schema = z.strictObject({
 			id: z.string(),
 			object: z.enum(["user_activity"]),
 			user: z.strictObject({
-				id: z.string().describe("A unique identifier for the user."),
-				object: z.enum(["user"]).describe("Fixed value identifying this object as a user."),
-				name: z.string().optional().describe("Optional full name of the user."),
-				email: z.string().describe("The user's email address."),
-				avatar: z.string().describe("URL to the user's avatar image."),
-				createdAt: z.iso
-					.datetime({ offset: true })
-					.describe("The ISO timestamp representing when the user was created."),
-				updatedAt: z.iso
-					.datetime({ offset: true })
-					.optional()
-					.describe("The ISO timestamp of the last update to the user."),
-				teamV0Role: z
-					.union([z.enum(["V0Builder", "V0Chatter", "V0Viewer"]), z.null().nullable()])
-					.describe("The user's v0 role"),
+				/**
+				 * A unique identifier for the user.
+				 */
+				id: z.string(),
+				/**
+				 * Fixed value identifying this object as a user.
+				 */
+				object: z.enum(["user"]),
+				/**
+				 * Optional full name of the user.
+				 */
+				name: z.string().optional(),
+				/**
+				 * The user's email address.
+				 */
+				email: z.string(),
+				/**
+				 * URL to the user's avatar image.
+				 */
+				avatar: z.string(),
+				/**
+				 * The ISO timestamp representing when the user was created.
+				 */
+				createdAt: z.iso.datetime({ offset: true }),
+				/**
+				 * The ISO timestamp of the last update to the user.
+				 */
+				updatedAt: z.iso.datetime({ offset: true }).optional(),
+				/**
+				 * The user's v0 role
+				 */
+				teamV0Role: z.union([z.enum(["V0Builder", "V0Chatter", "V0Viewer"]), z.null().nullable()]),
 			}),
-			chatCount: z.number().describe("Total number of chats created by the user"),
-			messageCount: z.number().describe("Total number of messages sent by the user"),
-			activeDays: z.number().describe("Number of distinct days the user was active"),
-			firstActivity: z
-				.union([z.iso.datetime({ offset: true }), z.null().nullable()])
-				.describe("Timestamp of the user's first activity"),
-			lastActivity: z
-				.union([z.iso.datetime({ offset: true }), z.null().nullable()])
-				.describe("Timestamp of the user's last activity"),
+			/**
+			 * Total number of chats created by the user
+			 */
+			chatCount: z.number(),
+			/**
+			 * Total number of messages sent by the user
+			 */
+			messageCount: z.number(),
+			/**
+			 * Number of distinct days the user was active
+			 */
+			activeDays: z.number(),
+			/**
+			 * Timestamp of the user's first activity
+			 */
+			firstActivity: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]),
+			/**
+			 * Timestamp of the user's last activity
+			 */
+			lastActivity: z.union([z.iso.datetime({ offset: true }), z.null().nullable()]),
 		}),
 	),
 	meta: z.strictObject({
@@ -5471,38 +6053,58 @@ export const reportsGetUserActivityQuerySchema = z.object({
 /**
  * List of MCP servers for the authenticated user.
  */
-export const mcpServersFindStatus200Schema = z
-	.strictObject({
-		object: z.enum(["list"]),
-		data: z.array(
-			z.strictObject({
-				object: z.enum(["mcp_server"]).describe("The object type."),
-				id: z.string().describe("The unique identifier for the MCP server."),
-				name: z.string().describe("The display name of the MCP server."),
-				url: z.url().describe("The URL of the MCP server."),
-				description: z.string().optional().describe("An optional description of the MCP server."),
-				enabled: z.boolean().describe("Whether the MCP server is enabled for use in chats."),
-				auth: z
-					.strictObject({
-						type: z
-							.enum(["bearer", "custom-headers", "none", "oauth"])
-							.describe("The type of authentication configured."),
-					})
-					.describe(
-						"Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.",
-					),
-				scope: z.enum(["team", "user"]).describe("The scope of the MCP server (user or team)."),
-				createdAt: z.iso
-					.datetime({ offset: true })
-					.describe("The ISO timestamp when the MCP server was created."),
-				updatedAt: z.iso
-					.datetime({ offset: true })
-					.optional()
-					.describe("The ISO timestamp when the MCP server was last updated."),
+export const mcpServersFindStatus200Schema = z.strictObject({
+	object: z.enum(["list"]),
+	data: z.array(
+		z.strictObject({
+			/**
+			 * The object type.
+			 */
+			object: z.enum(["mcp_server"]),
+			/**
+			 * The unique identifier for the MCP server.
+			 */
+			id: z.string(),
+			/**
+			 * The display name of the MCP server.
+			 */
+			name: z.string(),
+			/**
+			 * The URL of the MCP server.
+			 */
+			url: z.url(),
+			/**
+			 * An optional description of the MCP server.
+			 */
+			description: z.string().optional(),
+			/**
+			 * Whether the MCP server is enabled for use in chats.
+			 */
+			enabled: z.boolean(),
+			/**
+			 * Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
+			 */
+			auth: z.strictObject({
+				/**
+				 * The type of authentication configured.
+				 */
+				type: z.enum(["bearer", "custom-headers", "none", "oauth"]),
 			}),
-		),
-	})
-	.describe("List of MCP servers for the authenticated user.");
+			/**
+			 * The scope of the MCP server (user or team).
+			 */
+			scope: z.enum(["team", "user"]),
+			/**
+			 * The ISO timestamp when the MCP server was created.
+			 */
+			createdAt: z.iso.datetime({ offset: true }),
+			/**
+			 * The ISO timestamp when the MCP server was last updated.
+			 */
+			updatedAt: z.iso.datetime({ offset: true }).optional(),
+		}),
+	),
+});
 
 export const mcpServersFindStatus401Schema = unauthorizedErrorSchema;
 
@@ -5536,33 +6138,53 @@ export const mcpServersFindErrorSchema = z.union([
 /**
  * Summary information about an MCP server.
  */
-export const mcpServersCreateStatus200Schema = z
-	.strictObject({
-		object: z.enum(["mcp_server"]).describe("The object type."),
-		id: z.string().describe("The unique identifier for the MCP server."),
-		name: z.string().describe("The display name of the MCP server."),
-		url: z.url().describe("The URL of the MCP server."),
-		description: z.string().optional().describe("An optional description of the MCP server."),
-		enabled: z.boolean().describe("Whether the MCP server is enabled for use in chats."),
-		auth: z
-			.strictObject({
-				type: z
-					.enum(["bearer", "custom-headers", "none", "oauth"])
-					.describe("The type of authentication configured."),
-			})
-			.describe(
-				"Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.",
-			),
-		scope: z.enum(["team", "user"]).describe("The scope of the MCP server (user or team)."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp when the MCP server was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp when the MCP server was last updated."),
-	})
-	.describe("Summary information about an MCP server.");
+export const mcpServersCreateStatus200Schema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["mcp_server"]),
+	/**
+	 * The unique identifier for the MCP server.
+	 */
+	id: z.string(),
+	/**
+	 * The display name of the MCP server.
+	 */
+	name: z.string(),
+	/**
+	 * The URL of the MCP server.
+	 */
+	url: z.url(),
+	/**
+	 * An optional description of the MCP server.
+	 */
+	description: z.string().optional(),
+	/**
+	 * Whether the MCP server is enabled for use in chats.
+	 */
+	enabled: z.boolean(),
+	/**
+	 * Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
+	 */
+	auth: z.strictObject({
+		/**
+		 * The type of authentication configured.
+		 */
+		type: z.enum(["bearer", "custom-headers", "none", "oauth"]),
+	}),
+	/**
+	 * The scope of the MCP server (user or team).
+	 */
+	scope: z.enum(["team", "user"]),
+	/**
+	 * The ISO timestamp when the MCP server was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp when the MCP server was last updated.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+});
 
 export const mcpServersCreateStatus401Schema = unauthorizedErrorSchema;
 
@@ -5594,125 +6216,168 @@ export const mcpServersCreateErrorSchema = z.union([
 ]);
 
 export const mcpServersCreateBodySchema = z.strictObject({
-	name: z.string().min(1).max(100).describe("The display name of the MCP server."),
-	url: z.url().max(500).describe("The URL of the MCP server. Must be HTTPS in production."),
-	description: z
-		.string()
-		.max(500)
-		.optional()
-		.describe("An optional description of the MCP server."),
-	enabled: z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe("Whether the MCP server is enabled. Defaults to true."),
+	/**
+	 * The display name of the MCP server.
+	 */
+	name: z.string().min(1).max(100),
+	/**
+	 * The URL of the MCP server. Must be HTTPS in production.
+	 */
+	url: z.url().max(500),
+	/**
+	 * An optional description of the MCP server.
+	 */
+	description: z.string().max(500).optional(),
+	/**
+	 * Whether the MCP server is enabled. Defaults to true.
+	 */
+	enabled: z.boolean().optional().default(true),
+	/**
+	 * Authentication configuration. Defaults to no authentication.
+	 */
 	auth: z
 		.discriminatedUnion("type", [
 			z.strictObject({
-				type: z.enum(["none"]).describe("No authentication required."),
+				/**
+				 * No authentication required.
+				 */
+				type: z.enum(["none"]),
 			}),
 			z.strictObject({
-				type: z.enum(["bearer"]).describe("Bearer token authentication."),
-				token: z.string().min(1).max(1000).describe("The bearer token for authentication."),
+				/**
+				 * Bearer token authentication.
+				 */
+				type: z.enum(["bearer"]),
+				/**
+				 * The bearer token for authentication.
+				 */
+				token: z.string().min(1).max(1000),
 			}),
 			z.strictObject({
-				type: z.enum(["custom-headers"]).describe("Custom headers authentication."),
-				headers: z
-					.record(z.string().max(100), z.string().max(500))
-					.describe("Key-value pairs of custom headers to include in requests."),
+				/**
+				 * Custom headers authentication.
+				 */
+				type: z.enum(["custom-headers"]),
+				/**
+				 * Key-value pairs of custom headers to include in requests.
+				 */
+				headers: z.record(z.string().max(100), z.string().max(500)),
 			}),
 			z.strictObject({
-				type: z.enum(["oauth"]).describe("OAuth 2.1 authentication."),
-				config: z
-					.strictObject({
-						authorizationUrl: z.url().describe("The OAuth authorization endpoint URL."),
-						tokenUrl: z.url().describe("The OAuth token endpoint URL."),
-						registrationUrl: z
-							.url()
-							.optional()
-							.describe("The optional dynamic client registration endpoint URL."),
-						clientId: z.string().min(1).describe("The OAuth client ID."),
-						clientSecret: z
-							.string()
-							.optional()
-							.describe(
-								"The optional OAuth client secret. This value is stored securely and is never returned by the API.",
-							),
-						scopes: z
-							.array(z.string())
-							.optional()
-							.default([])
-							.describe("OAuth scopes to request during authorization."),
-						usePKCE: z
-							.boolean()
-							.optional()
-							.default(true)
-							.describe("Whether to use PKCE for the authorization code flow."),
-						issuer: z
-							.string()
-							.optional()
-							.describe("The optional issuer identifier for mix-up protection."),
-						resource: z
-							.string()
-							.optional()
-							.describe(
-								"The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.",
-							),
-						clientIdMetadataDocumentSupported: z
-							.boolean()
-							.optional()
-							.describe("Whether the authorization server supports Client ID Metadata Documents."),
-					})
-					.describe("OAuth configuration for the MCP server."),
+				/**
+				 * OAuth 2.1 authentication.
+				 */
+				type: z.enum(["oauth"]),
+				/**
+				 * OAuth configuration for the MCP server.
+				 */
+				config: z.strictObject({
+					/**
+					 * The OAuth authorization endpoint URL.
+					 */
+					authorizationUrl: z.url(),
+					/**
+					 * The OAuth token endpoint URL.
+					 */
+					tokenUrl: z.url(),
+					/**
+					 * The optional dynamic client registration endpoint URL.
+					 */
+					registrationUrl: z.url().optional(),
+					/**
+					 * The OAuth client ID.
+					 */
+					clientId: z.string().min(1),
+					/**
+					 * The optional OAuth client secret. This value is stored securely and is never returned by the API.
+					 */
+					clientSecret: z.string().optional(),
+					/**
+					 * OAuth scopes to request during authorization.
+					 */
+					scopes: z.array(z.string()).optional().default([]),
+					/**
+					 * Whether to use PKCE for the authorization code flow.
+					 */
+					usePKCE: z.boolean().optional().default(true),
+					/**
+					 * The optional issuer identifier for mix-up protection.
+					 */
+					issuer: z.string().optional(),
+					/**
+					 * The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.
+					 */
+					resource: z.string().optional(),
+					/**
+					 * Whether the authorization server supports Client ID Metadata Documents.
+					 */
+					clientIdMetadataDocumentSupported: z.boolean().optional(),
+				}),
 			}),
 		])
 		.optional()
-		.default({ type: "none" })
-		.describe("Authentication configuration. Defaults to no authentication."),
-	scope: z
-		.enum(["team", "user"])
-		.optional()
-		.default("user")
-		.describe("The scope of the MCP server. Defaults to user."),
+		.default({ type: "none" }),
+	/**
+	 * The scope of the MCP server. Defaults to user.
+	 */
+	scope: z.enum(["team", "user"]).optional().default("user"),
 });
 
 /**
  * The ID of the MCP server to retrieve.
  */
-export const mcpServersGetByIdPathMcpServerIdSchema = z
-	.string()
-	.describe("The ID of the MCP server to retrieve.");
+export const mcpServersGetByIdPathMcpServerIdSchema = z.string();
 
 /**
  * Summary information about an MCP server.
  */
-export const mcpServersGetByIdStatus200Schema = z
-	.strictObject({
-		object: z.enum(["mcp_server"]).describe("The object type."),
-		id: z.string().describe("The unique identifier for the MCP server."),
-		name: z.string().describe("The display name of the MCP server."),
-		url: z.url().describe("The URL of the MCP server."),
-		description: z.string().optional().describe("An optional description of the MCP server."),
-		enabled: z.boolean().describe("Whether the MCP server is enabled for use in chats."),
-		auth: z
-			.strictObject({
-				type: z
-					.enum(["bearer", "custom-headers", "none", "oauth"])
-					.describe("The type of authentication configured."),
-			})
-			.describe(
-				"Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.",
-			),
-		scope: z.enum(["team", "user"]).describe("The scope of the MCP server (user or team)."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp when the MCP server was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp when the MCP server was last updated."),
-	})
-	.describe("Summary information about an MCP server.");
+export const mcpServersGetByIdStatus200Schema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["mcp_server"]),
+	/**
+	 * The unique identifier for the MCP server.
+	 */
+	id: z.string(),
+	/**
+	 * The display name of the MCP server.
+	 */
+	name: z.string(),
+	/**
+	 * The URL of the MCP server.
+	 */
+	url: z.url(),
+	/**
+	 * An optional description of the MCP server.
+	 */
+	description: z.string().optional(),
+	/**
+	 * Whether the MCP server is enabled for use in chats.
+	 */
+	enabled: z.boolean(),
+	/**
+	 * Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
+	 */
+	auth: z.strictObject({
+		/**
+		 * The type of authentication configured.
+		 */
+		type: z.enum(["bearer", "custom-headers", "none", "oauth"]),
+	}),
+	/**
+	 * The scope of the MCP server (user or team).
+	 */
+	scope: z.enum(["team", "user"]),
+	/**
+	 * The ISO timestamp when the MCP server was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp when the MCP server was last updated.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+});
 
 export const mcpServersGetByIdStatus401Schema = unauthorizedErrorSchema;
 
@@ -5750,40 +6415,58 @@ export const mcpServersGetByIdPathSchema = z.object({
 /**
  * The ID of the MCP server to update.
  */
-export const mcpServersUpdatePathMcpServerIdSchema = z
-	.string()
-	.describe("The ID of the MCP server to update.");
+export const mcpServersUpdatePathMcpServerIdSchema = z.string();
 
 /**
  * Summary information about an MCP server.
  */
-export const mcpServersUpdateStatus200Schema = z
-	.strictObject({
-		object: z.enum(["mcp_server"]).describe("The object type."),
-		id: z.string().describe("The unique identifier for the MCP server."),
-		name: z.string().describe("The display name of the MCP server."),
-		url: z.url().describe("The URL of the MCP server."),
-		description: z.string().optional().describe("An optional description of the MCP server."),
-		enabled: z.boolean().describe("Whether the MCP server is enabled for use in chats."),
-		auth: z
-			.strictObject({
-				type: z
-					.enum(["bearer", "custom-headers", "none", "oauth"])
-					.describe("The type of authentication configured."),
-			})
-			.describe(
-				"Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.",
-			),
-		scope: z.enum(["team", "user"]).describe("The scope of the MCP server (user or team)."),
-		createdAt: z.iso
-			.datetime({ offset: true })
-			.describe("The ISO timestamp when the MCP server was created."),
-		updatedAt: z.iso
-			.datetime({ offset: true })
-			.optional()
-			.describe("The ISO timestamp when the MCP server was last updated."),
-	})
-	.describe("Summary information about an MCP server.");
+export const mcpServersUpdateStatus200Schema = z.strictObject({
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["mcp_server"]),
+	/**
+	 * The unique identifier for the MCP server.
+	 */
+	id: z.string(),
+	/**
+	 * The display name of the MCP server.
+	 */
+	name: z.string(),
+	/**
+	 * The URL of the MCP server.
+	 */
+	url: z.url(),
+	/**
+	 * An optional description of the MCP server.
+	 */
+	description: z.string().optional(),
+	/**
+	 * Whether the MCP server is enabled for use in chats.
+	 */
+	enabled: z.boolean(),
+	/**
+	 * Authentication type for the MCP server. Sensitive values like tokens and headers are not returned.
+	 */
+	auth: z.strictObject({
+		/**
+		 * The type of authentication configured.
+		 */
+		type: z.enum(["bearer", "custom-headers", "none", "oauth"]),
+	}),
+	/**
+	 * The scope of the MCP server (user or team).
+	 */
+	scope: z.enum(["team", "user"]),
+	/**
+	 * The ISO timestamp when the MCP server was created.
+	 */
+	createdAt: z.iso.datetime({ offset: true }),
+	/**
+	 * The ISO timestamp when the MCP server was last updated.
+	 */
+	updatedAt: z.iso.datetime({ offset: true }).optional(),
+});
 
 export const mcpServersUpdateStatus401Schema = unauthorizedErrorSchema;
 
@@ -5815,77 +6498,110 @@ export const mcpServersUpdateErrorSchema = z.union([
 ]);
 
 export const mcpServersUpdateBodySchema = z.strictObject({
-	name: z.string().min(1).max(100).optional().describe("The display name of the MCP server."),
-	url: z.url().max(500).optional().describe("The URL of the MCP server."),
-	description: z
-		.string()
-		.max(500)
-		.optional()
-		.describe("An optional description of the MCP server."),
-	enabled: z.boolean().optional().describe("Whether the MCP server is enabled."),
+	/**
+	 * The display name of the MCP server.
+	 */
+	name: z.string().min(1).max(100).optional(),
+	/**
+	 * The URL of the MCP server.
+	 */
+	url: z.url().max(500).optional(),
+	/**
+	 * An optional description of the MCP server.
+	 */
+	description: z.string().max(500).optional(),
+	/**
+	 * Whether the MCP server is enabled.
+	 */
+	enabled: z.boolean().optional(),
+	/**
+	 * Authentication configuration.
+	 */
 	auth: z
 		.discriminatedUnion("type", [
 			z.strictObject({
-				type: z.enum(["none"]).describe("No authentication required."),
+				/**
+				 * No authentication required.
+				 */
+				type: z.enum(["none"]),
 			}),
 			z.strictObject({
-				type: z.enum(["bearer"]).describe("Bearer token authentication."),
-				token: z.string().min(1).max(1000).describe("The bearer token for authentication."),
+				/**
+				 * Bearer token authentication.
+				 */
+				type: z.enum(["bearer"]),
+				/**
+				 * The bearer token for authentication.
+				 */
+				token: z.string().min(1).max(1000),
 			}),
 			z.strictObject({
-				type: z.enum(["custom-headers"]).describe("Custom headers authentication."),
-				headers: z
-					.record(z.string().max(100), z.string().max(500))
-					.describe("Key-value pairs of custom headers to include in requests."),
+				/**
+				 * Custom headers authentication.
+				 */
+				type: z.enum(["custom-headers"]),
+				/**
+				 * Key-value pairs of custom headers to include in requests.
+				 */
+				headers: z.record(z.string().max(100), z.string().max(500)),
 			}),
 			z.strictObject({
-				type: z.enum(["oauth"]).describe("OAuth 2.1 authentication."),
-				config: z
-					.strictObject({
-						authorizationUrl: z.url().describe("The OAuth authorization endpoint URL."),
-						tokenUrl: z.url().describe("The OAuth token endpoint URL."),
-						registrationUrl: z
-							.url()
-							.optional()
-							.describe("The optional dynamic client registration endpoint URL."),
-						clientId: z.string().min(1).describe("The OAuth client ID."),
-						clientSecret: z
-							.string()
-							.optional()
-							.describe(
-								"The optional OAuth client secret. This value is stored securely and is never returned by the API.",
-							),
-						scopes: z
-							.array(z.string())
-							.optional()
-							.default([])
-							.describe("OAuth scopes to request during authorization."),
-						usePKCE: z
-							.boolean()
-							.optional()
-							.default(true)
-							.describe("Whether to use PKCE for the authorization code flow."),
-						issuer: z
-							.string()
-							.optional()
-							.describe("The optional issuer identifier for mix-up protection."),
-						resource: z
-							.string()
-							.optional()
-							.describe(
-								"The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.",
-							),
-						clientIdMetadataDocumentSupported: z
-							.boolean()
-							.optional()
-							.describe("Whether the authorization server supports Client ID Metadata Documents."),
-					})
-					.describe("OAuth configuration for the MCP server."),
+				/**
+				 * OAuth 2.1 authentication.
+				 */
+				type: z.enum(["oauth"]),
+				/**
+				 * OAuth configuration for the MCP server.
+				 */
+				config: z.strictObject({
+					/**
+					 * The OAuth authorization endpoint URL.
+					 */
+					authorizationUrl: z.url(),
+					/**
+					 * The OAuth token endpoint URL.
+					 */
+					tokenUrl: z.url(),
+					/**
+					 * The optional dynamic client registration endpoint URL.
+					 */
+					registrationUrl: z.url().optional(),
+					/**
+					 * The OAuth client ID.
+					 */
+					clientId: z.string().min(1),
+					/**
+					 * The optional OAuth client secret. This value is stored securely and is never returned by the API.
+					 */
+					clientSecret: z.string().optional(),
+					/**
+					 * OAuth scopes to request during authorization.
+					 */
+					scopes: z.array(z.string()).optional().default([]),
+					/**
+					 * Whether to use PKCE for the authorization code flow.
+					 */
+					usePKCE: z.boolean().optional().default(true),
+					/**
+					 * The optional issuer identifier for mix-up protection.
+					 */
+					issuer: z.string().optional(),
+					/**
+					 * The optional RFC 8707 resource indicator. For MCP servers, this is usually the MCP server URL.
+					 */
+					resource: z.string().optional(),
+					/**
+					 * Whether the authorization server supports Client ID Metadata Documents.
+					 */
+					clientIdMetadataDocumentSupported: z.boolean().optional(),
+				}),
 			}),
 		])
-		.optional()
-		.describe("Authentication configuration."),
-	scope: z.enum(["team", "user"]).optional().describe("The scope of the MCP server."),
+		.optional(),
+	/**
+	 * The scope of the MCP server.
+	 */
+	scope: z.enum(["team", "user"]).optional(),
 });
 
 export const mcpServersUpdatePathSchema = z.object({
@@ -5895,14 +6611,18 @@ export const mcpServersUpdatePathSchema = z.object({
 /**
  * The ID of the MCP server to delete.
  */
-export const mcpServersDeletePathMcpServerIdSchema = z
-	.string()
-	.describe("The ID of the MCP server to delete.");
+export const mcpServersDeletePathMcpServerIdSchema = z.string();
 
 export const mcpServersDeleteStatus200Schema = z.strictObject({
 	object: z.enum(["mcp_server"]),
-	id: z.string().describe("The ID of the deleted MCP server."),
-	deleted: z.literal(true).describe("Indicates the server was deleted."),
+	/**
+	 * The ID of the deleted MCP server.
+	 */
+	id: z.string(),
+	/**
+	 * Indicates the server was deleted.
+	 */
+	deleted: z.literal(true),
 });
 
 export const mcpServersDeleteStatus401Schema = unauthorizedErrorSchema;
@@ -5941,18 +6661,29 @@ export const mcpServersDeletePathSchema = z.object({
 /**
  * The ID of the OAuth MCP server to authorize.
  */
-export const mcpServersCreateOAuthAuthorizationUrlPathMcpServerIdSchema = z
-	.string()
-	.describe("The ID of the OAuth MCP server to authorize.");
+export const mcpServersCreateOAuthAuthorizationUrlPathMcpServerIdSchema = z.string();
 
 export const mcpServersCreateOAuthAuthorizationUrlStatus200Schema = z.strictObject({
-	object: z.enum(["mcp_server_oauth_authorization"]).describe("The object type."),
-	mcpServerId: z.string().describe("The MCP server being authorized."),
-	url: z.url().describe("The provider authorization URL to redirect the user to."),
-	state: z.string().describe("The OAuth state value. This expires after 5 minutes."),
-	expiresAt: z.iso
-		.datetime({ offset: true })
-		.describe("The ISO timestamp when the authorization URL expires."),
+	/**
+	 * The object type.
+	 */
+	object: z.enum(["mcp_server_oauth_authorization"]),
+	/**
+	 * The MCP server being authorized.
+	 */
+	mcpServerId: z.string(),
+	/**
+	 * The provider authorization URL to redirect the user to.
+	 */
+	url: z.url(),
+	/**
+	 * The OAuth state value. This expires after 5 minutes.
+	 */
+	state: z.string(),
+	/**
+	 * The ISO timestamp when the authorization URL expires.
+	 */
+	expiresAt: z.iso.datetime({ offset: true }),
 });
 
 export const mcpServersCreateOAuthAuthorizationUrlStatus401Schema = unauthorizedErrorSchema;
@@ -5986,11 +6717,10 @@ export const mcpServersCreateOAuthAuthorizationUrlErrorSchema = z.union([
 ]);
 
 export const mcpServersCreateOAuthAuthorizationUrlBodySchema = z.strictObject({
-	returnUrl: z
-		.url()
-		.describe(
-			"An absolute URL in your application where v0 redirects after OAuth completes. HTTPS is required in production.",
-		),
+	/**
+	 * An absolute URL in your application where v0 redirects after OAuth completes. HTTPS is required in production.
+	 */
+	returnUrl: z.url(),
 });
 
 export const mcpServersCreateOAuthAuthorizationUrlPathSchema = z.object({
