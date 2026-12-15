@@ -134,17 +134,14 @@ export type AuthorizationDetailsJSONRepresentation = {
 export type AccessToken = {
 	jti?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	exp?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	nbf?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	iat?: number | undefined;
@@ -159,7 +156,6 @@ export type AccessToken = {
 		| undefined;
 	nonce?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	auth_time?: number | undefined;
@@ -184,7 +180,6 @@ export type AccessToken = {
 	phone_number?: string | undefined;
 	phone_number_verified?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	updated_at?: number | undefined;
@@ -215,7 +210,6 @@ export type AuthDetailsRepresentation = {
 export type AdminEventRepresentation = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	time?: number | undefined;
@@ -331,7 +325,6 @@ export type ApplicationRepresentation = {
 	redirectUris?: string[] | undefined;
 	webOrigins?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
@@ -361,7 +354,6 @@ export type ApplicationRepresentation = {
 		| undefined;
 	fullScopeAllowed?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
@@ -409,7 +401,6 @@ export type AuthenticationExecutionExportRepresentation = {
 	authenticatorFlow?: boolean | undefined;
 	requirement?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
@@ -434,17 +425,14 @@ export type AuthenticationExecutionInfoRepresentation = {
 	authenticationConfig?: string | undefined;
 	flowId?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	level?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	index?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
@@ -456,7 +444,6 @@ export type AuthenticationExecutionRepresentation = {
 	authenticatorFlow?: boolean | undefined;
 	requirement?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
@@ -525,12 +512,10 @@ export type CertificateRepresentation = {
 
 export type ClientInitialAccessCreatePresentation = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	expiration?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	count?: number | undefined;
@@ -541,22 +526,18 @@ export type ClientInitialAccessPresentation = {
 	id?: string | undefined;
 	token?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	timestamp?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	expiration?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	count?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	remainingCount?: number | undefined;
@@ -672,7 +653,6 @@ export type ClientRepresentation = {
 	redirectUris?: string[] | undefined;
 	webOrigins?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
@@ -702,7 +682,6 @@ export type ClientRepresentation = {
 		| undefined;
 	fullScopeAllowed?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
@@ -842,14 +821,12 @@ export type CredentialRepresentation = {
 	type?: string | undefined;
 	userLabel?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	createdDate?: number | undefined;
 	secretData?: string | undefined;
 	credentialData?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
@@ -868,13 +845,11 @@ export type CredentialRepresentation = {
 	 */
 	salt?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @deprecated
 	 */
 	hashIterations?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @deprecated
 	 */
@@ -884,13 +859,11 @@ export type CredentialRepresentation = {
 	 */
 	algorithm?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @deprecated
 	 */
 	digits?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @deprecated
 	 */
@@ -936,7 +909,6 @@ export type EvaluationResultRepresentation = {
 export type EventRepresentation = {
 	id?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	time?: number | undefined;
@@ -972,7 +944,6 @@ export type GroupRepresentation = {
 	path?: string | undefined;
 	parentId?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	subGroupCount?: number | undefined;
@@ -998,17 +969,14 @@ export type GroupRepresentation = {
 export type IDToken = {
 	jti?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	exp?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	nbf?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	iat?: number | undefined;
@@ -1023,7 +991,6 @@ export type IDToken = {
 		| undefined;
 	nonce?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	auth_time?: number | undefined;
@@ -1048,7 +1015,6 @@ export type IDToken = {
 	phone_number?: string | undefined;
 	phone_number_verified?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	updated_at?: number | undefined;
@@ -1123,12 +1089,10 @@ export type IssuedVerifiableCredentialRepresentation = {
 	userId?: string | undefined;
 	credentialType?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	issuedAt?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	expiresAt?: number | undefined;
@@ -1149,7 +1113,6 @@ export type KeyUseKey = (typeof keyUse)[keyof typeof keyUse];
 export type KeyMetadataRepresentation = {
 	providerId?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	providerPriority?: number | undefined;
@@ -1161,7 +1124,6 @@ export type KeyMetadataRepresentation = {
 	certificate?: string | undefined;
 	use?: KeyUseKey | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	validTo?: number | undefined;
@@ -1175,12 +1137,10 @@ export type KeyStoreConfig = {
 	realmAlias?: string | undefined;
 	format?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	keySize?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	validity?: number | undefined;
@@ -1256,12 +1216,10 @@ export type UserConsentRepresentation = {
 	clientId?: string | undefined;
 	grantedClientScopes?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	createdDate?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	lastUpdatedDate?: number | undefined;
@@ -1276,12 +1234,10 @@ export type UserVerifiableCredentialRepresentation = {
 	credentialConfigurationId?: string | undefined;
 	revision?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	createdDate?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	updatedDate?: number | undefined;
@@ -1322,7 +1278,6 @@ export type MemberRepresentation = {
 	self?: string | undefined;
 	origin?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	createdTimestamp?: number | undefined;
@@ -1341,7 +1296,6 @@ export type MemberRepresentation = {
 		| undefined;
 	clientConsents?: UserConsentRepresentation[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
@@ -1392,7 +1346,6 @@ export type OAuthClientRepresentation = {
 	redirectUris?: string[] | undefined;
 	webOrigins?: string[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
@@ -1422,7 +1375,6 @@ export type OAuthClientRepresentation = {
 		| undefined;
 	fullScopeAllowed?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	nodeReRegistrationTimeout?: number | undefined;
@@ -1485,12 +1437,10 @@ export type OrganizationInvitationRepresentation = {
 	firstName?: string | undefined;
 	lastName?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	sentDate?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	expiresAt?: number | undefined;
@@ -1565,7 +1515,6 @@ export type PublishedRealmRepresentation = {
 	"token-service"?: string | undefined;
 	"account-service"?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	"tokens-not-before"?: number | undefined;
@@ -1574,7 +1523,6 @@ export type PublishedRealmRepresentation = {
 export type RealmEventsConfigRepresentation = {
 	eventsEnabled?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	eventsExpiration?: number | undefined;
@@ -1618,7 +1566,6 @@ export type UserRepresentation = {
 	self?: string | undefined;
 	origin?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	createdTimestamp?: number | undefined;
@@ -1637,7 +1584,6 @@ export type UserRepresentation = {
 		| undefined;
 	clientConsents?: UserConsentRepresentation[] | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
@@ -1684,22 +1630,18 @@ export type UserFederationProviderRepresentation = {
 		  }
 		| undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	fullSyncPeriod?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	changedSyncPeriod?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	lastSync?: number | undefined;
@@ -1724,7 +1666,6 @@ export type RequiredActionProviderRepresentation = {
 	enabled?: boolean | undefined;
 	defaultAction?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	priority?: number | undefined;
@@ -1741,110 +1682,89 @@ export type RealmRepresentation = {
 	displayName?: string | undefined;
 	displayNameHtml?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	notBefore?: number | undefined;
 	defaultSignatureAlgorithm?: string | undefined;
 	revokeRefreshToken?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	refreshTokenMaxReuse?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessTokenLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessTokenLifespanForImplicitFlow?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	ssoSessionIdleTimeout?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	ssoSessionMaxLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	ssoSessionIdleTimeoutRememberMe?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	ssoSessionMaxLifespanRememberMe?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	offlineSessionIdleTimeout?: number | undefined;
 	offlineSessionMaxLifespanEnabled?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	offlineSessionMaxLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	clientSessionIdleTimeout?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	clientSessionMaxLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	clientOfflineSessionIdleTimeout?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	clientOfflineSessionMaxLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessCodeLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessCodeLifespanUserAction?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	accessCodeLifespanLogin?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	actionTokenGeneratedByAdminLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	actionTokenGeneratedByUserLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	oauth2DeviceCodeLifespan?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	oauth2DevicePollingInterval?: number | undefined;
@@ -1873,43 +1793,35 @@ export type RealmRepresentation = {
 	bruteForceProtected?: boolean | undefined;
 	permanentLockout?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxTemporaryLockouts?: number | undefined;
 	bruteForceStrategy?: BruteForceStrategyKey | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxFailureWaitSeconds?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	minimumQuickLoginWaitSeconds?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	waitIncrementSeconds?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	quickLoginCheckMilliSeconds?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxDeltaTimeSeconds?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	failureFactor?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	maxSecondaryAuthFailures?: number | undefined;
@@ -1946,22 +1858,18 @@ export type RealmRepresentation = {
 	otpPolicyType?: string | undefined;
 	otpPolicyAlgorithm?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	otpPolicyInitialCounter?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	otpPolicyDigits?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	otpPolicyLookAheadWindow?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	otpPolicyPeriod?: number | undefined;
@@ -1983,7 +1891,6 @@ export type RealmRepresentation = {
 	webAuthnPolicyResidentKey?: string | undefined;
 	webAuthnPolicyUserVerificationRequirement?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	webAuthnPolicyCreateTimeout?: number | undefined;
@@ -1999,7 +1906,6 @@ export type RealmRepresentation = {
 	webAuthnPolicyPasswordlessResidentKey?: string | undefined;
 	webAuthnPolicyPasswordlessUserVerificationRequirement?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	webAuthnPolicyPasswordlessCreateTimeout?: number | undefined;
@@ -2040,7 +1946,6 @@ export type RealmRepresentation = {
 	emailTheme?: string | undefined;
 	eventsEnabled?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	eventsExpiration?: number | undefined;
@@ -2207,12 +2112,10 @@ export type UserSessionRepresentation = {
 	userId?: string | undefined;
 	ipAddress?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	start?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	lastAccess?: number | undefined;
@@ -2239,7 +2142,6 @@ export type WorkflowConcurrencyRepresentation = {
 export type WorkflowScheduleRepresentation = {
 	after?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	"batch-size"?: number | undefined;
@@ -2249,7 +2151,6 @@ export type WorkflowStepRepresentation = {
 	uses?: string | undefined;
 	after?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int64`
 	 */
 	"scheduled-at"?: number | undefined;
@@ -2469,7 +2370,6 @@ export type GETAdminRealmsRealmAdminEventsQuery = {
 	 */
 	direction?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
@@ -5086,12 +4986,10 @@ export type GETAdminRealmsRealmGroupsQuery = {
 	 */
 	exact?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -6175,7 +6073,6 @@ export type GETAdminRealmsRealmOrganizationsCountQuery = {
 };
 
 /**
- * @description
  * Format: `int64`
  */
 export type GETAdminRealmsRealmOrganizationsCountStatus200 = number;
@@ -6308,12 +6205,10 @@ export type GETAdminRealmsRealmRolesQuery = {
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -6726,7 +6621,6 @@ export type GETAdminRealmsRealmUsersCountQuery = {
 };
 
 /**
- * @description
  * Format: `int32`
  */
 export type GETAdminRealmsRealmUsersCountStatus200 = number;
@@ -8732,12 +8626,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPat
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionQuery = {
 	fields?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -8940,12 +8832,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPath = 
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyQuery = {
 	fields?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9149,13 +9039,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuery
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9203,13 +9091,11 @@ export type POSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuer
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9265,13 +9151,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearc
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9330,13 +9214,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9391,13 +9273,11 @@ export type PUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9455,13 +9335,11 @@ export type DELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceRe
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9519,13 +9397,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		deep?: boolean | undefined;
 		exactName?: boolean | undefined;
 		/**
-		 * @description
 		 * Format: `int32`
 		 */
 		first?: number | undefined;
 		matchingUri?: boolean | undefined;
 		/**
-		 * @description
 		 * Format: `int32`
 		 * @default 100
 		 */
@@ -9580,13 +9456,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 		deep?: boolean | undefined;
 		exactName?: boolean | undefined;
 		/**
-		 * @description
 		 * Format: `int32`
 		 */
 		first?: number | undefined;
 		matchingUri?: boolean | undefined;
 		/**
-		 * @description
 		 * Format: `int32`
 		 * @default 100
 		 */
@@ -9643,13 +9517,11 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResou
 	deep?: boolean | undefined;
 	exactName?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	matchingUri?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 * @default 100
 	 */
@@ -9702,12 +9574,10 @@ export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePath = {
 
 export type GETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -11406,12 +11276,10 @@ export type GETAdminRealmsRealmClientsClientUuidRolesQuery = {
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -13420,12 +13288,10 @@ export type GETAdminRealmsRealmOrganizationsOrgIdGroupsQuery = {
 	 */
 	exact?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -14612,14 +14478,12 @@ export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsPath = {
 export type GETAdminRealmsRealmOrganizationsOrgIdInvitationsQuery = {
 	email?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	firstName?: string | undefined;
 	lastName?: string | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -14867,7 +14731,6 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountPath = {
 };
 
 /**
- * @description
  * Format: `int64`
  */
 export type GETAdminRealmsRealmOrganizationsOrgIdMembersCountStatus200 = number;
@@ -15071,12 +14934,10 @@ export type GETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsQuery = {
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -15309,12 +15170,10 @@ export type GETAdminRealmsRealmRolesByIdRoleIdCompositesPath = {
 
 export type GETAdminRealmsRealmRolesByIdRoleIdCompositesQuery = {
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;
@@ -16630,12 +16489,10 @@ export type GETAdminRealmsRealmUsersUserIdGroupsQuery = {
 	 */
 	briefRepresentation?: boolean | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	first?: number | undefined;
 	/**
-	 * @description
 	 * Format: `int32`
 	 */
 	max?: number | undefined;

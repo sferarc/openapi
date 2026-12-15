@@ -93,6 +93,9 @@ export const resourceRepresentationSchema = z.object({
 	ownerManagedAccess: z.boolean().optional(),
 	displayName: z.string().optional(),
 	attributes: z.record(z.string(), z.array(z.string())).optional(),
+	/**
+	 * @deprecated
+	 */
 	uri: z.string().optional(),
 	get scopesUma(): z.ZodOptional<z.ZodArray<typeof scopeRepresentationSchema>> {
 		return z
@@ -279,7 +282,13 @@ export const protocolMapperRepresentationSchema = z.object({
 	name: z.string().optional(),
 	protocol: z.string().optional(),
 	protocolMapper: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	consentRequired: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	consentText: z.string().optional(),
 	config: z.record(z.string(), z.string()).optional(),
 });
@@ -358,6 +367,9 @@ export const applicationRepresentationSchema = z.object({
 	clientAuthenticatorType: z.string().optional(),
 	secret: z.string().optional(),
 	registrationAccessToken: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	defaultRoles: z.array(z.string()).optional(),
 	redirectUris: z.array(z.string()).optional(),
 	webOrigins: z.array(z.string()).optional(),
@@ -369,6 +381,9 @@ export const applicationRepresentationSchema = z.object({
 	directAccessGrantsEnabled: z.boolean().optional(),
 	serviceAccountsEnabled: z.boolean().optional(),
 	authorizationServicesEnabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	directGrantsOnly: z.boolean().optional(),
 	publicClient: z.boolean().optional(),
 	frontchannelLogout: z.boolean().optional(),
@@ -379,9 +394,21 @@ export const applicationRepresentationSchema = z.object({
 	nodeReRegistrationTimeout: z.int32().optional(),
 	registeredNodes: z.record(z.string(), z.int32()).optional(),
 	protocolMappers: z.array(protocolMapperRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	clientTemplate: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateConfig: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateScope: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateMappers: z.boolean().optional(),
 	defaultClientScopes: z.array(z.string()).optional(),
 	optionalClientScopes: z.array(z.string()).optional(),
@@ -389,6 +416,9 @@ export const applicationRepresentationSchema = z.object({
 	access: z.record(z.string(), z.boolean()).optional(),
 	origin: z.string().optional(),
 	name: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	claims: claimRepresentationSchema.optional(),
 });
 
@@ -398,6 +428,9 @@ export const authenticationExecutionExportRepresentationSchema = z.object({
 	authenticatorFlow: z.boolean().optional(),
 	requirement: z.string().optional(),
 	priority: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	autheticatorFlow: z.boolean().optional(),
 	flowAlias: z.string().optional(),
 	userSetupAllowed: z.boolean().optional(),
@@ -426,6 +459,9 @@ export const authenticationExecutionRepresentationSchema = z.object({
 	authenticatorFlow: z.boolean().optional(),
 	requirement: z.string().optional(),
 	priority: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	autheticatorFlow: z.boolean().optional(),
 	id: z.string().optional(),
 	flowId: z.string().optional(),
@@ -500,6 +536,9 @@ export const compositesSchema = z.object({
 		})
 		.optional(),
 	client: z.record(z.string(), z.array(z.string())).optional(),
+	/**
+	 * @deprecated
+	 */
 	application: z.record(z.string(), z.array(z.string())).optional(),
 });
 
@@ -507,6 +546,9 @@ export const roleRepresentationSchema = z.object({
 	id: z.string().optional(),
 	name: z.string().optional(),
 	description: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	scopeParamRequired: z.boolean().optional(),
 	composite: z.boolean().optional(),
 	composites: compositesSchema.optional(),
@@ -528,7 +570,10 @@ export const rawJsonValueSchema = z.object({
 
 export const clientPolicyConditionRepresentationSchema = z.object({
 	condition: z.string().optional(),
-	configuration: rawJsonValueSchema.optional().describe("Configuration settings as a JSON object"),
+	/**
+	 * Configuration settings as a JSON object
+	 */
+	configuration: rawJsonValueSchema.optional(),
 });
 
 export const clientPolicyRepresentationSchema = z.object({
@@ -547,7 +592,10 @@ export const clientPoliciesRepresentationSchema = z.object({
 
 export const clientPolicyExecutorRepresentationSchema = z.object({
 	executor: z.string().optional(),
-	configuration: rawJsonValueSchema.optional().describe("Configuration settings as a JSON object"),
+	/**
+	 * Configuration settings as a JSON object
+	 */
+	configuration: rawJsonValueSchema.optional(),
 });
 
 export const clientProfileRepresentationSchema = z.object({
@@ -576,6 +624,9 @@ export const clientRepresentationSchema = z.object({
 	clientAuthenticatorType: z.string().optional(),
 	secret: z.string().optional(),
 	registrationAccessToken: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	defaultRoles: z.array(z.string()).optional(),
 	redirectUris: z.array(z.string()).optional(),
 	webOrigins: z.array(z.string()).optional(),
@@ -587,6 +638,9 @@ export const clientRepresentationSchema = z.object({
 	directAccessGrantsEnabled: z.boolean().optional(),
 	serviceAccountsEnabled: z.boolean().optional(),
 	authorizationServicesEnabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	directGrantsOnly: z.boolean().optional(),
 	publicClient: z.boolean().optional(),
 	frontchannelLogout: z.boolean().optional(),
@@ -597,9 +651,21 @@ export const clientRepresentationSchema = z.object({
 	nodeReRegistrationTimeout: z.int32().optional(),
 	registeredNodes: z.record(z.string(), z.int32()).optional(),
 	protocolMappers: z.array(protocolMapperRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	clientTemplate: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateConfig: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateScope: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateMappers: z.boolean().optional(),
 	defaultClientScopes: z.array(z.string()).optional(),
 	optionalClientScopes: z.array(z.string()).optional(),
@@ -703,14 +769,41 @@ export const credentialRepresentationSchema = z.object({
 	priority: z.int32().optional(),
 	value: z.string().optional(),
 	temporary: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	device: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	hashedSaltedValue: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	salt: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	hashIterations: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	counter: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	algorithm: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	digits: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	period: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	config: multivaluedHashMapStringStringSchema.optional(),
 	federationLink: z.string().optional(),
 });
@@ -883,6 +976,9 @@ export const identityProviderRepresentationSchema = z.object({
 	internalId: z.string().optional(),
 	providerId: z.string().optional(),
 	enabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	updateProfileFirstLoginMode: z.string().optional(),
 	trustEmail: z.boolean().optional(),
 	storeToken: z.boolean().optional(),
@@ -895,7 +991,13 @@ export const identityProviderRepresentationSchema = z.object({
 	organizationLinks: z.array(organizationIdentityProviderLinkRepresentationSchema).optional(),
 	config: z.record(z.string(), z.string()).optional(),
 	types: z.array(z.string()).optional(),
+	/**
+	 * @deprecated
+	 */
 	updateProfileFirstLogin: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	organizationId: z.string().optional(),
 });
 
@@ -982,6 +1084,9 @@ export const userConsentRepresentationSchema = z.object({
 	grantedClientScopes: z.array(z.string()).optional(),
 	createdDate: z.int().optional(),
 	lastUpdatedDate: z.int().optional(),
+	/**
+	 * @deprecated
+	 */
 	grantedRealmRoles: z.array(z.string()).optional(),
 });
 
@@ -1033,7 +1138,13 @@ export const memberRepresentationSchema = z.object({
 	notBefore: z.int32().optional(),
 	verifiableCredentials: z.array(userVerifiableCredentialRepresentationSchema).optional(),
 	issuedVerifiableCredentials: z.array(issuedVerifiableCredentialRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	applicationRoles: z.record(z.string(), z.array(z.string())).optional(),
+	/**
+	 * @deprecated
+	 */
 	socialLinks: z.array(socialLinkRepresentationSchema).optional(),
 	groups: z.array(z.string()).optional(),
 	access: z.record(z.string(), z.boolean()).optional(),
@@ -1057,6 +1168,9 @@ export const oAuthClientRepresentationSchema = z.object({
 	clientAuthenticatorType: z.string().optional(),
 	secret: z.string().optional(),
 	registrationAccessToken: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	defaultRoles: z.array(z.string()).optional(),
 	redirectUris: z.array(z.string()).optional(),
 	webOrigins: z.array(z.string()).optional(),
@@ -1068,6 +1182,9 @@ export const oAuthClientRepresentationSchema = z.object({
 	directAccessGrantsEnabled: z.boolean().optional(),
 	serviceAccountsEnabled: z.boolean().optional(),
 	authorizationServicesEnabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	directGrantsOnly: z.boolean().optional(),
 	publicClient: z.boolean().optional(),
 	frontchannelLogout: z.boolean().optional(),
@@ -1078,9 +1195,21 @@ export const oAuthClientRepresentationSchema = z.object({
 	nodeReRegistrationTimeout: z.int32().optional(),
 	registeredNodes: z.record(z.string(), z.int32()).optional(),
 	protocolMappers: z.array(protocolMapperRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	clientTemplate: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateConfig: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateScope: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	useTemplateMappers: z.boolean().optional(),
 	defaultClientScopes: z.array(z.string()).optional(),
 	optionalClientScopes: z.array(z.string()).optional(),
@@ -1088,6 +1217,9 @@ export const oAuthClientRepresentationSchema = z.object({
 	access: z.record(z.string(), z.boolean()).optional(),
 	origin: z.string().optional(),
 	name: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	claims: claimRepresentationSchema.optional(),
 });
 
@@ -1109,6 +1241,9 @@ export const organizationInvitationRepresentationSchema = z.object({
 	sentDate: z.int32().optional(),
 	expiresAt: z.int32().optional(),
 	status: statusSchema.optional(),
+	/**
+	 * @deprecated
+	 */
 	inviteLink: z.string().optional(),
 });
 
@@ -1189,6 +1324,9 @@ export const realmEventsConfigRepresentationSchema = z.object({
 export const rolesRepresentationSchema = z.object({
 	realm: z.array(roleRepresentationSchema).optional(),
 	client: z.record(z.string(), z.array(roleRepresentationSchema)).optional(),
+	/**
+	 * @deprecated
+	 */
 	application: z.record(z.string(), z.array(roleRepresentationSchema)).optional(),
 });
 
@@ -1223,7 +1361,13 @@ export const userRepresentationSchema = z.object({
 	notBefore: z.int32().optional(),
 	verifiableCredentials: z.array(userVerifiableCredentialRepresentationSchema).optional(),
 	issuedVerifiableCredentials: z.array(issuedVerifiableCredentialRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	applicationRoles: z.record(z.string(), z.array(z.string())).optional(),
+	/**
+	 * @deprecated
+	 */
 	socialLinks: z.array(socialLinkRepresentationSchema).optional(),
 	groups: z.array(z.string()).optional(),
 	access: z.record(z.string(), z.boolean()).optional(),
@@ -1232,6 +1376,9 @@ export const userRepresentationSchema = z.object({
 export const scopeMappingRepresentationSchema = z.object({
 	self: z.string().optional(),
 	client: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	clientTemplate: z.string().optional(),
 	clientScope: z.string().optional(),
 	roles: z
@@ -1302,6 +1449,9 @@ export const realmRepresentationSchema = z.object({
 	oauth2DevicePollingInterval: z.int32().optional(),
 	enabled: z.boolean().optional(),
 	sslRequired: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	passwordCredentialGrantAllowed: z.boolean().optional(),
 	registrationAllowed: z.boolean().optional(),
 	registrationEmailAsUsername: z.boolean().optional(),
@@ -1311,7 +1461,13 @@ export const realmRepresentationSchema = z.object({
 	duplicateEmailsAllowed: z.boolean().optional(),
 	resetPasswordAllowed: z.boolean().optional(),
 	editUsernameAllowed: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	userCacheEnabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	realmCacheEnabled: z.boolean().optional(),
 	bruteForceProtected: z.boolean().optional(),
 	permanentLockout: z.boolean().optional(),
@@ -1324,18 +1480,36 @@ export const realmRepresentationSchema = z.object({
 	maxDeltaTimeSeconds: z.int32().optional(),
 	failureFactor: z.int32().optional(),
 	maxSecondaryAuthFailures: z.int32().optional(),
+	/**
+	 * @deprecated
+	 */
 	privateKey: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	publicKey: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	certificate: z.string().optional(),
+	/**
+	 * @deprecated
+	 */
 	codeSecret: z.string().optional(),
 	roles: rolesRepresentationSchema.optional(),
 	get groups(): z.ZodOptional<z.ZodArray<typeof groupRepresentationSchema>> {
 		return z.array(groupRepresentationSchema).optional();
 	},
+	/**
+	 * @deprecated
+	 */
 	defaultRoles: z.array(z.string()).optional(),
 	defaultRole: roleRepresentationSchema.optional(),
 	adminPermissionsClient: clientRepresentationSchema.optional(),
 	defaultGroups: z.array(z.string()).optional(),
+	/**
+	 * @deprecated
+	 */
 	requiredCredentials: z
 		.array(z.string())
 		.refine((items) => new Set(items).size === items.length, {
@@ -1435,14 +1609,35 @@ export const realmRepresentationSchema = z.object({
 	organizations: z.array(organizationRepresentationSchema).optional(),
 	verifiableCredentialsEnabled: z.boolean().optional(),
 	adminPermissionsEnabled: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	social: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	updateProfileOnInitialSocialLogin: z.boolean().optional(),
+	/**
+	 * @deprecated
+	 */
 	socialProviders: z.record(z.string(), z.string()).optional(),
+	/**
+	 * @deprecated
+	 */
 	applicationScopeMappings: z
 		.record(z.string(), z.array(scopeMappingRepresentationSchema))
 		.optional(),
+	/**
+	 * @deprecated
+	 */
 	applications: z.array(applicationRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	oauthClients: z.array(oAuthClientRepresentationSchema).optional(),
+	/**
+	 * @deprecated
+	 */
 	clientTemplates: z.array(clientTemplateRepresentationSchema).optional(),
 	scimApiEnabled: z.boolean().optional(),
 });
@@ -1622,7 +1817,7 @@ export const pOSTAdminRealmsBodySchema = z.unknown().optional();
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmStatus200Schema = realmRepresentationSchema;
 
@@ -1639,7 +1834,7 @@ export const gETAdminRealmsRealmPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmPathRealmSchema = z.string().describe("realm name (not id!)");
+export const pUTAdminRealmsRealmPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmStatus204Schema = z.void();
 
@@ -1672,7 +1867,7 @@ export const pUTAdminRealmsRealmPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmPathRealmSchema = z.string().describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmStatus204Schema = z.void();
 
@@ -1697,9 +1892,7 @@ export const dELETEAdminRealmsRealmPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAdminEventsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAdminEventsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAdminEventsQueryAuthClientSchema = z.string().optional();
 
@@ -1710,48 +1903,29 @@ export const gETAdminRealmsRealmAdminEventsQueryAuthRealmSchema = z.string().opt
 /**
  * user id
  */
-export const gETAdminRealmsRealmAdminEventsQueryAuthUserSchema = z
-	.string()
-	.optional()
-	.describe("user id");
+export const gETAdminRealmsRealmAdminEventsQueryAuthUserSchema = z.string().optional();
 
 /**
  * From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
  */
-export const gETAdminRealmsRealmAdminEventsQueryDateFromSchema = z
-	.string()
-	.optional()
-	.describe(
-		"From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)",
-	);
+export const gETAdminRealmsRealmAdminEventsQueryDateFromSchema = z.string().optional();
 
 /**
  * To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
  */
-export const gETAdminRealmsRealmAdminEventsQueryDateToSchema = z
-	.string()
-	.optional()
-	.describe(
-		"To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)",
-	);
+export const gETAdminRealmsRealmAdminEventsQueryDateToSchema = z.string().optional();
 
 /**
  * The direction to sort events by (asc or desc)
  */
-export const gETAdminRealmsRealmAdminEventsQueryDirectionSchema = z
-	.string()
-	.optional()
-	.describe("The direction to sort events by (asc or desc)");
+export const gETAdminRealmsRealmAdminEventsQueryDirectionSchema = z.string().optional();
 
 export const gETAdminRealmsRealmAdminEventsQueryFirstSchema = z.int32().optional();
 
 /**
  * Maximum results size (defaults to 100)
  */
-export const gETAdminRealmsRealmAdminEventsQueryMaxSchema = z
-	.int32()
-	.optional()
-	.describe("Maximum results size (defaults to 100)");
+export const gETAdminRealmsRealmAdminEventsQueryMaxSchema = z.int32().optional();
 
 export const gETAdminRealmsRealmAdminEventsQueryOperationTypesSchema = z
 	.array(z.string())
@@ -1801,9 +1975,7 @@ export const gETAdminRealmsRealmAdminEventsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAdminEventsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAdminEventsPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmAdminEventsStatus204Schema = z.void();
 
@@ -1822,9 +1994,7 @@ export const dELETEAdminRealmsRealmAdminEventsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersStatus204Schema = z.void();
 
@@ -1838,9 +2008,7 @@ export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathUserIdSchema = z.string();
 
@@ -1860,9 +2028,7 @@ export const gETAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathSchema =
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathUserIdSchema =
 	z.string();
@@ -1880,9 +2046,7 @@ export const dELETEAdminRealmsRealmAttackDetectionBruteForceUsersUserIdPathSchem
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationAuthenticatorProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationAuthenticatorProvidersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationAuthenticatorProvidersStatus200Schema = z.array(
 	z.record(z.string(), z.unknown()),
@@ -1898,9 +2062,8 @@ export const gETAdminRealmsRealmAuthenticationAuthenticatorProvidersPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersStatus200Schema = z.array(
 	z.record(z.string(), z.unknown()),
@@ -1916,9 +2079,7 @@ export const gETAdminRealmsRealmAuthenticationClientAuthenticatorProvidersPathSc
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationConfigPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationConfigStatus201Schema = z.unknown();
 
@@ -1940,9 +2101,8 @@ export const pOSTAdminRealmsRealmAuthenticationConfigPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdPathProviderIdSchema =
 	z.string();
@@ -1961,16 +2121,12 @@ export const gETAdminRealmsRealmAuthenticationConfigDescriptionProviderIdPathSch
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z.string();
 
 /**
  * Configuration id
  */
-export const gETAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z
-	.string()
-	.describe("Configuration id");
+export const gETAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationConfigIdStatus200Schema =
 	authenticatorConfigRepresentationSchema;
@@ -1986,16 +2142,12 @@ export const gETAdminRealmsRealmAuthenticationConfigIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z.string();
 
 /**
  * Configuration id
  */
-export const pUTAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z
-	.string()
-	.describe("Configuration id");
+export const pUTAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z.string();
 
 export const pUTAdminRealmsRealmAuthenticationConfigIdStatus204Schema = z.void();
 
@@ -2013,16 +2165,12 @@ export const pUTAdminRealmsRealmAuthenticationConfigIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAuthenticationConfigIdPathRealmSchema = z.string();
 
 /**
  * Configuration id
  */
-export const dELETEAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z
-	.string()
-	.describe("Configuration id");
+export const dELETEAdminRealmsRealmAuthenticationConfigIdPathIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmAuthenticationConfigIdStatus204Schema = z.void();
 
@@ -2037,9 +2185,7 @@ export const dELETEAdminRealmsRealmAuthenticationConfigIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationExecutionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationExecutionsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationExecutionsStatus201Schema = z.unknown();
 
@@ -2056,9 +2202,7 @@ export const pOSTAdminRealmsRealmAuthenticationExecutionsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdPathExecutionIdSchema =
 	z.string();
@@ -2077,16 +2221,13 @@ export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdPathSchema = 
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPathRealmSchema = z.string();
 
 /**
  * Execution id
  */
-export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPathExecutionIdSchema = z
-	.string()
-	.describe("Execution id");
+export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPathExecutionIdSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdStatus204Schema = z.void();
 
@@ -2101,16 +2242,14 @@ export const dELETEAdminRealmsRealmAuthenticationExecutionsExecutionIdPathSchema
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPathRealmSchema =
+	z.string();
 
 /**
  * Execution id
  */
-export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPathExecutionIdSchema = z
-	.string()
-	.describe("Execution id");
+export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPathExecutionIdSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigStatus201Schema =
 	z.unknown();
@@ -2135,23 +2274,20 @@ export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigPathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathRealmSchema =
+	z.string();
 
 /**
  * Execution id
  */
-export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathExecutionIdSchema = z
-	.string()
-	.describe("Execution id");
+export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathExecutionIdSchema =
+	z.string();
 
 /**
  * Configuration id
  */
-export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathIdSchema = z
-	.string()
-	.describe("Configuration id");
+export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdStatus200Schema =
 	authenticatorConfigRepresentationSchema;
@@ -2168,15 +2304,14 @@ export const gETAdminRealmsRealmAuthenticationExecutionsExecutionIdConfigIdPathS
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorityPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorityPathRealmSchema =
+	z.string();
 
 /**
  * Execution id
  */
 export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorityPathExecutionIdSchema =
-	z.string().describe("Execution id");
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorityStatus204Schema =
 	z.void();
@@ -2194,15 +2329,14 @@ export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdLowerPriorit
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorityPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorityPathRealmSchema =
+	z.string();
 
 /**
  * Execution id
  */
 export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorityPathExecutionIdSchema =
-	z.string().describe("Execution id");
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorityStatus204Schema =
 	z.void();
@@ -2220,9 +2354,7 @@ export const pOSTAdminRealmsRealmAuthenticationExecutionsExecutionIdRaisePriorit
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationFlowsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationFlowsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationFlowsStatus200Schema = z.array(
 	authenticationFlowRepresentationSchema,
@@ -2238,9 +2370,7 @@ export const gETAdminRealmsRealmAuthenticationFlowsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationFlowsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationFlowsStatus201Schema = z.unknown();
 
@@ -2262,16 +2392,12 @@ export const pOSTAdminRealmsRealmAuthenticationFlowsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPathRealmSchema = z.string();
 
 /**
  * name of the existing authentication flow
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPathFlowAliasSchema = z
-	.string()
-	.describe("name of the existing authentication flow");
+export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPathFlowAliasSchema = z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyStatus201Schema = z.unknown();
 
@@ -2295,16 +2421,13 @@ export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasCopyPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathRealmSchema = z.string();
 
 /**
  * Flow alias
  */
-export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathFlowAliasSchema = z
-	.string()
-	.describe("Flow alias");
+export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathFlowAliasSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsStatus200Schema = z.array(
 	authenticationExecutionInfoRepresentationSchema,
@@ -2321,16 +2444,13 @@ export const gETAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathSchema
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathRealmSchema = z.string();
 
 /**
  * Flow alias
  */
-export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathFlowAliasSchema = z
-	.string()
-	.describe("Flow alias");
+export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathFlowAliasSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsStatus204Schema = z.void();
 
@@ -2353,15 +2473,14 @@ export const pUTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsPathSchema
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionPathRealmSchema =
+	z.string();
 
 /**
  * Alias of parent flow
  */
 export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionPathFlowAliasSchema =
-	z.string().describe("Alias of parent flow");
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecutionStatus201Schema =
 	z.unknown();
@@ -2383,16 +2502,14 @@ export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsExecution
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPathRealmSchema =
+	z.string();
 
 /**
  * Alias of parent authentication flow
  */
-export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPathFlowAliasSchema = z
-	.string()
-	.describe("Alias of parent authentication flow");
+export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPathFlowAliasSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowStatus201Schema =
 	z.unknown();
@@ -2418,14 +2535,12 @@ export const pOSTAdminRealmsRealmAuthenticationFlowsFlowAliasExecutionsFlowPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z.string();
 
 /**
  * Flow id
  */
-export const gETAdminRealmsRealmAuthenticationFlowsIdPathIdSchema = z.string().describe("Flow id");
+export const gETAdminRealmsRealmAuthenticationFlowsIdPathIdSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationFlowsIdStatus200Schema =
 	authenticationFlowRepresentationSchema;
@@ -2441,9 +2556,7 @@ export const gETAdminRealmsRealmAuthenticationFlowsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmAuthenticationFlowsIdPathIdSchema = z.string();
 
@@ -2468,16 +2581,12 @@ export const pUTAdminRealmsRealmAuthenticationFlowsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAuthenticationFlowsIdPathRealmSchema = z.string();
 
 /**
  * Flow id
  */
-export const dELETEAdminRealmsRealmAuthenticationFlowsIdPathIdSchema = z
-	.string()
-	.describe("Flow id");
+export const dELETEAdminRealmsRealmAuthenticationFlowsIdPathIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmAuthenticationFlowsIdStatus204Schema = z.void();
 
@@ -2492,9 +2601,7 @@ export const dELETEAdminRealmsRealmAuthenticationFlowsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationFormActionProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationFormActionProvidersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationFormActionProvidersStatus200Schema = z.array(
 	z.record(z.string(), z.unknown()),
@@ -2510,9 +2617,7 @@ export const gETAdminRealmsRealmAuthenticationFormActionProvidersPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationFormProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationFormProvidersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationFormProvidersStatus200Schema = z.array(
 	z.record(z.string(), z.unknown()),
@@ -2528,9 +2633,8 @@ export const gETAdminRealmsRealmAuthenticationFormProvidersPathSchema = z.object
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationPerClientConfigDescriptionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationPerClientConfigDescriptionPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationPerClientConfigDescriptionStatus200Schema = z.record(
 	z.string(),
@@ -2547,9 +2651,7 @@ export const gETAdminRealmsRealmAuthenticationPerClientConfigDescriptionPathSche
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationRegisterRequiredActionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationRegisterRequiredActionPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationRegisterRequiredActionStatus204Schema = z.void();
 
@@ -2567,9 +2669,7 @@ export const pOSTAdminRealmsRealmAuthenticationRegisterRequiredActionPathSchema 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationRequiredActionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationRequiredActionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationRequiredActionsStatus200Schema = z.array(
 	requiredActionProviderRepresentationSchema,
@@ -2585,16 +2685,12 @@ export const gETAdminRealmsRealmAuthenticationRequiredActionsPathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z.string();
 
 /**
  * Alias of required action
  */
-export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z.string();
 
 export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasStatus200Schema =
 	requiredActionProviderRepresentationSchema;
@@ -2610,16 +2706,12 @@ export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasPathSchema = z
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z.string();
 
 /**
  * Alias of required action
  */
-export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z.string();
 
 export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasStatus204Schema = z.void();
 
@@ -2637,16 +2729,12 @@ export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasPathSchema = z
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPathRealmSchema = z.string();
 
 /**
  * Alias of required action
  */
-export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPathAliasSchema = z.string();
 
 export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasStatus204Schema = z.void();
 
@@ -2661,16 +2749,14 @@ export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasPathSchema 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema =
+	z.string();
 
 /**
  * Alias of required action
  */
-export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigStatus200Schema =
 	requiredActionConfigRepresentationSchema;
@@ -2686,16 +2772,14 @@ export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathSche
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema =
+	z.string();
 
 /**
  * Alias of required action
  */
-export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigStatus204Schema = z.void();
 
@@ -2713,16 +2797,14 @@ export const pUTAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathSche
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathRealmSchema =
+	z.string();
 
 /**
  * Alias of required action
  */
-export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathAliasSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigStatus204Schema =
 	z.void();
@@ -2739,13 +2821,13 @@ export const dELETEAdminRealmsRealmAuthenticationRequiredActionsAliasConfigPathS
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescriptionPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * Alias of required action
  */
 export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescriptionPathAliasSchema =
-	z.string().describe("Alias of required action");
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescriptionStatus200Schema =
 	requiredActionConfigInfoRepresentationSchema;
@@ -2762,16 +2844,14 @@ export const gETAdminRealmsRealmAuthenticationRequiredActionsAliasConfigDescript
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityPathRealmSchema =
+	z.string();
 
 /**
  * Alias of required action
  */
-export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityPathAliasSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriorityStatus204Schema =
 	z.void();
@@ -2788,16 +2868,14 @@ export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasLowerPriority
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityPathRealmSchema =
+	z.string();
 
 /**
  * Alias of required action
  */
-export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityPathAliasSchema = z
-	.string()
-	.describe("Alias of required action");
+export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityPathAliasSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriorityStatus204Schema =
 	z.void();
@@ -2814,9 +2892,8 @@ export const pOSTAdminRealmsRealmAuthenticationRequiredActionsAliasRaisePriority
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsStatus200Schema = z.array(
 	z.record(z.string(), z.string()),
@@ -2832,9 +2909,7 @@ export const gETAdminRealmsRealmAuthenticationUnregisteredRequiredActionsPathSch
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientDescriptionConverterPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientDescriptionConverterPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientDescriptionConverterStatus200Schema =
 	clientRepresentationSchema;
@@ -2860,9 +2935,7 @@ export const pOSTAdminRealmsRealmClientDescriptionConverterPathSchema = z.object
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientPoliciesPoliciesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientPoliciesPoliciesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientPoliciesPoliciesQueryIncludeGlobalPoliciesSchema = z
 	.boolean()
@@ -2886,9 +2959,7 @@ export const gETAdminRealmsRealmClientPoliciesPoliciesQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientPoliciesPoliciesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientPoliciesPoliciesPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmClientPoliciesPoliciesStatus200Schema = z.unknown();
 
@@ -2905,9 +2976,7 @@ export const pUTAdminRealmsRealmClientPoliciesPoliciesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientPoliciesProfilesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientPoliciesProfilesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientPoliciesProfilesQueryIncludeGlobalProfilesSchema = z
 	.boolean()
@@ -2931,9 +3000,7 @@ export const gETAdminRealmsRealmClientPoliciesProfilesQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientPoliciesProfilesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientPoliciesProfilesPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmClientPoliciesProfilesStatus200Schema = z.unknown();
 
@@ -2950,9 +3017,7 @@ export const pUTAdminRealmsRealmClientPoliciesProfilesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientRegistrationPolicyProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientRegistrationPolicyProvidersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientRegistrationPolicyProvidersStatus200Schema = z.array(
 	componentTypeRepresentationSchema,
@@ -2968,9 +3033,7 @@ export const gETAdminRealmsRealmClientRegistrationPolicyProvidersPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientScopesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -2991,9 +3054,7 @@ export const gETAdminRealmsRealmClientScopesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientScopesPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientScopesStatus201Schema = z.unknown();
 
@@ -3019,9 +3080,7 @@ export const pOSTAdminRealmsRealmClientScopesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientSessionStatsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientSessionStatsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientSessionStatsStatus200Schema = z.array(
 	z.record(z.string(), z.string()),
@@ -3042,9 +3101,7 @@ export const gETAdminRealmsRealmClientSessionStatsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTemplatesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTemplatesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientTemplatesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -3065,9 +3122,7 @@ export const gETAdminRealmsRealmClientTemplatesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientTemplatesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientTemplatesPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientTemplatesStatus201Schema = z.unknown();
 
@@ -3093,9 +3148,7 @@ export const pOSTAdminRealmsRealmClientTemplatesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTypesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientTypesStatus200Schema = clientTypesRepresentationSchema;
 
@@ -3109,9 +3162,7 @@ export const gETAdminRealmsRealmClientTypesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientTypesPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmClientTypesStatus204Schema = z.void();
 
@@ -3127,44 +3178,29 @@ export const pUTAdminRealmsRealmClientTypesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsPathRealmSchema = z.string();
 
 /**
  * filter by clientId
  */
-export const gETAdminRealmsRealmClientsQueryClientIdSchema = z
-	.string()
-	.optional()
-	.describe("filter by clientId");
+export const gETAdminRealmsRealmClientsQueryClientIdSchema = z.string().optional();
 
 /**
  * the first result
  */
-export const gETAdminRealmsRealmClientsQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("the first result");
+export const gETAdminRealmsRealmClientsQueryFirstSchema = z.int32().optional();
 
 /**
  * the max results to return
  */
-export const gETAdminRealmsRealmClientsQueryMaxSchema = z
-	.int32()
-	.optional()
-	.describe("the max results to return");
+export const gETAdminRealmsRealmClientsQueryMaxSchema = z.int32().optional();
 
 export const gETAdminRealmsRealmClientsQueryQSchema = z.string().optional();
 
 /**
  * whether this is a search query or a getClientById query
  */
-export const gETAdminRealmsRealmClientsQuerySearchSchema = z
-	.boolean()
-	.optional()
-	.default(false)
-	.describe("whether this is a search query or a getClientById query");
+export const gETAdminRealmsRealmClientsQuerySearchSchema = z.boolean().optional().default(false);
 
 /**
  * filter clients that cannot be viewed in full by admin
@@ -3172,8 +3208,7 @@ export const gETAdminRealmsRealmClientsQuerySearchSchema = z
 export const gETAdminRealmsRealmClientsQueryViewableOnlySchema = z
 	.boolean()
 	.optional()
-	.default(false)
-	.describe("filter clients that cannot be viewed in full by admin");
+	.default(false);
 
 export const gETAdminRealmsRealmClientsStatus200Schema = z.array(clientRepresentationSchema);
 
@@ -3195,9 +3230,7 @@ export const gETAdminRealmsRealmClientsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsStatus201Schema = z.unknown();
 
@@ -3216,9 +3249,7 @@ export const pOSTAdminRealmsRealmClientsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsInitialAccessPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsInitialAccessPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientsInitialAccessStatus200Schema = z.array(
 	clientInitialAccessPresentationSchema,
@@ -3234,9 +3265,7 @@ export const gETAdminRealmsRealmClientsInitialAccessPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsInitialAccessPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsInitialAccessPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsInitialAccessStatus201Schema =
 	clientInitialAccessCreatePresentationSchema;
@@ -3254,9 +3283,7 @@ export const pOSTAdminRealmsRealmClientsInitialAccessPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsInitialAccessIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsInitialAccessIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientsInitialAccessIdPathIdSchema = z.string();
 
@@ -3273,9 +3300,7 @@ export const dELETEAdminRealmsRealmClientsInitialAccessIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmComponentsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmComponentsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmComponentsQueryNameSchema = z.string().optional();
 
@@ -3304,9 +3329,7 @@ export const gETAdminRealmsRealmComponentsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmComponentsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmComponentsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmComponentsStatus200Schema = z.unknown();
 
@@ -3322,9 +3345,7 @@ export const pOSTAdminRealmsRealmComponentsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmComponentsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmComponentsIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmComponentsIdPathIdSchema = z.string();
 
@@ -3341,9 +3362,7 @@ export const gETAdminRealmsRealmComponentsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmComponentsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmComponentsIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmComponentsIdPathIdSchema = z.string();
 
@@ -3362,9 +3381,7 @@ export const pUTAdminRealmsRealmComponentsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmComponentsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmComponentsIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmComponentsIdPathIdSchema = z.string();
 
@@ -3381,9 +3398,7 @@ export const dELETEAdminRealmsRealmComponentsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmComponentsIdSubComponentTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmComponentsIdSubComponentTypesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmComponentsIdSubComponentTypesPathIdSchema = z.string();
 
@@ -3410,9 +3425,7 @@ export const gETAdminRealmsRealmComponentsIdSubComponentTypesQuerySchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmCredentialRegistratorsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmCredentialRegistratorsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmCredentialRegistratorsStatus200Schema = z.array(z.string());
 
@@ -3431,9 +3444,7 @@ export const gETAdminRealmsRealmCredentialRegistratorsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmDefaultDefaultClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmDefaultDefaultClientScopesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmDefaultDefaultClientScopesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -3454,9 +3465,7 @@ export const gETAdminRealmsRealmDefaultDefaultClientScopesPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -3485,9 +3494,8 @@ export const pUTAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathSchem
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -3518,9 +3526,7 @@ export const dELETEAdminRealmsRealmDefaultDefaultClientScopesClientScopeIdPathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmDefaultGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmDefaultGroupsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmDefaultGroupsStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -3541,9 +3547,7 @@ export const gETAdminRealmsRealmDefaultGroupsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmDefaultGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmDefaultGroupsGroupIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmDefaultGroupsGroupIdPathGroupIdSchema = z.string();
 
@@ -3569,9 +3573,7 @@ export const pUTAdminRealmsRealmDefaultGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmDefaultGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmDefaultGroupsGroupIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmDefaultGroupsGroupIdPathGroupIdSchema = z.string();
 
@@ -3597,9 +3599,7 @@ export const dELETEAdminRealmsRealmDefaultGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmDefaultOptionalClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmDefaultOptionalClientScopesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmDefaultOptionalClientScopesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -3620,9 +3620,8 @@ export const gETAdminRealmsRealmDefaultOptionalClientScopesPathSchema = z.object
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -3651,9 +3650,8 @@ export const pUTAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathSche
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -3684,81 +3682,52 @@ export const dELETEAdminRealmsRealmDefaultOptionalClientScopesClientScopeIdPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmEventsPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmEventsPathRealmSchema = z.string();
 
 /**
  * App or oauth client name
  */
-export const gETAdminRealmsRealmEventsQueryClientSchema = z
-	.string()
-	.optional()
-	.describe("App or oauth client name");
+export const gETAdminRealmsRealmEventsQueryClientSchema = z.string().optional();
 
 /**
  * From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
  */
-export const gETAdminRealmsRealmEventsQueryDateFromSchema = z
-	.string()
-	.optional()
-	.describe(
-		"From (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)",
-	);
+export const gETAdminRealmsRealmEventsQueryDateFromSchema = z.string().optional();
 
 /**
  * To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)
  */
-export const gETAdminRealmsRealmEventsQueryDateToSchema = z
-	.string()
-	.optional()
-	.describe(
-		"To (inclusive) date (yyyy-MM-dd) or time in Epoch timestamp millis (number of milliseconds since January 1, 1970, 00:00:00 GMT)",
-	);
+export const gETAdminRealmsRealmEventsQueryDateToSchema = z.string().optional();
 
 /**
  * The direction to sort events by (asc or desc)
  */
-export const gETAdminRealmsRealmEventsQueryDirectionSchema = z
-	.string()
-	.optional()
-	.describe("The direction to sort events by (asc or desc)");
+export const gETAdminRealmsRealmEventsQueryDirectionSchema = z.string().optional();
 
 /**
  * Paging offset
  */
-export const gETAdminRealmsRealmEventsQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("Paging offset");
+export const gETAdminRealmsRealmEventsQueryFirstSchema = z.int32().optional();
 
 /**
  * IP Address
  */
-export const gETAdminRealmsRealmEventsQueryIpAddressSchema = z
-	.string()
-	.optional()
-	.describe("IP Address");
+export const gETAdminRealmsRealmEventsQueryIpAddressSchema = z.string().optional();
 
 /**
  * Maximum results size
  */
-export const gETAdminRealmsRealmEventsQueryMaxSchema = z
-	.int32()
-	.optional()
-	.default("100")
-	.describe("Maximum results size");
+export const gETAdminRealmsRealmEventsQueryMaxSchema = z.int32().optional().default("100");
 
 /**
  * The types of events to return
  */
-export const gETAdminRealmsRealmEventsQueryTypeSchema = z
-	.array(z.string())
-	.optional()
-	.describe("The types of events to return");
+export const gETAdminRealmsRealmEventsQueryTypeSchema = z.array(z.string()).optional();
 
 /**
  * User id
  */
-export const gETAdminRealmsRealmEventsQueryUserSchema = z.string().optional().describe("User id");
+export const gETAdminRealmsRealmEventsQueryUserSchema = z.string().optional();
 
 export const gETAdminRealmsRealmEventsStatus200Schema = z.array(eventRepresentationSchema);
 
@@ -3792,9 +3761,7 @@ export const gETAdminRealmsRealmEventsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmEventsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmEventsPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmEventsStatus204Schema = z.void();
 
@@ -3812,9 +3779,7 @@ export const dELETEAdminRealmsRealmEventsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmEventsConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmEventsConfigPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmEventsConfigStatus200Schema = realmEventsConfigRepresentationSchema;
 
@@ -3833,9 +3798,7 @@ export const gETAdminRealmsRealmEventsConfigPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmEventsConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmEventsConfigPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmEventsConfigStatus204Schema = z.void();
 
@@ -3857,9 +3820,7 @@ export const pUTAdminRealmsRealmEventsConfigPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupByPathPathPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupByPathPathPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupByPathPathPathPathSchema = z.string().regex(/.*/);
 
@@ -3887,7 +3848,7 @@ export const gETAdminRealmsRealmGroupByPathPathPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsQueryBriefRepresentationSchema = z
 	.boolean()
@@ -3915,10 +3876,7 @@ export const gETAdminRealmsRealmGroupsQuerySearchSchema = z.string().optional();
 export const gETAdminRealmsRealmGroupsQuerySubGroupsCountSchema = z
 	.boolean()
 	.optional()
-	.default("true")
-	.describe(
-		"Boolean which defines whether to return the count of subgroups for each group (default: true",
-	);
+	.default("true");
 
 export const gETAdminRealmsRealmGroupsStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -3944,9 +3902,7 @@ export const gETAdminRealmsRealmGroupsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmGroupsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmGroupsStatus201Schema = z.unknown();
 
@@ -3977,9 +3933,7 @@ export const pOSTAdminRealmsRealmGroupsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsCountPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsCountQuerySearchSchema = z.string().optional();
 
@@ -4002,9 +3956,7 @@ export const gETAdminRealmsRealmGroupsCountQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmIdentityProviderImportConfigPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmIdentityProviderImportConfigPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmIdentityProviderImportConfigStatus200Schema = z.record(
 	z.string(),
@@ -4025,69 +3977,48 @@ export const pOSTAdminRealmsRealmIdentityProviderImportConfigPathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesPathRealmSchema = z.string();
 
 /**
  * Boolean which defines whether brief representations are returned (default: false)
  */
 export const gETAdminRealmsRealmIdentityProviderInstancesQueryBriefRepresentationSchema = z
 	.boolean()
-	.optional()
-	.describe("Boolean which defines whether brief representations are returned (default: false)");
+	.optional();
 
 /**
  * Filter by identity providers capability
  */
 export const gETAdminRealmsRealmIdentityProviderInstancesQueryCapabilitySchema = z
 	.string()
-	.optional()
-	.describe("Filter by identity providers capability");
+	.optional();
 
 /**
  * Pagination offset
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("Pagination offset");
+export const gETAdminRealmsRealmIdentityProviderInstancesQueryFirstSchema = z.int32().optional();
 
 /**
  * Maximum results size (defaults to 100)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesQueryMaxSchema = z
-	.int32()
-	.optional()
-	.describe("Maximum results size (defaults to 100)");
+export const gETAdminRealmsRealmIdentityProviderInstancesQueryMaxSchema = z.int32().optional();
 
 /**
  * Boolean which defines if only realm-level IDPs (not associated with orgs) should be returned (default: false)
  */
 export const gETAdminRealmsRealmIdentityProviderInstancesQueryRealmOnlySchema = z
 	.boolean()
-	.optional()
-	.describe(
-		"Boolean which defines if only realm-level IDPs (not associated with orgs) should be returned (default: false)",
-	);
+	.optional();
 
 /**
  * Filter specific providers by name. Search can be prefix (name*), contains (*name*) or exact ("name"). Default prefixed.
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe(
-		'Filter specific providers by name. Search can be prefix (name*), contains (*name*) or exact ("name"). Default prefixed.',
-	);
+export const gETAdminRealmsRealmIdentityProviderInstancesQuerySearchSchema = z.string().optional();
 
 /**
  * Filter by identity providers type
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesQueryTypeSchema = z
-	.string()
-	.optional()
-	.describe("Filter by identity providers type");
+export const gETAdminRealmsRealmIdentityProviderInstancesQueryTypeSchema = z.string().optional();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesStatus200Schema = z.array(
 	identityProviderRepresentationSchema,
@@ -4113,9 +4044,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesQuerySchema = z.object(
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmIdentityProviderInstancesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmIdentityProviderInstancesPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmIdentityProviderInstancesStatus201Schema = z.unknown();
 
@@ -4141,9 +4070,7 @@ export const pOSTAdminRealmsRealmIdentityProviderInstancesPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasPathAliasSchema = z.string();
 
@@ -4161,9 +4088,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmIdentityProviderInstancesAliasPathAliasSchema = z.string();
 
@@ -4192,9 +4117,7 @@ export const pUTAdminRealmsRealmIdentityProviderInstancesAliasPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasPathAliasSchema = z.string();
 
@@ -4211,9 +4134,7 @@ export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportPathAliasSchema = z.string();
 
@@ -4222,8 +4143,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportPathAliasSch
  */
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportQueryFormatSchema = z
 	.string()
-	.optional()
-	.describe("Format to use");
+	.optional();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportStatus200Schema = z.unknown();
 
@@ -4243,7 +4163,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasExportQuerySchema 
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPathAliasSchema =
 	z.string();
@@ -4264,7 +4184,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissi
  * realm name (not id!)
  */
 export const pUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissionsPathAliasSchema =
 	z.string();
@@ -4287,9 +4207,8 @@ export const pUTAdminRealmsRealmIdentityProviderInstancesAliasManagementPermissi
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesPathAliasSchema =
 	z.string();
@@ -4310,9 +4229,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasMapperTypesPathSch
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersPathAliasSchema = z.string();
 
@@ -4331,9 +4248,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersPathSchema 
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPathAliasSchema = z.string();
 
@@ -4353,9 +4268,7 @@ export const pOSTAdminRealmsRealmIdentityProviderInstancesAliasMappersPathSchema
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathAliasSchema = z.string();
 
@@ -4376,18 +4289,14 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathSchem
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathAliasSchema = z.string();
 
 /**
  * Mapper id
  */
-export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathIdSchema = z.string();
 
 export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdStatus204Schema = z.void();
 
@@ -4406,9 +4315,8 @@ export const pUTAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathSchem
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathAliasSchema =
 	z.string();
@@ -4416,9 +4324,7 @@ export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathAl
 /**
  * Mapper id
  */
-export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdStatus204Schema =
 	z.void();
@@ -4435,9 +4341,8 @@ export const dELETEAdminRealmsRealmIdentityProviderInstancesAliasMappersIdPathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysPathAliasSchema =
 	z.string();
@@ -4456,9 +4361,7 @@ export const gETAdminRealmsRealmIdentityProviderInstancesAliasReloadKeysPathSche
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmIdentityProviderUploadCertificatePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmIdentityProviderUploadCertificatePathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmIdentityProviderUploadCertificateStatus200Schema =
 	certificateRepresentationSchema;
@@ -4473,7 +4376,7 @@ export const pOSTAdminRealmsRealmIdentityProviderUploadCertificatePathSchema = z
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmKeysPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmKeysPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmKeysStatus200Schema = keysMetadataRepresentationSchema;
 
@@ -4486,9 +4389,7 @@ export const gETAdminRealmsRealmKeysPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmLocalizationPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmLocalizationPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmLocalizationStatus200Schema = z.array(z.string());
 
@@ -4507,9 +4408,7 @@ export const gETAdminRealmsRealmLocalizationPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmLocalizationLocalePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmLocalizationLocalePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmLocalizationLocalePathLocaleSchema = z.string();
 
@@ -4543,9 +4442,7 @@ export const gETAdminRealmsRealmLocalizationLocaleQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmLocalizationLocalePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmLocalizationLocalePathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmLocalizationLocalePathLocaleSchema = z.string();
 
@@ -4575,9 +4472,7 @@ export const pOSTAdminRealmsRealmLocalizationLocalePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmLocalizationLocalePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmLocalizationLocalePathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmLocalizationLocalePathLocaleSchema = z.string();
 
@@ -4603,9 +4498,7 @@ export const dELETEAdminRealmsRealmLocalizationLocalePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmLocalizationLocaleKeyPathKeySchema = z.string();
 
@@ -4634,9 +4527,7 @@ export const gETAdminRealmsRealmLocalizationLocaleKeyPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmLocalizationLocaleKeyPathKeySchema = z.string();
 
@@ -4667,9 +4558,7 @@ export const pUTAdminRealmsRealmLocalizationLocaleKeyPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmLocalizationLocaleKeyPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmLocalizationLocaleKeyPathKeySchema = z.string();
 
@@ -4698,9 +4587,7 @@ export const dELETEAdminRealmsRealmLocalizationLocaleKeyPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmLogoutAllPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmLogoutAllPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmLogoutAllStatus200Schema = globalRequestResultSchema;
 
@@ -4719,9 +4606,7 @@ export const pOSTAdminRealmsRealmLogoutAllPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsPathRealmSchema = z.string();
 
 /**
  * if false, return the full representation. Otherwise, only the basic fields are returned.
@@ -4729,62 +4614,37 @@ export const gETAdminRealmsRealmOrganizationsPathRealmSchema = z
 export const gETAdminRealmsRealmOrganizationsQueryBriefRepresentationSchema = z
 	.boolean()
 	.optional()
-	.default(true)
-	.describe(
-		"if false, return the full representation. Otherwise, only the basic fields are returned.",
-	);
+	.default(true);
 
 /**
  * Boolean which defines whether the param 'search' must match exactly or not
  */
-export const gETAdminRealmsRealmOrganizationsQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean which defines whether the param 'search' must match exactly or not");
+export const gETAdminRealmsRealmOrganizationsQueryExactSchema = z.boolean().optional();
 
 /**
  * The position of the first result to be processed (pagination offset)
  */
-export const gETAdminRealmsRealmOrganizationsQueryFirstSchema = z
-	.int32()
-	.optional()
-	.default("0")
-	.describe("The position of the first result to be processed (pagination offset)");
+export const gETAdminRealmsRealmOrganizationsQueryFirstSchema = z.int32().optional().default("0");
 
 /**
  * The alias of an identity provider, to only return the organizations linked to it. Cannot be combined with 'q'
  */
-export const gETAdminRealmsRealmOrganizationsQueryIdentityProviderSchema = z
-	.string()
-	.optional()
-	.describe(
-		"The alias of an identity provider, to only return the organizations linked to it. Cannot be combined with 'q'",
-	);
+export const gETAdminRealmsRealmOrganizationsQueryIdentityProviderSchema = z.string().optional();
 
 /**
  * The maximum number of results to be returned - defaults to 10
  */
-export const gETAdminRealmsRealmOrganizationsQueryMaxSchema = z
-	.int32()
-	.optional()
-	.default("10")
-	.describe("The maximum number of results to be returned - defaults to 10");
+export const gETAdminRealmsRealmOrganizationsQueryMaxSchema = z.int32().optional().default("10");
 
 /**
  * A query to search for custom attributes, in the format 'key1:value2 key2:value2'
  */
-export const gETAdminRealmsRealmOrganizationsQueryQSchema = z
-	.string()
-	.optional()
-	.describe("A query to search for custom attributes, in the format 'key1:value2 key2:value2'");
+export const gETAdminRealmsRealmOrganizationsQueryQSchema = z.string().optional();
 
 /**
  * A String representing either an organization name or domain
  */
-export const gETAdminRealmsRealmOrganizationsQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe("A String representing either an organization name or domain");
+export const gETAdminRealmsRealmOrganizationsQuerySearchSchema = z.string().optional();
 
 export const gETAdminRealmsRealmOrganizationsStatus200Schema = z.array(
 	organizationRepresentationSchema,
@@ -4819,9 +4679,7 @@ export const gETAdminRealmsRealmOrganizationsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsStatus201Schema = z.unknown();
 
@@ -4847,43 +4705,29 @@ export const pOSTAdminRealmsRealmOrganizationsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsCountPathRealmSchema = z.string();
 
 /**
  * Boolean which defines whether the param 'search' must match exactly or not
  */
-export const gETAdminRealmsRealmOrganizationsCountQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean which defines whether the param 'search' must match exactly or not");
+export const gETAdminRealmsRealmOrganizationsCountQueryExactSchema = z.boolean().optional();
 
 /**
  * The alias of an identity provider, to only count the organizations linked to it. Cannot be combined with 'q'
  */
 export const gETAdminRealmsRealmOrganizationsCountQueryIdentityProviderSchema = z
 	.string()
-	.optional()
-	.describe(
-		"The alias of an identity provider, to only count the organizations linked to it. Cannot be combined with 'q'",
-	);
+	.optional();
 
 /**
  * A query to search for custom attributes, in the format 'key1:value2 key2:value2'
  */
-export const gETAdminRealmsRealmOrganizationsCountQueryQSchema = z
-	.string()
-	.optional()
-	.describe("A query to search for custom attributes, in the format 'key1:value2 key2:value2'");
+export const gETAdminRealmsRealmOrganizationsCountQueryQSchema = z.string().optional();
 
 /**
  * A String representing either an organization name or domain
  */
-export const gETAdminRealmsRealmOrganizationsCountQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe("A String representing either an organization name or domain");
+export const gETAdminRealmsRealmOrganizationsCountQuerySearchSchema = z.string().optional();
 
 export const gETAdminRealmsRealmOrganizationsCountStatus200Schema = z.int();
 
@@ -4909,9 +4753,7 @@ export const gETAdminRealmsRealmOrganizationsCountQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmPartialExportPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmPartialExportPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmPartialExportQueryExportClientsSchema = z.boolean().optional();
 
@@ -4941,9 +4783,7 @@ export const pOSTAdminRealmsRealmPartialExportQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmPartialImportPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmPartialImportPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmPartialImportStatus200Schema = z.object({});
 
@@ -4968,9 +4808,7 @@ export const pOSTAdminRealmsRealmPartialImportPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmPushRevocationPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmPushRevocationPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmPushRevocationStatus200Schema = globalRequestResultSchema;
 
@@ -4989,7 +4827,7 @@ export const pOSTAdminRealmsRealmPushRevocationPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmRolesQueryBriefRepresentationSchema = z
 	.boolean()
@@ -5024,7 +4862,7 @@ export const gETAdminRealmsRealmRolesQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmRolesPathRealmSchema = z.string().describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmRolesPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmRolesStatus201Schema = z.unknown();
 
@@ -5057,9 +4895,7 @@ export const pOSTAdminRealmsRealmRolesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmSessionsSessionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmSessionsSessionPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmSessionsSessionPathSessionSchema = z.string();
 
@@ -5094,9 +4930,7 @@ export const dELETEAdminRealmsRealmSessionsSessionQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmTestSMTPConnectionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmTestSMTPConnectionPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmTestSMTPConnectionStatus204Schema = z.void();
 
@@ -5119,143 +4953,87 @@ export const pOSTAdminRealmsRealmTestSMTPConnectionPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersPathRealmSchema = z.string().describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersPathRealmSchema = z.string();
 
 /**
  * Boolean which defines whether brief representations are returned (default: false)
  */
-export const gETAdminRealmsRealmUsersQueryBriefRepresentationSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean which defines whether brief representations are returned (default: false)");
+export const gETAdminRealmsRealmUsersQueryBriefRepresentationSchema = z.boolean().optional();
 
 /**
  * Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
  */
-export const gETAdminRealmsRealmUsersQueryCreatedAfterSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds",
-	);
+export const gETAdminRealmsRealmUsersQueryCreatedAfterSchema = z.string().optional();
 
 /**
  * Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
  */
-export const gETAdminRealmsRealmUsersQueryCreatedBeforeSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds",
-	);
+export const gETAdminRealmsRealmUsersQueryCreatedBeforeSchema = z.string().optional();
 
 /**
  * A String contained in email, or the complete email, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersQueryEmailSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in email, or the complete email, if param "exact" is true');
+export const gETAdminRealmsRealmUsersQueryEmailSchema = z.string().optional();
 
 /**
  * whether the email has been verified
  */
-export const gETAdminRealmsRealmUsersQueryEmailVerifiedSchema = z
-	.boolean()
-	.optional()
-	.describe("whether the email has been verified");
+export const gETAdminRealmsRealmUsersQueryEmailVerifiedSchema = z.boolean().optional();
 
 /**
  * Boolean representing if user is enabled or not
  */
-export const gETAdminRealmsRealmUsersQueryEnabledSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean representing if user is enabled or not");
+export const gETAdminRealmsRealmUsersQueryEnabledSchema = z.boolean().optional();
 
 /**
  * Boolean which defines whether the params "last", "first", "email" and "username" must match exactly
  */
-export const gETAdminRealmsRealmUsersQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe(
-		'Boolean which defines whether the params "last", "first", "email" and "username" must match exactly',
-	);
+export const gETAdminRealmsRealmUsersQueryExactSchema = z.boolean().optional();
 
 /**
  * Pagination offset
  */
-export const gETAdminRealmsRealmUsersQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("Pagination offset");
+export const gETAdminRealmsRealmUsersQueryFirstSchema = z.int32().optional();
 
 /**
  * A String contained in firstName, or the complete firstName, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersQueryFirstNameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in firstName, or the complete firstName, if param "exact" is true');
+export const gETAdminRealmsRealmUsersQueryFirstNameSchema = z.string().optional();
 
 /**
  * The alias of an Identity Provider linked to the user
  */
-export const gETAdminRealmsRealmUsersQueryIdpAliasSchema = z
-	.string()
-	.optional()
-	.describe("The alias of an Identity Provider linked to the user");
+export const gETAdminRealmsRealmUsersQueryIdpAliasSchema = z.string().optional();
 
 /**
  * The userId at an Identity Provider linked to the user
  */
-export const gETAdminRealmsRealmUsersQueryIdpUserIdSchema = z
-	.string()
-	.optional()
-	.describe("The userId at an Identity Provider linked to the user");
+export const gETAdminRealmsRealmUsersQueryIdpUserIdSchema = z.string().optional();
 
 /**
  * A String contained in lastName, or the complete lastName, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersQueryLastNameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in lastName, or the complete lastName, if param "exact" is true');
+export const gETAdminRealmsRealmUsersQueryLastNameSchema = z.string().optional();
 
 /**
  * Maximum results size (defaults to 100)
  */
-export const gETAdminRealmsRealmUsersQueryMaxSchema = z
-	.int32()
-	.optional()
-	.describe("Maximum results size (defaults to 100)");
+export const gETAdminRealmsRealmUsersQueryMaxSchema = z.int32().optional();
 
 /**
  * A query to search for custom attributes, in the format 'key1:value2 key2:value2'
  */
-export const gETAdminRealmsRealmUsersQueryQSchema = z
-	.string()
-	.optional()
-	.describe("A query to search for custom attributes, in the format 'key1:value2 key2:value2'");
+export const gETAdminRealmsRealmUsersQueryQSchema = z.string().optional();
 
 /**
  * A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.
  */
-export const gETAdminRealmsRealmUsersQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe(
-		'A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.',
-	);
+export const gETAdminRealmsRealmUsersQuerySearchSchema = z.string().optional();
 
 /**
  * A String contained in username, or the complete username, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersQueryUsernameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in username, or the complete username, if param "exact" is true');
+export const gETAdminRealmsRealmUsersQueryUsernameSchema = z.string().optional();
 
 export const gETAdminRealmsRealmUsersStatus200Schema = z.array(userRepresentationSchema);
 
@@ -5291,7 +5069,7 @@ export const gETAdminRealmsRealmUsersQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersPathRealmSchema = z.string().describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersStatus201Schema = z.unknown();
 
@@ -5321,9 +5099,7 @@ export const pOSTAdminRealmsRealmUsersPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersManagementPermissionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersManagementPermissionsStatus200Schema =
 	managementPermissionReferenceSchema;
@@ -5343,9 +5119,7 @@ export const gETAdminRealmsRealmUsersManagementPermissionsPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersManagementPermissionsPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersManagementPermissionsStatus200Schema =
 	managementPermissionReferenceSchema;
@@ -5368,121 +5142,72 @@ export const pUTAdminRealmsRealmUsersManagementPermissionsPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersCountPathRealmSchema = z.string();
 
 /**
  * Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
  */
-export const gETAdminRealmsRealmUsersCountQueryCreatedAfterSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only return users created after (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds",
-	);
+export const gETAdminRealmsRealmUsersCountQueryCreatedAfterSchema = z.string().optional();
 
 /**
  * Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds
  */
-export const gETAdminRealmsRealmUsersCountQueryCreatedBeforeSchema = z
-	.string()
-	.optional()
-	.describe(
-		"Only return users created before (inclusive) the given date, in ISO-8601 format (yyyy-MM-dd) or epoch milliseconds",
-	);
+export const gETAdminRealmsRealmUsersCountQueryCreatedBeforeSchema = z.string().optional();
 
 /**
  * A String contained in email, or the complete email, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersCountQueryEmailSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in email, or the complete email, if param "exact" is true');
+export const gETAdminRealmsRealmUsersCountQueryEmailSchema = z.string().optional();
 
 /**
  * whether the email has been verified
  */
-export const gETAdminRealmsRealmUsersCountQueryEmailVerifiedSchema = z
-	.boolean()
-	.optional()
-	.describe("whether the email has been verified");
+export const gETAdminRealmsRealmUsersCountQueryEmailVerifiedSchema = z.boolean().optional();
 
 /**
  * Boolean representing if user is enabled or not
  */
-export const gETAdminRealmsRealmUsersCountQueryEnabledSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean representing if user is enabled or not");
+export const gETAdminRealmsRealmUsersCountQueryEnabledSchema = z.boolean().optional();
 
 /**
  * Boolean which defines whether the params "last", "first", "email" and "username" must match exactly
  */
-export const gETAdminRealmsRealmUsersCountQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe(
-		'Boolean which defines whether the params "last", "first", "email" and "username" must match exactly',
-	);
+export const gETAdminRealmsRealmUsersCountQueryExactSchema = z.boolean().optional();
 
 /**
  * A String contained in firstName, or the complete firstName, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersCountQueryFirstNameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in firstName, or the complete firstName, if param "exact" is true');
+export const gETAdminRealmsRealmUsersCountQueryFirstNameSchema = z.string().optional();
 
 /**
  * The alias of an Identity Provider linked to the user
  */
-export const gETAdminRealmsRealmUsersCountQueryIdpAliasSchema = z
-	.string()
-	.optional()
-	.describe("The alias of an Identity Provider linked to the user");
+export const gETAdminRealmsRealmUsersCountQueryIdpAliasSchema = z.string().optional();
 
 /**
  * The userId at an Identity Provider linked to the user
  */
-export const gETAdminRealmsRealmUsersCountQueryIdpUserIdSchema = z
-	.string()
-	.optional()
-	.describe("The userId at an Identity Provider linked to the user");
+export const gETAdminRealmsRealmUsersCountQueryIdpUserIdSchema = z.string().optional();
 
 /**
  * A String contained in lastName, or the complete lastName, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersCountQueryLastNameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in lastName, or the complete lastName, if param "exact" is true');
+export const gETAdminRealmsRealmUsersCountQueryLastNameSchema = z.string().optional();
 
 /**
  * A query to search for custom attributes, in the format 'key1:value2 key2:value2'
  */
-export const gETAdminRealmsRealmUsersCountQueryQSchema = z
-	.string()
-	.optional()
-	.describe("A query to search for custom attributes, in the format 'key1:value2 key2:value2'");
+export const gETAdminRealmsRealmUsersCountQueryQSchema = z.string().optional();
 
 /**
  * A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.
  */
-export const gETAdminRealmsRealmUsersCountQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe(
-		'A String contained in username, first or last name, or email. Default search behavior is prefix-based (e.g., foo or foo*). Use *foo* for infix search and "foo" for exact search.',
-	);
+export const gETAdminRealmsRealmUsersCountQuerySearchSchema = z.string().optional();
 
 /**
  * A String contained in username, or the complete username, if param "exact" is true
  */
-export const gETAdminRealmsRealmUsersCountQueryUsernameSchema = z
-	.string()
-	.optional()
-	.describe('A String contained in username, or the complete username, if param "exact" is true');
+export const gETAdminRealmsRealmUsersCountQueryUsernameSchema = z.string().optional();
 
 export const gETAdminRealmsRealmUsersCountStatus200Schema = z.int32();
 
@@ -5517,9 +5242,7 @@ export const gETAdminRealmsRealmUsersCountQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersProfilePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersProfilePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersProfileStatus200Schema = UPConfigSchema;
 
@@ -5538,9 +5261,7 @@ export const gETAdminRealmsRealmUsersProfilePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersProfilePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersProfilePathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersProfileStatus200Schema = UPConfigSchema;
 
@@ -5561,9 +5282,7 @@ export const pUTAdminRealmsRealmUsersProfilePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersProfileMetadataPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersProfileMetadataPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersProfileMetadataStatus200Schema = userProfileMetadataSchema;
 
@@ -5582,43 +5301,27 @@ export const gETAdminRealmsRealmUsersProfileMetadataPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmWorkflowsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmWorkflowsPathRealmSchema = z.string();
 
 /**
  * Boolean which defines whether the param 'search' must match exactly or not
  */
-export const gETAdminRealmsRealmWorkflowsQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean which defines whether the param 'search' must match exactly or not");
+export const gETAdminRealmsRealmWorkflowsQueryExactSchema = z.boolean().optional();
 
 /**
  * The position of the first result to be processed (pagination offset)
  */
-export const gETAdminRealmsRealmWorkflowsQueryFirstSchema = z
-	.int32()
-	.optional()
-	.default("0")
-	.describe("The position of the first result to be processed (pagination offset)");
+export const gETAdminRealmsRealmWorkflowsQueryFirstSchema = z.int32().optional().default("0");
 
 /**
  * The maximum number of results to be returned - defaults to 10
  */
-export const gETAdminRealmsRealmWorkflowsQueryMaxSchema = z
-	.int32()
-	.optional()
-	.default("10")
-	.describe("The maximum number of results to be returned - defaults to 10");
+export const gETAdminRealmsRealmWorkflowsQueryMaxSchema = z.int32().optional().default("10");
 
 /**
  * A String representing the workflow name - either partial or exact
  */
-export const gETAdminRealmsRealmWorkflowsQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe("A String representing the workflow name - either partial or exact");
+export const gETAdminRealmsRealmWorkflowsQuerySearchSchema = z.string().optional();
 
 export const gETAdminRealmsRealmWorkflowsStatus200Schema = workflowRepresentationSchema;
 
@@ -5643,9 +5346,7 @@ export const gETAdminRealmsRealmWorkflowsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmWorkflowsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmWorkflowsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmWorkflowsStatus201Schema = z.unknown();
 
@@ -5666,25 +5367,17 @@ export const pOSTAdminRealmsRealmWorkflowsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmWorkflowsMigratePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmWorkflowsMigratePathRealmSchema = z.string();
 
 /**
  * A String representing the id of the step to migrate from
  */
-export const pOSTAdminRealmsRealmWorkflowsMigrateQueryFromSchema = z
-	.string()
-	.optional()
-	.describe("A String representing the id of the step to migrate from");
+export const pOSTAdminRealmsRealmWorkflowsMigrateQueryFromSchema = z.string().optional();
 
 /**
  * A String representing the id of the step to migrate to
  */
-export const pOSTAdminRealmsRealmWorkflowsMigrateQueryToSchema = z
-	.string()
-	.optional()
-	.describe("A String representing the id of the step to migrate to");
+export const pOSTAdminRealmsRealmWorkflowsMigrateQueryToSchema = z.string().optional();
 
 export const pOSTAdminRealmsRealmWorkflowsMigrateStatus204Schema = z.void();
 
@@ -5708,26 +5401,17 @@ export const pOSTAdminRealmsRealmWorkflowsMigrateQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmWorkflowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmWorkflowsIdPathRealmSchema = z.string();
 
 /**
  * Workflow identifier
  */
-export const gETAdminRealmsRealmWorkflowsIdPathIdSchema = z
-	.string()
-	.describe("Workflow identifier");
+export const gETAdminRealmsRealmWorkflowsIdPathIdSchema = z.string();
 
 /**
  * Indicates whether the workflow and step ids should be included in the representation or not - defaults to true
  */
-export const gETAdminRealmsRealmWorkflowsIdQueryIncludeIdSchema = z
-	.boolean()
-	.optional()
-	.describe(
-		"Indicates whether the workflow and step ids should be included in the representation or not - defaults to true",
-	);
+export const gETAdminRealmsRealmWorkflowsIdQueryIncludeIdSchema = z.boolean().optional();
 
 export const gETAdminRealmsRealmWorkflowsIdStatus200Schema = workflowRepresentationSchema;
 
@@ -5751,16 +5435,12 @@ export const gETAdminRealmsRealmWorkflowsIdQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmWorkflowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmWorkflowsIdPathRealmSchema = z.string();
 
 /**
  * Workflow identifier
  */
-export const pUTAdminRealmsRealmWorkflowsIdPathIdSchema = z
-	.string()
-	.describe("Workflow identifier");
+export const pUTAdminRealmsRealmWorkflowsIdPathIdSchema = z.string();
 
 export const pUTAdminRealmsRealmWorkflowsIdStatus204Schema = z.void();
 
@@ -5782,16 +5462,12 @@ export const pUTAdminRealmsRealmWorkflowsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmWorkflowsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmWorkflowsIdPathRealmSchema = z.string();
 
 /**
  * Workflow identifier
  */
-export const dELETEAdminRealmsRealmWorkflowsIdPathIdSchema = z
-	.string()
-	.describe("Workflow identifier");
+export const dELETEAdminRealmsRealmWorkflowsIdPathIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmWorkflowsIdStatus204Schema = z.void();
 
@@ -5811,40 +5487,32 @@ export const dELETEAdminRealmsRealmWorkflowsIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathRealmSchema = z.string();
 
 /**
  * Workflow identifier
  */
-export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathIdSchema = z
-	.string()
-	.describe("Workflow identifier");
+export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathIdSchema = z.string();
 
 /**
  * Resource identifier
  */
-export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathResourceIdSchema = z
-	.string()
-	.describe("Resource identifier");
+export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathResourceIdSchema = z.string();
 
 /**
  * Resource type
  */
-export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathTypeSchema = z
-	.enum(["USERS", "CLIENTS"])
-	.describe("Resource type");
+export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdPathTypeSchema = z.enum([
+	"USERS",
+	"CLIENTS",
+]);
 
 /**
  * Optional value representing the time to schedule the first workflow step. The value is either an integer representing the seconds from now, an integer followed by 'ms' representing milliseconds from now, or an ISO-8601 date string.
  */
 export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdQueryNotBeforeSchema = z
 	.string()
-	.optional()
-	.describe(
-		"Optional value representing the time to schedule the first workflow step. The value is either an integer representing the seconds from now, an integer followed by 'ms' representing milliseconds from now, or an ISO-8601 date string.",
-	);
+	.optional();
 
 export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdStatus204Schema = z.void();
 
@@ -5870,30 +5538,26 @@ export const pOSTAdminRealmsRealmWorkflowsIdActivateTypeResourceIdQuerySchema = 
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathRealmSchema = z.string();
 
 /**
  * Workflow identifier
  */
-export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathIdSchema = z
-	.string()
-	.describe("Workflow identifier");
+export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathIdSchema = z.string();
 
 /**
  * Resource identifier
  */
-export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathResourceIdSchema = z
-	.string()
-	.describe("Resource identifier");
+export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathResourceIdSchema =
+	z.string();
 
 /**
  * Resource type
  */
-export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathTypeSchema = z
-	.enum(["USERS", "CLIENTS"])
-	.describe("Resource type");
+export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathTypeSchema = z.enum([
+	"USERS",
+	"CLIENTS",
+]);
 
 export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdStatus204Schema = z.void();
 
@@ -5915,9 +5579,7 @@ export const pOSTAdminRealmsRealmWorkflowsIdDeactivateTypeResourceIdPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -5940,9 +5602,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmClientScopesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -5974,9 +5634,7 @@ export const pUTAdminRealmsRealmClientScopesClientScopeIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientScopesClientScopeIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -6006,7 +5664,7 @@ export const dELETEAdminRealmsRealmClientScopesClientScopeIdPathSchema = z.objec
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddModelsPathClientScopeIdSchema =
 	z.string();
@@ -6031,9 +5689,8 @@ export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersAddMode
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathClientScopeIdSchema =
 	z.string();
@@ -6055,9 +5712,8 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPa
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsPathClientScopeIdSchema =
 	z.string();
@@ -6087,9 +5743,8 @@ export const pOSTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsP
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6097,9 +5752,8 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsId
 /**
  * Mapper id
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdStatus200Schema =
 	protocolMapperRepresentationSchema;
@@ -6118,9 +5772,8 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsId
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6128,9 +5781,8 @@ export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsId
 /**
  * Mapper id
  */
-export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdStatus204Schema =
 	z.void();
@@ -6153,7 +5805,7 @@ export const pUTAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsId
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6161,9 +5813,8 @@ export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModel
 /**
  * Mapper id
  */
-export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModelsIdStatus204Schema =
 	z.void();
@@ -6183,7 +5834,7 @@ export const dELETEAdminRealmsRealmClientScopesClientScopeIdProtocolMappersModel
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersProtocolProtocolPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersProtocolProtocolPathClientScopeIdSchema =
 	z.string();
@@ -6210,9 +5861,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdProtocolMappersProtocol
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsPathClientScopeIdSchema =
 	z.string();
@@ -6232,7 +5881,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsPathSchema
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6258,7 +5907,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6288,7 +5937,7 @@ export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCl
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6319,7 +5968,7 @@ export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClients
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientAvailablePathClientScopeIdSchema =
 	z.string();
@@ -6347,7 +5996,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientCompositePathClientScopeIdSchema =
 	z.string();
@@ -6359,7 +6008,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsClientCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -6386,9 +6035,8 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsClientsCli
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -6408,9 +6056,8 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathS
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -6434,9 +6081,8 @@ export const pOSTAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPath
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -6463,7 +6109,7 @@ export const dELETEAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmPa
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmAvailablePathClientScopeIdSchema =
 	z.string();
@@ -6485,7 +6131,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmAvail
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompositePathClientScopeIdSchema =
 	z.string();
@@ -6494,7 +6140,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompo
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -6518,9 +6164,7 @@ export const gETAdminRealmsRealmClientScopesClientScopeIdScopeMappingsRealmCompo
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -6543,9 +6187,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmClientTemplatesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -6577,9 +6219,7 @@ export const pUTAdminRealmsRealmClientTemplatesClientScopeIdPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdPathClientScopeIdSchema = z.string();
 
@@ -6609,7 +6249,7 @@ export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdPathSchema = z.ob
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddModelsPathClientScopeIdSchema =
 	z.string();
@@ -6634,9 +6274,8 @@ export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersAddM
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPathClientScopeIdSchema =
 	z.string();
@@ -6658,7 +6297,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsPathClientScopeIdSchema =
 	z.string();
@@ -6689,7 +6328,7 @@ export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersMode
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6697,9 +6336,8 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
 /**
  * Mapper id
  */
-export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdStatus200Schema =
 	protocolMapperRepresentationSchema;
@@ -6719,7 +6357,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
  * realm name (not id!)
  */
 export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6727,9 +6365,8 @@ export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
 /**
  * Mapper id
  */
-export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdStatus204Schema =
 	z.void();
@@ -6752,7 +6389,7 @@ export const pUTAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModel
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathClientScopeIdSchema =
 	z.string();
@@ -6761,7 +6398,7 @@ export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersMo
  * Mapper id
  */
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdPathIdSchema =
-	z.string().describe("Mapper id");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersModelsIdStatus204Schema =
 	z.void();
@@ -6781,7 +6418,7 @@ export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersMo
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersProtocolProtocolPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersProtocolProtocolPathClientScopeIdSchema =
 	z.string();
@@ -6808,9 +6445,8 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdProtocolMappersProto
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsPathClientScopeIdSchema =
 	z.string();
@@ -6831,7 +6467,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsPathSch
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6858,7 +6494,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6889,7 +6525,7 @@ export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClient
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientPathClientScopeIdSchema =
 	z.string();
@@ -6920,7 +6556,7 @@ export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClie
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientAvailablePathClientScopeIdSchema =
 	z.string();
@@ -6948,7 +6584,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientCompositePathClientScopeIdSchema =
 	z.string();
@@ -6960,7 +6596,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClientsClientCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -6987,9 +6623,8 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsClients
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -7011,9 +6646,8 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPa
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -7038,9 +6672,8 @@ export const pOSTAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmP
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmPathClientScopeIdSchema =
 	z.string();
@@ -7066,7 +6699,7 @@ export const dELETEAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsReal
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmAvailablePathClientScopeIdSchema =
 	z.string();
@@ -7089,7 +6722,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmAv
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCompositePathClientScopeIdSchema =
 	z.string();
@@ -7098,7 +6731,7 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCo
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -7123,16 +6756,12 @@ export const gETAdminRealmsRealmClientTemplatesClientScopeIdScopeMappingsRealmCo
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidStatus200Schema = clientRepresentationSchema;
 
@@ -7147,16 +6776,12 @@ export const gETAdminRealmsRealmClientsClientUuidPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pUTAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidStatus204Schema = z.void();
 
@@ -7182,16 +6807,12 @@ export const pUTAdminRealmsRealmClientsClientUuidPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidPathClientUuidSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidStatus204Schema = z.void();
 
@@ -7206,16 +6827,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerStatus200Schema =
 	resourceServerRepresentationSchema;
@@ -7231,16 +6849,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPathSchema =
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPathClientUuidSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerStatus204Schema = z.void();
 
@@ -7258,16 +6873,14 @@ export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerPathSchema =
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportStatus204Schema =
 	z.void();
@@ -7286,15 +6899,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerImportPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionQueryFieldsSchema = z
 	.string()
@@ -7377,15 +6989,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionQu
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionStatus201Schema =
 	z.unknown();
@@ -7408,13 +7019,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionP
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluatePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluatePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionEvaluateStatus200Schema =
 	policyEvaluationResponseSchema;
@@ -7449,13 +7060,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionE
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionProvidersPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionProvidersPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionProvidersStatus200Schema =
 	z.array(policyProviderRepresentationSchema);
@@ -7475,13 +7086,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionPr
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSearchPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSearchPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSearchQueryFieldsSchema =
 	z.string().optional();
@@ -7524,16 +7135,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPermissionSe
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyQueryFieldsSchema = z
 	.string()
@@ -7614,16 +7223,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyQueryS
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyStatus201Schema =
 	z.unknown();
@@ -7644,13 +7251,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyPathS
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluatePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluatePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvaluateStatus200Schema =
 	policyEvaluationResponseSchema;
@@ -7684,13 +7291,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyEvalu
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvidersPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvidersPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvidersStatus200Schema =
 	z.array(policyProviderRepresentationSchema);
@@ -7708,15 +7315,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicyProvid
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearchQueryFieldsSchema =
 	z.string().optional();
@@ -7759,16 +7365,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerPolicySearch
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQueryIdSchema = z
 	.string()
@@ -7843,15 +7447,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQuer
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourcePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQueryIdSchema = z
 	.string()
@@ -7938,13 +7541,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceQue
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearchPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearchPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSearchQueryIdSchema = z
 	.string()
@@ -8029,13 +7632,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceSear
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdQueryIdSchema =
 	z.string().optional();
@@ -8118,13 +7721,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceReso
  * realm name (not id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdQueryIdSchema =
 	z.string().optional();
@@ -8211,13 +7814,13 @@ export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceReso
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdQueryIdSchema =
 	z.string().optional();
@@ -8301,13 +7904,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceR
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdAttributesPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdAttributesPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdAttributesQueryIdSchema =
 	z.string().optional();
@@ -8385,13 +7988,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceReso
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPermissionsPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdPermissionsQueryIdSchema =
 	z.string().optional();
@@ -8475,13 +8078,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceReso
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdScopesPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdScopesPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceResourceIdScopesQueryIdSchema =
 	z.string().optional();
@@ -8564,16 +8167,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerResourceReso
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeQueryFirstSchema = z
 	.int32()
@@ -8613,16 +8214,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeQuerySc
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeStatus200Schema =
 	z.unknown();
@@ -8642,15 +8241,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopePathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchQueryNameSchema = z
 	.string()
@@ -8689,15 +8287,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeSearchQ
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathScopeIdSchema =
 	z.string();
@@ -8725,15 +8322,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeId
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathScopeIdSchema =
 	z.string();
@@ -8760,13 +8356,13 @@ export const pUTAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeId
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPathScopeIdSchema =
 	z.string();
@@ -8790,13 +8386,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScop
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPermissionsPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdPermissionsPathScopeIdSchema =
 	z.string();
@@ -8827,13 +8423,13 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeId
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdResourcesPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdResourcesPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeIdResourcesPathScopeIdSchema =
 	z.string();
@@ -8863,16 +8459,14 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerScopeScopeId
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsStatus200Schema =
 	resourceServerRepresentationSchema;
@@ -8888,16 +8482,12 @@ export const gETAdminRealmsRealmClientsClientUuidAuthzResourceServerSettingsPath
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathAttrSchema = z.string();
 
@@ -8916,16 +8506,14 @@ export const gETAdminRealmsRealmClientsClientUuidCertificatesAttrPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathAttrSchema =
 	z.string();
@@ -8948,16 +8536,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrDownloadPathSc
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathAttrSchema =
 	z.string();
@@ -8978,13 +8564,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGeneratePathSc
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDownloadPathAttrSchema =
 	z.string();
@@ -9009,16 +8595,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrGenerateAndDow
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathAttrSchema = z.string();
 
@@ -9038,13 +8622,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadPathSche
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertificatePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertificatePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertificatePathAttrSchema =
 	z.string();
@@ -9066,16 +8650,12 @@ export const pOSTAdminRealmsRealmClientsClientUuidCertificatesAttrUploadCertific
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidClientSecretPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidClientSecretPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidClientSecretPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidClientSecretPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidClientSecretStatus200Schema =
 	credentialRepresentationSchema;
@@ -9091,16 +8671,12 @@ export const gETAdminRealmsRealmClientsClientUuidClientSecretPathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidClientSecretPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidClientSecretPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidClientSecretPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidClientSecretPathClientUuidSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidClientSecretStatus200Schema =
 	credentialRepresentationSchema;
@@ -9116,16 +8692,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidClientSecretPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedStatus200Schema =
 	credentialRepresentationSchema;
@@ -9141,16 +8714,13 @@ export const gETAdminRealmsRealmClientsClientUuidClientSecretRotatedPathSchema =
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPathClientUuidSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedStatus200Schema =
 	z.unknown();
@@ -9166,16 +8736,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidClientSecretRotatedPathSchem
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -9192,15 +8759,14 @@ export const gETAdminRealmsRealmClientsClientUuidDefaultClientScopesPathSchema =
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -9224,13 +8790,13 @@ export const pUTAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeI
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -9254,13 +8820,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidDefaultClientScopesClientSco
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAccessTokenPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAccessTokenPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAccessTokenQueryAudienceSchema =
 	z.string().optional();
@@ -9311,13 +8877,13 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleAc
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleIdTokenPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleIdTokenPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleIdTokenQueryAudienceSchema =
 	z.string().optional();
@@ -9366,13 +8932,13 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleId
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSamlResponsePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSamlResponsePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSamlResponseQueryAudienceSchema =
 	z.string().optional();
@@ -9411,13 +8977,13 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleSa
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUserinfoPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUserinfoPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUserinfoQueryScopeSchema =
 	z.string().optional();
@@ -9455,15 +9021,14 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesGenerateExampleUs
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersQueryScopeSchema = z
 	.string()
@@ -9498,19 +9063,19 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesProtocolMappersQu
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdGrantedPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdGrantedPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 /**
  * either realm name OR client UUID
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdGrantedPathRoleContainerIdSchema =
-	z.string().describe("either realm name OR client UUID");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdGrantedQueryScopeSchema =
 	z.string().optional();
@@ -9547,19 +9112,19 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRole
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdNotGrantedPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdNotGrantedPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 /**
  * either realm name OR client UUID
  */
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdNotGrantedPathRoleContainerIdSchema =
-	z.string().describe("either realm name OR client UUID");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRoleContainerIdNotGrantedQueryScopeSchema =
 	z.string().optional();
@@ -9595,15 +9160,14 @@ export const gETAdminRealmsRealmClientsClientUuidEvaluateScopesScopeMappingsRole
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderIdPathProviderIdSchema =
 	z.string();
@@ -9626,16 +9190,13 @@ export const gETAdminRealmsRealmClientsClientUuidInstallationProvidersProviderId
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsStatus200Schema =
 	managementPermissionReferenceSchema;
@@ -9651,16 +9212,13 @@ export const gETAdminRealmsRealmClientsClientUuidManagementPermissionsPathSchema
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsPathClientUuidSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsStatus200Schema =
 	managementPermissionReferenceSchema;
@@ -9679,16 +9237,12 @@ export const pUTAdminRealmsRealmClientsClientUuidManagementPermissionsPathSchema
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidNodesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidNodesPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidNodesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidNodesPathClientUuidSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidNodesStatus204Schema = z.void();
 
@@ -9712,16 +9266,12 @@ export const pOSTAdminRealmsRealmClientsClientUuidNodesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathClientUuidSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathNodeSchema = z.string();
 
@@ -9739,16 +9289,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidNodesNodePathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountStatus200Schema = z.record(
 	z.string(),
@@ -9766,24 +9313,19 @@ export const gETAdminRealmsRealmClientsClientUuidOfflineSessionCountPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsPathClientUuidSchema = z.string();
 
 /**
  * Paging offset
  */
 export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("Paging offset");
+	.optional();
 
 /**
  * Maximum results size.
@@ -9791,8 +9333,7 @@ export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsQueryFirstSchema
 export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum results size.");
+	.default("100");
 
 export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsStatus200Schema = z.array(
 	userSessionRepresentationSchema,
@@ -9814,16 +9355,13 @@ export const gETAdminRealmsRealmClientsClientUuidOfflineSessionsQuerySchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesStatus200Schema = z.array(
 	clientScopeRepresentationSchema,
@@ -9841,13 +9379,13 @@ export const gETAdminRealmsRealmClientsClientUuidOptionalClientScopesPathSchema 
  * realm name (not id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -9871,13 +9409,13 @@ export const pUTAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScope
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientScopeIdPathClientScopeIdSchema =
 	z.string();
@@ -9900,16 +9438,14 @@ export const dELETEAdminRealmsRealmClientsClientUuidOptionalClientScopesClientSc
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsStatus204Schema =
 	z.void();
@@ -9929,16 +9465,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersAddModelsPathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsStatus200Schema = z.array(
 	protocolMapperRepresentationSchema,
@@ -9955,16 +9488,13 @@ export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathSchema
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsStatus201Schema =
 	z.unknown();
@@ -9989,23 +9519,19 @@ export const pOSTAdminRealmsRealmClientsClientUuidProtocolMappersModelsPathSchem
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema =
+	z.string();
 
 /**
  * Mapper id
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdStatus200Schema =
 	protocolMapperRepresentationSchema;
@@ -10022,23 +9548,19 @@ export const gETAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathSche
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema =
+	z.string();
 
 /**
  * Mapper id
  */
-export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema = z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdStatus204Schema = z.void();
 
@@ -10057,23 +9579,20 @@ export const pUTAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathSche
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathClientUuidSchema =
+	z.string();
 
 /**
  * Mapper id
  */
-export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema = z
-	.string()
-	.describe("Mapper id");
+export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathIdSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdStatus204Schema =
 	z.void();
@@ -10090,15 +9609,14 @@ export const dELETEAdminRealmsRealmClientsClientUuidProtocolMappersModelsIdPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocolPathProtocolSchema =
 	z.string();
@@ -10120,16 +9638,12 @@ export const gETAdminRealmsRealmClientsClientUuidProtocolMappersProtocolProtocol
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationPathClientUuidSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationStatus200Schema =
 	globalRequestResultSchema;
@@ -10145,16 +9659,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidPushRevocationPathSchema = z.o
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenStatus200Schema =
 	clientRepresentationSchema;
@@ -10170,16 +9682,12 @@ export const pOSTAdminRealmsRealmClientsClientUuidRegistrationAccessTokenPathSch
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesQueryBriefRepresentationSchema = z
 	.boolean()
@@ -10221,16 +9729,12 @@ export const gETAdminRealmsRealmClientsClientUuidRolesQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRolesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRolesPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRolesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRolesPathClientUuidSchema = z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidRolesStatus201Schema = z.unknown();
 
@@ -10266,23 +9770,17 @@ export const pOSTAdminRealmsRealmClientsClientUuidRolesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameStatus200Schema =
 	roleRepresentationSchema;
@@ -10308,23 +9806,17 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNamePathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNameStatus204Schema = z.void();
 
@@ -10358,23 +9850,17 @@ export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNamePathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathClientUuidSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathRoleNameSchema = z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameStatus204Schema = z.void();
 
@@ -10402,23 +9888,20 @@ export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNamePathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema =
+	z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -10446,23 +9929,20 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathSche
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema =
+	z.string();
 
 /**
  * role's name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus204Schema = z.void();
 
@@ -10493,23 +9973,20 @@ export const pOSTAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathSch
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathClientUuidSchema =
+	z.string();
 
 /**
  * role's name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathRoleNameSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesStatus204Schema =
 	z.void();
@@ -10542,19 +10019,19 @@ export const dELETEAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesPathS
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTargetClientUuidPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTargetClientUuidPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 /**
  * role's name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTargetClientUuidPathRoleNameSchema =
-	z.string().describe("role's name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsTargetClientUuidPathTargetClientUuidSchema =
 	z.string();
@@ -10592,22 +10069,20 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesClientsT
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPathRoleNameSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -10635,41 +10110,31 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameCompositesRealmPat
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathClientUuidSchema =
+	z.string();
 
 /**
  * the role name.
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathRoleNameSchema = z
-	.string()
-	.describe("the role name.");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsPathRoleNameSchema = z.string();
 
 /**
  * If false, return a full representation of the {@code GroupRepresentation} objects.
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe("If false, return a full representation of the {@code GroupRepresentation} objects.");
+	z.boolean().optional().default(true);
 
 /**
  * First result to return. Ignored if negative or {@code null}.
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("First result to return. Ignored if negative or {@code null}.");
+	.optional();
 
 /**
  * Maximum number of results to return. Unbounded if negative.
@@ -10677,8 +10142,7 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQueryFirstSc
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum number of results to return. Unbounded if negative.");
+	.default("100");
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -10713,13 +10177,13 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameGroupsQuerySchema 
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathRoleNameSchema =
 	z.string();
@@ -10755,13 +10219,13 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissi
  * realm name (not id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissionsPathRoleNameSchema =
 	z.string();
@@ -10799,40 +10263,31 @@ export const pUTAdminRealmsRealmClientsClientUuidRolesRoleNameManagementPermissi
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathClientUuidSchema =
+	z.string();
 
 /**
  * the role name.
  */
-export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathRoleNameSchema = z
-	.string()
-	.describe("the role name.");
+export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersPathRoleNameSchema = z.string();
 
 /**
  * Boolean which defines whether brief representations are returned (default: false)
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.describe("Boolean which defines whether brief representations are returned (default: false)");
+	z.boolean().optional();
 
 /**
  * first result to return. Ignored if negative or {@code null}.
  */
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("first result to return. Ignored if negative or {@code null}.");
+	.optional();
 
 /**
  * Maximum number of results to return. Unbounded if negative.
@@ -10840,8 +10295,7 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQueryFirstSch
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum number of results to return. Unbounded if negative.");
+	.default("100");
 
 export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersStatus200Schema =
 	z.array(userRepresentationSchema);
@@ -10874,16 +10328,12 @@ export const gETAdminRealmsRealmClientsClientUuidRolesRoleNameUsersQuerySchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsStatus200Schema =
 	mappingsRepresentationSchema;
@@ -10899,16 +10349,14 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientSchema =
 	z.string();
@@ -10928,16 +10376,14 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathS
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientSchema =
 	z.string();
@@ -10961,15 +10407,14 @@ export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPath
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPathClientSchema =
 	z.string();
@@ -10997,13 +10442,13 @@ export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientPa
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvailablePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvailablePathClientSchema =
 	z.string();
@@ -11026,13 +10471,13 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientAvail
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositePathClientUuidSchema =
-	z.string().describe("id of client (not client-id!)");
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositePathClientSchema =
 	z.string();
@@ -11041,7 +10486,7 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompo
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11066,16 +10511,13 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsClientsClientCompo
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11091,16 +10533,13 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathSchema = 
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmStatus204Schema = z.void();
 
@@ -11119,16 +10558,13 @@ export const pOSTAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathSchema =
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathClientUuidSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmStatus204Schema = z.void();
 
@@ -11147,16 +10583,14 @@ export const dELETEAdminRealmsRealmClientsClientUuidScopeMappingsRealmPathSchema
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailableStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11172,22 +10606,20 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmAvailablePath
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositePathRealmSchema =
+	z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositePathClientUuidSchema =
+	z.string();
 
 /**
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11208,16 +10640,13 @@ export const gETAdminRealmsRealmClientsClientUuidScopeMappingsRealmCompositeQuer
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserPathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserStatus200Schema =
 	userRepresentationSchema;
@@ -11233,16 +10662,12 @@ export const gETAdminRealmsRealmClientsClientUuidServiceAccountUserPathSchema = 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidSessionCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidSessionCountPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidSessionCountPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidSessionCountPathClientUuidSchema = z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidSessionCountStatus200Schema = z.record(
 	z.string(),
@@ -11260,16 +10685,13 @@ export const gETAdminRealmsRealmClientsClientUuidSessionCountPathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailablePathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailablePathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailablePathClientUuidSchema =
+	z.string();
 
 export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailableStatus200Schema =
 	globalRequestResultSchema;
@@ -11285,24 +10707,19 @@ export const gETAdminRealmsRealmClientsClientUuidTestNodesAvailablePathSchema = 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidUserSessionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmClientsClientUuidUserSessionsPathRealmSchema = z.string();
 
 /**
  * id of client (not client-id!)
  */
-export const gETAdminRealmsRealmClientsClientUuidUserSessionsPathClientUuidSchema = z
-	.string()
-	.describe("id of client (not client-id!)");
+export const gETAdminRealmsRealmClientsClientUuidUserSessionsPathClientUuidSchema = z.string();
 
 /**
  * Paging offset
  */
 export const gETAdminRealmsRealmClientsClientUuidUserSessionsQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("Paging offset");
+	.optional();
 
 /**
  * Maximum results size.
@@ -11310,8 +10727,7 @@ export const gETAdminRealmsRealmClientsClientUuidUserSessionsQueryFirstSchema = 
 export const gETAdminRealmsRealmClientsClientUuidUserSessionsQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum results size.");
+	.default("100");
 
 export const gETAdminRealmsRealmClientsClientUuidUserSessionsStatus200Schema = z.array(
 	userSessionRepresentationSchema,
@@ -11333,9 +10749,7 @@ export const gETAdminRealmsRealmClientsClientUuidUserSessionsQuerySchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdPathGroupIdSchema = z.string();
 
@@ -11354,9 +10768,7 @@ export const gETAdminRealmsRealmGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmGroupsGroupIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmGroupsGroupIdPathGroupIdSchema = z.string();
 
@@ -11386,9 +10798,7 @@ export const pUTAdminRealmsRealmGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmGroupsGroupIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmGroupsGroupIdPathGroupIdSchema = z.string();
 
@@ -11405,9 +10815,7 @@ export const dELETEAdminRealmsRealmGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdChildrenPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdChildrenPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdChildrenPathGroupIdSchema = z.string();
 
@@ -11417,18 +10825,12 @@ export const gETAdminRealmsRealmGroupsGroupIdChildrenPathGroupIdSchema = z.strin
 export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryBriefRepresentationSchema = z
 	.boolean()
 	.optional()
-	.default("false")
-	.describe(
-		"Boolean which defines whether brief groups representations are returned or not (default: false)",
-	);
+	.default("false");
 
 /**
  * Boolean which defines whether the params "search" must match exactly or not
  */
-export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe('Boolean which defines whether the params "search" must match exactly or not');
+export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryExactSchema = z.boolean().optional();
 
 /**
  * The position of the first result to be returned (pagination offset).
@@ -11436,8 +10838,7 @@ export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryExactSchema = z
 export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryFirstSchema = z
 	.int32()
 	.optional()
-	.default("0")
-	.describe("The position of the first result to be returned (pagination offset).");
+	.default("0");
 
 /**
  * The maximum number of results that are to be returned. Defaults to 10
@@ -11445,18 +10846,12 @@ export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryFirstSchema = z
 export const gETAdminRealmsRealmGroupsGroupIdChildrenQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("10")
-	.describe("The maximum number of results that are to be returned. Defaults to 10");
+	.default("10");
 
 /**
  * A String representing either an exact group name or a partial name, defaults to prefix search.
  */
-export const gETAdminRealmsRealmGroupsGroupIdChildrenQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe(
-		"A String representing either an exact group name or a partial name, defaults to prefix search.",
-	);
+export const gETAdminRealmsRealmGroupsGroupIdChildrenQuerySearchSchema = z.string().optional();
 
 /**
  * Boolean which defines whether to return the count of subgroups for each subgroup of this group (default: true)
@@ -11464,10 +10859,7 @@ export const gETAdminRealmsRealmGroupsGroupIdChildrenQuerySearchSchema = z
 export const gETAdminRealmsRealmGroupsGroupIdChildrenQuerySubGroupsCountSchema = z
 	.boolean()
 	.optional()
-	.default("true")
-	.describe(
-		"Boolean which defines whether to return the count of subgroups for each subgroup of this group (default: true)",
-	);
+	.default("true");
 
 export const gETAdminRealmsRealmGroupsGroupIdChildrenStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -11493,9 +10885,7 @@ export const gETAdminRealmsRealmGroupsGroupIdChildrenQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmGroupsGroupIdChildrenPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmGroupsGroupIdChildrenPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmGroupsGroupIdChildrenPathGroupIdSchema = z.string();
 
@@ -11529,9 +10919,7 @@ export const pOSTAdminRealmsRealmGroupsGroupIdChildrenPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdManagementPermissionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdManagementPermissionsPathGroupIdSchema = z.string();
 
@@ -11549,9 +10937,7 @@ export const gETAdminRealmsRealmGroupsGroupIdManagementPermissionsPathSchema = z
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmGroupsGroupIdManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmGroupsGroupIdManagementPermissionsPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmGroupsGroupIdManagementPermissionsPathGroupIdSchema = z.string();
 
@@ -11572,9 +10958,7 @@ export const pUTAdminRealmsRealmGroupsGroupIdManagementPermissionsPathSchema = z
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdMembersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdMembersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdMembersPathGroupIdSchema = z.string();
 
@@ -11583,26 +10967,17 @@ export const gETAdminRealmsRealmGroupsGroupIdMembersPathGroupIdSchema = z.string
  */
 export const gETAdminRealmsRealmGroupsGroupIdMembersQueryBriefRepresentationSchema = z
 	.boolean()
-	.optional()
-	.describe(
-		"Only return basic information (only guaranteed to return id, username, created, first and last name, email, enabled state, email verification state, federation link, and access. Note that it means that namely user attributes, required actions, and not before are not returned.)",
-	);
+	.optional();
 
 /**
  * Pagination offset
  */
-export const gETAdminRealmsRealmGroupsGroupIdMembersQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("Pagination offset");
+export const gETAdminRealmsRealmGroupsGroupIdMembersQueryFirstSchema = z.int32().optional();
 
 /**
  * Maximum results size (defaults to 100)
  */
-export const gETAdminRealmsRealmGroupsGroupIdMembersQueryMaxSchema = z
-	.int32()
-	.optional()
-	.describe("Maximum results size (defaults to 100)");
+export const gETAdminRealmsRealmGroupsGroupIdMembersQueryMaxSchema = z.int32().optional();
 
 export const gETAdminRealmsRealmGroupsGroupIdMembersStatus200Schema =
 	z.array(userRepresentationSchema);
@@ -11624,9 +10999,7 @@ export const gETAdminRealmsRealmGroupsGroupIdMembersQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsPathGroupIdSchema = z.string();
 
@@ -11649,9 +11022,8 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathGroupIdSchema =
 	z.string();
@@ -11659,9 +11031,8 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathGrou
 /**
  * client id (not clientId!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11678,9 +11049,8 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathSche
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathGroupIdSchema =
 	z.string();
@@ -11688,9 +11058,8 @@ export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathGro
 /**
  * client id (not clientId!)
  */
-export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdStatus204Schema = z.void();
 
@@ -11710,9 +11079,8 @@ export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathSch
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathGroupIdSchema =
 	z.string();
@@ -11720,9 +11088,8 @@ export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathG
 /**
  * client id (not clientId!)
  */
-export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdStatus204Schema =
 	z.void();
@@ -11743,9 +11110,8 @@ export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailablePathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailablePathGroupIdSchema =
 	z.string();
@@ -11754,7 +11120,7 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailabl
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailablePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailableStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11773,9 +11139,8 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdAvailabl
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositePathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositePathGroupIdSchema =
 	z.string();
@@ -11784,13 +11149,13 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdComposit
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 /**
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11815,9 +11180,7 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsClientsClientIdComposit
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathGroupIdSchema = z.string();
 
@@ -11840,9 +11203,7 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathGroupIdSchema = z.string();
 
@@ -11878,9 +11239,7 @@ export const pOSTAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathSchema = z.ob
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathGroupIdSchema = z.string();
 
@@ -11916,9 +11275,7 @@ export const dELETEAdminRealmsRealmGroupsGroupIdRoleMappingsRealmPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailablePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailablePathGroupIdSchema =
 	z.string();
@@ -11943,9 +11300,7 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmAvailablePathSchem
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositePathGroupIdSchema =
 	z.string();
@@ -11954,7 +11309,7 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositePathGroup
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -11981,16 +11336,13 @@ export const gETAdminRealmsRealmGroupsGroupIdRoleMappingsRealmCompositeQuerySche
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdPathRealmSchema = z.string();
 
 /**
  * The provider id to get the factory
  */
-export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdPathProviderIdSchema = z
-	.string()
-	.describe("The provider id to get the factory");
+export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdPathProviderIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdStatus200Schema = z.object({});
 
@@ -12005,9 +11357,8 @@ export const gETAdminRealmsRealmIdentityProviderProvidersProviderIdPathSchema = 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsPathMemberIdSchema =
 	z.string();
@@ -12016,13 +11367,7 @@ export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsPathMem
  * if false, return the full representation. Otherwise, only the basic fields are returned.
  */
 export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe(
-			"if false, return the full representation. Otherwise, only the basic fields are returned.",
-		);
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsStatus200Schema = z.array(
 	organizationRepresentationSchema,
@@ -12055,9 +11400,7 @@ export const gETAdminRealmsRealmOrganizationsMembersMemberIdOrganizationsQuerySc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdPathOrgIdSchema = z.string();
 
@@ -12080,9 +11423,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmOrganizationsOrgIdPathOrgIdSchema = z.string();
 
@@ -12114,9 +11455,7 @@ export const pUTAdminRealmsRealmOrganizationsOrgIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdPathOrgIdSchema = z.string();
 
@@ -12142,9 +11481,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsPathOrgIdSchema = z.string();
 
@@ -12207,9 +11544,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsPathOrgIdSchema = z.string();
 
@@ -12249,9 +11584,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathPathOrgIdSchema = z.string();
 
@@ -12263,11 +11596,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathPathPathS
  * Whether to return a brief representation (default: true)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe("Whether to return a brief representation (default: true)");
+	z.boolean().optional().default(true);
 
 /**
  * Whether to return the count of subgroups (default: false)
@@ -12275,8 +11604,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathQueryBrie
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathQuerySubGroupsCountSchema = z
 	.boolean()
 	.optional()
-	.default(false)
-	.describe("Whether to return the count of subgroups (default: false)");
+	.default(false);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathStatus200Schema = z.lazy(
 	() => groupRepresentationSchema,
@@ -12312,9 +11640,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupByPathPathQuerySche
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathOrgIdSchema = z.string();
 
@@ -12326,8 +11652,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathGroupIdSchema
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdQuerySubGroupsCountSchema = z
 	.boolean()
 	.optional()
-	.default(false)
-	.describe("Whether to return the count of subgroups (default: false)");
+	.default(false);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdStatus200Schema = z.lazy(
 	() => groupRepresentationSchema,
@@ -12354,9 +11679,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdQuerySchema = z.o
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathOrgIdSchema = z.string();
 
@@ -12392,9 +11715,7 @@ export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathSchema = z.ob
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathOrgIdSchema = z.string();
 
@@ -12423,9 +11744,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdPathSchema = z
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathOrgIdSchema = z.string();
 
@@ -12437,8 +11756,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathGroup
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQueryExactSchema = z
 	.boolean()
-	.optional()
-	.describe('Boolean which defines whether the params "search" must match exactly or not');
+	.optional();
 
 /**
  * The position of the first result to be returned (pagination offset).
@@ -12446,8 +11764,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQueryExac
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQueryFirstSchema = z
 	.int32()
 	.optional()
-	.default("0")
-	.describe("The position of the first result to be returned (pagination offset).");
+	.default("0");
 
 /**
  * The maximum number of results that are to be returned. Defaults to 10
@@ -12455,24 +11772,21 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQueryFirs
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("10")
-	.describe("The maximum number of results that are to be returned. Defaults to 10");
+	.default("10");
 
 /**
  * A String representing either an exact group name or a partial name
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuerySearchSchema = z
 	.string()
-	.optional()
-	.describe("A String representing either an exact group name or a partial name");
+	.optional();
 
 /**
  * Whether to return the count of subgroups (default: false)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuerySubGroupsCountSchema = z
 	.boolean()
-	.optional()
-	.describe("Whether to return the count of subgroups (default: false)");
+	.optional();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -12505,9 +11819,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenQuerySche
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathOrgIdSchema =
 	z.string();
@@ -12557,9 +11870,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdChildrenPathSche
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPathOrgIdSchema = z.string();
 
@@ -12570,28 +11881,21 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersPathGroupI
  * Only return basic information (only guaranteed to return id, username, created, first and last name, email, enabled state, email verification state, federation link, and access. Note that it means that namely user attributes, required actions, and not before are not returned.)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.describe(
-			"Only return basic information (only guaranteed to return id, username, created, first and last name, email, enabled state, email verification state, federation link, and access. Note that it means that namely user attributes, required actions, and not before are not returned.)",
-		);
+	z.boolean().optional();
 
 /**
  * Pagination offset
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("Pagination offset");
+	.optional();
 
 /**
  * Maximum results size (defaults to 100)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersQueryMaxSchema = z
 	.int32()
-	.optional()
-	.describe("Maximum results size (defaults to 100)");
+	.optional();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersStatus200Schema = z.array(
 	memberRepresentationSchema,
@@ -12621,9 +11925,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersQuerySchem
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathOrgIdSchema =
 	z.string();
@@ -12669,9 +11972,8 @@ export const pUTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPath
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdPathOrgIdSchema =
 	z.string();
@@ -12715,9 +12017,8 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdMembersUserIdP
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsPathOrgIdSchema =
 	z.string();
@@ -12747,7 +12048,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsPathS
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathOrgIdSchema =
 	z.string();
@@ -12759,7 +12060,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -12783,7 +12084,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathOrgIdSchema =
 	z.string();
@@ -12795,7 +12096,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClie
  * client id (not clientId!)
  */
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdStatus204Schema =
 	z.void();
@@ -12822,7 +12123,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClie
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathOrgIdSchema =
 	z.string();
@@ -12834,7 +12135,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsCl
  * client id (not clientId!)
  */
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdPathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdStatus204Schema =
 	z.void();
@@ -12861,7 +12162,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsCl
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdAvailablePathOrgIdSchema =
 	z.string();
@@ -12873,7 +12174,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdAvailablePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdAvailableStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -12897,7 +12198,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdCompositePathOrgIdSchema =
 	z.string();
@@ -12909,13 +12210,13 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdCompositePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 /**
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClientsClientIdCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -12944,9 +12245,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsClien
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathOrgIdSchema =
 	z.string();
@@ -12976,9 +12276,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathOrgIdSchema =
 	z.string();
@@ -13027,7 +12326,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsReal
  * realm name (not id!)
  */
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmPathOrgIdSchema =
 	z.string();
@@ -13077,7 +12376,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRe
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmAvailablePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmAvailablePathOrgIdSchema =
 	z.string();
@@ -13111,7 +12410,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
  * realm name (not id!)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmCompositePathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmCompositePathOrgIdSchema =
 	z.string();
@@ -13123,7 +12422,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -13156,9 +12455,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdGroupsGroupIdRoleMappingsRealm
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathOrgIdSchema = z.string();
 
@@ -13182,9 +12479,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathSchema = 
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathOrgIdSchema = z.string();
 
@@ -13208,11 +12503,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersErrorSchema 
 /**
  * Payload should contain only id or alias of the identity provider to be associated with the organization (id or alias with or without quotes). Surrounding whitespace characters will be trimmed.
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersBodySchema = z
-	.string()
-	.describe(
-		"Payload should contain only id or alias of the identity provider to be associated with the organization (id or alias with or without quotes). Surrounding whitespace characters will be trimmed.",
-	);
+export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersBodySchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathSchema = z.object({
 	realm: pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathRealmSchema,
@@ -13222,9 +12513,8 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathOrgIdSchema =
 	z.string();
@@ -13258,9 +12548,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathSche
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathOrgIdSchema =
 	z.string();
@@ -13300,9 +12589,8 @@ export const pUTAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathSche
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathOrgIdSchema =
 	z.string();
@@ -13340,9 +12628,8 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasPathS
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPathOrgIdSchema =
 	z.string();
@@ -13350,19 +12637,14 @@ export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPa
 /**
  * The alias of the identity provider
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPathAliasSchema = z
-	.string()
-	.describe("The alias of the identity provider");
+export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsPathAliasSchema =
+	z.string();
 
 /**
  * If true, return brief representation; otherwise return full representation
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe("If true, return brief representation; otherwise return full representation");
+	z.boolean().optional().default(true);
 
 /**
  * If true, perform exact match on the search parameter
@@ -13370,50 +12652,41 @@ export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQu
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQueryExactSchema = z
 	.boolean()
 	.optional()
-	.default("false")
-	.describe("If true, perform exact match on the search parameter");
+	.default("false");
 
 /**
  * The position of the first result (pagination offset)
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQueryFirstSchema = z
 	.int32()
-	.optional()
-	.describe("The position of the first result (pagination offset)");
+	.optional();
 
 /**
  * The maximum number of results to return
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQueryMaxSchema = z
 	.int32()
-	.optional()
-	.describe("The maximum number of results to return");
+	.optional();
 
 /**
  * A query to search for group attributes, in the format 'key1:value1 key2:value2'
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQueryQSchema = z
 	.string()
-	.optional()
-	.describe("A query to search for group attributes, in the format 'key1:value1 key2:value2'");
+	.optional();
 
 /**
  * A string to search for in group names
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQuerySearchSchema = z
 	.string()
-	.optional()
-	.describe("A string to search for in group names");
+	.optional();
 
 /**
  * If true, include subgroups count in the response
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQuerySubGroupsCountSchema =
-	z
-		.boolean()
-		.optional()
-		.default(false)
-		.describe("If true, include subgroups count in the response");
+	z.boolean().optional().default(false);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsStatus200Schema =
 	z.array(z.lazy(() => groupRepresentationSchema));
@@ -13458,9 +12731,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdIdentityProvidersAliasGroupsQu
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsPathOrgIdSchema = z.string();
 
@@ -13520,9 +12791,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsQuerySchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathOrgIdSchema = z.string();
 
@@ -13552,9 +12821,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathSchema = z.ob
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathOrgIdSchema = z.string();
 
@@ -13583,9 +12850,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdInvitationsIdPathSchema = z
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendPathOrgIdSchema = z.string();
 
@@ -13614,9 +12879,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdInvitationsIdResendPathSchema
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersPathOrgIdSchema = z.string();
 
@@ -13626,18 +12889,12 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersPathOrgIdSchema = z.str
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryBriefRepresentationSchema = z
 	.boolean()
 	.optional()
-	.default(true)
-	.describe(
-		"Boolean to return either a brief or a full user representation. If not specified, the brief representation is returned by default.",
-	);
+	.default(true);
 
 /**
  * Boolean which defines whether the param 'search' must match exactly or not
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryExactSchema = z
-	.boolean()
-	.optional()
-	.describe("Boolean which defines whether the param 'search' must match exactly or not");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryExactSchema = z.boolean().optional();
 
 /**
  * The position of the first result to be processed (pagination offset)
@@ -13645,8 +12902,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryExactSchema = z
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryFirstSchema = z
 	.int32()
 	.optional()
-	.default("0")
-	.describe("The position of the first result to be processed (pagination offset)");
+	.default("0");
 
 /**
  * The maximum number of results to be returned. Defaults to 10
@@ -13654,24 +12910,19 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryFirstSchema = z
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("10")
-	.describe("The maximum number of results to be returned. Defaults to 10");
+	.default("10");
 
 /**
  * The membership type
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersQueryMembershipTypeSchema = z
 	.string()
-	.optional()
-	.describe("The membership type");
+	.optional();
 
 /**
  * A String representing either a member's username, e-mail, first name, or last name.
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersQuerySearchSchema = z
-	.string()
-	.optional()
-	.describe("A String representing either a member's username, e-mail, first name, or last name.");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersQuerySearchSchema = z.string().optional();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersStatus200Schema = z.array(
 	memberRepresentationSchema,
@@ -13702,9 +12953,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersQuerySchema = z.object(
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathOrgIdSchema = z.string();
 
@@ -13728,11 +12977,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersErrorSchema = z.union(
 /**
  * Payload should contain only id of the user to be added to the organization (UUID with or without quotes). Surrounding whitespace characters will be trimmed.
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersBodySchema = z
-	.string()
-	.describe(
-		"Payload should contain only id of the user to be added to the organization (UUID with or without quotes). Surrounding whitespace characters will be trimmed.",
-	);
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersBodySchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathSchema = z.object({
 	realm: pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathRealmSchema,
@@ -13742,9 +12987,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersCountPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersCountPathOrgIdSchema = z.string();
 
@@ -13766,9 +13009,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersCountPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathOrgIdSchema =
 	z.string();
@@ -13808,9 +13050,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPathOrgIdSchema = z.string();
 
@@ -13819,8 +13059,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPathOrgIdSch
  */
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserQueryClientIdSchema = z
 	.string()
-	.optional()
-	.describe("Client id");
+	.optional();
 
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserStatus204Schema = z.void();
 
@@ -13862,9 +13101,7 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserQuerySchema 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathOrgIdSchema = z.string();
 
@@ -13894,9 +13131,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathOrgIdSchema = z.string();
 
@@ -13925,9 +13160,7 @@ export const dELETEAdminRealmsRealmOrganizationsOrgIdMembersMemberIdPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsPathOrgIdSchema = z.string();
 
@@ -13984,9 +13217,8 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdGroupsQuerySche
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypePathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypePathOrgIdSchema =
 	z.string();
@@ -14029,9 +13261,8 @@ export const pUTAdminRealmsRealmOrganizationsOrgIdMembersMemberIdMembershipTypeP
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsPathOrgIdSchema =
 	z.string();
@@ -14043,13 +13274,7 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsPa
  * if false, return the full representation. Otherwise, only the basic fields are returned.
  */
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsQueryBriefRepresentationSchema =
-	z
-		.boolean()
-		.optional()
-		.default(true)
-		.describe(
-			"if false, return the full representation. Otherwise, only the basic fields are returned.",
-		);
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsStatus200Schema =
 	z.array(organizationRepresentationSchema);
@@ -14087,14 +13312,12 @@ export const gETAdminRealmsRealmOrganizationsOrgIdMembersMemberIdOrganizationsQu
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z.string();
 
 /**
  * id of role
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z.string().describe("id of role");
+export const gETAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z.string();
 
 export const gETAdminRealmsRealmRolesByIdRoleIdStatus200Schema = roleRepresentationSchema;
 
@@ -14114,14 +13337,12 @@ export const gETAdminRealmsRealmRolesByIdRoleIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z.string();
 
 /**
  * id of role
  */
-export const pUTAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z.string().describe("id of role");
+export const pUTAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z.string();
 
 export const pUTAdminRealmsRealmRolesByIdRoleIdStatus204Schema = z.void();
 
@@ -14147,16 +13368,12 @@ export const pUTAdminRealmsRealmRolesByIdRoleIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmRolesByIdRoleIdPathRealmSchema = z.string();
 
 /**
  * id of role
  */
-export const dELETEAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z
-	.string()
-	.describe("id of role");
+export const dELETEAdminRealmsRealmRolesByIdRoleIdPathRoleIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmRolesByIdRoleIdStatus204Schema = z.void();
 
@@ -14180,9 +13397,7 @@ export const dELETEAdminRealmsRealmRolesByIdRoleIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmRolesByIdRoleIdCompositesPathRoleIdSchema = z.string();
 
@@ -14217,9 +13432,7 @@ export const gETAdminRealmsRealmRolesByIdRoleIdCompositesQuerySchema = z.object(
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmRolesByIdRoleIdCompositesPathRoleIdSchema = z.string();
 
@@ -14245,16 +13458,12 @@ export const pOSTAdminRealmsRealmRolesByIdRoleIdCompositesPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesPathRealmSchema = z.string();
 
 /**
  * Role id
  */
-export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesPathRoleIdSchema = z
-	.string()
-	.describe("Role id");
+export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesPathRoleIdSchema = z.string();
 
 export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesStatus204Schema = z.void();
 
@@ -14278,9 +13487,8 @@ export const dELETEAdminRealmsRealmRolesByIdRoleIdCompositesPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidPathClientUuidSchema =
 	z.string();
@@ -14314,9 +13522,7 @@ export const gETAdminRealmsRealmRolesByIdRoleIdCompositesClientsClientUuidPathSc
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdCompositesRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesByIdRoleIdCompositesRealmPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmRolesByIdRoleIdCompositesRealmPathRoleIdSchema = z.string();
 
@@ -14339,9 +13545,7 @@ export const gETAdminRealmsRealmRolesByIdRoleIdCompositesRealmPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRoleIdSchema = z.string();
 
@@ -14364,9 +13568,7 @@ export const gETAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathSchema =
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathRoleIdSchema = z.string();
 
@@ -14392,16 +13594,12 @@ export const pUTAdminRealmsRealmRolesByIdRoleIdManagementPermissionsPathSchema =
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z.string();
 
 export const gETAdminRealmsRealmRolesRoleNameStatus200Schema = roleRepresentationSchema;
 
@@ -14425,16 +13623,12 @@ export const gETAdminRealmsRealmRolesRoleNamePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const pUTAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const pUTAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z.string();
 
 export const pUTAdminRealmsRealmRolesRoleNameStatus204Schema = z.void();
 
@@ -14466,16 +13660,12 @@ export const pUTAdminRealmsRealmRolesRoleNamePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesRoleNamePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmRolesRoleNamePathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const dELETEAdminRealmsRealmRolesRoleNamePathRoleNameSchema = z.string();
 
 export const dELETEAdminRealmsRealmRolesRoleNameStatus204Schema = z.void();
 
@@ -14502,16 +13692,12 @@ export const dELETEAdminRealmsRealmRolesRoleNamePathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z.string();
 
 export const gETAdminRealmsRealmRolesRoleNameCompositesStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -14536,16 +13722,12 @@ export const gETAdminRealmsRealmRolesRoleNameCompositesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const pOSTAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const pOSTAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z.string();
 
 export const pOSTAdminRealmsRealmRolesRoleNameCompositesStatus204Schema = z.void();
 
@@ -14573,16 +13755,12 @@ export const pOSTAdminRealmsRealmRolesRoleNameCompositesPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmRolesRoleNameCompositesPathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const dELETEAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const dELETEAdminRealmsRealmRolesRoleNameCompositesPathRoleNameSchema = z.string();
 
 export const dELETEAdminRealmsRealmRolesRoleNameCompositesStatus204Schema = z.void();
 
@@ -14610,16 +13788,14 @@ export const dELETEAdminRealmsRealmRolesRoleNameCompositesPathSchema = z.object(
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPathRealmSchema =
+	z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPathRoleNameSchema =
+	z.string();
 
 export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPathTargetClientUuidSchema =
 	z.string();
@@ -14655,16 +13831,12 @@ export const gETAdminRealmsRealmRolesRoleNameCompositesClientsTargetClientUuidPa
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesRealmPathRealmSchema = z.string();
 
 /**
  * role's name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameCompositesRealmPathRoleNameSchema = z
-	.string()
-	.describe("role's name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameCompositesRealmPathRoleNameSchema = z.string();
 
 export const gETAdminRealmsRealmRolesRoleNameCompositesRealmStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -14689,16 +13861,12 @@ export const gETAdminRealmsRealmRolesRoleNameCompositesRealmPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameGroupsPathRealmSchema = z.string();
 
 /**
  * the role name.
  */
-export const gETAdminRealmsRealmRolesRoleNameGroupsPathRoleNameSchema = z
-	.string()
-	.describe("the role name.");
+export const gETAdminRealmsRealmRolesRoleNameGroupsPathRoleNameSchema = z.string();
 
 /**
  * If false, return a full representation of the {@code GroupRepresentation} objects.
@@ -14706,16 +13874,12 @@ export const gETAdminRealmsRealmRolesRoleNameGroupsPathRoleNameSchema = z
 export const gETAdminRealmsRealmRolesRoleNameGroupsQueryBriefRepresentationSchema = z
 	.boolean()
 	.optional()
-	.default(true)
-	.describe("If false, return a full representation of the {@code GroupRepresentation} objects.");
+	.default(true);
 
 /**
  * First result to return. Ignored if negative or {@code null}.
  */
-export const gETAdminRealmsRealmRolesRoleNameGroupsQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("First result to return. Ignored if negative or {@code null}.");
+export const gETAdminRealmsRealmRolesRoleNameGroupsQueryFirstSchema = z.int32().optional();
 
 /**
  * Maximum number of results to return. Unbounded if negative.
@@ -14723,8 +13887,7 @@ export const gETAdminRealmsRealmRolesRoleNameGroupsQueryFirstSchema = z
 export const gETAdminRealmsRealmRolesRoleNameGroupsQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum number of results to return. Unbounded if negative.");
+	.default("100");
 
 export const gETAdminRealmsRealmRolesRoleNameGroupsStatus200Schema = z.array(
 	z.lazy(() => groupRepresentationSchema),
@@ -14756,9 +13919,7 @@ export const gETAdminRealmsRealmRolesRoleNameGroupsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameManagementPermissionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmRolesRoleNameManagementPermissionsPathRoleNameSchema = z.string();
 
@@ -14785,9 +13946,7 @@ export const gETAdminRealmsRealmRolesRoleNameManagementPermissionsPathSchema = z
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmRolesRoleNameManagementPermissionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmRolesRoleNameManagementPermissionsPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmRolesRoleNameManagementPermissionsPathRoleNameSchema = z.string();
 
@@ -14817,32 +13976,24 @@ export const pUTAdminRealmsRealmRolesRoleNameManagementPermissionsPathSchema = z
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmRolesRoleNameUsersPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmRolesRoleNameUsersPathRealmSchema = z.string();
 
 /**
  * the role name.
  */
-export const gETAdminRealmsRealmRolesRoleNameUsersPathRoleNameSchema = z
-	.string()
-	.describe("the role name.");
+export const gETAdminRealmsRealmRolesRoleNameUsersPathRoleNameSchema = z.string();
 
 /**
  * Boolean which defines whether brief representations are returned (default: false)
  */
 export const gETAdminRealmsRealmRolesRoleNameUsersQueryBriefRepresentationSchema = z
 	.boolean()
-	.optional()
-	.describe("Boolean which defines whether brief representations are returned (default: false)");
+	.optional();
 
 /**
  * first result to return. Ignored if negative or {@code null}.
  */
-export const gETAdminRealmsRealmRolesRoleNameUsersQueryFirstSchema = z
-	.int32()
-	.optional()
-	.describe("first result to return. Ignored if negative or {@code null}.");
+export const gETAdminRealmsRealmRolesRoleNameUsersQueryFirstSchema = z.int32().optional();
 
 /**
  * Maximum number of results to return. Unbounded if negative.
@@ -14850,8 +14001,7 @@ export const gETAdminRealmsRealmRolesRoleNameUsersQueryFirstSchema = z
 export const gETAdminRealmsRealmRolesRoleNameUsersQueryMaxSchema = z
 	.int32()
 	.optional()
-	.default("100")
-	.describe("Maximum number of results to return. Unbounded if negative.");
+	.default("100");
 
 export const gETAdminRealmsRealmRolesRoleNameUsersStatus200Schema =
 	z.array(userRepresentationSchema);
@@ -14882,19 +14032,14 @@ export const gETAdminRealmsRealmRolesRoleNameUsersQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdPathUserIdSchema = z.string();
 
 /**
  * Indicates if the user profile metadata should be added to the response
  */
-export const gETAdminRealmsRealmUsersUserIdQueryUserProfileMetadataSchema = z
-	.boolean()
-	.optional()
-	.describe("Indicates if the user profile metadata should be added to the response");
+export const gETAdminRealmsRealmUsersUserIdQueryUserProfileMetadataSchema = z.boolean().optional();
 
 export const gETAdminRealmsRealmUsersUserIdStatus200Schema = userRepresentationSchema;
 
@@ -14918,9 +14063,7 @@ export const gETAdminRealmsRealmUsersUserIdQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdPathUserIdSchema = z.string();
 
@@ -14954,9 +14097,7 @@ export const pUTAdminRealmsRealmUsersUserIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdPathUserIdSchema = z.string();
 
@@ -14982,9 +14123,8 @@ export const dELETEAdminRealmsRealmUsersUserIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesPathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesPathUserIdSchema =
 	z.string();
@@ -15010,9 +14150,7 @@ export const gETAdminRealmsRealmUsersUserIdConfiguredUserStorageCredentialTypesP
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdConsentsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdConsentsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdConsentsPathUserIdSchema = z.string();
 
@@ -15036,18 +14174,14 @@ export const gETAdminRealmsRealmUsersUserIdConsentsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathUserIdSchema = z.string();
 
 /**
  * Client id
  */
-export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathClientSchema = z
-	.string()
-	.describe("Client id");
+export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathClientSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdConsentsClientStatus204Schema = z.void();
 
@@ -15072,9 +14206,7 @@ export const dELETEAdminRealmsRealmUsersUserIdConsentsClientPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdCredentialsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdCredentialsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdCredentialsPathUserIdSchema = z.string();
 
@@ -15098,9 +14230,7 @@ export const gETAdminRealmsRealmUsersUserIdCredentialsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdCredentialsCredentialIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdCredentialsCredentialIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdCredentialsCredentialIdPathUserIdSchema = z.string();
 
@@ -15131,7 +14261,7 @@ export const dELETEAdminRealmsRealmUsersUserIdCredentialsCredentialIdPathSchema 
  * realm name (not id!)
  */
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPreviousCredentialIdPathRealmSchema =
-	z.string().describe("realm name (not id!)");
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPreviousCredentialIdPathUserIdSchema =
 	z.string();
@@ -15140,17 +14270,13 @@ export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewP
  * The credential to move
  */
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPreviousCredentialIdPathCredentialIdSchema =
-	z.string().describe("The credential to move");
+	z.string();
 
 /**
  * The credential that will be the previous element in the list. If set to null, the moved credential will be the first element in the list.
  */
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPreviousCredentialIdPathNewPreviousCredentialIdSchema =
-	z
-		.string()
-		.describe(
-			"The credential that will be the previous element in the list. If set to null, the moved credential will be the first element in the list.",
-		);
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewPreviousCredentialIdStatus204Schema =
 	z.void();
@@ -15185,9 +14311,8 @@ export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveAfterNewP
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPathRealmSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPathUserIdSchema =
 	z.string();
@@ -15196,7 +14321,7 @@ export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPa
  * The credential to move
  */
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPathCredentialIdSchema =
-	z.string().describe("The credential to move");
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstStatus204Schema =
 	z.void();
@@ -15229,9 +14354,8 @@ export const pOSTAdminRealmsRealmUsersUserIdCredentialsCredentialIdMoveToFirstPa
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelPathRealmSchema =
+	z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelPathUserIdSchema =
 	z.string();
@@ -15270,9 +14394,7 @@ export const pUTAdminRealmsRealmUsersUserIdCredentialsCredentialIdUserLabelPathS
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdDisableCredentialTypesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdDisableCredentialTypesPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdDisableCredentialTypesPathUserIdSchema = z.string();
 
@@ -15298,9 +14420,7 @@ export const pUTAdminRealmsRealmUsersUserIdDisableCredentialTypesPathSchema = z.
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPathUserIdSchema = z.string();
 
@@ -15309,24 +14429,21 @@ export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailPathUserIdSchema =
  */
 export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailQueryClientIdSchema = z
 	.string()
-	.optional()
-	.describe("Client id");
+	.optional();
 
 /**
  * Number of seconds after which the generated token expires
  */
 export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailQueryLifespanSchema = z
 	.int32()
-	.optional()
-	.describe("Number of seconds after which the generated token expires");
+	.optional();
 
 /**
  * Redirect uri
  */
 export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailQueryRedirectUriSchema = z
 	.string()
-	.optional()
-	.describe("Redirect uri");
+	.optional();
 
 export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailStatus204Schema = z.void();
 
@@ -15366,9 +14483,7 @@ export const pUTAdminRealmsRealmUsersUserIdExecuteActionsEmailQuerySchema = z.ob
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdFederatedIdentityPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdFederatedIdentityPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdFederatedIdentityPathUserIdSchema = z.string();
 
@@ -15392,18 +14507,15 @@ export const gETAdminRealmsRealmUsersUserIdFederatedIdentityPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathUserIdSchema = z.string();
 
 /**
  * Social login provider id
  */
-export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathProviderSchema = z
-	.string()
-	.describe("Social login provider id");
+export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathProviderSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderStatus204Schema = z.void();
 
@@ -15431,9 +14543,7 @@ export const pOSTAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathSchema 
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathUserIdSchema =
 	z.string();
@@ -15441,9 +14551,8 @@ export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathUserI
 /**
  * Social login provider id
  */
-export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathProviderSchema = z
-	.string()
-	.describe("Social login provider id");
+export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathProviderSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderStatus204Schema = z.void();
 
@@ -15470,9 +14579,7 @@ export const dELETEAdminRealmsRealmUsersUserIdFederatedIdentityProviderPathSchem
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdGroupsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdGroupsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdGroupsPathUserIdSchema = z.string();
 
@@ -15514,9 +14621,7 @@ export const gETAdminRealmsRealmUsersUserIdGroupsQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdGroupsCountPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdGroupsCountPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdGroupsCountPathUserIdSchema = z.string();
 
@@ -15547,9 +14652,7 @@ export const gETAdminRealmsRealmUsersUserIdGroupsCountQuerySchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdGroupsGroupIdPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdGroupsGroupIdPathUserIdSchema = z.string();
 
@@ -15578,9 +14681,7 @@ export const pUTAdminRealmsRealmUsersUserIdGroupsGroupIdPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdGroupsGroupIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdGroupsGroupIdPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdGroupsGroupIdPathUserIdSchema = z.string();
 
@@ -15615,9 +14716,7 @@ export const dELETEAdminRealmsRealmUsersUserIdGroupsGroupIdPathSchema = z.object
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdImpersonationPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdImpersonationPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdImpersonationPathUserIdSchema = z.string();
 
@@ -15648,9 +14747,7 @@ export const pOSTAdminRealmsRealmUsersUserIdImpersonationPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdLogoutPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdLogoutPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdLogoutPathUserIdSchema = z.string();
 
@@ -15672,9 +14769,7 @@ export const pOSTAdminRealmsRealmUsersUserIdLogoutPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidPathUserIdSchema = z.string();
 
@@ -15706,9 +14801,7 @@ export const gETAdminRealmsRealmUsersUserIdOfflineSessionsClientUuidPathSchema =
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdResetPasswordPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdResetPasswordPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdResetPasswordPathUserIdSchema = z.string();
 
@@ -15740,9 +14833,7 @@ export const pUTAdminRealmsRealmUsersUserIdResetPasswordPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailPathUserIdSchema = z.string();
 
@@ -15751,16 +14842,14 @@ export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailPathUserIdSchema = 
  */
 export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailQueryClientIdSchema = z
 	.string()
-	.optional()
-	.describe("client id");
+	.optional();
 
 /**
  * redirect uri
  */
 export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailQueryRedirectUriSchema = z
 	.string()
-	.optional()
-	.describe("redirect uri");
+	.optional();
 
 export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailStatus204Schema = z.void();
 
@@ -15795,9 +14884,7 @@ export const pUTAdminRealmsRealmUsersUserIdResetPasswordEmailQuerySchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsPathUserIdSchema = z.string();
 
@@ -15820,18 +14907,15 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathUserIdSchema = z.string();
 
 /**
  * client id (not clientId!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -15848,9 +14932,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathSchema
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathUserIdSchema =
 	z.string();
@@ -15858,9 +14940,8 @@ export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathUserI
 /**
  * client id (not clientId!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdStatus204Schema = z.void();
 
@@ -15880,9 +14961,8 @@ export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathSchem
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathRealmSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathUserIdSchema =
 	z.string();
@@ -15890,9 +14970,8 @@ export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathUse
 /**
  * client id (not clientId!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema = z
-	.string()
-	.describe("client id (not clientId!)");
+export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathClientIdSchema =
+	z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdStatus204Schema = z.void();
 
@@ -15912,9 +14991,8 @@ export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdPathSch
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailablePathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailablePathUserIdSchema =
 	z.string();
@@ -15923,7 +15001,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailableP
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailablePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailableStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -15941,9 +15019,8 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdAvailableP
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositePathRealmSchema =
+	z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositePathUserIdSchema =
 	z.string();
@@ -15952,13 +15029,13 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeP
  * client id (not clientId!)
  */
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositePathClientIdSchema =
-	z.string().describe("client id (not clientId!)");
+	z.string();
 
 /**
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -15982,9 +15059,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsClientsClientIdCompositeQ
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmPathUserIdSchema = z.string();
 
@@ -16007,9 +15082,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmPathSchema = z.objec
 /**
  * realm name (not id!)
  */
-export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsRealmPathUserIdSchema = z.string();
 
@@ -16045,9 +15118,7 @@ export const pOSTAdminRealmsRealmUsersUserIdRoleMappingsRealmPathSchema = z.obje
 /**
  * realm name (not id!)
  */
-export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmPathRealmSchema = z.string();
 
 export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmPathUserIdSchema = z.string();
 
@@ -16083,9 +15154,7 @@ export const dELETEAdminRealmsRealmUsersUserIdRoleMappingsRealmPathSchema = z.ob
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailablePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailablePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailablePathUserIdSchema = z.string();
 
@@ -16108,9 +15177,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmAvailablePathSchema 
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositePathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositePathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositePathUserIdSchema = z.string();
 
@@ -16118,7 +15185,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositePathUserIdS
  * if false, return roles with their attributes
  */
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositeQueryBriefRepresentationSchema =
-	z.boolean().optional().default(true).describe("if false, return roles with their attributes");
+	z.boolean().optional().default(true);
 
 export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositeStatus200Schema =
 	z.array(roleRepresentationSchema);
@@ -16144,9 +15211,7 @@ export const gETAdminRealmsRealmUsersUserIdRoleMappingsRealmCompositeQuerySchema
 /**
  * realm name (not id!)
  */
-export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailPathRealmSchema = z.string();
 
 export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailPathUserIdSchema = z.string();
 
@@ -16155,24 +15220,21 @@ export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailPathUserIdSchema = z.s
  */
 export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailQueryClientIdSchema = z
 	.string()
-	.optional()
-	.describe("Client id");
+	.optional();
 
 /**
  * Number of seconds after which the generated token expires
  */
 export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailQueryLifespanSchema = z
 	.int32()
-	.optional()
-	.describe("Number of seconds after which the generated token expires");
+	.optional();
 
 /**
  * Redirect uri
  */
 export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailQueryRedirectUriSchema = z
 	.string()
-	.optional()
-	.describe("Redirect uri");
+	.optional();
 
 export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailStatus204Schema = z.void();
 
@@ -16205,9 +15267,7 @@ export const pUTAdminRealmsRealmUsersUserIdSendVerifyEmailQuerySchema = z.object
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdSessionsPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdSessionsPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdSessionsPathUserIdSchema = z.string();
 
@@ -16231,9 +15291,7 @@ export const gETAdminRealmsRealmUsersUserIdSessionsPathSchema = z.object({
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmUsersUserIdUnmanagedAttributesPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmUsersUserIdUnmanagedAttributesPathRealmSchema = z.string();
 
 export const gETAdminRealmsRealmUsersUserIdUnmanagedAttributesPathUserIdSchema = z.string();
 
@@ -16258,16 +15316,12 @@ export const gETAdminRealmsRealmUsersUserIdUnmanagedAttributesPathSchema = z.obj
 /**
  * realm name (not id!)
  */
-export const gETAdminRealmsRealmWorkflowsScheduledResourceIdPathRealmSchema = z
-	.string()
-	.describe("realm name (not id!)");
+export const gETAdminRealmsRealmWorkflowsScheduledResourceIdPathRealmSchema = z.string();
 
 /**
  * Identifier of the resource associated with the scheduled workflows
  */
-export const gETAdminRealmsRealmWorkflowsScheduledResourceIdPathResourceIdSchema = z
-	.string()
-	.describe("Identifier of the resource associated with the scheduled workflows");
+export const gETAdminRealmsRealmWorkflowsScheduledResourceIdPathResourceIdSchema = z.string();
 
 export const gETAdminRealmsRealmWorkflowsScheduledResourceIdStatus200Schema =
 	workflowRepresentationSchema;
