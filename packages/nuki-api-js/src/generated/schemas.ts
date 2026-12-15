@@ -3,22 +3,52 @@
 import * as z from "zod";
 
 export const accountConfigSchema = z.object({
-	alexaPin: z.string().describe("The alexa pin - used by alexa for unlock actions"),
-	gactionsHomePin: z.string().describe("The google smart home pin - used for unlock actions"),
-	otpEnabledDate: z.iso.datetime({ offset: true }).optional().describe("The opt enabled date"),
+	/**
+	 * The alexa pin - used by alexa for unlock actions
+	 */
+	alexaPin: z.string(),
+	/**
+	 * The google smart home pin - used for unlock actions
+	 */
+	gactionsHomePin: z.string(),
+	/**
+	 * The opt enabled date
+	 */
+	otpEnabledDate: z.iso.datetime({ offset: true }).optional(),
 });
 
 export const accountProfileSchema = z.object({
-	firstName: z.string().describe("The first name"),
-	lastName: z.string().describe("The last name"),
-	address: z.string().describe("The address"),
-	zip: z.string().describe("The postal code"),
-	city: z.string().describe("The city"),
-	country: z.string().describe("The 2-letter country code"),
+	/**
+	 * The first name
+	 */
+	firstName: z.string(),
+	/**
+	 * The last name
+	 */
+	lastName: z.string(),
+	/**
+	 * The address
+	 */
+	address: z.string(),
+	/**
+	 * The postal code
+	 */
+	zip: z.string(),
+	/**
+	 * The city
+	 */
+	city: z.string(),
+	/**
+	 * The 2-letter country code
+	 */
+	country: z.string(),
 });
 
 export const accountDescentSchema = z.object({
-	origin: z.enum(["GOOGLE", "APPLE"]).describe("The account origin source"),
+	/**
+	 * The account origin source
+	 */
+	origin: z.enum(["GOOGLE", "APPLE"]),
 });
 
 export const termsOfUseSchema = z.object({
@@ -28,114 +58,154 @@ export const termsOfUseSchema = z.object({
 });
 
 export const accountSchema = z.object({
-	accountId: z.int32().describe("The account id"),
-	type: z.int32().min(0).max(2).describe("The type: 0 .. user, 1 .. company, 2 .. caretaker"),
-	email: z.string().describe("The email address"),
-	emailVerified: z.boolean().optional().describe("true, if the email is verified"),
-	name: z.string().describe("The name"),
-	masterAccountId: z.int32().optional().describe("The master account id if it's a sub account"),
-	rights: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The rights bitmask if it's a sub account: 1 .. manage smartlock, 2 .. operate smartlock, 4 .. manage smartlock config, 8 .. manage smartlock authorizations, 16 .. view smartlock logs, 32 .. manage sub accounts, 64 .. create smartlocks",
-		),
-	language: z
-		.string()
-		.optional()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	config: accountConfigSchema.optional().describe("The optional config"),
-	profile: accountProfileSchema.optional().describe("The optional profile"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
-	descent: accountDescentSchema
-		.optional()
-		.describe("Set, if your account is not a standard Nuki Web account"),
-	shsSubscriptionType: z
-		.enum(["BUSINESS", "STANDARD", "BUSINESS_PLUS", "API_ONLY"])
-		.optional()
-		.describe("subscription type of the account (b2b)"),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The type: 0 .. user, 1 .. company, 2 .. caretaker
+	 */
+	type: z.int32().min(0).max(2),
+	/**
+	 * The email address
+	 */
+	email: z.string(),
+	/**
+	 * true, if the email is verified
+	 */
+	emailVerified: z.boolean().optional(),
+	/**
+	 * The name
+	 */
+	name: z.string(),
+	/**
+	 * The master account id if it's a sub account
+	 */
+	masterAccountId: z.int32().optional(),
+	/**
+	 * The rights bitmask if it's a sub account: 1 .. manage smartlock, 2 .. operate smartlock, 4 .. manage smartlock config, 8 .. manage smartlock authorizations, 16 .. view smartlock logs, 32 .. manage sub accounts, 64 .. create smartlocks
+	 */
+	rights: z.int32().min(0).max(127).optional(),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string().optional(),
+	/**
+	 * The optional config
+	 */
+	config: accountConfigSchema.optional(),
+	/**
+	 * The optional profile
+	 */
+	profile: accountProfileSchema.optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
+	/**
+	 * Set, if your account is not a standard Nuki Web account
+	 */
+	descent: accountDescentSchema.optional(),
+	/**
+	 * subscription type of the account (b2b)
+	 */
+	shsSubscriptionType: z.enum(["BUSINESS", "STANDARD", "BUSINESS_PLUS", "API_ONLY"]).optional(),
 	b2bActive: z.boolean().optional(),
 	apiTermsOfUse: termsOfUseSchema.optional(),
 });
 
 export const accountEmailChangeSchema = z.object({
-	email: z.string().describe("The new email for the account"),
+	/**
+	 * The new email for the account
+	 */
+	email: z.string(),
 });
 
 export const accountIntegrationSchema = z.object({
-	version: z
-		.enum(["LEGACY", "HYDRA"])
-		.describe("If the integration/device is an legacy or from the new oauth implementation"),
-	vendorKey: z
-		.string()
-		.describe(
-			"Enum key identifying the integration/device, values are e.g. ALEXA, IOS, NUKI_WEB, API_TOKEN etc",
-		),
-	subAccountName: z
-		.string()
-		.optional()
-		.describe(
-			"Name of the sub-account or null if there is none, which is associated with this token",
-		),
-	subAccountId: z
-		.int32()
-		.optional()
-		.describe(
-			"Id of the sub-account or null if there is none, which is associated with this token",
-		),
-	subAccount: z.boolean().optional().describe("True if the integration is done via a sub-account"),
-	name: z.string().describe("Name of the token"),
-	description: z
-		.string()
-		.optional()
-		.describe("Description given by the user, usually only set for api tokens"),
-	createdAt: z.iso
-		.datetime({ offset: true })
-		.optional()
-		.describe("First creation date of the token"),
-	lastActiveAt: z.iso
-		.datetime({ offset: true })
-		.optional()
-		.describe("Last refresh date of the token"),
-	scopes: z
-		.array(z.string())
-		.optional()
-		.describe("The scopes which have been granted to the token"),
-	warning: z
-		.boolean()
-		.optional()
-		.describe("If this is from a legacy integration this is set to true"),
-	tokenId: z.string().optional().describe("The tokenId if this a manual generated api token"),
-	purpose: z
-		.enum(["PERSONAL", "THIRD_PARTY"])
-		.optional()
-		.describe("The purpose of a manual api token, or null"),
-	advancedType: z
-		.string()
-		.optional()
-		.describe("The enum advanced type (HEALTHCARE e.g.) if this integration is a advanced one"),
-	advancedState: z
-		.string()
-		.optional()
-		.describe("The enum advanced state (TESTING e.g.) if this integration is a advanced one"),
-	clientId: z
-		.string()
-		.describe("The clientId of this integration/device used for deleting the integration"),
-	sortOrder: z
-		.int32()
-		.optional()
-		.describe(
-			"Sort order by which the entry should be sorted, is being set by the vendor key enum",
-		),
-	device: z.boolean().optional().describe("True this is a device and false this is an integration"),
+	/**
+	 * If the integration/device is an legacy or from the new oauth implementation
+	 */
+	version: z.enum(["LEGACY", "HYDRA"]),
+	/**
+	 * Enum key identifying the integration/device, values are e.g. ALEXA, IOS, NUKI_WEB, API_TOKEN etc
+	 */
+	vendorKey: z.string(),
+	/**
+	 * Name of the sub-account or null if there is none, which is associated with this token
+	 */
+	subAccountName: z.string().optional(),
+	/**
+	 * Id of the sub-account or null if there is none, which is associated with this token
+	 */
+	subAccountId: z.int32().optional(),
+	/**
+	 * True if the integration is done via a sub-account
+	 */
+	subAccount: z.boolean().optional(),
+	/**
+	 * Name of the token
+	 */
+	name: z.string(),
+	/**
+	 * Description given by the user, usually only set for api tokens
+	 */
+	description: z.string().optional(),
+	/**
+	 * First creation date of the token
+	 */
+	createdAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * Last refresh date of the token
+	 */
+	lastActiveAt: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The scopes which have been granted to the token
+	 */
+	scopes: z.array(z.string()).optional(),
+	/**
+	 * If this is from a legacy integration this is set to true
+	 */
+	warning: z.boolean().optional(),
+	/**
+	 * The tokenId if this a manual generated api token
+	 */
+	tokenId: z.string().optional(),
+	/**
+	 * The purpose of a manual api token, or null
+	 */
+	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional(),
+	/**
+	 * The enum advanced type (HEALTHCARE e.g.) if this integration is a advanced one
+	 */
+	advancedType: z.string().optional(),
+	/**
+	 * The enum advanced state (TESTING e.g.) if this integration is a advanced one
+	 */
+	advancedState: z.string().optional(),
+	/**
+	 * The clientId of this integration/device used for deleting the integration
+	 */
+	clientId: z.string(),
+	/**
+	 * Sort order by which the entry should be sorted, is being set by the vendor key enum
+	 */
+	sortOrder: z.int32().optional(),
+	/**
+	 * True this is a device and false this is an integration
+	 */
+	device: z.boolean().optional(),
 });
 
 export const accountOtpEnableSchema = z.object({
-	otp: z.string().describe("The one time password (otp)"),
+	/**
+	 * The one time password (otp)
+	 */
+	otp: z.string(),
 });
 
 export const accountPasswordResetSchema = z.object({
@@ -150,194 +220,331 @@ export const staleDeviceSchema = z.object({
 });
 
 export const accountSettingWebSchema = z.object({
-	deviceViewType: z
-		.enum(["LIST", "TILE"])
-		.optional()
-		.describe("The initial view type of the device page"),
+	/**
+	 * The initial view type of the device page
+	 */
+	deviceViewType: z.enum(["LIST", "TILE"]).optional(),
+	/**
+	 * The initial sort type of the device page
+	 */
 	deviceSortType: z
 		.enum(["FAVOURITES_FIRST", "NAME_ASC", "NAME_DESC", "LAST_ADDED_DESC"])
-		.optional()
-		.describe("The initial sort type of the device page"),
-	nukiClubDismissed: z
-		.boolean()
-		.optional()
-		.describe("If true, Nuki Club info is dismissed and no banner is shown"),
-	annotations: z
-		.record(z.string(), z.object({}))
-		.optional()
-		.describe(
-			'Additional generic settings. Key/Value Pair, key consists of a prefix (DNS subdomain) and a name (can contains alphanumeric characters with dashes, underscores and dots in between) separated by a dash ("/")',
-		)
-		.meta({ examples: ['{"web.nuki.io/nfcBannerDismissed": true}'] }),
-	removedStaledDevices: z
-		.array(staleDeviceSchema)
-		.optional()
-		.describe("List of removed staled devices"),
-	markedStaledDevices: z
-		.array(staleDeviceSchema)
-		.optional()
-		.describe("List of marked staled devices"),
+		.optional(),
+	/**
+	 * If true, Nuki Club info is dismissed and no banner is shown
+	 */
+	nukiClubDismissed: z.boolean().optional(),
+	/**
+	 * Additional generic settings. Key/Value Pair, key consists of a prefix (DNS subdomain) and a name (can contains alphanumeric characters with dashes, underscores and dots in between) separated by a dash ("/")
+	 * @example '{"web.nuki.io/nfcBannerDismissed": true}'
+	 */
+	annotations: z.record(z.string(), z.object({})).optional(),
+	/**
+	 * List of removed staled devices
+	 */
+	removedStaledDevices: z.array(staleDeviceSchema).optional(),
+	/**
+	 * List of marked staled devices
+	 */
+	markedStaledDevices: z.array(staleDeviceSchema).optional(),
 });
 
 export const accountSettingSchema = z.object({
-	web: accountSettingWebSchema.optional().describe("The account settings for Nuki Web"),
+	/**
+	 * The account settings for Nuki Web
+	 */
+	web: accountSettingWebSchema.optional(),
 });
 
 export const accountSubCreateSchema = z.object({
-	email: z
-		.string()
-		.describe("The email address")
-		.meta({ examples: ["test@test.at"] }),
-	password: z.string().describe("The password (must be at least 7 chars long)"),
-	name: z.string().describe("The name of the sub account"),
-	rights: z
-		.int32()
-		.min(0)
-		.max(31)
-		.describe(
-			"The right bitmask of the sub account: 1 .. operate smartlock, 2 .. change smartlock config, 4 .. manage smartlock users, 8 .. view smartlock logs, 16 .. manage sub accounts",
-		),
-	language: z
-		.string()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	profile: accountProfileSchema.optional().describe("The optional profile"),
+	/**
+	 * The email address
+	 * @example 'test@test.at'
+	 */
+	email: z.string(),
+	/**
+	 * The password (must be at least 7 chars long)
+	 */
+	password: z.string(),
+	/**
+	 * The name of the sub account
+	 */
+	name: z.string(),
+	/**
+	 * The right bitmask of the sub account: 1 .. operate smartlock, 2 .. change smartlock config, 4 .. manage smartlock users, 8 .. view smartlock logs, 16 .. manage sub accounts
+	 */
+	rights: z.int32().min(0).max(31),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string(),
+	/**
+	 * The optional profile
+	 */
+	profile: accountProfileSchema.optional(),
 });
 
 export const accountSubUpdateSchema = z.object({
-	email: z
-		.string()
-		.optional()
-		.describe("The new email address")
-		.meta({ examples: ["test@test.at"] }),
-	password: z.string().optional().describe("The new password (must be at least 7 chars long)"),
-	name: z.string().optional().describe("The new name of the sub account"),
-	rights: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The new right bitmask of the sub account: 1 .. operate smartlock, 2 .. change smartlock config, 4 .. manage smartlock users, 8 .. view smartlock logs, 16 .. manage sub accounts, 32 .. manage sub accounts, 64 .. create smartlocks",
-		),
-	language: z
-		.string()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	config: accountConfigSchema.optional().describe("The optional config"),
-	profile: accountProfileSchema.optional().describe("The optional profile"),
+	/**
+	 * The new email address
+	 * @example 'test@test.at'
+	 */
+	email: z.string().optional(),
+	/**
+	 * The new password (must be at least 7 chars long)
+	 */
+	password: z.string().optional(),
+	/**
+	 * The new name of the sub account
+	 */
+	name: z.string().optional(),
+	/**
+	 * The new right bitmask of the sub account: 1 .. operate smartlock, 2 .. change smartlock config, 4 .. manage smartlock users, 8 .. view smartlock logs, 16 .. manage sub accounts, 32 .. manage sub accounts, 64 .. create smartlocks
+	 */
+	rights: z.int32().min(0).max(127).optional(),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string(),
+	/**
+	 * The optional config
+	 */
+	config: accountConfigSchema.optional(),
+	/**
+	 * The optional profile
+	 */
+	profile: accountProfileSchema.optional(),
 });
 
 export const accountUpdateSchema = z.object({
-	email: z
-		.string()
-		.optional()
-		.describe("The new email address")
-		.meta({ examples: ["test@test.at"] }),
-	password: z.string().optional().describe("The password (must be at least 7 chars long)"),
-	name: z.string().optional().describe("The name of the account"),
-	language: z
-		.string()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	config: accountConfigSchema.optional().describe("The optional config"),
-	profile: accountProfileSchema.optional().describe("The optional profile"),
+	/**
+	 * The new email address
+	 * @example 'test@test.at'
+	 */
+	email: z.string().optional(),
+	/**
+	 * The password (must be at least 7 chars long)
+	 */
+	password: z.string().optional(),
+	/**
+	 * The name of the account
+	 */
+	name: z.string().optional(),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string(),
+	/**
+	 * The optional config
+	 */
+	config: accountConfigSchema.optional(),
+	/**
+	 * The optional profile
+	 */
+	profile: accountProfileSchema.optional(),
 });
 
 export const accountUserSchema = z.object({
-	accountUserId: z.int32().describe("The account user id"),
-	accountId: z.int32().describe("The account id"),
-	type: z.int32().min(0).max(1).optional().describe("The optional type: 0 .. user, 1 .. company"),
-	email: z.string().describe("The email address"),
-	name: z.string().describe("The name"),
-	language: z
-		.string()
-		.optional()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
+	/**
+	 * The account user id
+	 */
+	accountUserId: z.int32(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The optional type: 0 .. user, 1 .. company
+	 */
+	type: z.int32().min(0).max(1).optional(),
+	/**
+	 * The email address
+	 */
+	email: z.string(),
+	/**
+	 * The name
+	 */
+	name: z.string(),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
 });
 
 export const accountUserCreateSchema = z.object({
-	type: z
-		.int32()
-		.min(0)
-		.max(1)
-		.optional()
-		.describe("The optional type - only allowed for caretakers: 0 .. user, 1 .. company"),
-	email: z.string().describe("The email address"),
-	name: z.string().describe("The name"),
-	language: z
-		.enum(["en", "de", "es", "fr", "it", "nl", "cs", "sk"])
-		.optional()
-		.describe("The language code"),
+	/**
+	 * The optional type - only allowed for caretakers: 0 .. user, 1 .. company
+	 */
+	type: z.int32().min(0).max(1).optional(),
+	/**
+	 * The email address
+	 */
+	email: z.string(),
+	/**
+	 * The name
+	 */
+	name: z.string(),
+	/**
+	 * The language code
+	 */
+	language: z.enum(["en", "de", "es", "fr", "it", "nl", "cs", "sk"]).optional(),
 });
 
 export const accountUserUpdateSchema = z.object({
-	email: z
-		.string()
-		.optional()
-		.describe("The new email address")
-		.meta({ examples: ["test@test.at"] }),
-	name: z.string().optional().describe("The new name of the sub account"),
-	language: z
-		.enum(["en", "de", "es", "fr", "it", "nl", "cs", "sk"])
-		.optional()
-		.describe("The new language code"),
+	/**
+	 * The new email address
+	 * @example 'test@test.at'
+	 */
+	email: z.string().optional(),
+	/**
+	 * The new name of the sub account
+	 */
+	name: z.string().optional(),
+	/**
+	 * The new language code
+	 */
+	language: z.enum(["en", "de", "es", "fr", "it", "nl", "cs", "sk"]).optional(),
 });
 
 export const addressSchema = z.object({
-	addressId: z.int32().describe("The address id"),
-	accountId: z.int32().describe("The account id"),
-	name: z.string().describe("The name of the address"),
-	smartlockIds: z.array(z.int()).describe("The smartlocks for this address"),
-	serviceId: z
-		.enum(["airbnb", "bookingsync"])
-		.optional()
-		.describe("The optional service id if the address is from an partner service"),
-	timeZone: z.string().optional().describe("The timezone"),
-	checkInTime: z.int32().optional().describe("The optional check in time (minutes of the day)"),
-	checkOutTime: z.int32().optional().describe("The optional check out time (minutes of the day)"),
-	settings: z.record(z.string(), z.object({})).optional().describe("The optional settings object"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
+	/**
+	 * The address id
+	 */
+	addressId: z.int32(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The name of the address
+	 */
+	name: z.string(),
+	/**
+	 * The smartlocks for this address
+	 */
+	smartlockIds: z.array(z.int()),
+	/**
+	 * The optional service id if the address is from an partner service
+	 */
+	serviceId: z.enum(["airbnb", "bookingsync"]).optional(),
+	/**
+	 * The timezone
+	 */
+	timeZone: z.string().optional(),
+	/**
+	 * The optional check in time (minutes of the day)
+	 */
+	checkInTime: z.int32().optional(),
+	/**
+	 * The optional check out time (minutes of the day)
+	 */
+	checkOutTime: z.int32().optional(),
+	/**
+	 * The optional settings object
+	 */
+	settings: z.record(z.string(), z.object({})).optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
 });
 
 export const addressCreateSchema = z.object({
-	name: z.string().describe("The name of the address"),
-	smartlockIds: z.array(z.int()).describe("The smartlocks for this address"),
+	/**
+	 * The name of the address
+	 */
+	name: z.string(),
+	/**
+	 * The smartlocks for this address
+	 */
+	smartlockIds: z.array(z.int()),
 });
 
 export const addressReservationSchema = z.object({
-	id: z.string().describe("The id"),
-	addressId: z.int32().describe("The address id"),
-	accountId: z.int32().describe("The account id"),
-	email: z.string().describe("The email of the guest"),
-	name: z.string().describe("The name of the guest"),
-	guests: z.int32().describe("The number of guests"),
-	guestsIssued: z.int32().describe("The number of guests issued"),
-	keypadIssued: z.boolean().describe("True if a keypad authorization was issued"),
-	state: z.enum(["canceled", "accepted"]).describe("The state"),
-	serviceId: z
-		.enum(["airbnb", "bookingsync"])
-		.optional()
-		.describe("The optional service id if the address is from an partner service"),
-	reference: z.string().optional().describe("The reference (booking code)"),
-	automation: z.int32().describe("The automation state"),
-	checkedIn: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if the user has checked in, false if the check in is pending, null if it isn't monitored",
-		),
-	startDate: z.iso.datetime({ offset: true }).describe("The start date"),
-	endDate: z.iso.datetime({ offset: true }).describe("The end date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
+	/**
+	 * The id
+	 */
+	id: z.string(),
+	/**
+	 * The address id
+	 */
+	addressId: z.int32(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The email of the guest
+	 */
+	email: z.string(),
+	/**
+	 * The name of the guest
+	 */
+	name: z.string(),
+	/**
+	 * The number of guests
+	 */
+	guests: z.int32(),
+	/**
+	 * The number of guests issued
+	 */
+	guestsIssued: z.int32(),
+	/**
+	 * True if a keypad authorization was issued
+	 */
+	keypadIssued: z.boolean(),
+	/**
+	 * The state
+	 */
+	state: z.enum(["canceled", "accepted"]),
+	/**
+	 * The optional service id if the address is from an partner service
+	 */
+	serviceId: z.enum(["airbnb", "bookingsync"]).optional(),
+	/**
+	 * The reference (booking code)
+	 */
+	reference: z.string().optional(),
+	/**
+	 * The automation state
+	 */
+	automation: z.int32(),
+	/**
+	 * True if the user has checked in, false if the check in is pending, null if it isn't monitored
+	 */
+	checkedIn: z.boolean().optional(),
+	/**
+	 * The start date
+	 */
+	startDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The end date
+	 */
+	endDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
 	isCurrentlyIssuingAuth: z.boolean(),
 	isCurrentlyRevokingAuth: z.boolean(),
 	hasCustomAccessTimes: z.boolean(),
@@ -346,82 +553,160 @@ export const addressReservationSchema = z.object({
 });
 
 export const addressTokenSchema = z.object({
-	id: z.string().describe("The id"),
-	addressId: z.int32().describe("The address id"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	redeemDate: z.iso.datetime({ offset: true }).describe("The redeem date"),
-	redeemAccountId: z.int32().describe("The redeem account id"),
-	inviteKeys: z.array(z.string()).optional().describe("The list of invite keys"),
-	redeemResult: z.enum(["ok", "failed"]).optional().describe("The redeem result"),
+	/**
+	 * The id
+	 */
+	id: z.string(),
+	/**
+	 * The address id
+	 */
+	addressId: z.int32(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The redeem date
+	 */
+	redeemDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The redeem account id
+	 */
+	redeemAccountId: z.int32(),
+	/**
+	 * The list of invite keys
+	 */
+	inviteKeys: z.array(z.string()).optional(),
+	/**
+	 * The redeem result
+	 */
+	redeemResult: z.enum(["ok", "failed"]).optional(),
 });
 
 export const addressTokenInfoSchema = z.object({
-	id: z.string().describe("The id"),
-	addressName: z.string().describe("The address name"),
-	smartlockNames: z.array(z.string()).describe("The associated smartlock names"),
+	/**
+	 * The id
+	 */
+	id: z.string(),
+	/**
+	 * The address name
+	 */
+	addressName: z.string(),
+	/**
+	 * The associated smartlock names
+	 */
+	smartlockNames: z.array(z.string()),
 });
 
 export const addressUnitSchema = z.object({
-	id: z.string().optional().describe("The id"),
-	name: z.string().describe("The name of the address unit"),
-	addressId: z.int32().optional().describe("The address id"),
-	addressTokenId: z.string().optional().describe("The address token id"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
+	/**
+	 * The id
+	 */
+	id: z.string().optional(),
+	/**
+	 * The name of the address unit
+	 */
+	name: z.string(),
+	/**
+	 * The address id
+	 */
+	addressId: z.int32().optional(),
+	/**
+	 * The address token id
+	 */
+	addressTokenId: z.string().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
 });
 
 export const addressUnitResponseSchema = z.object({
-	id: z.string().optional().describe("The id"),
-	name: z.string().describe("The name of the address unit"),
-	addressId: z.int32().optional().describe("The address id"),
-	addressTokenId: z.string().optional().describe("The address token id"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	redeemDate: z.iso.datetime({ offset: true }).describe("The redeem date"),
-	redeemResult: z.enum(["ok", "failed"]).optional().describe("The redeem result"),
+	/**
+	 * The id
+	 */
+	id: z.string().optional(),
+	/**
+	 * The name of the address unit
+	 */
+	name: z.string(),
+	/**
+	 * The address id
+	 */
+	addressId: z.int32().optional(),
+	/**
+	 * The address token id
+	 */
+	addressTokenId: z.string().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The redeem date
+	 */
+	redeemDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The redeem result
+	 */
+	redeemResult: z.enum(["ok", "failed"]).optional(),
 });
 
 export const addressUpdateSchema = z.object({
-	name: z.string().optional().describe("The name of the address"),
-	smartlockIds: z.array(z.int()).optional().describe("The smartlocks for this address"),
-	settings: z.record(z.string(), z.object({})).optional().describe("The optional settings"),
+	/**
+	 * The name of the address
+	 */
+	name: z.string().optional(),
+	/**
+	 * The smartlocks for this address
+	 */
+	smartlockIds: z.array(z.int()).optional(),
+	/**
+	 * The optional settings
+	 */
+	settings: z.record(z.string(), z.object({})).optional(),
 });
 
 export const advancedApiKeySchema = z.object({
-	name: z
-		.string()
-		.describe(
-			"The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.",
-		),
-	country: z
-		.string()
-		.describe(
-			"The country of the headquarter or the country where you are mainly doing business in",
-		),
-	description: z
-		.string()
-		.describe(
-			"Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes",
-		),
-	type: z
-		.enum(["ONLY_SECRET", "SHORT_RENTAL", "HEALTHCARE", "SMART_HOME", "OTHER"])
-		.describe("The application type"),
-	webhookStatus: z
-		.enum(["ACTIVE", "DEACTIVATED"])
-		.optional()
-		.describe("The status of the webhook posting automation"),
-	url: z
-		.string()
-		.describe("A website where we can find more information on the company and its business model"),
-	email: z
-		.string()
-		.describe("An email address where we can contact you for checks on your application"),
-	webhookUrl: z.string().describe("The URL where our webhooks should point to"),
+	/**
+	 * The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.
+	 */
+	name: z.string(),
+	/**
+	 * The country of the headquarter or the country where you are mainly doing business in
+	 */
+	country: z.string(),
+	/**
+	 * Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes
+	 */
+	description: z.string(),
+	/**
+	 * The application type
+	 */
+	type: z.enum(["ONLY_SECRET", "SHORT_RENTAL", "HEALTHCARE", "SMART_HOME", "OTHER"]),
+	/**
+	 * The status of the webhook posting automation
+	 */
+	webhookStatus: z.enum(["ACTIVE", "DEACTIVATED"]).optional(),
+	/**
+	 * A website where we can find more information on the company and its business model
+	 */
+	url: z.string(),
+	/**
+	 * An email address where we can contact you for checks on your application
+	 */
+	email: z.string(),
+	/**
+	 * The URL where our webhooks should point to
+	 */
+	webhookUrl: z.string(),
+	/**
+	 * The features to trigger webhooks, for all types except 'ONLY_SECRET'
+	 */
 	webhookFeatures: z
 		.array(
 			z.enum([
@@ -435,47 +720,65 @@ export const advancedApiKeySchema = z.object({
 		)
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
-		})
-		.describe("The features to trigger webhooks, for all types except 'ONLY_SECRET'"),
-	restricted: z.boolean().describe("Whether the advanced API key is restricted"),
-	secret: z
-		.string()
-		.describe("The client secret, visible if application is approved (status >= 'TESTING')"),
-	status: z.enum(["INACTIVE", "APPLIED", "TESTING", "ACTIVE"]).describe("The application status"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
+		}),
+	/**
+	 * Whether the advanced API key is restricted
+	 */
+	restricted: z.boolean(),
+	/**
+	 * The client secret, visible if application is approved (status >= 'TESTING')
+	 */
+	secret: z.string(),
+	/**
+	 * The application status
+	 */
+	status: z.enum(["INACTIVE", "APPLIED", "TESTING", "ACTIVE"]),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
 });
 
 export const advancedApiKeyCreateSchema = z.object({
-	name: z
-		.string()
-		.describe(
-			"The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.",
-		),
-	country: z
-		.string()
-		.describe(
-			"The country of the headquarter or the country where you are mainly doing business in",
-		),
-	description: z
-		.string()
-		.describe(
-			"Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes",
-		),
-	type: z
-		.enum(["ONLY_SECRET", "SHORT_RENTAL", "HEALTHCARE", "SMART_HOME", "OTHER"])
-		.describe("The application type"),
-	webhookStatus: z
-		.enum(["ACTIVE", "DEACTIVATED"])
-		.optional()
-		.describe("The status of the webhook posting automation"),
-	url: z
-		.string()
-		.describe("A website where we can find more information on the company and its business model"),
-	email: z
-		.string()
-		.describe("An email address where we can contact you for checks on your application"),
-	webhookUrl: z.string().describe("The URL where our webhooks should point to"),
+	/**
+	 * The name of the company for which you apply for access. Only the first 17 characters of your integration's name will be visible in the device's activity log.
+	 */
+	name: z.string(),
+	/**
+	 * The country of the headquarter or the country where you are mainly doing business in
+	 */
+	country: z.string(),
+	/**
+	 * Describe the services and/or products you offer to your customers and how your customers would use Nuki devices in their processes
+	 */
+	description: z.string(),
+	/**
+	 * The application type
+	 */
+	type: z.enum(["ONLY_SECRET", "SHORT_RENTAL", "HEALTHCARE", "SMART_HOME", "OTHER"]),
+	/**
+	 * The status of the webhook posting automation
+	 */
+	webhookStatus: z.enum(["ACTIVE", "DEACTIVATED"]).optional(),
+	/**
+	 * A website where we can find more information on the company and its business model
+	 */
+	url: z.string(),
+	/**
+	 * An email address where we can contact you for checks on your application
+	 */
+	email: z.string(),
+	/**
+	 * The URL where our webhooks should point to
+	 */
+	webhookUrl: z.string(),
+	/**
+	 * The features to trigger webhooks, for all types except 'ONLY_SECRET'
+	 */
 	webhookFeatures: z
 		.array(
 			z.enum([
@@ -489,13 +792,21 @@ export const advancedApiKeyCreateSchema = z.object({
 		)
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
-		})
-		.describe("The features to trigger webhooks, for all types except 'ONLY_SECRET'"),
-	restricted: z.boolean().describe("Whether the advanced API key is restricted"),
+		}),
+	/**
+	 * Whether the advanced API key is restricted
+	 */
+	restricted: z.boolean(),
 });
 
 export const advancedApiKeyUpdateSchema = z.object({
-	webhookUrl: z.string().describe("The URL where our webhooks should point to"),
+	/**
+	 * The URL where our webhooks should point to
+	 */
+	webhookUrl: z.string(),
+	/**
+	 * The features to trigger webhooks, for all types except 'ONLY_SECRET'
+	 */
 	webhookFeatures: z
 		.array(
 			z.enum([
@@ -509,29 +820,45 @@ export const advancedApiKeyUpdateSchema = z.object({
 		)
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
-		})
-		.describe("The features to trigger webhooks, for all types except 'ONLY_SECRET'"),
+		}),
 });
 
 export const advancedConfirmationResponseSchema = z.object({
-	requestId: z
-		.string()
-		.describe("A UUID to identify the upcoming asynchronously web hook response"),
-	error: z
-		.string()
-		.optional()
-		.describe(
-			"Contains error message and smartlock IDs, if auths can not be created because they need subscription.",
-		),
+	/**
+	 * A UUID to identify the upcoming asynchronously web hook response
+	 */
+	requestId: z.string(),
+	/**
+	 * Contains error message and smartlock IDs, if auths can not be created because they need subscription.
+	 */
+	error: z.string().optional(),
 });
 
 export const apiKeySchema = z.object({
-	apiKeyId: z.int32().describe("The id"),
-	accountId: z.int32().describe("The account id"),
-	description: z.string().optional().describe("The description"),
-	redirectUris: z.array(z.string()).optional().describe("The redirect uris"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	apiKey: z.string().optional().describe("The api key"),
+	/**
+	 * The id
+	 */
+	apiKeyId: z.int32(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The redirect uris
+	 */
+	redirectUris: z.array(z.string()).optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The api key
+	 */
+	apiKey: z.string().optional(),
 });
 
 export const apiKeyAdvancedSchema = z.object({
@@ -570,8 +897,14 @@ export const apiKeyAdvancedSchema = z.object({
 });
 
 export const apiKeyCreateSchema = z.object({
-	description: z.string().optional().describe("The description"),
-	redirectUris: z.array(z.string()).optional().describe("The list of redirect uris"),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The list of redirect uris
+	 */
+	redirectUris: z.array(z.string()).optional(),
 });
 
 export const completableFutureListApiKeySchema = z.object({
@@ -586,29 +919,71 @@ export const apiKeyServiceSchema = z.object({
 });
 
 export const apiKeyTokenSchema = z.object({
-	id: z.string().describe("The id"),
-	accountId: z.int32().describe("The account id"),
-	description: z.string().optional().describe("The description"),
-	accessToken: z.string().optional().describe("The access token"),
-	scopes: z.array(z.string()).describe("The list of scopes"),
-	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional().describe("The purpose of the token"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
+	/**
+	 * The id
+	 */
+	id: z.string(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The access token
+	 */
+	accessToken: z.string().optional(),
+	/**
+	 * The list of scopes
+	 */
+	scopes: z.array(z.string()),
+	/**
+	 * The purpose of the token
+	 */
+	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
 });
 
 export const apiKeyTokenCreateSchema = z.object({
-	description: z.string().optional().describe("The description"),
-	scopes: z.array(z.string()).optional().describe("The list of scopes"),
-	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional().describe("The purpose"),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The list of scopes
+	 */
+	scopes: z.array(z.string()).optional(),
+	/**
+	 * The purpose
+	 */
+	purpose: z.enum(["PERSONAL", "THIRD_PARTY"]).optional(),
 });
 
 export const apiKeyTokenUpdateSchema = z.object({
-	description: z.string().optional().describe("The description"),
-	scopes: z.array(z.string()).optional().describe("The list of scopes"),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The list of scopes
+	 */
+	scopes: z.array(z.string()).optional(),
 });
 
 export const apiKeyUpdateSchema = z.object({
-	description: z.string().optional().describe("The description"),
-	redirectUris: z.array(z.string()).optional().describe("The list of redirect uris"),
+	/**
+	 * The description
+	 */
+	description: z.string().optional(),
+	/**
+	 * The list of redirect uris
+	 */
+	redirectUris: z.array(z.string()).optional(),
 });
 
 export const filterSchema = z.object({});
@@ -1064,18 +1439,14 @@ export const authenticationInfoSchema = z.object({
 });
 
 export const smartlockWebConfigSchema = z.object({
-	batteryWarningPerMailEnabled: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if a battery warning is send via email, if null/not send, the value is not being updated",
-		),
-	dismissedLiftUpHandleWarning: z
-		.array(z.int32())
-		.optional()
-		.describe(
-			"Contains the account ids which have dismissed the lift up handle warning, if null/not send, the value is not being updated. To clear send a empty array []",
-		),
+	/**
+	 * True if a battery warning is send via email, if null/not send, the value is not being updated
+	 */
+	batteryWarningPerMailEnabled: z.boolean().optional(),
+	/**
+	 * Contains the account ids which have dismissed the lift up handle warning, if null/not send, the value is not being updated. To clear send a empty array []
+	 */
+	dismissedLiftUpHandleWarning: z.array(z.int32()).optional(),
 });
 
 export const webConfigRequestSchema = z.object({
@@ -1277,11 +1648,21 @@ export const cookieSettingSchema = z.object({
 });
 
 export const decentralWebhookSchema = z.object({
-	id: z.int32().optional().describe("The identifier"),
-	secret: z.string().optional().describe("The secret to sign the webhook's payload"),
-	webhookUrl: z
-		.string()
-		.describe("The URL where our webhooks (POST requests) should point to (needs to be https)"),
+	/**
+	 * The identifier
+	 */
+	id: z.int32().optional(),
+	/**
+	 * The secret to sign the webhook's payload
+	 */
+	secret: z.string().optional(),
+	/**
+	 * The URL where our webhooks (POST requests) should point to (needs to be https)
+	 */
+	webhookUrl: z.string(),
+	/**
+	 * The features to trigger webhooks, set values: DEVICE_STATUS, DEVICE_MASTERDATA, DEVICE_CONFIG, DEVICE_LOGS, DEVICE_AUTHS, ACCOUNT_USER
+	 */
 	webhookFeatures: z
 		.array(
 			z.enum([
@@ -1295,10 +1676,7 @@ export const decentralWebhookSchema = z.object({
 		)
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
-		})
-		.describe(
-			"The features to trigger webhooks, set values: DEVICE_STATUS, DEVICE_MASTERDATA, DEVICE_CONFIG, DEVICE_LOGS, DEVICE_AUTHS, ACCOUNT_USER",
-		),
+		}),
 });
 
 export const digestSchema = z.object({
@@ -1331,37 +1709,67 @@ export const methodSchema = z.object({
 });
 
 export const myAccountSchema = z.object({
-	accountId: z.int32().describe("The account id"),
-	type: z.int32().min(0).max(2).describe("The type: 0 .. user, 1 .. company, 2 .. caretaker"),
-	email: z.string().describe("The email address"),
-	emailVerified: z.boolean().optional().describe("true, if the email is verified"),
-	name: z.string().describe("The name"),
-	masterAccountId: z.int32().optional().describe("The master account id if it's a sub account"),
-	rights: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The rights bitmask if it's a sub account: 1 .. manage smartlock, 2 .. operate smartlock, 4 .. manage smartlock config, 8 .. manage smartlock authorizations, 16 .. view smartlock logs, 32 .. manage sub accounts, 64 .. create smartlocks",
-		),
-	language: z
-		.string()
-		.optional()
-		.describe("The language code")
-		.meta({ examples: ["de"] }),
-	config: accountConfigSchema.optional().describe("The optional config"),
-	profile: accountProfileSchema.optional().describe("The optional profile"),
-	secret: z.array(z.base64()).optional().describe("The secret base64 encoded"),
-	creationDate: z.iso.datetime({ offset: true }).describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).describe("The update date"),
-	descent: accountDescentSchema
-		.optional()
-		.describe("Set, if your account is not a standard Nuki Web account"),
-	shsSubscriptionType: z
-		.enum(["BUSINESS", "STANDARD", "BUSINESS_PLUS", "API_ONLY"])
-		.optional()
-		.describe("subscription type of the account (b2b)"),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The type: 0 .. user, 1 .. company, 2 .. caretaker
+	 */
+	type: z.int32().min(0).max(2),
+	/**
+	 * The email address
+	 */
+	email: z.string(),
+	/**
+	 * true, if the email is verified
+	 */
+	emailVerified: z.boolean().optional(),
+	/**
+	 * The name
+	 */
+	name: z.string(),
+	/**
+	 * The master account id if it's a sub account
+	 */
+	masterAccountId: z.int32().optional(),
+	/**
+	 * The rights bitmask if it's a sub account: 1 .. manage smartlock, 2 .. operate smartlock, 4 .. manage smartlock config, 8 .. manage smartlock authorizations, 16 .. view smartlock logs, 32 .. manage sub accounts, 64 .. create smartlocks
+	 */
+	rights: z.int32().min(0).max(127).optional(),
+	/**
+	 * The language code
+	 * @example 'de'
+	 */
+	language: z.string().optional(),
+	/**
+	 * The optional config
+	 */
+	config: accountConfigSchema.optional(),
+	/**
+	 * The optional profile
+	 */
+	profile: accountProfileSchema.optional(),
+	/**
+	 * The secret base64 encoded
+	 */
+	secret: z.array(z.base64()).optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }),
+	/**
+	 * Set, if your account is not a standard Nuki Web account
+	 */
+	descent: accountDescentSchema.optional(),
+	/**
+	 * subscription type of the account (b2b)
+	 */
+	shsSubscriptionType: z.enum(["BUSINESS", "STANDARD", "BUSINESS_PLUS", "API_ONLY"]).optional(),
 	b2bActive: z.boolean().optional(),
 	apiTermsOfUse: termsOfUseSchema.optional(),
 });
@@ -1377,53 +1785,65 @@ export const namedValueStringSchema = z.object({
 });
 
 export const notificationSettingSchema = z.object({
-	smartlockId: z
-		.int()
-		.optional()
-		.describe(
-			"The smartlock ID, if not set all Smart Locks of the account  are enabled for push notifications",
-		),
-	triggerEvents: z
-		.array(z.string())
-		.refine((items) => new Set(items).size === items.length, {
-			message: "Array entries must be unique",
-		})
-		.describe(
-			"A set on which push notifications should be triggered: lock, unlock, unlatch, lockngo, open, openSSR2 (second output of a Smart Module), ring, doorsensor, warnings, smartlock",
-		),
+	/**
+	 * The smartlock ID, if not set all Smart Locks of the account  are enabled for push notifications
+	 */
+	smartlockId: z.int().optional(),
+	/**
+	 * A set on which push notifications should be triggered: lock, unlock, unlatch, lockngo, open, openSSR2 (second output of a Smart Module), ring, doorsensor, warnings, smartlock
+	 */
+	triggerEvents: z.array(z.string()).refine((items) => new Set(items).size === items.length, {
+		message: "Array entries must be unique",
+	}),
+	/**
+	 * A set of auth IDs to filter push notifications to certain  users or keypads. If no entry push notifications are triggered for all users and keypads
+	 */
 	authIds: z
 		.array(z.string())
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
 		})
-		.optional()
-		.describe(
-			"A set of auth IDs to filter push notifications to certain  users or keypads. If no entry push notifications are triggered for all users and keypads",
-		),
+		.optional(),
 });
 
 export const notificationSchema = z.object({
-	notificationId: z.string().optional().describe("The unique notificationId for the notification"),
-	referenceId: z
-		.string()
-		.optional()
-		.describe("The reference ID, an ID to identify a foreign system"),
-	pushId: z.string().describe("The push ID or the POST URL for a webhook"),
-	secret: z
-		.string()
-		.optional()
-		.describe(
-			"The 40 byte hex string to sign the checksumof the POST payload if the notification is webhook (os=2)",
-		)
-		.meta({ examples: ["8d41a187c3954f886f9de3a88c2ef22df0eac190"] }),
-	os: z.int32().describe("The operating system: 0 .. Android, 1 .. iOS, 2 .. web hook"),
-	language: z
-		.string()
-		.optional()
-		.describe("The language of push messages: cs, de, en (default), es, fr, it, nl, sk"),
-	status: z.int32().optional().describe("Current state: 0 .. init, 1 .. active, 2 .. failed"),
-	lastActiveDate: z.iso.datetime({ offset: true }).optional().describe("The last active date"),
-	settings: z.array(notificationSettingSchema).describe("Settings per Smart Lock"),
+	/**
+	 * The unique notificationId for the notification
+	 */
+	notificationId: z.string().optional(),
+	/**
+	 * The reference ID, an ID to identify a foreign system
+	 */
+	referenceId: z.string().optional(),
+	/**
+	 * The push ID or the POST URL for a webhook
+	 */
+	pushId: z.string(),
+	/**
+	 * The 40 byte hex string to sign the checksumof the POST payload if the notification is webhook (os=2)
+	 * @example '8d41a187c3954f886f9de3a88c2ef22df0eac190'
+	 */
+	secret: z.string().optional(),
+	/**
+	 * The operating system: 0 .. Android, 1 .. iOS, 2 .. web hook
+	 */
+	os: z.int32(),
+	/**
+	 * The language of push messages: cs, de, en (default), es, fr, it, nl, sk
+	 */
+	language: z.string().optional(),
+	/**
+	 * Current state: 0 .. init, 1 .. active, 2 .. failed
+	 */
+	status: z.int32().optional(),
+	/**
+	 * The last active date
+	 */
+	lastActiveDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * Settings per Smart Lock
+	 */
+	settings: z.array(notificationSettingSchema),
 });
 
 export const objectIdSchema = z.object({
@@ -1437,33 +1857,81 @@ export const objectIdSchema = z.object({
 });
 
 export const openerIntercomBrandSchema = z.object({
-	brandId: z.int32().describe("The brand ID"),
-	brand: z.string().describe("The brand name"),
+	/**
+	 * The brand ID
+	 */
+	brandId: z.int32(),
+	/**
+	 * The brand name
+	 */
+	brand: z.string(),
 });
 
 export const openerIntercomModelSchema = z.object({
-	intercomId: z.int32().describe("The intercom ID"),
-	brandId: z.int32().describe("The related brand ID"),
-	type: z.int32().describe("The type of the model"),
-	model: z.string().describe("The model name"),
-	verified: z
-		.int32()
-		.describe(
-			"Verified Nuki intercom: 1 .. verified to work, 2 .. may be compatible, but not verified, 3 .. not compatible",
-		),
-	conGndBus: z.string().describe("Connection for ground BUS"),
-	conBusAudio: z.string().describe("Connection for audio BUS"),
-	conAudioout: z.string().describe("Connection for audio out"),
-	conDoorbellPlus: z.string().describe("Connection for doorbell plus"),
-	conDoorbellMinus: z.string().describe("Connection for doorbell minus"),
-	conOpendoor: z.string().describe("Connection for open the door"),
-	conGndAnalogue: z.string().describe("Connection for ground analogue"),
-	busModeSwitch: z.int32().describe("Settings value for BUS mode switch"),
-	busModeSwitchShortCircuitDuration: z
-		.int32()
-		.describe("Settings value for BUS mode switch short cicuit duration"),
-	creationDate: z.iso.datetime({ offset: true }).optional().describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).optional().describe("The update date"),
+	/**
+	 * The intercom ID
+	 */
+	intercomId: z.int32(),
+	/**
+	 * The related brand ID
+	 */
+	brandId: z.int32(),
+	/**
+	 * The type of the model
+	 */
+	type: z.int32(),
+	/**
+	 * The model name
+	 */
+	model: z.string(),
+	/**
+	 * Verified Nuki intercom: 1 .. verified to work, 2 .. may be compatible, but not verified, 3 .. not compatible
+	 */
+	verified: z.int32(),
+	/**
+	 * Connection for ground BUS
+	 */
+	conGndBus: z.string(),
+	/**
+	 * Connection for audio BUS
+	 */
+	conBusAudio: z.string(),
+	/**
+	 * Connection for audio out
+	 */
+	conAudioout: z.string(),
+	/**
+	 * Connection for doorbell plus
+	 */
+	conDoorbellPlus: z.string(),
+	/**
+	 * Connection for doorbell minus
+	 */
+	conDoorbellMinus: z.string(),
+	/**
+	 * Connection for open the door
+	 */
+	conOpendoor: z.string(),
+	/**
+	 * Connection for ground analogue
+	 */
+	conGndAnalogue: z.string(),
+	/**
+	 * Settings value for BUS mode switch
+	 */
+	busModeSwitch: z.int32(),
+	/**
+	 * Settings value for BUS mode switch short cicuit duration
+	 */
+	busModeSwitchShortCircuitDuration: z.int32(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }).optional(),
 });
 
 export const paginationSchema = z.object({
@@ -1664,8 +2132,14 @@ export const requestSchema = z.object({
 });
 
 export const reservationAccessTimesUpdateSchema = z.object({
-	checkInTime: z.int32().optional().describe("Custom check in time in minutes from midnight"),
-	checkOutTime: z.int32().optional().describe("Custom check out time in minutes from midnight"),
+	/**
+	 * Custom check in time in minutes from midnight
+	 */
+	checkInTime: z.int32().optional(),
+	/**
+	 * Custom check out time in minutes from midnight
+	 */
+	checkOutTime: z.int32().optional(),
 });
 
 export const serverInfoSchema = z.object({
@@ -1768,126 +2242,124 @@ export const shsSubscriptionSchema = z.object({
 });
 
 export const smartlockConfigSchema = z.object({
-	name: z.string().describe("The name of the smartlock for new users"),
-	latitude: z.number().describe("The latitude of the smartlock position"),
-	longitude: z.number().describe("The longitude of the smartlock position"),
-	capabilities: z
-		.int32()
-		.min(0)
-		.max(2)
-		.optional()
-		.describe(
-			"The capabilities indicate whether door opening via app is possible, RTO is possible or both: 0 .. only door opening possible, 1 .. both possible, 2 .. only RTO possible (only for type=2)",
-		),
-	autoUnlatch: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if the door should be unlatched on unlocking (knob) (only for type=1 and type=3)",
-		),
-	liftUpHandle: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if the door has a lift up handle, which is required to be lifted up to lock the door",
-		),
-	pairingEnabled: z
-		.boolean()
-		.optional()
-		.describe("True if the pairing is allowed via the smartlock button"),
-	buttonEnabled: z.boolean().optional().describe("True if the button on the smartlock is enabled"),
-	ledEnabled: z.boolean().optional().describe("True if the LED on the smartlock is enabled"),
-	ledBrightness: z
-		.int32()
-		.optional()
-		.describe("The brightness of the LED: 0 .. off, 5 .. max (only for type=1 and type=3)"),
-	timezoneOffset: z.int32().describe("[deprecated] The timezone offset (in minutes)"),
-	daylightSavingMode: z
-		.int32()
-		.optional()
-		.describe("[deprecated] The daylight saving mode: 0 .. off, 1 .. european"),
-	fobPaired: z.boolean().optional().describe("True if a fob is paired with the smartlock"),
-	fobAction1: z
-		.int32()
-		.min(0)
-		.max(8)
-		.optional()
-		.describe(
-			"The fob action if button is pressed once: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring",
-		),
-	fobAction2: z
-		.int32()
-		.min(0)
-		.max(8)
-		.optional()
-		.describe(
-			"The fob action if button is pressed twice: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring",
-		),
-	fobAction3: z
-		.int32()
-		.min(0)
-		.max(8)
-		.optional()
-		.describe(
-			"The fob action if button is pressed 3 times: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring",
-		),
-	singleLock: z
-		.boolean()
-		.describe("True if the smartlock should only lock once (instead of twice) (only for type=1)"),
-	operatingMode: z
-		.int32()
-		.optional()
-		.describe(
-			"The operating mode of the opener (only for type=2): 0x00 .. generic door opener, 0x01 .. analogue intercom, 0x02 .. digital intercom, 0x03 .. digital intercom Siedle, 0x04 .. digital intercom TCS, 0x05 .. digital intercom Bticino, 0x06 .. analog intercom Siedle HTS, 0x07 .. digital intercom STR, 0x08 .. digital intercom Ritto, 0x09 .. digital intercom Fermax, 0x0A .. digital intercom Comelit, 0x0B .. digital intercom Urmet BiBus, 0x0C .. digital intercom Urmet 2Voice, 0x0D .. digital intercom Golmar, 0x0E .. digital intercom SKS, 0x0F .. digital intercom Spare",
-		),
-	advertisingMode: z
-		.int32()
-		.min(0)
-		.max(3)
-		.describe(
-			"The advertising mode (battery saving): 0 .. automatic, 1 .. normal, 2 .. slow, 3 .. slowest",
-		),
-	keypadPaired: z.boolean().optional().describe("True if a keypad is paired with the smartlock"),
-	keypad2Paired: z.boolean().optional().describe("True if a keypad 2 is paired with the smartlock"),
-	homekitState: z
-		.int32()
-		.min(0)
-		.max(3)
-		.optional()
-		.describe(
-			"The homekit state: 0 .. unavailable, 1 .. disabled, 2 .. enabled, 3 .. enabled & paired",
-		),
-	matterState: z
-		.int32()
-		.min(0)
-		.max(4)
-		.optional()
-		.describe(
-			"The matter state: 0 .. not available, 1 .. disabled and no certificate available, 2 .. disabled, 3 .. enabled, 4 .. enabled & paired",
-		),
-	timezoneId: z
-		.int32()
-		.min(0)
-		.max(45)
-		.describe("The timezone id (check https://developer.nuki.io for ids)"),
-	deviceType: z.int32().optional().describe("The device type of a Nuki device"),
-	wifiEnabled: z
-		.boolean()
-		.optional()
-		.describe("Flag that indicates if the devices internal WIFI module can be used"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	productVariant: z
-		.int32()
-		.min(1)
-		.max(3)
-		.optional()
-		.describe("The product variant for Smartlock 5: 1 .. Go, 2 .. Pro, 3 .. Ultra"),
+	/**
+	 * The name of the smartlock for new users
+	 */
+	name: z.string(),
+	/**
+	 * The latitude of the smartlock position
+	 */
+	latitude: z.number(),
+	/**
+	 * The longitude of the smartlock position
+	 */
+	longitude: z.number(),
+	/**
+	 * The capabilities indicate whether door opening via app is possible, RTO is possible or both: 0 .. only door opening possible, 1 .. both possible, 2 .. only RTO possible (only for type=2)
+	 */
+	capabilities: z.int32().min(0).max(2).optional(),
+	/**
+	 * True if the door should be unlatched on unlocking (knob) (only for type=1 and type=3)
+	 */
+	autoUnlatch: z.boolean().optional(),
+	/**
+	 * True if the door has a lift up handle, which is required to be lifted up to lock the door
+	 */
+	liftUpHandle: z.boolean().optional(),
+	/**
+	 * True if the pairing is allowed via the smartlock button
+	 */
+	pairingEnabled: z.boolean().optional(),
+	/**
+	 * True if the button on the smartlock is enabled
+	 */
+	buttonEnabled: z.boolean().optional(),
+	/**
+	 * True if the LED on the smartlock is enabled
+	 */
+	ledEnabled: z.boolean().optional(),
+	/**
+	 * The brightness of the LED: 0 .. off, 5 .. max (only for type=1 and type=3)
+	 */
+	ledBrightness: z.int32().optional(),
+	/**
+	 * [deprecated] The timezone offset (in minutes)
+	 */
+	timezoneOffset: z.int32(),
+	/**
+	 * [deprecated] The daylight saving mode: 0 .. off, 1 .. european
+	 */
+	daylightSavingMode: z.int32().optional(),
+	/**
+	 * True if a fob is paired with the smartlock
+	 */
+	fobPaired: z.boolean().optional(),
+	/**
+	 * The fob action if button is pressed once: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring
+	 */
+	fobAction1: z.int32().min(0).max(8).optional(),
+	/**
+	 * The fob action if button is pressed twice: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring
+	 */
+	fobAction2: z.int32().min(0).max(8).optional(),
+	/**
+	 * The fob action if button is pressed 3 times: type=0/3/4: 0 .. none, 1 .. unlock, 2 .. lock, 3 .. lock 'n' go, 4 .. intelligent (lock/unlocked based on the current state); type=2: 0 .. none, 1 .. toggle ring to open, 2 .. activate ring to open, 3 .. deactivate ring to open, 7 .. open (electric strike actuation), 8 .. ring
+	 */
+	fobAction3: z.int32().min(0).max(8).optional(),
+	/**
+	 * True if the smartlock should only lock once (instead of twice) (only for type=1)
+	 */
+	singleLock: z.boolean(),
+	/**
+	 * The operating mode of the opener (only for type=2): 0x00 .. generic door opener, 0x01 .. analogue intercom, 0x02 .. digital intercom, 0x03 .. digital intercom Siedle, 0x04 .. digital intercom TCS, 0x05 .. digital intercom Bticino, 0x06 .. analog intercom Siedle HTS, 0x07 .. digital intercom STR, 0x08 .. digital intercom Ritto, 0x09 .. digital intercom Fermax, 0x0A .. digital intercom Comelit, 0x0B .. digital intercom Urmet BiBus, 0x0C .. digital intercom Urmet 2Voice, 0x0D .. digital intercom Golmar, 0x0E .. digital intercom SKS, 0x0F .. digital intercom Spare
+	 */
+	operatingMode: z.int32().optional(),
+	/**
+	 * The advertising mode (battery saving): 0 .. automatic, 1 .. normal, 2 .. slow, 3 .. slowest
+	 */
+	advertisingMode: z.int32().min(0).max(3),
+	/**
+	 * True if a keypad is paired with the smartlock
+	 */
+	keypadPaired: z.boolean().optional(),
+	/**
+	 * True if a keypad 2 is paired with the smartlock
+	 */
+	keypad2Paired: z.boolean().optional(),
+	/**
+	 * The homekit state: 0 .. unavailable, 1 .. disabled, 2 .. enabled, 3 .. enabled & paired
+	 */
+	homekitState: z.int32().min(0).max(3).optional(),
+	/**
+	 * The matter state: 0 .. not available, 1 .. disabled and no certificate available, 2 .. disabled, 3 .. enabled, 4 .. enabled & paired
+	 */
+	matterState: z.int32().min(0).max(4).optional(),
+	/**
+	 * The timezone id (check https://developer.nuki.io for ids)
+	 */
+	timezoneId: z.int32().min(0).max(45),
+	/**
+	 * The device type of a Nuki device
+	 */
+	deviceType: z.int32().optional(),
+	/**
+	 * Flag that indicates if the devices internal WIFI module can be used
+	 */
+	wifiEnabled: z.boolean().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The product variant for Smartlock 5: 1 .. Go, 2 .. Pro, 3 .. Ultra
+	 */
+	productVariant: z.int32().min(1).max(3).optional(),
 });
 
 export const smartlockAdvancedConfigSchema = z.object({
+	/**
+	 * Timeout in seconds for lock ‘n’ go
+	 */
 	lngTimeout: z
 		.union([
 			z.literal(5),
@@ -1898,24 +2370,22 @@ export const smartlockAdvancedConfigSchema = z.object({
 			z.literal(45),
 			z.literal(60),
 		])
-		.optional()
-		.describe("Timeout in seconds for lock ‘n’ go"),
-	singleButtonPressAction: z
-		.int32()
-		.optional()
-		.describe(
-			"The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status",
-		),
-	doubleButtonPressAction: z
-		.int32()
-		.optional()
-		.describe(
-			"The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status",
-		),
-	automaticBatteryTypeDetection: z
-		.boolean()
-		.optional()
-		.describe("Flag that indicates if the automatic detection of the battery type is enabled"),
+		.optional(),
+	/**
+	 * The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
+	 */
+	singleButtonPressAction: z.int32().optional(),
+	/**
+	 * The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
+	 */
+	doubleButtonPressAction: z.int32().optional(),
+	/**
+	 * Flag that indicates if the automatic detection of the battery type is enabled
+	 */
+	automaticBatteryTypeDetection: z.boolean().optional(),
+	/**
+	 * Duration in seconds for holding the latch in unlatched position
+	 */
 	unlatchDuration: z
 		.union([
 			z.literal(1),
@@ -1927,150 +2397,156 @@ export const smartlockAdvancedConfigSchema = z.object({
 			z.literal(20),
 			z.literal(30),
 		])
-		.optional()
-		.describe("Duration in seconds for holding the latch in unlatched position"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	totalDegrees: z
-		.int32()
-		.describe("The absolute total position in degrees that has been reached during calibration"),
-	singleLockedPositionOffsetDegrees: z
-		.int32()
-		.describe("Offset that alters the single locked position"),
-	unlockedToLockedTransitionOffsetDegrees: z
-		.int32()
-		.optional()
-		.describe("Offset that alters the position where transition from unlocked to locked happens"),
-	unlockedPositionOffsetDegrees: z.int32().describe("Offset that alters the unlocked position"),
-	lockedPositionOffsetDegrees: z.int32().describe("Offset that alters the locked position"),
-	detachedCylinder: z
-		.boolean()
-		.optional()
-		.describe(
-			"Flag that indicates that the inner side of the used cylinder is detached from the outer side",
-		),
-	batteryType: z
-		.int32()
-		.describe(
-			"The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium",
-		),
-	autoLock: z
-		.boolean()
-		.optional()
-		.describe(
-			"New separate flag with FW >= 2.7.8/1.9.1: The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time",
-		),
-	autoLockTimeout: z
-		.int32()
-		.optional()
-		.describe(
-			"Seconds until the smart lock relocks itself after it has been unlocked. FW < 2.7.8/1.9.1: No auto relock if value is 0, FW >= 2.7.8/1.9.1: has to be >=2 (defaults to 2 for values <2 if autoLock is set to true)",
-		),
-	autoUpdateEnabled: z
-		.boolean()
-		.optional()
-		.describe(
-			"Flag that indicates if available firmware updates for the deviceshould be installed automatically",
-		),
-	motorSpeed: z
-		.int32()
-		.optional()
-		.describe(
-			"Field used for setting the motor speed. 0x00 ... standard, 0x01 ... fast, 0x02 ... slow",
-		),
-	enableSlowSpeedDuringNightmode: z
-		.boolean()
-		.optional()
-		.describe("Flag indicating if the slow speed shall be applied during NightMode"),
+		.optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The absolute total position in degrees that has been reached during calibration
+	 */
+	totalDegrees: z.int32(),
+	/**
+	 * Offset that alters the single locked position
+	 */
+	singleLockedPositionOffsetDegrees: z.int32(),
+	/**
+	 * Offset that alters the position where transition from unlocked to locked happens
+	 */
+	unlockedToLockedTransitionOffsetDegrees: z.int32().optional(),
+	/**
+	 * Offset that alters the unlocked position
+	 */
+	unlockedPositionOffsetDegrees: z.int32(),
+	/**
+	 * Offset that alters the locked position
+	 */
+	lockedPositionOffsetDegrees: z.int32(),
+	/**
+	 * Flag that indicates that the inner side of the used cylinder is detached from the outer side
+	 */
+	detachedCylinder: z.boolean().optional(),
+	/**
+	 * The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium
+	 */
+	batteryType: z.int32(),
+	/**
+	 * New separate flag with FW >= 2.7.8/1.9.1: The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time
+	 */
+	autoLock: z.boolean().optional(),
+	/**
+	 * Seconds until the smart lock relocks itself after it has been unlocked. FW < 2.7.8/1.9.1: No auto relock if value is 0, FW >= 2.7.8/1.9.1: has to be >=2 (defaults to 2 for values <2 if autoLock is set to true)
+	 */
+	autoLockTimeout: z.int32().optional(),
+	/**
+	 * Flag that indicates if available firmware updates for the deviceshould be installed automatically
+	 */
+	autoUpdateEnabled: z.boolean().optional(),
+	/**
+	 * Field used for setting the motor speed. 0x00 ... standard, 0x01 ... fast, 0x02 ... slow
+	 */
+	motorSpeed: z.int32().optional(),
+	/**
+	 * Flag indicating if the slow speed shall be applied during NightMode
+	 */
+	enableSlowSpeedDuringNightmode: z.boolean().optional(),
 });
 
 export const smartlockOpenerAdvancedConfigSchema = z.object({
-	intercomId: z.int32().describe("The database ID of the connected intercom"),
-	busModeSwitch: z
-		.union([z.literal(0), z.literal(1)])
-		.describe("Method to switch between data and analogue mode"),
-	shortCircuitDuration: z
-		.int32()
-		.describe("Duration of the short circuit for BUS mode switching in ms"),
-	electricStrikeDelay: z
-		.int32()
-		.describe(
-			"Delay of electric strike activation in ms after lock action 3 'electric strike actuation'",
-		),
-	randomElectricStrikeDelay: z
-		.boolean()
-		.describe(
-			"Random electricStrikeDelay (range 3000 - 7000 ms) in order to simulate a person inside actuating the electric strike",
-		),
-	electricStrikeDuration: z
-		.int32()
-		.describe(
-			"Duration in ms of electric strike actuation lock action 3 'electric strike actuation'",
-		),
-	disableRtoAfterRing: z.boolean().describe("Flag to disable RTO after ring"),
-	rtoTimeout: z
-		.int32()
-		.describe("After this period of time in minutes, RTO gets deactivated automatically"),
-	doorbellSuppression: z
-		.int32()
-		.describe(
-			"The doorbell supression bitmask: first bit (least significant) .. whenever the doorbell rings and CM and RTO are inactive, second bit .. RTO is active, third bit .. CM is active",
-		),
-	doorbellSuppressionDuration: z
-		.int32()
-		.describe(
-			"Duration in ms of doorbell suppression (only in Operating mode 2 'digital Intercom')",
-		),
-	soundRing: z
-		.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
-		.describe("The sound for ring: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3"),
-	soundOpen: z
-		.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
-		.describe("The sound for open: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3"),
-	soundRto: z
-		.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
-		.describe("The sound for RTO: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3"),
-	soundCm: z
-		.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
-		.describe("The sound for CM: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3"),
-	soundConfirmation: z
-		.union([z.literal(0), z.literal(1)])
-		.describe("The sound confirmation: 0 .. no sound, 1 .. sound"),
-	soundLevel: z.int32().describe("The sound level"),
-	singleButtonPressAction: z
-		.int32()
-		.describe(
-			"The desired action, if the button is pressed once: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open",
-		),
-	doubleButtonPressAction: z
-		.int32()
-		.describe(
-			"The desired action, if the button is pressed twice: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open",
-		),
-	batteryType: z
-		.int32()
-		.describe(
-			"The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed",
-		),
-	automaticBatteryTypeDetection: z
-		.boolean()
-		.optional()
-		.describe("Flag that indicates if the automatic detection of the battery type is enabled"),
-	autoUpdateEnabled: z
-		.boolean()
-		.optional()
-		.describe(
-			"Flag that indicates if available firmware updates for the deviceshould be installed automatically",
-		),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
+	/**
+	 * The database ID of the connected intercom
+	 */
+	intercomId: z.int32(),
+	/**
+	 * Method to switch between data and analogue mode
+	 */
+	busModeSwitch: z.union([z.literal(0), z.literal(1)]),
+	/**
+	 * Duration of the short circuit for BUS mode switching in ms
+	 */
+	shortCircuitDuration: z.int32(),
+	/**
+	 * Delay of electric strike activation in ms after lock action 3 'electric strike actuation'
+	 */
+	electricStrikeDelay: z.int32(),
+	/**
+	 * Random electricStrikeDelay (range 3000 - 7000 ms) in order to simulate a person inside actuating the electric strike
+	 */
+	randomElectricStrikeDelay: z.boolean(),
+	/**
+	 * Duration in ms of electric strike actuation lock action 3 'electric strike actuation'
+	 */
+	electricStrikeDuration: z.int32(),
+	/**
+	 * Flag to disable RTO after ring
+	 */
+	disableRtoAfterRing: z.boolean(),
+	/**
+	 * After this period of time in minutes, RTO gets deactivated automatically
+	 */
+	rtoTimeout: z.int32(),
+	/**
+	 * The doorbell supression bitmask: first bit (least significant) .. whenever the doorbell rings and CM and RTO are inactive, second bit .. RTO is active, third bit .. CM is active
+	 */
+	doorbellSuppression: z.int32(),
+	/**
+	 * Duration in ms of doorbell suppression (only in Operating mode 2 'digital Intercom')
+	 */
+	doorbellSuppressionDuration: z.int32(),
+	/**
+	 * The sound for ring: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3
+	 */
+	soundRing: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+	/**
+	 * The sound for open: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3
+	 */
+	soundOpen: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+	/**
+	 * The sound for RTO: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3
+	 */
+	soundRto: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+	/**
+	 * The sound for CM: 0 .. no sound, 1 .. Sound1, 2 .. Sound2, 3 .. Sound3
+	 */
+	soundCm: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+	/**
+	 * The sound confirmation: 0 .. no sound, 1 .. sound
+	 */
+	soundConfirmation: z.union([z.literal(0), z.literal(1)]),
+	/**
+	 * The sound level
+	 */
+	soundLevel: z.int32(),
+	/**
+	 * The desired action, if the button is pressed once: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open
+	 */
+	singleButtonPressAction: z.int32(),
+	/**
+	 * The desired action, if the button is pressed twice: 0 .. no action, 1 .. toggle RTO, 2 .. activate RTO, 3 .. deactivate RTO, 4 .. toggle CM, 5 .. activate CM, 6 .. deactivate CM, 7 .. open
+	 */
+	doubleButtonPressAction: z.int32(),
+	/**
+	 * The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed
+	 */
+	batteryType: z.int32(),
+	/**
+	 * Flag that indicates if the automatic detection of the battery type is enabled
+	 */
+	automaticBatteryTypeDetection: z.boolean().optional(),
+	/**
+	 * Flag that indicates if available firmware updates for the deviceshould be installed automatically
+	 */
+	autoUpdateEnabled: z.boolean().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
 });
 
 export const smartlockSmartdoorAdvancedConfigSchema = z.object({
+	/**
+	 * Timeout in seconds for lock ‘n’ go
+	 */
 	lngTimeout: z
 		.union([
 			z.literal(5),
@@ -2081,24 +2557,22 @@ export const smartlockSmartdoorAdvancedConfigSchema = z.object({
 			z.literal(45),
 			z.literal(60),
 		])
-		.optional()
-		.describe("Timeout in seconds for lock ‘n’ go"),
-	singleButtonPressAction: z
-		.int32()
-		.optional()
-		.describe(
-			"The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status",
-		),
-	doubleButtonPressAction: z
-		.int32()
-		.optional()
-		.describe(
-			"The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status",
-		),
-	automaticBatteryTypeDetection: z
-		.boolean()
-		.optional()
-		.describe("Flag that indicates if the automatic detection of the battery type is enabled"),
+		.optional(),
+	/**
+	 * The desired action, if the button is pressed once: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
+	 */
+	singleButtonPressAction: z.int32().optional(),
+	/**
+	 * The desired action, if the button is pressed twice: 0 .. no action, 1 .. intelligent, 2 .. unlock, 3 .. lock, 4 .. unlatch, 5 .. lock 'n' go, 6 .. show status
+	 */
+	doubleButtonPressAction: z.int32().optional(),
+	/**
+	 * Flag that indicates if the automatic detection of the battery type is enabled
+	 */
+	automaticBatteryTypeDetection: z.boolean().optional(),
+	/**
+	 * Duration in seconds for holding the latch in unlatched position
+	 */
 	unlatchDuration: z
 		.union([
 			z.literal(1),
@@ -2110,184 +2584,206 @@ export const smartlockSmartdoorAdvancedConfigSchema = z.object({
 			z.literal(20),
 			z.literal(30),
 		])
-		.optional()
-		.describe("Duration in seconds for holding the latch in unlatched position"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	buzzerVolume: z
-		.union([z.literal(0), z.literal(1), z.literal(2)])
-		.optional()
-		.describe("The volume of the buzzer: 0 .. off, 1 .. low, 2 .. normal"),
+		.optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The volume of the buzzer: 0 .. off, 1 .. low, 2 .. normal
+	 */
+	buzzerVolume: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
+	/**
+	 * Set of supported battery types: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 254 .. automatic, 255 .. unknown
+	 */
 	supportedBatteryTypes: z
 		.array(z.int32())
 		.refine((items) => new Set(items).size === items.length, {
 			message: "Array entries must be unique",
 		})
-		.optional()
-		.describe(
-			"Set of supported battery types: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 254 .. automatic, 255 .. unknown",
-		),
-	batteryType: z
-		.int32()
-		.describe(
-			"The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 255 .. unknown",
-		),
-	autoLockTimeout: z
-		.int32()
-		.optional()
-		.describe(
-			"Seconds until the smart lock relocks itself after it has been unlocked. No auto relock if value is 0",
-		),
-	autoLock: z
-		.boolean()
-		.describe(
-			"The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time",
-		),
+		.optional(),
+	/**
+	 * The type of the batteries present in the smart lock: 0 .. alkali, 1 .. accumulator, 2 .. lithium, 3 .. fixed, 255 .. unknown
+	 */
+	batteryType: z.int32(),
+	/**
+	 * Seconds until the smart lock relocks itself after it has been unlocked. No auto relock if value is 0
+	 */
+	autoLockTimeout: z.int32().optional(),
+	/**
+	 * The Auto Lock feature automatically locks your door when it has been unlocked for a certain period of time
+	 */
+	autoLock: z.boolean(),
 });
 
 export const smartlockStateSchema = z.object({
-	mode: z
-		.int32()
-		.min(0)
-		.max(4)
-		.describe(
-			"The smartlock mode: 0 .. uninitialized, 1 .. pairing, 2 .. door (default), 3 .. continuous (type=2 only), 4 .. maintenance, 5 .. off-door charging",
-		),
-	state: z
-		.int32()
-		.min(0)
-		.max(255)
-		.describe(
-			"The smartlock state: type=0/3/4: 0 .. uncalibrated, 1 .. locked, 2 .. unlocking, 3 .. unlocked, 4 .. locking, 5 .. unlatched, 6 .. unlocked (lock 'n' go), 7 .. unlatching, 224 .. Error wrong entry code, 225 .. Error wrong Fingerprint, 254 .. motor blocked, 255 .. undefined; type=2: 0 .. untrained, 1 .. online, 3 .. ring to open active, 5 .. open, 7 .. opening, 253 .. boot run, 255 .. undefined",
-		),
-	trigger: z
-		.int32()
-		.min(0)
-		.max(6)
-		.describe(
-			" The state trigger: 0 .. system, 1 .. manual, 2 .. button, 3 .. automatic, 4 .. web (type=1 only), 5 .. app (type=1 only), 6 .. continuous mode (type=2 only), 7 .. accessory (type=3 only)",
-		),
-	lastAction: z
-		.int32()
-		.min(0)
-		.max(5)
-		.describe(
-			"The action: type=0/3/4: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock 'n' go, 5 .. lock 'n' go with unlatch; type=1: 1 .. unlock; type=2: 1 .. activate ring to open, 2 .. deactivate ring to open, 3 .. open (electric strike actuation)",
-		),
-	batteryCritical: z.boolean().describe("True if the battery state of the device is critical"),
-	batteryCharging: z
-		.boolean()
-		.optional()
-		.describe("True if a Nuki battery pack in a Smart Lock is currently charging"),
-	batteryCharge: z
-		.int32()
-		.min(0)
-		.max(100)
-		.optional()
-		.describe("Remaining capacity of a Nuki battery pack in %"),
-	keypadBatteryCritical: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if the battery of a paired Keypad is critical (only available for supported devices)",
-		),
-	doorsensorBatteryCritical: z
-		.boolean()
-		.optional()
-		.describe(
-			"True if the battery of a paired doorsensor is critical (only available for supported devices)",
-		),
-	doorState: z
-		.int32()
-		.min(0)
-		.max(255)
-		.describe(
-			"The door state: 0 .. unavailable/not paired, 1 .. deactivated, 2 .. door closed, 3 .. door opened, 4 .. door state unknown, 5 .. calibrating, 16 .. uncalibrated, 240 .. removed, 255 .. unknown",
-		),
-	keypadMountingState: z
-		.int32()
-		.min(0)
-		.max(255)
-		.optional()
-		.describe(
-			"The keypad mounting state: 0 .. unknown/disabled/n.a., 1 .. mounted, 2 .. moved (dismounted), 4 .. theft detection disabled by user, 255 .. error (theft detection) (only available for supported devices)",
-		),
-	ringToOpenTimer: z
-		.int32()
-		.min(0)
-		.max(65535)
-		.describe(
-			"[deprecated] Remaining ring to open time; 0 if ring to open is not active (type=2 only)",
-		),
-	ringToOpenEnd: z.iso
-		.datetime({ offset: true })
-		.optional()
-		.describe("End date of ring to open timeout; null if ring to open is not active (type=2 only)"),
-	nightMode: z.boolean().describe("True if night mode currently active"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
+	/**
+	 * The smartlock mode: 0 .. uninitialized, 1 .. pairing, 2 .. door (default), 3 .. continuous (type=2 only), 4 .. maintenance, 5 .. off-door charging
+	 */
+	mode: z.int32().min(0).max(4),
+	/**
+	 * The smartlock state: type=0/3/4: 0 .. uncalibrated, 1 .. locked, 2 .. unlocking, 3 .. unlocked, 4 .. locking, 5 .. unlatched, 6 .. unlocked (lock 'n' go), 7 .. unlatching, 224 .. Error wrong entry code, 225 .. Error wrong Fingerprint, 254 .. motor blocked, 255 .. undefined; type=2: 0 .. untrained, 1 .. online, 3 .. ring to open active, 5 .. open, 7 .. opening, 253 .. boot run, 255 .. undefined
+	 */
+	state: z.int32().min(0).max(255),
+	/**
+	 *  The state trigger: 0 .. system, 1 .. manual, 2 .. button, 3 .. automatic, 4 .. web (type=1 only), 5 .. app (type=1 only), 6 .. continuous mode (type=2 only), 7 .. accessory (type=3 only)
+	 */
+	trigger: z.int32().min(0).max(6),
+	/**
+	 * The action: type=0/3/4: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock 'n' go, 5 .. lock 'n' go with unlatch; type=1: 1 .. unlock; type=2: 1 .. activate ring to open, 2 .. deactivate ring to open, 3 .. open (electric strike actuation)
+	 */
+	lastAction: z.int32().min(0).max(5),
+	/**
+	 * True if the battery state of the device is critical
+	 */
+	batteryCritical: z.boolean(),
+	/**
+	 * True if a Nuki battery pack in a Smart Lock is currently charging
+	 */
+	batteryCharging: z.boolean().optional(),
+	/**
+	 * Remaining capacity of a Nuki battery pack in %
+	 */
+	batteryCharge: z.int32().min(0).max(100).optional(),
+	/**
+	 * True if the battery of a paired Keypad is critical (only available for supported devices)
+	 */
+	keypadBatteryCritical: z.boolean().optional(),
+	/**
+	 * True if the battery of a paired doorsensor is critical (only available for supported devices)
+	 */
+	doorsensorBatteryCritical: z.boolean().optional(),
+	/**
+	 * The door state: 0 .. unavailable/not paired, 1 .. deactivated, 2 .. door closed, 3 .. door opened, 4 .. door state unknown, 5 .. calibrating, 16 .. uncalibrated, 240 .. removed, 255 .. unknown
+	 */
+	doorState: z.int32().min(0).max(255),
+	/**
+	 * The keypad mounting state: 0 .. unknown/disabled/n.a., 1 .. mounted, 2 .. moved (dismounted), 4 .. theft detection disabled by user, 255 .. error (theft detection) (only available for supported devices)
+	 */
+	keypadMountingState: z.int32().min(0).max(255).optional(),
+	/**
+	 * [deprecated] Remaining ring to open time; 0 if ring to open is not active (type=2 only)
+	 */
+	ringToOpenTimer: z.int32().min(0).max(65535),
+	/**
+	 * End date of ring to open timeout; null if ring to open is not active (type=2 only)
+	 */
+	ringToOpenEnd: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * True if night mode currently active
+	 */
+	nightMode: z.boolean(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
 });
 
 export const smartlockSchema = z.object({
-	smartlockId: z.int().describe("The smartlock id"),
-	accountId: z.int32().describe("The account id"),
-	type: z
-		.int32()
-		.describe(
-			"The type: 0 .. Smartlock 1/2, 1 .. Box, 2 .. Opener, 3 .. Smartdoor, 4 .. Smartlock 3/4, 5 .. Smartlock 5",
-		),
-	lmType: z
-		.int32()
-		.optional()
-		.describe(
-			"The lock mechanism used in the smart door lock: 1 .. MyEVO, 2 .. KFV Genius (only for type = 3)",
-		),
-	authId: z.int32().describe("The authorization id"),
-	name: z.string().describe("The name of the smartlock"),
-	favorite: z.boolean().describe("The favorite flag"),
-	config: smartlockConfigSchema.optional().describe("The config"),
-	advancedConfig: smartlockAdvancedConfigSchema.optional().describe("The advanced config"),
-	openerAdvancedConfig: smartlockOpenerAdvancedConfigSchema
-		.optional()
-		.describe("The opener advanced config"),
-	smartdoorAdvancedConfig: smartlockSmartdoorAdvancedConfigSchema
-		.optional()
-		.describe("The smartdoor advanced config"),
-	webConfig: smartlockWebConfigSchema.optional().describe("The web config"),
-	state: smartlockStateSchema.optional().describe("The state"),
-	firmwareVersion: z.int32().optional().describe("The firmware version"),
-	hardwareVersion: z.int32().optional().describe("The hardware version"),
-	operationId: z
-		.string()
-		.optional()
-		.describe("The operation id - if set it's locked for another operation"),
-	serverState: z
-		.int32()
-		.min(0)
-		.max(4)
-		.describe(
-			"The server state: 0 .. ok, 1 .. unregistered, 2 .. auth uuid invalid, 3 .. auth invalid, 4 .. offline",
-		),
-	adminPinState: z
-		.int32()
-		.min(0)
-		.max(2)
-		.describe("The admin pin state: 0 .. ok, 1 .. missing, 2 .. invalid"),
-	virtualDevice: z.boolean().optional().describe("The flag indicating a virtual Smart Lock"),
-	creationDate: z.iso.datetime({ offset: true }).optional().describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).optional().describe("The update date"),
-	error: z.string().optional().describe("In case of any error, it contains the error message"),
-	previousSubscriptions: z
-		.array(shsSubscriptionSchema)
-		.optional()
-		.describe("Previous Subscriptions"),
-	currentSubscription: shsSubscriptionSchema.optional().describe("Current Subscription"),
-	region: z.int32().optional().describe("The region"),
-	mountingVariant: z.int32().optional().describe("The mounting variant"),
+	/**
+	 * The smartlock id
+	 */
+	smartlockId: z.int(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * The type: 0 .. Smartlock 1/2, 1 .. Box, 2 .. Opener, 3 .. Smartdoor, 4 .. Smartlock 3/4, 5 .. Smartlock 5
+	 */
+	type: z.int32(),
+	/**
+	 * The lock mechanism used in the smart door lock: 1 .. MyEVO, 2 .. KFV Genius (only for type = 3)
+	 */
+	lmType: z.int32().optional(),
+	/**
+	 * The authorization id
+	 */
+	authId: z.int32(),
+	/**
+	 * The name of the smartlock
+	 */
+	name: z.string(),
+	/**
+	 * The favorite flag
+	 */
+	favorite: z.boolean(),
+	/**
+	 * The config
+	 */
+	config: smartlockConfigSchema.optional(),
+	/**
+	 * The advanced config
+	 */
+	advancedConfig: smartlockAdvancedConfigSchema.optional(),
+	/**
+	 * The opener advanced config
+	 */
+	openerAdvancedConfig: smartlockOpenerAdvancedConfigSchema.optional(),
+	/**
+	 * The smartdoor advanced config
+	 */
+	smartdoorAdvancedConfig: smartlockSmartdoorAdvancedConfigSchema.optional(),
+	/**
+	 * The web config
+	 */
+	webConfig: smartlockWebConfigSchema.optional(),
+	/**
+	 * The state
+	 */
+	state: smartlockStateSchema.optional(),
+	/**
+	 * The firmware version
+	 */
+	firmwareVersion: z.int32().optional(),
+	/**
+	 * The hardware version
+	 */
+	hardwareVersion: z.int32().optional(),
+	/**
+	 * The operation id - if set it's locked for another operation
+	 */
+	operationId: z.string().optional(),
+	/**
+	 * The server state: 0 .. ok, 1 .. unregistered, 2 .. auth uuid invalid, 3 .. auth invalid, 4 .. offline
+	 */
+	serverState: z.int32().min(0).max(4),
+	/**
+	 * The admin pin state: 0 .. ok, 1 .. missing, 2 .. invalid
+	 */
+	adminPinState: z.int32().min(0).max(2),
+	/**
+	 * The flag indicating a virtual Smart Lock
+	 */
+	virtualDevice: z.boolean().optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * In case of any error, it contains the error message
+	 */
+	error: z.string().optional(),
+	/**
+	 * Previous Subscriptions
+	 */
+	previousSubscriptions: z.array(shsSubscriptionSchema).optional(),
+	/**
+	 * Current Subscription
+	 */
+	currentSubscription: shsSubscriptionSchema.optional(),
+	/**
+	 * The region
+	 */
+	region: z.int32().optional(),
+	/**
+	 * The mounting variant
+	 */
+	mountingVariant: z.int32().optional(),
 	opener: z.boolean().optional(),
 	box: z.boolean().optional(),
 	smartDoor: z.boolean().optional(),
@@ -2295,315 +2791,478 @@ export const smartlockSchema = z.object({
 });
 
 export const smartlockActionSchema = z.object({
-	action: z
-		.int32()
-		.min(0)
-		.max(7)
-		.describe(
-			"The action: type=0/3/4: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock 'n' go, 5 .. lock 'n' go with unlatch; type=1: 1 .. unlock; type=2: 1 activate ring to open, 2 .. deactivate ring to open, 3 .. open (electric strike actuation), 6 ... activate continuous mode, 7 ... deactivate continuous mode",
-		),
-	option: z
-		.int32()
-		.min(0)
-		.max(7)
-		.optional()
-		.describe("The option mask: 0 .. none, 2 .. force, 4 .. full lock"),
+	/**
+	 * The action: type=0/3/4: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock 'n' go, 5 .. lock 'n' go with unlatch; type=1: 1 .. unlock; type=2: 1 activate ring to open, 2 .. deactivate ring to open, 3 .. open (electric strike actuation), 6 ... activate continuous mode, 7 ... deactivate continuous mode
+	 */
+	action: z.int32().min(0).max(7),
+	/**
+	 * The option mask: 0 .. none, 2 .. force, 4 .. full lock
+	 */
+	option: z.int32().min(0).max(7).optional(),
 });
 
 export const smartlockAdminPinUpdateSchema = z.object({
-	adminPin: z.int32().min(0).max(9999).describe("The admin pin"),
+	/**
+	 * The admin pin
+	 */
+	adminPin: z.int32().min(0).max(9999),
 });
 
 export const smartlockAuthSchema = z.object({
-	id: z.string().describe("The unique id for the smartlock authorization"),
-	smartlockId: z.int().describe("The smartlock id"),
-	accountUserId: z.int32().optional().describe("The id of the linked account user"),
-	authId: z.int32().optional().describe("The smartlock authorization id"),
-	code: z.int32().optional().describe("The keypad code (only for type keypad)"),
+	/**
+	 * The unique id for the smartlock authorization
+	 */
+	id: z.string(),
+	/**
+	 * The smartlock id
+	 */
+	smartlockId: z.int(),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * The smartlock authorization id
+	 */
+	authId: z.int32().optional(),
+	/**
+	 * The keypad code (only for type keypad)
+	 */
+	code: z.int32().optional(),
 	fingerprints: z.record(z.string(), z.string()).optional(),
-	type: z
-		.int32()
-		.min(0)
-		.max(2)
-		.describe(
-			"The type of the authorization: 0 .. app, 1 .. bridge, 2 .. fob, 3 .. keypad, 13 .. keypad code, 14 .. z-key, 15 .. virtual",
-		),
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	enabled: z.boolean().describe("True if the auth is enabled"),
-	remoteAllowed: z.boolean().describe("True if the auth has remote access"),
-	lockCount: z.int32().describe("The lock count"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	lastActiveDate: z.iso.datetime({ offset: true }).optional().describe("The last active date"),
-	creationDate: z.iso.datetime({ offset: true }).optional().describe("The creation date"),
-	updateDate: z.iso.datetime({ offset: true }).optional().describe("The update date"),
-	operationId: objectIdSchema
-		.optional()
-		.describe("The operation id - if set the auth is locked for another operations."),
-	error: z.string().optional().describe("In case of any error, it contains the error message"),
-	appId: z.int32().optional().describe("The ID of the Nuki App"),
+	/**
+	 * The type of the authorization: 0 .. app, 1 .. bridge, 2 .. fob, 3 .. keypad, 13 .. keypad code, 14 .. z-key, 15 .. virtual
+	 */
+	type: z.int32().min(0).max(2),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * True if the auth is enabled
+	 */
+	enabled: z.boolean(),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean(),
+	/**
+	 * The lock count
+	 */
+	lockCount: z.int32(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The last active date
+	 */
+	lastActiveDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The creation date
+	 */
+	creationDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The update date
+	 */
+	updateDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The operation id - if set the auth is locked for another operations.
+	 */
+	operationId: objectIdSchema.optional(),
+	/**
+	 * In case of any error, it contains the error message
+	 */
+	error: z.string().optional(),
+	/**
+	 * The ID of the Nuki App
+	 */
+	appId: z.int32().optional(),
 	authTypeAsString: z.string().optional(),
 });
 
 export const smartlockAuthCreateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z
-		.int32()
-		.optional()
-		.describe("The id of the linked account user (required if type is NOT 13 .. keypad)"),
-	remoteAllowed: z.boolean().describe("True if the auth has remote access"),
-	smartActionsEnabled: z.boolean().optional().describe("The smart actions enabled flag"),
-	type: z
-		.int32()
-		.optional()
-		.describe("The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad"),
-	code: z.int32().optional().describe("The code of the keypad authorization (only for keypad)"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user (required if type is NOT 13 .. keypad)
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean(),
+	/**
+	 * The smart actions enabled flag
+	 */
+	smartActionsEnabled: z.boolean().optional(),
+	/**
+	 * The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad
+	 */
+	type: z.int32().optional(),
+	/**
+	 * The code of the keypad authorization (only for keypad)
+	 */
+	code: z.int32().optional(),
 });
 
 export const smartlockAuthMultiUpdateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z.int32().optional().describe("The id of the linked account user"),
-	enabled: z.boolean().optional().describe("True if the auth is enabled"),
-	remoteAllowed: z.boolean().optional().describe("True if the auth has remote access"),
-	code: z.int32().optional().describe("The code of the keypad authorization (only for keypad)"),
-	id: z.string().describe("The unique id for the smartlock authorization"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * True if the auth is enabled
+	 */
+	enabled: z.boolean().optional(),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean().optional(),
+	/**
+	 * The code of the keypad authorization (only for keypad)
+	 */
+	code: z.int32().optional(),
+	/**
+	 * The unique id for the smartlock authorization
+	 */
+	id: z.string(),
 });
 
 export const smartlockAuthUpdateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z.int32().optional().describe("The id of the linked account user"),
-	enabled: z.boolean().optional().describe("True if the auth is enabled"),
-	remoteAllowed: z.boolean().optional().describe("True if the auth has remote access"),
-	code: z.int32().optional().describe("The code of the keypad authorization (only for keypad)"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * True if the auth is enabled
+	 */
+	enabled: z.boolean().optional(),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean().optional(),
+	/**
+	 * The code of the keypad authorization (only for keypad)
+	 */
+	code: z.int32().optional(),
 });
 
 export const smartlockAuthWithSharedKeyCreateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z.int32().optional().describe("The id of the linked account user"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32().optional(),
 });
 
 export const smartlockLogOpenerLogSchema = z.object({
-	activeCm: z.boolean().describe("Flag indicating if continuous mode was active"),
-	activeRto: z.boolean().describe("Flag indicating if ring to open was active"),
-	source: z
-		.int32()
-		.min(0)
-		.max(6)
-		.describe(
-			"The cause of the activation of ring to open or continuous mode: 0 .. doorbell, 1 .. timecontrol, 2 .. app, 3 .. button, 4 .. fob, 5 .. bridge, 6 .. keypad",
-		),
-	flagGeoFence: z.boolean().describe("Flag indicating a geo fence induced action"),
-	flagForce: z.boolean().describe("Flag indicating a force induced action"),
-	flagDoorbellSuppression: z
-		.boolean()
-		.describe("Flag indicating if doorbell suppression was active"),
+	/**
+	 * Flag indicating if continuous mode was active
+	 */
+	activeCm: z.boolean(),
+	/**
+	 * Flag indicating if ring to open was active
+	 */
+	activeRto: z.boolean(),
+	/**
+	 * The cause of the activation of ring to open or continuous mode: 0 .. doorbell, 1 .. timecontrol, 2 .. app, 3 .. button, 4 .. fob, 5 .. bridge, 6 .. keypad
+	 */
+	source: z.int32().min(0).max(6),
+	/**
+	 * Flag indicating a geo fence induced action
+	 */
+	flagGeoFence: z.boolean(),
+	/**
+	 * Flag indicating a force induced action
+	 */
+	flagForce: z.boolean(),
+	/**
+	 * Flag indicating if doorbell suppression was active
+	 */
+	flagDoorbellSuppression: z.boolean(),
 });
 
 export const smartlockLogSchema = z.object({
-	id: z.string().describe("The unique id for the smartlock log"),
-	smartlockId: z.int().describe("The smartlock id"),
-	deviceType: z
-		.union([z.literal(0), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
-		.describe(
-			"The device type: 0 .. Smartlock 1/2 + Box, 2 .. Opener, 3 .. Smartdoor, 4 .. Smartlock 3/4, 5 .. Smartlock 5",
-		),
-	accountUserId: z.int32().optional().describe("The id of the linked account user"),
-	authId: z.string().optional().describe("The id of the linked smartlock auth"),
-	name: z.string().describe("The name"),
-	action: z
-		.int32()
-		.min(1)
-		.max(255)
-		.describe(
-			"The action: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock'n'go, 5 .. lock'n'go with unlatch, 11 .. Restore reset to default setting, 208 .. door warning ajar, 209 door warning status mismatch, 224 .. doorbell recognition (only Opener), 240 .. door opened, 241 .. door closed, 242 .. door sensor jammed, 243 .. firmware update, 250 .. door log enabled, 251 .. door log disabled, 252 .. initialization, 253 .. calibration, 254 .. log enabled, 255 .. log disabled",
-		),
-	trigger: z
-		.int32()
-		.min(0)
-		.max(255)
-		.describe(
-			"The trigger: 0 .. system, 1 .. manual, 2 .. button, 3 .. automatic, 4 .. web, 5 .. app, 6 .. auto lock, 7 .. accessory, 253 .. keypad error, 254 .. nuki mode, 255 .. keypad",
-		),
-	state: z
-		.int32()
-		.min(1)
-		.max(255)
-		.describe(
-			"The completion state: 0 .. Success, 1 .. Motor blocked, 2 .. Canceled, 3 .. Too recent, 4 .. Busy, 5 .. Low motor voltage, 6 .. Clutch failure, 7 .. Motor power failure, 8 .. Incomplete, 9 .. Rejected, 10 .. Rejected night mode, 224 .. Invalid Code, 225 .. Invalid Fingerprint, 226 .. Invalid NFC Tag, 254 .. Other error, 255 .. Unknown error\nFor source=3 and trigger=253 the following states are used: 0 .. Access document revoked, 1 .. Send NFC failed, 2 .. Control flow, 3 .. Command time expired, 7 .. Invalid data content, 37 .. Invalid access rights, 255 .. Unknown",
-		),
-	autoUnlock: z.boolean().describe("True if it was an auto unlock"),
-	date: z.iso.datetime({ offset: true }).describe("The log date"),
-	openerLog: smartlockLogOpenerLogSchema.optional().describe("The opener specific log"),
-	ajarTimeout: z
-		.int32()
-		.optional()
-		.describe("The door sensor warning ajar timeout (in minutes, only for action = 208)"),
-	source: z
-		.int32()
-		.optional()
-		.describe(
-			"The source of action: 1 .. Keypad code, 2 .. Fingerprint, 3 .. Tap to Unlock, 0 .. Default",
-		),
-	error: z.string().optional().describe("In case of any error, it contains the error message"),
-	logIndex: z
-		.int32()
-		.optional()
-		.describe(
-			"The index of the entry in the activity log of the device. Null for entries stored before the index was recorded",
-		),
+	/**
+	 * The unique id for the smartlock log
+	 */
+	id: z.string(),
+	/**
+	 * The smartlock id
+	 */
+	smartlockId: z.int(),
+	/**
+	 * The device type: 0 .. Smartlock 1/2 + Box, 2 .. Opener, 3 .. Smartdoor, 4 .. Smartlock 3/4, 5 .. Smartlock 5
+	 */
+	deviceType: z.union([z.literal(0), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * The id of the linked smartlock auth
+	 */
+	authId: z.string().optional(),
+	/**
+	 * The name
+	 */
+	name: z.string(),
+	/**
+	 * The action: 1 .. unlock, 2 .. lock, 3 .. unlatch, 4 .. lock'n'go, 5 .. lock'n'go with unlatch, 11 .. Restore reset to default setting, 208 .. door warning ajar, 209 door warning status mismatch, 224 .. doorbell recognition (only Opener), 240 .. door opened, 241 .. door closed, 242 .. door sensor jammed, 243 .. firmware update, 250 .. door log enabled, 251 .. door log disabled, 252 .. initialization, 253 .. calibration, 254 .. log enabled, 255 .. log disabled
+	 */
+	action: z.int32().min(1).max(255),
+	/**
+	 * The trigger: 0 .. system, 1 .. manual, 2 .. button, 3 .. automatic, 4 .. web, 5 .. app, 6 .. auto lock, 7 .. accessory, 253 .. keypad error, 254 .. nuki mode, 255 .. keypad
+	 */
+	trigger: z.int32().min(0).max(255),
+	/**
+	 * The completion state: 0 .. Success, 1 .. Motor blocked, 2 .. Canceled, 3 .. Too recent, 4 .. Busy, 5 .. Low motor voltage, 6 .. Clutch failure, 7 .. Motor power failure, 8 .. Incomplete, 9 .. Rejected, 10 .. Rejected night mode, 224 .. Invalid Code, 225 .. Invalid Fingerprint, 226 .. Invalid NFC Tag, 254 .. Other error, 255 .. Unknown error
+	 * For source=3 and trigger=253 the following states are used: 0 .. Access document revoked, 1 .. Send NFC failed, 2 .. Control flow, 3 .. Command time expired, 7 .. Invalid data content, 37 .. Invalid access rights, 255 .. Unknown
+	 */
+	state: z.int32().min(1).max(255),
+	/**
+	 * True if it was an auto unlock
+	 */
+	autoUnlock: z.boolean(),
+	/**
+	 * The log date
+	 */
+	date: z.iso.datetime({ offset: true }),
+	/**
+	 * The opener specific log
+	 */
+	openerLog: smartlockLogOpenerLogSchema.optional(),
+	/**
+	 * The door sensor warning ajar timeout (in minutes, only for action = 208)
+	 */
+	ajarTimeout: z.int32().optional(),
+	/**
+	 * The source of action: 1 .. Keypad code, 2 .. Fingerprint, 3 .. Tap to Unlock, 0 .. Default
+	 */
+	source: z.int32().optional(),
+	/**
+	 * In case of any error, it contains the error message
+	 */
+	error: z.string().optional(),
+	/**
+	 * The index of the entry in the activity log of the device. Null for entries stored before the index was recorded
+	 */
+	logIndex: z.int32().optional(),
 });
 
 export const smartlockUpdateSchema = z.object({
-	name: z.string().optional().describe("The new name of the smartlock"),
-	favorite: z.boolean().optional().describe("True if the smartlock is favorite"),
+	/**
+	 * The new name of the smartlock
+	 */
+	name: z.string().optional(),
+	/**
+	 * True if the smartlock is favorite
+	 */
+	favorite: z.boolean().optional(),
 });
 
 export const smartlocksAuthAdvancedCreateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z.int32().describe("The id of the linked account user"),
-	smartlockIds: z.array(z.int()).describe("The list of smartlock ids"),
-	remoteAllowed: z.boolean().describe("True if the auth has remote access"),
-	smartActionsEnabled: z.boolean().optional().describe("The smart actions enabled flag"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user
+	 */
+	accountUserId: z.int32(),
+	/**
+	 * The list of smartlock ids
+	 */
+	smartlockIds: z.array(z.int()),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean(),
+	/**
+	 * The smart actions enabled flag
+	 */
+	smartActionsEnabled: z.boolean().optional(),
 });
 
 export const smartlocksAuthCreateSchema = z.object({
-	name: z.string().describe("The name of the authorization (max 32 chars)"),
-	allowedFromDate: z.iso.datetime({ offset: true }).optional().describe("The allowed from date"),
-	allowedUntilDate: z.iso.datetime({ offset: true }).optional().describe("The allowed until date"),
-	allowedWeekDays: z
-		.int32()
-		.min(0)
-		.max(127)
-		.optional()
-		.describe(
-			"The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday",
-		),
-	allowedFromTime: z
-		.int32()
-		.optional()
-		.describe("The allowed from time (in minutes from midnight)"),
-	allowedUntilTime: z
-		.int32()
-		.optional()
-		.describe("The allowed until time (in minutes from midnight)"),
-	accountUserId: z
-		.int32()
-		.optional()
-		.describe("The id of the linked account user (required if type is NOT 13 .. keypad)"),
-	smartlockIds: z.array(z.int()).optional().describe("The list of smartlock ids"),
-	remoteAllowed: z.boolean().describe("True if the auth has remote access"),
-	smartActionsEnabled: z.boolean().optional().describe("The smart actions enabled flag"),
-	type: z
-		.int32()
-		.optional()
-		.describe("The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad"),
-	code: z.int32().optional().describe("The code of the keypad authorization (only for keypad)"),
+	/**
+	 * The name of the authorization (max 32 chars)
+	 */
+	name: z.string(),
+	/**
+	 * The allowed from date
+	 */
+	allowedFromDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed until date
+	 */
+	allowedUntilDate: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * The allowed weekdays bitmask: 64 .. monday, 32 .. tuesday, 16 .. wednesday, 8 .. thursday, 4 .. friday, 2 .. saturday, 1 .. sunday
+	 */
+	allowedWeekDays: z.int32().min(0).max(127).optional(),
+	/**
+	 * The allowed from time (in minutes from midnight)
+	 */
+	allowedFromTime: z.int32().optional(),
+	/**
+	 * The allowed until time (in minutes from midnight)
+	 */
+	allowedUntilTime: z.int32().optional(),
+	/**
+	 * The id of the linked account user (required if type is NOT 13 .. keypad)
+	 */
+	accountUserId: z.int32().optional(),
+	/**
+	 * The list of smartlock ids
+	 */
+	smartlockIds: z.array(z.int()).optional(),
+	/**
+	 * True if the auth has remote access
+	 */
+	remoteAllowed: z.boolean(),
+	/**
+	 * The smart actions enabled flag
+	 */
+	smartActionsEnabled: z.boolean().optional(),
+	/**
+	 * The optional type of the auth 0 .. app (default), 2 .. fob, 13 .. keypad
+	 */
+	type: z.int32().optional(),
+	/**
+	 * The code of the keypad authorization (only for keypad)
+	 */
+	code: z.int32().optional(),
 });
 
 export const variantSchema = z.object({
@@ -2621,30 +3280,69 @@ export const variantSchema = z.object({
 });
 
 export const webhookMessageSchema = z.object({
-	headers: z.record(z.string(), z.string()).describe("Http Headers as key value pairs"),
-	body: z.record(z.string(), z.object({})).optional().describe("Http Body as Json"),
-	timestamp: z.iso
-		.datetime({ offset: true })
-		.optional()
-		.describe("The timestamp when the message was created"),
-	path: z.string().describe("Path of the message"),
+	/**
+	 * Http Headers as key value pairs
+	 */
+	headers: z.record(z.string(), z.string()),
+	/**
+	 * Http Body as Json
+	 */
+	body: z.record(z.string(), z.object({})).optional(),
+	/**
+	 * The timestamp when the message was created
+	 */
+	timestamp: z.iso.datetime({ offset: true }).optional(),
+	/**
+	 * Path of the message
+	 */
+	path: z.string(),
 });
 
 export const webhookLogSchema = z.object({
-	id: z.string().describe("The WebhookLog id"),
-	requestId: z
-		.string()
-		.optional()
-		.describe("Request id, set when api-triggered request otherwise empty"),
-	succeeded: z.boolean().optional().describe("If the webhooks sends the data successfully"),
-	responseStatus: z.int32().optional().describe("Http Status code of the webhook response"),
-	duration: z.int().optional().describe("The duration of the webhook in milli seconds"),
-	accountId: z.int32().describe("The account id"),
-	request: webhookMessageSchema.optional().describe("Only set if webhook triggered by user"),
-	response: webhookMessageSchema.optional().describe("Set if webhook sent"),
-	apiKeyId: z.int32().describe("Used Api Key for the webhook"),
-	updated: z.iso.datetime({ offset: true }).describe("last updated time"),
-	created: z.iso.datetime({ offset: true }).describe("Creation Date"),
+	/**
+	 * The WebhookLog id
+	 */
+	id: z.string(),
+	/**
+	 * Request id, set when api-triggered request otherwise empty
+	 */
+	requestId: z.string().optional(),
+	/**
+	 * If the webhooks sends the data successfully
+	 */
+	succeeded: z.boolean().optional(),
+	/**
+	 * Http Status code of the webhook response
+	 */
+	responseStatus: z.int32().optional(),
+	/**
+	 * The duration of the webhook in milli seconds
+	 */
+	duration: z.int().optional(),
+	/**
+	 * The account id
+	 */
+	accountId: z.int32(),
+	/**
+	 * Only set if webhook triggered by user
+	 */
+	request: webhookMessageSchema.optional(),
+	/**
+	 * Set if webhook sent
+	 */
+	response: webhookMessageSchema.optional(),
+	/**
+	 * Used Api Key for the webhook
+	 */
+	apiKeyId: z.int32(),
+	/**
+	 * last updated time
+	 */
+	updated: z.iso.datetime({ offset: true }),
+	/**
+	 * Creation Date
+	 */
+	created: z.iso.datetime({ offset: true }),
 });
 
 export const getAccountsResourceStatus200Schema = myAccountSchema;
@@ -2658,11 +3356,7 @@ export const getAccountsResourceErrorSchema = getAccountsResourceStatus401Schema
 /**
  * If false existing API tokens are not deleted if the password is changed
  */
-export const postAccountsResourceQueryDeleteApiTokensSchema = z
-	.boolean()
-	.optional()
-	.default(true)
-	.describe("If false existing API tokens are not deleted if the password is changed");
+export const postAccountsResourceQueryDeleteApiTokensSchema = z.boolean().optional().default(true);
 
 export const postAccountsResourceStatus204Schema = z.void();
 
@@ -2677,9 +3371,10 @@ export const postAccountsResourceErrorSchema = z.union([
 	postAccountsResourceStatus401Schema,
 ]);
 
-export const postAccountsResourceBodySchema = accountUpdateSchema.describe(
-	"Account update representation",
-);
+/**
+ * Account update representation
+ */
+export const postAccountsResourceBodySchema = accountUpdateSchema;
 
 export const postAccountsResourceQuerySchema = z.object({
 	deleteApiTokens: postAccountsResourceQueryDeleteApiTokensSchema,
@@ -2710,9 +3405,10 @@ export const postAccountEmailChangeResourceErrorSchema = z.union([
 	postAccountEmailChangeResourceStatus409Schema,
 ]);
 
-export const postAccountEmailChangeResourceBodySchema = accountEmailChangeSchema.describe(
-	"Account email change representation",
-);
+/**
+ * Account email change representation
+ */
+export const postAccountEmailChangeResourceBodySchema = accountEmailChangeSchema;
 
 export const postAccountEmailVerifyResourceStatus204Schema = z.void();
 
@@ -2744,20 +3440,12 @@ export const getAccountIntegrationsResourceErrorSchema =
 /**
  * The api key id to delete (this also removes all tokens if no specific tokenId is given)
  */
-export const deleteAccountIntegrationsResourceQueryApiKeyIdSchema = z
-	.int()
-	.optional()
-	.describe(
-		"The api key id to delete (this also removes all tokens if no specific tokenId is given)",
-	);
+export const deleteAccountIntegrationsResourceQueryApiKeyIdSchema = z.int().optional();
 
 /**
  * The token id if a specific token has to be deleted but not the full api key
  */
-export const deleteAccountIntegrationsResourceQueryTokenIdSchema = z
-	.int()
-	.optional()
-	.describe("The token id if a specific token has to be deleted but not the full api key");
+export const deleteAccountIntegrationsResourceQueryTokenIdSchema = z.int().optional();
 
 export const deleteAccountIntegrationsResourceStatus204Schema = z.void();
 
@@ -2790,9 +3478,10 @@ export const postAccountOtpResourceErrorSchema = z.union([
 	postAccountOtpResourceStatus429Schema,
 ]);
 
-export const postAccountOtpResourceBodySchema = accountOtpEnableSchema.describe(
-	"Account one time password enable representation",
-);
+/**
+ * Account one time password enable representation
+ */
+export const postAccountOtpResourceBodySchema = accountOtpEnableSchema;
 
 export const putAccountOtpResourceStatus200Schema = z.string();
 
@@ -2820,9 +3509,10 @@ export const postAccountPasswordResetResourceResponseSchema =
 export const postAccountPasswordResetResourceErrorSchema =
 	postAccountPasswordResetResourceStatus401Schema;
 
-export const postAccountPasswordResetResourceBodySchema = accountPasswordResetSchema.describe(
-	"Account password reset representation",
-);
+/**
+ * Account password reset representation
+ */
+export const postAccountPasswordResetResourceBodySchema = accountPasswordResetSchema;
 
 export const getAccountSettingResourceStatus200Schema = accountSettingSchema;
 
@@ -2853,9 +3543,10 @@ export const putAccountSettingResourceErrorSchema = z.union([
 	putAccountSettingResourceStatus401Schema,
 ]);
 
-export const putAccountSettingResourceBodySchema = accountSettingSchema.describe(
-	"Account setting representation",
-);
+/**
+ * Account setting representation
+ */
+export const putAccountSettingResourceBodySchema = accountSettingSchema;
 
 export const deleteAccountSettingResourceStatus204Schema = z.void();
 
@@ -2874,10 +3565,7 @@ export const deleteAccountSettingResourceErrorSchema = z.union([
 /**
  * The optional email (regex)
  */
-export const getAccountSubsResourceQueryEmailSchema = z
-	.string()
-	.optional()
-	.describe("The optional email (regex)");
+export const getAccountSubsResourceQueryEmailSchema = z.string().optional();
 
 export const getAccountSubsResourceStatus200Schema = accountSchema;
 
@@ -2899,14 +3587,15 @@ export const putAccountSubsResourceResponseSchema = putAccountSubsResourceStatus
 
 export const putAccountSubsResourceErrorSchema = putAccountSubsResourceStatus400Schema;
 
-export const putAccountSubsResourceBodySchema = accountSubCreateSchema.describe(
-	"Account sub create representation",
-);
+/**
+ * Account sub create representation
+ */
+export const putAccountSubsResourceBodySchema = accountSubCreateSchema;
 
 /**
  * The account ID
  */
-export const getAccountSubResourcePathAccountIdSchema = z.int().describe("The account ID");
+export const getAccountSubResourcePathAccountIdSchema = z.int();
 
 export const getAccountSubResourceStatus200Schema = accountSchema;
 
@@ -2923,7 +3612,7 @@ export const getAccountSubResourcePathSchema = z.object({
 /**
  * The account ID
  */
-export const postAccountSubResourcePathAccountIdSchema = z.int().describe("The account ID");
+export const postAccountSubResourcePathAccountIdSchema = z.int();
 
 export const postAccountSubResourceStatus204Schema = z.void();
 
@@ -2941,9 +3630,10 @@ export const postAccountSubResourceErrorSchema = z.union([
 	postAccountSubResourceStatus409Schema,
 ]);
 
-export const postAccountSubResourceBodySchema = accountSubUpdateSchema.describe(
-	"Account update representation",
-);
+/**
+ * Account update representation
+ */
+export const postAccountSubResourceBodySchema = accountSubUpdateSchema;
 
 export const postAccountSubResourcePathSchema = z.object({
 	accountId: postAccountSubResourcePathAccountIdSchema,
@@ -2952,7 +3642,7 @@ export const postAccountSubResourcePathSchema = z.object({
 /**
  * The account ID
  */
-export const deleteAccountSubResourcePathAccountIdSchema = z.int().describe("The account ID");
+export const deleteAccountSubResourcePathAccountIdSchema = z.int();
 
 export const deleteAccountSubResourceStatus204Schema = z.void();
 
@@ -2969,28 +3659,17 @@ export const deleteAccountSubResourcePathSchema = z.object({
 /**
  * Filter for email
  */
-export const getAccountUsersResourceQueryEmailSchema = z
-	.string()
-	.optional()
-	.describe("Filter for email");
+export const getAccountUsersResourceQueryEmailSchema = z.string().optional();
 
 /**
  * The offset of the first user in the collection to return
  */
-export const getAccountUsersResourceQueryOffsetSchema = z
-	.int()
-	.optional()
-	.describe("The offset of the first user in the collection to return");
+export const getAccountUsersResourceQueryOffsetSchema = z.int().optional();
 
 /**
  * The maximum number of users to return. If the value exceeds the maximum, then the maximum value will be used.
  */
-export const getAccountUsersResourceQueryLimitSchema = z
-	.int()
-	.optional()
-	.describe(
-		"The maximum number of users to return. If the value exceeds the maximum, then the maximum value will be used.",
-	);
+export const getAccountUsersResourceQueryLimitSchema = z.int().optional();
 
 export const getAccountUsersResourceStatus200Schema = z.array(accountUserSchema);
 
@@ -3014,16 +3693,15 @@ export const putAccountUsersResourceResponseSchema = putAccountUsersResourceStat
 
 export const putAccountUsersResourceErrorSchema = putAccountUsersResourceStatus400Schema;
 
-export const putAccountUsersResourceBodySchema = accountUserCreateSchema.describe(
-	"Account sub create representation",
-);
+/**
+ * Account sub create representation
+ */
+export const putAccountUsersResourceBodySchema = accountUserCreateSchema;
 
 /**
  * The account user ID
  */
-export const getAccountUserResourcePathAccountUserIdSchema = z
-	.int()
-	.describe("The account user ID");
+export const getAccountUserResourcePathAccountUserIdSchema = z.int();
 
 export const getAccountUserResourceStatus200Schema = accountUserSchema;
 
@@ -3040,9 +3718,7 @@ export const getAccountUserResourcePathSchema = z.object({
 /**
  * The account user ID
  */
-export const postAccountUserResourcePathAccountUserIdSchema = z
-	.int()
-	.describe("The account user ID");
+export const postAccountUserResourcePathAccountUserIdSchema = z.int();
 
 export const postAccountUserResourceStatus200Schema = accountUserSchema;
 
@@ -3065,9 +3741,10 @@ export const postAccountUserResourceErrorSchema = z.union([
 	postAccountUserResourceStatus409Schema,
 ]);
 
-export const postAccountUserResourceBodySchema = accountUserUpdateSchema.describe(
-	"Account update representation",
-);
+/**
+ * Account update representation
+ */
+export const postAccountUserResourceBodySchema = accountUserUpdateSchema;
 
 export const postAccountUserResourcePathSchema = z.object({
 	accountUserId: postAccountUserResourcePathAccountUserIdSchema,
@@ -3076,9 +3753,7 @@ export const postAccountUserResourcePathSchema = z.object({
 /**
  * The account user ID
  */
-export const deleteAccountUserResourcePathAccountUserIdSchema = z
-	.int()
-	.describe("The account user ID");
+export const deleteAccountUserResourcePathAccountUserIdSchema = z.int();
 
 export const deleteAccountUserResourceStatus204Schema = z.void();
 
@@ -3118,14 +3793,15 @@ export const putAddressesResourceErrorSchema = z.union([
 	putAddressesResourceStatus401Schema,
 ]);
 
-export const putAddressesResourceBodySchema = addressCreateSchema.describe(
-	"Address create representation",
-);
+/**
+ * Address create representation
+ */
+export const putAddressesResourceBodySchema = addressCreateSchema;
 
 /**
  * The token ID
  */
-export const getAddressTokenResourcePathIdSchema = z.string().describe("The token ID");
+export const getAddressTokenResourcePathIdSchema = z.string();
 
 export const getAddressTokenResourceStatus200Schema = addressTokenInfoSchema;
 
@@ -3147,7 +3823,7 @@ export const getAddressTokenResourcePathSchema = z.object({
 /**
  * The token ID
  */
-export const getAddressTokenRedeemResourcePathIdSchema = z.string().describe("The token ID");
+export const getAddressTokenRedeemResourcePathIdSchema = z.string();
 
 export const getAddressTokenRedeemResourceStatus200Schema = addressTokenSchema;
 
@@ -3170,15 +3846,12 @@ export const getAddressTokenRedeemResourcePathSchema = z.object({
 /**
  * The token ID
  */
-export const postAddressTokenRedeemResourcePathIdSchema = z.string().describe("The token ID");
+export const postAddressTokenRedeemResourcePathIdSchema = z.string();
 
 /**
  * If false, no email will be sent
  */
-export const postAddressTokenRedeemResourceQueryEmailSchema = z
-	.boolean()
-	.optional()
-	.describe("If false, no email will be sent");
+export const postAddressTokenRedeemResourceQueryEmailSchema = z.boolean().optional();
 
 export const postAddressTokenRedeemResourceStatus204Schema = z.void();
 
@@ -3208,7 +3881,7 @@ export const postAddressTokenRedeemResourceQuerySchema = z.object({
 /**
  * The address ID
  */
-export const postAddressResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const postAddressResourcePathAddressIdSchema = z.int();
 
 export const postAddressResourceStatus204Schema = z.void();
 
@@ -3226,9 +3899,10 @@ export const postAddressResourceErrorSchema = z.union([
 	postAddressResourceStatus403Schema,
 ]);
 
-export const postAddressResourceBodySchema = addressUpdateSchema.describe(
-	"Address update representation",
-);
+/**
+ * Address update representation
+ */
+export const postAddressResourceBodySchema = addressUpdateSchema;
 
 export const postAddressResourcePathSchema = z.object({
 	addressId: postAddressResourcePathAddressIdSchema,
@@ -3237,7 +3911,7 @@ export const postAddressResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const deleteAddressResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const deleteAddressResourcePathAddressIdSchema = z.int();
 
 export const deleteAddressResourceStatus204Schema = z.void();
 
@@ -3259,7 +3933,7 @@ export const deleteAddressResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const getAddressReservationsResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const getAddressReservationsResourcePathAddressIdSchema = z.int();
 
 export const getAddressReservationsResourceStatus200Schema = z.array(addressReservationSchema);
 
@@ -3278,16 +3952,12 @@ export const getAddressReservationsResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const postAddressReservationIssueResourcePathAddressIdSchema = z
-	.int()
-	.describe("The address ID");
+export const postAddressReservationIssueResourcePathAddressIdSchema = z.int();
 
 /**
  * The address reservation ID
  */
-export const postAddressReservationIssueResourcePathIdSchema = z
-	.string()
-	.describe("The address reservation ID");
+export const postAddressReservationIssueResourcePathIdSchema = z.string();
 
 export const postAddressReservationIssueResourceStatus204Schema = z.void();
 
@@ -3311,16 +3981,12 @@ export const postAddressReservationIssueResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const postAddressReservationRevokeResourcePathAddressIdSchema = z
-	.int()
-	.describe("The address ID");
+export const postAddressReservationRevokeResourcePathAddressIdSchema = z.int();
 
 /**
  * The address reservation ID
  */
-export const postAddressReservationRevokeResourcePathIdSchema = z
-	.string()
-	.describe("The address reservation ID");
+export const postAddressReservationRevokeResourcePathIdSchema = z.string();
 
 export const postAddressReservationRevokeResourceStatus204Schema = z.void();
 
@@ -3344,16 +4010,12 @@ export const postAddressReservationRevokeResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const postReservationAccessTimesUpdateResourcePathAddressIdSchema = z
-	.int()
-	.describe("The address ID");
+export const postReservationAccessTimesUpdateResourcePathAddressIdSchema = z.int();
 
 /**
  * The reservation ID
  */
-export const postReservationAccessTimesUpdateResourcePathIdSchema = z
-	.string()
-	.describe("The reservation ID");
+export const postReservationAccessTimesUpdateResourcePathIdSchema = z.string();
 
 export const postReservationAccessTimesUpdateResourceStatus204Schema = z.void();
 
@@ -3369,8 +4031,11 @@ export const postReservationAccessTimesUpdateResourceErrorSchema = z.union([
 	postReservationAccessTimesUpdateResourceStatus401Schema,
 ]);
 
+/**
+ * Reservation access times update representation
+ */
 export const postReservationAccessTimesUpdateResourceBodySchema =
-	reservationAccessTimesUpdateSchema.describe("Reservation access times update representation");
+	reservationAccessTimesUpdateSchema;
 
 export const postReservationAccessTimesUpdateResourcePathSchema = z.object({
 	addressId: postReservationAccessTimesUpdateResourcePathAddressIdSchema,
@@ -3380,7 +4045,7 @@ export const postReservationAccessTimesUpdateResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const getAddressTokensResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const getAddressTokensResourcePathAddressIdSchema = z.int();
 
 export const getAddressTokensResourceStatus200Schema = z.array(addressTokenSchema);
 
@@ -3402,7 +4067,7 @@ export const getAddressTokensResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const getAddressUnitsResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const getAddressUnitsResourcePathAddressIdSchema = z.int();
 
 export const getAddressUnitsResourceStatus200Schema = z.array(addressUnitResponseSchema);
 
@@ -3424,7 +4089,7 @@ export const getAddressUnitsResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const putAddressUnitsResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const putAddressUnitsResourcePathAddressIdSchema = z.int();
 
 export const putAddressUnitsResourceStatus200Schema = addressUnitResponseSchema;
 
@@ -3442,9 +4107,15 @@ export const putAddressUnitsResourceErrorSchema = z.union([
 	putAddressUnitsResourceStatus403Schema,
 ]);
 
-export const putAddressUnitsResourceBodySchema = addressUnitSchema
-	.omit({ id: true, addressId: true, addressTokenId: true, operationId: true })
-	.describe("Address unit representation");
+/**
+ * Address unit representation
+ */
+export const putAddressUnitsResourceBodySchema = addressUnitSchema.omit({
+	id: true,
+	addressId: true,
+	addressTokenId: true,
+	operationId: true,
+});
 
 export const putAddressUnitsResourcePathSchema = z.object({
 	addressId: putAddressUnitsResourcePathAddressIdSchema,
@@ -3453,7 +4124,7 @@ export const putAddressUnitsResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const deleteAddressUnitsResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const deleteAddressUnitsResourcePathAddressIdSchema = z.int();
 
 export const deleteAddressUnitsResourceStatus200Schema = advancedConfirmationResponseSchema;
 
@@ -3477,9 +4148,7 @@ export const deleteAddressUnitsResourceErrorSchema = z.union([
 /**
  * Address unit IDs to delete
  */
-export const deleteAddressUnitsResourceBodySchema = z
-	.array(z.string())
-	.describe("Address unit IDs to delete");
+export const deleteAddressUnitsResourceBodySchema = z.array(z.string());
 
 export const deleteAddressUnitsResourcePathSchema = z.object({
 	addressId: deleteAddressUnitsResourcePathAddressIdSchema,
@@ -3488,12 +4157,12 @@ export const deleteAddressUnitsResourcePathSchema = z.object({
 /**
  * The address ID
  */
-export const deleteAddressUnitResourcePathAddressIdSchema = z.int().describe("The address ID");
+export const deleteAddressUnitResourcePathAddressIdSchema = z.int();
 
 /**
  * The address unit ID
  */
-export const deleteAddressUnitResourcePathIdSchema = z.string().describe("The address unit ID");
+export const deleteAddressUnitResourcePathIdSchema = z.string();
 
 export const deleteAddressUnitResourceStatus200Schema = advancedConfirmationResponseSchema;
 
@@ -3547,16 +4216,18 @@ export const putDecentralWebhooksResourceErrorSchema = z.union([
 	putDecentralWebhooksResourceStatus403Schema,
 ]);
 
-export const putDecentralWebhooksResourceBodySchema = decentralWebhookSchema
-	.omit({ id: true, secret: true })
-	.describe("Decentral webhook representation");
+/**
+ * Decentral webhook representation
+ */
+export const putDecentralWebhooksResourceBodySchema = decentralWebhookSchema.omit({
+	id: true,
+	secret: true,
+});
 
 /**
  * The ID of the decentral webhook
  */
-export const deleteDecentralWebhookResourcePathIdSchema = z
-	.int()
-	.describe("The ID of the decentral webhook");
+export const deleteDecentralWebhookResourcePathIdSchema = z.int();
 
 export const deleteDecentralWebhookResourceStatus204Schema = z.void();
 
@@ -3597,14 +4268,15 @@ export const putApiKeysResourceErrorSchema = z.union([
 	putApiKeysResourceStatus401Schema,
 ]);
 
-export const putApiKeysResourceBodySchema = apiKeyCreateSchema.describe(
-	"Api key create representation",
-);
+/**
+ * Api key create representation
+ */
+export const putApiKeysResourceBodySchema = apiKeyCreateSchema;
 
 /**
  * The API key ID
  */
-export const postApiKeyResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const postApiKeyResourcePathApiKeyIdSchema = z.int();
 
 export const postApiKeyResourceStatus204Schema = z.void();
 
@@ -3622,9 +4294,10 @@ export const postApiKeyResourceErrorSchema = z.union([
 	postApiKeyResourceStatus503Schema,
 ]);
 
-export const postApiKeyResourceBodySchema = apiKeyUpdateSchema.describe(
-	"Api key update representation",
-);
+/**
+ * Api key update representation
+ */
+export const postApiKeyResourceBodySchema = apiKeyUpdateSchema;
 
 export const postApiKeyResourcePathSchema = z.object({
 	apiKeyId: postApiKeyResourcePathApiKeyIdSchema,
@@ -3633,7 +4306,7 @@ export const postApiKeyResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const deleteApiKeyResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const deleteApiKeyResourcePathApiKeyIdSchema = z.int();
 
 export const deleteApiKeyResourceStatus204Schema = z.void();
 
@@ -3650,7 +4323,7 @@ export const deleteApiKeyResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const getApiKeyAdvancedResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const getApiKeyAdvancedResourcePathApiKeyIdSchema = z.int();
 
 export const getApiKeyAdvancedResourceStatus200Schema = advancedApiKeySchema;
 
@@ -3675,7 +4348,7 @@ export const getApiKeyAdvancedResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const postApiKeyAdvancedResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const postApiKeyAdvancedResourcePathApiKeyIdSchema = z.int();
 
 export const postApiKeyAdvancedResourceStatus204Schema = z.void();
 
@@ -3690,9 +4363,10 @@ export const postApiKeyAdvancedResourceErrorSchema = z.union([
 	postApiKeyAdvancedResourceStatus401Schema,
 ]);
 
-export const postApiKeyAdvancedResourceBodySchema = advancedApiKeyUpdateSchema.describe(
-	"Update for advaced api key representation",
-);
+/**
+ * Update for advaced api key representation
+ */
+export const postApiKeyAdvancedResourceBodySchema = advancedApiKeyUpdateSchema;
 
 export const postApiKeyAdvancedResourcePathSchema = z.object({
 	apiKeyId: postApiKeyAdvancedResourcePathApiKeyIdSchema,
@@ -3701,7 +4375,7 @@ export const postApiKeyAdvancedResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const putApiKeyAdvancedResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const putApiKeyAdvancedResourcePathApiKeyIdSchema = z.int();
 
 export const putApiKeyAdvancedResourceStatus204Schema = z.void();
 
@@ -3716,9 +4390,12 @@ export const putApiKeyAdvancedResourceErrorSchema = z.union([
 	putApiKeyAdvancedResourceStatus401Schema,
 ]);
 
-export const putApiKeyAdvancedResourceBodySchema = advancedApiKeyCreateSchema
-	.omit({ webhookStatus: true })
-	.describe("Apply for advaced api key representation");
+/**
+ * Apply for advaced api key representation
+ */
+export const putApiKeyAdvancedResourceBodySchema = advancedApiKeyCreateSchema.omit({
+	webhookStatus: true,
+});
 
 export const putApiKeyAdvancedResourcePathSchema = z.object({
 	apiKeyId: putApiKeyAdvancedResourcePathApiKeyIdSchema,
@@ -3727,7 +4404,7 @@ export const putApiKeyAdvancedResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const deleteApiKeyAdvancedResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const deleteApiKeyAdvancedResourcePathApiKeyIdSchema = z.int();
 
 export const deleteApiKeyAdvancedResourceStatus204Schema = z.void();
 
@@ -3745,9 +4422,7 @@ export const deleteApiKeyAdvancedResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const postApiKeyAdvancedReactivateResourcePathApiKeyIdSchema = z
-	.int()
-	.describe("The API key ID");
+export const postApiKeyAdvancedReactivateResourcePathApiKeyIdSchema = z.int();
 
 export const postApiKeyAdvancedReactivateResourceStatus204Schema = z.void();
 
@@ -3770,7 +4445,7 @@ export const postApiKeyAdvancedReactivateResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const getApiKeyTokensResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const getApiKeyTokensResourcePathApiKeyIdSchema = z.int();
 
 export const getApiKeyTokensResourceStatus200Schema = z.array(apiKeyTokenSchema);
 
@@ -3787,7 +4462,7 @@ export const getApiKeyTokensResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const putApiKeyTokensResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const putApiKeyTokensResourcePathApiKeyIdSchema = z.int();
 
 export const putApiKeyTokensResourceStatus200Schema = apiKeyTokenSchema;
 
@@ -3802,9 +4477,10 @@ export const putApiKeyTokensResourceErrorSchema = z.union([
 	putApiKeyTokensResourceStatus401Schema,
 ]);
 
-export const putApiKeyTokensResourceBodySchema = apiKeyTokenCreateSchema.describe(
-	"Api key token create representation",
-);
+/**
+ * Api key token create representation
+ */
+export const putApiKeyTokensResourceBodySchema = apiKeyTokenCreateSchema;
 
 export const putApiKeyTokensResourcePathSchema = z.object({
 	apiKeyId: putApiKeyTokensResourcePathApiKeyIdSchema,
@@ -3813,12 +4489,12 @@ export const putApiKeyTokensResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const postApiKeyTokenResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const postApiKeyTokenResourcePathApiKeyIdSchema = z.int();
 
 /**
  * The API key token ID
  */
-export const postApiKeyTokenResourcePathIdSchema = z.string().describe("The API key token ID");
+export const postApiKeyTokenResourcePathIdSchema = z.string();
 
 export const postApiKeyTokenResourceStatus204Schema = z.void();
 
@@ -3833,9 +4509,10 @@ export const postApiKeyTokenResourceErrorSchema = z.union([
 	postApiKeyTokenResourceStatus401Schema,
 ]);
 
-export const postApiKeyTokenResourceBodySchema = apiKeyTokenUpdateSchema.describe(
-	"Api key token update representation",
-);
+/**
+ * Api key token update representation
+ */
+export const postApiKeyTokenResourceBodySchema = apiKeyTokenUpdateSchema;
 
 export const postApiKeyTokenResourcePathSchema = z.object({
 	apiKeyId: postApiKeyTokenResourcePathApiKeyIdSchema,
@@ -3845,12 +4522,12 @@ export const postApiKeyTokenResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const deleteApiKeyTokenResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const deleteApiKeyTokenResourcePathApiKeyIdSchema = z.int();
 
 /**
  * The API key token ID
  */
-export const deleteApiKeyTokenResourcePathIdSchema = z.string().describe("The API key token ID");
+export const deleteApiKeyTokenResourcePathIdSchema = z.string();
 
 export const deleteApiKeyTokenResourceStatus204Schema = z.void();
 
@@ -3868,24 +4545,17 @@ export const deleteApiKeyTokenResourcePathSchema = z.object({
 /**
  * The API key ID
  */
-export const getWebhookLogsResourcePathApiKeyIdSchema = z.int().describe("The API key ID");
+export const getWebhookLogsResourcePathApiKeyIdSchema = z.int();
 
 /**
  * Optionally filter for older logs
  */
-export const getWebhookLogsResourceQueryIdSchema = z
-	.string()
-	.optional()
-	.describe("Optionally filter for older logs");
+export const getWebhookLogsResourceQueryIdSchema = z.string().optional();
 
 /**
  * Amount of logs (max: 100)
  */
-export const getWebhookLogsResourceQueryLimitSchema = z
-	.int()
-	.optional()
-	.default(50)
-	.describe("Amount of logs (max: 100)");
+export const getWebhookLogsResourceQueryLimitSchema = z.int().optional().default(50);
 
 export const getWebhookLogsResourceStatus200Schema = z.array(webhookLogSchema);
 
@@ -3918,9 +4588,10 @@ export const postSmartlockBulkWebConfigResourceErrorSchema = z.union([
 	postSmartlockBulkWebConfigResourceStatus401Schema,
 ]);
 
-export const postSmartlockBulkWebConfigResourceBodySchema = bulkWebConfigRequestSchema.describe(
-	"Smartlocks web config update representation",
-);
+/**
+ * Smartlocks web config update representation
+ */
+export const postSmartlockBulkWebConfigResourceBodySchema = bulkWebConfigRequestSchema;
 
 export const getCompaniesResourceStatus200Schema = z.array(companySchema);
 
@@ -3938,10 +4609,7 @@ export const getCompaniesResourceErrorSchema = z.union([
 /**
  * The reference ID to the third party system
  */
-export const getNotificationsResourceQueryReferenceIdSchema = z
-	.string()
-	.optional()
-	.describe("The reference ID to the third party system");
+export const getNotificationsResourceQueryReferenceIdSchema = z.string().optional();
 
 export const getNotificationsResourceStatus200Schema = z.array(notificationSchema);
 
@@ -3971,16 +4639,15 @@ export const putNotificationsResourceErrorSchema = z.union([
 	putNotificationsResourceStatus403Schema,
 ]);
 
-export const putNotificationsResourceBodySchema = notificationSchema.describe(
-	"Notification representation",
-);
+/**
+ * Notification representation
+ */
+export const putNotificationsResourceBodySchema = notificationSchema;
 
 /**
  * The unique notification ID
  */
-export const getNotificationResourcePathNotificationIdSchema = z
-	.string()
-	.describe("The unique notification ID");
+export const getNotificationResourcePathNotificationIdSchema = z.string();
 
 export const getNotificationResourceStatus200Schema = notificationSchema;
 
@@ -4005,9 +4672,7 @@ export const getNotificationResourcePathSchema = z.object({
 /**
  * The unique notification ID
  */
-export const postNotificationResourcePathNotificationIdSchema = z
-	.string()
-	.describe("The unique notification ID");
+export const postNotificationResourcePathNotificationIdSchema = z.string();
 
 export const postNotificationResourceStatus200Schema = notificationSchema;
 
@@ -4025,9 +4690,10 @@ export const postNotificationResourceErrorSchema = z.union([
 	postNotificationResourceStatus403Schema,
 ]);
 
-export const postNotificationResourceBodySchema = notificationSchema.describe(
-	"Notification update representation",
-);
+/**
+ * Notification update representation
+ */
+export const postNotificationResourceBodySchema = notificationSchema;
 
 export const postNotificationResourcePathSchema = z.object({
 	notificationId: postNotificationResourcePathNotificationIdSchema,
@@ -4036,9 +4702,7 @@ export const postNotificationResourcePathSchema = z.object({
 /**
  * The unique notification ID
  */
-export const deleteNotificationResourcePathNotificationIdSchema = z
-	.string()
-	.describe("The unique notification ID");
+export const deleteNotificationResourcePathNotificationIdSchema = z.string();
 
 export const deleteNotificationResourceStatus204Schema = z.void();
 
@@ -4067,7 +4731,7 @@ export const getOpenerBrandsResourceResponseSchema = getOpenerBrandsResourceStat
 /**
  * The brand ID
  */
-export const getOpenerBrandResourcePathBrandIdSchema = z.int().describe("The brand ID");
+export const getOpenerBrandResourcePathBrandIdSchema = z.int();
 
 export const getOpenerBrandResourceStatus200Schema = openerIntercomBrandSchema;
 
@@ -4080,26 +4744,17 @@ export const getOpenerBrandResourcePathSchema = z.object({
 /**
  * Filter for brandId. Required if 'recentlyChanged' is not set
  */
-export const getOpenerIntercomsResourceQueryBrandIdSchema = z
-	.int()
-	.optional()
-	.describe("Filter for brandId. Required if 'recentlyChanged' is not set");
+export const getOpenerIntercomsResourceQueryBrandIdSchema = z.int().optional();
 
 /**
  * If true, return intercoms ignoring their verified value
  */
-export const getOpenerIntercomsResourceQueryIgnoreVerifiedSchema = z
-	.boolean()
-	.optional()
-	.describe("If true, return intercoms ignoring their verified value");
+export const getOpenerIntercomsResourceQueryIgnoreVerifiedSchema = z.boolean().optional();
 
 /**
  * If true, return all intercoms which recently were updated
  */
-export const getOpenerIntercomsResourceQueryRecentlyChangedSchema = z
-	.boolean()
-	.optional()
-	.describe("If true, return all intercoms which recently were updated");
+export const getOpenerIntercomsResourceQueryRecentlyChangedSchema = z.boolean().optional();
 
 export const getOpenerIntercomsResourceStatus200Schema = z.array(openerIntercomModelSchema);
 
@@ -4114,7 +4769,7 @@ export const getOpenerIntercomsResourceQuerySchema = z.object({
 /**
  * The intercom ID
  */
-export const getOpenerIntercomResourcePathIntercomIdSchema = z.int().describe("The intercom ID");
+export const getOpenerIntercomResourcePathIntercomIdSchema = z.int();
 
 export const getOpenerIntercomResourceStatus200Schema = openerIntercomModelSchema;
 
@@ -4127,10 +4782,7 @@ export const getOpenerIntercomResourcePathSchema = z.object({
 /**
  * Filter for service IDs (comma-separated eg: airbnb,guesty,smoobu)
  */
-export const getServicesResourceQueryServiceIdsSchema = z
-	.string()
-	.optional()
-	.describe("Filter for service IDs (comma-separated eg: airbnb,guesty,smoobu)");
+export const getServicesResourceQueryServiceIdsSchema = z.string().optional();
 
 export const getServicesResourceStatus200Schema = z.array(z.lazy(() => serviceSchema));
 
@@ -4147,7 +4799,7 @@ export const getServicesResourceQuerySchema = z.object({
 /**
  * The service ID
  */
-export const getServiceResourcePathServiceIdSchema = z.string().describe("The service ID");
+export const getServiceResourcePathServiceIdSchema = z.string();
 
 export const getServiceResourceStatus200Schema = z.lazy(() => serviceSchema);
 
@@ -4164,7 +4816,7 @@ export const getServiceResourcePathSchema = z.object({
 /**
  * The service ID
  */
-export const postServiceLinkResourcePathServiceIdSchema = z.string().describe("The service ID");
+export const postServiceLinkResourcePathServiceIdSchema = z.string();
 
 export const postServiceLinkResourceStatus200Schema = z.string();
 
@@ -4186,7 +4838,7 @@ export const postServiceLinkResourcePathSchema = z.object({
 /**
  * The service ID
  */
-export const postServiceSyncResourcePathServiceIdSchema = z.string().describe("The service ID");
+export const postServiceSyncResourcePathServiceIdSchema = z.string();
 
 export const postServiceSyncResourceStatus204Schema = z.void();
 
@@ -4208,7 +4860,7 @@ export const postServiceSyncResourcePathSchema = z.object({
 /**
  * The service ID
  */
-export const postServiceUnlinkResourcePathServiceIdSchema = z.string().describe("The service ID");
+export const postServiceUnlinkResourcePathServiceIdSchema = z.string();
 
 export const postServiceUnlinkResourceStatus204Schema = z.void();
 
@@ -4230,15 +4882,12 @@ export const postServiceUnlinkResourcePathSchema = z.object({
 /**
  * Filter for authId
  */
-export const getSmartlocksResourceQueryAuthIdSchema = z
-	.int()
-	.optional()
-	.describe("Filter for authId");
+export const getSmartlocksResourceQueryAuthIdSchema = z.int().optional();
 
 /**
  * Filter for type
  */
-export const getSmartlocksResourceQueryTypeSchema = z.int().optional().describe("Filter for type");
+export const getSmartlocksResourceQueryTypeSchema = z.int().optional();
 
 export const getSmartlocksResourceStatus200Schema = z.array(smartlockSchema);
 
@@ -4256,20 +4905,12 @@ export const getSmartlocksResourceQuerySchema = z.object({
 /**
  * Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId
  */
-export const getSmartlocksAuthsResourceQueryAccountUserIdSchema = z
-	.int()
-	.optional()
-	.describe(
-		"Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId",
-	);
+export const getSmartlocksAuthsResourceQueryAccountUserIdSchema = z.int().optional();
 
 /**
  * Filter for authorization's types (comma-separated eg: 0,2,3)
  */
-export const getSmartlocksAuthsResourceQueryTypesSchema = z
-	.string()
-	.optional()
-	.describe("Filter for authorization's types (comma-separated eg: 0,2,3)");
+export const getSmartlocksAuthsResourceQueryTypesSchema = z.string().optional();
 
 export const getSmartlocksAuthsResourceStatus200Schema = z.array(smartlockAuthSchema);
 
@@ -4309,9 +4950,7 @@ export const postSmartlocksAuthsResourceErrorSchema = z.union([
 /**
  * Smartlock authorization update representations
  */
-export const postSmartlocksAuthsResourceBodySchema = z
-	.array(smartlockAuthMultiUpdateSchema)
-	.describe("Smartlock authorization update representations");
+export const postSmartlocksAuthsResourceBodySchema = z.array(smartlockAuthMultiUpdateSchema);
 
 export const putSmartlocksAuthsResourceStatus204Schema = z.void();
 
@@ -4332,9 +4971,10 @@ export const putSmartlocksAuthsResourceErrorSchema = z.union([
 	putSmartlocksAuthsResourceStatus426Schema,
 ]);
 
-export const putSmartlocksAuthsResourceBodySchema = smartlocksAuthCreateSchema.describe(
-	"Smartlock authorization create representation",
-);
+/**
+ * Smartlock authorization create representation
+ */
+export const putSmartlocksAuthsResourceBodySchema = smartlocksAuthCreateSchema;
 
 export const deleteSmartlocksAuthsResourceStatus204Schema = z.void();
 
@@ -4359,9 +4999,7 @@ export const deleteSmartlocksAuthsResourceErrorSchema = z.union([
 /**
  * Smartlock authorization IDs to delete
  */
-export const deleteSmartlocksAuthsResourceBodySchema = z
-	.array(z.string())
-	.describe("Smartlock authorization IDs to delete");
+export const deleteSmartlocksAuthsResourceBodySchema = z.array(z.string());
 
 export const putSmartlockAuthsAdvancedResourceStatus200Schema = advancedConfirmationResponseSchema;
 
@@ -4383,44 +5021,30 @@ export const putSmartlockAuthsAdvancedResourceErrorSchema = z.union([
 	putSmartlockAuthsAdvancedResourceStatus426Schema,
 ]);
 
-export const putSmartlockAuthsAdvancedResourceBodySchema =
-	smartlocksAuthAdvancedCreateSchema.describe("Smartlock authorization create representation");
+/**
+ * Smartlock authorization create representation
+ */
+export const putSmartlockAuthsAdvancedResourceBodySchema = smartlocksAuthAdvancedCreateSchema;
 
 /**
  * The page number, starting from 0
  */
-export const getSmartlocksAuthsPaginatedResourceQueryPageSchema = z
-	.int()
-	.optional()
-	.default(0)
-	.describe("The page number, starting from 0");
+export const getSmartlocksAuthsPaginatedResourceQueryPageSchema = z.int().optional().default(0);
 
 /**
  * The number of items in one page
  */
-export const getSmartlocksAuthsPaginatedResourceQuerySizeSchema = z
-	.int()
-	.optional()
-	.default(100)
-	.describe("The number of items in one page");
+export const getSmartlocksAuthsPaginatedResourceQuerySizeSchema = z.int().optional().default(100);
 
 /**
  * Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId
  */
-export const getSmartlocksAuthsPaginatedResourceQueryAccountUserIdSchema = z
-	.int()
-	.optional()
-	.describe(
-		"Filter for account users:  set to a positive number will filter for authorizations with this specific accountUserId, set to a negative number will filter without set accountUserId",
-	);
+export const getSmartlocksAuthsPaginatedResourceQueryAccountUserIdSchema = z.int().optional();
 
 /**
  * Filter for authorization's types (comma-separated eg: 0,2,3)
  */
-export const getSmartlocksAuthsPaginatedResourceQueryTypesSchema = z
-	.string()
-	.optional()
-	.describe("Filter for authorization's types (comma-separated eg: 0,2,3)");
+export const getSmartlocksAuthsPaginatedResourceQueryTypesSchema = z.string().optional();
 
 export const getSmartlocksAuthsPaginatedResourceStatus200Schema = paginatedResponseSchema;
 
@@ -4442,51 +5066,32 @@ export const getSmartlocksAuthsPaginatedResourceQuerySchema = z.object({
 /**
  * Filter for account users
  */
-export const getSmartlocksLogsResourceQueryAccountUserIdSchema = z
-	.int()
-	.optional()
-	.describe("Filter for account users");
+export const getSmartlocksLogsResourceQueryAccountUserIdSchema = z.int().optional();
 
 /**
  * Filter for date (RFC3339)
  */
-export const getSmartlocksLogsResourceQueryFromDateSchema = z
-	.string()
-	.optional()
-	.describe("Filter for date (RFC3339)");
+export const getSmartlocksLogsResourceQueryFromDateSchema = z.string().optional();
 
 /**
  * Filter for date (RFC3339)
  */
-export const getSmartlocksLogsResourceQueryToDateSchema = z
-	.string()
-	.optional()
-	.describe("Filter for date (RFC3339)");
+export const getSmartlocksLogsResourceQueryToDateSchema = z.string().optional();
 
 /**
  * Filter for action
  */
-export const getSmartlocksLogsResourceQueryActionSchema = z
-	.int()
-	.optional()
-	.describe("Filter for action");
+export const getSmartlocksLogsResourceQueryActionSchema = z.int().optional();
 
 /**
  * Filter for older logs
  */
-export const getSmartlocksLogsResourceQueryIdSchema = z
-	.string()
-	.optional()
-	.describe("Filter for older logs");
+export const getSmartlocksLogsResourceQueryIdSchema = z.string().optional();
 
 /**
  * Amount of logs (max: 50)
  */
-export const getSmartlocksLogsResourceQueryLimitSchema = z
-	.int()
-	.optional()
-	.default(20)
-	.describe("Amount of logs (max: 50)");
+export const getSmartlocksLogsResourceQueryLimitSchema = z.int().optional().default(20);
 
 export const getSmartlocksLogsResourceStatus200Schema = z.array(smartlockLogSchema);
 
@@ -4508,7 +5113,7 @@ export const getSmartlocksLogsResourceQuerySchema = z.object({
 /**
  * The smartlock ID
  */
-export const getSmartlockResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const getSmartlockResourcePathSmartlockIdSchema = z.int();
 
 export const getSmartlockResourceStatus200Schema = smartlockSchema;
 
@@ -4533,7 +5138,7 @@ export const getSmartlockResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const postSmartlockResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockResourceStatus204Schema = z.void();
 
@@ -4551,9 +5156,10 @@ export const postSmartlockResourceErrorSchema = z.union([
 	postSmartlockResourceStatus403Schema,
 ]);
 
-export const postSmartlockResourceBodySchema = smartlockUpdateSchema.describe(
-	"Smartlock update representation",
-);
+/**
+ * Smartlock update representation
+ */
+export const postSmartlockResourceBodySchema = smartlockUpdateSchema;
 
 export const postSmartlockResourcePathSchema = z.object({
 	smartlockId: postSmartlockResourcePathSmartlockIdSchema,
@@ -4562,7 +5168,7 @@ export const postSmartlockResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const deleteSmartlockResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const deleteSmartlockResourcePathSmartlockIdSchema = z.int();
 
 export const deleteSmartlockResourceStatus204Schema = z.void();
 
@@ -4587,9 +5193,7 @@ export const deleteSmartlockResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockActionResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockActionResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockActionResourceStatus204Schema = z.void();
 
@@ -4607,9 +5211,10 @@ export const postSmartlockActionResourceErrorSchema = z.union([
 	postSmartlockActionResourceStatus402Schema,
 ]);
 
-export const postSmartlockActionResourceBodySchema = smartlockActionSchema.describe(
-	"Smartlock action representation",
-);
+/**
+ * Smartlock action representation
+ */
+export const postSmartlockActionResourceBodySchema = smartlockActionSchema;
 
 export const postSmartlockActionResourcePathSchema = z.object({
 	smartlockId: postSmartlockActionResourcePathSmartlockIdSchema,
@@ -4618,9 +5223,7 @@ export const postSmartlockActionResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockActionAdvancedResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockActionAdvancedResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockActionAdvancedResourceStatus200Schema =
 	advancedConfirmationResponseSchema;
@@ -4643,9 +5246,10 @@ export const postSmartlockActionAdvancedResourceErrorSchema = z.union([
 	postSmartlockActionAdvancedResourceStatus426Schema,
 ]);
 
-export const postSmartlockActionAdvancedResourceBodySchema = smartlockActionSchema.describe(
-	"Smartlock action representation",
-);
+/**
+ * Smartlock action representation
+ */
+export const postSmartlockActionAdvancedResourceBodySchema = smartlockActionSchema;
 
 export const postSmartlockActionAdvancedResourcePathSchema = z.object({
 	smartlockId: postSmartlockActionAdvancedResourcePathSmartlockIdSchema,
@@ -4654,9 +5258,7 @@ export const postSmartlockActionAdvancedResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockLockActionResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockLockActionResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockLockActionResourceStatus204Schema = z.void();
 
@@ -4682,9 +5284,7 @@ export const postSmartlockLockActionResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockLockActionAdvancedResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockLockActionAdvancedResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockLockActionAdvancedResourceStatus200Schema =
 	advancedConfirmationResponseSchema;
@@ -4711,9 +5311,7 @@ export const postSmartlockLockActionAdvancedResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockUnlockActionResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockUnlockActionResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockUnlockActionResourceStatus204Schema = z.void();
 
@@ -4739,9 +5337,7 @@ export const postSmartlockUnlockActionResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockUnlockActionAdvancedResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockUnlockActionAdvancedResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockUnlockActionAdvancedResourceStatus200Schema =
 	advancedConfirmationResponseSchema;
@@ -4768,9 +5364,7 @@ export const postSmartlockUnlockActionAdvancedResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockAdminPinResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const postSmartlockAdminPinResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockAdminPinResourceStatus204Schema = z.void();
 
@@ -4786,9 +5380,10 @@ export const postSmartlockAdminPinResourceErrorSchema = z.union([
 	postSmartlockAdminPinResourceStatus401Schema,
 ]);
 
-export const postSmartlockAdminPinResourceBodySchema = smartlockAdminPinUpdateSchema.describe(
-	"Smartlock admin pin update representation",
-);
+/**
+ * Smartlock admin pin update representation
+ */
+export const postSmartlockAdminPinResourceBodySchema = smartlockAdminPinUpdateSchema;
 
 export const postSmartlockAdminPinResourcePathSchema = z.object({
 	smartlockId: postSmartlockAdminPinResourcePathSmartlockIdSchema,
@@ -4797,9 +5392,7 @@ export const postSmartlockAdminPinResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockAdvancedConfigResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const postSmartlockAdvancedConfigResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockAdvancedConfigResourceStatus204Schema = z.void();
 
@@ -4815,9 +5408,13 @@ export const postSmartlockAdvancedConfigResourceErrorSchema = z.union([
 	postSmartlockAdvancedConfigResourceStatus401Schema,
 ]);
 
-export const postSmartlockAdvancedConfigResourceBodySchema = smartlockAdvancedConfigSchema
-	.omit({ operationId: true, totalDegrees: true })
-	.describe("Smartlock config update representation");
+/**
+ * Smartlock config update representation
+ */
+export const postSmartlockAdvancedConfigResourceBodySchema = smartlockAdvancedConfigSchema.omit({
+	operationId: true,
+	totalDegrees: true,
+});
 
 export const postSmartlockAdvancedConfigResourcePathSchema = z.object({
 	smartlockId: postSmartlockAdvancedConfigResourcePathSmartlockIdSchema,
@@ -4826,9 +5423,7 @@ export const postSmartlockAdvancedConfigResourcePathSchema = z.object({
 /**
  * The smartlock (opener) ID
  */
-export const postSmartlockOpenerAdvancedConfigResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock (opener) ID");
+export const postSmartlockOpenerAdvancedConfigResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockOpenerAdvancedConfigResourceStatus204Schema = z.void();
 
@@ -4844,10 +5439,15 @@ export const postSmartlockOpenerAdvancedConfigResourceErrorSchema = z.union([
 	postSmartlockOpenerAdvancedConfigResourceStatus401Schema,
 ]);
 
+/**
+ * Opener advanced config update representation
+ */
 export const postSmartlockOpenerAdvancedConfigResourceBodySchema =
-	smartlockOpenerAdvancedConfigSchema
-		.omit({ intercomId: true, busModeSwitch: true, operationId: true })
-		.describe("Opener advanced config update representation");
+	smartlockOpenerAdvancedConfigSchema.omit({
+		intercomId: true,
+		busModeSwitch: true,
+		operationId: true,
+	});
 
 export const postSmartlockOpenerAdvancedConfigResourcePathSchema = z.object({
 	smartlockId: postSmartlockOpenerAdvancedConfigResourcePathSmartlockIdSchema,
@@ -4856,9 +5456,7 @@ export const postSmartlockOpenerAdvancedConfigResourcePathSchema = z.object({
 /**
  * The smartdoor ID
  */
-export const postSmartdoorAdvancedConfigResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartdoor ID");
+export const postSmartdoorAdvancedConfigResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartdoorAdvancedConfigResourceStatus204Schema = z.void();
 
@@ -4874,9 +5472,11 @@ export const postSmartdoorAdvancedConfigResourceErrorSchema = z.union([
 	postSmartdoorAdvancedConfigResourceStatus401Schema,
 ]);
 
-export const postSmartdoorAdvancedConfigResourceBodySchema = smartlockSmartdoorAdvancedConfigSchema
-	.omit({ operationId: true, supportedBatteryTypes: true })
-	.describe("Smartdoor advanced config update representation");
+/**
+ * Smartdoor advanced config update representation
+ */
+export const postSmartdoorAdvancedConfigResourceBodySchema =
+	smartlockSmartdoorAdvancedConfigSchema.omit({ operationId: true, supportedBatteryTypes: true });
 
 export const postSmartdoorAdvancedConfigResourcePathSchema = z.object({
 	smartlockId: postSmartdoorAdvancedConfigResourcePathSmartlockIdSchema,
@@ -4885,23 +5485,17 @@ export const postSmartdoorAdvancedConfigResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const getSmartlockAuthsResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const getSmartlockAuthsResourcePathSmartlockIdSchema = z.int();
 
 /**
  * Filter for smartlock authorization's types (comma-separated eg: 0,2,3)
  */
-export const getSmartlockAuthsResourceQueryTypesSchema = z
-	.string()
-	.optional()
-	.describe("Filter for smartlock authorization's types (comma-separated eg: 0,2,3)");
+export const getSmartlockAuthsResourceQueryTypesSchema = z.string().optional();
 
 /**
  * Indicates if email should be included in the response
  */
-export const getSmartlockAuthsResourceQueryIncludeEmailSchema = z
-	.boolean()
-	.optional()
-	.describe("Indicates if email should be included in the response");
+export const getSmartlockAuthsResourceQueryIncludeEmailSchema = z.boolean().optional();
 
 export const getSmartlockAuthsResourceStatus200Schema = z.array(smartlockAuthSchema);
 
@@ -4928,7 +5522,7 @@ export const getSmartlockAuthsResourceQuerySchema = z.object({
 /**
  * The smartlock ID
  */
-export const putSmartlockAuthsResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const putSmartlockAuthsResourcePathSmartlockIdSchema = z.int();
 
 export const putSmartlockAuthsResourceStatus204Schema = z.void();
 
@@ -4949,9 +5543,10 @@ export const putSmartlockAuthsResourceErrorSchema = z.union([
 	putSmartlockAuthsResourceStatus426Schema,
 ]);
 
-export const putSmartlockAuthsResourceBodySchema = smartlockAuthCreateSchema.describe(
-	"Smartlock authorization create representation",
-);
+/**
+ * Smartlock authorization create representation
+ */
+export const putSmartlockAuthsResourceBodySchema = smartlockAuthCreateSchema;
 
 export const putSmartlockAuthsResourcePathSchema = z.object({
 	smartlockId: putSmartlockAuthsResourcePathSmartlockIdSchema,
@@ -4960,9 +5555,7 @@ export const putSmartlockAuthsResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockAuthWithSharedKeyResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const postSmartlockAuthWithSharedKeyResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockAuthWithSharedKeyResourceStatus200Schema = z.array(smartlockAuthSchema);
 
@@ -4981,8 +5574,11 @@ export const postSmartlockAuthWithSharedKeyResourceErrorSchema = z.union([
 	postSmartlockAuthWithSharedKeyResourceStatus404Schema,
 ]);
 
+/**
+ * Smartlock auth create with shared key
+ */
 export const postSmartlockAuthWithSharedKeyResourceBodySchema =
-	smartlockAuthWithSharedKeyCreateSchema.describe("Smartlock auth create with shared key");
+	smartlockAuthWithSharedKeyCreateSchema;
 
 export const postSmartlockAuthWithSharedKeyResourcePathSchema = z.object({
 	smartlockId: postSmartlockAuthWithSharedKeyResourcePathSmartlockIdSchema,
@@ -4991,14 +5587,12 @@ export const postSmartlockAuthWithSharedKeyResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const getSmartlockAuthResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const getSmartlockAuthResourcePathSmartlockIdSchema = z.int();
 
 /**
  * The smartlock auth unique ID
  */
-export const getSmartlockAuthResourcePathIdSchema = z
-	.string()
-	.describe("The smartlock auth unique ID");
+export const getSmartlockAuthResourcePathIdSchema = z.string();
 
 export const getSmartlockAuthResourceStatus200Schema = smartlockAuthSchema;
 
@@ -5021,14 +5615,12 @@ export const getSmartlockAuthResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockAuthResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const postSmartlockAuthResourcePathSmartlockIdSchema = z.int();
 
 /**
  * The smartlock authorization unique ID
  */
-export const postSmartlockAuthResourcePathIdSchema = z
-	.string()
-	.describe("The smartlock authorization unique ID");
+export const postSmartlockAuthResourcePathIdSchema = z.string();
 
 export const postSmartlockAuthResourceStatus204Schema = z.void();
 
@@ -5052,9 +5644,10 @@ export const postSmartlockAuthResourceErrorSchema = z.union([
 	postSmartlockAuthResourceStatus423Schema,
 ]);
 
-export const postSmartlockAuthResourceBodySchema = smartlockAuthUpdateSchema.describe(
-	"Smartlock authorization update representation",
-);
+/**
+ * Smartlock authorization update representation
+ */
+export const postSmartlockAuthResourceBodySchema = smartlockAuthUpdateSchema;
 
 export const postSmartlockAuthResourcePathSchema = z.object({
 	smartlockId: postSmartlockAuthResourcePathSmartlockIdSchema,
@@ -5064,16 +5657,12 @@ export const postSmartlockAuthResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const deleteSmartlockAuthResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const deleteSmartlockAuthResourcePathSmartlockIdSchema = z.int();
 
 /**
  * The smartlock authorization unique ID
  */
-export const deleteSmartlockAuthResourcePathIdSchema = z
-	.string()
-	.describe("The smartlock authorization unique ID");
+export const deleteSmartlockAuthResourcePathIdSchema = z.string();
 
 export const deleteSmartlockAuthResourceStatus204Schema = z.void();
 
@@ -5099,9 +5688,7 @@ export const deleteSmartlockAuthResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockConfigResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const postSmartlockConfigResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockConfigResourceStatus204Schema = z.void();
 
@@ -5116,24 +5703,25 @@ export const postSmartlockConfigResourceErrorSchema = z.union([
 	postSmartlockConfigResourceStatus401Schema,
 ]);
 
-export const postSmartlockConfigResourceBodySchema = smartlockConfigSchema
-	.omit({
-		capabilities: true,
-		fobPaired: true,
-		fobAction1: true,
-		fobAction2: true,
-		fobAction3: true,
-		operatingMode: true,
-		keypadPaired: true,
-		keypad2Paired: true,
-		homekitState: true,
-		matterState: true,
-		deviceType: true,
-		wifiEnabled: true,
-		operationId: true,
-		productVariant: true,
-	})
-	.describe("Smartlock config update representation");
+/**
+ * Smartlock config update representation
+ */
+export const postSmartlockConfigResourceBodySchema = smartlockConfigSchema.omit({
+	capabilities: true,
+	fobPaired: true,
+	fobAction1: true,
+	fobAction2: true,
+	fobAction3: true,
+	operatingMode: true,
+	keypadPaired: true,
+	keypad2Paired: true,
+	homekitState: true,
+	matterState: true,
+	deviceType: true,
+	wifiEnabled: true,
+	operationId: true,
+	productVariant: true,
+});
 
 export const postSmartlockConfigResourcePathSchema = z.object({
 	smartlockId: postSmartlockConfigResourcePathSmartlockIdSchema,
@@ -5142,64 +5730,42 @@ export const postSmartlockConfigResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const getSmartlockLogsResourcePathSmartlockIdSchema = z.int().describe("The smartlock ID");
+export const getSmartlockLogsResourcePathSmartlockIdSchema = z.int();
 
 /**
  * Filter for auths
  */
-export const getSmartlockLogsResourceQueryAuthIdSchema = z
-	.string()
-	.optional()
-	.describe("Filter for auths");
+export const getSmartlockLogsResourceQueryAuthIdSchema = z.string().optional();
 
 /**
  * Filter for account users
  */
-export const getSmartlockLogsResourceQueryAccountUserIdSchema = z
-	.int()
-	.optional()
-	.describe("Filter for account users");
+export const getSmartlockLogsResourceQueryAccountUserIdSchema = z.int().optional();
 
 /**
  * Filter for date (RFC3339)
  */
-export const getSmartlockLogsResourceQueryFromDateSchema = z
-	.string()
-	.optional()
-	.describe("Filter for date (RFC3339)");
+export const getSmartlockLogsResourceQueryFromDateSchema = z.string().optional();
 
 /**
  * Filter for date (RFC3339)
  */
-export const getSmartlockLogsResourceQueryToDateSchema = z
-	.string()
-	.optional()
-	.describe("Filter for date (RFC3339)");
+export const getSmartlockLogsResourceQueryToDateSchema = z.string().optional();
 
 /**
  * Filter for action
  */
-export const getSmartlockLogsResourceQueryActionSchema = z
-	.int()
-	.optional()
-	.describe("Filter for action");
+export const getSmartlockLogsResourceQueryActionSchema = z.int().optional();
 
 /**
  * Filter for older logs
  */
-export const getSmartlockLogsResourceQueryIdSchema = z
-	.string()
-	.optional()
-	.describe("Filter for older logs");
+export const getSmartlockLogsResourceQueryIdSchema = z.string().optional();
 
 /**
  * Amount of logs (max: 50)
  */
-export const getSmartlockLogsResourceQueryLimitSchema = z
-	.int()
-	.optional()
-	.default(20)
-	.describe("Amount of logs (max: 50)");
+export const getSmartlockLogsResourceQueryLimitSchema = z.int().optional().default(20);
 
 export const getSmartlockLogsResourceStatus200Schema = z.array(smartlockLogSchema);
 
@@ -5226,9 +5792,7 @@ export const getSmartlockLogsResourceQuerySchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockSyncResourcePathSmartlockIdSchema = z
-	.string()
-	.describe("The smartlock ID");
+export const postSmartlockSyncResourcePathSmartlockIdSchema = z.string();
 
 export const postSmartlockSyncResourceStatus204Schema = z.void();
 
@@ -5250,9 +5814,7 @@ export const postSmartlockSyncResourcePathSchema = z.object({
 /**
  * The smartlock ID
  */
-export const postSmartlockWebConfigResourcePathSmartlockIdSchema = z
-	.int()
-	.describe("The smartlock ID");
+export const postSmartlockWebConfigResourcePathSmartlockIdSchema = z.int();
 
 export const postSmartlockWebConfigResourceStatus204Schema = z.void();
 
@@ -5268,9 +5830,10 @@ export const postSmartlockWebConfigResourceErrorSchema = z.union([
 	postSmartlockWebConfigResourceStatus401Schema,
 ]);
 
-export const postSmartlockWebConfigResourceBodySchema = smartlockWebConfigSchema.describe(
-	"Smartlock web config update representation",
-);
+/**
+ * Smartlock web config update representation
+ */
+export const postSmartlockWebConfigResourceBodySchema = smartlockWebConfigSchema;
 
 export const postSmartlockWebConfigResourcePathSchema = z.object({
 	smartlockId: postSmartlockWebConfigResourcePathSmartlockIdSchema,
