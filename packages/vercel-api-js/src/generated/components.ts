@@ -910,6 +910,7 @@ import type {
 	CreateSpeedInsightsToggleStatus404,
 	CreateSpeedInsightsToggleStatus410,
 	CreateStorageStoresBlobBody,
+	CreateStorageStoresBlobQuery,
 	CreateStorageStoresBlobResponse,
 	CreateStorageStoresBlobStatus400,
 	CreateStorageStoresBlobStatus401,
@@ -1482,6 +1483,7 @@ import type {
 	DeleteSharedEnvVariableStatus404,
 	DeleteSharedEnvVariableStatus410,
 	DeleteStorageStoresBlobByIdPath,
+	DeleteStorageStoresBlobByIdQuery,
 	DeleteStorageStoresBlobByIdResponse,
 	DeleteStorageStoresBlobByIdStatus400,
 	DeleteStorageStoresBlobByIdStatus401,
@@ -25322,9 +25324,11 @@ export async function getStorageStoresById(
 export async function createStorageStoresBlob(
 	{
 		body,
+		queryParams,
 		config,
 	}: {
 		body?: CreateStorageStoresBlobBody;
+		queryParams?: Partial<CreateStorageStoresBlobQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -25344,11 +25348,12 @@ export async function createStorageStoresBlob(
 		>,
 		CreateStorageStoresBlobBody,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<CreateStorageStoresBlobQuery>,
 		Record<string, string>
 	>({
 		method: "POST",
 		url: `/storage/stores/blob`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -25364,9 +25369,11 @@ export async function createStorageStoresBlob(
 export async function deleteStorageStoresBlobById(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DeleteStorageStoresBlobByIdPath;
+		queryParams?: Partial<DeleteStorageStoresBlobByIdQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -25387,11 +25394,12 @@ export async function deleteStorageStoresBlobById(
 		>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DeleteStorageStoresBlobByIdQuery>,
 		DeleteStorageStoresBlobByIdPath
 	>({
 		method: "DELETE",
 		url: `/storage/stores/blob/${encodeURIComponent(String(pathParams.id))}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -25683,7 +25691,7 @@ export async function joinTeam(
 
 /**
  * @summary Update a Team Member
- * @description Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.
+ * @description Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.
  * @link /v1/teams/{teamId}/members/{uid}
  */
 export async function updateTeamMember(

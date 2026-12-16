@@ -4448,6 +4448,36 @@ export const userEventSchema = z.object({
 		.union([
 			z.strictObject({}),
 			z.strictObject({
+				actAsReferences: z
+					.array(
+						z.union([
+							z.strictObject({
+								issuer: z.enum(["github"]),
+								kind: z.enum(["id"]),
+								value: z.string(),
+								githubUserId: z.string(),
+							}),
+							z.strictObject({
+								issuer: z.enum(["github"]),
+								kind: z.enum(["username"]),
+								value: z.string(),
+								githubUserId: z.string(),
+							}),
+							z.strictObject({
+								issuer: z.enum(["vercel"]),
+								kind: z.enum(["id"]),
+								value: z.string(),
+								githubUserId: z.string(),
+							}),
+							z.strictObject({
+								issuer: z.enum(["vercel"]),
+								kind: z.enum(["username"]),
+								value: z.string(),
+								githubUserId: z.string(),
+							}),
+						]),
+					)
+					.optional(),
 				policyId: z.string(),
 				projectId: z.string(),
 				projectName: z.string(),
@@ -8952,6 +8982,12 @@ export const userEventSchema = z.object({
 				usedAppToken: z.union([z.literal(false), z.literal(true)]),
 			}),
 			z.strictObject({
+				claimed: z.union([z.literal(false), z.literal(true)]),
+				externalId: z.string(),
+				namespaceId: z.string(),
+				projectId: z.string(),
+			}),
+			z.strictObject({
 				enabled: z.union([z.literal(false), z.literal(true)]),
 				organizationId: z.string().optional(),
 				repository: z.string().optional(),
@@ -9574,6 +9610,10 @@ export const userEventSchema = z.object({
 					defaultDays: z.number().optional(),
 					defaultMode: z.enum(["days", "until-requested"]),
 				}),
+			}),
+			z.strictObject({
+				previousRetention: z.string().optional(),
+				retention: z.string(),
 			}),
 			z.strictObject({
 				virtualModelConfig: z.object({
@@ -12028,7 +12068,7 @@ export const userEventSchema = z.object({
 						reason: z.enum(["non-payment"]).optional(),
 					}),
 					z.strictObject({
-						planSlug: z.enum(["hobby"]),
+						planSlug: z.enum(["hobby", "pro"]),
 					}),
 				]),
 			}),
@@ -12036,7 +12076,7 @@ export const userEventSchema = z.object({
 				subscriptionId: z.string().optional(),
 				action: z.enum(["resume_plan"]),
 				data: z.object({
-					planSlug: z.enum(["v0_business", "v0_teams"]),
+					planSlug: z.enum(["pro", "v0_business", "v0_teams"]),
 				}),
 			}),
 			z.strictObject({
@@ -13832,6 +13872,7 @@ export const userEventSchema = z.object({
 			"ai-gateway-access-policy-member-added",
 			"ai-gateway-access-policy-member-removed",
 			"ai-gateway-access-policy-updated",
+			"ai-gateway-ai-tracing-retention-updated",
 			"ai-gateway-api-key-created",
 			"ai-gateway-api-key-deleted",
 			"ai-gateway-api-key-quota-updated",
@@ -14130,6 +14171,7 @@ export const userEventSchema = z.object({
 			"flat-rate-cdn-auto-upgrade-consent",
 			"flat-rate-cdn-migration-opt-out",
 			"git-integration-repo-push",
+			"git-repository-claim-updated",
 			"git_account_integration_link_added",
 			"global-config-backup-restored",
 			"global-config-created",
@@ -14303,6 +14345,8 @@ export const userEventSchema = z.object({
 			"perimeter-rolled-back",
 			"perimeter-updated",
 			"plan",
+			"plan-cancelation-scheduled",
+			"plan-cancelation-unscheduled",
 			"preview-deployment-suffix-disabled",
 			"preview-deployment-suffix-enabled",
 			"preview-deployment-suffix-update",
@@ -14842,6 +14886,7 @@ export const listEventTypeSchema = z.object({
 		"ai-gateway-access-policy-member-added",
 		"ai-gateway-access-policy-member-removed",
 		"ai-gateway-access-policy-updated",
+		"ai-gateway-ai-tracing-retention-updated",
 		"ai-gateway-api-key-created",
 		"ai-gateway-api-key-deleted",
 		"ai-gateway-api-key-quota-updated",
@@ -15140,6 +15185,7 @@ export const listEventTypeSchema = z.object({
 		"flat-rate-cdn-auto-upgrade-consent",
 		"flat-rate-cdn-migration-opt-out",
 		"git-integration-repo-push",
+		"git-repository-claim-updated",
 		"git_account_integration_link_added",
 		"global-config-backup-restored",
 		"global-config-created",
@@ -15313,6 +15359,8 @@ export const listEventTypeSchema = z.object({
 		"perimeter-rolled-back",
 		"perimeter-updated",
 		"plan",
+		"plan-cancelation-scheduled",
+		"plan-cancelation-unscheduled",
 		"preview-deployment-suffix-disabled",
 		"preview-deployment-suffix-enabled",
 		"preview-deployment-suffix-update",
@@ -15738,6 +15786,7 @@ export const listEventTypeSchema = z.object({
 				"ai-gateway-access-policy-member-added",
 				"ai-gateway-access-policy-member-removed",
 				"ai-gateway-access-policy-updated",
+				"ai-gateway-ai-tracing-retention-updated",
 				"ai-gateway-api-key-created",
 				"ai-gateway-api-key-deleted",
 				"ai-gateway-api-key-quota-updated",
@@ -16036,6 +16085,7 @@ export const listEventTypeSchema = z.object({
 				"flat-rate-cdn-auto-upgrade-consent",
 				"flat-rate-cdn-migration-opt-out",
 				"git-integration-repo-push",
+				"git-repository-claim-updated",
 				"git_account_integration_link_added",
 				"global-config-backup-restored",
 				"global-config-created",
@@ -16209,6 +16259,8 @@ export const listEventTypeSchema = z.object({
 				"perimeter-rolled-back",
 				"perimeter-updated",
 				"plan",
+				"plan-cancelation-scheduled",
+				"plan-cancelation-unscheduled",
 				"preview-deployment-suffix-disabled",
 				"preview-deployment-suffix-enabled",
 				"preview-deployment-suffix-update",
@@ -18615,7 +18667,7 @@ export const teamSchema = z.looseObject({
 	 */
 	platform: z.union([z.literal(false), z.literal(true)]).optional(),
 	/**
-	 * The hostname that is current set as preview deployment suffix.
+	 * The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix).
 	 * @example 'example.dev'
 	 */
 	previewDeploymentSuffix: z.string().nullish(),
@@ -19210,8 +19262,15 @@ export const authTokenSchema = z.object({
 		.array(
 			z.discriminatedUnion("type", [
 				z.object({
+					/**
+					 * When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+					 */
 					createdAt: z.number(),
 					expiresAt: z.number().optional(),
+					/**
+					 * When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+					 */
+					lastAuthenticatedAt: z.number().optional(),
 					origin: z
 						.enum([
 							"app",
@@ -19251,8 +19310,15 @@ export const authTokenSchema = z.object({
 					type: z.enum(["user"]),
 				}),
 				z.object({
+					/**
+					 * When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+					 */
 					createdAt: z.number(),
 					expiresAt: z.number().optional(),
+					/**
+					 * When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+					 */
+					lastAuthenticatedAt: z.number().optional(),
 					origin: z
 						.enum([
 							"app",
@@ -20352,6 +20418,7 @@ export const createPerimeterBodySchema = z
 						}),
 					),
 			)
+			.max(120)
 			.optional(),
 		defaultRoute: z.union([
 			z.strictObject({
@@ -20369,7 +20436,8 @@ export const createPerimeterBodySchema = z
 								region: z.string(),
 							}),
 						)
-						.min(1),
+						.min(1)
+						.max(20),
 				}),
 			}),
 		]),
@@ -20397,7 +20465,8 @@ export const createPerimeterBodySchema = z
 													region: z.string(),
 												}),
 											)
-											.min(1),
+											.min(1)
+											.max(20),
 									}),
 								}),
 							]),
@@ -20427,7 +20496,8 @@ export const createPerimeterBodySchema = z
 														region: z.string(),
 													}),
 												)
-												.min(1),
+												.min(1)
+												.max(20),
 										}),
 									}),
 								])
@@ -20757,25 +20827,27 @@ export const putPerimeterBodySchema = z
 		/**
 		 * An empty array authorizes no workloads.
 		 */
-		authorizedWorkloads: z.array(
-			z
-				.union([
-					z.object({
-						projectId: z.string(),
-					}),
-					z.object({
-						allProjects: z.boolean(),
-					}),
-				])
-				.and(
-					z.strictObject({
-						ownerId: z.string(),
-						projectId: z.string().optional(),
-						allProjects: z.boolean().optional(),
-						workloadType: z.string(),
-					}),
-				),
-		),
+		authorizedWorkloads: z
+			.array(
+				z
+					.union([
+						z.object({
+							projectId: z.string(),
+						}),
+						z.object({
+							allProjects: z.boolean(),
+						}),
+					])
+					.and(
+						z.strictObject({
+							ownerId: z.string(),
+							projectId: z.string().optional(),
+							allProjects: z.boolean().optional(),
+							workloadType: z.string(),
+						}),
+					),
+			)
+			.max(120),
 		defaultRoute: z.union([
 			z.strictObject({
 				directInternet: z.strictObject({}),
@@ -20792,7 +20864,8 @@ export const putPerimeterBodySchema = z
 								region: z.string(),
 							}),
 						)
-						.min(1),
+						.min(1)
+						.max(20),
 				}),
 			}),
 		]),
@@ -20820,7 +20893,8 @@ export const putPerimeterBodySchema = z
 													region: z.string(),
 												}),
 											)
-											.min(1),
+											.min(1)
+											.max(20),
 									}),
 								}),
 							]),
@@ -20850,7 +20924,8 @@ export const putPerimeterBodySchema = z
 														region: z.string(),
 													}),
 												)
-												.min(1),
+												.min(1)
+												.max(20),
 										}),
 									}),
 								])
@@ -47284,6 +47359,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 									}),
 								])
 								.optional(),
+							/**
+							 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+							 */
+							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 							type: z.enum(["http"]),
 						}),
 						z.object({
@@ -47328,6 +47407,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 									}),
 								])
 								.optional(),
+							/**
+							 * See {@link DrainDeliveryHttp.staticIp}.
+							 */
+							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 							type: z.enum(["otlphttp"]),
 						}),
 						z.object({
@@ -47546,6 +47629,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 									}),
 								])
 								.optional(),
+							/**
+							 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+							 */
+							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 							type: z.enum(["http"]),
 						}),
 						z.object({
@@ -47590,6 +47677,10 @@ export const getAllLogDrainsStatus200Schema = z.union([
 									}),
 								])
 								.optional(),
+							/**
+							 * See {@link DrainDeliveryHttp.staticIp}.
+							 */
+							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 							type: z.enum(["otlphttp"]),
 						}),
 						z.object({
@@ -47954,6 +48045,10 @@ export const createDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["http"]),
 			}),
 			z.object({
@@ -47998,6 +48093,10 @@ export const createDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * See {@link DrainDeliveryHttp.staticIp}.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["otlphttp"]),
 			}),
 			z.object({
@@ -48214,6 +48313,10 @@ export const createDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["http"]),
 			}),
 			z.object({
@@ -48258,6 +48361,10 @@ export const createDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * See {@link DrainDeliveryHttp.staticIp}.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["otlphttp"]),
 			}),
 			z.object({
@@ -48726,6 +48833,10 @@ export const getDrainsStatus200Schema = z.object({
 								}),
 							])
 							.optional(),
+						/**
+						 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 						type: z.enum(["http"]),
 					}),
 					z.object({
@@ -48770,6 +48881,10 @@ export const getDrainsStatus200Schema = z.object({
 								}),
 							])
 							.optional(),
+						/**
+						 * See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 						type: z.enum(["otlphttp"]),
 					}),
 					z.object({
@@ -48988,6 +49103,10 @@ export const getDrainsStatus200Schema = z.object({
 								}),
 							])
 							.optional(),
+						/**
+						 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 						type: z.enum(["http"]),
 					}),
 					z.object({
@@ -49032,6 +49151,10 @@ export const getDrainsStatus200Schema = z.object({
 								}),
 							])
 							.optional(),
+						/**
+						 * See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 						type: z.enum(["otlphttp"]),
 					}),
 					z.object({
@@ -49365,6 +49488,10 @@ export const getDrainStatus200Schema = z.object({
 					}),
 				])
 				.optional(),
+			/**
+			 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+			 */
+			staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 			type: z.enum(["http"]),
 		}),
 		z.object({
@@ -49409,6 +49536,10 @@ export const getDrainStatus200Schema = z.object({
 					}),
 				])
 				.optional(),
+			/**
+			 * See {@link DrainDeliveryHttp.staticIp}.
+			 */
+			staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 			type: z.enum(["otlphttp"]),
 		}),
 		z.object({
@@ -49667,6 +49798,10 @@ export const updateDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["http"]),
 			}),
 			z.object({
@@ -49711,6 +49846,10 @@ export const updateDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * See {@link DrainDeliveryHttp.staticIp}.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["otlphttp"]),
 			}),
 			z.object({
@@ -49927,6 +50066,10 @@ export const updateDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["http"]),
 			}),
 			z.object({
@@ -49971,6 +50114,10 @@ export const updateDrainStatus200Schema = z.union([
 						}),
 					])
 					.optional(),
+				/**
+				 * See {@link DrainDeliveryHttp.staticIp}.
+				 */
+				staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
 				type: z.enum(["otlphttp"]),
 			}),
 			z.object({
@@ -60320,17 +60467,20 @@ export const submitInvoiceBodySchema = z.strictObject({
 			name: z.string(),
 			details: z.string().optional(),
 			/**
-			 * Currency amount as a decimal string.
+			 * Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`).
 			 */
 			price: z.string().regex(/^[0-9]+(\.[0-9]+)?$/),
 			quantity: z.number(),
 			units: z.string(),
 			/**
-			 * Currency amount as a decimal string.
+			 * Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field.
 			 */
 			total: z.string().regex(/^[0-9]+(\.[0-9]+)?$/),
 		}),
 	),
+	/**
+	 * Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.
+	 */
 	discounts: z
 		.array(
 			z.strictObject({
@@ -60353,7 +60503,7 @@ export const submitInvoiceBodySchema = z.strictObject({
 				name: z.string(),
 				details: z.string().optional(),
 				/**
-				 * Currency amount as a decimal string.
+				 * Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended.
 				 */
 				amount: z.string().regex(/^[0-9]+(\.[0-9]+)?$/),
 			}),
@@ -60364,11 +60514,17 @@ export const submitInvoiceBodySchema = z.strictObject({
 	 */
 	final: z.boolean().optional(),
 	/**
-	 * Test mode
+	 * Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.
 	 */
 	test: z
 		.strictObject({
+			/**
+			 * When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record.
+			 */
 			validate: z.boolean().optional(),
+			/**
+			 * Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+			 */
 			result: z.enum(["notpaid", "overdue", "paid"]).optional(),
 		})
 		.optional(),
@@ -60422,7 +60578,7 @@ export const getInvoiceStatus200Schema = z.object({
 		.array(
 			z.object({
 				/**
-				 * Discount amount. A dollar-based decimal string.
+				 * Discount amount as submitted by the partner (unrounded). A dollar-based decimal string.
 				 */
 				amount: z.string(),
 				/**
@@ -60490,7 +60646,7 @@ export const getInvoiceStatus200Schema = z.object({
 			 */
 			name: z.string(),
 			/**
-			 * Item price. A dollar-based decimal string.
+			 * Item price as submitted by the partner (unrounded). A dollar-based decimal string.
 			 */
 			price: z.string(),
 			/**
@@ -60506,7 +60662,7 @@ export const getInvoiceStatus200Schema = z.object({
 			 */
 			start: z.string().optional(),
 			/**
-			 * Item total. A dollar-based decimal string.
+			 * Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string.
 			 */
 			total: z.string(),
 			/**
@@ -60577,7 +60733,7 @@ export const getInvoiceStatus200Schema = z.object({
 	 */
 	test: z.union([z.literal(false), z.literal(true)]).optional(),
 	/**
-	 * Invoice total amount. A dollar-based decimal string.
+	 * Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.
 	 */
 	total: z.string(),
 	/**
@@ -73465,6 +73621,12 @@ export const getProjectsQueryLimitSchema = z.string().optional();
 export const getProjectsQuerySearchSchema = z.string().max(100).optional();
 
 /**
+ * Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.
+ * @example 'prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB,prj_9MhD2FaSaLwCGbSVJvdSjPGcIOsV'
+ */
+export const getProjectsQueryIdsSchema = z.string().optional();
+
+/**
  * Filter results by repo. Also used for project count
  */
 export const getProjectsQueryRepoSchema = z.string().optional();
@@ -80375,6 +80537,7 @@ export const getProjectsQuerySchema = z.object({
 	gitForkProtection: getProjectsQueryGitForkProtectionSchema,
 	limit: getProjectsQueryLimitSchema,
 	search: getProjectsQuerySearchSchema,
+	ids: getProjectsQueryIdsSchema,
 	repo: getProjectsQueryRepoSchema,
 	repoId: getProjectsQueryRepoIdSchema,
 	repoUrl: getProjectsQueryRepoUrlSchema,
@@ -84077,7 +84240,7 @@ export const createProjectBodySchema = z
 		 */
 		previewDeploymentsDisabled: z.boolean().nullish(),
 		/**
-		 * Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+		 * Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
 		 */
 		previewDeploymentSuffix: z.string().max(253).nullish(),
 		/**
@@ -91832,7 +91995,7 @@ export const updateProjectBodySchema = z.strictObject({
 	 */
 	previewDeploymentsDisabled: z.boolean().nullish(),
 	/**
-	 * Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+	 * Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
 	 */
 	previewDeploymentSuffix: z.string().max(253).nullish(),
 	/**
@@ -110772,7 +110935,7 @@ export const createSandboxesV2BodySchema = z
 			)
 			.optional(),
 		/**
-		 * The target project slug or ID in which the sandbox will be assigned to.
+		 * The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 		 * @example 'prj_abc123'
 		 */
 		projectId: z.string().optional(),
@@ -115030,7 +115193,7 @@ export const createSandboxesV3BodySchema = z
 			)
 			.optional(),
 		/**
-		 * The target project slug or ID in which the sandbox will be assigned to.
+		 * The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 		 * @example 'prj_abc123'
 		 */
 		projectId: z.string().optional(),
@@ -116412,7 +116575,7 @@ export const createSandboxesV4BodySchema = z
 			)
 			.optional(),
 		/**
-		 * The target project slug or ID in which the sandbox will be assigned to.
+		 * The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 		 * @example 'prj_abc123'
 		 */
 		projectId: z.string().optional(),
@@ -131743,6 +131906,18 @@ export const getStorageStoresByIdQuerySkipMetadataSchema = z.boolean().optional(
 
 export const getStorageStoresByIdQueryIncludeGuidesSchema = z.boolean().optional();
 
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getStorageStoresByIdQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getStorageStoresByIdQuerySlugSchema = z.string().optional();
+
 export const getStorageStoresByIdStatus200Schema = z.object({
 	store: z.object({
 		projectFilter: z
@@ -131902,7 +132077,21 @@ export const getStorageStoresByIdPathSchema = z.object({
 export const getStorageStoresByIdQuerySchema = z.object({
 	"skip-metadata": getStorageStoresByIdQuerySkipMetadataSchema,
 	"include-guides": getStorageStoresByIdQueryIncludeGuidesSchema,
+	teamId: getStorageStoresByIdQueryTeamIdSchema,
+	slug: getStorageStoresByIdQuerySlugSchema,
 });
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const createStorageStoresBlobQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const createStorageStoresBlobQuerySlugSchema = z.string().optional();
 
 export const createStorageStoresBlobStatus200Schema = z.object({
 	store: z
@@ -132139,7 +132328,24 @@ export const createStorageStoresBlobBodySchema = z
 	})
 	.optional();
 
+export const createStorageStoresBlobQuerySchema = z.object({
+	teamId: createStorageStoresBlobQueryTeamIdSchema,
+	slug: createStorageStoresBlobQuerySlugSchema,
+});
+
 export const deleteStorageStoresBlobByIdPathIdSchema = z.string();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const deleteStorageStoresBlobByIdQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const deleteStorageStoresBlobByIdQuerySlugSchema = z.string().optional();
 
 export const deleteStorageStoresBlobByIdStatus200Schema = z.object({
 	id: z.string(),
@@ -132170,6 +132376,11 @@ export const deleteStorageStoresBlobByIdErrorSchema = z.union([
 
 export const deleteStorageStoresBlobByIdPathSchema = z.object({
 	id: deleteStorageStoresBlobByIdPathIdSchema,
+});
+
+export const deleteStorageStoresBlobByIdQuerySchema = z.object({
+	teamId: deleteStorageStoresBlobByIdQueryTeamIdSchema,
+	slug: deleteStorageStoresBlobByIdQuerySlugSchema,
 });
 
 /**
@@ -134815,7 +135026,7 @@ export const patchTeamBodySchema = z.strictObject({
 	 */
 	name: z.string().max(256).optional(),
 	/**
-	 * Suffix that will be used for all preview deployments.
+	 * Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments.
 	 * @example 'example.dev'
 	 */
 	previewDeploymentSuffix: z.hostname().nullish(),
@@ -138371,18 +138582,34 @@ export const listVercelCiInvocationsStatus200Schema = z.object({
 					 */
 					mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
 					requestedAt: z.number(),
-					requestedBy: z.object({
-						userId: z.string(),
-					}),
+					/**
+					 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy: z.union([
+						z.object({
+							userId: z.string(),
+						}),
+						z.object({
+							staff: z.literal(true),
+						}),
+					]),
 					/**
 					 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop: z
 						.object({
 							raisedAt: z.number(),
-							raisedBy: z.object({
-								userId: z.string(),
-							}),
+							/**
+							 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+							 */
+							raisedBy: z.union([
+								z.object({
+									userId: z.string(),
+								}),
+								z.object({
+									staff: z.literal(true),
+								}),
+							]),
 						})
 						.optional(),
 				})
@@ -139050,18 +139277,34 @@ export const listVercelCiInvocationAttemptsStatus200Schema = z.object({
 					 */
 					mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
 					requestedAt: z.number(),
-					requestedBy: z.object({
-						userId: z.string(),
-					}),
+					/**
+					 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy: z.union([
+						z.object({
+							userId: z.string(),
+						}),
+						z.object({
+							staff: z.literal(true),
+						}),
+					]),
 					/**
 					 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop: z
 						.object({
 							raisedAt: z.number(),
-							raisedBy: z.object({
-								userId: z.string(),
-							}),
+							/**
+							 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+							 */
+							raisedBy: z.union([
+								z.object({
+									userId: z.string(),
+								}),
+								z.object({
+									staff: z.literal(true),
+								}),
+							]),
 						})
 						.optional(),
 				})
@@ -139298,18 +139541,34 @@ export const getVercelCiInvocationTreeStatus200Schema = z.object({
 				 */
 				mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
 				requestedAt: z.number(),
-				requestedBy: z.object({
-					userId: z.string(),
-				}),
+				/**
+				 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				 */
+				requestedBy: z.union([
+					z.object({
+						userId: z.string(),
+					}),
+					z.object({
+						staff: z.literal(true),
+					}),
+				]),
 				/**
 				 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				 */
 				raisedToStop: z
 					.object({
 						raisedAt: z.number(),
-						raisedBy: z.object({
-							userId: z.string(),
-						}),
+						/**
+						 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						 */
+						raisedBy: z.union([
+							z.object({
+								userId: z.string(),
+							}),
+							z.object({
+								staff: z.literal(true),
+							}),
+						]),
 					})
 					.optional(),
 			})
@@ -139649,18 +139908,34 @@ export const getVercelCiInvocationStatus200Schema = z.object({
 				 */
 				mode: z.union([z.enum(["cancel"]), z.enum(["stop"])]),
 				requestedAt: z.number(),
-				requestedBy: z.object({
-					userId: z.string(),
-				}),
+				/**
+				 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				 */
+				requestedBy: z.union([
+					z.object({
+						userId: z.string(),
+					}),
+					z.object({
+						staff: z.literal(true),
+					}),
+				]),
 				/**
 				 * Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				 */
 				raisedToStop: z
 					.object({
 						raisedAt: z.number(),
-						raisedBy: z.object({
-							userId: z.string(),
-						}),
+						/**
+						 * The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						 */
+						raisedBy: z.union([
+							z.object({
+								userId: z.string(),
+							}),
+							z.object({
+								staff: z.literal(true),
+							}),
+						]),
 					})
 					.optional(),
 			})
