@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4023 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1463,7 +1463,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4023 operatio
 | `client.api.aiGatewayProviderConfigs.aigConfigCreateProviders` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs` | Store a provider key |
 | `client.api.aiGatewayProviderConfigs.aigConfigDeleteProviders` | `DELETE /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Delete a provider key |
 | `client.api.aiGatewayProviderConfigs.aigConfigFetchProviders` | `GET /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Get a provider key |
-| `client.api.aiGatewayProviderConfigs.aigConfigUpdateProviders` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Rotate a provider key |
+| `client.api.aiGatewayProviderConfigs.aigConfigUpdateProviders` | `PUT /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}` | Update a provider config |
 | `client.api.aiGatewayProviderConfigs.aigConfigTestProviders` | `POST /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}/test` | Check stored provider credentials |
 
 ## aiGatewayDynamicRoutes
@@ -2506,6 +2506,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4023 operatio
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.dashboardAssets.getDashboardAssetList` | `GET /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/list` | List assets in request (Customer) |
+| `client.api.dashboardAssets.postDashboardAssetMultipartCreate` | `POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart` | Start a chunked asset upload (Customer) |
+| `client.api.dashboardAssets.postDashboardAssetMultipartAbort` | `POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/abort` | Abort a chunked asset upload (Customer) |
+| `client.api.dashboardAssets.postDashboardAssetMultipartComplete` | `POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/complete` | Complete a chunked asset upload (Customer) |
+| `client.api.dashboardAssets.putDashboardAssetMultipartPart` | `PUT /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/parts/{partNumber}` | Upload one part of a chunked asset upload (Customer) |
 | `client.api.dashboardAssets.postDashboardAssetUpload` | `POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/upload` | Upload asset to request (Customer) |
 | `client.api.dashboardAssets.getDashboardAssetDownload` | `GET /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/{assetId}/download` | Download asset (Customer) |
 
