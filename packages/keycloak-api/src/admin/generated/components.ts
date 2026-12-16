@@ -1096,6 +1096,7 @@ import type {
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersBody,
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBody,
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath,
+	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuery,
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserResponse,
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserStatus400,
 	POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserStatus403,
@@ -15861,16 +15862,19 @@ export async function gETAdminRealmsRealmOrganizationsOrgIdMembersCount(
 
 /**
  * @summary Invites an existing user to the organization, using the specified user id
+ * @description The client_id query parameter is optional. If no client_id is provided, the account client is used. After accepting the invitation the user is redirected to the selected client's home URL; for the account client the organization redirect URL is used instead when configured.
  * @link /admin/realms/{realm}/organizations/{orgId}/members/invite-existing-user
  */
 export async function pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUser(
 	{
 		pathParams,
 		body,
+		queryParams,
 		config,
 	}: {
 		pathParams: POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath;
 		body?: POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBody;
+		queryParams?: Partial<POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -15905,11 +15909,12 @@ export async function pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistin
 		>,
 		URLSearchParams,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuery>,
 		POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath
 	>({
 		method: "POST",
 		url: `/admin/realms/${encodeURIComponent(String(pathParams.realm))}/organizations/${encodeURIComponent(String(pathParams.orgId))}/members/invite-existing-user`,
+		queryParams,
 		body: form,
 		...requestConfig,
 		headers: { "Content-Type": "application/x-www-form-urlencoded", ...requestConfig.headers },
