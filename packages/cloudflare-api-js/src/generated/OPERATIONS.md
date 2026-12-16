@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1914,36 +1914,74 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.brapi.brapiPostAccessibilityTree` | `POST /accounts/{accountId}/browser-rendering/accessibilityTree` | Get accessibility tree page |
-| `client.api.brapi.brapiPostContent` | `POST /accounts/{accountId}/browser-rendering/content` | Get HTML content. |
-| `client.api.brapi.brapiPostCrawl` | `POST /accounts/{accountId}/browser-rendering/crawl` | Crawl websites. |
-| `client.api.brapi.brapiDeleteCancelCrawl` | `DELETE /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Cancel a crawl job. |
-| `client.api.brapi.brapiGetCrawlResult` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Get crawl result. |
-| `client.api.brapi.brapiGetCrawlRecordAsset` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}` | Get crawl record asset. |
-| `client.api.brapi.brapiPostDevtoolsAcquire` | `POST /accounts/{accountId}/browser-rendering/devtools/browser` | Get a browser session ID. |
-| `client.api.brapi.brapiDeleteDevtoolsBrowserDelete` | `DELETE /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}` | Close browser session. |
-| `client.api.brapi.brapiGetDevtoolsJson` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json` | List targets. |
-| `client.api.brapi.brapiGetDevtoolsJsonActivate` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/activate/{targetId}` | Activate a browser target. |
-| `client.api.brapi.brapiGetDevtoolsJsonClose` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/close/{targetId}` | Close a browser target. |
-| `client.api.brapi.brapiGetDevtoolsJsonList` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/list` | List targets. |
-| `client.api.brapi.brapiGetDevtoolsJsonTarget` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/list/{targetId}` | Get a target by ID. |
-| `client.api.brapi.brapiPutDevtoolsJsonNew` | `PUT /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/new` | Open a new browser tab. |
-| `client.api.brapi.brapiGetDevtoolsJsonProtocol` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/protocol` | Get Chrome DevTools Protocol schema. |
-| `client.api.brapi.brapiGetDevtoolsJsonVersion` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/version` | Get browser version metadata. |
-| `client.api.brapi.brapiPostDevtoolsLiveView` | `POST /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/live_view` | Mint live view URLs for a browser session |
-| `client.api.brapi.brapiGetDevtoolsSessionList` | `GET /accounts/{accountId}/browser-rendering/devtools/session` | List sessions. |
-| `client.api.brapi.brapiGetDevtoolsSessionDetails` | `GET /accounts/{accountId}/browser-rendering/devtools/session/{sessionId}` | Get session details. |
-| `client.api.brapi.brapiPostJson` | `POST /accounts/{accountId}/browser-rendering/json` | Get json. |
-| `client.api.brapi.brapiPostLinks` | `POST /accounts/{accountId}/browser-rendering/links` | Get Links. |
-| `client.api.brapi.brapiPostMarkdown` | `POST /accounts/{accountId}/browser-rendering/markdown` | Get markdown. |
-| `client.api.brapi.brapiPostPdf` | `POST /accounts/{accountId}/browser-rendering/pdf` | Get PDF. |
-| `client.api.brapi.brapiGetRecording` | `GET /accounts/{accountId}/browser-rendering/recording/{sessionId}` | Get recording data. |
-| `client.api.brapi.brapiGetRecordingNetwork` | `GET /accounts/{accountId}/browser-rendering/recording/{sessionId}/network` | Get network recording data. |
-| `client.api.brapi.brapiPostScrape` | `POST /accounts/{accountId}/browser-rendering/scrape` | Scrape elements. |
-| `client.api.brapi.brapiPostScreenshot` | `POST /accounts/{accountId}/browser-rendering/screenshot` | Get screenshot. |
-| `client.api.brapi.brapiPostScript` | `POST /accounts/{accountId}/browser-rendering/script` | Dynamic Script - execute code and return browser session details. |
-| `client.api.brapi.brapiPostScriptSessionExecute` | `POST /accounts/{accountId}/browser-rendering/script/{sessionId}` | Dynamic Script - execute code in an existing browser session. |
-| `client.api.brapi.brapiPostSnapshot` | `POST /accounts/{accountId}/browser-rendering/snapshot` | Capture multiple page formats. |
+| `client.api.brapi.brapiPostAccessibilityTreeBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/accessibilityTree` | Get accessibility tree page |
+| `client.api.brapi.brapiPostBatchBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/batch` | Run a batch job over a list of URLs. |
+| `client.api.brapi.brapiDeleteCancelBatchBrowserRenderingDeprecated` | `DELETE /accounts/{accountId}/browser-rendering/batch/{jobId}` | Cancel a batch job. |
+| `client.api.brapi.brapiGetBatchResultBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/batch/{jobId}` | Get batch job result. |
+| `client.api.brapi.brapiGetBatchRecordAssetBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/batch/{jobId}/records/{recordId}/{format}` | Get batch record asset. |
+| `client.api.brapi.brapiPostContentBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/content` | Get HTML content. |
+| `client.api.brapi.brapiPostCrawlBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/crawl` | Crawl websites. |
+| `client.api.brapi.brapiDeleteCancelCrawlBrowserRenderingDeprecated` | `DELETE /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Cancel a crawl job. |
+| `client.api.brapi.brapiGetCrawlResultBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}` | Get crawl result. |
+| `client.api.brapi.brapiGetCrawlRecordAssetBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/crawl/{jobId}/records/{recordId}/{format}` | Get crawl record asset. |
+| `client.api.brapi.brapiPostDevtoolsAcquireBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/devtools/browser` | Get a browser session ID. |
+| `client.api.brapi.brapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecated` | `DELETE /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}` | Close browser session. |
+| `client.api.brapi.brapiGetDevtoolsJsonBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json` | List targets. |
+| `client.api.brapi.brapiGetDevtoolsJsonActivateBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/activate/{targetId}` | Activate a browser target. |
+| `client.api.brapi.brapiGetDevtoolsJsonCloseBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/close/{targetId}` | Close a browser target. |
+| `client.api.brapi.brapiGetDevtoolsJsonListBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/list` | List targets. |
+| `client.api.brapi.brapiGetDevtoolsJsonTargetBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/list/{targetId}` | Get a target by ID. |
+| `client.api.brapi.brapiPutDevtoolsJsonNewBrowserRenderingDeprecated` | `PUT /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/new` | Open a new browser tab. |
+| `client.api.brapi.brapiGetDevtoolsJsonProtocolBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/protocol` | Get Chrome DevTools Protocol schema. |
+| `client.api.brapi.brapiGetDevtoolsJsonVersionBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/json/version` | Get browser version metadata. |
+| `client.api.brapi.brapiPostDevtoolsLiveViewBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/devtools/browser/{sessionId}/live_view` | Mint live view URLs for a browser session |
+| `client.api.brapi.brapiGetDevtoolsSessionListBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/session` | List sessions. |
+| `client.api.brapi.brapiGetDevtoolsSessionDetailsBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/devtools/session/{sessionId}` | Get session details. |
+| `client.api.brapi.brapiPostJsonBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/json` | Get json. |
+| `client.api.brapi.brapiPostLinksBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/links` | Get Links. |
+| `client.api.brapi.brapiPostMarkdownBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/markdown` | Get markdown. |
+| `client.api.brapi.brapiPostPdfBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/pdf` | Get PDF. |
+| `client.api.brapi.brapiGetRecordingBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/recording/{sessionId}` | Get recording data. |
+| `client.api.brapi.brapiGetRecordingNetworkBrowserRenderingDeprecated` | `GET /accounts/{accountId}/browser-rendering/recording/{sessionId}/network` | Get network recording data. |
+| `client.api.brapi.brapiPostScrapeBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/scrape` | Scrape elements. |
+| `client.api.brapi.brapiPostScreenshotBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/screenshot` | Get screenshot. |
+| `client.api.brapi.brapiPostScriptBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/script` | Dynamic Script - execute code and return browser session details. |
+| `client.api.brapi.brapiPostScriptSessionExecuteBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/script/{sessionId}` | Dynamic Script - execute code in an existing browser session. |
+| `client.api.brapi.brapiPostSnapshotBrowserRenderingDeprecated` | `POST /accounts/{accountId}/browser-rendering/snapshot` | Capture multiple page formats. |
+| `client.api.brapi.brapiPostAccessibilityTree` | `POST /accounts/{accountId}/browser-run/accessibilityTree` | Get accessibility tree page |
+| `client.api.brapi.brapiPostBatch` | `POST /accounts/{accountId}/browser-run/batch` | Run a batch job over a list of URLs. |
+| `client.api.brapi.brapiDeleteCancelBatch` | `DELETE /accounts/{accountId}/browser-run/batch/{jobId}` | Cancel a batch job. |
+| `client.api.brapi.brapiGetBatchResult` | `GET /accounts/{accountId}/browser-run/batch/{jobId}` | Get batch job result. |
+| `client.api.brapi.brapiGetBatchRecordAsset` | `GET /accounts/{accountId}/browser-run/batch/{jobId}/records/{recordId}/{format}` | Get batch record asset. |
+| `client.api.brapi.brapiPostContent` | `POST /accounts/{accountId}/browser-run/content` | Get HTML content. |
+| `client.api.brapi.brapiPostCrawl` | `POST /accounts/{accountId}/browser-run/crawl` | Crawl websites. |
+| `client.api.brapi.brapiDeleteCancelCrawl` | `DELETE /accounts/{accountId}/browser-run/crawl/{jobId}` | Cancel a crawl job. |
+| `client.api.brapi.brapiGetCrawlResult` | `GET /accounts/{accountId}/browser-run/crawl/{jobId}` | Get crawl result. |
+| `client.api.brapi.brapiGetCrawlRecordAsset` | `GET /accounts/{accountId}/browser-run/crawl/{jobId}/records/{recordId}/{format}` | Get crawl record asset. |
+| `client.api.brapi.brapiPostDevtoolsAcquire` | `POST /accounts/{accountId}/browser-run/devtools/browser` | Get a browser session ID. |
+| `client.api.brapi.brapiDeleteDevtoolsBrowserDelete` | `DELETE /accounts/{accountId}/browser-run/devtools/browser/{sessionId}` | Close browser session. |
+| `client.api.brapi.brapiGetDevtoolsJson` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json` | List targets. |
+| `client.api.brapi.brapiGetDevtoolsJsonActivate` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/activate/{targetId}` | Activate a browser target. |
+| `client.api.brapi.brapiGetDevtoolsJsonClose` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/close/{targetId}` | Close a browser target. |
+| `client.api.brapi.brapiGetDevtoolsJsonList` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/list` | List targets. |
+| `client.api.brapi.brapiGetDevtoolsJsonTarget` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/list/{targetId}` | Get a target by ID. |
+| `client.api.brapi.brapiPutDevtoolsJsonNew` | `PUT /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/new` | Open a new browser tab. |
+| `client.api.brapi.brapiGetDevtoolsJsonProtocol` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/protocol` | Get Chrome DevTools Protocol schema. |
+| `client.api.brapi.brapiGetDevtoolsJsonVersion` | `GET /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/json/version` | Get browser version metadata. |
+| `client.api.brapi.brapiPostDevtoolsLiveView` | `POST /accounts/{accountId}/browser-run/devtools/browser/{sessionId}/live_view` | Mint live view URLs for a browser session |
+| `client.api.brapi.brapiGetDevtoolsSessionList` | `GET /accounts/{accountId}/browser-run/devtools/session` | List sessions. |
+| `client.api.brapi.brapiGetDevtoolsSessionDetails` | `GET /accounts/{accountId}/browser-run/devtools/session/{sessionId}` | Get session details. |
+| `client.api.brapi.brapiPostJson` | `POST /accounts/{accountId}/browser-run/json` | Get json. |
+| `client.api.brapi.brapiPostLinks` | `POST /accounts/{accountId}/browser-run/links` | Get Links. |
+| `client.api.brapi.brapiPostMarkdown` | `POST /accounts/{accountId}/browser-run/markdown` | Get markdown. |
+| `client.api.brapi.brapiPostPdf` | `POST /accounts/{accountId}/browser-run/pdf` | Get PDF. |
+| `client.api.brapi.brapiGetRecording` | `GET /accounts/{accountId}/browser-run/recording/{sessionId}` | Get recording data. |
+| `client.api.brapi.brapiGetRecordingNetwork` | `GET /accounts/{accountId}/browser-run/recording/{sessionId}/network` | Get network recording data. |
+| `client.api.brapi.brapiPostScrape` | `POST /accounts/{accountId}/browser-run/scrape` | Scrape elements. |
+| `client.api.brapi.brapiPostScreenshot` | `POST /accounts/{accountId}/browser-run/screenshot` | Get screenshot. |
+| `client.api.brapi.brapiPostScript` | `POST /accounts/{accountId}/browser-run/script` | Dynamic Script - execute code and return browser session details. |
+| `client.api.brapi.brapiPostScriptSessionExecute` | `POST /accounts/{accountId}/browser-run/script/{sessionId}` | Dynamic Script - execute code in an existing browser session. |
+| `client.api.brapi.brapiPostSnapshot` | `POST /accounts/{accountId}/browser-run/snapshot` | Capture multiple page formats. |
 
 ## builds
 
@@ -4497,6 +4535,55 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 | `client.api.vulnerabilityDiscovery.getAccountVulnerabilityDiscoveryScan` | `GET /accounts/{accountId}/managed-defense/vulnerability-discovery/scans/{scanId}` | Get scan |
 | `client.api.vulnerabilityDiscovery.getAccountVulnerabilityDiscoveryConsolidatedReport` | `GET /accounts/{accountId}/managed-defense/vulnerability-discovery/scans/{scanId}/report` | Get reviewed vulnerability report |
 
+## streamOther
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.streamOther.streamVideosListVideosMediaAlias` | `GET /accounts/{accountId}/media` | List videos |
+| `client.api.streamOther.streamVideosInitiateVideoUploadsUsingTusMediaAlias` | `POST /accounts/{accountId}/media` | Initiate video uploads using TUS |
+| `client.api.streamOther.streamVideoClippingClipVideosGivenAStartAndEndTimeMediaAlias` | `POST /accounts/{accountId}/media/clip` | Clip videos given a start and end time |
+| `client.api.streamOther.streamVideosUploadVideosFromAUrlMediaAlias` | `POST /accounts/{accountId}/media/copy` | Upload videos from a URL |
+| `client.api.streamOther.streamVideosUploadVideosViaDirectUploadUrLsMediaAlias` | `POST /accounts/{accountId}/media/direct_upload` | Upload videos via direct upload URLs |
+| `client.api.streamOther.streamSigningKeysListSigningKeysMediaAlias` | `GET /accounts/{accountId}/media/keys` | List signing keys |
+| `client.api.streamOther.streamSigningKeysCreateSigningKeysMediaAlias` | `POST /accounts/{accountId}/media/keys` | Create signing keys |
+| `client.api.streamOther.streamSigningKeysDeleteSigningKeysMediaAlias` | `DELETE /accounts/{accountId}/media/keys/{identifier}` | Delete signing keys |
+| `client.api.streamOther.streamLiveInputsListLiveInputsMediaAlias` | `GET /accounts/{accountId}/media/live_inputs` | List live inputs |
+| `client.api.streamOther.streamLiveInputsCreateALiveInputMediaAlias` | `POST /accounts/{accountId}/media/live_inputs` | Create a live input |
+| `client.api.streamOther.streamLiveInputsDeleteALiveInputMediaAlias` | `DELETE /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}` | Delete a live input |
+| `client.api.streamOther.streamLiveInputsRetrieveALiveInputMediaAlias` | `GET /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}` | Retrieve a live input |
+| `client.api.streamOther.streamLiveInputsUpdateALiveInputMediaAlias` | `PUT /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}` | Update a live input |
+| `client.api.streamOther.streamLiveInputsDisableALiveInputMediaAlias` | `POST /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/disable` | Disable a live input |
+| `client.api.streamOther.streamLiveInputsEnableALiveInputMediaAlias` | `POST /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/enable` | Enable a live input |
+| `client.api.streamOther.streamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAlias` | `GET /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/outputs` | List all outputs associated with a specified live input |
+| `client.api.streamOther.streamLiveInputsCreateANewOutputConnectedToALiveInputMediaAlias` | `POST /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/outputs` | Create a new output, connected to a live input |
+| `client.api.streamOther.streamLiveInputsDeleteAnOutputMediaAlias` | `DELETE /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/outputs/{outputIdentifier}` | Delete an output |
+| `client.api.streamOther.streamLiveInputsUpdateAnOutputMediaAlias` | `PUT /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/outputs/{outputIdentifier}` | Update an output |
+| `client.api.streamOther.streamLiveInputsRotateKeysForALiveInputMediaAlias` | `POST /accounts/{accountId}/media/live_inputs/{liveInputIdentifier}/rotate_keys` | Rotate keys for a live input |
+| `client.api.streamOther.streamVideosStorageUsageMediaAlias` | `GET /accounts/{accountId}/media/storage-usage` | Storage use |
+| `client.api.streamOther.streamWatermarkProfileListWatermarkProfilesMediaAlias` | `GET /accounts/{accountId}/media/watermarks` | List watermark profiles |
+| `client.api.streamOther.streamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAlias` | `POST /accounts/{accountId}/media/watermarks` | Create watermark profiles via basic upload |
+| `client.api.streamOther.streamWatermarkProfileDeleteWatermarkProfilesMediaAlias` | `DELETE /accounts/{accountId}/media/watermarks/{identifier}` | Delete watermark profiles |
+| `client.api.streamOther.streamWatermarkProfileWatermarkProfileDetailsMediaAlias` | `GET /accounts/{accountId}/media/watermarks/{identifier}` | Watermark profile details |
+| `client.api.streamOther.streamWebhookDeleteWebhooksMediaAlias` | `DELETE /accounts/{accountId}/media/webhook` | Delete webhooks |
+| `client.api.streamOther.streamWebhookViewWebhooksMediaAlias` | `GET /accounts/{accountId}/media/webhook` | View webhook |
+| `client.api.streamOther.streamWebhookCreateWebhooksMediaAlias` | `PUT /accounts/{accountId}/media/webhook` | Create VOD webhooks |
+| `client.api.streamOther.streamVideosDeleteVideoMediaAlias` | `DELETE /accounts/{accountId}/media/{identifier}` | Delete video |
+| `client.api.streamOther.streamVideosRetrieveVideoDetailsMediaAlias` | `GET /accounts/{accountId}/media/{identifier}` | Retrieve video details |
+| `client.api.streamOther.streamVideosUpdateVideoDetailsMediaAlias` | `POST /accounts/{accountId}/media/{identifier}` | Edit video details |
+| `client.api.streamOther.listAudioTracksMediaAlias` | `GET /accounts/{accountId}/media/{identifier}/audio` | List additional audio tracks on a video |
+| `client.api.streamOther.addAudioTrackMediaAlias` | `POST /accounts/{accountId}/media/{identifier}/audio/copy` | Add audio tracks to a video |
+| `client.api.streamOther.deleteAudioTracksMediaAlias` | `DELETE /accounts/{accountId}/media/{identifier}/audio/{audioIdentifier}` | Delete additional audio tracks on a video |
+| `client.api.streamOther.editAudioTracksMediaAlias` | `PATCH /accounts/{accountId}/media/{identifier}/audio/{audioIdentifier}` | Edit additional audio tracks on a video |
+| `client.api.streamOther.streamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAlias` | `GET /accounts/{accountId}/media/{identifier}/captions` | List captions or subtitles |
+| `client.api.streamOther.streamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAlias` | `DELETE /accounts/{accountId}/media/{identifier}/captions/{language}` | Delete captions or subtitles |
+| `client.api.streamOther.streamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAlias` | `GET /accounts/{accountId}/media/{identifier}/captions/{language}` | List captions or subtitles for a provided language |
+| `client.api.streamOther.streamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAlias` | `PUT /accounts/{accountId}/media/{identifier}/captions/{language}` | Upload captions or subtitles |
+| `client.api.streamOther.streamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAlias` | `POST /accounts/{accountId}/media/{identifier}/captions/{language}/generate` | Generate captions or subtitles for a provided language via AI |
+| `client.api.streamOther.streamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAlias` | `GET /accounts/{accountId}/media/{identifier}/captions/{language}/vtt` | Return WebVTT captions for a provided language |
+| `client.api.streamOther.streamDownloadsDeleteTypeSpecificDownloadsMediaAlias` | `DELETE /accounts/{accountId}/media/{identifier}/downloads/{downloadType}` | Delete download |
+| `client.api.streamOther.streamDownloadsCreateTypeSpecificDownloadsMediaAlias` | `POST /accounts/{accountId}/media/{identifier}/downloads/{downloadType}` | Create download |
+| `client.api.streamOther.streamVideosCreateSignedUrlTokensForVideosMediaAlias` | `POST /accounts/{accountId}/media/{identifier}/token` | Create signed URL tokens for videos |
+
 ## accountMembers
 
 | Call | Request | Summary |
@@ -4696,10 +4783,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 | `client.api.ppuConfiguration.payPerCrawlPatchPPUBuyerConfiguration` | `PATCH /accounts/{accountId}/pay-per-use/buyer/configuration` | Update pay-per-use operator configuration |
 | `client.api.ppuConfiguration.payPerCrawlPutPPUBuyerConfiguration` | `PUT /accounts/{accountId}/pay-per-use/buyer/configuration` | Set pay-per-use operator configuration |
 | `client.api.ppuConfiguration.payPerCrawlGetPPUPublisherConfiguration` | `GET /accounts/{accountId}/pay-per-use/publisher/configuration` | Get pay-per-use publisher configuration |
-| `client.api.ppuConfiguration.payPerCrawlSetPPUZonesCanBeEnabled` | `PATCH /accounts/{accountId}/pay-per-use/zones_can_be_enabled` | Set pay-per-use zone eligibility |
-| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneCanBeEnabled` | `GET /zones/{zoneId}/pay-per-use/can_be_enabled` | Get pay-per-use zone eligibility |
-| `client.api.ppuConfiguration.payPerCrawlGetPPUZoneConfiguration` | `GET /zones/{zoneId}/pay-per-use/configuration` | Get pay-per-use zone configuration |
-| `client.api.ppuConfiguration.payPerCrawlPatchPPUZoneConfiguration` | `PATCH /zones/{zoneId}/pay-per-use/configuration` | Update pay-per-use zone configuration |
 
 ## ppuUsageStats
 
@@ -4707,9 +4790,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 | --- | --- | --- |
 | `client.api.ppuUsageStats.payPerCrawlGetPPUBuyerUsageStats` | `GET /accounts/{accountId}/pay-per-use/buyer/usage-stats` | Get pay-per-use usage statistics for a buyer |
 | `client.api.ppuUsageStats.payPerCrawlGetPPUPublisherUsageStats` | `GET /accounts/{accountId}/pay-per-use/publisher/usage-stats` | Get pay-per-use usage statistics for a publisher |
-| `client.api.ppuUsageStats.payPerCrawlGetPPUUsageStats` | `GET /accounts/{accountId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
-| `client.api.ppuUsageStats.payPerCrawlGetPPUZoneUsageStats` | `GET /zones/{zoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics for a zone |
-| `client.api.ppuUsageStats.generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStats` | `GET /{accountOrZone}/{accountOrZoneId}/pay-per-use/usage-stats` | Get pay-per-use usage statistics |
 
 ## ppuDeals
 
@@ -4721,35 +4801,24 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 | `client.api.ppuDeals.payPerCrawlPostPPUDealAction` | `POST /accounts/{accountId}/pay-per-use/deals/{dealId}` | Act on a pay-per-use deal |
 | `client.api.ppuDeals.payPerCrawlListPPUPublisherCatalog` | `GET /accounts/{accountId}/pay-per-use/publishers` | List the pay-per-use publisher catalog |
 
-## ppuEnabledDomains
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.ppuEnabledDomains.payPerUseListEnabledDomains` | `GET /accounts/{accountId}/pay-per-use/enabled-domains` | List enabled Pay Per Use domains |
-
 ## ppuEnabledPublishers
 
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.ppuEnabledPublishers.payPerUseListEnabledPublishers` | `GET /accounts/{accountId}/pay-per-use/enabled-publishers` | List enabled Pay Per Use publishers |
 
-## ppuPricing
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.ppuPricing.payPerCrawlListPPUProposals` | `GET /accounts/{accountId}/pay-per-use/proposals` | List pay-per-use price proposals |
-| `client.api.ppuPricing.payPerCrawlPostPPUProposalDecision` | `POST /accounts/{accountId}/pay-per-use/proposals` | Decide a pay-per-use price proposal |
-| `client.api.ppuPricing.payPerCrawlGetPPUPublisherSuggestedPricing` | `GET /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Get pay-per-use publisher suggested pricing |
-| `client.api.ppuPricing.payPerCrawlPutPPUPublisherSuggestedPricing` | `PUT /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Replace pay-per-use publisher suggested pricing |
-| `client.api.ppuPricing.payPerCrawlListPPUOperators` | `GET /zones/{zoneId}/pay-per-use/operators` | List pay-per-use operators |
-| `client.api.ppuPricing.payPerCrawlDeletePPUPublisherPrice` | `DELETE /zones/{zoneId}/pay-per-use/operators/{operatorId}/price` | Opt out of a pay-per-use operator price |
-| `client.api.ppuPricing.payPerCrawlPostPPUPublisherPriceAction` | `POST /zones/{zoneId}/pay-per-use/operators/{operatorId}/price` | Set a pay-per-use operator price |
-
 ## ppuBilling
 
 | Call | Request | Summary |
 | --- | --- | --- |
 | `client.api.ppuBilling.payPerCrawlGetPPUPublisherBalance` | `GET /accounts/{accountId}/pay-per-use/publisher/balance` | Get a pay-per-use publisher balance |
+
+## ppuPricing
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.ppuPricing.payPerCrawlGetPPUPublisherSuggestedPricing` | `GET /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Get pay-per-use publisher suggested pricing |
+| `client.api.ppuPricing.payPerCrawlPutPPUPublisherSuggestedPricing` | `PUT /accounts/{accountId}/pay-per-use/publisher/suggested-pricing` | Replace pay-per-use publisher suggested pricing |
 
 ## ppuUsageReports
 
@@ -6111,6 +6180,9 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4027 operatio
 | --- | --- | --- |
 | `client.api.apiShieldSettings.apiShieldSettingsRetrieveInformationAboutSpecificConfigurationProperties` | `GET /zones/{zoneId}/api_gateway/configuration` | Get session identifier settings |
 | `client.api.apiShieldSettings.apiShieldSettingsSetConfigurationProperties` | `PUT /zones/{zoneId}/api_gateway/configuration` | Update session identifier settings |
+| `client.api.apiShieldSettings.apiShieldSessionIdentifierDelete` | `DELETE /zones/{zoneId}/session_identifier` | Delete the session identifier |
+| `client.api.apiShieldSettings.apiShieldSessionIdentifierGet` | `GET /zones/{zoneId}/session_identifier` | Get the session identifier |
+| `client.api.apiShieldSettings.apiShieldSessionIdentifierUpdate` | `PUT /zones/{zoneId}/session_identifier` | Update the session identifier |
 
 ## apiShieldApiDiscovery
 
