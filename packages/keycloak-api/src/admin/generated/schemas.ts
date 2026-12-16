@@ -13015,6 +13015,13 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathOrgIdSchema =
 	z.string();
 
+/**
+ * Client id
+ */
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQueryClientIdSchema = z
+	.string()
+	.optional();
+
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserStatus204Schema =
 	z.void();
 
@@ -13045,6 +13052,10 @@ export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBody
 export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathSchema = z.object({
 	realm: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathRealmSchema,
 	orgId: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathOrgIdSchema,
+});
+
+export const pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuerySchema = z.object({
+	client_id: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQueryClientIdSchema,
 });
 
 /**

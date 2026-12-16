@@ -14763,6 +14763,13 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath 
 	orgId: string;
 };
 
+export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuery = {
+	/**
+	 * @description Client id
+	 */
+	client_id?: string | undefined;
+};
+
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserStatus204 = void;
 
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserStatus400 = unknown;
@@ -14780,7 +14787,7 @@ export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBody 
 export type POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserOptions = {
 	body?: POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBody | undefined;
 	path: POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPath;
-	query?: never | undefined;
+	query?: POSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuery | undefined;
 	headers?: never | undefined;
 };
 

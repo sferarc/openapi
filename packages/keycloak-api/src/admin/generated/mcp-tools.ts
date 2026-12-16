@@ -489,6 +489,7 @@ import {
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersBodySchema,
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBodySchema,
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathSchema,
+	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuerySchema,
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserBodySchema,
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserPathSchema,
 	pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteUserQuerySchema,
@@ -3941,6 +3942,7 @@ export const mcpTools = [
 		annotations: { readOnlyHint: false, destructiveHint: false },
 		params: {
 			pathParams: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserPathSchema,
+			queryParams: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserQuerySchema,
 			body: pOSTAdminRealmsRealmOrganizationsOrgIdMembersInviteExistingUserBodySchema,
 		},
 	},
