@@ -3509,6 +3509,13 @@ export type AccessAppId = AccessIdentifier | AccessUuid
  */
 export type AccessAppLauncherLogoUrl = string
 
+export const accessAssertionAlg = {
+  RS256: 'RS256',
+  'ML-DSA-44': 'ML-DSA-44',
+} as const;
+
+export type AccessAssertionAlgKey = (typeof accessAssertionAlg)[keyof typeof accessAssertionAlg]
+
 /**
  * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
  * @default false
@@ -3571,6 +3578,11 @@ export type AccessFeatureAppProps = {
    * @description The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
    */
   allowed_idps?: AccessAllowedIdps | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
@@ -3768,6 +3780,11 @@ export type AccessFeatureAppProps2 = {
    * @description The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
    */
   allowed_idps?: AccessAllowedIdps | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
@@ -5336,6 +5353,11 @@ export type AccessSelfHostedProps = {
    */
   app_launcher_visible?: AccessAppLauncherVisible | undefined;
   /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
+  /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
    */
@@ -5760,6 +5782,11 @@ export type AccessSaasProps = {
    */
   app_launcher_visible?: AccessAppLauncherVisible | undefined;
   /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
+  /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
    */
@@ -5847,6 +5874,11 @@ export type AccessBookmarkProps = {
    * @example true
    */
   app_launcher_visible?: AccessAppLauncherVisible | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description The URL or domain of the bookmark.
    * @example https://mybookmark.com
@@ -5974,6 +6006,11 @@ export type AccessAppRespEmbeddedTargetCriteriaInfra = {
 
 export type AccessInfraProps = {
   /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
+  /**
    * @description Configures multi-factor authentication (MFA) settings for infrastructure applications.
    */
   mfa_config?: AccessInfraMfaConfig | undefined;
@@ -6039,6 +6076,11 @@ export type AccessMcpProps = {
    * @description The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
    */
   allowed_idps?: AccessAllowedIdps | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
@@ -6126,6 +6168,11 @@ export type AccessMcpPortalProps = {
    * @description The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
    */
   allowed_idps?: AccessAllowedIdps | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
@@ -6390,6 +6437,11 @@ export type AccessSelfHostedProps2 = {
    * @example true
    */
   app_launcher_visible?: AccessAppLauncherVisible | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
@@ -6762,6 +6814,11 @@ export type AccessSaasProps2 = {
    */
   app_launcher_visible?: AccessAppLauncherVisible | undefined;
   /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
+  /**
    * @description When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
    * @default false
    */
@@ -6839,6 +6896,11 @@ export type AccessBookmarkProps2 = {
    * @default true
    */
   app_launcher_visible?: boolean | undefined;
+  /**
+   * @description The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+   * @example ML-DSA-44
+   */
+  assertion_alg?: AccessAssertionAlgKey | undefined;
   /**
    * @description The URL or domain of the bookmark.
    * @example https://mybookmark.com
@@ -7121,6 +7183,14 @@ export type AccessGenericOauthConfig = {
   client_secret?: string | undefined;
 }
 
+export type AccessOidcScopesSupport = {
+  /**
+   * @description OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+   * @example ["openid","email"]
+   */
+  scopes?: string[] | undefined;
+}
+
 export type AccessCustomClaimsSupport = {
   /**
    * @description Custom claims
@@ -7143,7 +7213,7 @@ export const accessAzureADConfigPromptEnum = {
 export type AccessAzureADConfigPromptEnumKey = (typeof accessAzureADConfigPromptEnum)[keyof typeof accessAzureADConfigPromptEnum]
 
 export type AccessAzureAD = AccessIdentityProvider & {
-  config?: AccessGenericOauthConfig & AccessCustomClaimsSupport & {
+  config?: AccessGenericOauthConfig & AccessOidcScopesSupport & AccessCustomClaimsSupport & {
     /**
      * @description Should Cloudflare try to load authentication contexts from your account
      */
@@ -7271,7 +7341,7 @@ export const accessAzureAD2ConfigPromptEnum = {
 export type AccessAzureAD2ConfigPromptEnumKey = (typeof accessAzureAD2ConfigPromptEnum)[keyof typeof accessAzureAD2ConfigPromptEnum]
 
 export type AccessAzureAD2 = AccessIdentityProvider2 & {
-  config?: AccessGenericOauthConfig2 & {
+  config?: AccessGenericOauthConfig2 & AccessOidcScopesSupport & {
     /**
      * @description Should Cloudflare try to load authentication contexts from your account
      */
@@ -7383,7 +7453,7 @@ export type AccessCa2 = {
 }
 
 export type AccessCentrify = AccessIdentityProvider & {
-  config?: AccessGenericOauthConfig & AccessCustomClaimsSupport & {
+  config?: AccessGenericOauthConfig & AccessOidcScopesSupport & AccessCustomClaimsSupport & {
     /**
      * @description Your centrify account url
      * @example https://abc123.my.centrify.com/
@@ -7398,7 +7468,7 @@ export type AccessCentrify = AccessIdentityProvider & {
 }
 
 export type AccessCentrify2 = AccessIdentityProvider2 & {
-  config?: AccessGenericOauthConfig2 & {
+  config?: AccessGenericOauthConfig2 & AccessOidcScopesSupport & {
     /**
      * @description Your centrify account url
      * @example https://abc123.my.centrify.com/
@@ -8785,7 +8855,7 @@ export type AccessOidc = AccessIdentityProvider & {
      */
     pkce_enabled?: boolean | undefined;
     /**
-     * @description OAuth scopes
+     * @description OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
      * @example ["openid","email","profile"]
      */
     scopes?: string[] | undefined;
@@ -8798,7 +8868,7 @@ export type AccessOidc = AccessIdentityProvider & {
 }
 
 export type AccessOkta = AccessIdentityProvider & {
-  config?: AccessGenericOauthConfig & AccessCustomClaimsSupport & {
+  config?: AccessGenericOauthConfig & AccessOidcScopesSupport & AccessCustomClaimsSupport & {
     /**
      * @description Your okta authorization server id
      * @example aus9o8wzkhckw9TLa0h7z
@@ -8813,7 +8883,7 @@ export type AccessOkta = AccessIdentityProvider & {
 }
 
 export type AccessOnelogin = AccessIdentityProvider & {
-  config?: AccessGenericOauthConfig & AccessCustomClaimsSupport & {
+  config?: AccessGenericOauthConfig & AccessOidcScopesSupport & AccessCustomClaimsSupport & {
     /**
      * @description Your OneLogin account url
      * @example https://mycompany.onelogin.com
@@ -8823,7 +8893,7 @@ export type AccessOnelogin = AccessIdentityProvider & {
 }
 
 export type AccessPingone = AccessIdentityProvider & {
-  config?: AccessGenericOauthConfig & AccessCustomClaimsSupport & {
+  config?: AccessGenericOauthConfig & AccessOidcScopesSupport & AccessCustomClaimsSupport & {
     /**
      * @description Your PingOne environment identifier
      * @example 342b5660-0c32-4936-a5a4-ce21fae57b0a
@@ -8963,7 +9033,7 @@ export type AccessOidc2 = AccessIdentityProvider2 & {
      */
     claims?: string[] | undefined;
     /**
-     * @description OAuth scopes
+     * @description OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
      * @example ["openid","email","profile"]
      */
     scopes?: string[] | undefined;
@@ -8976,7 +9046,7 @@ export type AccessOidc2 = AccessIdentityProvider2 & {
 }
 
 export type AccessOkta2 = AccessIdentityProvider2 & {
-  config?: AccessGenericOauthConfig2 & {
+  config?: AccessGenericOauthConfig2 & AccessOidcScopesSupport & {
     /**
      * @description Your okta account url
      * @example https://dev-abc123.oktapreview.com
@@ -8986,7 +9056,7 @@ export type AccessOkta2 = AccessIdentityProvider2 & {
 }
 
 export type AccessOnelogin2 = AccessIdentityProvider2 & {
-  config?: AccessGenericOauthConfig2 & {
+  config?: AccessGenericOauthConfig2 & AccessOidcScopesSupport & {
     /**
      * @description Your OneLogin account url
      * @example https://mycompany.onelogin.com
@@ -8996,7 +9066,7 @@ export type AccessOnelogin2 = AccessIdentityProvider2 & {
 }
 
 export type AccessPingone2 = AccessIdentityProvider2 & {
-  config?: AccessGenericOauthConfig2 & {
+  config?: AccessGenericOauthConfig2 & AccessOidcScopesSupport & {
     /**
      * @description Your PingOne environment identifier
      * @example 342b5660-0c32-4936-a5a4-ce21fae57b0a
@@ -13392,7 +13462,7 @@ export type AigBillingGetTopupEligibilityV2Result = {
    * @description When eligibility was evaluated, as an ISO 8601 timestamp.
    *
    * Format: `date-time`
-   * @example 2026-11-18T12:00:00Z
+   * @example 2026-11-18T12:00:00.000Z
    */
   evaluated_at: string;
   /**
@@ -29501,7 +29571,7 @@ export type CloudforceOneWhoisWhois = {
   billing_street?: string | undefined;
   /**
    * Format: `date-time`
-   * @example 2009-02-17T22:07:54Z
+   * @example 2009-02-17T22:07:54.000Z
    */
   created_date?: string | undefined;
   /**
@@ -29518,7 +29588,7 @@ export type CloudforceOneWhoisWhois = {
   domain: CloudforceOneWhoisDomainName;
   /**
    * Format: `date-time`
-   * @example 2033-02-17T22:07:54Z
+   * @example 2033-02-17T22:07:54.000Z
    */
   expiration_date?: string | undefined;
   /**
@@ -29598,7 +29668,7 @@ export type CloudforceOneWhoisWhois = {
   technical_street?: string | undefined;
   /**
    * Format: `date-time`
-   * @example 2024-01-09T16:45:28Z
+   * @example 2024-01-09T16:45:28.000Z
    */
   updated_date?: string | undefined;
   /**
@@ -33959,7 +34029,7 @@ export type D1InsightsRecommendation = {
    * @description When D1 generated the recommendation.
    *
    * Format: `date-time`
-   * @example 2026-11-20T10:32:00Z
+   * @example 2026-11-20T10:32:00.000Z
    */
   generated_at: string;
   /**
@@ -34013,14 +34083,14 @@ export type D1InsightsRecommendation = {
      * @description Start of the window (inclusive).
      *
      * Format: `date-time`
-     * @example 2026-11-19T10:00:00Z
+     * @example 2026-11-19T10:00:00.000Z
      */
     from: string;
     /**
      * @description End of the window (exclusive).
      *
      * Format: `date-time`
-     * @example 2026-11-20T10:00:00Z
+     * @example 2026-11-20T10:00:00.000Z
      */
     to: string;
   };
@@ -46969,7 +47039,7 @@ export type FeedbackFeedbackDiagnosis = {
   instructions: string;
   /**
    * @description Version of the prompt in `instructions`.
-   * @example 2026-11-24T00:00:00Z
+   * @example 2026-11-24
    */
   prompt_version: string;
   /**
@@ -50375,7 +50445,7 @@ export type IamAccount = {
    * @description Timestamp for the creation of the account
    *
    * Format: `date-time`
-   * @example 2014-03-01T12:21:02Z
+   * @example 2014-03-01T12:21:02.0000Z
    */
   readonly created_on?: string | undefined;
   /**
@@ -53214,7 +53284,7 @@ export type IamSsoConnector = {
    * @description Timestamp for the creation of the SSO connector
    *
    * Format: `date-time`
-   * @example 2025-01-01T12:21:02Z
+   * @example 2025-01-01T12:21:02.0000Z
    */
   created_on?: string | undefined;
   /**
@@ -53233,7 +53303,7 @@ export type IamSsoConnector = {
    * @description Timestamp for the last update of the SSO connector
    *
    * Format: `date-time`
-   * @example 2025-01-01T12:21:02Z
+   * @example 2025-01-01T12:21:02.0000Z
    */
   updated_on?: string | undefined;
   /**
@@ -53396,7 +53466,7 @@ export type IamUserGroup = {
    * @description Timestamp for the creation of the user group
    *
    * Format: `date-time`
-   * @example 2024-03-01T12:21:02Z
+   * @example 2024-03-01T12:21:02.0000Z
    */
   readonly created_on: string;
   /**
@@ -53407,7 +53477,7 @@ export type IamUserGroup = {
    * @description Last time the user group was modified.
    *
    * Format: `date-time`
-   * @example 2024-03-01T12:21:02Z
+   * @example 2024-03-01T12:21:02.0000Z
    */
   readonly modified_on: string;
   /**
@@ -58718,6 +58788,7 @@ export const logpushDataset = {
   workers_trace_events: 'workers_trace_events',
   zaraz_events: 'zaraz_events',
   zero_trust_network_sessions: 'zero_trust_network_sessions',
+  zero_trust_risk_events: 'zero_trust_risk_events',
 } as const;
 
 export type LogpushDatasetKey = (typeof logpushDataset)[keyof typeof logpushDataset]
@@ -68040,7 +68111,7 @@ export type NetworkqualitySettingsResult = {
   enabled: boolean;
   /**
    * Format: `date-time`
-   * @example 2026-01-01T00:00:00Z
+   * @example 2026-01-01T00:00:00.000Z
    */
   updated_at?: string | undefined;
 }
@@ -71253,7 +71324,7 @@ export type PagesDeploymentConfigValues = {
   build_image_major_version: number;
   /**
    * @description Compatibility date used for Pages Functions.
-   * @example 2025-01-01T00:00:00Z
+   * @example 2025-01-01
    */
   compatibility_date: string;
   /**
@@ -71483,7 +71554,7 @@ export type PagesDeploymentConfigValuesRequest = {
   build_image_major_version?: number | undefined;
   /**
    * @description Compatibility date used for Pages Functions.
-   * @example 2025-01-01T00:00:00Z
+   * @example 2025-01-01
    */
   compatibility_date?: string | undefined;
   /**
@@ -76449,7 +76520,7 @@ export type PostureApiPolicyLogResponse = {
   policy: PostureApiPolicyLogPolicyResponse;
   /**
    * @description When the policy invocation was recorded by ClickHouse, in ClickHouse DateTime format (UTC).
-   * @example 2026-04-07T13:00:00Z
+   * @example 2026-04-07 13:00:00
    */
   timestamp: string;
   /**
@@ -87795,7 +87866,7 @@ export type RulesetsRuleSchema = {
    * @description The timestamp of when the rule was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated: string;
   /**
@@ -89460,6 +89531,11 @@ export type RulesetsSetConfigRule = RulesetsRuleSchema & {
      */
     rocket_loader?: boolean | undefined;
     /**
+     * @description Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
+     * @example true
+     */
+    search_for_agents?: boolean | undefined;
+    /**
      * @description The Security Level to configure.
      * @example off
      */
@@ -89760,7 +89836,7 @@ export type RulesetsRuleWritable = {
    * @description The timestamp of when the rule was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated?: string | undefined;
   /**
@@ -90409,6 +90485,11 @@ export type RulesetsSetConfigRuleWritable = RulesetsRuleWritable & {
      */
     rocket_loader?: boolean | undefined;
     /**
+     * @description Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
+     * @example true
+     */
+    search_for_agents?: boolean | undefined;
+    /**
      * @description The Security Level to configure.
      * @example off
      */
@@ -90590,7 +90671,7 @@ export type RulesetsRulesetSchema = {
    * @description The timestamp of when the ruleset was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated: string;
   /**
@@ -93746,14 +93827,14 @@ export type SnippetsSnippetSchema = {
    * @description Indicates when the snippet was created.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   created_on: string;
   /**
    * @description Indicates when the snippet was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   modified_on?: string | undefined;
   /**
@@ -93816,7 +93897,7 @@ export type SnippetsSnippetRulesSchema = {
    * @description Specify the timestamp of when the rule was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated: string;
   /**
@@ -93868,7 +93949,7 @@ export type SnippetsSnippetRulesWritable = {
    * @description Specify the timestamp of when the rule was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated?: string | undefined;
   /**
@@ -100084,7 +100165,7 @@ export type TeamsDevicesGlobalWarpOverride = {
    * @description When the Global WARP override state was updated.
    *
    * Format: `date-time`
-   * @example 1970-01-01T00:00:00Z
+   * @example 1970-01-01T00:00:00.000Z
    */
   timestamp?: TeamsDevicesTimestamp | undefined;
 }
@@ -105090,7 +105171,7 @@ export type TunnelCfdTunnel = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -105525,7 +105606,7 @@ export type TunnelHostnameRoute = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -105799,7 +105880,7 @@ export type TunnelRoute = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -105955,7 +106036,7 @@ export type TunnelSubnet = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -106028,7 +106109,7 @@ export type TunnelSubnetResponseSingleNullable = TunnelApiResponseCommon & {
      * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
      *
      * Format: `date-time`
-     * @example 2009-11-10T23:00:00Z
+     * @example 2009-11-10T23:00:00.000000Z
      */
     readonly deleted_at?: TunnelDeletedAt | undefined;
     /**
@@ -106092,7 +106173,7 @@ export type TunnelTeamnet = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -106187,7 +106268,7 @@ export type TunnelWarpConnectorTunnel = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -106386,7 +106467,7 @@ export type TunnelVirtualNetwork = {
    * @description Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
    *
    * Format: `date-time`
-   * @example 2009-11-10T23:00:00Z
+   * @example 2009-11-10T23:00:00.000000Z
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
@@ -107478,7 +107559,7 @@ export type VectorizeIndexListVectorsResponse = {
    * @description When the cursor expires as an ISO8601 string
    *
    * Format: `date-time`
-   * @example 2025-08-12T20:32:52.469144957Z
+   * @example 2025-08-12T20:32:52.469144957+00:00
    */
   cursorExpirationTimestamp?: (string | null) | undefined;
   /**
@@ -109631,12 +109712,12 @@ export type WaitingroomEventDetailsResult = {
   disable_session_renewal?: WaitingroomEventDetailsDisableSessionRenewal | undefined;
   /**
    * @description An ISO 8601 timestamp that marks the end of the event.
-   * @example 2021-09-28T17:00:00Z
+   * @example 2021-09-28T17:00:00.000Z
    */
   event_end_time?: WaitingroomEventEndTime | undefined;
   /**
    * @description An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-   * @example 2021-09-28T15:30:00Z
+   * @example 2021-09-28T15:30:00.000Z
    */
   event_start_time?: WaitingroomEventStartTime | undefined;
   /**
@@ -109656,7 +109737,7 @@ export type WaitingroomEventDetailsResult = {
   new_users_per_minute?: WaitingroomEventDetailsNewUsersPerMinute | undefined;
   /**
    * @description An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-   * @example 2021-09-28T15:00:00Z
+   * @example 2021-09-28T15:00:00.000Z
    */
   prequeue_start_time?: (WaitingroomEventPrequeueStartTime | null) | undefined;
   /**
@@ -109760,12 +109841,12 @@ export type WaitingroomEventResult = {
   disable_session_renewal?: (WaitingroomEventDisableSessionRenewal | null) | undefined;
   /**
    * @description An ISO 8601 timestamp that marks the end of the event.
-   * @example 2021-09-28T17:00:00Z
+   * @example 2021-09-28T17:00:00.000Z
    */
   event_end_time?: WaitingroomEventEndTime | undefined;
   /**
    * @description An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-   * @example 2021-09-28T15:30:00Z
+   * @example 2021-09-28T15:30:00.000Z
    */
   event_start_time?: WaitingroomEventStartTime | undefined;
   /**
@@ -109790,7 +109871,7 @@ export type WaitingroomEventResult = {
   new_users_per_minute?: (WaitingroomEventNewUsersPerMinute | null) | undefined;
   /**
    * @description An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-   * @example 2021-09-28T15:00:00Z
+   * @example 2021-09-28T15:00:00.000Z
    */
   prequeue_start_time?: (WaitingroomEventPrequeueStartTime | null) | undefined;
   /**
@@ -110053,12 +110134,12 @@ export type WaitingroomQueryEvent = {
   disable_session_renewal?: (WaitingroomEventDisableSessionRenewal | null) | undefined;
   /**
    * @description An ISO 8601 timestamp that marks the end of the event.
-   * @example 2021-09-28T17:00:00Z
+   * @example 2021-09-28T17:00:00.000Z
    */
   event_end_time: WaitingroomEventEndTime;
   /**
    * @description An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-   * @example 2021-09-28T15:30:00Z
+   * @example 2021-09-28T15:30:00.000Z
    */
   event_start_time: WaitingroomEventStartTime;
   /**
@@ -110074,7 +110155,7 @@ export type WaitingroomQueryEvent = {
   new_users_per_minute?: (WaitingroomEventNewUsersPerMinute | null) | undefined;
   /**
    * @description An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-   * @example 2021-09-28T15:00:00Z
+   * @example 2021-09-28T15:00:00.000Z
    */
   prequeue_start_time?: (WaitingroomEventPrequeueStartTime | null) | undefined;
   /**
@@ -110605,12 +110686,12 @@ export type WaitingroomWaitingroom = {
   new_users_per_minute?: WaitingroomNewUsersPerMinute | undefined;
   /**
    * @description An ISO 8601 timestamp that marks when the next event will begin queueing.
-   * @example 2021-09-28T15:00:00Z
+   * @example 2021-09-28T15:00:00.000Z
    */
   next_event_prequeue_start_time?: (WaitingroomNextEventPrequeueStartTime | null) | undefined;
   /**
    * @description An ISO 8601 timestamp that marks when the next event will start.
-   * @example 2021-09-28T15:00:00Z
+   * @example 2021-09-28T15:00:00.000Z
    */
   next_event_start_time?: (WaitingroomNextEventStartTime | null) | undefined;
   /**
@@ -112950,7 +113031,7 @@ export type WorkersObservabilityUsageLimit = {
    * @description When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages.
    *
    * Format: `date-time`
-   * @example 2026-10-30T00:00:00Z
+   * @example 2026-10-30T00:00:00.000Z
    */
   resets_at: string | null;
   /**
@@ -114844,7 +114925,7 @@ export type WorkersPreviewDeploymentConfig = {
   cache_options?: WorkersCacheOptions | undefined;
   /**
    * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-   * @example 2021-01-01T00:00:00Z
+   * @example 2021-01-01
    */
   compatibility_date?: WorkersCompatibilityDate | undefined;
   /**
@@ -115480,7 +115561,7 @@ export type WorkersVersion = {
   cache_options?: WorkersCacheOptions | undefined;
   /**
    * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-   * @example 2021-01-01T00:00:00Z
+   * @example 2021-01-01
    */
   compatibility_date?: WorkersCompatibilityDate | undefined;
   /**
@@ -116598,7 +116679,7 @@ export type WorkersMultipartScriptMetadata = {
   code_update_strategy?: (WorkersCodeUpdateStrategy | null) | undefined;
   /**
    * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-   * @example 2021-01-01T00:00:00Z
+   * @example 2021-01-01
    */
   compatibility_date?: WorkersCompatibilityDate | undefined;
   /**
@@ -116902,7 +116983,7 @@ export type WorkersScriptResponse = {
   cache_options?: WorkersCacheOptions | undefined;
   /**
    * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-   * @example 2021-01-01T00:00:00Z
+   * @example 2021-01-01
    */
   compatibility_date?: WorkersCompatibilityDate | undefined;
   /**
@@ -117603,7 +117684,7 @@ export type WorkersVersionItemFull = WorkersVersionItemShort & {
     readonly script_runtime?: {
       /**
        * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-       * @example 2022-11-08T00:00:00Z
+       * @example 2022-11-08
        */
       readonly compatibility_date?: string | undefined;
       /**
@@ -117725,7 +117806,7 @@ export type WorkersVersionItemUploaded = WorkersVersionItemFull & {
     readonly script_runtime?: {
       /**
        * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-       * @example 2022-11-08T00:00:00Z
+       * @example 2022-11-08
        */
       readonly compatibility_date?: string | undefined;
       /**
@@ -125299,7 +125380,7 @@ export type IamAccountWritable = {
    * @description Timestamp for the creation of the account
    *
    * Format: `date-time`
-   * @example 2014-03-01T12:21:02Z
+   * @example 2014-03-01T12:21:02.0000Z
    */
   readonly created_on?: string | undefined;
   /**
@@ -125800,7 +125881,7 @@ export type RulesetsRulesetWritable = {
    * @description The timestamp of when the ruleset was last modified.
    *
    * Format: `date-time`
-   * @example 2000-01-01T00:00:00Z
+   * @example 2000-01-01T00:00:00.000000Z
    */
   readonly last_updated?: string | undefined;
   /**
@@ -126508,7 +126589,7 @@ export type WorkersVersionWritable = {
   cache_options?: WorkersCacheOptions | undefined;
   /**
    * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-   * @example 2021-01-01T00:00:00Z
+   * @example 2021-01-01
    */
   compatibility_date?: WorkersCompatibilityDate | undefined;
   /**
@@ -154538,7 +154619,7 @@ export type RadarGetBgpIpsTopAsesStatus200 = {
   result: {
     /**
      * Format: `date-time`
-     * @example 2026-04-18T16:00:00Z
+     * @example 2026-04-18T16:00:00.000Z
      */
     anchorTs: string;
     asns: {
@@ -182814,11 +182895,11 @@ export type RadarGetAsBotnetThreatFeedStatus200 = {
     }[];
     meta: {
       /**
-       * @example 2026-01-28T00:00:00Z
+       * @example 2026-01-28
        */
       compareDate?: string | undefined;
       /**
-       * @example 2026-02-04T00:00:00Z
+       * @example 2026-02-04
        */
       date: string;
       /**
@@ -200006,7 +200087,7 @@ export type RadarGetRankingDomainDetailsQuery = {
   includeTopLocations?: boolean | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -200129,7 +200210,7 @@ export type RadarGetRankingInternetServicesCategoriesQuery = {
   name?: string[] | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -200378,7 +200459,7 @@ export type RadarGetRankingInternetServicesTimeseriesStatus200 = {
       }[];
     };
     /**
-     * @example {"Google":[2],"timestamps":["2022-09-02T00:00:00Z"]}
+     * @example {"Google":[2],"timestamps":["2022-09-02"]}
      */
     serie_0: {
       timestamps: string[];
@@ -200443,7 +200524,7 @@ export type RadarGetRankingTopInternetServicesQuery = {
   name?: string[] | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -200861,7 +200942,7 @@ export type RadarGetRankingDomainTimeseriesStatus200 = {
       }[];
     };
     /**
-     * @example {"google.com":[2],"timestamps":["2022-09-02T00:00:00Z"]}
+     * @example {"google.com":[2],"timestamps":["2022-09-02"]}
      */
     serie_0: {
       timestamps: string[];
@@ -200939,7 +201020,7 @@ export type RadarGetRankingTopDomainsQuery = {
   domainCategory?: string[] | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -201184,7 +201265,7 @@ export type RadarGetRobotsTxtTopDomainCategoriesByFilesParsedQuery = {
   userAgentCategory?: 'AI' | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -201404,7 +201485,7 @@ export type RadarGetRobotsTxtTopUserAgentsByDirectiveQuery = {
   userAgentCategory?: 'AI' | undefined;
   /**
    * @description Filters results by the specified array of dates.
-   * @example 2022-09-19T00:00:00Z
+   * @example 2022-09-19
    */
   date?: string[] | undefined;
   /**
@@ -206803,6 +206884,11 @@ export type RequestReviewStatus200 = AbuseReportsMitigationAppealResult
 
 export type RequestReviewStatus207 = AbuseReportsMitigationAppealResult
 
+export type RequestReviewStatus400 = {
+  errors?: AbuseReportsMessage[] | undefined;
+  success: boolean;
+}
+
 /**
  * @description For HTTP 401 responses, use one of these error shapes. Cloudflare's API layer rejects requests with missing or invalid credentials before they reach the Abuse Reports API and returns the standard Cloudflare API error envelope. The Abuse Reports API returns its authorization error shape when valid credentials fail the Trust and Safety permission check or the submission entitlement check.
  */
@@ -206839,6 +206925,7 @@ export type RequestReviewOptions = {
 export type RequestReviewResponses = {
   '200': RequestReviewStatus200;
   '207': RequestReviewStatus207;
+  '400': RequestReviewStatus400;
   '401': RequestReviewStatus401;
   '403': RequestReviewStatus403;
   '409': RequestReviewStatus409;
@@ -218264,7 +218351,7 @@ export type AgentMemoryNamespaceListStatus200 = {
      * @description Time the namespace was created.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     created_at: string;
     /**
@@ -218281,7 +218368,7 @@ export type AgentMemoryNamespaceListStatus200 = {
      * @description Time the namespace was last updated.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     updated_at: string;
   }[];
@@ -218459,7 +218546,7 @@ export type AgentMemoryNamespaceCreateStatus201 = {
      * @description Time the namespace was created.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     created_at: string;
     /**
@@ -218476,7 +218563,7 @@ export type AgentMemoryNamespaceCreateStatus201 = {
      * @description Time the namespace was last updated.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     updated_at: string;
   };
@@ -218817,7 +218904,7 @@ export type AgentMemoryNamespaceGetStatus200 = {
      * @description Time the namespace was created.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     created_at: string;
     /**
@@ -218834,7 +218921,7 @@ export type AgentMemoryNamespaceGetStatus200 = {
      * @description Time the namespace was last updated.
      *
      * Format: `date-time`
-     * @example 2025-09-21T14:30:00Z
+     * @example 2025-09-21T14:30:00.000Z
      */
     updated_at: string;
   };
@@ -220443,7 +220530,7 @@ export type AgentMemoryRecallBody = {
   query: string;
   /**
    * @description Temporal anchor for relative date references in the query.
-   * @example 2025-09-21T00:00:00Z
+   * @example 2025-09-21
    */
   referenceDate?: string | undefined;
   /**
@@ -223431,7 +223518,7 @@ export type AigConfigListGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
@@ -223995,7 +224082,7 @@ export type AigConfigCreateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
@@ -224497,7 +224584,7 @@ export type AigConfigCreateGatewayBody = {
    */
   retry_max_attempts?: (number | null) | undefined;
   /**
-   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
    */
   secret_name_format?: AigConfigCreateGatewayRequestSecretNameFormatEnumKey | undefined;
   spend_limits?: ({
@@ -230167,6 +230254,13 @@ export type AigConfigListProvidersQuery = {
   per_page?: number | undefined;
 }
 
+export const aigConfigListProvidersStatus200ResultAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigListProvidersStatus200ResultAwsRoleSourceIdentityEnumKey = (typeof aigConfigListProvidersStatus200ResultAwsRoleSourceIdentityEnum)[keyof typeof aigConfigListProvidersStatus200ResultAwsRoleSourceIdentityEnum]
+
 export type AigConfigListProvidersStatus200 = {
   result: {
     alias: string;
@@ -230174,6 +230268,11 @@ export type AigConfigListProvidersStatus200 = {
      * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
      */
     aws_role?: {
+      /**
+       * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+       * @example true
+       */
+      identity_tracking: boolean;
       /**
        * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
        */
@@ -230196,6 +230295,11 @@ export type AigConfigListProvidersStatus200 = {
        * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
        */
       role_session_name: string;
+      /**
+       * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+       * @example uuid
+       */
+      source_identity: AigConfigListProvidersStatus200ResultAwsRoleSourceIdentityEnumKey;
       /**
        * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
        * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230285,6 +230389,13 @@ export type AigConfigCreateProvidersPath = {
   gatewayId: string;
 }
 
+export const aigConfigCreateProvidersStatus200ResultAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigCreateProvidersStatus200ResultAwsRoleSourceIdentityEnumKey = (typeof aigConfigCreateProvidersStatus200ResultAwsRoleSourceIdentityEnum)[keyof typeof aigConfigCreateProvidersStatus200ResultAwsRoleSourceIdentityEnum]
+
 export type AigConfigCreateProvidersStatus200 = {
   result: {
     alias: string;
@@ -230292,6 +230403,11 @@ export type AigConfigCreateProvidersStatus200 = {
      * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
      */
     aws_role?: {
+      /**
+       * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+       * @example true
+       */
+      identity_tracking: boolean;
       /**
        * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
        */
@@ -230314,6 +230430,11 @@ export type AigConfigCreateProvidersStatus200 = {
        * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
        */
       role_session_name: string;
+      /**
+       * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+       * @example uuid
+       */
+      source_identity: AigConfigCreateProvidersStatus200ResultAwsRoleSourceIdentityEnumKey;
       /**
        * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
        * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230375,6 +230496,13 @@ export type AigConfigCreateProvidersStatus400 = {
   success: boolean;
 }
 
+export const aigConfigCreateProvidersRequestAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigCreateProvidersRequestAwsRoleSourceIdentityEnumKey = (typeof aigConfigCreateProvidersRequestAwsRoleSourceIdentityEnum)[keyof typeof aigConfigCreateProvidersRequestAwsRoleSourceIdentityEnum]
+
 export type AigConfigCreateProvidersBody = ({
   alias: string;
   /**
@@ -230382,11 +230510,21 @@ export type AigConfigCreateProvidersBody = ({
    */
   aws_role: {
     /**
+     * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+     * @example true
+     */
+    identity_tracking?: boolean | undefined;
+    /**
      * @description ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
      * @pattern ^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$
      * @example arn:aws:iam::111122223333:role/ai-gateway-bedrock
      */
     role_arn: string;
+    /**
+     * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+     * @example uuid
+     */
+    source_identity?: AigConfigCreateProvidersRequestAwsRoleSourceIdentityEnumKey | undefined;
     /**
      * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
      * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230453,6 +230591,13 @@ export type AigConfigDeleteProvidersPath = {
   id: string;
 }
 
+export const aigConfigDeleteProvidersStatus200ResultAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigDeleteProvidersStatus200ResultAwsRoleSourceIdentityEnumKey = (typeof aigConfigDeleteProvidersStatus200ResultAwsRoleSourceIdentityEnum)[keyof typeof aigConfigDeleteProvidersStatus200ResultAwsRoleSourceIdentityEnum]
+
 export type AigConfigDeleteProvidersStatus200 = {
   result: {
     alias: string;
@@ -230460,6 +230605,11 @@ export type AigConfigDeleteProvidersStatus200 = {
      * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
      */
     aws_role?: {
+      /**
+       * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+       * @example true
+       */
+      identity_tracking: boolean;
       /**
        * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
        */
@@ -230482,6 +230632,11 @@ export type AigConfigDeleteProvidersStatus200 = {
        * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
        */
       role_session_name: string;
+      /**
+       * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+       * @example uuid
+       */
+      source_identity: AigConfigDeleteProvidersStatus200ResultAwsRoleSourceIdentityEnumKey;
       /**
        * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
        * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230575,6 +230730,13 @@ export type AigConfigFetchProvidersPath = {
   id: string;
 }
 
+export const aigConfigFetchProvidersStatus200ResultAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigFetchProvidersStatus200ResultAwsRoleSourceIdentityEnumKey = (typeof aigConfigFetchProvidersStatus200ResultAwsRoleSourceIdentityEnum)[keyof typeof aigConfigFetchProvidersStatus200ResultAwsRoleSourceIdentityEnum]
+
 export type AigConfigFetchProvidersStatus200 = {
   result: {
     alias: string;
@@ -230582,6 +230744,11 @@ export type AigConfigFetchProvidersStatus200 = {
      * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
      */
     aws_role?: {
+      /**
+       * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+       * @example true
+       */
+      identity_tracking: boolean;
       /**
        * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
        */
@@ -230604,6 +230771,11 @@ export type AigConfigFetchProvidersStatus200 = {
        * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
        */
       role_session_name: string;
+      /**
+       * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+       * @example uuid
+       */
+      source_identity: AigConfigFetchProvidersStatus200ResultAwsRoleSourceIdentityEnumKey;
       /**
        * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
        * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230697,6 +230869,13 @@ export type AigConfigUpdateProvidersPath = {
   id: string;
 }
 
+export const aigConfigUpdateProvidersStatus200ResultAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigUpdateProvidersStatus200ResultAwsRoleSourceIdentityEnumKey = (typeof aigConfigUpdateProvidersStatus200ResultAwsRoleSourceIdentityEnum)[keyof typeof aigConfigUpdateProvidersStatus200ResultAwsRoleSourceIdentityEnum]
+
 export type AigConfigUpdateProvidersStatus200 = {
   result: {
     alias: string;
@@ -230704,6 +230883,11 @@ export type AigConfigUpdateProvidersStatus200 = {
      * @description The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
      */
     aws_role?: {
+      /**
+       * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+       * @example true
+       */
+      identity_tracking: boolean;
       /**
        * @description Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
        */
@@ -230726,6 +230910,11 @@ export type AigConfigUpdateProvidersStatus200 = {
        * @description Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
        */
       role_session_name: string;
+      /**
+       * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+       * @example uuid
+       */
+      source_identity: AigConfigUpdateProvidersStatus200ResultAwsRoleSourceIdentityEnumKey;
       /**
        * @description AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
        * @pattern ^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$
@@ -230801,11 +230990,33 @@ export type AigConfigUpdateProvidersStatus404 = {
   success: boolean;
 }
 
+export const aigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnum = {
+  uuid: 'uuid',
+  email: 'email',
+} as const;
+
+export type AigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnumKey = (typeof aigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnum)[keyof typeof aigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnum]
+
 export type AigConfigUpdateProvidersBody = {
   /**
-   * @description Provider API key to store in the Secrets Store configured on the gateway.
+   * @description Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.
    */
-  secret: string;
+  aws_role?: {
+    /**
+     * @description Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+     * @example true
+     */
+    identity_tracking?: boolean | undefined;
+    /**
+     * @description The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+     * @example uuid
+     */
+    source_identity?: AigConfigUpdateProvidersRequestAwsRoleSourceIdentityEnumKey | undefined;
+  } | undefined;
+  /**
+   * @description Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.
+   */
+  secret?: string | undefined;
 } | undefined
 
 export type AigConfigUpdateProvidersOptions = {
@@ -233141,7 +233352,7 @@ export type AigConfigDeleteGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
@@ -233728,7 +233939,7 @@ export type AigConfigFetchGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
@@ -234315,7 +234526,7 @@ export type AigConfigUpdateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Set on create only. Without it, a new gateway gets the account's default. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
      */
     secret_name_format: AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
@@ -234675,6 +234886,13 @@ export const aigConfigUpdateGatewayRequestRetryBackoffEnum = {
 
 export type AigConfigUpdateGatewayRequestRetryBackoffEnumKey = (typeof aigConfigUpdateGatewayRequestRetryBackoffEnum)[keyof typeof aigConfigUpdateGatewayRequestRetryBackoffEnum]
 
+export const aigConfigUpdateGatewayRequestSecretNameFormatEnum = {
+  id: 'id',
+  internal_id: 'internal_id',
+} as const;
+
+export type AigConfigUpdateGatewayRequestSecretNameFormatEnumKey = (typeof aigConfigUpdateGatewayRequestSecretNameFormatEnum)[keyof typeof aigConfigUpdateGatewayRequestSecretNameFormatEnum]
+
 export const aigConfigUpdateGatewayRequestSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -234815,6 +235033,10 @@ export type AigConfigUpdateGatewayBody = {
    * @maximum 5
    */
   retry_max_attempts?: (number | null) | undefined;
+  /**
+   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+   */
+  secret_name_format?: AigConfigUpdateGatewayRequestSecretNameFormatEnumKey | undefined;
   spend_limits?: ({
     /**
      * @default false
@@ -250162,7 +250384,7 @@ export type NotificationDestinationsWithPagerDutyConnectPagerDutyPath = {
 
 export type NotificationDestinationsWithPagerDutyConnectPagerDutyStatus201 = AaaSensitiveIdResponse
 
-export type NotificationDestinationsWithPagerDutyConnectPagerDutyStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationDestinationsWithPagerDutyConnectPagerDutyStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationDestinationsWithPagerDutyConnectPagerDutyOptions = {
   body?: never | undefined;
@@ -250198,7 +250420,7 @@ export type NotificationDestinationsWithPagerDutyConnectPagerDutyTokenPath = {
 
 export type NotificationDestinationsWithPagerDutyConnectPagerDutyTokenStatus200 = AaaIdResponse
 
-export type NotificationDestinationsWithPagerDutyConnectPagerDutyTokenStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationDestinationsWithPagerDutyConnectPagerDutyTokenStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationDestinationsWithPagerDutyConnectPagerDutyTokenOptions = {
   body?: never | undefined;
@@ -250228,7 +250450,7 @@ export type NotificationWebhooksListWebhooksPath = {
 
 export type NotificationWebhooksListWebhooksStatus200 = AaaWebhooksComponentsSchemasResponseCollection
 
-export type NotificationWebhooksListWebhooksStatus400 = AaaWebhooksComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationWebhooksListWebhooksStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationWebhooksListWebhooksOptions = {
   body?: never | undefined;
@@ -250258,7 +250480,7 @@ export type NotificationWebhooksCreateAWebhookPath = {
 
 export type NotificationWebhooksCreateAWebhookStatus201 = AaaIdResponse
 
-export type NotificationWebhooksCreateAWebhookStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationWebhooksCreateAWebhookStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationWebhooksCreateAWebhookBody = {
   /**
@@ -250347,7 +250569,7 @@ export type NotificationWebhooksGetAWebhookPath = {
 
 export type NotificationWebhooksGetAWebhookStatus200 = AaaSchemasSingleResponse
 
-export type NotificationWebhooksGetAWebhookStatus400 = AaaSchemasSingleResponse & AaaApiResponseCommonFailure3
+export type NotificationWebhooksGetAWebhookStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationWebhooksGetAWebhookOptions = {
   body?: never | undefined;
@@ -250383,7 +250605,7 @@ export type NotificationWebhooksUpdateAWebhookPath = {
 
 export type NotificationWebhooksUpdateAWebhookStatus200 = AaaIdResponse
 
-export type NotificationWebhooksUpdateAWebhookStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationWebhooksUpdateAWebhookStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationWebhooksUpdateAWebhookBody = {
   /**
@@ -250451,7 +250673,7 @@ export type NotificationHistoryListHistoryQuery = {
 
 export type NotificationHistoryListHistoryStatus200 = AaaHistoryComponentsSchemasResponseCollection
 
-export type NotificationHistoryListHistoryStatus400 = AaaHistoryComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationHistoryListHistoryStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationHistoryListHistoryOptions = {
   body?: never | undefined;
@@ -250511,7 +250733,7 @@ export type NotificationPoliciesCreateANotificationPolicyPath = {
 
 export type NotificationPoliciesCreateANotificationPolicyStatus200 = AaaIdResponse
 
-export type NotificationPoliciesCreateANotificationPolicyStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationPoliciesCreateANotificationPolicyStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationPoliciesCreateANotificationPolicyBody = {
   /**
@@ -250586,7 +250808,7 @@ export type NotificationPoliciesDeleteANotificationPolicyPath = {
 
 export type NotificationPoliciesDeleteANotificationPolicyStatus200 = AaaApiResponseCollection
 
-export type NotificationPoliciesDeleteANotificationPolicyStatus400 = AaaApiResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationPoliciesDeleteANotificationPolicyStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationPoliciesDeleteANotificationPolicyOptions = {
   body?: never | undefined;
@@ -250622,7 +250844,7 @@ export type NotificationPoliciesGetANotificationPolicyPath = {
 
 export type NotificationPoliciesGetANotificationPolicyStatus200 = AaaSingleResponse
 
-export type NotificationPoliciesGetANotificationPolicyStatus400 = AaaSingleResponse & AaaApiResponseCommonFailure3
+export type NotificationPoliciesGetANotificationPolicyStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationPoliciesGetANotificationPolicyOptions = {
   body?: never | undefined;
@@ -250658,7 +250880,7 @@ export type NotificationPoliciesUpdateANotificationPolicyPath = {
 
 export type NotificationPoliciesUpdateANotificationPolicyStatus200 = AaaIdResponse
 
-export type NotificationPoliciesUpdateANotificationPolicyStatus400 = AaaIdResponse & AaaApiResponseCommonFailure3
+export type NotificationPoliciesUpdateANotificationPolicyStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationPoliciesUpdateANotificationPolicyBody = {
   /**
@@ -250892,7 +251114,7 @@ export type NotificationSilencesListSilencesPath = {
 
 export type NotificationSilencesListSilencesStatus200 = AaaSilencesComponentsSchemasResponseCollection
 
-export type NotificationSilencesListSilencesStatus400 = AaaSilencesComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationSilencesListSilencesStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationSilencesListSilencesOptions = {
   body?: never | undefined;
@@ -250922,7 +251144,7 @@ export type NotificationSilencesCreateSilencesPath = {
 
 export type NotificationSilencesCreateSilencesStatus200 = AaaApiResponseCommon2
 
-export type NotificationSilencesCreateSilencesStatus400 = AaaSilencesComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationSilencesCreateSilencesStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationSilencesCreateSilencesBody = AaaSilenceCreateRequest[]
 
@@ -250954,7 +251176,7 @@ export type NotificationSilencesUpdateSilencesPath = {
 
 export type NotificationSilencesUpdateSilencesStatus200 = AaaSilencesComponentsSchemasResponseCollection
 
-export type NotificationSilencesUpdateSilencesStatus400 = AaaSilencesComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationSilencesUpdateSilencesStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationSilencesUpdateSilencesBody = AaaSilenceUpdateRequest[]
 
@@ -250992,7 +251214,7 @@ export type NotificationSilencesDeleteSilencesPath = {
 
 export type NotificationSilencesDeleteSilencesStatus200 = AaaApiResponseCommon2
 
-export type NotificationSilencesDeleteSilencesStatus400 = AaaSilenceComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationSilencesDeleteSilencesStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationSilencesDeleteSilencesOptions = {
   body?: never | undefined;
@@ -251028,7 +251250,7 @@ export type NotificationSilencesGetSilencePath = {
 
 export type NotificationSilencesGetSilenceStatus200 = AaaSilenceComponentsSchemasResponseCollection
 
-export type NotificationSilencesGetSilenceStatus400 = AaaSilenceComponentsSchemasResponseCollection & AaaApiResponseCommonFailure3
+export type NotificationSilencesGetSilenceStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationSilencesGetSilenceOptions = {
   body?: never | undefined;
@@ -282111,7 +282333,7 @@ export type GetEventRawReadDSStatus200 = {
    */
   accountId: number;
   /**
-   * @example 1970-01-01T00:00:00Z
+   * @example 1970-01-01T00:00:00.000Z
    */
   created: string;
   /**
@@ -284116,7 +284338,7 @@ export type GetLegacyEventRawReadDSStatus200 = {
    */
   accountId: number;
   /**
-   * @example 1970-01-01T00:00:00Z
+   * @example 1970-01-01T00:00:00.000Z
    */
   created: string;
   /**
@@ -284900,7 +285122,7 @@ export type GetTagListStatus200 = {
     confidence?: (number | null) | undefined;
     createdAt?: string | undefined;
     /**
-     * @example 2024-01-15T00:00:00Z
+     * @example 2024-01-15
      */
     dateOfDiscovery?: string | undefined;
     description?: string | undefined;
@@ -285345,7 +285567,7 @@ export type GetTaggedActorListStatus200 = {
     confidence?: (number | null) | undefined;
     createdAt?: string | undefined;
     /**
-     * @example 2024-01-15T00:00:00Z
+     * @example 2024-01-15
      */
     dateOfDiscovery?: string | undefined;
     description?: string | undefined;
@@ -285970,7 +286192,7 @@ export type PostTagCreateStatus200 = {
   confidence?: (number | null) | undefined;
   createdAt?: string | undefined;
   /**
-   * @example 2024-01-15T00:00:00Z
+   * @example 2024-01-15
    */
   dateOfDiscovery?: string | undefined;
   description?: string | undefined;
@@ -286286,7 +286508,7 @@ export type PostTagCreateBody = {
   /**
    * @description Date of discovery (ISO YYYY-MM-DD). Optional.
    * @pattern ^\d{4}-\d{2}-\d{2}$
-   * @example 2024-01-15T00:00:00Z
+   * @example 2024-01-15
    */
   dateOfDiscovery?: string | undefined;
   /**
@@ -286677,7 +286899,7 @@ export type GetTagDetailStatus200 = {
   confidence?: (number | null) | undefined;
   createdAt?: string | undefined;
   /**
-   * @example 2024-01-15T00:00:00Z
+   * @example 2024-01-15
    */
   dateOfDiscovery?: string | undefined;
   description?: string | undefined;
@@ -287014,7 +287236,7 @@ export type PatchTagUpdateStatus200 = {
   confidence?: (number | null) | undefined;
   createdAt?: string | undefined;
   /**
-   * @example 2024-01-15T00:00:00Z
+   * @example 2024-01-15
    */
   dateOfDiscovery?: string | undefined;
   description?: string | undefined;
@@ -287330,7 +287552,7 @@ export type PatchTagUpdateBody = {
   /**
    * @description Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing.
    * @pattern ^\d{4}-\d{2}-\d{2}$
-   * @example 2024-01-15T00:00:00Z
+   * @example 2024-01-15
    */
   dateOfDiscovery?: string | undefined;
   description?: string | undefined;
@@ -288826,7 +289048,7 @@ export type GetEventRawReadStatus200 = {
    */
   accountId: number;
   /**
-   * @example 1970-01-01T00:00:00Z
+   * @example 1970-01-01
    */
   created: string;
   data: object;
@@ -299838,6 +300060,497 @@ export type GetDashboardAssetListResponses = {
  * @description Union of all possible responses
  */
 export type GetDashboardAssetListResponse = GetDashboardAssetListStatus200
+
+export const postDashboardAssetMultipartCreateProjectTypeEnum = {
+  'threat-intelligence': 'threat-intelligence',
+  'incident-response': 'incident-response',
+  'ir-emergency-response': 'ir-emergency-response',
+  'table-top': 'table-top',
+  pentest: 'pentest',
+  irp: 'irp',
+  'threat-hunting': 'threat-hunting',
+  'cybersecurity-assessment': 'cybersecurity-assessment',
+  'react-general': 'react-general',
+  'legal-response': 'legal-response',
+  'soc-alerts': 'soc-alerts',
+  demo: 'demo',
+} as const;
+
+export type PostDashboardAssetMultipartCreateProjectTypeEnumKey = (typeof postDashboardAssetMultipartCreateProjectTypeEnum)[keyof typeof postDashboardAssetMultipartCreateProjectTypeEnum]
+
+export type PostDashboardAssetMultipartCreatePath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo
+   * @example threat-intelligence
+   */
+  projectType: PostDashboardAssetMultipartCreateProjectTypeEnumKey;
+  /**
+   * @description RFI UUID
+   */
+  requestId: string;
+}
+
+export type PostDashboardAssetMultipartCreateStatus200 = {
+  errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  result: {
+    /**
+     * @description Upload id (same as upload_id).
+     */
+    id: string;
+    /**
+     * @description Opaque upload key; send it with every part, complete and abort.
+     */
+    key: string;
+    /**
+     * @description Number of parts to send.
+     */
+    part_count: number;
+    /**
+     * @description Bytes in every part except the last.
+     */
+    part_size: number;
+    /**
+     * @description Upload id; send it with every part, complete and abort.
+     */
+    upload_id: string;
+  };
+  success: true;
+}
+
+export type PostDashboardAssetMultipartCreateStatus404 = unknown
+
+export type PostDashboardAssetMultipartCreateStatus413 = unknown
+
+export const postDashboardAssetMultipartCreateRequestContentTypeEnum = {
+  'image/jpeg': 'image/jpeg',
+  'image/png': 'image/png',
+  'image/gif': 'image/gif',
+  'application/pdf': 'application/pdf',
+  'text/plain': 'text/plain',
+  'application/msword': 'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/toml': 'application/toml',
+  'text/x-toml': 'text/x-toml',
+  'application/json': 'application/json',
+  'text/yaml': 'text/yaml',
+  'application/yaml': 'application/yaml',
+  'text/x-yaml': 'text/x-yaml',
+  'application/zip': 'application/zip',
+  'application/x-zip-compressed': 'application/x-zip-compressed',
+  'text/csv': 'text/csv',
+  'application/octet-stream': 'application/octet-stream',
+} as const;
+
+export type PostDashboardAssetMultipartCreateRequestContentTypeEnumKey = (typeof postDashboardAssetMultipartCreateRequestContentTypeEnum)[keyof typeof postDashboardAssetMultipartCreateRequestContentTypeEnum]
+
+export type PostDashboardAssetMultipartCreateBody = {
+  /**
+   * @description MIME type of the file.
+   */
+  content_type: PostDashboardAssetMultipartCreateRequestContentTypeEnumKey;
+  /**
+   * @description Original file name, shown on the request.
+   * @minLength 1
+   * @maxLength 255
+   */
+  file_name: string;
+  /**
+   * @description Exact size of the whole file, in bytes.
+   */
+  file_size: number;
+} | undefined
+
+export type PostDashboardAssetMultipartCreateOptions = {
+  body?: PostDashboardAssetMultipartCreateBody | undefined;
+  path: PostDashboardAssetMultipartCreatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PostDashboardAssetMultipartCreateResponses = {
+  '200': PostDashboardAssetMultipartCreateStatus200;
+  '404': PostDashboardAssetMultipartCreateStatus404;
+  '413': PostDashboardAssetMultipartCreateStatus413;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PostDashboardAssetMultipartCreateResponse = PostDashboardAssetMultipartCreateStatus200
+
+export const postDashboardAssetMultipartAbortProjectTypeEnum = {
+  'threat-intelligence': 'threat-intelligence',
+  'incident-response': 'incident-response',
+  'ir-emergency-response': 'ir-emergency-response',
+  'table-top': 'table-top',
+  pentest: 'pentest',
+  irp: 'irp',
+  'threat-hunting': 'threat-hunting',
+  'cybersecurity-assessment': 'cybersecurity-assessment',
+  'react-general': 'react-general',
+  'legal-response': 'legal-response',
+  'soc-alerts': 'soc-alerts',
+  demo: 'demo',
+} as const;
+
+export type PostDashboardAssetMultipartAbortProjectTypeEnumKey = (typeof postDashboardAssetMultipartAbortProjectTypeEnum)[keyof typeof postDashboardAssetMultipartAbortProjectTypeEnum]
+
+export type PostDashboardAssetMultipartAbortPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo
+   * @example threat-intelligence
+   */
+  projectType: PostDashboardAssetMultipartAbortProjectTypeEnumKey;
+  /**
+   * @description RFI UUID
+   */
+  requestId: string;
+}
+
+export type PostDashboardAssetMultipartAbortStatus200 = {
+  errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  result: {
+    /**
+     * @description The upload and its parts were discarded.
+     */
+    aborted: true;
+  };
+  success: true;
+}
+
+export type PostDashboardAssetMultipartAbortStatus403 = unknown
+
+export type PostDashboardAssetMultipartAbortBody = {
+  /**
+   * @description Upload key returned when the upload was started.
+   * @minLength 1
+   */
+  key: string;
+  /**
+   * @description Upload id returned when the upload was started.
+   * @minLength 1
+   */
+  upload_id: string;
+} | undefined
+
+export type PostDashboardAssetMultipartAbortOptions = {
+  body?: PostDashboardAssetMultipartAbortBody | undefined;
+  path: PostDashboardAssetMultipartAbortPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PostDashboardAssetMultipartAbortResponses = {
+  '200': PostDashboardAssetMultipartAbortStatus200;
+  '403': PostDashboardAssetMultipartAbortStatus403;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PostDashboardAssetMultipartAbortResponse = PostDashboardAssetMultipartAbortStatus200
+
+export const postDashboardAssetMultipartCompleteProjectTypeEnum = {
+  'threat-intelligence': 'threat-intelligence',
+  'incident-response': 'incident-response',
+  'ir-emergency-response': 'ir-emergency-response',
+  'table-top': 'table-top',
+  pentest: 'pentest',
+  irp: 'irp',
+  'threat-hunting': 'threat-hunting',
+  'cybersecurity-assessment': 'cybersecurity-assessment',
+  'react-general': 'react-general',
+  'legal-response': 'legal-response',
+  'soc-alerts': 'soc-alerts',
+  demo: 'demo',
+} as const;
+
+export type PostDashboardAssetMultipartCompleteProjectTypeEnumKey = (typeof postDashboardAssetMultipartCompleteProjectTypeEnum)[keyof typeof postDashboardAssetMultipartCompleteProjectTypeEnum]
+
+export type PostDashboardAssetMultipartCompletePath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo
+   * @example threat-intelligence
+   */
+  projectType: PostDashboardAssetMultipartCompleteProjectTypeEnumKey;
+  /**
+   * @description RFI UUID
+   */
+  requestId: string;
+}
+
+export type PostDashboardAssetMultipartCompleteStatus200 = {
+  errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  result: {
+    /**
+     * @description MIME type of the file.
+     */
+    contentType: string;
+    /**
+     * @description Whether the agent may download this asset under the current policy.
+     */
+    downloadable: boolean;
+    /**
+     * @description When access to the asset expires, if ever.
+     */
+    expiresAt: string | null;
+    /**
+     * @description Original file name.
+     */
+    fileName: string;
+    /**
+     * @description Stored size in bytes.
+     */
+    fileSize: number;
+    /**
+     * @description Asset id.
+     */
+    id: string;
+    /**
+     * @description Whether the asset was shared by the Cloudflare team; consistent with origin.
+     */
+    is_cloudflare_team: boolean;
+    /**
+     * @description String key/value metadata supplied at upload.
+     */
+    metadata?: ({
+      [key: string]: string;
+    } | null) | undefined;
+    /**
+     * @description Who shared the asset: self or cloudflare.
+     */
+    origin: string;
+    /**
+     * @description Lifecycle state of the asset.
+     */
+    state: string;
+    /**
+     * @description Traffic Light Protocol level; dashboard uploads are clear.
+     */
+    tlp: 'clear';
+    /**
+     * @description When the asset was recorded (ISO 8601).
+     */
+    uploadedAt: string;
+  };
+  success: true;
+}
+
+export type PostDashboardAssetMultipartCompleteStatus400 = unknown
+
+export type PostDashboardAssetMultipartCompleteStatus403 = unknown
+
+export type PostDashboardAssetMultipartCompleteBody = {
+  /**
+   * @description Optional description of the file.
+   * @maxLength 1000
+   */
+  description?: string | undefined;
+  /**
+   * @description Upload key returned when the upload was started.
+   * @minLength 1
+   */
+  key: string;
+  /**
+   * @description Optional string key/value metadata.
+   */
+  metadata?: {
+    [key: string]: string;
+  } | undefined;
+  /**
+   * @description Every uploaded part, in part-number order.
+   */
+  parts: {
+    /**
+     * @description Etag returned when the part was uploaded.
+     * @minLength 1
+     */
+    etag: string;
+    /**
+     * @description Part number.
+     * @minimum 1
+     * @maximum 10000
+     */
+    part_number: number;
+  }[];
+  /**
+   * @description Upload id returned when the upload was started.
+   * @minLength 1
+   */
+  upload_id: string;
+} | undefined
+
+export type PostDashboardAssetMultipartCompleteOptions = {
+  body?: PostDashboardAssetMultipartCompleteBody | undefined;
+  path: PostDashboardAssetMultipartCompletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type PostDashboardAssetMultipartCompleteResponses = {
+  '200': PostDashboardAssetMultipartCompleteStatus200;
+  '400': PostDashboardAssetMultipartCompleteStatus400;
+  '403': PostDashboardAssetMultipartCompleteStatus403;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PostDashboardAssetMultipartCompleteResponse = PostDashboardAssetMultipartCompleteStatus200
+
+export const putDashboardAssetMultipartPartProjectTypeEnum = {
+  'threat-intelligence': 'threat-intelligence',
+  'incident-response': 'incident-response',
+  'ir-emergency-response': 'ir-emergency-response',
+  'table-top': 'table-top',
+  pentest: 'pentest',
+  irp: 'irp',
+  'threat-hunting': 'threat-hunting',
+  'cybersecurity-assessment': 'cybersecurity-assessment',
+  'react-general': 'react-general',
+  'legal-response': 'legal-response',
+  'soc-alerts': 'soc-alerts',
+  demo: 'demo',
+} as const;
+
+export type PutDashboardAssetMultipartPartProjectTypeEnumKey = (typeof putDashboardAssetMultipartPartProjectTypeEnum)[keyof typeof putDashboardAssetMultipartPartProjectTypeEnum]
+
+export type PutDashboardAssetMultipartPartPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo
+   * @example threat-intelligence
+   */
+  projectType: PutDashboardAssetMultipartPartProjectTypeEnumKey;
+  /**
+   * @description RFI UUID
+   */
+  requestId: string;
+  /**
+   * @description Part number, 1 to 10000
+   * @minimum 1
+   * @maximum 10000
+   */
+  partNumber: number;
+}
+
+export type PutDashboardAssetMultipartPartQuery = {
+  /**
+   * @description Upload key returned when the upload was started.
+   * @minLength 1
+   */
+  key: string;
+  /**
+   * @description Upload id returned when the upload was started.
+   * @minLength 1
+   */
+  upload_id: string;
+}
+
+export type PutDashboardAssetMultipartPartStatus200 = {
+  errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
+  }[];
+  result: {
+    /**
+     * @description Etag of the stored part; list it in complete.
+     */
+    etag: string;
+    /**
+     * @description Part number that was stored.
+     */
+    part_number: number;
+  };
+  success: true;
+}
+
+export type PutDashboardAssetMultipartPartStatus400 = unknown
+
+export type PutDashboardAssetMultipartPartStatus403 = unknown
+
+export type PutDashboardAssetMultipartPartStatus411 = unknown
+
+export type PutDashboardAssetMultipartPartStatus413 = unknown
+
+export type PutDashboardAssetMultipartPartBody = Blob | undefined
+
+export type PutDashboardAssetMultipartPartOptions = {
+  body?: PutDashboardAssetMultipartPartBody | undefined;
+  path: PutDashboardAssetMultipartPartPath;
+  query: PutDashboardAssetMultipartPartQuery;
+  headers?: never | undefined;
+}
+
+export type PutDashboardAssetMultipartPartResponses = {
+  '200': PutDashboardAssetMultipartPartStatus200;
+  '400': PutDashboardAssetMultipartPartStatus400;
+  '403': PutDashboardAssetMultipartPartStatus403;
+  '411': PutDashboardAssetMultipartPartStatus411;
+  '413': PutDashboardAssetMultipartPartStatus413;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type PutDashboardAssetMultipartPartResponse = PutDashboardAssetMultipartPartStatus200
 
 export const postDashboardAssetUploadProjectTypeEnum = {
   'threat-intelligence': 'threat-intelligence',
@@ -310894,12 +311607,12 @@ export type D1ListInsightsDatabasesStatus200 = D1ApiResponseCommon & {
     query_window?: {
       /**
        * Format: `date-time`
-       * @example 2026-10-01T00:00:00Z
+       * @example 2026-10-01T00:00:00.000Z
        */
       from?: string | undefined;
       /**
        * Format: `date-time`
-       * @example 2026-10-02T00:00:00Z
+       * @example 2026-10-02T00:00:00.000Z
        */
       to?: string | undefined;
     } | undefined;
@@ -311002,12 +311715,12 @@ export type D1ListInsightsQueriesStatus200 = D1ApiResponseCommon & {
     query_window?: {
       /**
        * Format: `date-time`
-       * @example 2026-10-01T00:00:00Z
+       * @example 2026-10-01T00:00:00.000Z
        */
       from?: string | undefined;
       /**
        * Format: `date-time`
-       * @example 2026-10-02T00:00:00Z
+       * @example 2026-10-02T00:00:00.000Z
        */
       to?: string | undefined;
     } | undefined;
@@ -315855,6 +316568,19 @@ export type DevicesGetSplitTunnelExcludeListPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetSplitTunnelExcludeListQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetSplitTunnelExcludeListStatus200 = TeamsDevicesSplitTunnelResponseCollection
 
 export type DevicesGetSplitTunnelExcludeListStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -315862,7 +316588,7 @@ export type DevicesGetSplitTunnelExcludeListStatus400 = TeamsDevicesApiResponseC
 export type DevicesGetSplitTunnelExcludeListOptions = {
   body?: never | undefined;
   path: DevicesGetSplitTunnelExcludeListPath;
-  query?: never | undefined;
+  query?: DevicesGetSplitTunnelExcludeListQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -315950,6 +316676,19 @@ export type DevicesGetLocalDomainFallbackListPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetLocalDomainFallbackListQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetLocalDomainFallbackListStatus200 = TeamsDevicesFallbackDomainResponseCollection
 
 export type DevicesGetLocalDomainFallbackListStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -315957,7 +316696,7 @@ export type DevicesGetLocalDomainFallbackListStatus400 = TeamsDevicesApiResponse
 export type DevicesGetLocalDomainFallbackListOptions = {
   body?: never | undefined;
   path: DevicesGetLocalDomainFallbackListPath;
-  query?: never | undefined;
+  query?: DevicesGetLocalDomainFallbackListQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -316011,6 +316750,19 @@ export type DevicesGetSplitTunnelIncludeListPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetSplitTunnelIncludeListQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetSplitTunnelIncludeListStatus200 = TeamsDevicesSplitTunnelIncludeResponseCollection
 
 export type DevicesGetSplitTunnelIncludeListStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -316018,7 +316770,7 @@ export type DevicesGetSplitTunnelIncludeListStatus400 = TeamsDevicesApiResponseC
 export type DevicesGetSplitTunnelIncludeListOptions = {
   body?: never | undefined;
   path: DevicesGetSplitTunnelIncludeListPath;
-  query?: never | undefined;
+  query?: DevicesGetSplitTunnelIncludeListQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -316399,6 +317151,19 @@ export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyStatus200 = TeamsDevicesSplitTunnelResponseCollection
 
 export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -316406,7 +317171,7 @@ export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyStatus400 = 
 export type DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyOptions = {
   body?: never | undefined;
   path: DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyPath;
-  query?: never | undefined;
+  query?: DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -316509,6 +317274,19 @@ export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyStatus200 = TeamsDevicesFallbackDomainResponseCollection
 
 export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -316516,7 +317294,7 @@ export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyStatus400 =
 export type DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyOptions = {
   body?: never | undefined;
   path: DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyPath;
-  query?: never | undefined;
+  query?: DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -316580,6 +317358,19 @@ export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyPath = {
   accountId: TeamsDevicesIdentifier;
 }
 
+export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
 export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyStatus200 = TeamsDevicesSplitTunnelIncludeResponseCollection
 
 export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyStatus400 = TeamsDevicesApiResponseCommonFailure
@@ -316587,7 +317378,7 @@ export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyStatus400 = 
 export type DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyOptions = {
   body?: never | undefined;
   path: DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyPath;
-  query?: never | undefined;
+  query?: DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -324419,7 +325210,7 @@ export type DnsSettingsForAnAccountListDnsSettingsPath = {
 
 export type DnsSettingsForAnAccountListDnsSettingsStatus200 = DnsSettingsDnsResponseSingle
 
-export type DnsSettingsForAnAccountListDnsSettingsStatus400 = DnsSettingsDnsResponseSingle & DnsSettingsApiResponseCommonFailure
+export type DnsSettingsForAnAccountListDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsSettingsForAnAccountListDnsSettingsOptions = {
   body?: never | undefined;
@@ -324449,7 +325240,7 @@ export type DnsSettingsForAnAccountUpdateDnsSettingsPath = {
 
 export type DnsSettingsForAnAccountUpdateDnsSettingsStatus200 = DnsSettingsDnsResponseSingle
 
-export type DnsSettingsForAnAccountUpdateDnsSettingsStatus400 = DnsSettingsDnsResponseSingle & DnsSettingsApiResponseCommonFailure
+export type DnsSettingsForAnAccountUpdateDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsSettingsForAnAccountUpdateDnsSettingsBody = DnsSettingsAccountSettingsPatch
 
@@ -324755,7 +325546,7 @@ export type DnsViewsForAnAccountListInternalDnsViewsQuery = {
 
 export type DnsViewsForAnAccountListInternalDnsViewsStatus200 = DnsSettingsDnsViewResponseCollection
 
-export type DnsViewsForAnAccountListInternalDnsViewsStatus400 = DnsSettingsDnsViewResponseCollection & DnsSettingsApiResponseCommonFailure
+export type DnsViewsForAnAccountListInternalDnsViewsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsViewsForAnAccountListInternalDnsViewsOptions = {
   body?: never | undefined;
@@ -324785,7 +325576,7 @@ export type DnsViewsForAnAccountCreateInternalDnsViewsPath = {
 
 export type DnsViewsForAnAccountCreateInternalDnsViewsStatus200 = DnsSettingsDnsViewResponseSingle
 
-export type DnsViewsForAnAccountCreateInternalDnsViewsStatus400 = DnsSettingsDnsViewResponseSingle & DnsSettingsApiResponseCommonFailure
+export type DnsViewsForAnAccountCreateInternalDnsViewsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsViewsForAnAccountCreateInternalDnsViewsBody = Omit<NonNullable<DnsSettingsDnsViewPost>, 'created_time' | 'modified_time'>
 
@@ -324877,7 +325668,7 @@ export type DnsViewsForAnAccountGetInternalDnsViewPath = {
 
 export type DnsViewsForAnAccountGetInternalDnsViewStatus200 = DnsSettingsDnsViewResponseSingle
 
-export type DnsViewsForAnAccountGetInternalDnsViewStatus400 = DnsSettingsDnsViewResponseSingle & DnsSettingsApiResponseCommonFailure
+export type DnsViewsForAnAccountGetInternalDnsViewStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsViewsForAnAccountGetInternalDnsViewOptions = {
   body?: never | undefined;
@@ -324913,7 +325704,7 @@ export type DnsViewsForAnAccountUpdateInternalDnsViewPath = {
 
 export type DnsViewsForAnAccountUpdateInternalDnsViewStatus200 = DnsSettingsDnsViewResponseSingle
 
-export type DnsViewsForAnAccountUpdateInternalDnsViewStatus400 = DnsSettingsDnsViewResponseSingle & DnsSettingsApiResponseCommonFailure
+export type DnsViewsForAnAccountUpdateInternalDnsViewStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsViewsForAnAccountUpdateInternalDnsViewBody = Omit<NonNullable<DnsSettingsDnsViewPatch>, 'created_time' | 'modified_time'>
 
@@ -325925,7 +326716,7 @@ export type EmailSecurityGetPhishguardReportsQuery = {
    *
    * Format: `date`
    * @deprecated
-   * @example 2020-08-01T00:00:00Z
+   * @example 2020-08-01
    */
   from_date?: string | undefined;
   /**
@@ -325933,7 +326724,7 @@ export type EmailSecurityGetPhishguardReportsQuery = {
    *
    * Format: `date`
    * @deprecated
-   * @example 2020-09-01T00:00:00Z
+   * @example 2020-09-01
    */
   to_date?: string | undefined;
   /**
@@ -353906,9 +354697,10 @@ export type PagesDeploymentCreateDeploymentBody = {
   'functions-filepath-routing-config.json'?: Blob | undefined;
   /**
    * @description JSON-encoded object mapping deployment file paths to their uploaded content hashes.
+   * Each hash must be the 32-character lowercase hexadecimal key the file was uploaded with.
    * Required for Direct Upload deployments. Maximum 20,000 entries.
    *
-   * @example {"index.html": "abc123", "style.css": "def456"}
+   * @example {"/index.html": "a948904f2f0f479b8f936b8a0c5d9882", "/style.css": "b026324c6904b2a9cb4b88d6d61c81d1"}
    */
   manifest?: string | undefined;
   /**
@@ -363778,12 +364570,12 @@ export type GetOrgAnalyticsPath = {
 export type GetOrgAnalyticsQuery = {
   /**
    * @description start date in YYYY-MM-DD format
-   * @example 2022-09-01T00:00:00Z
+   * @example 2022-09-01
    */
   start_date?: string | undefined;
   /**
    * @description end date in YYYY-MM-DD format
-   * @example 2022-09-22T00:00:00Z
+   * @example 2022-09-22
    */
   end_date?: string | undefined;
 }
@@ -387216,7 +388008,7 @@ export type UrlscannerSearchScansV2Status200 = {
     };
     task: {
       /**
-       * @example 2024-09-30T23:54:02.881Z
+       * @example 2024-09-30T23:54:02.881000+00:00
        */
       time: string;
       /**
@@ -399743,7 +400535,7 @@ export type WorkerVersionsUploadVersionBody = {
     cache_options?: WorkersCacheOptions | undefined;
     /**
      * @description Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-     * @example 2021-01-01T00:00:00Z
+     * @example 2021-01-01
      */
     compatibility_date?: WorkersCompatibilityDate | undefined;
     /**
@@ -409395,7 +410187,7 @@ export type RadarGetCveCapecStatus200 = {
       mitigations?: string[] | undefined;
       /**
        * @description When MITRE last changed it, `YYYY-MM-DD`.
-       * @example 2025-04-03T00:00:00Z
+       * @example 2025-04-03
        */
       modified?: string | undefined;
       /**
@@ -409503,7 +410295,7 @@ export type RadarGetCveCapecStatus200 = {
       status: string;
       /**
        * @description When MITRE added it, `YYYY-MM-DD`.
-       * @example 2006-07-19T00:00:00Z
+       * @example 2006-07-19
        */
       submitted?: string | undefined;
       /**
@@ -409744,7 +410536,7 @@ export type RadarGetCveCweStatus200 = {
       }[] | undefined;
       /**
        * @description When MITRE last changed it, `YYYY-MM-DD`.
-       * @example 2025-04-03T00:00:00Z
+       * @example 2025-04-03
        */
       modified?: string | undefined;
       /**
@@ -409924,7 +410716,7 @@ export type RadarGetCveCweStatus200 = {
       status: string;
       /**
        * @description When MITRE added it, `YYYY-MM-DD`.
-       * @example 2006-07-19T00:00:00Z
+       * @example 2006-07-19
        */
       submitted?: string | undefined;
       /**
@@ -410549,7 +411341,7 @@ export type RadarGetCveStatus200 = {
         }[] | undefined;
         /**
          * @description When MITRE last changed it, `YYYY-MM-DD`.
-         * @example 2025-04-03T00:00:00Z
+         * @example 2025-04-03
          */
         modified?: string | undefined;
         /**
@@ -410674,7 +411466,7 @@ export type RadarGetCveStatus200 = {
         }[] | undefined;
         /**
          * @description When MITRE added it, `YYYY-MM-DD`.
-         * @example 2006-07-19T00:00:00Z
+         * @example 2006-07-19
          */
         submitted?: string | undefined;
         /**
@@ -410825,7 +411617,7 @@ export type RadarGetCveEpssStatus200 = {
       changed?: number | undefined;
       /**
        * @description The day, `YYYY-MM-DD`.
-       * @example 2025-03-17T00:00:00Z
+       * @example 2025-03-17
        */
       date: string;
       /**
@@ -410844,7 +411636,7 @@ export type RadarGetCveEpssStatus200 = {
     scores: {
       /**
        * @description The day the score and percentile took effect, `YYYY-MM-DD`.
-       * @example 2024-04-13T00:00:00Z
+       * @example 2024-04-13
        */
       date: string;
       /**
@@ -410864,7 +411656,7 @@ export type RadarGetCveEpssStatus200 = {
     }[];
     /**
      * @description The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.
-     * @example 2026-11-26T00:00:00Z
+     * @example 2026-11-26
      */
     until: string | null;
   };
@@ -427238,7 +428030,7 @@ export type DnsSettingsForAZoneListDnsSettingsPath = {
 
 export type DnsSettingsForAZoneListDnsSettingsStatus200 = DnsSettingsDnsResponseSingle2
 
-export type DnsSettingsForAZoneListDnsSettingsStatus400 = DnsSettingsDnsResponseSingle2 & DnsSettingsApiResponseCommonFailure
+export type DnsSettingsForAZoneListDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsSettingsForAZoneListDnsSettingsOptions = {
   body?: never | undefined;
@@ -427268,7 +428060,7 @@ export type DnsSettingsForAZoneUpdateDnsSettingsPath = {
 
 export type DnsSettingsForAZoneUpdateDnsSettingsStatus200 = DnsSettingsDnsResponseSingle2
 
-export type DnsSettingsForAZoneUpdateDnsSettingsStatus400 = DnsSettingsDnsResponseSingle2 & DnsSettingsApiResponseCommonFailure
+export type DnsSettingsForAZoneUpdateDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type DnsSettingsForAZoneUpdateDnsSettingsBody = DnsSettingsDnsSettingsZonePatch
 
@@ -431724,7 +432516,7 @@ export type Zones0HoldDeleteQuery = {
    * then automatically re-enabled by the system at the time specified
    * in this RFC3339-formatted timestamp. Otherwise, the hold will be
    * disabled indefinitely. `hold_after` cannot be provided for CDN-only zones.
-   * @example 2023-01-31T15:56:36Z
+   * @example 2023-01-31T15:56:36+00:00
    */
   hold_after?: string | undefined;
 }
@@ -431778,7 +432570,7 @@ export type Zones0HoldGetStatus200 = ZonesApiResponseSingle2 & {
      */
     hold?: boolean | undefined;
     /**
-     * @example 2023-01-31T15:56:36Z
+     * @example 2023-01-31T15:56:36+00:00
      */
     hold_after?: string | undefined;
     /**
@@ -431840,7 +432632,7 @@ export type Zones0HoldPatchBody = {
    * no effect on an existing, enabled hold. Providing an empty string will set its value
    * to the current time. Providing `null` will disable the hold indefinitely.
    * @default ''
-   * @example 2023-01-31T15:56:36Z
+   * @example 2023-01-31T15:56:36+00:00
    */
   hold_after?: (string | null) | undefined;
   /**
@@ -431898,7 +432690,7 @@ export type Zones0HoldPostStatus200 = ZonesApiResponseSingle2 & {
      */
     hold?: boolean | undefined;
     /**
-     * @example 2023-01-31T15:56:36Z
+     * @example 2023-01-31T15:56:36+00:00
      */
     hold_after?: string | undefined;
     /**
@@ -442895,11 +443687,6 @@ export type NelSettingsGetStatus401 = NelConfigApiResponseFailure
 /**
  * @description API error response envelope.
  */
-export type NelSettingsGetStatus403 = NelConfigApiResponseFailure
-
-/**
- * @description API error response envelope.
- */
 export type NelSettingsGetStatus500 = NelConfigApiResponseFailure
 
 export type NelSettingsGetOptions = {
@@ -442912,7 +443699,6 @@ export type NelSettingsGetOptions = {
 export type NelSettingsGetResponses = {
   '200': NelSettingsGetStatus200;
   '401': NelSettingsGetStatus401;
-  '403': NelSettingsGetStatus403;
   '500': NelSettingsGetStatus500;
 }
 
@@ -452839,7 +453625,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdDnsSettingsPath = {
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdDnsSettingsStatus200 = DnsSettingsDnsResponseSingle
 
-export type GeneratedGetAccountOrZoneAccountOrZoneIdDnsSettingsStatus400 = DnsSettingsDnsResponseSingle & DnsSettingsApiResponseCommonFailure
+export type GeneratedGetAccountOrZoneAccountOrZoneIdDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdDnsSettingsOptions = {
   body?: never | undefined;
@@ -452880,7 +453666,7 @@ export type GeneratedPatchAccountOrZoneAccountOrZoneIdDnsSettingsPath = {
 
 export type GeneratedPatchAccountOrZoneAccountOrZoneIdDnsSettingsStatus200 = DnsSettingsDnsResponseSingle
 
-export type GeneratedPatchAccountOrZoneAccountOrZoneIdDnsSettingsStatus400 = DnsSettingsDnsResponseSingle & DnsSettingsApiResponseCommonFailure
+export type GeneratedPatchAccountOrZoneAccountOrZoneIdDnsSettingsStatus400 = DnsSettingsApiResponseCommonFailure
 
 export type GeneratedPatchAccountOrZoneAccountOrZoneIdDnsSettingsBody = DnsSettingsAccountSettingsPatch
 

@@ -4687,24 +4687,30 @@ import type {
 	DevicesGetDeviceSettingsPolicyByIdResponse,
 	DevicesGetDeviceSettingsPolicyByIdStatus400,
 	DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyPath,
+	DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyQuery,
 	DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyResponse,
 	DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyStatus400,
 	DevicesGetLocalDomainFallbackListPath,
+	DevicesGetLocalDomainFallbackListQuery,
 	DevicesGetLocalDomainFallbackListResponse,
 	DevicesGetLocalDomainFallbackListStatus400,
 	DevicesGetPolicyCertificatesPath,
 	DevicesGetPolicyCertificatesResponse,
 	DevicesGetPolicyCertificatesStatus400,
 	DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyPath,
+	DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyQuery,
 	DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyResponse,
 	DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyStatus400,
 	DevicesGetSplitTunnelExcludeListPath,
+	DevicesGetSplitTunnelExcludeListQuery,
 	DevicesGetSplitTunnelExcludeListResponse,
 	DevicesGetSplitTunnelExcludeListStatus400,
 	DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyPath,
+	DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyQuery,
 	DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyResponse,
 	DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyStatus400,
 	DevicesGetSplitTunnelIncludeListPath,
+	DevicesGetSplitTunnelIncludeListQuery,
 	DevicesGetSplitTunnelIncludeListResponse,
 	DevicesGetSplitTunnelIncludeListStatus400,
 	DevicesListAdminOverrideCodeForDevicePath,
@@ -9852,7 +9858,6 @@ import type {
 	NelSettingsGetPath,
 	NelSettingsGetResponse,
 	NelSettingsGetStatus401,
-	NelSettingsGetStatus403,
 	NelSettingsGetStatus500,
 	NetworkQualityCreateAuthorizationTokenBody,
 	NetworkQualityCreateAuthorizationTokenPath,
@@ -10923,6 +10928,20 @@ import type {
 	PostCreateEventRelationshipPath,
 	PostCreateEventRelationshipResponse,
 	PostCreateEventRelationshipStatus400,
+	PostDashboardAssetMultipartAbortBody,
+	PostDashboardAssetMultipartAbortPath,
+	PostDashboardAssetMultipartAbortResponse,
+	PostDashboardAssetMultipartAbortStatus403,
+	PostDashboardAssetMultipartCompleteBody,
+	PostDashboardAssetMultipartCompletePath,
+	PostDashboardAssetMultipartCompleteResponse,
+	PostDashboardAssetMultipartCompleteStatus400,
+	PostDashboardAssetMultipartCompleteStatus403,
+	PostDashboardAssetMultipartCreateBody,
+	PostDashboardAssetMultipartCreatePath,
+	PostDashboardAssetMultipartCreateResponse,
+	PostDashboardAssetMultipartCreateStatus404,
+	PostDashboardAssetMultipartCreateStatus413,
 	PostDashboardAssetUploadBody,
 	PostDashboardAssetUploadPath,
 	PostDashboardAssetUploadResponse,
@@ -11365,6 +11384,13 @@ import type {
 	PutAccountsAccountIdLogpushTransformersTransformerIdPath,
 	PutAccountsAccountIdLogpushTransformersTransformerIdResponse,
 	PutAccountsAccountIdLogpushTransformersTransformerIdStatus400,
+	PutDashboardAssetMultipartPartPath,
+	PutDashboardAssetMultipartPartQuery,
+	PutDashboardAssetMultipartPartResponse,
+	PutDashboardAssetMultipartPartStatus400,
+	PutDashboardAssetMultipartPartStatus403,
+	PutDashboardAssetMultipartPartStatus411,
+	PutDashboardAssetMultipartPartStatus413,
 	PutDatasetPreferencesUpdateBody,
 	PutDatasetPreferencesUpdatePath,
 	PutDatasetPreferencesUpdateResponse,
@@ -12856,6 +12882,7 @@ import type {
 	RequestReviewBody,
 	RequestReviewPath,
 	RequestReviewResponse,
+	RequestReviewStatus400,
 	RequestReviewStatus401,
 	RequestReviewStatus403,
 	RequestReviewStatus409,
@@ -28763,6 +28790,7 @@ export async function requestReview(
 	const data = await request<
 		RequestReviewResponse,
 		ErrorWrapper<
+			| RequestReviewStatus400
 			| RequestReviewStatus401
 			| RequestReviewStatus403
 			| RequestReviewStatus409
@@ -40028,8 +40056,8 @@ export async function aigConfigFetchProviders(
 }
 
 /**
- * @summary Rotate a provider key
- * @description Replaces the stored API key of a provider key configuration. Only the key can change.
+ * @summary Update a provider config
+ * @description Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.
  * @link /accounts/{accountId}/ai-gateway/gateways/{gatewayId}/provider_configs/{id}
  */
 export async function aigConfigUpdateProviders(
@@ -46323,7 +46351,7 @@ export async function artifactsReposRefsList(
 
 /**
  * @summary Shallow fork a repository
- * @description Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
+ * @description Copies the tree of one commit from a source repository in the same account into an existing empty repository as a single parentless commit. Source and target namespaces may have different jurisdictions; copied data is stored in the target namespace’s jurisdiction.
  * @link /accounts/{accountId}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork
  */
 export async function artifactsReposShallowFork(
@@ -66554,6 +66582,210 @@ export async function getDashboardAssetList(
 }
 
 /**
+ * @summary Start a chunked asset upload (Customer)
+ * @description Starts a multipart upload for a file too large for a single request. Returns the upload id, key and part plan: send `part_count` parts of `part_size` bytes (the last may be smaller) to the parts endpoint, then complete.
+ * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart
+ */
+export async function postDashboardAssetMultipartCreate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PostDashboardAssetMultipartCreatePath;
+		body?: PostDashboardAssetMultipartCreateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.projectType == null || String(pathParams.projectType) === "") {
+		throw new Error(`Missing required path parameter: projectType`);
+	}
+
+	if (pathParams?.requestId == null || String(pathParams.requestId) === "") {
+		throw new Error(`Missing required path parameter: requestId`);
+	}
+	const data = await request<
+		PostDashboardAssetMultipartCreateResponse,
+		ErrorWrapper<
+			PostDashboardAssetMultipartCreateStatus404 | PostDashboardAssetMultipartCreateStatus413
+		>,
+		PostDashboardAssetMultipartCreateBody,
+		Record<string, string>,
+		Record<string, string>,
+		PostDashboardAssetMultipartCreatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/requests/${encodeURIComponent(String(pathParams.projectType))}/${encodeURIComponent(String(pathParams.requestId))}/assets/multipart`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Abort a chunked asset upload (Customer)
+ * @description Discards an unfinished multipart upload and any parts already sent.
+ * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/abort
+ */
+export async function postDashboardAssetMultipartAbort(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PostDashboardAssetMultipartAbortPath;
+		body?: PostDashboardAssetMultipartAbortBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.projectType == null || String(pathParams.projectType) === "") {
+		throw new Error(`Missing required path parameter: projectType`);
+	}
+
+	if (pathParams?.requestId == null || String(pathParams.requestId) === "") {
+		throw new Error(`Missing required path parameter: requestId`);
+	}
+	const data = await request<
+		PostDashboardAssetMultipartAbortResponse,
+		ErrorWrapper<PostDashboardAssetMultipartAbortStatus403>,
+		PostDashboardAssetMultipartAbortBody,
+		Record<string, string>,
+		Record<string, string>,
+		PostDashboardAssetMultipartAbortPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/requests/${encodeURIComponent(String(pathParams.projectType))}/${encodeURIComponent(String(pathParams.requestId))}/assets/multipart/abort`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Complete a chunked asset upload (Customer)
+ * @description Joins the uploaded parts and records the file as an asset on the request. Size, name and type are taken from what was stored. Safe to retry with the same body: a retry returns the same asset.
+ * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/complete
+ */
+export async function postDashboardAssetMultipartComplete(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: PostDashboardAssetMultipartCompletePath;
+		body?: PostDashboardAssetMultipartCompleteBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.projectType == null || String(pathParams.projectType) === "") {
+		throw new Error(`Missing required path parameter: projectType`);
+	}
+
+	if (pathParams?.requestId == null || String(pathParams.requestId) === "") {
+		throw new Error(`Missing required path parameter: requestId`);
+	}
+	const data = await request<
+		PostDashboardAssetMultipartCompleteResponse,
+		ErrorWrapper<
+			PostDashboardAssetMultipartCompleteStatus400 | PostDashboardAssetMultipartCompleteStatus403
+		>,
+		PostDashboardAssetMultipartCompleteBody,
+		Record<string, string>,
+		Record<string, string>,
+		PostDashboardAssetMultipartCompletePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/requests/${encodeURIComponent(String(pathParams.projectType))}/${encodeURIComponent(String(pathParams.requestId))}/assets/multipart/complete`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Upload one part of a chunked asset upload (Customer)
+ * @description Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 104857600 bytes). The body is streamed to storage. Keep the returned etag for complete.
+ * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/parts/{partNumber}
+ */
+export async function putDashboardAssetMultipartPart(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: PutDashboardAssetMultipartPartPath;
+		body?: Blob | ArrayBuffer | Uint8Array | ReadableStream | string;
+		queryParams: PutDashboardAssetMultipartPartQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.projectType == null || String(pathParams.projectType) === "") {
+		throw new Error(`Missing required path parameter: projectType`);
+	}
+
+	if (pathParams?.requestId == null || String(pathParams.requestId) === "") {
+		throw new Error(`Missing required path parameter: requestId`);
+	}
+
+	if (pathParams?.partNumber == null || String(pathParams.partNumber) === "") {
+		throw new Error(`Missing required path parameter: partNumber`);
+	}
+	const data = await request<
+		PutDashboardAssetMultipartPartResponse,
+		ErrorWrapper<
+			| PutDashboardAssetMultipartPartStatus400
+			| PutDashboardAssetMultipartPartStatus403
+			| PutDashboardAssetMultipartPartStatus411
+			| PutDashboardAssetMultipartPartStatus413
+		>,
+		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
+		Record<string, string>,
+		PutDashboardAssetMultipartPartQuery,
+		PutDashboardAssetMultipartPartPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/v2/requests/${encodeURIComponent(String(pathParams.projectType))}/${encodeURIComponent(String(pathParams.requestId))}/assets/multipart/parts/${encodeURIComponent(String(pathParams.partNumber))}`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { "Content-Type": "application/octet-stream", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Upload asset to request (Customer)
  * @description Upload a file asset to R2 storage and associate it with a request. Customer can only upload to their own account.
  * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/upload
@@ -76727,9 +76959,11 @@ export async function devicesDeleteSplitTunnelExcludeList(
 export async function devicesGetSplitTunnelExcludeList(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetSplitTunnelExcludeListPath;
+		queryParams?: Partial<DevicesGetSplitTunnelExcludeListQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -76743,11 +76977,12 @@ export async function devicesGetSplitTunnelExcludeList(
 		ErrorWrapper<DevicesGetSplitTunnelExcludeListStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetSplitTunnelExcludeListQuery>,
 		DevicesGetSplitTunnelExcludeListPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/exclude`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -76841,9 +77076,11 @@ export async function devicesDeleteLocalDomainFallbackList(
 export async function devicesGetLocalDomainFallbackList(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetLocalDomainFallbackListPath;
+		queryParams?: Partial<DevicesGetLocalDomainFallbackListQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -76857,11 +77094,12 @@ export async function devicesGetLocalDomainFallbackList(
 		ErrorWrapper<DevicesGetLocalDomainFallbackListStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetLocalDomainFallbackListQuery>,
 		DevicesGetLocalDomainFallbackListPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/fallback_domains`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -76916,9 +77154,11 @@ export async function devicesSetLocalDomainFallbackList(
 export async function devicesGetSplitTunnelIncludeList(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetSplitTunnelIncludeListPath;
+		queryParams?: Partial<DevicesGetSplitTunnelIncludeListQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -76932,11 +77172,12 @@ export async function devicesGetSplitTunnelIncludeList(
 		ErrorWrapper<DevicesGetSplitTunnelIncludeListStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetSplitTunnelIncludeListQuery>,
 		DevicesGetSplitTunnelIncludeListPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/include`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -77157,9 +77398,11 @@ export async function devicesDeleteSplitTunnelExcludeListForADeviceSettingsPolic
 export async function devicesGetSplitTunnelExcludeListForADeviceSettingsPolicy(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyPath;
+		queryParams?: Partial<DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -77177,11 +77420,12 @@ export async function devicesGetSplitTunnelExcludeListForADeviceSettingsPolicy(
 		ErrorWrapper<DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyQuery>,
 		DevicesGetSplitTunnelExcludeListForADeviceSettingsPolicyPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/${encodeURIComponent(String(pathParams.policyId))}/exclude`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -77283,9 +77527,11 @@ export async function devicesDeleteLocalDomainFallbackListForADeviceSettingsPoli
 export async function devicesGetLocalDomainFallbackListForADeviceSettingsPolicy(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyPath;
+		queryParams?: Partial<DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -77303,11 +77549,12 @@ export async function devicesGetLocalDomainFallbackListForADeviceSettingsPolicy(
 		ErrorWrapper<DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyQuery>,
 		DevicesGetLocalDomainFallbackListForADeviceSettingsPolicyPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/${encodeURIComponent(String(pathParams.policyId))}/fallback_domains`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -77366,9 +77613,11 @@ export async function devicesSetLocalDomainFallbackListForADeviceSettingsPolicy(
 export async function devicesGetSplitTunnelIncludeListForADeviceSettingsPolicy(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyPath;
+		queryParams?: Partial<DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -77386,11 +77635,12 @@ export async function devicesGetSplitTunnelIncludeListForADeviceSettingsPolicy(
 		ErrorWrapper<DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyQuery>,
 		DevicesGetSplitTunnelIncludeListForADeviceSettingsPolicyPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/policy/${encodeURIComponent(String(pathParams.policyId))}/include`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -172046,7 +172296,7 @@ export async function nelSettingsGet(
 	}
 	const data = await request<
 		NelSettingsGetResponse,
-		ErrorWrapper<NelSettingsGetStatus401 | NelSettingsGetStatus403 | NelSettingsGetStatus500>,
+		ErrorWrapper<NelSettingsGetStatus401 | NelSettingsGetStatus500>,
 		null,
 		Record<string, string>,
 		Record<string, string>,
@@ -186214,6 +186464,14 @@ export const operationsByPath = {
 		putRequestUpdate,
 	"GET /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/list":
 		getDashboardAssetList,
+	"POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart":
+		postDashboardAssetMultipartCreate,
+	"POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/abort":
+		postDashboardAssetMultipartAbort,
+	"POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/complete":
+		postDashboardAssetMultipartComplete,
+	"PUT /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/parts/{partNumber}":
+		putDashboardAssetMultipartPart,
 	"POST /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/upload":
 		postDashboardAssetUpload,
 	"GET /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/{assetId}/download":
@@ -191992,6 +192250,10 @@ export const operationsByTag = {
 	},
 	dashboardAssets: {
 		getDashboardAssetList,
+		postDashboardAssetMultipartCreate,
+		postDashboardAssetMultipartAbort,
+		postDashboardAssetMultipartComplete,
+		putDashboardAssetMultipartPart,
 		postDashboardAssetUpload,
 		getDashboardAssetDownload,
 	},
@@ -197403,7 +197665,13 @@ export const tagDictionary = {
 	},
 	dashboardAssets: {
 		GET: ["getDashboardAssetList", "getDashboardAssetDownload"],
-		POST: ["postDashboardAssetUpload"],
+		POST: [
+			"postDashboardAssetMultipartCreate",
+			"postDashboardAssetMultipartAbort",
+			"postDashboardAssetMultipartComplete",
+			"postDashboardAssetUpload",
+		],
+		PUT: ["putDashboardAssetMultipartPart"],
 	},
 	rfiMessages: {
 		GET: ["getMessageList", "getMessageRead"],
