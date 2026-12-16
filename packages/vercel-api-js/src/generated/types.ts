@@ -14650,10 +14650,17 @@ export type UserEvent = {
 				  }
 				| {
 						algorithm: string;
+						appId?: string | undefined;
+						grantId?: string | undefined;
 						issuerId: string;
 						issuerName: string;
+						issuerUrl?: string | undefined;
 						managedBy?: string | undefined;
 						origin: string;
+						/**
+						 * @description The kind of the policy attached while creating the issuer, if any.
+						 */
+						policyKind?: string | undefined;
 				  }
 				| {
 						issuerId: string;
@@ -14666,16 +14673,35 @@ export type UserEvent = {
 						keyId?: string | undefined;
 				  }
 				| {
+						appId?: string | undefined;
 						clientId?: string | undefined;
 						environments?: string[] | undefined;
+						grantId?: string | undefined;
 						issuerId: string;
 						issuerName: string;
+						issuerUrl?: string | undefined;
 						kind: string;
 						projectId?: string | undefined;
 				  }
 				| {
+						appId?: string | undefined;
+						/**
+						 * @description The names of the fields the update changed. Their values stay out of the event, which every team member can read.
+						 */
+						changedFields?: string[] | undefined;
+						grantId?: string | undefined;
 						issuerId: string;
 						issuerName: string;
+						issuerUrl?: string | undefined;
+						kind: string;
+						policyKey: string;
+				  }
+				| {
+						appId?: string | undefined;
+						grantId?: string | undefined;
+						issuerId: string;
+						issuerName: string;
+						issuerUrl?: string | undefined;
 						kind: string;
 						policyKey: string;
 				  }
@@ -16838,6 +16864,10 @@ export type UserEvent = {
 						 */
 						policy: {
 							/**
+							 * @description Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+							 */
+							accessTokenTtl?: (number | null) | undefined;
+							/**
 							 * @description Claim matchers an OIDC token must satisfy to use the policy.
 							 */
 							claims: {
@@ -16882,6 +16912,10 @@ export type UserEvent = {
 						 */
 						after: {
 							/**
+							 * @description Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+							 */
+							accessTokenTtl?: (number | null) | undefined;
+							/**
 							 * @description Claim matchers an OIDC token must satisfy to use the policy.
 							 */
 							claims: {
@@ -16922,6 +16956,10 @@ export type UserEvent = {
 						 * @description A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
 						 */
 						before: {
+							/**
+							 * @description Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+							 */
+							accessTokenTtl?: (number | null) | undefined;
 							/**
 							 * @description Claim matchers an OIDC token must satisfy to use the policy.
 							 */
@@ -36670,6 +36708,10 @@ export type GetProjectBoxesStatus200 = {
 						timeoutSeconds?: number | undefined;
 				  }
 				| undefined;
+			/**
+			 * @description ID of the perimeter the daemon runs in. Absent when it runs in none.
+			 */
+			perimeter?: string | undefined;
 			resources: {
 				requests: {
 					memory: string;
@@ -53375,6 +53417,9 @@ export type GetOrderStatus200 = {
 											reason: "authentication-required";
 									  }
 									| undefined;
+						  }
+						| {
+								code: "retry-later";
 						  }
 						| {
 								code: "tld-outage";
@@ -73873,6 +73918,8 @@ export type SignKmsMessageStatus404 = unknown;
 
 export type SignKmsMessageStatus429 = unknown;
 
+export type SignKmsMessageStatus500 = unknown;
+
 export type SignKmsMessageBody =
 	| {
 			/**
@@ -73898,6 +73945,7 @@ export type SignKmsMessageResponses = {
 	"403": SignKmsMessageStatus403;
 	"404": SignKmsMessageStatus404;
 	"429": SignKmsMessageStatus429;
+	"500": SignKmsMessageStatus500;
 };
 
 /**
@@ -73941,6 +73989,8 @@ export type SignKmsTokenStatus404 = unknown;
 
 export type SignKmsTokenStatus429 = unknown;
 
+export type SignKmsTokenStatus500 = unknown;
+
 export type SignKmsTokenBody =
 	| {
 			/**
@@ -73973,6 +74023,7 @@ export type SignKmsTokenResponses = {
 	"403": SignKmsTokenStatus403;
 	"404": SignKmsTokenStatus404;
 	"429": SignKmsTokenStatus429;
+	"500": SignKmsTokenStatus500;
 };
 
 /**
@@ -74373,6 +74424,8 @@ export type CreateKmsIssuerStatus409 = unknown;
 
 export type CreateKmsIssuerStatus410 = unknown;
 
+export type CreateKmsIssuerStatus500 = unknown;
+
 export const createKmsIssuerRequestAlgorithmEnum = {
 	ES256: "ES256",
 	ES384: "ES384",
@@ -74424,7 +74477,7 @@ export type CreateKmsIssuerBody =
 								 */
 								environments: string[];
 								/**
-								 * @description The claims that KMS should include in signed JWTs for this policy.
+								 * @description The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 								 */
 								tokenClaims?:
 									| {
@@ -74439,7 +74492,7 @@ export type CreateKmsIssuerBody =
 								 */
 								clientId: string;
 								/**
-								 * @description The claims that KMS should include in signed JWTs for this policy.
+								 * @description The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 								 */
 								tokenClaims?:
 									| {
@@ -74454,7 +74507,7 @@ export type CreateKmsIssuerBody =
 								 */
 								integrationId: string;
 								/**
-								 * @description The claims that KMS should include in signed JWTs for this policy.
+								 * @description The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 								 */
 								tokenClaims?:
 									| {
@@ -74492,6 +74545,7 @@ export type CreateKmsIssuerResponses = {
 	"404": CreateKmsIssuerStatus404;
 	"409": CreateKmsIssuerStatus409;
 	"410": CreateKmsIssuerStatus410;
+	"500": CreateKmsIssuerStatus500;
 };
 
 /**
@@ -74588,6 +74642,8 @@ export type CreateKmsSigningKeyStatus409 = unknown;
 
 export type CreateKmsSigningKeyStatus410 = unknown;
 
+export type CreateKmsSigningKeyStatus500 = unknown;
+
 export const createKmsSigningKeyRequestActivationEnum = {
 	automatic: "automatic",
 	manual: "manual",
@@ -74639,6 +74695,7 @@ export type CreateKmsSigningKeyResponses = {
 	"404": CreateKmsSigningKeyStatus404;
 	"409": CreateKmsSigningKeyStatus409;
 	"410": CreateKmsSigningKeyStatus410;
+	"500": CreateKmsSigningKeyStatus500;
 };
 
 /**
@@ -74739,6 +74796,8 @@ export type ActivateKmsSigningKeyStatus409 = unknown;
 
 export type ActivateKmsSigningKeyStatus410 = unknown;
 
+export type ActivateKmsSigningKeyStatus500 = unknown;
+
 export type ActivateKmsSigningKeyBody =
 	| {
 			/**
@@ -74764,6 +74823,7 @@ export type ActivateKmsSigningKeyResponses = {
 	"404": ActivateKmsSigningKeyStatus404;
 	"409": ActivateKmsSigningKeyStatus409;
 	"410": ActivateKmsSigningKeyStatus410;
+	"500": ActivateKmsSigningKeyStatus500;
 };
 
 /**
@@ -74960,6 +75020,8 @@ export type RevokeKmsSigningKeyStatus409 = unknown;
 
 export type RevokeKmsSigningKeyStatus410 = unknown;
 
+export type RevokeKmsSigningKeyStatus500 = unknown;
+
 export type RevokeKmsSigningKeyOptions = {
 	body?: never | undefined;
 	path: RevokeKmsSigningKeyPath;
@@ -74975,6 +75037,7 @@ export type RevokeKmsSigningKeyResponses = {
 	"404": RevokeKmsSigningKeyStatus404;
 	"409": RevokeKmsSigningKeyStatus409;
 	"410": RevokeKmsSigningKeyStatus410;
+	"500": RevokeKmsSigningKeyStatus500;
 };
 
 /**
@@ -75165,6 +75228,8 @@ export type GetKmsIssuerStatus404 = unknown;
 
 export type GetKmsIssuerStatus410 = unknown;
 
+export type GetKmsIssuerStatus500 = unknown;
+
 export type GetKmsIssuerOptions = {
 	body?: never | undefined;
 	path: GetKmsIssuerPath;
@@ -75179,6 +75244,7 @@ export type GetKmsIssuerResponses = {
 	"403": GetKmsIssuerStatus403;
 	"404": GetKmsIssuerStatus404;
 	"410": GetKmsIssuerStatus410;
+	"500": GetKmsIssuerStatus500;
 };
 
 /**
@@ -75371,6 +75437,8 @@ export type UpdateKmsIssuerStatus409 = unknown;
 
 export type UpdateKmsIssuerStatus410 = unknown;
 
+export type UpdateKmsIssuerStatus500 = unknown;
+
 export type UpdateKmsIssuerBody =
 	| {
 			/**
@@ -75403,6 +75471,7 @@ export type UpdateKmsIssuerResponses = {
 	"404": UpdateKmsIssuerStatus404;
 	"409": UpdateKmsIssuerStatus409;
 	"410": UpdateKmsIssuerStatus410;
+	"500": UpdateKmsIssuerStatus500;
 };
 
 /**
@@ -75440,7 +75509,11 @@ export type DeleteKmsIssuerStatus403 = unknown;
 
 export type DeleteKmsIssuerStatus404 = unknown;
 
+export type DeleteKmsIssuerStatus409 = unknown;
+
 export type DeleteKmsIssuerStatus410 = unknown;
+
+export type DeleteKmsIssuerStatus500 = unknown;
 
 export type DeleteKmsIssuerOptions = {
 	body?: never | undefined;
@@ -75455,7 +75528,9 @@ export type DeleteKmsIssuerResponses = {
 	"401": DeleteKmsIssuerStatus401;
 	"403": DeleteKmsIssuerStatus403;
 	"404": DeleteKmsIssuerStatus404;
+	"409": DeleteKmsIssuerStatus409;
 	"410": DeleteKmsIssuerStatus410;
+	"500": DeleteKmsIssuerStatus500;
 };
 
 /**
@@ -75531,7 +75606,11 @@ export type CreateKmsIssuerPolicyStatus403 = unknown;
 
 export type CreateKmsIssuerPolicyStatus404 = unknown;
 
+export type CreateKmsIssuerPolicyStatus409 = unknown;
+
 export type CreateKmsIssuerPolicyStatus410 = unknown;
+
+export type CreateKmsIssuerPolicyStatus500 = unknown;
 
 export type CreateKmsIssuerPolicyBody =
 	| {
@@ -75545,7 +75624,7 @@ export type CreateKmsIssuerPolicyBody =
 			 */
 			environments: string[];
 			/**
-			 * @description The claims that KMS should include in signed JWTs for this policy.
+			 * @description The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 			 */
 			tokenClaims?:
 				| {
@@ -75568,13 +75647,23 @@ export type CreateKmsIssuerPolicyResponses = {
 	"401": CreateKmsIssuerPolicyStatus401;
 	"403": CreateKmsIssuerPolicyStatus403;
 	"404": CreateKmsIssuerPolicyStatus404;
+	"409": CreateKmsIssuerPolicyStatus409;
 	"410": CreateKmsIssuerPolicyStatus410;
+	"500": CreateKmsIssuerPolicyStatus500;
 };
 
 /**
  * @description Union of all possible responses
  */
 export type CreateKmsIssuerPolicyResponse = CreateKmsIssuerPolicyStatus201;
+
+export const updateKmsIssuerPolicyKindEnum = {
+	"project-grant": "project-grant",
+	"oidc-grant": "oidc-grant",
+} as const;
+
+export type UpdateKmsIssuerPolicyKindEnumKey =
+	(typeof updateKmsIssuerPolicyKindEnum)[keyof typeof updateKmsIssuerPolicyKindEnum];
 
 export type UpdateKmsIssuerPolicyPath = {
 	/**
@@ -75584,9 +75673,9 @@ export type UpdateKmsIssuerPolicyPath = {
 	/**
 	 * @description The issuer policy kind.
 	 */
-	kind: "project-grant";
+	kind: UpdateKmsIssuerPolicyKindEnumKey;
 	/**
-	 * @description The policy identifier.
+	 * @description The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
 	 */
 	policyKey: string;
 };
@@ -75652,7 +75741,11 @@ export type UpdateKmsIssuerPolicyStatus403 = unknown;
 
 export type UpdateKmsIssuerPolicyStatus404 = unknown;
 
+export type UpdateKmsIssuerPolicyStatus409 = unknown;
+
 export type UpdateKmsIssuerPolicyStatus410 = unknown;
+
+export type UpdateKmsIssuerPolicyStatus500 = unknown;
 
 export type UpdateKmsIssuerPolicyBody =
 	| {
@@ -75661,7 +75754,7 @@ export type UpdateKmsIssuerPolicyBody =
 			 */
 			environments?: string[] | undefined;
 			/**
-			 * @description The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.
+			 * @description The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.
 			 */
 			tokenClaims?:
 				| ({
@@ -75684,7 +75777,9 @@ export type UpdateKmsIssuerPolicyResponses = {
 	"401": UpdateKmsIssuerPolicyStatus401;
 	"403": UpdateKmsIssuerPolicyStatus403;
 	"404": UpdateKmsIssuerPolicyStatus404;
+	"409": UpdateKmsIssuerPolicyStatus409;
 	"410": UpdateKmsIssuerPolicyStatus410;
+	"500": UpdateKmsIssuerPolicyStatus500;
 };
 
 /**
@@ -75695,6 +75790,7 @@ export type UpdateKmsIssuerPolicyResponse = UpdateKmsIssuerPolicyStatus200;
 export const deleteKmsIssuerPolicyKindEnum = {
 	"project-grant": "project-grant",
 	"connex-grant": "connex-grant",
+	"oidc-grant": "oidc-grant",
 	"integration-tokens-grant": "integration-tokens-grant",
 } as const;
 
@@ -75711,7 +75807,7 @@ export type DeleteKmsIssuerPolicyPath = {
 	 */
 	kind: DeleteKmsIssuerPolicyKindEnumKey;
 	/**
-	 * @description The policy identifier.
+	 * @description The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
 	 */
 	policyKey: string;
 };
@@ -75739,7 +75835,11 @@ export type DeleteKmsIssuerPolicyStatus403 = unknown;
 
 export type DeleteKmsIssuerPolicyStatus404 = unknown;
 
+export type DeleteKmsIssuerPolicyStatus409 = unknown;
+
 export type DeleteKmsIssuerPolicyStatus410 = unknown;
+
+export type DeleteKmsIssuerPolicyStatus500 = unknown;
 
 export type DeleteKmsIssuerPolicyOptions = {
 	body?: never | undefined;
@@ -75754,7 +75854,9 @@ export type DeleteKmsIssuerPolicyResponses = {
 	"401": DeleteKmsIssuerPolicyStatus401;
 	"403": DeleteKmsIssuerPolicyStatus403;
 	"404": DeleteKmsIssuerPolicyStatus404;
+	"409": DeleteKmsIssuerPolicyStatus409;
 	"410": DeleteKmsIssuerPolicyStatus410;
+	"500": DeleteKmsIssuerPolicyStatus500;
 };
 
 /**
@@ -99128,9 +99230,9 @@ export type GetProjectStatus200EnvTargetEnumKey =
 	(typeof getProjectStatus200EnvTargetEnum)[keyof typeof getProjectStatus200EnvTargetEnum];
 
 export const getProjectStatus200EnvTarget = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type GetProjectStatus200EnvTargetKey =
@@ -103259,10 +103361,19 @@ export const updateProjectStatus200DismissedToastsValue = {
 export type UpdateProjectStatus200DismissedToastsValueKey =
 	(typeof updateProjectStatus200DismissedToastsValue)[keyof typeof updateProjectStatus200DismissedToastsValue];
 
-export const updateProjectStatus200EnvTarget = {
-	production: "production",
-	preview: "preview",
+export const updateProjectStatus200EnvTargetEnum = {
 	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type UpdateProjectStatus200EnvTargetEnumKey =
+	(typeof updateProjectStatus200EnvTargetEnum)[keyof typeof updateProjectStatus200EnvTargetEnum];
+
+export const updateProjectStatus200EnvTarget = {
+	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type UpdateProjectStatus200EnvTargetKey =
@@ -104561,7 +104672,9 @@ export type UpdateProjectStatus200 = {
 				 * @description This is used to identify variables that have been migrated from type secret to sensitive.
 				 */
 				sunsetSecretId?: string | undefined;
-				target?: (string[] | UpdateProjectStatus200EnvTargetKey) | undefined;
+				target?:
+					| (UpdateProjectStatus200EnvTargetEnumKey[] | UpdateProjectStatus200EnvTargetKey)
+					| undefined;
 				type: UpdateProjectStatus200EnvTypeEnumKey;
 				updatedAt?: number | undefined;
 				updatedBy?: (string | null) | undefined;
@@ -118883,18 +118996,18 @@ export type CreateProjectEnvQuery = {
 };
 
 export const createProjectEnvStatus201CreatedTargetEnum = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type CreateProjectEnvStatus201CreatedTargetEnumKey =
 	(typeof createProjectEnvStatus201CreatedTargetEnum)[keyof typeof createProjectEnvStatus201CreatedTargetEnum];
 
 export const createProjectEnvStatus201CreatedTarget = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type CreateProjectEnvStatus201CreatedTargetKey =
@@ -118919,10 +119032,19 @@ export const createProjectEnvStatus201CreatedVisibilityEnum = {
 export type CreateProjectEnvStatus201CreatedVisibilityEnumKey =
 	(typeof createProjectEnvStatus201CreatedVisibilityEnum)[keyof typeof createProjectEnvStatus201CreatedVisibilityEnum];
 
-export const createProjectEnvStatus201CreatedTarget2 = {
-	production: "production",
-	preview: "preview",
+export const createProjectEnvStatus201CreatedTargetEnum2 = {
 	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type CreateProjectEnvStatus201CreatedTargetEnum2Key =
+	(typeof createProjectEnvStatus201CreatedTargetEnum2)[keyof typeof createProjectEnvStatus201CreatedTargetEnum2];
+
+export const createProjectEnvStatus201CreatedTarget2 = {
+	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type CreateProjectEnvStatus201CreatedTarget2Key =
@@ -118957,18 +119079,18 @@ export type CreateProjectEnvStatus201FailedErrorTargetEnumKey =
 	(typeof createProjectEnvStatus201FailedErrorTargetEnum)[keyof typeof createProjectEnvStatus201FailedErrorTargetEnum];
 
 export const createProjectEnvStatus201FailedErrorTarget = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type CreateProjectEnvStatus201FailedErrorTargetKey =
 	(typeof createProjectEnvStatus201FailedErrorTarget)[keyof typeof createProjectEnvStatus201FailedErrorTarget];
 
 export const createProjectEnvStatus201FailedErrorValueEnum = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type CreateProjectEnvStatus201FailedErrorValueEnumKey =
@@ -119214,7 +119336,12 @@ export type CreateProjectEnvStatus201 = {
 						 * @description This is used to identify variables that have been migrated from type secret to sensitive.
 						 */
 						sunsetSecretId?: string | undefined;
-						target?: (string[] | CreateProjectEnvStatus201CreatedTarget2Key) | undefined;
+						target?:
+							| (
+									| CreateProjectEnvStatus201CreatedTargetEnum2Key[]
+									| CreateProjectEnvStatus201CreatedTarget2Key
+							  )
+							| undefined;
 						type: CreateProjectEnvStatus201CreatedTypeEnum2Key;
 						updatedAt?: number | undefined;
 						updatedBy?: (string | null) | undefined;
@@ -119490,9 +119617,9 @@ export type GetProjectEnvStatus200TargetEnumKey =
 	(typeof getProjectEnvStatus200TargetEnum)[keyof typeof getProjectEnvStatus200TargetEnum];
 
 export const getProjectEnvStatus200Target = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type GetProjectEnvStatus200TargetKey =
@@ -119518,18 +119645,18 @@ export type GetProjectEnvStatus200VisibilityEnumKey =
 	(typeof getProjectEnvStatus200VisibilityEnum)[keyof typeof getProjectEnvStatus200VisibilityEnum];
 
 export const getProjectEnvStatus200TargetEnum2 = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type GetProjectEnvStatus200TargetEnum2Key =
 	(typeof getProjectEnvStatus200TargetEnum2)[keyof typeof getProjectEnvStatus200TargetEnum2];
 
 export const getProjectEnvStatus200Target2 = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type GetProjectEnvStatus200Target2Key =
@@ -119554,10 +119681,19 @@ export const getProjectEnvStatus200VisibilityEnum2 = {
 export type GetProjectEnvStatus200VisibilityEnum2Key =
 	(typeof getProjectEnvStatus200VisibilityEnum2)[keyof typeof getProjectEnvStatus200VisibilityEnum2];
 
-export const getProjectEnvStatus200Target3 = {
-	production: "production",
-	preview: "preview",
+export const getProjectEnvStatus200TargetEnum3 = {
 	development: "development",
+	preview: "preview",
+	production: "production",
+} as const;
+
+export type GetProjectEnvStatus200TargetEnum3Key =
+	(typeof getProjectEnvStatus200TargetEnum3)[keyof typeof getProjectEnvStatus200TargetEnum3];
+
+export const getProjectEnvStatus200Target3 = {
+	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type GetProjectEnvStatus200Target3Key =
@@ -119904,7 +120040,9 @@ export type GetProjectEnvStatus200 =
 			 * @description This is used to identify variables that have been migrated from type secret to sensitive.
 			 */
 			sunsetSecretId?: string | undefined;
-			target?: (string[] | GetProjectEnvStatus200Target3Key) | undefined;
+			target?:
+				| (GetProjectEnvStatus200TargetEnum3Key[] | GetProjectEnvStatus200Target3Key)
+				| undefined;
 			type: GetProjectEnvStatus200TypeEnum3Key;
 			updatedAt?: number | undefined;
 			updatedBy?: (string | null) | undefined;
@@ -119987,9 +120125,9 @@ export type RemoveProjectEnvStatus200TargetEnumKey =
 	(typeof removeProjectEnvStatus200TargetEnum)[keyof typeof removeProjectEnvStatus200TargetEnum];
 
 export const removeProjectEnvStatus200Target = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type RemoveProjectEnvStatus200TargetKey =
@@ -120024,9 +120162,9 @@ export type RemoveProjectEnvStatus200TargetEnum2Key =
 	(typeof removeProjectEnvStatus200TargetEnum2)[keyof typeof removeProjectEnvStatus200TargetEnum2];
 
 export const removeProjectEnvStatus200Target2 = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type RemoveProjectEnvStatus200Target2Key =
@@ -120061,9 +120199,9 @@ export type RemoveProjectEnvStatus200TargetEnum3Key =
 	(typeof removeProjectEnvStatus200TargetEnum3)[keyof typeof removeProjectEnvStatus200TargetEnum3];
 
 export const removeProjectEnvStatus200Target3 = {
-	production: "production",
-	preview: "preview",
 	development: "development",
+	preview: "preview",
+	production: "production",
 } as const;
 
 export type RemoveProjectEnvStatus200Target3Key =
@@ -120089,7 +120227,7 @@ export type RemoveProjectEnvStatus200VisibilityEnum3Key =
 	(typeof removeProjectEnvStatus200VisibilityEnum3)[keyof typeof removeProjectEnvStatus200VisibilityEnum3];
 
 export type RemoveProjectEnvStatus200 =
-	| ({
+	| {
 			comment?: string | undefined;
 			configurationId?: (string | null) | undefined;
 			contentHint?:
@@ -120210,7 +120348,7 @@ export type RemoveProjectEnvStatus200 =
 			 * @description User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
 			 */
 			visibility?: RemoveProjectEnvStatus200VisibilityEnumKey | undefined;
-	  } | null)[]
+	  }[]
 	| {
 			comment?: string | undefined;
 			configurationId?: (string | null) | undefined;
@@ -120321,7 +120459,7 @@ export type RemoveProjectEnvStatus200 =
 			 * @description This is used to identify variables that have been migrated from type secret to sensitive.
 			 */
 			sunsetSecretId?: string | undefined;
-			system?: (false | true) | undefined;
+			system: false | true;
 			target?:
 				| (RemoveProjectEnvStatus200TargetEnum2Key[] | RemoveProjectEnvStatus200Target2Key)
 				| undefined;
@@ -120334,7 +120472,7 @@ export type RemoveProjectEnvStatus200 =
 			 */
 			visibility?: RemoveProjectEnvStatus200VisibilityEnum2Key | undefined;
 	  }
-	| ({
+	| {
 			comment?: string | undefined;
 			configurationId?: (string | null) | undefined;
 			contentHint?:
@@ -120455,7 +120593,7 @@ export type RemoveProjectEnvStatus200 =
 			 * @description User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
 			 */
 			visibility?: RemoveProjectEnvStatus200VisibilityEnum3Key | undefined;
-	  } | null);
+	  };
 
 export type RemoveProjectEnvStatus400 = unknown;
 
@@ -167388,6 +167526,9 @@ export const createWebhookStatus200EventsEnum = {
 	"page-integrity.script.detected": "page-integrity.script.detected",
 	"project-created": "project-created",
 	"project-removed": "project-removed",
+	"project.connection.created": "project.connection.created",
+	"project.connection.deleted": "project.connection.deleted",
+	"project.connection.updated": "project.connection.updated",
 	"project.created": "project.created",
 	"project.domain.created": "project.domain.created",
 	"project.domain.deleted": "project.domain.deleted",
@@ -167570,6 +167711,9 @@ export const createWebhookRequestEventsEnum = {
 	"page-integrity.script.detected": "page-integrity.script.detected",
 	"project-created": "project-created",
 	"project-removed": "project-removed",
+	"project.connection.created": "project.connection.created",
+	"project.connection.deleted": "project.connection.deleted",
+	"project.connection.updated": "project.connection.updated",
 	"project.created": "project.created",
 	"project.domain.created": "project.domain.created",
 	"project.domain.deleted": "project.domain.deleted",
@@ -167747,6 +167891,9 @@ export const getWebhooksStatus200EventsEnum = {
 	"page-integrity.script.detected": "page-integrity.script.detected",
 	"project-created": "project-created",
 	"project-removed": "project-removed",
+	"project.connection.created": "project.connection.created",
+	"project.connection.deleted": "project.connection.deleted",
+	"project.connection.updated": "project.connection.updated",
 	"project.created": "project.created",
 	"project.domain.created": "project.domain.created",
 	"project.domain.deleted": "project.domain.deleted",
@@ -167957,6 +168104,9 @@ export const getWebhooksStatus200EventsEnum2 = {
 	"page-integrity.script.detected": "page-integrity.script.detected",
 	"project-created": "project-created",
 	"project-removed": "project-removed",
+	"project.connection.created": "project.connection.created",
+	"project.connection.deleted": "project.connection.deleted",
+	"project.connection.updated": "project.connection.updated",
 	"project.created": "project.created",
 	"project.domain.created": "project.domain.created",
 	"project.domain.deleted": "project.domain.deleted",
@@ -168221,6 +168371,9 @@ export const getWebhookStatus200EventsEnum = {
 	"page-integrity.script.detected": "page-integrity.script.detected",
 	"project-created": "project-created",
 	"project-removed": "project-removed",
+	"project.connection.created": "project.connection.created",
+	"project.connection.deleted": "project.connection.deleted",
+	"project.connection.updated": "project.connection.updated",
 	"project.created": "project.created",
 	"project.domain.created": "project.domain.created",
 	"project.domain.deleted": "project.domain.deleted",
