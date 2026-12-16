@@ -4598,6 +4598,7 @@ export const chatsResolveTaskRequestTaskConnectedMcpPresetNamesEnum = {
 	Nitrosend: "Nitrosend",
 	Datadog: "Datadog",
 	Amplitude: "Amplitude",
+	Auth0: "Auth0",
 } as const;
 
 export type ChatsResolveTaskRequestTaskConnectedMcpPresetNamesEnumKey =

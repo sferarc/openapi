@@ -3979,6 +3979,7 @@ export const chatsResolveTaskBodySchema = z.strictObject({
 						"Nitrosend",
 						"Datadog",
 						"Amplitude",
+						"Auth0",
 					]),
 				)
 				.optional()
