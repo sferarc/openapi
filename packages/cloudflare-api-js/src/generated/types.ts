@@ -1488,6 +1488,50 @@ export type AaaSchemasResponseCollection = AaaApiResponseCommon2 & {
 }
 
 /**
+ * @description HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+ * These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.
+ * @minLength 1
+ * @maxLength 128
+ * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+ */
+export type AaaWebhookHeaderName = string
+
+/**
+ * @description Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+ * @default false
+ */
+export type AaaWebhookHeaderSecret = boolean
+
+export type AaaWebhookHeaderResponse = {
+  /**
+   * @description HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+   *
+   * These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+   * @example X-MCP-Subscription-Id
+   */
+  name: AaaWebhookHeaderName;
+  /**
+   * @description Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+   * @default false
+   * @example false
+   */
+  secret: AaaWebhookHeaderSecret;
+  /**
+   * @description Header value. Omitted for secret headers.
+   * @example 0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10
+   */
+  value?: string | undefined;
+}
+
+/**
+ * @description Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.
+ */
+export type AaaWebhookHeadersResponse = AaaWebhookHeaderResponse[]
+
+/**
  * @description The unique identifier of a webhook
  * @maxLength 32
  */
@@ -1511,6 +1555,10 @@ export type AaaWebhooks = {
    * @example 2020-10-26T18:25:04.532316Z
    */
   readonly created_at?: AaaCreatedAt | undefined;
+  /**
+   * @description Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.
+   */
+  headers?: AaaWebhookHeadersResponse | undefined;
   /**
    * @description The unique identifier of a webhook
    * @maxLength 32
@@ -1727,6 +1775,75 @@ export type AaaUnsubscribeEmailSingleResponse = AaaApiResponseSingle & {
    */
   result?: AaaUnsubscribeEmail | undefined;
 }
+
+/**
+ * @description Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace.
+ * @minLength 1
+ * @maxLength 4096
+ */
+export type AaaWebhookHeaderValue = string
+
+export type AaaWebhookHeaderCreateRequest = {
+  /**
+   * @description HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+   *
+   * These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+   * @example X-MCP-Subscription-Id
+   */
+  name: AaaWebhookHeaderName;
+  /**
+   * @description Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+   * @default false
+   * @example false
+   */
+  secret?: AaaWebhookHeaderSecret | undefined;
+  /**
+   * @description Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace.
+   * @minLength 1
+   * @maxLength 4096
+   * @example 0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10
+   */
+  value: AaaWebhookHeaderValue;
+}
+
+export type AaaWebhookHeaderUpdateRequest = {
+  /**
+   * @description HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+   *
+   * These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.
+   * @minLength 1
+   * @maxLength 128
+   * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+   * @example X-MCP-Subscription-Id
+   */
+  name: AaaWebhookHeaderName;
+  /**
+   * @description Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+   * @default false
+   * @example false
+   */
+  secret?: AaaWebhookHeaderSecret | undefined;
+  /**
+   * @description Header value. Required unless the header is secret, where omitting it keeps the stored value for the header with the same name.
+   * @minLength 1
+   * @maxLength 4096
+   * @example 0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10
+   */
+  value?: AaaWebhookHeaderValue | undefined;
+}
+
+/**
+ * @description Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.
+ */
+export type AaaWebhookHeadersCreateRequest = AaaWebhookHeaderCreateRequest[]
+
+/**
+ * @description Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.
+ */
+export type AaaWebhookHeadersUpdateRequest = AaaWebhookHeaderUpdateRequest[]
 
 export type AaaWebhooksComponentsSchemasResponseCollection = AaaApiResponseCommon2 & {
   result?: AaaWebhooks[] | undefined;
@@ -8855,12 +8972,17 @@ export type AccessOidc = AccessIdentityProvider & {
      */
     pkce_enabled?: boolean | undefined;
     /**
+     * @description Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.
+     * @default false
+     */
+    public_client?: boolean | undefined;
+    /**
      * @description OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
      * @example ["openid","email","profile"]
      */
     scopes?: string[] | undefined;
     /**
-     * @description The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+     * @description The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
      * @example https://accounts.google.com/o/oauth2/token
      */
     token_url?: string | undefined;
@@ -9033,12 +9155,21 @@ export type AccessOidc2 = AccessIdentityProvider2 & {
      */
     claims?: string[] | undefined;
     /**
+     * @description Enable Proof Key for Code Exchange (PKCE)
+     */
+    pkce_enabled?: boolean | undefined;
+    /**
+     * @description Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.
+     * @default false
+     */
+    public_client?: boolean | undefined;
+    /**
      * @description OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
      * @example ["openid","email","profile"]
      */
     scopes?: string[] | undefined;
     /**
-     * @description The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+     * @description The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
      * @example https://accounts.google.com/o/oauth2/token
      */
     token_url?: string | undefined;
@@ -16611,6 +16742,116 @@ export const apiShieldSelectorOperationState = {
 } as const;
 
 export type ApiShieldSelectorOperationStateKey = (typeof apiShieldSelectorOperationState)[keyof typeof apiShieldSelectorOperationState]
+
+export const apiShieldSessionIdentifierNamedFieldTypeEnum = {
+  header: 'header',
+  cookie: 'cookie',
+} as const;
+
+export type ApiShieldSessionIdentifierNamedFieldTypeEnumKey = (typeof apiShieldSessionIdentifierNamedFieldTypeEnum)[keyof typeof apiShieldSessionIdentifierNamedFieldTypeEnum]
+
+/**
+ * @description A header or cookie whose value identifies the session.
+ */
+export type ApiShieldSessionIdentifierNamedField = {
+  /**
+   * @description The header or cookie name, up to 128 bytes. Header names are case-insensitive and
+   * are returned in lowercase. Cookie names must follow RFC 6265.
+   *
+   * @maxLength 128
+   * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+   * @example sid
+   */
+  name: string;
+  /**
+   * @description Whether the value comes from a header or a cookie.
+   * @example cookie
+   */
+  type: ApiShieldSessionIdentifierNamedFieldTypeEnumKey;
+}
+
+export const apiShieldSessionIdentifierSourceTypeEnum = {
+  header: 'header',
+  cookie: 'cookie',
+} as const;
+
+export type ApiShieldSessionIdentifierSourceTypeEnumKey = (typeof apiShieldSessionIdentifierSourceTypeEnum)[keyof typeof apiShieldSessionIdentifierSourceTypeEnum]
+
+/**
+ * @description A header or cookie that a JWT can come in.
+ */
+export type ApiShieldSessionIdentifierSource = {
+  /**
+   * @description The header or cookie name, up to 128 bytes. Header names are case-insensitive and
+   * are returned in lowercase. Cookie names must follow RFC 6265.
+   *
+   * @maxLength 128
+   * @pattern ^[!#$%&'*+.^_`|~0-9A-Za-z-]+$
+   * @example authorization
+   */
+  name: string;
+  /**
+   * @description Whether the token comes in a header or a cookie.
+   * @example header
+   */
+  type: ApiShieldSessionIdentifierSourceTypeEnumKey;
+}
+
+/**
+ * @description A claim in a JWT whose value identifies the session. Cloudflare reads the token from each
+ * source in order, removing a prefix such as `Bearer `, and uses the claim from the first
+ * token that has it.
+ */
+export type ApiShieldSessionIdentifierClaimField = {
+  /**
+   * @description The claim's path as an RFC 9535 JSONPath, up to 128 bytes. It must point to one value,
+   * using only names of up to 32 characters and array indexes. `$.exp`, `$.iat`, `$.jti`
+   * and `$.nbf` aren't allowed, since they change with every token. The path is returned
+   * in dot notation where possible, so `$['user']['id']` comes back as `$.user.id`.
+   *
+   * @maxLength 128
+   * @example $.sub
+   */
+  claim: string;
+  /**
+   * @description The headers and cookies the token can come in, in the order they're tried. You can
+   * send up to 4. A claim set up with Token Configurations shows all of their sources,
+   * which can be more than 4.
+   *
+   */
+  sources: ApiShieldSessionIdentifierSource[];
+  /**
+   * @description The value comes from a claim of a JWT.
+   * @example jwt_claim
+   */
+  type: 'jwt_claim';
+}
+
+export type ApiShieldSessionIdentifierField = ApiShieldSessionIdentifierNamedField | ApiShieldSessionIdentifierClaimField
+
+/**
+ * @description The fields whose values together identify a session, in order.
+ */
+export type ApiShieldSessionIdentifier = {
+  /**
+   * @description The fields, in order. Empty when the zone has no session identifier.
+   */
+  fields: ApiShieldSessionIdentifierField[];
+}
+
+export type ApiShieldSessionIdentifierResponse = ApiShieldApiResponseCommon & {
+  /**
+   * @description The fields whose values together identify a session, in order.
+   */
+  result: ApiShieldSessionIdentifier;
+}
+
+export type ApiShieldSessionIdentifierUpdate = {
+  /**
+   * @description The fields to use, in order. Each header, cookie or claim can appear only once.
+   */
+  fields: ApiShieldSessionIdentifierField[];
+}
 
 export type ApiShieldSingleOperationResponse = ApiShieldApiResponseCommon & {
   result: ApiShieldOperation & {
@@ -55858,6 +56099,8 @@ export type LexCreateDatasetRequest = {
   fields?: LexLogField[] | undefined;
   /**
    * @description Optional Logpush filter predicate to restrict which events are ingested.
+   * Deprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter
+   * on dataset creation is rejected with HTTP 400.
    * See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
    * for syntax and examples.
    *
@@ -56033,7 +56276,11 @@ export type LexUpdateDatasetRequest = {
    * @description Optional Logpush filter predicate to restrict which events are
    * ingested. If omitted, the existing filter is left unchanged. Set
    * to an empty string (`""`) to clear the filter. Otherwise,
-   * replaces the dataset's filter entirely.
+   * replaces the dataset's filter entirely. Deprecated from
+   * 2027-01-01T00:00:00Z onwards: adding a filter or changing it to a
+   * different filter is rejected with HTTP 400 (omitting the filter,
+   * clearing it with `""`, or resending the existing filter remains
+   * allowed).
    * See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
    * for syntax and examples.
    *
@@ -72342,65 +72589,6 @@ export type PayPerCrawlDaricZoneCanBeEnabledUpdate = {
   id: string;
 }
 
-export const payPerCrawlEnabledDomainLicenseStatusEnum = {
-  active: 'active',
-  expired: 'expired',
-} as const;
-
-export type PayPerCrawlEnabledDomainLicenseStatusEnumKey = (typeof payPerCrawlEnabledDomainLicenseStatusEnum)[keyof typeof payPerCrawlEnabledDomainLicenseStatusEnum]
-
-export type PayPerCrawlEnabledDomain = {
-  /**
-   * @minLength 1
-   */
-  domain: string;
-  /**
-   * @description Earlier non-null exclusive expiration from the accepted price agreement and publisher zone lifecycles, or null when neither expires
-   *
-   * Format: `date-time`
-   */
-  license_expires_at: string | null;
-  /**
-   * @description Whether the selected accepted price agreement is currently active or retained after expiration
-   */
-  license_status: PayPerCrawlEnabledDomainLicenseStatusEnumKey;
-  /**
-   * @description Price of one use under the selected accepted agreement, in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price.
-   *
-   * Format: `int64`
-   */
-  price_usd_microcents: number;
-}
-
-export type PayPerCrawlEnabledDomainsResult = {
-  /**
-   * @description Opaque, account-bound cursor for the next page. It expires after one hour and is null on the final page.
-   */
-  cursor: string | null;
-  domains: PayPerCrawlEnabledDomain[];
-}
-
-export type PayPerCrawlResultInfo = {
-  count?: number | undefined;
-  page?: number | undefined;
-  per_page?: number | undefined;
-  total_count?: number | undefined;
-  /**
-   * @description TotalPages is a pointer so that if TotalPages == 0 we return that there
-   * are indeed 0 pages. omitempty would have removed the field otherwise.
-   * This is important as a customer may be relying on always reading this
-   * property and it should not be absent just because it is 0, only absent
-   * if a value is never provided.
-   */
-  total_pages?: number | undefined;
-}
-
-export type PayPerCrawlEnabledDomainsResponse = {
-  result: PayPerCrawlEnabledDomainsResult;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success: boolean;
-}
-
 /**
  * @description Identifier of a label known to Cloudflare.
  * @maxLength 64
@@ -72503,6 +72691,21 @@ export type PayPerCrawlEnabledPublishersResult = {
    */
   cursor: string | null;
   publishers: PayPerCrawlEnabledPublisher[];
+}
+
+export type PayPerCrawlResultInfo = {
+  count?: number | undefined;
+  page?: number | undefined;
+  per_page?: number | undefined;
+  total_count?: number | undefined;
+  /**
+   * @description TotalPages is a pointer so that if TotalPages == 0 we return that there
+   * are indeed 0 pages. omitempty would have removed the field otherwise.
+   * This is important as a customer may be relying on always reading this
+   * property and it should not be absent just because it is 0, only absent
+   * if a value is never provided.
+   */
+  total_pages?: number | undefined;
 }
 
 export type PayPerCrawlEnabledPublishersResponse = {
@@ -72845,21 +73048,11 @@ export type PayPerCrawlPPUDealsResponse = {
 }
 
 export type PayPerCrawlPPUOperatorConfiguration = {
-  /**
-   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.
-   * @minimum 100000
-   * @maximum 999999900000
-   */
-  default_price_usd_microcents?: (number | null) | undefined;
-  /**
-   * @description Optional: when omitted or null the operator is disabled.
-   */
-  enabled?: (boolean | null) | undefined;
   name: string;
 }
 
 /**
- * @description The operator configuration as write responses return it. Requests cannot set cf_verified.
+ * @description The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.
  */
 export type PayPerCrawlPPUOperatorConfigurationStatus = {
   /**
@@ -72867,12 +73060,9 @@ export type PayPerCrawlPPUOperatorConfigurationStatus = {
    */
   readonly cf_verified: boolean;
   /**
-   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
-   * @minimum 100000
-   * @maximum 999999900000
+   * @description Whether Cloudflare has enabled the operator. Set by Cloudflare only.
    */
-  default_price_usd_microcents: number | null;
-  enabled: boolean;
+  readonly enabled: boolean;
   name: string;
 }
 
@@ -72880,7 +73070,7 @@ export type PayPerCrawlPPUOperatorConfigurationResponse = {
   errors?: PayPerCrawlMsg[] | undefined;
   messages?: PayPerCrawlMsg[] | undefined;
   /**
-   * @description The operator configuration as write responses return it. Requests cannot set cf_verified.
+   * @description The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.
    */
   result?: PayPerCrawlPPUOperatorConfigurationStatus | undefined;
   result_info?: PayPerCrawlResultInfo | undefined;
@@ -72904,12 +73094,9 @@ export type PayPerCrawlPPUOperatorConfigurationResult = {
    */
   readonly cf_verified: boolean;
   /**
-   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
-   * @minimum 100000
-   * @maximum 999999900000
+   * @description Whether Cloudflare has enabled the operator. Set by Cloudflare only.
    */
-  default_price_usd_microcents: number | null;
-  enabled: boolean;
+  readonly enabled: boolean;
   /**
    * @description Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.
    * @pattern ^[0-9a-f]{32}$
@@ -72927,103 +73114,7 @@ export type PayPerCrawlPPUOperatorConfigurationResultResponse = {
 }
 
 export type PayPerCrawlPPUOperatorConfigurationUpdate = {
-  /**
-   * @description Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.
-   * @minimum 100000
-   * @maximum 999999900000
-   */
-  default_price_usd_microcents?: number | undefined;
-  enabled?: boolean | undefined;
-  name?: string | undefined;
-}
-
-export const payPerCrawlPPUPriceStatusEnum = {
-  proposed: 'proposed',
-  accepted: 'accepted',
-  rejected: 'rejected',
-} as const;
-
-export type PayPerCrawlPPUPriceStatusEnumKey = (typeof payPerCrawlPPUPriceStatusEnum)[keyof typeof payPerCrawlPPUPriceStatusEnum]
-
-export type PayPerCrawlPPUPrice = {
-  /**
-   * Format: `date-time`
-   */
-  created_at: string;
-  /**
-   * @description The first accepted price is effective from the start of the current UTC day. A replacement becomes effective at the start of the next UTC day.
-   *
-   * Format: `date-time`
-   */
-  effective_at?: (string | null) | undefined;
-  /**
-   * @description The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead.
-   *
-   * Format: `date-time`
-   */
-  expires_at?: (string | null) | undefined;
-  /**
-   * @description Price of one use in microcents. 1 USD = 100,000,000 microcents.
-   */
-  price_usd_microcents: number;
-  status: PayPerCrawlPPUPriceStatusEnumKey;
-}
-
-export type PayPerCrawlPPUOperatorPrice = {
-  /**
-   * @description Accepted price active at the current time.
-   */
-  current_price?: PayPerCrawlPPUPrice | undefined;
-  /**
-   * @description The operator's default price of one use in microcents.
-   */
-  default_price_usd_microcents: number;
   name: string;
-  /**
-   * @description Stable pay-per-use operator identifier.
-   * @minLength 32
-   * @maxLength 32
-   * @pattern ^[0-9a-f]{32}$
-   */
-  operator_id: string;
-  /**
-   * @description Price proposal awaiting operator acceptance.
-   */
-  proposed_price?: PayPerCrawlPPUPrice | undefined;
-  /**
-   * @description Accepted replacement with a future effective_at.
-   */
-  scheduled_price?: PayPerCrawlPPUPrice | undefined;
-}
-
-export type PayPerCrawlPPUOperatorPrices = {
-  operators: PayPerCrawlPPUOperatorPrice[];
-}
-
-export type PayPerCrawlPPUOperatorPricesResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUOperatorPrices | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
-export const payPerCrawlPPUOperatorProposalActionRequestActionEnum = {
-  accept: 'accept',
-  reject: 'reject',
-} as const;
-
-export type PayPerCrawlPPUOperatorProposalActionRequestActionEnumKey = (typeof payPerCrawlPPUOperatorProposalActionRequestActionEnum)[keyof typeof payPerCrawlPPUOperatorProposalActionRequestActionEnum]
-
-export type PayPerCrawlPPUOperatorProposalActionRequest = {
-  action: PayPerCrawlPPUOperatorProposalActionRequestActionEnumKey;
-  /**
-   * @description Pending pay-per-use price id returned in the operator proposal queue.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  price_id: number;
 }
 
 export type PayPerCrawlPPUOperatorUsageStatsDataPoint = {
@@ -73228,44 +73319,6 @@ export type PayPerCrawlPPUOperatorUsageStatsResponse = {
   success: boolean;
 }
 
-export type PayPerCrawlPPUPriceResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: (PayPerCrawlPPUPrice | null) | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
-export type PayPerCrawlPPUProposal = {
-  /**
-   * Format: `date-time`
-   */
-  created_at: string;
-  /**
-   * @description Use this value to accept or reject this specific pending proposal.
-   *
-   * Format: `int64`
-   */
-  price_id: number;
-  /**
-   * @description Proposed price of one use in microcents.
-   */
-  price_usd_microcents: number;
-  zone_name?: (string | null) | undefined;
-}
-
-export type PayPerCrawlPPUProposals = {
-  proposals: PayPerCrawlPPUProposal[];
-}
-
-export type PayPerCrawlPPUProposalsResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUProposals | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
 export type PayPerCrawlPPUPublisherBalanceAccumulated = {
   /**
    * @description Closed-month publisher earnings not yet assigned to a payout, in USD microcents. 1 USD = 100,000,000 microcents.
@@ -73352,7 +73405,7 @@ export type PayPerCrawlPPUPublisherBalanceStatement = {
    */
   month: string;
   /**
-   * @description Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.
+   * @description Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross.
    *
    * Format: `int64`
    * @minimum 0
@@ -73430,7 +73483,7 @@ export type PayPerCrawlPPUPublisherCatalogResponse = {
      */
     cursor: string | null;
     /**
-     * @description One page of publishers, ordered by name and then publisher_id.
+     * @description One page of publishers, ranked publishers first, then unranked publishers by publisher_name and publisher_id.
      */
     publishers: PayPerCrawlPPUCatalogPublisher[];
   };
@@ -73442,9 +73495,18 @@ export type PayPerCrawlPPUPublisherCatalogResponse = {
 
 export type PayPerCrawlPPUPublisherConfiguration = {
   /**
+   * @description Plain-text description shown in the buyer catalog, or null when it is not set.
+   * @maxLength 5000
+   */
+  description: string | null;
+  /**
    * @description The publisher's display name.
    */
   display_name: string;
+  /**
+   * @description The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher.
+   */
+  domains: string[];
   /**
    * @description Whether Pay Per Use is enabled for the publisher.
    */
@@ -73454,6 +73516,14 @@ export type PayPerCrawlPPUPublisherConfiguration = {
    * @pattern ^[0-9a-f]{32}$
    */
   id: string;
+  /**
+   * @description Sorted labels that classify the publisher, such as its category and topics.
+   */
+  labels: PayPerCrawlPPUDealLabel[];
+  /**
+   * @description Ordered non-binding prices shown to buyers.
+   */
+  suggested_prices: PayPerCrawlPPUPublisherSuggestedPrice[];
 }
 
 export type PayPerCrawlPPUPublisherConfigurationResponse = {
@@ -73466,32 +73536,6 @@ export type PayPerCrawlPPUPublisherConfigurationResponse = {
    */
   success: boolean;
 }
-
-export type PayPerCrawlPPUPublisherPriceAcceptDefaultRequest = {
-  action: 'accept_default';
-}
-
-export type PayPerCrawlPPUPublisherPriceProposeRequest = {
-  action: 'propose';
-  /**
-   * @description Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999.
-   *
-   * Format: `int64`
-   * @minimum 100000
-   * @maximum 999999900000
-   */
-  price_usd_microcents: number;
-}
-
-export type PayPerCrawlPPUPublisherPriceWithdrawRequest = {
-  action: 'withdraw';
-}
-
-export type PayPerCrawlPPUPublisherPriceResumeRequest = {
-  action: 'resume';
-}
-
-export type PayPerCrawlPPUPublisherPriceActionRequest = PayPerCrawlPPUPublisherPriceProposeRequest | PayPerCrawlPPUPublisherPriceWithdrawRequest | PayPerCrawlPPUPublisherPriceAcceptDefaultRequest | PayPerCrawlPPUPublisherPriceResumeRequest
 
 export type PayPerCrawlPPUPublisherSuggestedPricing = {
   /**
@@ -73625,232 +73669,6 @@ export type PayPerCrawlPPUPublisherUsageStatsResponse = {
    * @description Whether the request succeeded. Always true for this response.
    */
   success: boolean;
-}
-
-export type PayPerCrawlPPUUsageStatsBuyer = {
-  /**
-   * @description Stable identifier for the buyer.
-   * @minLength 32
-   * @maxLength 32
-   * @pattern ^[0-9a-f]{32}$
-   */
-  operator_id: string;
-  operator_name: string;
-  /**
-   * @description Full gross value attributed to this buyer over the resolved range before the publisher revenue share.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  total_price_usd_microcents: number;
-  /**
-   * @description Number of units attributed to this buyer over the resolved range.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  unit_count: number;
-  /**
-   * @description Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  usage_count: number;
-}
-
-export type PayPerCrawlPPUUsageStatsDataPoint = {
-  /**
-   * @description Stable identifier for the buyer represented by this data point.
-   * @minLength 32
-   * @maxLength 32
-   * @pattern ^[0-9a-f]{32}$
-   */
-  operator_id: string;
-  operator_name: string;
-  /**
-   * @description Inclusive start of the UTC hour or day represented by this data point.
-   *
-   * Format: `date-time`
-   */
-  period_start: string;
-  /**
-   * @description Full gross value of this data point in USD microcents before the publisher revenue share.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  total_price_usd_microcents: number;
-  /**
-   * @description Number of units represented by this data point.
-   *
-   * Format: `int64`
-   * @minimum 1
-   */
-  unit_count: number;
-  /**
-   * Format: `int64`
-   * @minimum 1
-   */
-  usage_count: number;
-}
-
-export type PayPerCrawlPPUUsageStatsTotals = {
-  /**
-   * @description Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents.
-   *
-   * Format: `int64`
-   * @minimum 0
-   */
-  total_price_usd_microcents: number;
-  /**
-   * @description Number of units reported by those usage events. A zone usage event contributes one unit.
-   *
-   * Format: `int64`
-   * @minimum 0
-   */
-  unit_count: number;
-  /**
-   * @description Number of reported usage events in the selected window. An event counts once, however many units it reports.
-   *
-   * Format: `int64`
-   * @minimum 0
-   */
-  usage_count: number;
-}
-
-export const payPerCrawlPPUUsageStatsIntervalEnum = {
-  hour: 'hour',
-  day: 'day',
-} as const;
-
-export type PayPerCrawlPPUUsageStatsIntervalEnumKey = (typeof payPerCrawlPPUUsageStatsIntervalEnum)[keyof typeof payPerCrawlPPUUsageStatsIntervalEnum]
-
-export type PayPerCrawlPPUUsageStats = {
-  /**
-   * @description Range-wide usage and gross value totals for the current buyer page, ordered by buyer name and operator ID.
-   */
-  buyers: PayPerCrawlPPUUsageStatsBuyer[];
-  /**
-   * @description Sparse time-series data for buyers on the current page.
-   */
-  data: PayPerCrawlPPUUsageStatsDataPoint[];
-  /**
-   * @description UTC aggregation interval selected from the requested range duration.
-   */
-  interval: PayPerCrawlPPUUsageStatsIntervalEnumKey;
-  /**
-   * @description Time the latest included usage-report rollup run finished, or null before the first run completes.
-   *
-   * Format: `date-time`
-   */
-  last_updated_at: string | null;
-  /**
-   * @description Inclusive beginning of the resolved range after UTC interval alignment.
-   *
-   * Format: `date-time`
-   */
-  since: string;
-  totals: PayPerCrawlPPUUsageStatsTotals;
-  /**
-   * @description Exclusive end of the resolved range after UTC interval alignment.
-   *
-   * Format: `date-time`
-   */
-  until: string;
-}
-
-export type PayPerCrawlPPUUsageStatsResponse = {
-  result: PayPerCrawlPPUUsageStats;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success: boolean;
-}
-
-export type PayPerCrawlPPUZoneCanBeEnabled = {
-  can_be_enabled: boolean;
-  /**
-   * @description The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it.
-   *
-   * Format: `date-time`
-   */
-  disabled_at: string | null;
-  enabled: boolean;
-  /**
-   * @description The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period.
-   *
-   * Format: `date-time`
-   */
-  expires_at: string | null;
-  id: string;
-  /**
-   * @description When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable.
-   *
-   * Format: `date-time`
-   */
-  readonly non_billable_since: string | null;
-}
-
-export type PayPerCrawlPPUZoneCanBeEnabledResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUZoneCanBeEnabled | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
-export type PayPerCrawlPPUZoneCanBeEnabledUpdate = {
-  can_be_enabled?: boolean | undefined;
-  id: string;
-}
-
-export type PayPerCrawlPPUZoneConfiguration = {
-  can_be_enabled: boolean;
-  /**
-   * @description The start of the current disabled period after an enabled zone is disabled directly or by eligibility revocation. Null before the first disabled period and while enabled. Restoring eligibility alone does not clear it.
-   *
-   * Format: `date-time`
-   */
-  disabled_at: string | null;
-  enabled: boolean;
-  /**
-   * @description The exclusive end of the zone-level grace period. Existing agreements remain usable until this time while the zone is disabled. Null while enabled or when a disabled zone has no grace period.
-   *
-   * Format: `date-time`
-   */
-  expires_at: string | null;
-}
-
-export type PayPerCrawlPPUZoneConfigurationResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUZoneConfiguration | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
-export type PayPerCrawlPPUZoneConfigurationResult = PayPerCrawlPPUZoneConfiguration & {
-  /**
-   * @description When this zone was classified for local-only, non-billable settlement. Null for billable or unconfigured zones. Immutable.
-   *
-   * Format: `date-time`
-   */
-  readonly non_billable_since: string | null;
-}
-
-export type PayPerCrawlPPUZoneConfigurationResultResponse = {
-  errors?: PayPerCrawlMsg[] | undefined;
-  messages?: PayPerCrawlMsg[] | undefined;
-  result?: PayPerCrawlPPUZoneConfigurationResult | undefined;
-  result_info?: PayPerCrawlResultInfo | undefined;
-  success?: boolean | undefined;
-}
-
-export type PayPerCrawlPPUZoneConfigurationUpdate = {
-  enabled?: boolean | undefined;
-}
-
-export type PayPerCrawlPPUZonesCanBeEnabledPayload = {
-  zones: PayPerCrawlPPUZoneCanBeEnabledUpdate[];
 }
 
 export type PayPerCrawlRESTError = {
@@ -96336,10 +96154,9 @@ export type StreamDirectUploadRequest = {
    */
   encodingMode?: StreamEncodingModeKey | undefined;
   /**
-   * @description The date and time after upload when videos will not be accepted.
+   * @description The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.
    *
    * Format: `date-time`
-   * @default 'Now + 30 minutes'
    * @example 2021-01-02T02:20:00Z
    */
   expiry?: string | undefined;
@@ -205211,6 +205028,31 @@ export type UserSInvitesListInvitationsResponses = {
  */
 export type UserSInvitesListInvitationsResponse = UserSInvitesListInvitationsStatus200
 
+export type LoadBalancerMonitorsListMonitorsQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type LoadBalancerMonitorsListMonitorsStatus200 = LoadBalancingMonitorResponseCollection
 
 export type LoadBalancerMonitorsListMonitorsStatus400 = LoadBalancingApiResponseCommonFailure
@@ -205218,7 +205060,7 @@ export type LoadBalancerMonitorsListMonitorsStatus400 = LoadBalancingApiResponse
 export type LoadBalancerMonitorsListMonitorsOptions = {
   body?: never | undefined;
   path?: never | undefined;
-  query?: never | undefined;
+  query?: LoadBalancerMonitorsListMonitorsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -205257,6 +205099,28 @@ export type LoadBalancerMonitorsCreateMonitorResponse = LoadBalancerMonitorsCrea
 
 export type LoadBalancerPoolsListPoolsQuery = {
   /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+  /**
    * @description The ID of the Monitor to use for checking the health of origins within this pool.
    */
   monitor?: string | undefined;
@@ -205283,6 +205147,31 @@ export type LoadBalancerPoolsListPoolsResponses = {
  */
 export type LoadBalancerPoolsListPoolsResponse = LoadBalancerPoolsListPoolsStatus200
 
+export type LoadBalancerPoolsPatchPoolsQuery = {
+  /**
+   * @description Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type LoadBalancerPoolsPatchPoolsStatus200 = LoadBalancingSchemasResponseCollection
 
 export type LoadBalancerPoolsPatchPoolsStatus400 = LoadBalancingApiResponseCommonFailure
@@ -205298,7 +205187,7 @@ export type LoadBalancerPoolsPatchPoolsBody = {
 export type LoadBalancerPoolsPatchPoolsOptions = {
   body: LoadBalancerPoolsPatchPoolsBody;
   path?: never | undefined;
-  query?: never | undefined;
+  query?: LoadBalancerPoolsPatchPoolsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -205447,6 +205336,19 @@ export type UserLoadBalancerRegionsListRegionsResponses = {
 export type UserLoadBalancerRegionsListRegionsResponse = UserLoadBalancerRegionsListRegionsStatus200
 
 export type LoadBalancerHealthcheckEventsListHealthcheckEventsQuery = {
+  /**
+   * @description Page number of health events, starting at 1.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of health events per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 50
+   */
+  per_page?: number | undefined;
   /**
    * @description End date and time of requesting data period in the ISO8601 format.
    *
@@ -207496,6 +207398,22 @@ export const mcpPortalsApiListPortalsStatus200ResultServersStatusEnum = {
 
 export type McpPortalsApiListPortalsStatus200ResultServersStatusEnumKey = (typeof mcpPortalsApiListPortalsStatus200ResultServersStatusEnum)[keyof typeof mcpPortalsApiListPortalsStatus200ResultServersStatusEnum]
 
+export const mcpPortalsApiListPortalsStatus200ResultServersXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiListPortalsStatus200ResultServersXaaModeEnumKey = (typeof mcpPortalsApiListPortalsStatus200ResultServersXaaModeEnum)[keyof typeof mcpPortalsApiListPortalsStatus200ResultServersXaaModeEnum]
+
+export const mcpPortalsApiListPortalsStatus200ResultServersXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiListPortalsStatus200ResultServersXaaSupportEnumKey = (typeof mcpPortalsApiListPortalsStatus200ResultServersXaaSupportEnum)[keyof typeof mcpPortalsApiListPortalsStatus200ResultServersXaaSupportEnum]
+
 export type McpPortalsApiListPortalsStatus200 = {
   result: {
     /**
@@ -207553,7 +207471,7 @@ export type McpPortalsApiListPortalsStatus200 = {
     secure_web_gateway?: boolean | undefined;
     servers: {
       /**
-       * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+       * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
        */
       readonly auth_config_summary?: {
         auth_mode?: McpPortalsApiListPortalsStatus200ResultServersAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -207582,6 +207500,10 @@ export type McpPortalsApiListPortalsStatus200 = {
        * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
        */
       readonly authentication_status?: McpPortalsApiListPortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
+      /**
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       */
+      automatic_xaa_enabled?: boolean | undefined;
       /**
        * Format: `date-time`
        */
@@ -207752,6 +207674,20 @@ export type McpPortalsApiListPortalsStatus200 = {
          */
         server_enabled?: boolean | undefined;
       }[] | undefined;
+      /**
+       * @description Time of the last successful XAA discovery for this registration.
+       *
+       * Format: `date-time`
+       */
+      readonly xaa_last_checked_at?: (string | null) | undefined;
+      /**
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       */
+      xaa_mode?: McpPortalsApiListPortalsStatus200ResultServersXaaModeEnumKey | undefined;
+      /**
+       * @description Whether the authorization server advertises Cross App Access (XAA) support.
+       */
+      readonly xaa_support?: McpPortalsApiListPortalsStatus200ResultServersXaaSupportEnumKey | undefined;
     }[];
   }[];
   success: boolean;
@@ -207835,6 +207771,22 @@ export const mcpPortalsApiCreatePortalsStatus201ResultServersStatusEnum = {
 
 export type McpPortalsApiCreatePortalsStatus201ResultServersStatusEnumKey = (typeof mcpPortalsApiCreatePortalsStatus201ResultServersStatusEnum)[keyof typeof mcpPortalsApiCreatePortalsStatus201ResultServersStatusEnum]
 
+export const mcpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnumKey = (typeof mcpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnum)[keyof typeof mcpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnum]
+
+export const mcpPortalsApiCreatePortalsStatus201ResultServersXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiCreatePortalsStatus201ResultServersXaaSupportEnumKey = (typeof mcpPortalsApiCreatePortalsStatus201ResultServersXaaSupportEnum)[keyof typeof mcpPortalsApiCreatePortalsStatus201ResultServersXaaSupportEnum]
+
 export type McpPortalsApiCreatePortalsStatus201 = {
   result: {
     /**
@@ -207892,7 +207844,7 @@ export type McpPortalsApiCreatePortalsStatus201 = {
     secure_web_gateway?: boolean | undefined;
     servers: {
       /**
-       * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+       * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
        */
       readonly auth_config_summary?: {
         auth_mode?: McpPortalsApiCreatePortalsStatus201ResultServersAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -207921,6 +207873,10 @@ export type McpPortalsApiCreatePortalsStatus201 = {
        * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
        */
       readonly authentication_status?: McpPortalsApiCreatePortalsStatus201ResultServersAuthenticationStatusEnumKey | undefined;
+      /**
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       */
+      automatic_xaa_enabled?: boolean | undefined;
       /**
        * Format: `date-time`
        */
@@ -208091,6 +208047,20 @@ export type McpPortalsApiCreatePortalsStatus201 = {
          */
         server_enabled?: boolean | undefined;
       }[] | undefined;
+      /**
+       * @description Time of the last successful XAA discovery for this registration.
+       *
+       * Format: `date-time`
+       */
+      readonly xaa_last_checked_at?: (string | null) | undefined;
+      /**
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       */
+      xaa_mode?: McpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnumKey | undefined;
+      /**
+       * @description Whether the authorization server advertises Cross App Access (XAA) support.
+       */
+      readonly xaa_support?: McpPortalsApiCreatePortalsStatus201ResultServersXaaSupportEnumKey | undefined;
     }[];
   };
   success: boolean;
@@ -208424,6 +208394,22 @@ export const mcpPortalsApiFetchGatewaysStatus200ResultServersStatusEnum = {
 
 export type McpPortalsApiFetchGatewaysStatus200ResultServersStatusEnumKey = (typeof mcpPortalsApiFetchGatewaysStatus200ResultServersStatusEnum)[keyof typeof mcpPortalsApiFetchGatewaysStatus200ResultServersStatusEnum]
 
+export const mcpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnumKey = (typeof mcpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnum)[keyof typeof mcpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnum]
+
+export const mcpPortalsApiFetchGatewaysStatus200ResultServersXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiFetchGatewaysStatus200ResultServersXaaSupportEnumKey = (typeof mcpPortalsApiFetchGatewaysStatus200ResultServersXaaSupportEnum)[keyof typeof mcpPortalsApiFetchGatewaysStatus200ResultServersXaaSupportEnum]
+
 export type McpPortalsApiFetchGatewaysStatus200 = {
   result: {
     /**
@@ -208481,7 +208467,7 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
     secure_web_gateway?: boolean | undefined;
     servers: {
       /**
-       * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+       * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
        */
       readonly auth_config_summary?: {
         auth_mode?: McpPortalsApiFetchGatewaysStatus200ResultServersAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -208510,6 +208496,10 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
        * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
        */
       readonly authentication_status?: McpPortalsApiFetchGatewaysStatus200ResultServersAuthenticationStatusEnumKey | undefined;
+      /**
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       */
+      automatic_xaa_enabled?: boolean | undefined;
       /**
        * Format: `date-time`
        */
@@ -208680,6 +208670,20 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
          */
         server_enabled?: boolean | undefined;
       }[] | undefined;
+      /**
+       * @description Time of the last successful XAA discovery for this registration.
+       *
+       * Format: `date-time`
+       */
+      readonly xaa_last_checked_at?: (string | null) | undefined;
+      /**
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       */
+      xaa_mode?: McpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnumKey | undefined;
+      /**
+       * @description Whether the authorization server advertises Cross App Access (XAA) support.
+       */
+      readonly xaa_support?: McpPortalsApiFetchGatewaysStatus200ResultServersXaaSupportEnumKey | undefined;
     }[];
   };
   success: boolean;
@@ -208774,6 +208778,22 @@ export const mcpPortalsApiUpdatePortalsStatus200ResultServersStatusEnum = {
 
 export type McpPortalsApiUpdatePortalsStatus200ResultServersStatusEnumKey = (typeof mcpPortalsApiUpdatePortalsStatus200ResultServersStatusEnum)[keyof typeof mcpPortalsApiUpdatePortalsStatus200ResultServersStatusEnum]
 
+export const mcpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnumKey = (typeof mcpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnum)[keyof typeof mcpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnum]
+
+export const mcpPortalsApiUpdatePortalsStatus200ResultServersXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiUpdatePortalsStatus200ResultServersXaaSupportEnumKey = (typeof mcpPortalsApiUpdatePortalsStatus200ResultServersXaaSupportEnum)[keyof typeof mcpPortalsApiUpdatePortalsStatus200ResultServersXaaSupportEnum]
+
 export type McpPortalsApiUpdatePortalsStatus200 = {
   result: {
     /**
@@ -208831,7 +208851,7 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
     secure_web_gateway?: boolean | undefined;
     servers: {
       /**
-       * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+       * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
        */
       readonly auth_config_summary?: {
         auth_mode?: McpPortalsApiUpdatePortalsStatus200ResultServersAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -208860,6 +208880,10 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
        * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
        */
       readonly authentication_status?: McpPortalsApiUpdatePortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
+      /**
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       */
+      automatic_xaa_enabled?: boolean | undefined;
       /**
        * Format: `date-time`
        */
@@ -209030,6 +209054,20 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
          */
         server_enabled?: boolean | undefined;
       }[] | undefined;
+      /**
+       * @description Time of the last successful XAA discovery for this registration.
+       *
+       * Format: `date-time`
+       */
+      readonly xaa_last_checked_at?: (string | null) | undefined;
+      /**
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       */
+      xaa_mode?: McpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnumKey | undefined;
+      /**
+       * @description Whether the authorization server advertises Cross App Access (XAA) support.
+       */
+      readonly xaa_support?: McpPortalsApiUpdatePortalsStatus200ResultServersXaaSupportEnumKey | undefined;
     }[];
   };
   success: boolean;
@@ -209329,10 +209367,26 @@ export const mcpPortalsApiListServersStatus200ResultStatusEnum = {
 
 export type McpPortalsApiListServersStatus200ResultStatusEnumKey = (typeof mcpPortalsApiListServersStatus200ResultStatusEnum)[keyof typeof mcpPortalsApiListServersStatus200ResultStatusEnum]
 
+export const mcpPortalsApiListServersStatus200ResultXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiListServersStatus200ResultXaaModeEnumKey = (typeof mcpPortalsApiListServersStatus200ResultXaaModeEnum)[keyof typeof mcpPortalsApiListServersStatus200ResultXaaModeEnum]
+
+export const mcpPortalsApiListServersStatus200ResultXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiListServersStatus200ResultXaaSupportEnumKey = (typeof mcpPortalsApiListServersStatus200ResultXaaSupportEnum)[keyof typeof mcpPortalsApiListServersStatus200ResultXaaSupportEnum]
+
 export type McpPortalsApiListServersStatus200 = {
   result: {
     /**
-     * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+     * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
      */
     readonly auth_config_summary?: {
       auth_mode?: McpPortalsApiListServersStatus200ResultAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -209361,6 +209415,10 @@ export type McpPortalsApiListServersStatus200 = {
      * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
      */
     readonly authentication_status?: McpPortalsApiListServersStatus200ResultAuthenticationStatusEnumKey | undefined;
+    /**
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     */
+    automatic_xaa_enabled?: boolean | undefined;
     /**
      * Format: `date-time`
      */
@@ -209504,6 +209562,20 @@ export type McpPortalsApiListServersStatus200 = {
        */
       name: string;
     }[] | undefined;
+    /**
+     * @description Time of the last successful XAA discovery for this registration.
+     *
+     * Format: `date-time`
+     */
+    readonly xaa_last_checked_at?: (string | null) | undefined;
+    /**
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     */
+    xaa_mode?: McpPortalsApiListServersStatus200ResultXaaModeEnumKey | undefined;
+    /**
+     * @description Whether the authorization server advertises Cross App Access (XAA) support.
+     */
+    readonly xaa_support?: McpPortalsApiListServersStatus200ResultXaaSupportEnumKey | undefined;
   }[];
   success: boolean;
 }
@@ -209577,10 +209649,26 @@ export const mcpPortalsApiCreateServersStatus201ResultStatusEnum = {
 
 export type McpPortalsApiCreateServersStatus201ResultStatusEnumKey = (typeof mcpPortalsApiCreateServersStatus201ResultStatusEnum)[keyof typeof mcpPortalsApiCreateServersStatus201ResultStatusEnum]
 
+export const mcpPortalsApiCreateServersStatus201ResultXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiCreateServersStatus201ResultXaaModeEnumKey = (typeof mcpPortalsApiCreateServersStatus201ResultXaaModeEnum)[keyof typeof mcpPortalsApiCreateServersStatus201ResultXaaModeEnum]
+
+export const mcpPortalsApiCreateServersStatus201ResultXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiCreateServersStatus201ResultXaaSupportEnumKey = (typeof mcpPortalsApiCreateServersStatus201ResultXaaSupportEnum)[keyof typeof mcpPortalsApiCreateServersStatus201ResultXaaSupportEnum]
+
 export type McpPortalsApiCreateServersStatus201 = {
   result: {
     /**
-     * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+     * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
      */
     readonly auth_config_summary?: {
       auth_mode?: McpPortalsApiCreateServersStatus201ResultAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -209609,6 +209697,10 @@ export type McpPortalsApiCreateServersStatus201 = {
      * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
      */
     readonly authentication_status?: McpPortalsApiCreateServersStatus201ResultAuthenticationStatusEnumKey | undefined;
+    /**
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     */
+    automatic_xaa_enabled?: boolean | undefined;
     /**
      * Format: `date-time`
      */
@@ -209752,6 +209844,20 @@ export type McpPortalsApiCreateServersStatus201 = {
        */
       name: string;
     }[] | undefined;
+    /**
+     * @description Time of the last successful XAA discovery for this registration.
+     *
+     * Format: `date-time`
+     */
+    readonly xaa_last_checked_at?: (string | null) | undefined;
+    /**
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     */
+    xaa_mode?: McpPortalsApiCreateServersStatus201ResultXaaModeEnumKey | undefined;
+    /**
+     * @description Whether the authorization server advertises Cross App Access (XAA) support.
+     */
+    readonly xaa_support?: McpPortalsApiCreateServersStatus201ResultXaaSupportEnumKey | undefined;
   };
   success: boolean;
 }
@@ -209779,6 +209885,14 @@ export const mcpPortalsApiCreateServersRequestAuthTypeEnum = {
 
 export type McpPortalsApiCreateServersRequestAuthTypeEnumKey = (typeof mcpPortalsApiCreateServersRequestAuthTypeEnum)[keyof typeof mcpPortalsApiCreateServersRequestAuthTypeEnum]
 
+export const mcpPortalsApiCreateServersRequestXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiCreateServersRequestXaaModeEnumKey = (typeof mcpPortalsApiCreateServersRequestXaaModeEnum)[keyof typeof mcpPortalsApiCreateServersRequestXaaModeEnum]
+
 export type McpPortalsApiCreateServersBody = {
   /**
    * @description Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration.
@@ -209790,6 +209904,10 @@ export type McpPortalsApiCreateServersBody = {
    * @example unauthenticated
    */
   auth_type: McpPortalsApiCreateServersRequestAuthTypeEnumKey;
+  /**
+   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+   */
+  automatic_xaa_enabled?: boolean | undefined;
   /**
    * @description Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests.
    */
@@ -209879,6 +209997,10 @@ export type McpPortalsApiCreateServersBody = {
      */
     name: string;
   }[] | undefined;
+  /**
+   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+   */
+  xaa_mode?: McpPortalsApiCreateServersRequestXaaModeEnumKey | undefined;
 } | undefined
 
 export type McpPortalsApiCreateServersOptions = {
@@ -209947,10 +210069,26 @@ export const mcpPortalsApiDeleteServersStatus200ResultStatusEnum = {
 
 export type McpPortalsApiDeleteServersStatus200ResultStatusEnumKey = (typeof mcpPortalsApiDeleteServersStatus200ResultStatusEnum)[keyof typeof mcpPortalsApiDeleteServersStatus200ResultStatusEnum]
 
+export const mcpPortalsApiDeleteServersStatus200ResultXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiDeleteServersStatus200ResultXaaModeEnumKey = (typeof mcpPortalsApiDeleteServersStatus200ResultXaaModeEnum)[keyof typeof mcpPortalsApiDeleteServersStatus200ResultXaaModeEnum]
+
+export const mcpPortalsApiDeleteServersStatus200ResultXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiDeleteServersStatus200ResultXaaSupportEnumKey = (typeof mcpPortalsApiDeleteServersStatus200ResultXaaSupportEnum)[keyof typeof mcpPortalsApiDeleteServersStatus200ResultXaaSupportEnum]
+
 export type McpPortalsApiDeleteServersStatus200 = {
   result: {
     /**
-     * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+     * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
      */
     readonly auth_config_summary?: {
       auth_mode?: McpPortalsApiDeleteServersStatus200ResultAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -209979,6 +210117,10 @@ export type McpPortalsApiDeleteServersStatus200 = {
      * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
      */
     readonly authentication_status?: McpPortalsApiDeleteServersStatus200ResultAuthenticationStatusEnumKey | undefined;
+    /**
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     */
+    automatic_xaa_enabled?: boolean | undefined;
     /**
      * Format: `date-time`
      */
@@ -210122,6 +210264,20 @@ export type McpPortalsApiDeleteServersStatus200 = {
        */
       name: string;
     }[] | undefined;
+    /**
+     * @description Time of the last successful XAA discovery for this registration.
+     *
+     * Format: `date-time`
+     */
+    readonly xaa_last_checked_at?: (string | null) | undefined;
+    /**
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     */
+    xaa_mode?: McpPortalsApiDeleteServersStatus200ResultXaaModeEnumKey | undefined;
+    /**
+     * @description Whether the authorization server advertises Cross App Access (XAA) support.
+     */
+    readonly xaa_support?: McpPortalsApiDeleteServersStatus200ResultXaaSupportEnumKey | undefined;
   };
   success: boolean;
 }
@@ -210206,10 +210362,26 @@ export const mcpPortalsApiFetchServersStatus200ResultStatusEnum = {
 
 export type McpPortalsApiFetchServersStatus200ResultStatusEnumKey = (typeof mcpPortalsApiFetchServersStatus200ResultStatusEnum)[keyof typeof mcpPortalsApiFetchServersStatus200ResultStatusEnum]
 
+export const mcpPortalsApiFetchServersStatus200ResultXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiFetchServersStatus200ResultXaaModeEnumKey = (typeof mcpPortalsApiFetchServersStatus200ResultXaaModeEnum)[keyof typeof mcpPortalsApiFetchServersStatus200ResultXaaModeEnum]
+
+export const mcpPortalsApiFetchServersStatus200ResultXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiFetchServersStatus200ResultXaaSupportEnumKey = (typeof mcpPortalsApiFetchServersStatus200ResultXaaSupportEnum)[keyof typeof mcpPortalsApiFetchServersStatus200ResultXaaSupportEnum]
+
 export type McpPortalsApiFetchServersStatus200 = {
   result: {
     /**
-     * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+     * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
      */
     readonly auth_config_summary?: {
       auth_mode?: McpPortalsApiFetchServersStatus200ResultAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -210238,6 +210410,10 @@ export type McpPortalsApiFetchServersStatus200 = {
      * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
      */
     readonly authentication_status?: McpPortalsApiFetchServersStatus200ResultAuthenticationStatusEnumKey | undefined;
+    /**
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     */
+    automatic_xaa_enabled?: boolean | undefined;
     /**
      * Format: `date-time`
      */
@@ -210381,6 +210557,20 @@ export type McpPortalsApiFetchServersStatus200 = {
        */
       name: string;
     }[] | undefined;
+    /**
+     * @description Time of the last successful XAA discovery for this registration.
+     *
+     * Format: `date-time`
+     */
+    readonly xaa_last_checked_at?: (string | null) | undefined;
+    /**
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     */
+    xaa_mode?: McpPortalsApiFetchServersStatus200ResultXaaModeEnumKey | undefined;
+    /**
+     * @description Whether the authorization server advertises Cross App Access (XAA) support.
+     */
+    readonly xaa_support?: McpPortalsApiFetchServersStatus200ResultXaaSupportEnumKey | undefined;
   };
   success: boolean;
 }
@@ -210465,10 +210655,26 @@ export const mcpPortalsApiUpdateServersStatus200ResultStatusEnum = {
 
 export type McpPortalsApiUpdateServersStatus200ResultStatusEnumKey = (typeof mcpPortalsApiUpdateServersStatus200ResultStatusEnum)[keyof typeof mcpPortalsApiUpdateServersStatus200ResultStatusEnum]
 
+export const mcpPortalsApiUpdateServersStatus200ResultXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiUpdateServersStatus200ResultXaaModeEnumKey = (typeof mcpPortalsApiUpdateServersStatus200ResultXaaModeEnum)[keyof typeof mcpPortalsApiUpdateServersStatus200ResultXaaModeEnum]
+
+export const mcpPortalsApiUpdateServersStatus200ResultXaaSupportEnum = {
+  unknown: 'unknown',
+  advertised: 'advertised',
+  not_advertised: 'not_advertised',
+} as const;
+
+export type McpPortalsApiUpdateServersStatus200ResultXaaSupportEnumKey = (typeof mcpPortalsApiUpdateServersStatus200ResultXaaSupportEnum)[keyof typeof mcpPortalsApiUpdateServersStatus200ResultXaaSupportEnum]
+
 export type McpPortalsApiUpdateServersStatus200 = {
   result: {
     /**
-     * @description Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+     * @description OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
      */
     readonly auth_config_summary?: {
       auth_mode?: McpPortalsApiUpdateServersStatus200ResultAuthConfigSummaryAuthModeEnumKey | undefined;
@@ -210497,6 +210703,10 @@ export type McpPortalsApiUpdateServersStatus200 = {
      * @description Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
      */
     readonly authentication_status?: McpPortalsApiUpdateServersStatus200ResultAuthenticationStatusEnumKey | undefined;
+    /**
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     */
+    automatic_xaa_enabled?: boolean | undefined;
     /**
      * Format: `date-time`
      */
@@ -210640,6 +210850,20 @@ export type McpPortalsApiUpdateServersStatus200 = {
        */
       name: string;
     }[] | undefined;
+    /**
+     * @description Time of the last successful XAA discovery for this registration.
+     *
+     * Format: `date-time`
+     */
+    readonly xaa_last_checked_at?: (string | null) | undefined;
+    /**
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     */
+    xaa_mode?: McpPortalsApiUpdateServersStatus200ResultXaaModeEnumKey | undefined;
+    /**
+     * @description Whether the authorization server advertises Cross App Access (XAA) support.
+     */
+    readonly xaa_support?: McpPortalsApiUpdateServersStatus200ResultXaaSupportEnumKey | undefined;
   };
   success: boolean;
 }
@@ -210673,12 +210897,24 @@ export type McpPortalsApiUpdateServersStatus404 = {
   success: false;
 }
 
+export const mcpPortalsApiUpdateServersRequestXaaModeEnum = {
+  automatic: 'automatic',
+  allow_unadvertised: 'allow_unadvertised',
+  off: 'off',
+} as const;
+
+export type McpPortalsApiUpdateServersRequestXaaModeEnumKey = (typeof mcpPortalsApiUpdateServersRequestXaaModeEnum)[keyof typeof mcpPortalsApiUpdateServersRequestXaaModeEnum]
+
 export type McpPortalsApiUpdateServersBody = {
   /**
    * @description Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer <token>`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `is_shared_oauth_callback_enabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `client_secret` field. Omit `auth_credentials` on update to preserve the existing configuration.
    * @example sk-my-bearer-token
    */
   auth_credentials?: string | undefined;
+  /**
+   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+   */
+  automatic_xaa_enabled?: boolean | undefined;
   /**
    * @description Provides 'client_secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth_credentials.auth_mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client_secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests.
    */
@@ -210753,6 +210989,10 @@ export type McpPortalsApiUpdateServersBody = {
      */
     name: string;
   }[] | null) | undefined;
+  /**
+   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+   */
+  xaa_mode?: McpPortalsApiUpdateServersRequestXaaModeEnumKey | undefined;
 } | undefined
 
 export type McpPortalsApiUpdateServersOptions = {
@@ -250484,6 +250724,10 @@ export type NotificationWebhooksCreateAWebhookStatus400 = AaaApiResponseCommonFa
 
 export type NotificationWebhooksCreateAWebhookBody = {
   /**
+   * @description Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.
+   */
+  headers?: AaaWebhookHeadersCreateRequest | undefined;
+  /**
    * @description The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
    * @example Slack Webhook
    */
@@ -250608,6 +250852,10 @@ export type NotificationWebhooksUpdateAWebhookStatus200 = AaaIdResponse
 export type NotificationWebhooksUpdateAWebhookStatus400 = AaaApiResponseCommonFailure3
 
 export type NotificationWebhooksUpdateAWebhookBody = {
+  /**
+   * @description Custom HTTP headers for a `generic` webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without `value` keeps its stored value.
+   */
+  headers?: AaaWebhookHeadersUpdateRequest | undefined;
   /**
    * @description The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
    * @example Slack Webhook
@@ -266022,6 +266270,8271 @@ export type UpdateWatermarkResponses = {
  */
 export type UpdateWatermarkResponse = UpdateWatermarkStatus200
 
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  result: {
+    accessibilityTree: BrapiSerializedAXNode & object;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  interestingOnly?: boolean | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  root?: string | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostAccessibilityTreeBrowserRenderingDeprecatedBody;
+  path: BrapiPostAccessibilityTreeBrowserRenderingDeprecatedPath;
+  query?: BrapiPostAccessibilityTreeBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedResponse = BrapiPostAccessibilityTreeBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostBatchBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Batch job ID.
+   */
+  result: string;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostBatchBrowserRenderingDeprecatedRequestFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiPostBatchBrowserRenderingDeprecatedRequestFormatsEnumKey = (typeof brapiPostBatchBrowserRenderingDeprecatedRequestFormatsEnum)[keyof typeof brapiPostBatchBrowserRenderingDeprecatedRequestFormatsEnum]
+
+export const brapiPostBatchBrowserRenderingDeprecatedRequestOptionsPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostBatchBrowserRenderingDeprecatedRequestOptionsPdfOptionsFormatEnumKey = (typeof brapiPostBatchBrowserRenderingDeprecatedRequestOptionsPdfOptionsFormatEnum)[keyof typeof brapiPostBatchBrowserRenderingDeprecatedRequestOptionsPdfOptionsFormatEnum]
+
+export const brapiPostBatchBrowserRenderingDeprecatedRequestUrlsOptionsPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostBatchBrowserRenderingDeprecatedRequestUrlsOptionsPdfOptionsFormatEnumKey = (typeof brapiPostBatchBrowserRenderingDeprecatedRequestUrlsOptionsPdfOptionsFormatEnum)[keyof typeof brapiPostBatchBrowserRenderingDeprecatedRequestUrlsOptionsPdfOptionsFormatEnum]
+
+export type BrapiPostBatchBrowserRenderingDeprecatedBody = {
+  /**
+   * @description Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+  /**
+   * @description Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.
+   * @default full
+   */
+  contentUse?: ('reference' | 'full') | undefined;
+  /**
+   * @description List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].
+   * @default ["search","ai-input","ai-train"]
+   */
+  crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[] | undefined;
+  /**
+   * @description Formats to return for every URL.
+   */
+  formats: BrapiPostBatchBrowserRenderingDeprecatedRequestFormatsEnumKey[];
+  /**
+   * @description Oldest cached result to accept, in seconds (0 to 604800). Default is 3600.
+   * @minimum 0
+   * @maximum 604800
+   * @default 3600
+   */
+  maxAge?: number | undefined;
+  /**
+   * @description Format and page options shared by all URLs.
+   */
+  options?: {
+    /**
+     * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+     * @maximum 120000
+     */
+    actionTimeout?: number | undefined;
+    /**
+     * @description Adds a script element into the page with the desired URL or content.
+     */
+    addScriptTag?: {
+      content?: string | undefined;
+      id?: string | undefined;
+      type?: string | undefined;
+      /**
+       * Format: `uri`
+       */
+      url?: string | undefined;
+    }[] | undefined;
+    /**
+     * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+     */
+    addStyleTag?: {
+      content?: string | undefined;
+      /**
+       * Format: `uri`
+       */
+      url?: string | undefined;
+    }[] | undefined;
+    /**
+     * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+     */
+    allowRequestPattern?: string[] | undefined;
+    /**
+     * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+     */
+    allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+    /**
+     * @description Provide credentials for HTTP authentication.
+     */
+    authenticate?: {
+      /**
+       * @minLength 1
+       */
+      password: string;
+      /**
+       * @minLength 1
+       */
+      username: string;
+    } | undefined;
+    /**
+     * @description Attempt to proceed when 'awaited' events fail or timeout.
+     */
+    bestAttempt?: boolean | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+     */
+    cookies?: {
+      domain?: string | undefined;
+      expires?: number | undefined;
+      httpOnly?: boolean | undefined;
+      /**
+       * @description Cookie name.
+       */
+      name: string;
+      partitionKey?: string | undefined;
+      path?: string | undefined;
+      priority?: ('Low' | 'Medium' | 'High') | undefined;
+      sameParty?: boolean | undefined;
+      sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+      secure?: boolean | undefined;
+      sourcePort?: number | undefined;
+      sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+      url?: string | undefined;
+      value: string;
+    }[] | undefined;
+    /**
+     * @description CSS selectors to extract when `formats` includes `scrape`.
+     */
+    elements?: {
+      /**
+       * @minLength 1
+       * @maxLength 500
+       */
+      selector: string;
+    }[] | undefined;
+    emulateMediaType?: string | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+     * @default {}
+     */
+    gotoOptions?: {
+      referer?: string | undefined;
+      referrerPolicy?: string | undefined;
+      /**
+       * @maximum 60000
+       * @default 30000
+       */
+      timeout?: number | undefined;
+      /**
+       * @default domcontentloaded
+       */
+      waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+    } | undefined;
+    interestingOnly?: boolean | undefined;
+    /**
+     * @description Options for JSON extraction.
+     */
+    jsonOptions?: {
+      /**
+       * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+       */
+      custom_ai?: {
+        /**
+         * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+         */
+        authorization?: string | undefined;
+        /**
+         * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+         */
+        model: string;
+      }[] | undefined;
+      prompt?: string | undefined;
+      response_format?: {
+        /**
+         * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+         */
+        json_schema?: ({
+          [key: string]: unknown;
+        } | null) | undefined;
+        type: string;
+      } | undefined;
+    } | undefined;
+    pdfOptions?: {
+      /**
+       * @description Whether to show the header and footer.
+       * @default false
+       */
+      displayHeaderFooter?: boolean | undefined;
+      /**
+       * @description HTML template for the print footer.
+       */
+      footerTemplate?: string | undefined;
+      /**
+       * @description Paper format. Takes priority over width and height if set.
+       * @default 'letter'
+       */
+      format?: BrapiPostBatchBrowserRenderingDeprecatedRequestOptionsPdfOptionsFormatEnumKey | undefined;
+      /**
+       * @description HTML template for the print header.
+       */
+      headerTemplate?: string | undefined;
+      /**
+       * @description Sets the height of paper. Can be a number or string with unit.
+       */
+      height?: (string | number) | undefined;
+      /**
+       * @description Whether to print in landscape orientation.
+       * @default false
+       */
+      landscape?: boolean | undefined;
+      /**
+       * @description Set the PDF margins. Useful when setting header and footer.
+       */
+      margin?: {
+        bottom?: (string | number) | undefined;
+        left?: (string | number) | undefined;
+        right?: (string | number) | undefined;
+        top?: (string | number) | undefined;
+      } | undefined;
+      /**
+       * @description Hides default white background and allows generating pdfs with transparency.
+       * @default false
+       */
+      omitBackground?: boolean | undefined;
+      /**
+       * @description Generate document outline.
+       * @default false
+       */
+      outline?: boolean | undefined;
+      /**
+       * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+       */
+      pageRanges?: string | undefined;
+      /**
+       * @description Give CSS @page size priority over other size declarations.
+       * @default false
+       */
+      preferCSSPageSize?: boolean | undefined;
+      /**
+       * @description Set to true to print background graphics.
+       * @default false
+       */
+      printBackground?: boolean | undefined;
+      /**
+       * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+       * @minimum 0.1
+       * @maximum 2
+       * @default 1
+       */
+      scale?: number | undefined;
+      /**
+       * @description Generate tagged (accessible) PDF.
+       * @default true
+       */
+      tagged?: boolean | undefined;
+      /**
+       * @description Timeout in milliseconds.
+       * @default 30000
+       */
+      timeout?: number | undefined;
+      /**
+       * @description Sets the width of paper. Can be a number or string with unit.
+       */
+      width?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+     */
+    rejectRequestPattern?: string[] | undefined;
+    /**
+     * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+     */
+    rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+    root?: string | undefined;
+    screenshotOptions?: {
+      captureBeyondViewport?: boolean | undefined;
+      clip?: {
+        height: number;
+        scale?: number | undefined;
+        width: number;
+        x: number;
+        y: number;
+      } | undefined;
+      fromSurface?: boolean | undefined;
+      fullPage?: boolean | undefined;
+      omitBackground?: boolean | undefined;
+      optimizeForSpeed?: boolean | undefined;
+      quality?: number | undefined;
+      /**
+       * @default png
+       */
+      type?: ('png' | 'jpeg' | 'webp') | undefined;
+    } | undefined;
+    scrollPage?: boolean | undefined;
+    selector?: string | undefined;
+    setExtraHTTPHeaders?: {
+      [key: string]: string;
+    } | undefined;
+    setJavaScriptEnabled?: boolean | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+     * @default {"height":1080,"width":1920}
+     */
+    viewport?: {
+      deviceScaleFactor?: number | undefined;
+      hasTouch?: boolean | undefined;
+      height: number;
+      isLandscape?: boolean | undefined;
+      isMobile?: boolean | undefined;
+      width: number;
+    } | undefined;
+    /**
+     * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+     */
+    waitForSelector?: {
+      hidden?: true | undefined;
+      selector: string;
+      /**
+       * @maximum 120000
+       */
+      timeout?: number | undefined;
+      visible?: true | undefined;
+    } | undefined;
+    /**
+     * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+     * @maximum 120000
+     */
+    waitForTimeout?: number | undefined;
+  } | undefined;
+  /**
+   * @description List of URLs to process.
+   */
+  urls: {
+    /**
+     * @description Optional caller-defined unique identifier for this entry.
+     * @minLength 1
+     * @maxLength 256
+     */
+    id?: string | undefined;
+    /**
+     * @description Overrides the job's maxAge for this URL, in seconds (0 to 604800).
+     * @minimum 0
+     * @maximum 604800
+     */
+    maxAge?: number | undefined;
+    /**
+     * @description Optional per-URL overrides for job options. Set a field to null to clear an inherited job option.
+     */
+    options?: {
+      /**
+       * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+       * @maximum 120000
+       */
+      actionTimeout?: (number | null) | undefined;
+      /**
+       * @description Adds a script element into the page with the desired URL or content.
+       */
+      addScriptTag?: ({
+        content?: string | undefined;
+        id?: string | undefined;
+        type?: string | undefined;
+        /**
+         * Format: `uri`
+         */
+        url?: string | undefined;
+      }[] | null) | undefined;
+      /**
+       * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+       */
+      addStyleTag?: ({
+        content?: string | undefined;
+        /**
+         * Format: `uri`
+         */
+        url?: string | undefined;
+      }[] | null) | undefined;
+      /**
+       * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+       */
+      allowRequestPattern?: (string[] | null) | undefined;
+      /**
+       * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+       */
+      allowResourceTypes?: (('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | null) | undefined;
+      /**
+       * @description Provide credentials for HTTP authentication.
+       */
+      authenticate?: ({
+        /**
+         * @minLength 1
+         */
+        password: string;
+        /**
+         * @minLength 1
+         */
+        username: string;
+      } | null) | undefined;
+      /**
+       * @description Attempt to proceed when 'awaited' events fail or timeout.
+       */
+      bestAttempt?: (boolean | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+       */
+      cookies?: ({
+        domain?: string | undefined;
+        expires?: number | undefined;
+        httpOnly?: boolean | undefined;
+        /**
+         * @description Cookie name.
+         */
+        name: string;
+        partitionKey?: string | undefined;
+        path?: string | undefined;
+        priority?: ('Low' | 'Medium' | 'High') | undefined;
+        sameParty?: boolean | undefined;
+        sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+        secure?: boolean | undefined;
+        sourcePort?: number | undefined;
+        sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+        url?: string | undefined;
+        value: string;
+      }[] | null) | undefined;
+      /**
+       * @description CSS selectors to extract when `formats` includes `scrape`.
+       */
+      elements?: ({
+        /**
+         * @minLength 1
+         * @maxLength 500
+         */
+        selector: string;
+      }[] | null) | undefined;
+      emulateMediaType?: (string | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+       * @default {}
+       */
+      gotoOptions?: ({
+        referer?: string | undefined;
+        referrerPolicy?: string | undefined;
+        /**
+         * @maximum 60000
+         * @default 30000
+         */
+        timeout?: number | undefined;
+        /**
+         * @default domcontentloaded
+         */
+        waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+      } | null) | undefined;
+      interestingOnly?: (boolean | null) | undefined;
+      /**
+       * @description Options for JSON extraction.
+       */
+      jsonOptions?: ({
+        /**
+         * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+         */
+        custom_ai?: {
+          /**
+           * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+           */
+          authorization?: string | undefined;
+          /**
+           * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+           */
+          model: string;
+        }[] | undefined;
+        prompt?: string | undefined;
+        response_format?: {
+          /**
+           * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+           */
+          json_schema?: ({
+            [key: string]: unknown;
+          } | null) | undefined;
+          type: string;
+        } | undefined;
+      } | null) | undefined;
+      pdfOptions?: ({
+        /**
+         * @description Whether to show the header and footer.
+         * @default false
+         */
+        displayHeaderFooter?: boolean | undefined;
+        /**
+         * @description HTML template for the print footer.
+         */
+        footerTemplate?: string | undefined;
+        /**
+         * @description Paper format. Takes priority over width and height if set.
+         * @default 'letter'
+         */
+        format?: BrapiPostBatchBrowserRenderingDeprecatedRequestUrlsOptionsPdfOptionsFormatEnumKey | undefined;
+        /**
+         * @description HTML template for the print header.
+         */
+        headerTemplate?: string | undefined;
+        /**
+         * @description Sets the height of paper. Can be a number or string with unit.
+         */
+        height?: (string | number) | undefined;
+        /**
+         * @description Whether to print in landscape orientation.
+         * @default false
+         */
+        landscape?: boolean | undefined;
+        /**
+         * @description Set the PDF margins. Useful when setting header and footer.
+         */
+        margin?: {
+          bottom?: (string | number) | undefined;
+          left?: (string | number) | undefined;
+          right?: (string | number) | undefined;
+          top?: (string | number) | undefined;
+        } | undefined;
+        /**
+         * @description Hides default white background and allows generating pdfs with transparency.
+         * @default false
+         */
+        omitBackground?: boolean | undefined;
+        /**
+         * @description Generate document outline.
+         * @default false
+         */
+        outline?: boolean | undefined;
+        /**
+         * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+         */
+        pageRanges?: string | undefined;
+        /**
+         * @description Give CSS @page size priority over other size declarations.
+         * @default false
+         */
+        preferCSSPageSize?: boolean | undefined;
+        /**
+         * @description Set to true to print background graphics.
+         * @default false
+         */
+        printBackground?: boolean | undefined;
+        /**
+         * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+         * @minimum 0.1
+         * @maximum 2
+         * @default 1
+         */
+        scale?: number | undefined;
+        /**
+         * @description Generate tagged (accessible) PDF.
+         * @default true
+         */
+        tagged?: boolean | undefined;
+        /**
+         * @description Timeout in milliseconds.
+         * @default 30000
+         */
+        timeout?: number | undefined;
+        /**
+         * @description Sets the width of paper. Can be a number or string with unit.
+         */
+        width?: (string | number) | undefined;
+      } | null) | undefined;
+      /**
+       * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+       */
+      rejectRequestPattern?: (string[] | null) | undefined;
+      /**
+       * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+       */
+      rejectResourceTypes?: (('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | null) | undefined;
+      root?: (string | null) | undefined;
+      screenshotOptions?: ({
+        captureBeyondViewport?: boolean | undefined;
+        clip?: {
+          height: number;
+          scale?: number | undefined;
+          width: number;
+          x: number;
+          y: number;
+        } | undefined;
+        fromSurface?: boolean | undefined;
+        fullPage?: boolean | undefined;
+        omitBackground?: boolean | undefined;
+        optimizeForSpeed?: boolean | undefined;
+        quality?: number | undefined;
+        /**
+         * @default png
+         */
+        type?: ('png' | 'jpeg' | 'webp') | undefined;
+      } | null) | undefined;
+      scrollPage?: (boolean | null) | undefined;
+      selector?: (string | null) | undefined;
+      setExtraHTTPHeaders?: ({
+        [key: string]: string;
+      } | null) | undefined;
+      setJavaScriptEnabled?: (boolean | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+       * @default {"height":1080,"width":1920}
+       */
+      viewport?: ({
+        deviceScaleFactor?: number | undefined;
+        hasTouch?: boolean | undefined;
+        height: number;
+        isLandscape?: boolean | undefined;
+        isMobile?: boolean | undefined;
+        width: number;
+      } | null) | undefined;
+      /**
+       * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+       */
+      waitForSelector?: ({
+        hidden?: true | undefined;
+        selector: string;
+        /**
+         * @maximum 120000
+         */
+        timeout?: number | undefined;
+        visible?: true | undefined;
+      } | null) | undefined;
+      /**
+       * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+       * @maximum 120000
+       */
+      waitForTimeout?: (number | null) | undefined;
+    } | undefined;
+    /**
+     * @description HTTP or HTTPS URL to process.
+     * @minLength 1
+     */
+    url: string;
+  }[];
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostBatchBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostBatchBrowserRenderingDeprecatedBody;
+  path: BrapiPostBatchBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostBatchBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostBatchBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostBatchBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostBatchBrowserRenderingDeprecatedStatus413;
+  '429': BrapiPostBatchBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostBatchBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostBatchBrowserRenderingDeprecatedResponse = BrapiPostBatchBrowserRenderingDeprecatedStatus200
+
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description The ID of the batch job to cancel.
+   * @minLength 1
+   */
+  jobId: string;
+}
+
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Batch job ID.
+     */
+    id: string;
+    /**
+     * @description Current batch job status.
+     */
+    status: string;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiDeleteCancelBatchBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedResponses = {
+  '200': BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus200;
+  '404': BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus404;
+  '500': BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiDeleteCancelBatchBrowserRenderingDeprecatedResponse = BrapiDeleteCancelBatchBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Batch job ID.
+   * @minLength 1
+   */
+  jobId: string;
+}
+
+export const brapiGetBatchResultBrowserRenderingDeprecatedStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatusEnumKey = (typeof brapiGetBatchResultBrowserRenderingDeprecatedStatusEnum)[keyof typeof brapiGetBatchResultBrowserRenderingDeprecatedStatusEnum]
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Filter records by entry status.
+   */
+  status?: BrapiGetBatchResultBrowserRenderingDeprecatedStatusEnumKey | undefined;
+  /**
+   * @description Opaque pagination cursor returned by the previous page.
+   */
+  cursor?: string | undefined;
+  /**
+   * @description Maximum records per page (1 to 100).
+   * @minimum 1
+   * @maximum 100
+   * @default 50
+   */
+  limit?: number | undefined;
+}
+
+export const brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultFormatsEnumKey = (typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultFormatsEnum)[keyof typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultFormatsEnum]
+
+export const brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum = {
+  success: 'success',
+  robots_disallowed: 'robots_disallowed',
+  crawl_purpose_disallowed: 'crawl_purpose_disallowed',
+  content_use_disallowed: 'content_use_disallowed',
+  connection_error: 'connection_error',
+  timeout: 'timeout',
+  browser_unavailable: 'browser_unavailable',
+  format_generation_error: 'format_generation_error',
+  unsupported_content_type: 'unsupported_content_type',
+  unclassified_error: 'unclassified_error',
+  page_error: 'page_error',
+  too_large: 'too_large',
+  policy_unavailable: 'policy_unavailable',
+} as const;
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnumKey = (typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum)[keyof typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum]
+
+export const brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnumKey = (typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum)[keyof typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum]
+
+export const brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum = {
+  available: 'available',
+  absent: 'absent',
+  fetch_failed: 'fetch_failed',
+} as const;
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnumKey = (typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum)[keyof typeof brapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum]
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Total seconds spent in browser so far.
+     */
+    browserSecondsUsed: number;
+    /**
+     * @description Cursor for the next page of records.
+     */
+    cursor?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp when the job times out.
+     */
+    deadlineAt: string;
+    /**
+     * @description ISO 8601 timestamp when job results expire.
+     */
+    expiresAt?: string | undefined;
+    /**
+     * @description Total finished entries so far.
+     */
+    finished: number;
+    /**
+     * @description Requested formats.
+     */
+    formats: BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultFormatsEnumKey[];
+    /**
+     * @description Batch job ID.
+     */
+    id: string;
+    /**
+     * @description Paginated batch records.
+     */
+    records: {
+      accessibilityTree?: BrapiSerializedAXNode & object | undefined;
+      /**
+       * @description Whether the result was served from cache.
+       */
+      cacheHit?: boolean | undefined;
+      /**
+       * @description HTML content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      html?: (string | null) | undefined;
+      /**
+       * @description Caller-defined identifier for this entry, if provided.
+       */
+      id?: string | undefined;
+      /**
+       * @description Zero-based index in the submitted urls array.
+       * @minimum 0
+       */
+      index: number;
+      /**
+       * @description JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.
+       */
+      json?: (({
+        [key: string]: BrapiCrawlJsonValue;
+      } | null) | (BrapiCrawlJsonValue[] | null) | (string | null)) | undefined;
+      /**
+       * @description Links found on the page that the crawler can follow. Null if unreadable or too large to inline.
+       */
+      links?: (string[] | null) | undefined;
+      /**
+       * @description Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      markdown?: (string | null) | undefined;
+      /**
+       * @description Absent for urls that never reached a fetch.
+       */
+      metadata?: {
+        /**
+         * @description Value of the Last-Modified response header, when provided by the origin.
+         */
+        lastModified?: string | undefined;
+        /**
+         * @description Open Graph description of the crawled page.
+         */
+        'og:description'?: string | undefined;
+        /**
+         * @description Open Graph image of the crawled page.
+         */
+        'og:image'?: string | undefined;
+        /**
+         * @description Open Graph site name of the crawled page.
+         */
+        'og:site_name'?: string | undefined;
+        /**
+         * @description Open Graph title of the crawled page.
+         */
+        'og:title'?: string | undefined;
+        /**
+         * @description Open Graph type of the crawled page.
+         */
+        'og:type'?: string | undefined;
+        /**
+         * @description HTTP status code of the crawled page.
+         */
+        status: number;
+        /**
+         * @description Title of the crawled page.
+         */
+        title?: string | undefined;
+        /**
+         * @description Final URL of the crawled page.
+         */
+        url: string;
+      } | undefined;
+      /**
+       * @description Result of processing the URL, including batch-only outcomes.
+       */
+      outcome?: BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnumKey | undefined;
+      /**
+       * @description PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable.
+       */
+      pdf?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Elements matched by the requested selectors.
+       */
+      scrape?: ({
+        results: {
+          attributes: {
+            name: string;
+            value: string;
+          }[];
+          height?: number | undefined;
+          html: string;
+          left: number;
+          text?: string | undefined;
+          top: number;
+          width?: number | undefined;
+        }[];
+        selector: string;
+      }[] | null) | undefined;
+      /**
+       * @description Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable.
+       */
+      screenshot?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Current status of the crawled URL.
+       */
+      status: BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnumKey;
+      /**
+       * @description Deduplicated task identifier shared by identical entries.
+       */
+      taskId: string;
+      /**
+       * @description Crawled URL.
+       */
+      url: string;
+    }[];
+    robots: {
+      origin: string;
+      state: BrapiGetBatchResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnumKey;
+      status?: number | undefined;
+    }[];
+    /**
+     * @description Current batch job status.
+     */
+    status: string;
+    /**
+     * @description Total submitted entries in the batch job.
+     */
+    total: number;
+    /**
+     * @description Total deduplicated tasks in the batch job.
+     */
+    uniqueTasks: number;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetBatchResultBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetBatchResultBrowserRenderingDeprecatedPath;
+  query?: BrapiGetBatchResultBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetBatchResultBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetBatchResultBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetBatchResultBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetBatchResultBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetBatchResultBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetBatchResultBrowserRenderingDeprecatedResponse = BrapiGetBatchResultBrowserRenderingDeprecatedStatus200
+
+export const brapiGetBatchRecordAssetBrowserRenderingDeprecatedFormatEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedFormatEnumKey = (typeof brapiGetBatchRecordAssetBrowserRenderingDeprecatedFormatEnum)[keyof typeof brapiGetBatchRecordAssetBrowserRenderingDeprecatedFormatEnum]
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Batch job ID.
+   * @minLength 1
+   */
+  jobId: string;
+  /**
+   * @description Zero-based entry index of the batch record.
+   * @minimum 0
+   */
+  recordId: number;
+  /**
+   * @description Batch output format to download.
+   */
+  format: BrapiGetBatchRecordAssetBrowserRenderingDeprecatedFormatEnumKey;
+}
+
+/**
+ * @description JSON content or capture payload.
+ */
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus200 = string
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus503 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetBatchRecordAssetBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus500;
+  '503': BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetBatchRecordAssetBrowserRenderingDeprecatedResponse = BrapiGetBatchRecordAssetBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostContentBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  /**
+   * @description HTML content.
+   */
+  result?: string | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostContentBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostContentBrowserRenderingDeprecatedBody;
+  path: BrapiPostContentBrowserRenderingDeprecatedPath;
+  query?: BrapiPostContentBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostContentBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostContentBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostContentBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostContentBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostContentBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostContentBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostContentBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostContentBrowserRenderingDeprecatedResponse = BrapiPostContentBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Crawl job ID.
+   */
+  result: string;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnumKey = (typeof brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum)[keyof typeof brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum]
+
+export const brapiPostCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey = (typeof brapiPostCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum)[keyof typeof brapiPostCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum]
+
+export const brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum2 = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+} as const;
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum2Key = (typeof brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum2)[keyof typeof brapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum2]
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedBody = {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Rendering backend for this crawl. Set to `kitesurf` to render pages with Kitesurf (beta). Only valid when `render` is `true`.
+   */
+  browser?: 'kitesurf' | undefined;
+  /**
+   * @description Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.
+   * @default full
+   */
+  contentUse?: ('reference' | 'full') | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  /**
+   * @description List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].
+   * @default ["search","ai-input","ai-train"]
+   */
+  crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[] | undefined;
+  /**
+   * @description Maximum number of levels deep the crawler will traverse from the starting URL.
+   * @minimum 1
+   * @maximum 100000
+   * @default 100000
+   */
+  depth?: number | undefined;
+  /**
+   * @description CSS selectors to extract when `formats` includes `scrape`.
+   */
+  elements?: {
+    /**
+     * @minLength 1
+     * @maxLength 500
+     */
+    selector: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.
+   * @default ["html"]
+   */
+  formats?: BrapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnumKey[] | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  interestingOnly?: boolean | undefined;
+  /**
+   * @description Options for JSON extraction.
+   */
+  jsonOptions?: {
+    /**
+     * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+     */
+    custom_ai?: {
+      /**
+       * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+       */
+      authorization?: string | undefined;
+      /**
+       * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+       */
+      model: string;
+    }[] | undefined;
+    prompt?: string | undefined;
+    response_format?: {
+      /**
+       * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+       */
+      json_schema?: ({
+        [key: string]: unknown;
+      } | null) | undefined;
+      type: string;
+    } | undefined;
+  } | undefined;
+  /**
+   * @description Maximum number of URLs to crawl.
+   * @minimum 1
+   * @maximum 100000
+   * @default 10
+   */
+  limit?: number | undefined;
+  /**
+   * @description Maximum age of a resource that can be returned from cache in seconds. Default is 1 day.
+   * @minimum 0
+   * @maximum 604800
+   * @default 86400
+   */
+  maxAge?: number | undefined;
+  /**
+   * @description Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future.
+   */
+  modifiedSince?: number | undefined;
+  /**
+   * @description Additional options for the crawler.
+   * @default {"includeExternalLinks":false,"includeSubdomains":false}
+   */
+  options?: {
+    /**
+     * @description Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'.
+     */
+    excludePatterns?: string[] | undefined;
+    /**
+     * @description Include external links in the crawl job. If set to true, includeSubdomains is ignored.
+     * @default false
+     */
+    includeExternalLinks?: boolean | undefined;
+    /**
+     * @description Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'.
+     */
+    includePatterns?: string[] | undefined;
+    /**
+     * @description Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.
+     * @default false
+     */
+    includeSubdomains?: boolean | undefined;
+  } | undefined;
+  pdfOptions?: {
+    /**
+     * @description Whether to show the header and footer.
+     * @default false
+     */
+    displayHeaderFooter?: boolean | undefined;
+    /**
+     * @description HTML template for the print footer.
+     */
+    footerTemplate?: string | undefined;
+    /**
+     * @description Paper format. Takes priority over width and height if set.
+     * @default 'letter'
+     */
+    format?: BrapiPostCrawlBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey | undefined;
+    /**
+     * @description HTML template for the print header.
+     */
+    headerTemplate?: string | undefined;
+    /**
+     * @description Sets the height of paper. Can be a number or string with unit.
+     */
+    height?: (string | number) | undefined;
+    /**
+     * @description Whether to print in landscape orientation.
+     * @default false
+     */
+    landscape?: boolean | undefined;
+    /**
+     * @description Set the PDF margins. Useful when setting header and footer.
+     */
+    margin?: {
+      bottom?: (string | number) | undefined;
+      left?: (string | number) | undefined;
+      right?: (string | number) | undefined;
+      top?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Hides default white background and allows generating pdfs with transparency.
+     * @default false
+     */
+    omitBackground?: boolean | undefined;
+    /**
+     * @description Generate document outline.
+     * @default false
+     */
+    outline?: boolean | undefined;
+    /**
+     * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+     */
+    pageRanges?: string | undefined;
+    /**
+     * @description Give CSS @page size priority over other size declarations.
+     * @default false
+     */
+    preferCSSPageSize?: boolean | undefined;
+    /**
+     * @description Set to true to print background graphics.
+     * @default false
+     */
+    printBackground?: boolean | undefined;
+    /**
+     * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+     * @minimum 0.1
+     * @maximum 2
+     * @default 1
+     */
+    scale?: number | undefined;
+    /**
+     * @description Generate tagged (accessible) PDF.
+     * @default true
+     */
+    tagged?: boolean | undefined;
+    /**
+     * @description Timeout in milliseconds.
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @description Sets the width of paper. Can be a number or string with unit.
+     */
+    width?: (string | number) | undefined;
+  } | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Whether to render the page or fetch static content. True by default.
+   * @default true
+   */
+  render?: true | undefined;
+  root?: string | undefined;
+  screenshotOptions?: {
+    captureBeyondViewport?: boolean | undefined;
+    clip?: {
+      height: number;
+      scale?: number | undefined;
+      width: number;
+      x: number;
+      y: number;
+    } | undefined;
+    fromSurface?: boolean | undefined;
+    fullPage?: boolean | undefined;
+    omitBackground?: boolean | undefined;
+    optimizeForSpeed?: boolean | undefined;
+    quality?: number | undefined;
+    /**
+     * @default png
+     */
+    type?: ('png' | 'jpeg' | 'webp') | undefined;
+  } | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).
+   * @default all
+   */
+  source?: ('sitemaps' | 'links' | 'all') | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   */
+  url: string;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+} | {
+  /**
+   * @description Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.
+   * @default full
+   */
+  contentUse?: ('reference' | 'full') | undefined;
+  /**
+   * @description List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].
+   * @default ["search","ai-input","ai-train"]
+   */
+  crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[] | undefined;
+  /**
+   * @description Maximum number of levels deep the crawler will traverse from the starting URL.
+   * @minimum 1
+   * @maximum 100000
+   * @default 100000
+   */
+  depth?: number | undefined;
+  /**
+   * @description Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow.
+   * @default ["html"]
+   */
+  formats?: BrapiPostCrawlBrowserRenderingDeprecatedRequestFormatsEnum2Key[] | undefined;
+  /**
+   * @description Options for JSON extraction.
+   */
+  jsonOptions?: {
+    /**
+     * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+     */
+    custom_ai?: {
+      /**
+       * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+       */
+      authorization?: string | undefined;
+      /**
+       * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+       */
+      model: string;
+    }[] | undefined;
+    prompt?: string | undefined;
+    response_format?: {
+      /**
+       * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+       */
+      json_schema?: ({
+        [key: string]: unknown;
+      } | null) | undefined;
+      type: string;
+    } | undefined;
+  } | undefined;
+  /**
+   * @description Maximum number of URLs to crawl.
+   * @minimum 1
+   * @maximum 100000
+   * @default 10
+   */
+  limit?: number | undefined;
+  /**
+   * @description Maximum age of a resource that can be returned from cache in seconds. Default is 1 day.
+   * @minimum 0
+   * @maximum 604800
+   * @default 86400
+   */
+  maxAge?: number | undefined;
+  /**
+   * @description Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future.
+   */
+  modifiedSince?: number | undefined;
+  /**
+   * @description Additional options for the crawler.
+   * @default {"includeExternalLinks":false,"includeSubdomains":false}
+   */
+  options?: {
+    /**
+     * @description Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'.
+     */
+    excludePatterns?: string[] | undefined;
+    /**
+     * @description Include external links in the crawl job. If set to true, includeSubdomains is ignored.
+     * @default false
+     */
+    includeExternalLinks?: boolean | undefined;
+    /**
+     * @description Include only links matching the provided wildcard patterns in the crawl job. Include patterns are evaluated before exclude patterns. URLs that match any of the specified include patterns will be included in the crawl job. Example: 'https://example.com/blog/**'.
+     */
+    includePatterns?: string[] | undefined;
+    /**
+     * @description Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.
+     * @default false
+     */
+    includeSubdomains?: boolean | undefined;
+  } | undefined;
+  /**
+   * @description Whether to render the page or fetch static content. True by default.
+   */
+  render: false;
+  /**
+   * @description Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).
+   * @default all
+   */
+  source?: ('sitemaps' | 'links' | 'all') | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   */
+  url: string;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostCrawlBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostCrawlBrowserRenderingDeprecatedBody;
+  path: BrapiPostCrawlBrowserRenderingDeprecatedPath;
+  query?: BrapiPostCrawlBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostCrawlBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostCrawlBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostCrawlBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostCrawlBrowserRenderingDeprecatedStatus413;
+  '429': BrapiPostCrawlBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostCrawlBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostCrawlBrowserRenderingDeprecatedResponse = BrapiPostCrawlBrowserRenderingDeprecatedStatus200
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description The ID of the crawl job to cancel.
+   */
+  jobId: string;
+}
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description The ID of the cancelled job.
+     */
+    job_id: string;
+    /**
+     * @description Cancellation confirmation message.
+     */
+    message: string;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiDeleteCancelCrawlBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedResponses = {
+  '200': BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus200;
+  '400': BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus400;
+  '404': BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus404;
+  '500': BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiDeleteCancelCrawlBrowserRenderingDeprecatedResponse = BrapiDeleteCancelCrawlBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Crawl job ID.
+   * @minLength 1
+   */
+  jobId: string;
+}
+
+export const brapiGetCrawlResultBrowserRenderingDeprecatedStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatusEnumKey = (typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatusEnum)[keyof typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatusEnum]
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Filter by URL status.
+   */
+  status?: BrapiGetCrawlResultBrowserRenderingDeprecatedStatusEnumKey | undefined;
+  /**
+   * @description Cursor for pagination.
+   * @default 0
+   */
+  cursor?: number | undefined;
+  /**
+   * @description Limit for pagination.
+   * @default 50
+   */
+  limit?: number | undefined;
+}
+
+export const brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum = {
+  success: 'success',
+  robots_disallowed: 'robots_disallowed',
+  crawl_purpose_disallowed: 'crawl_purpose_disallowed',
+  content_use_disallowed: 'content_use_disallowed',
+  connection_error: 'connection_error',
+  timeout: 'timeout',
+  browser_unavailable: 'browser_unavailable',
+  format_generation_error: 'format_generation_error',
+  unsupported_content_type: 'unsupported_content_type',
+  unclassified_error: 'unclassified_error',
+  page_error: 'page_error',
+  too_large: 'too_large',
+} as const;
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnumKey = (typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum)[keyof typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnum]
+
+export const brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnumKey = (typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum)[keyof typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnum]
+
+export const brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum = {
+  available: 'available',
+  absent: 'absent',
+  fetch_failed: 'fetch_failed',
+} as const;
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnumKey = (typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum)[keyof typeof brapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnum]
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Total seconds spent in browser so far.
+     */
+    browserSecondsUsed: number;
+    /**
+     * @description Cursor for pagination.
+     */
+    cursor?: string | undefined;
+    /**
+     * @description Total number of URLs that have been crawled so far.
+     */
+    finished: number;
+    /**
+     * @description Crawl job ID.
+     */
+    id: string;
+    /**
+     * @description List of crawl job records.
+     */
+    records: {
+      accessibilityTree?: BrapiSerializedAXNode & object | undefined;
+      /**
+       * @description HTML content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      html?: (string | null) | undefined;
+      /**
+       * @description Record ID within the crawl job.
+       */
+      id: number;
+      /**
+       * @description JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.
+       */
+      json?: (({
+        [key: string]: BrapiCrawlJsonValue;
+      } | null) | (BrapiCrawlJsonValue[] | null) | (string | null)) | undefined;
+      /**
+       * @description Links found on the page that the crawler can follow. Null if unreadable or too large to inline.
+       */
+      links?: (string[] | null) | undefined;
+      /**
+       * @description Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      markdown?: (string | null) | undefined;
+      /**
+       * @description Absent for urls that never reached a fetch.
+       */
+      metadata?: {
+        /**
+         * @description Value of the Last-Modified response header, when provided by the origin.
+         */
+        lastModified?: string | undefined;
+        /**
+         * @description Open Graph description of the crawled page.
+         */
+        'og:description'?: string | undefined;
+        /**
+         * @description Open Graph image of the crawled page.
+         */
+        'og:image'?: string | undefined;
+        /**
+         * @description Open Graph site name of the crawled page.
+         */
+        'og:site_name'?: string | undefined;
+        /**
+         * @description Open Graph title of the crawled page.
+         */
+        'og:title'?: string | undefined;
+        /**
+         * @description Open Graph type of the crawled page.
+         */
+        'og:type'?: string | undefined;
+        /**
+         * @description HTTP status code of the crawled page.
+         */
+        status: number;
+        /**
+         * @description Title of the crawled page.
+         */
+        title?: string | undefined;
+        /**
+         * @description Final URL of the crawled page.
+         */
+        url: string;
+      } | undefined;
+      /**
+       * @description Result of processing the URL. Absent for older records.
+       */
+      outcome?: BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsOutcomeEnumKey | undefined;
+      /**
+       * @description PDF asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/pdf. Null if unreadable.
+       */
+      pdf?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Elements matched by the requested selectors.
+       */
+      scrape?: ({
+        results: {
+          attributes: {
+            name: string;
+            value: string;
+          }[];
+          height?: number | undefined;
+          html: string;
+          left: number;
+          text?: string | undefined;
+          top: number;
+          width?: number | undefined;
+        }[];
+        selector: string;
+      }[] | null) | undefined;
+      /**
+       * @description Screenshot asset metadata; fetch the binary from GET /crawl/{job_id}/records/{record_id}/screenshot. Null if unreadable.
+       */
+      screenshot?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Current status of the crawled URL.
+       */
+      status: BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRecordsStatusEnumKey;
+      /**
+       * @description Crawled URL.
+       */
+      url: string;
+    }[];
+    /**
+     * @description Robots.txt state for the first 50 origins encountered by the crawl.
+     */
+    robots: {
+      /**
+       * @description Origin whose robots.txt was checked.
+       */
+      origin: string;
+      /**
+       * @description Whether usable robots.txt rules were available.
+       */
+      state: BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200ResultRobotsStateEnumKey;
+      /**
+       * @description HTTP status that established the current robots.txt state. Absent when no HTTP response was received.
+       */
+      status?: number | undefined;
+    }[];
+    /**
+     * @description Total number of URLs that were skipped due to include/exclude/subdomain filters. Skipped URLs are included in records but are not counted toward total/finished.
+     */
+    skipped: number;
+    /**
+     * @description Current crawl job status.
+     */
+    status: string;
+    /**
+     * @description Total current number of URLs in the crawl job.
+     */
+    total: number;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetCrawlResultBrowserRenderingDeprecatedPath;
+  query?: BrapiGetCrawlResultBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetCrawlResultBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetCrawlResultBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetCrawlResultBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetCrawlResultBrowserRenderingDeprecatedResponse = BrapiGetCrawlResultBrowserRenderingDeprecatedStatus200
+
+export const brapiGetCrawlRecordAssetBrowserRenderingDeprecatedFormatEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedFormatEnumKey = (typeof brapiGetCrawlRecordAssetBrowserRenderingDeprecatedFormatEnum)[keyof typeof brapiGetCrawlRecordAssetBrowserRenderingDeprecatedFormatEnum]
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Crawl job ID.
+   * @minLength 1
+   */
+  jobId: string;
+  /**
+   * @description Crawl record ID.
+   */
+  recordId: number;
+  /**
+   * @description Crawl output format to download.
+   */
+  format: BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedFormatEnumKey;
+}
+
+/**
+ * @description JSON content or capture payload.
+ */
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus200 = string
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus503 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus500;
+  '503': BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedResponse = BrapiGetCrawlRecordAssetBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Keep-alive time in milliseconds.
+   * @minimum 10000
+   * @maximum 1200000
+   * @default 60000
+   */
+  keep_alive?: number | undefined;
+  /**
+   * @description Use experimental browser.
+   * @default false
+   */
+  lab?: boolean | undefined;
+  /**
+   * @description Include browser targets in response.
+   * @default false
+   */
+  targets?: boolean | undefined;
+  /**
+   * @description How long the live view URL remains valid, in milliseconds (max 60 minutes). Only used when targets is true.
+   * @minimum 60000
+   * @maximum 3600000
+   * @default 300000
+   */
+  liveViewUrlExpiresInMs?: number | undefined;
+  /**
+   * @default false
+   */
+  recording?: boolean | undefined;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Browser session ID.
+   */
+  sessionId: string;
+  /**
+   * @description WebSocket URL for the session.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  status: boolean;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedBody = {
+  guardrails?: {
+    /**
+     * @description Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists.
+     */
+    allowedDomainSets?: string[] | undefined;
+    /**
+     * @description Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com.
+     */
+    allowedDomains?: string[] | undefined;
+    /**
+     * @description Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains.
+     */
+    deniedDomainSets?: string[] | undefined;
+    /**
+     * @description Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains.
+     */
+    deniedDomains?: string[] | undefined;
+  } | undefined;
+} | undefined
+
+/**
+ * @deprecated
+ */
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedOptions = {
+  body?: BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedBody | undefined;
+  path: BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedPath;
+  query?: BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus200;
+  '413': BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus413;
+  '429': BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus429;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedResponse = BrapiPostDevtoolsAcquireBrowserRenderingDeprecatedStatus200
+
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID to close.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export const brapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200StatusEnum = {
+  closing: 'closing',
+  closed: 'closed',
+} as const;
+
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200StatusEnumKey = (typeof brapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200StatusEnum)[keyof typeof brapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200StatusEnum]
+
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200 = {
+  status: BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200StatusEnumKey;
+}
+
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus404 = unknown
+
+/**
+ * @deprecated
+ */
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedResponses = {
+  '200': BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200;
+  '404': BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedResponse = BrapiDeleteDevtoolsBrowserDeleteBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description How long the live view URLs remain valid, in milliseconds (max 60 minutes)
+   * @minimum 60000
+   * @maximum 3600000
+   * @default 300000
+   */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target description.
+   */
+  description?: string | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Target ID.
+   */
+  id: string;
+  /**
+   * @description Title of the target.
+   */
+  title?: string | undefined;
+  /**
+   * @description Target type (page, background_page, worker, etc.).
+   */
+  type: string;
+  /**
+   * @description URL of the target.
+   */
+  url: string;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}[]
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonBrowserRenderingDeprecatedPath;
+  query?: BrapiGetDevtoolsJsonBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus400;
+  '500': BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Target ID to activate.
+   * @pattern ^[a-zA-Z0-9]+$
+   */
+  targetId: string;
+}
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target activated.
+   */
+  message: string;
+}
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonActivateBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Target ID to close.
+   * @pattern ^[a-zA-Z0-9]+$
+   */
+  targetId: string;
+}
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target is closing.
+   */
+  message: string;
+}
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonCloseBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description How long the live view URLs remain valid, in milliseconds (max 60 minutes)
+   * @minimum 60000
+   * @maximum 3600000
+   * @default 300000
+   */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target description.
+   */
+  description?: string | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Target ID.
+   */
+  id: string;
+  /**
+   * @description Title of the target.
+   */
+  title?: string | undefined;
+  /**
+   * @description Target type (page, background_page, worker, etc.).
+   */
+  type: string;
+  /**
+   * @description URL of the target.
+   */
+  url: string;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}[]
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedPath;
+  query?: BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus400;
+  '500': BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonListBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+  /**
+   * @description Target ID.
+   * @pattern ^[a-zA-Z0-9]+$
+   */
+  targetId: string;
+}
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target description.
+   */
+  description?: string | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Target ID.
+   */
+  id: string;
+  /**
+   * @description Title of the target.
+   */
+  title?: string | undefined;
+  /**
+   * @description Target type (page, background_page, worker, etc.).
+   */
+  type: string;
+  /**
+   * @description URL of the target.
+   */
+  url: string;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonTargetBrowserRenderingDeprecatedStatus200
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedQuery = {
+  /**
+   * Format: `uri`
+   */
+  url?: string | undefined;
+  /**
+   * @description How long the live view URL remains valid, in milliseconds (max 60 minutes)
+   * @minimum 60000
+   * @maximum 3600000
+   * @default 300000
+   */
+  liveViewUrlExpiresInMs?: number | undefined;
+}
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Target description.
+   */
+  description?: string | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Target ID.
+   */
+  id: string;
+  /**
+   * @description Title of the target.
+   */
+  title?: string | undefined;
+  /**
+   * @description Target type (page, background_page, worker, etc.).
+   */
+  type: string;
+  /**
+   * @description URL of the target.
+   */
+  url: string;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedPath;
+  query?: BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus400;
+  '500': BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedResponse = BrapiPutDevtoolsJsonNewBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description List of protocol domains.
+   */
+  domains: {
+    /**
+     * @description Available commands.
+     */
+    commands?: {
+      [key: string]: object | null;
+    }[] | undefined;
+    /**
+     * @description Domain dependencies.
+     */
+    dependencies?: string[] | undefined;
+    /**
+     * @description Domain name.
+     */
+    domain: string;
+    /**
+     * @description Available events.
+     */
+    events?: {
+      [key: string]: object | null;
+    }[] | undefined;
+    /**
+     * @description Whether this domain is experimental.
+     */
+    experimental?: boolean | undefined;
+    /**
+     * @description Type definitions.
+     */
+    types?: {
+      [key: string]: object | null;
+    }[] | undefined;
+  }[];
+  /**
+   * @description Protocol version.
+   */
+  version?: {
+    /**
+     * @description Major version.
+     */
+    major: string;
+    /**
+     * @description Minor version.
+     */
+    minor: string;
+  } | undefined;
+}
+
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus400;
+  '500': BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonProtocolBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Browser name and version.
+   */
+  Browser: string;
+  /**
+   * @description Chrome DevTools Protocol version.
+   */
+  'Protocol-Version': string;
+  /**
+   * @description User agent string.
+   */
+  'User-Agent': string;
+  /**
+   * @description V8 JavaScript engine version.
+   */
+  'V8-Version': string;
+  /**
+   * @description WebKit version.
+   */
+  'WebKit-Version': string;
+  /**
+   * @description WebSocket URL for debugging the browser.
+   */
+  webSocketDebuggerUrl: string;
+}
+
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus400;
+  '500': BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsJsonVersionBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export const brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200OptionsModeEnum = {
+  devtools: 'devtools',
+  tab: 'tab',
+  full: 'full',
+} as const;
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200OptionsModeEnumKey = (typeof brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200OptionsModeEnum)[keyof typeof brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200OptionsModeEnum]
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description URL to open the live view in a browser
+   *
+   * Format: `uri`
+   */
+  devtoolsFrontendUrl: string;
+  /**
+   * @description Target ID
+   */
+  id: string;
+  options: {
+    /**
+     * @description Connection guardrails applied to this link
+     */
+    guardrails?: {
+      mode: 'readonly';
+    } | undefined;
+    /**
+     * @description UI mode for the live view
+     */
+    mode: BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200OptionsModeEnumKey;
+  };
+  /**
+   * @description WebSocket URL for CDP connection
+   *
+   * Format: `uri`
+   */
+  webSocketDebuggerUrl: string;
+}
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export const brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedRequestModeEnum = {
+  devtools: 'devtools',
+  tab: 'tab',
+  full: 'full',
+} as const;
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedRequestModeEnumKey = (typeof brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedRequestModeEnum)[keyof typeof brapiPostDevtoolsLiveViewBrowserRenderingDeprecatedRequestModeEnum]
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedBody = {
+  /**
+   * @description How long the live view URLs remain valid, in milliseconds. Default: 5 minutes. Max: 60 minutes.
+   * @minimum 60000
+   * @maximum 3600000
+   * @default 300000
+   */
+  expiresInMs?: number | undefined;
+  /**
+   * @description Connection guardrails. Use `{ mode: 'readonly' }` to generate a view-only link.
+   */
+  guardrails?: {
+    mode: 'readonly';
+  } | undefined;
+  /**
+   * @description UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser)
+   * @default 'devtools'
+   */
+  mode?: BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedRequestModeEnumKey | undefined;
+  /**
+   * @description Target ID (page) to connect to. If omitted, auto-resolves to the first active page.
+   * @pattern ^[a-fA-F0-9]+$
+   */
+  targetId?: string | undefined;
+} | undefined
+
+/**
+ * @deprecated
+ */
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedOptions = {
+  body?: BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedBody | undefined;
+  path: BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus400;
+  '404': BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus404;
+  '413': BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus413;
+  '500': BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedResponse = BrapiPostDevtoolsLiveViewBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedQuery = {
+  /**
+   * @minimum 1
+   * @maximum 200
+   * @default 200
+   */
+  limit?: number | undefined;
+  /**
+   * @minimum 0
+   * @default 0
+   */
+  offset?: number | undefined;
+}
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Reason code for session closure.
+   */
+  closeReason?: number | undefined;
+  /**
+   * @description Human-readable close reason.
+   */
+  closeReasonText?: string | undefined;
+  /**
+   * @description Connection end time.
+   */
+  connectionEndTime?: number | undefined;
+  /**
+   * @description Connection ID.
+   */
+  connectionId?: string | undefined;
+  /**
+   * @description Connection start time.
+   */
+  connectionStartTime?: number | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Session end time.
+   */
+  endTime?: number | undefined;
+  /**
+   * @description Last updated timestamp.
+   */
+  lastUpdated?: number | undefined;
+  /**
+   * @description Session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+  /**
+   * @description Session start time.
+   */
+  startTime?: number | undefined;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+}[]
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus400 = unknown
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus500 = unknown
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedPath;
+  query?: BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus400;
+  '500': BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsSessionListBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description Reason code for session closure.
+   */
+  closeReason?: number | undefined;
+  /**
+   * @description Human-readable close reason.
+   */
+  closeReasonText?: string | undefined;
+  /**
+   * @description Connection end time.
+   */
+  connectionEndTime?: number | undefined;
+  /**
+   * @description Connection ID.
+   */
+  connectionId?: string | undefined;
+  /**
+   * @description Connection start time.
+   */
+  connectionStartTime?: number | undefined;
+  /**
+   * @description DevTools frontend URL.
+   */
+  devtoolsFrontendUrl?: string | undefined;
+  /**
+   * @description Session end time.
+   */
+  endTime?: number | undefined;
+  /**
+   * @description Last updated timestamp.
+   */
+  lastUpdated?: number | undefined;
+  /**
+   * @description Session ID.
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+  /**
+   * @description Session start time.
+   */
+  startTime?: number | undefined;
+  /**
+   * @description WebSocket URL for debugging this target.
+   */
+  webSocketDebuggerUrl?: string | undefined;
+} | null
+
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedStatus404 = unknown
+
+/**
+ * @deprecated
+ */
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedStatus200;
+  '404': BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedResponse = BrapiGetDevtoolsSessionDetailsBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostJsonBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  result: {
+    [key: string]: object | null;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Raw AI response will be returned, if it couldn't be parsed into valid JSON.
+   */
+  rawAiResponse?: string | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  /**
+   * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+   */
+  custom_ai?: {
+    /**
+     * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+     */
+    authorization?: string | undefined;
+    /**
+     * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+     */
+    model: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  prompt?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  response_format?: {
+    /**
+     * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+     */
+    json_schema?: ({
+      [key: string]: unknown;
+    } | null) | undefined;
+    type: string;
+  } | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostJsonBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostJsonBrowserRenderingDeprecatedBody;
+  path: BrapiPostJsonBrowserRenderingDeprecatedPath;
+  query?: BrapiPostJsonBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostJsonBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostJsonBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostJsonBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostJsonBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostJsonBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostJsonBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostJsonBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostJsonBrowserRenderingDeprecatedResponse = BrapiPostJsonBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostLinksBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  result: string[];
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @default false
+   */
+  excludeExternalLinks?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @default false
+   */
+  visibleLinksOnly?: boolean | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostLinksBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostLinksBrowserRenderingDeprecatedBody;
+  path: BrapiPostLinksBrowserRenderingDeprecatedPath;
+  query?: BrapiPostLinksBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostLinksBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostLinksBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostLinksBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostLinksBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostLinksBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostLinksBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostLinksBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostLinksBrowserRenderingDeprecatedResponse = BrapiPostLinksBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  /**
+   * @description Markdown content. Prefixed with YAML frontmatter (e.g. `title`) when the page provides that metadata.
+   */
+  result?: string | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostMarkdownBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostMarkdownBrowserRenderingDeprecatedBody;
+  path: BrapiPostMarkdownBrowserRenderingDeprecatedPath;
+  query?: BrapiPostMarkdownBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostMarkdownBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostMarkdownBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostMarkdownBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostMarkdownBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostMarkdownBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostMarkdownBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostMarkdownBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostMarkdownBrowserRenderingDeprecatedResponse = BrapiPostMarkdownBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostPdfBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+/**
+ * @description PDF binary.
+ */
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus200 = Blob
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostPdfBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostPdfBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey = (typeof brapiPostPdfBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum)[keyof typeof brapiPostPdfBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum]
+
+export type BrapiPostPdfBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+   * @default {}
+   */
+  pdfOptions?: {
+    /**
+     * @description Whether to show the header and footer.
+     * @default false
+     */
+    displayHeaderFooter?: boolean | undefined;
+    /**
+     * @description HTML template for the print footer.
+     */
+    footerTemplate?: string | undefined;
+    /**
+     * @description Paper format. Takes priority over width and height if set.
+     * @default 'letter'
+     */
+    format?: BrapiPostPdfBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey | undefined;
+    /**
+     * @description HTML template for the print header.
+     */
+    headerTemplate?: string | undefined;
+    /**
+     * @description Sets the height of paper. Can be a number or string with unit.
+     */
+    height?: (string | number) | undefined;
+    /**
+     * @description Whether to print in landscape orientation.
+     * @default false
+     */
+    landscape?: boolean | undefined;
+    /**
+     * @description Set the PDF margins. Useful when setting header and footer.
+     */
+    margin?: {
+      bottom?: (string | number) | undefined;
+      left?: (string | number) | undefined;
+      right?: (string | number) | undefined;
+      top?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Hides default white background and allows generating pdfs with transparency.
+     * @default false
+     */
+    omitBackground?: boolean | undefined;
+    /**
+     * @description Generate document outline.
+     * @default false
+     */
+    outline?: boolean | undefined;
+    /**
+     * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+     */
+    pageRanges?: string | undefined;
+    /**
+     * @description Give CSS @page size priority over other size declarations.
+     * @default false
+     */
+    preferCSSPageSize?: boolean | undefined;
+    /**
+     * @description Set to true to print background graphics.
+     * @default false
+     */
+    printBackground?: boolean | undefined;
+    /**
+     * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+     * @minimum 0.1
+     * @maximum 2
+     * @default 1
+     */
+    scale?: number | undefined;
+    /**
+     * @description Generate tagged (accessible) PDF.
+     * @default true
+     */
+    tagged?: boolean | undefined;
+    /**
+     * @description Timeout in milliseconds.
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @description Sets the width of paper. Can be a number or string with unit.
+     */
+    width?: (string | number) | undefined;
+  } | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostPdfBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostPdfBrowserRenderingDeprecatedBody;
+  path: BrapiPostPdfBrowserRenderingDeprecatedPath;
+  query?: BrapiPostPdfBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostPdfBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostPdfBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostPdfBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostPdfBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostPdfBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostPdfBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostPdfBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostPdfBrowserRenderingDeprecatedResponse = BrapiPostPdfBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Session ID.
+   * @minLength 1
+   */
+  sessionId: string;
+}
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Recording duration in milliseconds.
+     */
+    duration: number;
+    /**
+     * @description Recording events by target ID.
+     */
+    events: {
+      [key: string]: {
+        [key: string]: object | null;
+      }[];
+    };
+    /**
+     * @description Session ID.
+     */
+    sessionId: string;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetRecordingBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetRecordingBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetRecordingBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetRecordingBrowserRenderingDeprecatedStatus200;
+  '400': BrapiGetRecordingBrowserRenderingDeprecatedStatus400;
+  '404': BrapiGetRecordingBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetRecordingBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetRecordingBrowserRenderingDeprecatedResponse = BrapiGetRecordingBrowserRenderingDeprecatedStatus200
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Session ID.
+   * @minLength 1
+   */
+  sessionId: string;
+}
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Set to `har` to return a HAR JSON document.
+   */
+  format?: string | undefined;
+  /**
+   * @description Target ID to include in the response.
+   * @minLength 1
+   */
+  target: string;
+}
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus200 = {
+  [key: string]: object | null;
+}
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedOptions = {
+  body?: never | undefined;
+  path: BrapiGetRecordingNetworkBrowserRenderingDeprecatedPath;
+  query: BrapiGetRecordingNetworkBrowserRenderingDeprecatedQuery;
+  headers?: never | undefined;
+}
+
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedResponses = {
+  '200': BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus200;
+  '404': BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus404;
+  '500': BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetRecordingNetworkBrowserRenderingDeprecatedResponse = BrapiGetRecordingNetworkBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  result: {
+    results: {
+      attributes: {
+        /**
+         * @description Attribute name.
+         */
+        name: string;
+        /**
+         * @description Attribute value.
+         */
+        value: string;
+      }[];
+      /**
+       * @description Element height.
+       */
+      height: number;
+      /**
+       * @description HTML content.
+       */
+      html: string;
+      /**
+       * @description Element left.
+       */
+      left: number;
+      /**
+       * @description Text content.
+       */
+      text: string;
+      /**
+       * @description Element top.
+       */
+      top: number;
+      /**
+       * @description Element width.
+       */
+      width: number;
+    };
+    /**
+     * @description Selector.
+     */
+    selector: string;
+  }[];
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  elements: {
+    selector: string;
+  }[];
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostScrapeBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostScrapeBrowserRenderingDeprecatedBody;
+  path: BrapiPostScrapeBrowserRenderingDeprecatedPath;
+  query?: BrapiPostScrapeBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostScrapeBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostScrapeBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostScrapeBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostScrapeBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostScrapeBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostScrapeBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostScrapeBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostScrapeBrowserRenderingDeprecatedResponse = BrapiPostScrapeBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.screenshotoptions).
+   * @default {}
+   */
+  screenshotOptions?: {
+    captureBeyondViewport?: boolean | undefined;
+    clip?: {
+      height: number;
+      scale?: number | undefined;
+      width: number;
+      x: number;
+      y: number;
+    } | undefined;
+    /**
+     * @default binary
+     */
+    encoding?: ('binary' | 'base64') | undefined;
+    fromSurface?: boolean | undefined;
+    fullPage?: boolean | undefined;
+    omitBackground?: boolean | undefined;
+    optimizeForSpeed?: boolean | undefined;
+    quality?: number | undefined;
+    /**
+     * @default png
+     */
+    type?: ('png' | 'jpeg' | 'webp') | undefined;
+  } | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostScreenshotBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostScreenshotBrowserRenderingDeprecatedBody;
+  path: BrapiPostScreenshotBrowserRenderingDeprecatedPath;
+  query?: BrapiPostScreenshotBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostScreenshotBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostScreenshotBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostScreenshotBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostScreenshotBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostScreenshotBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostScreenshotBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostScreenshotBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostScreenshotBrowserRenderingDeprecatedResponse = BrapiPostScreenshotBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostScriptBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Keep-alive time in milliseconds
+   * @minimum 10000
+   * @maximum 1200000
+   * @default 60000
+   */
+  keep_alive?: number | undefined;
+  /**
+   * @description Use experimental browser.
+   * @default false
+   */
+  lab?: boolean | undefined;
+  /**
+   * @description Record the browser session. Retrieve it with `GET /recording/:session_id`.
+   * @default false
+   */
+  recording?: boolean | undefined;
+  /**
+   * @description Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`.
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
+   */
+  result: (string | null) | (number | null) | (boolean | null) | ({
+    [key: string]: unknown;
+  } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+    [key: string]: unknown;
+  } | null))[] | null);
+  success: true;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus408 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus502 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus503 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus200Headers = {
+  /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library': string;
+  /**
+   * @description Browser session the script ran in.
+   */
+  'cf-browser-session-id'?: string | undefined;
+  /**
+   * @description Page target the script ran in.
+   */
+  'cf-browser-target-id'?: string | undefined;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus408Headers = BrapiPostScriptBrowserRenderingDeprecatedStatus200Headers
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus413Headers = {
+  /**
+   * @description Browser session the script ran in.
+   */
+  'cf-browser-session-id'?: string | undefined;
+  /**
+   * @description Page target the script ran in.
+   */
+  'cf-browser-target-id'?: string | undefined;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus422Headers = BrapiPostScriptBrowserRenderingDeprecatedStatus200Headers
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnum = {
+  playwright: 'playwright',
+  puppeteer: 'puppeteer',
+} as const;
+
+export type BrapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnumKey = (typeof brapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnum)[keyof typeof brapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnum]
+
+export type BrapiPostScriptBrowserRenderingDeprecatedBody = {
+  /**
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   */
+  code: string;
+  /**
+   * @description Library the script runs with. Defaults to raw CDP when omitted.
+   */
+  library?: BrapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnumKey | undefined;
+  /**
+   * @description Maximum script run time in milliseconds.
+   * @minimum 1
+   * @maximum 120000
+   * @default 60000
+   */
+  timeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostScriptBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostScriptBrowserRenderingDeprecatedBody;
+  path: BrapiPostScriptBrowserRenderingDeprecatedPath;
+  query?: BrapiPostScriptBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostScriptBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostScriptBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostScriptBrowserRenderingDeprecatedStatus400;
+  '404': BrapiPostScriptBrowserRenderingDeprecatedStatus404;
+  '408': BrapiPostScriptBrowserRenderingDeprecatedStatus408;
+  '413': BrapiPostScriptBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostScriptBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostScriptBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostScriptBrowserRenderingDeprecatedStatus500;
+  '502': BrapiPostScriptBrowserRenderingDeprecatedStatus502;
+  '503': BrapiPostScriptBrowserRenderingDeprecatedStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostScriptBrowserRenderingDeprecatedResponse = BrapiPostScriptBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Browser session ID
+   *
+   * Format: `uuid`
+   */
+  sessionId: string;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200 = {
+  /**
+   * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
+   */
+  result: (string | null) | (number | null) | (boolean | null) | ({
+    [key: string]: unknown;
+  } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+    [key: string]: unknown;
+  } | null))[] | null);
+  success: true;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus408 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus410 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Headers = {
+  /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library': string;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus408Headers = BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Headers
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422Headers = BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Headers
+
+export const brapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnum = {
+  playwright: 'playwright',
+  puppeteer: 'puppeteer',
+} as const;
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnumKey = (typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnum)[keyof typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnum]
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedBody = {
+  /**
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   */
+  code: string;
+  /**
+   * @description Library the script runs with. Defaults to raw CDP when omitted.
+   */
+  library?: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnumKey | undefined;
+  /**
+   * @description Page target the script attaches to. Defaults to the session's first page.
+   * @pattern ^[a-zA-Z0-9]+$
+   */
+  targetId?: string | undefined;
+  /**
+   * @description Maximum script run time in milliseconds.
+   * @minimum 1
+   * @maximum 120000
+   * @default 60000
+   */
+  timeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedBody;
+  path: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus400;
+  '404': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404;
+  '408': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus408;
+  '410': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus410;
+  '413': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422;
+  '500': BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedResponse = BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedQuery = {
+  /**
+   * @description Cache TTL default is 5s. Set to 0 to disable.
+   * @minimum 0
+   * @maximum 86400
+   * @default 5
+   */
+  cacheTTL?: number | undefined;
+  /**
+   * @description Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  meta: {
+    /**
+     * @description URL that served the response, after any redirects the browser followed.
+     */
+    finalUrl?: string | undefined;
+    /**
+     * @description Origin response headers, lowercased. Repeated headers are joined with a newline. Credential and transport-only headers that do not survive rendering are omitted.
+     */
+    headers?: {
+      [key: string]: string;
+    } | undefined;
+    /**
+     * @description HTTP redirects followed to reach `finalUrl`, oldest first. Omitted for direct navigation and for client-side redirects such as meta refresh. An empty array means redirects occurred but their intermediate responses could not be read.
+     */
+    redirectChain?: {
+      /**
+       * @description Redirect response headers, including `location`.
+       */
+      headers: {
+        [key: string]: string;
+      };
+      /**
+       * @description HTTP status of the redirect.
+       */
+      status: number;
+      /**
+       * @description URL that returned the redirect.
+       */
+      url: string;
+    }[] | undefined;
+    /**
+     * @description HTTP status returned by the origin.
+     */
+    status?: number | undefined;
+    /**
+     * @description Page title.
+     */
+    title?: string | undefined;
+  };
+  result?: {
+    /**
+     * @description Accessibility tree node
+     */
+    accessibilityTree?: BrapiSerializedAXNode | undefined;
+    /**
+     * @description HTML content.
+     */
+    content?: string | undefined;
+    /**
+     * @description Data extracted from the page HTML by the requested prompt.
+     */
+    json?: (({
+      [key: string]: unknown;
+    } | null) | ((object | null)[] | null)) | undefined;
+    /**
+     * @description Links found on the page.
+     */
+    links?: string[] | undefined;
+    /**
+     * @description Markdown content. Prefixed with YAML frontmatter (e.g. `title`) when the page provides that metadata.
+     */
+    markdown?: string | undefined;
+    /**
+     * @description Base64 encoded PDF.
+     */
+    pdf?: string | undefined;
+    /**
+     * @description Elements matched by the requested selectors.
+     */
+    scrape?: {
+      results: {
+        attributes: {
+          name: string;
+          value: string;
+        }[];
+        height?: number | undefined;
+        html: string;
+        left: number;
+        text?: string | undefined;
+        top: number;
+        width?: number | undefined;
+      }[];
+      selector: string;
+    }[] | undefined;
+    /**
+     * @description Base64 encoded image.
+     */
+    screenshot?: string | undefined;
+  } | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus422 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostSnapshotBrowserRenderingDeprecatedRequestFormatsEnum = {
+  content: 'content',
+  screenshot: 'screenshot',
+  markdown: 'markdown',
+  accessibilityTree: 'accessibilityTree',
+  pdf: 'pdf',
+  links: 'links',
+  scrape: 'scrape',
+  json: 'json',
+} as const;
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedRequestFormatsEnumKey = (typeof brapiPostSnapshotBrowserRenderingDeprecatedRequestFormatsEnum)[keyof typeof brapiPostSnapshotBrowserRenderingDeprecatedRequestFormatsEnum]
+
+export const brapiPostSnapshotBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey = (typeof brapiPostSnapshotBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum)[keyof typeof brapiPostSnapshotBrowserRenderingDeprecatedRequestPdfOptionsFormatEnum]
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedBody = ({
+  html?: string | undefined;
+  url: string;
+} | {
+  html: string;
+  url?: string | undefined;
+}) & {
+  /**
+   * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+   * @maximum 120000
+   */
+  actionTimeout?: number | undefined;
+  /**
+   * @description Adds a script element into the page with the desired URL or content.
+   */
+  addScriptTag?: {
+    content?: string | undefined;
+    id?: string | undefined;
+    type?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+   */
+  addStyleTag?: {
+    content?: string | undefined;
+    /**
+     * Format: `uri`
+     */
+    url?: string | undefined;
+  }[] | undefined;
+  /**
+   * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+   */
+  allowRequestPattern?: string[] | undefined;
+  /**
+   * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+   */
+  allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  /**
+   * @description Provide credentials for HTTP authentication.
+   */
+  authenticate?: {
+    /**
+     * @minLength 1
+     */
+    password: string;
+    /**
+     * @minLength 1
+     */
+    username: string;
+  } | undefined;
+  /**
+   * @description Attempt to proceed when 'awaited' events fail or timeout.
+   */
+  bestAttempt?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+   */
+  cookies?: {
+    domain?: string | undefined;
+    expires?: number | undefined;
+    httpOnly?: boolean | undefined;
+    /**
+     * @description Cookie name.
+     */
+    name: string;
+    partitionKey?: string | undefined;
+    path?: string | undefined;
+    priority?: ('Low' | 'Medium' | 'High') | undefined;
+    sameParty?: boolean | undefined;
+    sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+    secure?: boolean | undefined;
+    sourcePort?: number | undefined;
+    sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+    url?: string | undefined;
+    value: string;
+  }[] | undefined;
+  /**
+   * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+   */
+  custom_ai?: {
+    /**
+     * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+     */
+    authorization?: string | undefined;
+    /**
+     * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+     */
+    model: string;
+  }[] | undefined;
+  elements?: {
+    selector: string;
+  }[] | undefined;
+  emulateMediaType?: string | undefined;
+  /**
+   * @default false
+   */
+  excludeExternalLinks?: boolean | undefined;
+  /**
+   * @default ["content","screenshot"]
+   */
+  formats?: BrapiPostSnapshotBrowserRenderingDeprecatedRequestFormatsEnumKey[] | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+   * @default {}
+   */
+  gotoOptions?: {
+    referer?: string | undefined;
+    referrerPolicy?: string | undefined;
+    /**
+     * @maximum 60000
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @default domcontentloaded
+     */
+    waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+  } | undefined;
+  /**
+   * @description Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+   * @minLength 1
+   * @example <h1>Hello World!</h1>
+   */
+  html?: string | undefined;
+  interestingOnly?: boolean | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+   * @default {}
+   */
+  pdfOptions?: {
+    /**
+     * @description Whether to show the header and footer.
+     * @default false
+     */
+    displayHeaderFooter?: boolean | undefined;
+    /**
+     * @description HTML template for the print footer.
+     */
+    footerTemplate?: string | undefined;
+    /**
+     * @description Paper format. Takes priority over width and height if set.
+     * @default 'letter'
+     */
+    format?: BrapiPostSnapshotBrowserRenderingDeprecatedRequestPdfOptionsFormatEnumKey | undefined;
+    /**
+     * @description HTML template for the print header.
+     */
+    headerTemplate?: string | undefined;
+    /**
+     * @description Sets the height of paper. Can be a number or string with unit.
+     */
+    height?: (string | number) | undefined;
+    /**
+     * @description Whether to print in landscape orientation.
+     * @default false
+     */
+    landscape?: boolean | undefined;
+    /**
+     * @description Set the PDF margins. Useful when setting header and footer.
+     */
+    margin?: {
+      bottom?: (string | number) | undefined;
+      left?: (string | number) | undefined;
+      right?: (string | number) | undefined;
+      top?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Hides default white background and allows generating pdfs with transparency.
+     * @default false
+     */
+    omitBackground?: boolean | undefined;
+    /**
+     * @description Generate document outline.
+     * @default false
+     */
+    outline?: boolean | undefined;
+    /**
+     * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+     */
+    pageRanges?: string | undefined;
+    /**
+     * @description Give CSS @page size priority over other size declarations.
+     * @default false
+     */
+    preferCSSPageSize?: boolean | undefined;
+    /**
+     * @description Set to true to print background graphics.
+     * @default false
+     */
+    printBackground?: boolean | undefined;
+    /**
+     * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+     * @minimum 0.1
+     * @maximum 2
+     * @default 1
+     */
+    scale?: number | undefined;
+    /**
+     * @description Generate tagged (accessible) PDF.
+     * @default true
+     */
+    tagged?: boolean | undefined;
+    /**
+     * @description Timeout in milliseconds.
+     * @default 30000
+     */
+    timeout?: number | undefined;
+    /**
+     * @description Sets the width of paper. Can be a number or string with unit.
+     */
+    width?: (string | number) | undefined;
+  } | undefined;
+  prompt?: string | undefined;
+  /**
+   * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+   */
+  rejectRequestPattern?: string[] | undefined;
+  /**
+   * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+   */
+  rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+  response_format?: {
+    /**
+     * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+     */
+    json_schema?: ({
+      [key: string]: unknown;
+    } | null) | undefined;
+    type: string;
+  } | undefined;
+  root?: string | undefined;
+  /**
+   * @default {}
+   */
+  screenshotOptions?: {
+    captureBeyondViewport?: boolean | undefined;
+    clip?: {
+      height: number;
+      scale?: number | undefined;
+      width: number;
+      x: number;
+      y: number;
+    } | undefined;
+    fromSurface?: boolean | undefined;
+    fullPage?: boolean | undefined;
+    omitBackground?: boolean | undefined;
+    optimizeForSpeed?: boolean | undefined;
+    quality?: number | undefined;
+    /**
+     * @default png
+     */
+    type?: ('png' | 'jpeg' | 'webp') | undefined;
+  } | undefined;
+  scrollPage?: boolean | undefined;
+  selector?: string | undefined;
+  setExtraHTTPHeaders?: {
+    [key: string]: string;
+  } | undefined;
+  setJavaScriptEnabled?: boolean | undefined;
+  /**
+   * @description URL to navigate to, eg. `https://example.com`.
+   *
+   * Format: `uri`
+   * @example https://example.com/
+   */
+  url?: string | undefined;
+  /**
+   * @default 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+   */
+  userAgent?: string | undefined;
+  /**
+   * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+   * @default {"height":1080,"width":1920}
+   */
+  viewport?: {
+    deviceScaleFactor?: number | undefined;
+    hasTouch?: boolean | undefined;
+    height: number;
+    isLandscape?: boolean | undefined;
+    isMobile?: boolean | undefined;
+    width: number;
+  } | undefined;
+  /**
+   * @default false
+   */
+  visibleLinksOnly?: boolean | undefined;
+  /**
+   * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+   */
+  waitForSelector?: {
+    hidden?: true | undefined;
+    selector: string;
+    /**
+     * @maximum 120000
+     */
+    timeout?: number | undefined;
+    visible?: true | undefined;
+  } | undefined;
+  /**
+   * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+   * @maximum 120000
+   */
+  waitForTimeout?: number | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type BrapiPostSnapshotBrowserRenderingDeprecatedOptions = {
+  body: BrapiPostSnapshotBrowserRenderingDeprecatedBody;
+  path: BrapiPostSnapshotBrowserRenderingDeprecatedPath;
+  query?: BrapiPostSnapshotBrowserRenderingDeprecatedQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostSnapshotBrowserRenderingDeprecatedResponses = {
+  '200': BrapiPostSnapshotBrowserRenderingDeprecatedStatus200;
+  '400': BrapiPostSnapshotBrowserRenderingDeprecatedStatus400;
+  '413': BrapiPostSnapshotBrowserRenderingDeprecatedStatus413;
+  '422': BrapiPostSnapshotBrowserRenderingDeprecatedStatus422;
+  '429': BrapiPostSnapshotBrowserRenderingDeprecatedStatus429;
+  '500': BrapiPostSnapshotBrowserRenderingDeprecatedStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostSnapshotBrowserRenderingDeprecatedResponse = BrapiPostSnapshotBrowserRenderingDeprecatedStatus200
+
 export type BrapiPostAccessibilityTreePath = {
   /**
    * @description Account ID.
@@ -266376,6 +274889,1372 @@ export type BrapiPostAccessibilityTreeResponses = {
  * @description Union of all possible responses
  */
 export type BrapiPostAccessibilityTreeResponse = BrapiPostAccessibilityTreeStatus200
+
+export type BrapiPostBatchPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+}
+
+export type BrapiPostBatchStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Batch job ID.
+   */
+  result: string;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchStatus413 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchStatus429 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiPostBatchStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @example 60
+   */
+  'Retry-After': number;
+}
+
+export const brapiPostBatchRequestFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiPostBatchRequestFormatsEnumKey = (typeof brapiPostBatchRequestFormatsEnum)[keyof typeof brapiPostBatchRequestFormatsEnum]
+
+export const brapiPostBatchRequestOptionsPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostBatchRequestOptionsPdfOptionsFormatEnumKey = (typeof brapiPostBatchRequestOptionsPdfOptionsFormatEnum)[keyof typeof brapiPostBatchRequestOptionsPdfOptionsFormatEnum]
+
+export const brapiPostBatchRequestUrlsOptionsPdfOptionsFormatEnum = {
+  letter: 'letter',
+  legal: 'legal',
+  tabloid: 'tabloid',
+  ledger: 'ledger',
+  a0: 'a0',
+  a1: 'a1',
+  a2: 'a2',
+  a3: 'a3',
+  a4: 'a4',
+  a5: 'a5',
+  a6: 'a6',
+} as const;
+
+export type BrapiPostBatchRequestUrlsOptionsPdfOptionsFormatEnumKey = (typeof brapiPostBatchRequestUrlsOptionsPdfOptionsFormatEnum)[keyof typeof brapiPostBatchRequestUrlsOptionsPdfOptionsFormatEnum]
+
+export type BrapiPostBatchBody = {
+  /**
+   * @description Rendering backend for this batch job. Set to `kitesurf` to use Kitesurf (beta).
+   */
+  browser?: 'kitesurf' | undefined;
+  /**
+   * @description Intended content use level to respect the `use` Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared `use` level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'.
+   * @default full
+   */
+  contentUse?: ('reference' | 'full') | undefined;
+  /**
+   * @description List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: ['search', 'ai-input', 'ai-train'].
+   * @default ["search","ai-input","ai-train"]
+   */
+  crawlPurposes?: ('search' | 'ai-input' | 'ai-train')[] | undefined;
+  /**
+   * @description Formats to return for every URL.
+   */
+  formats: BrapiPostBatchRequestFormatsEnumKey[];
+  /**
+   * @description Oldest cached result to accept, in seconds (0 to 604800). Default is 3600.
+   * @minimum 0
+   * @maximum 604800
+   * @default 3600
+   */
+  maxAge?: number | undefined;
+  /**
+   * @description Format and page options shared by all URLs.
+   */
+  options?: {
+    /**
+     * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+     * @maximum 120000
+     */
+    actionTimeout?: number | undefined;
+    /**
+     * @description Adds a script element into the page with the desired URL or content.
+     */
+    addScriptTag?: {
+      content?: string | undefined;
+      id?: string | undefined;
+      type?: string | undefined;
+      /**
+       * Format: `uri`
+       */
+      url?: string | undefined;
+    }[] | undefined;
+    /**
+     * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+     */
+    addStyleTag?: {
+      content?: string | undefined;
+      /**
+       * Format: `uri`
+       */
+      url?: string | undefined;
+    }[] | undefined;
+    /**
+     * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+     */
+    allowRequestPattern?: string[] | undefined;
+    /**
+     * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+     */
+    allowResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+    /**
+     * @description Provide credentials for HTTP authentication.
+     */
+    authenticate?: {
+      /**
+       * @minLength 1
+       */
+      password: string;
+      /**
+       * @minLength 1
+       */
+      username: string;
+    } | undefined;
+    /**
+     * @description Attempt to proceed when 'awaited' events fail or timeout.
+     */
+    bestAttempt?: boolean | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+     */
+    cookies?: {
+      domain?: string | undefined;
+      expires?: number | undefined;
+      httpOnly?: boolean | undefined;
+      /**
+       * @description Cookie name.
+       */
+      name: string;
+      partitionKey?: string | undefined;
+      path?: string | undefined;
+      priority?: ('Low' | 'Medium' | 'High') | undefined;
+      sameParty?: boolean | undefined;
+      sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+      secure?: boolean | undefined;
+      sourcePort?: number | undefined;
+      sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+      url?: string | undefined;
+      value: string;
+    }[] | undefined;
+    /**
+     * @description CSS selectors to extract when `formats` includes `scrape`.
+     */
+    elements?: {
+      /**
+       * @minLength 1
+       * @maxLength 500
+       */
+      selector: string;
+    }[] | undefined;
+    emulateMediaType?: string | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+     * @default {}
+     */
+    gotoOptions?: {
+      referer?: string | undefined;
+      referrerPolicy?: string | undefined;
+      /**
+       * @maximum 60000
+       * @default 30000
+       */
+      timeout?: number | undefined;
+      /**
+       * @default domcontentloaded
+       */
+      waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+    } | undefined;
+    interestingOnly?: boolean | undefined;
+    /**
+     * @description Options for JSON extraction.
+     */
+    jsonOptions?: {
+      /**
+       * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+       */
+      custom_ai?: {
+        /**
+         * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+         */
+        authorization?: string | undefined;
+        /**
+         * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+         */
+        model: string;
+      }[] | undefined;
+      prompt?: string | undefined;
+      response_format?: {
+        /**
+         * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+         */
+        json_schema?: ({
+          [key: string]: unknown;
+        } | null) | undefined;
+        type: string;
+      } | undefined;
+    } | undefined;
+    pdfOptions?: {
+      /**
+       * @description Whether to show the header and footer.
+       * @default false
+       */
+      displayHeaderFooter?: boolean | undefined;
+      /**
+       * @description HTML template for the print footer.
+       */
+      footerTemplate?: string | undefined;
+      /**
+       * @description Paper format. Takes priority over width and height if set.
+       * @default 'letter'
+       */
+      format?: BrapiPostBatchRequestOptionsPdfOptionsFormatEnumKey | undefined;
+      /**
+       * @description HTML template for the print header.
+       */
+      headerTemplate?: string | undefined;
+      /**
+       * @description Sets the height of paper. Can be a number or string with unit.
+       */
+      height?: (string | number) | undefined;
+      /**
+       * @description Whether to print in landscape orientation.
+       * @default false
+       */
+      landscape?: boolean | undefined;
+      /**
+       * @description Set the PDF margins. Useful when setting header and footer.
+       */
+      margin?: {
+        bottom?: (string | number) | undefined;
+        left?: (string | number) | undefined;
+        right?: (string | number) | undefined;
+        top?: (string | number) | undefined;
+      } | undefined;
+      /**
+       * @description Hides default white background and allows generating pdfs with transparency.
+       * @default false
+       */
+      omitBackground?: boolean | undefined;
+      /**
+       * @description Generate document outline.
+       * @default false
+       */
+      outline?: boolean | undefined;
+      /**
+       * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+       */
+      pageRanges?: string | undefined;
+      /**
+       * @description Give CSS @page size priority over other size declarations.
+       * @default false
+       */
+      preferCSSPageSize?: boolean | undefined;
+      /**
+       * @description Set to true to print background graphics.
+       * @default false
+       */
+      printBackground?: boolean | undefined;
+      /**
+       * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+       * @minimum 0.1
+       * @maximum 2
+       * @default 1
+       */
+      scale?: number | undefined;
+      /**
+       * @description Generate tagged (accessible) PDF.
+       * @default true
+       */
+      tagged?: boolean | undefined;
+      /**
+       * @description Timeout in milliseconds.
+       * @default 30000
+       */
+      timeout?: number | undefined;
+      /**
+       * @description Sets the width of paper. Can be a number or string with unit.
+       */
+      width?: (string | number) | undefined;
+    } | undefined;
+    /**
+     * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+     */
+    rejectRequestPattern?: string[] | undefined;
+    /**
+     * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+     */
+    rejectResourceTypes?: ('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | undefined;
+    root?: string | undefined;
+    screenshotOptions?: {
+      captureBeyondViewport?: boolean | undefined;
+      clip?: {
+        height: number;
+        scale?: number | undefined;
+        width: number;
+        x: number;
+        y: number;
+      } | undefined;
+      fromSurface?: boolean | undefined;
+      fullPage?: boolean | undefined;
+      omitBackground?: boolean | undefined;
+      optimizeForSpeed?: boolean | undefined;
+      quality?: number | undefined;
+      /**
+       * @default png
+       */
+      type?: ('png' | 'jpeg' | 'webp') | undefined;
+    } | undefined;
+    scrollPage?: boolean | undefined;
+    selector?: string | undefined;
+    setExtraHTTPHeaders?: {
+      [key: string]: string;
+    } | undefined;
+    setJavaScriptEnabled?: boolean | undefined;
+    /**
+     * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+     * @default {"height":1080,"width":1920}
+     */
+    viewport?: {
+      deviceScaleFactor?: number | undefined;
+      hasTouch?: boolean | undefined;
+      height: number;
+      isLandscape?: boolean | undefined;
+      isMobile?: boolean | undefined;
+      width: number;
+    } | undefined;
+    /**
+     * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+     */
+    waitForSelector?: {
+      hidden?: true | undefined;
+      selector: string;
+      /**
+       * @maximum 120000
+       */
+      timeout?: number | undefined;
+      visible?: true | undefined;
+    } | undefined;
+    /**
+     * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+     * @maximum 120000
+     */
+    waitForTimeout?: number | undefined;
+  } | undefined;
+  /**
+   * @description List of URLs to process.
+   */
+  urls: {
+    /**
+     * @description Optional caller-defined unique identifier for this entry.
+     * @minLength 1
+     * @maxLength 256
+     */
+    id?: string | undefined;
+    /**
+     * @description Overrides the job's maxAge for this URL, in seconds (0 to 604800).
+     * @minimum 0
+     * @maximum 604800
+     */
+    maxAge?: number | undefined;
+    /**
+     * @description Optional per-URL overrides for job options. Set a field to null to clear an inherited job option.
+     */
+    options?: {
+      /**
+       * @description The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+       * @maximum 120000
+       */
+      actionTimeout?: (number | null) | undefined;
+      /**
+       * @description Adds a script element into the page with the desired URL or content.
+       */
+      addScriptTag?: ({
+        content?: string | undefined;
+        id?: string | undefined;
+        type?: string | undefined;
+        /**
+         * Format: `uri`
+         */
+        url?: string | undefined;
+      }[] | null) | undefined;
+      /**
+       * @description Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+       */
+      addStyleTag?: ({
+        content?: string | undefined;
+        /**
+         * Format: `uri`
+         */
+        url?: string | undefined;
+      }[] | null) | undefined;
+      /**
+       * @description Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+       */
+      allowRequestPattern?: (string[] | null) | undefined;
+      /**
+       * @description Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+       */
+      allowResourceTypes?: (('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | null) | undefined;
+      /**
+       * @description Provide credentials for HTTP authentication.
+       */
+      authenticate?: ({
+        /**
+         * @minLength 1
+         */
+        password: string;
+        /**
+         * @minLength 1
+         */
+        username: string;
+      } | null) | undefined;
+      /**
+       * @description Attempt to proceed when 'awaited' events fail or timeout.
+       */
+      bestAttempt?: (boolean | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+       */
+      cookies?: ({
+        domain?: string | undefined;
+        expires?: number | undefined;
+        httpOnly?: boolean | undefined;
+        /**
+         * @description Cookie name.
+         */
+        name: string;
+        partitionKey?: string | undefined;
+        path?: string | undefined;
+        priority?: ('Low' | 'Medium' | 'High') | undefined;
+        sameParty?: boolean | undefined;
+        sameSite?: ('Strict' | 'Lax' | 'None') | undefined;
+        secure?: boolean | undefined;
+        sourcePort?: number | undefined;
+        sourceScheme?: ('Unset' | 'NonSecure' | 'Secure') | undefined;
+        url?: string | undefined;
+        value: string;
+      }[] | null) | undefined;
+      /**
+       * @description CSS selectors to extract when `formats` includes `scrape`.
+       */
+      elements?: ({
+        /**
+         * @minLength 1
+         * @maxLength 500
+         */
+        selector: string;
+      }[] | null) | undefined;
+      emulateMediaType?: (string | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+       * @default {}
+       */
+      gotoOptions?: ({
+        referer?: string | undefined;
+        referrerPolicy?: string | undefined;
+        /**
+         * @maximum 60000
+         * @default 30000
+         */
+        timeout?: number | undefined;
+        /**
+         * @default domcontentloaded
+         */
+        waitUntil?: ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2' | ('load' | 'domcontentloaded' | 'networkidle0' | 'networkidle2')[]) | undefined;
+      } | null) | undefined;
+      interestingOnly?: (boolean | null) | undefined;
+      /**
+       * @description Options for JSON extraction.
+       */
+      jsonOptions?: ({
+        /**
+         * @description Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
+         */
+        custom_ai?: {
+          /**
+           * @description Authorization token for the AI model: `Bearer <token>`. Not needed for workers-ai models.
+           */
+          authorization?: string | undefined;
+          /**
+           * @description AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+           */
+          model: string;
+        }[] | undefined;
+        prompt?: string | undefined;
+        response_format?: {
+          /**
+           * @description Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+           */
+          json_schema?: ({
+            [key: string]: unknown;
+          } | null) | undefined;
+          type: string;
+        } | undefined;
+      } | null) | undefined;
+      pdfOptions?: ({
+        /**
+         * @description Whether to show the header and footer.
+         * @default false
+         */
+        displayHeaderFooter?: boolean | undefined;
+        /**
+         * @description HTML template for the print footer.
+         */
+        footerTemplate?: string | undefined;
+        /**
+         * @description Paper format. Takes priority over width and height if set.
+         * @default 'letter'
+         */
+        format?: BrapiPostBatchRequestUrlsOptionsPdfOptionsFormatEnumKey | undefined;
+        /**
+         * @description HTML template for the print header.
+         */
+        headerTemplate?: string | undefined;
+        /**
+         * @description Sets the height of paper. Can be a number or string with unit.
+         */
+        height?: (string | number) | undefined;
+        /**
+         * @description Whether to print in landscape orientation.
+         * @default false
+         */
+        landscape?: boolean | undefined;
+        /**
+         * @description Set the PDF margins. Useful when setting header and footer.
+         */
+        margin?: {
+          bottom?: (string | number) | undefined;
+          left?: (string | number) | undefined;
+          right?: (string | number) | undefined;
+          top?: (string | number) | undefined;
+        } | undefined;
+        /**
+         * @description Hides default white background and allows generating pdfs with transparency.
+         * @default false
+         */
+        omitBackground?: boolean | undefined;
+        /**
+         * @description Generate document outline.
+         * @default false
+         */
+        outline?: boolean | undefined;
+        /**
+         * @description Paper ranges to print, e.g. '1-5, 8, 11-13'.
+         */
+        pageRanges?: string | undefined;
+        /**
+         * @description Give CSS @page size priority over other size declarations.
+         * @default false
+         */
+        preferCSSPageSize?: boolean | undefined;
+        /**
+         * @description Set to true to print background graphics.
+         * @default false
+         */
+        printBackground?: boolean | undefined;
+        /**
+         * @description Scales the rendering of the web page. Amount must be between 0.1 and 2.
+         * @minimum 0.1
+         * @maximum 2
+         * @default 1
+         */
+        scale?: number | undefined;
+        /**
+         * @description Generate tagged (accessible) PDF.
+         * @default true
+         */
+        tagged?: boolean | undefined;
+        /**
+         * @description Timeout in milliseconds.
+         * @default 30000
+         */
+        timeout?: number | undefined;
+        /**
+         * @description Sets the width of paper. Can be a number or string with unit.
+         */
+        width?: (string | number) | undefined;
+      } | null) | undefined;
+      /**
+       * @description Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+       */
+      rejectRequestPattern?: (string[] | null) | undefined;
+      /**
+       * @description Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+       */
+      rejectResourceTypes?: (('document' | 'stylesheet' | 'image' | 'media' | 'font' | 'script' | 'texttrack' | 'xhr' | 'fetch' | 'prefetch' | 'eventsource' | 'websocket' | 'manifest' | 'signedexchange' | 'ping' | 'cspviolationreport' | 'preflight' | 'other')[] | null) | undefined;
+      root?: (string | null) | undefined;
+      screenshotOptions?: ({
+        captureBeyondViewport?: boolean | undefined;
+        clip?: {
+          height: number;
+          scale?: number | undefined;
+          width: number;
+          x: number;
+          y: number;
+        } | undefined;
+        fromSurface?: boolean | undefined;
+        fullPage?: boolean | undefined;
+        omitBackground?: boolean | undefined;
+        optimizeForSpeed?: boolean | undefined;
+        quality?: number | undefined;
+        /**
+         * @default png
+         */
+        type?: ('png' | 'jpeg' | 'webp') | undefined;
+      } | null) | undefined;
+      scrollPage?: (boolean | null) | undefined;
+      selector?: (string | null) | undefined;
+      setExtraHTTPHeaders?: ({
+        [key: string]: string;
+      } | null) | undefined;
+      setJavaScriptEnabled?: (boolean | null) | undefined;
+      /**
+       * @description Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+       * @default {"height":1080,"width":1920}
+       */
+      viewport?: ({
+        deviceScaleFactor?: number | undefined;
+        hasTouch?: boolean | undefined;
+        height: number;
+        isLandscape?: boolean | undefined;
+        isMobile?: boolean | undefined;
+        width: number;
+      } | null) | undefined;
+      /**
+       * @description Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+       */
+      waitForSelector?: ({
+        hidden?: true | undefined;
+        selector: string;
+        /**
+         * @maximum 120000
+         */
+        timeout?: number | undefined;
+        visible?: true | undefined;
+      } | null) | undefined;
+      /**
+       * @description Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+       * @maximum 120000
+       */
+      waitForTimeout?: (number | null) | undefined;
+    } | undefined;
+    /**
+     * @description HTTP or HTTPS URL to process.
+     * @minLength 1
+     */
+    url: string;
+  }[];
+}
+
+export type BrapiPostBatchOptions = {
+  body: BrapiPostBatchBody;
+  path: BrapiPostBatchPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiPostBatchResponses = {
+  '200': BrapiPostBatchStatus200;
+  '400': BrapiPostBatchStatus400;
+  '413': BrapiPostBatchStatus413;
+  '429': BrapiPostBatchStatus429;
+  '500': BrapiPostBatchStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiPostBatchResponse = BrapiPostBatchStatus200
+
+export type BrapiDeleteCancelBatchPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description The ID of the batch job to cancel.
+   * @minLength 1
+   */
+  jobId: string;
+}
+
+export type BrapiDeleteCancelBatchStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Batch job ID.
+     */
+    id: string;
+    /**
+     * @description Current batch job status.
+     */
+    status: string;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelBatchStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelBatchStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiDeleteCancelBatchOptions = {
+  body?: never | undefined;
+  path: BrapiDeleteCancelBatchPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiDeleteCancelBatchResponses = {
+  '200': BrapiDeleteCancelBatchStatus200;
+  '404': BrapiDeleteCancelBatchStatus404;
+  '500': BrapiDeleteCancelBatchStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiDeleteCancelBatchResponse = BrapiDeleteCancelBatchStatus200
+
+export type BrapiGetBatchResultPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Batch job ID.
+   * @minLength 1
+   */
+  jobId: string;
+}
+
+export const brapiGetBatchResultStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetBatchResultStatusEnumKey = (typeof brapiGetBatchResultStatusEnum)[keyof typeof brapiGetBatchResultStatusEnum]
+
+export type BrapiGetBatchResultQuery = {
+  /**
+   * @description Filter records by entry status.
+   */
+  status?: BrapiGetBatchResultStatusEnumKey | undefined;
+  /**
+   * @description Opaque pagination cursor returned by the previous page.
+   */
+  cursor?: string | undefined;
+  /**
+   * @description Maximum records per page (1 to 100).
+   * @minimum 1
+   * @maximum 100
+   * @default 50
+   */
+  limit?: number | undefined;
+}
+
+export const brapiGetBatchResultStatus200ResultFormatsEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiGetBatchResultStatus200ResultFormatsEnumKey = (typeof brapiGetBatchResultStatus200ResultFormatsEnum)[keyof typeof brapiGetBatchResultStatus200ResultFormatsEnum]
+
+export const brapiGetBatchResultStatus200ResultRecordsOutcomeEnum = {
+  success: 'success',
+  robots_disallowed: 'robots_disallowed',
+  crawl_purpose_disallowed: 'crawl_purpose_disallowed',
+  content_use_disallowed: 'content_use_disallowed',
+  connection_error: 'connection_error',
+  timeout: 'timeout',
+  browser_unavailable: 'browser_unavailable',
+  format_generation_error: 'format_generation_error',
+  unsupported_content_type: 'unsupported_content_type',
+  unclassified_error: 'unclassified_error',
+  page_error: 'page_error',
+  too_large: 'too_large',
+  policy_unavailable: 'policy_unavailable',
+} as const;
+
+export type BrapiGetBatchResultStatus200ResultRecordsOutcomeEnumKey = (typeof brapiGetBatchResultStatus200ResultRecordsOutcomeEnum)[keyof typeof brapiGetBatchResultStatus200ResultRecordsOutcomeEnum]
+
+export const brapiGetBatchResultStatus200ResultRecordsStatusEnum = {
+  queued: 'queued',
+  errored: 'errored',
+  completed: 'completed',
+  disallowed: 'disallowed',
+  skipped: 'skipped',
+  cancelled: 'cancelled',
+} as const;
+
+export type BrapiGetBatchResultStatus200ResultRecordsStatusEnumKey = (typeof brapiGetBatchResultStatus200ResultRecordsStatusEnum)[keyof typeof brapiGetBatchResultStatus200ResultRecordsStatusEnum]
+
+export const brapiGetBatchResultStatus200ResultRobotsStateEnum = {
+  available: 'available',
+  absent: 'absent',
+  fetch_failed: 'fetch_failed',
+} as const;
+
+export type BrapiGetBatchResultStatus200ResultRobotsStateEnumKey = (typeof brapiGetBatchResultStatus200ResultRobotsStateEnum)[keyof typeof brapiGetBatchResultStatus200ResultRobotsStateEnum]
+
+export type BrapiGetBatchResultStatus200 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  result: {
+    /**
+     * @description Total seconds spent in browser so far.
+     */
+    browserSecondsUsed: number;
+    /**
+     * @description Cursor for the next page of records.
+     */
+    cursor?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp when the job times out.
+     */
+    deadlineAt: string;
+    /**
+     * @description ISO 8601 timestamp when job results expire.
+     */
+    expiresAt?: string | undefined;
+    /**
+     * @description Total finished entries so far.
+     */
+    finished: number;
+    /**
+     * @description Requested formats.
+     */
+    formats: BrapiGetBatchResultStatus200ResultFormatsEnumKey[];
+    /**
+     * @description Batch job ID.
+     */
+    id: string;
+    /**
+     * @description Paginated batch records.
+     */
+    records: {
+      accessibilityTree?: BrapiSerializedAXNode & object | undefined;
+      /**
+       * @description Whether the result was served from cache.
+       */
+      cacheHit?: boolean | undefined;
+      /**
+       * @description HTML content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      html?: (string | null) | undefined;
+      /**
+       * @description Caller-defined identifier for this entry, if provided.
+       */
+      id?: string | undefined;
+      /**
+       * @description Zero-based index in the submitted urls array.
+       * @minimum 0
+       */
+      index: number;
+      /**
+       * @description JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.
+       */
+      json?: (({
+        [key: string]: BrapiCrawlJsonValue;
+      } | null) | (BrapiCrawlJsonValue[] | null) | (string | null)) | undefined;
+      /**
+       * @description Links found on the page that the crawler can follow. Null if unreadable or too large to inline.
+       */
+      links?: (string[] | null) | undefined;
+      /**
+       * @description Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
+       */
+      markdown?: (string | null) | undefined;
+      /**
+       * @description Absent for urls that never reached a fetch.
+       */
+      metadata?: {
+        /**
+         * @description Value of the Last-Modified response header, when provided by the origin.
+         */
+        lastModified?: string | undefined;
+        /**
+         * @description Open Graph description of the crawled page.
+         */
+        'og:description'?: string | undefined;
+        /**
+         * @description Open Graph image of the crawled page.
+         */
+        'og:image'?: string | undefined;
+        /**
+         * @description Open Graph site name of the crawled page.
+         */
+        'og:site_name'?: string | undefined;
+        /**
+         * @description Open Graph title of the crawled page.
+         */
+        'og:title'?: string | undefined;
+        /**
+         * @description Open Graph type of the crawled page.
+         */
+        'og:type'?: string | undefined;
+        /**
+         * @description HTTP status code of the crawled page.
+         */
+        status: number;
+        /**
+         * @description Title of the crawled page.
+         */
+        title?: string | undefined;
+        /**
+         * @description Final URL of the crawled page.
+         */
+        url: string;
+      } | undefined;
+      /**
+       * @description Result of processing the URL, including batch-only outcomes.
+       */
+      outcome?: BrapiGetBatchResultStatus200ResultRecordsOutcomeEnumKey | undefined;
+      /**
+       * @description PDF asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/pdf. Null if unreadable.
+       */
+      pdf?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Elements matched by the requested selectors.
+       */
+      scrape?: ({
+        results: {
+          attributes: {
+            name: string;
+            value: string;
+          }[];
+          height?: number | undefined;
+          html: string;
+          left: number;
+          text?: string | undefined;
+          top: number;
+          width?: number | undefined;
+        }[];
+        selector: string;
+      }[] | null) | undefined;
+      /**
+       * @description Screenshot asset metadata; fetch the binary from GET /batch/{job_id}/records/{index}/screenshot. Null if unreadable.
+       */
+      screenshot?: ({
+        /**
+         * @description MIME type of the stored asset.
+         */
+        contentType: string;
+        /**
+         * @description Size of the stored asset in bytes.
+         * @minimum 0
+         */
+        size: number;
+      } | null) | undefined;
+      /**
+       * @description Current status of the crawled URL.
+       */
+      status: BrapiGetBatchResultStatus200ResultRecordsStatusEnumKey;
+      /**
+       * @description Deduplicated task identifier shared by identical entries.
+       */
+      taskId: string;
+      /**
+       * @description Crawled URL.
+       */
+      url: string;
+    }[];
+    robots: {
+      origin: string;
+      state: BrapiGetBatchResultStatus200ResultRobotsStateEnumKey;
+      status?: number | undefined;
+    }[];
+    /**
+     * @description Current batch job status.
+     */
+    status: string;
+    /**
+     * @description Total submitted entries in the batch job.
+     */
+    total: number;
+    /**
+     * @description Total deduplicated tasks in the batch job.
+     */
+    uniqueTasks: number;
+  };
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchResultOptions = {
+  body?: never | undefined;
+  path: BrapiGetBatchResultPath;
+  query?: BrapiGetBatchResultQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetBatchResultResponses = {
+  '200': BrapiGetBatchResultStatus200;
+  '400': BrapiGetBatchResultStatus400;
+  '404': BrapiGetBatchResultStatus404;
+  '500': BrapiGetBatchResultStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetBatchResultResponse = BrapiGetBatchResultStatus200
+
+export const brapiGetBatchRecordAssetFormatEnum = {
+  html: 'html',
+  markdown: 'markdown',
+  json: 'json',
+  links: 'links',
+  screenshot: 'screenshot',
+  pdf: 'pdf',
+  scrape: 'scrape',
+  accessibilityTree: 'accessibilityTree',
+} as const;
+
+export type BrapiGetBatchRecordAssetFormatEnumKey = (typeof brapiGetBatchRecordAssetFormatEnum)[keyof typeof brapiGetBatchRecordAssetFormatEnum]
+
+export type BrapiGetBatchRecordAssetPath = {
+  /**
+   * @description Account ID.
+   */
+  accountId: string;
+  /**
+   * @description Batch job ID.
+   * @minLength 1
+   */
+  jobId: string;
+  /**
+   * @description Zero-based entry index of the batch record.
+   * @minimum 0
+   */
+  recordId: number;
+  /**
+   * @description Batch output format to download.
+   */
+  format: BrapiGetBatchRecordAssetFormatEnumKey;
+}
+
+/**
+ * @description JSON content or capture payload.
+ */
+export type BrapiGetBatchRecordAssetStatus200 = string
+
+export type BrapiGetBatchRecordAssetStatus400 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetStatus404 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetStatus500 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetStatus503 = {
+  errors?: {
+    /**
+     * @description Error code.
+     */
+    code: number;
+    /**
+     * @description Error message.
+     */
+    message: string;
+  }[] | undefined;
+  /**
+   * @description Response status.
+   */
+  success: boolean;
+}
+
+export type BrapiGetBatchRecordAssetOptions = {
+  body?: never | undefined;
+  path: BrapiGetBatchRecordAssetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type BrapiGetBatchRecordAssetResponses = {
+  '200': BrapiGetBatchRecordAssetStatus200;
+  '400': BrapiGetBatchRecordAssetStatus400;
+  '404': BrapiGetBatchRecordAssetStatus404;
+  '500': BrapiGetBatchRecordAssetStatus500;
+  '503': BrapiGetBatchRecordAssetStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type BrapiGetBatchRecordAssetResponse = BrapiGetBatchRecordAssetStatus200
 
 export type BrapiPostContentPath = {
   /**
@@ -341616,6 +351495,31 @@ export type AccountLoadBalancersListAccountLoadBalancersPath = {
   readonly accountId: LoadBalancingComponentsSchemasIdentifier;
 }
 
+export type AccountLoadBalancersListAccountLoadBalancersQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type AccountLoadBalancersListAccountLoadBalancersStatus200 = LoadBalancingLoadBalancerComponentsSchemasResponseCollection
 
 export type AccountLoadBalancersListAccountLoadBalancersStatus400 = LoadBalancingApiResponseCommonFailure
@@ -341623,7 +351527,7 @@ export type AccountLoadBalancersListAccountLoadBalancersStatus400 = LoadBalancin
 export type AccountLoadBalancersListAccountLoadBalancersOptions = {
   body?: never | undefined;
   path: AccountLoadBalancersListAccountLoadBalancersPath;
-  query?: never | undefined;
+  query?: AccountLoadBalancersListAccountLoadBalancersQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -341693,6 +351597,31 @@ export type AccountLoadBalancerMonitorGroupsListMonitorGroupsPath = {
   readonly accountId: LoadBalancingComponentsSchemasIdentifier;
 }
 
+export type AccountLoadBalancerMonitorGroupsListMonitorGroupsQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type AccountLoadBalancerMonitorGroupsListMonitorGroupsStatus200 = LoadBalancingMonitorGroupResponseCollection
 
 export type AccountLoadBalancerMonitorGroupsListMonitorGroupsStatus400 = LoadBalancingApiResponseCommonFailure
@@ -341700,7 +351629,7 @@ export type AccountLoadBalancerMonitorGroupsListMonitorGroupsStatus400 = LoadBal
 export type AccountLoadBalancerMonitorGroupsListMonitorGroupsOptions = {
   body?: never | undefined;
   path: AccountLoadBalancerMonitorGroupsListMonitorGroupsPath;
-  query?: never | undefined;
+  query?: AccountLoadBalancerMonitorGroupsListMonitorGroupsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -341941,6 +351870,31 @@ export type AccountLoadBalancerMonitorsListMonitorsPath = {
   readonly accountId: LoadBalancingComponentsSchemasIdentifier;
 }
 
+export type AccountLoadBalancerMonitorsListMonitorsQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type AccountLoadBalancerMonitorsListMonitorsStatus200 = LoadBalancingMonitorResponseCollection
 
 export type AccountLoadBalancerMonitorsListMonitorsStatus400 = LoadBalancingApiResponseCommonFailure
@@ -341948,7 +351902,7 @@ export type AccountLoadBalancerMonitorsListMonitorsStatus400 = LoadBalancingApiR
 export type AccountLoadBalancerMonitorsListMonitorsOptions = {
   body?: never | undefined;
   path: AccountLoadBalancerMonitorsListMonitorsPath;
-  query?: never | undefined;
+  query?: AccountLoadBalancerMonitorsListMonitorsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -342215,6 +352169,28 @@ export type AccountLoadBalancerPoolsListPoolsPath = {
 
 export type AccountLoadBalancerPoolsListPoolsQuery = {
   /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+  /**
    * @description The ID of the Monitor to use for checking the health of origins within this pool.
    */
   monitor?: string | undefined;
@@ -342250,6 +352226,31 @@ export type AccountLoadBalancerPoolsPatchPoolsPath = {
   readonly accountId: LoadBalancingComponentsSchemasIdentifier;
 }
 
+export type AccountLoadBalancerPoolsPatchPoolsQuery = {
+  /**
+   * @description Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type AccountLoadBalancerPoolsPatchPoolsStatus200 = LoadBalancingSchemasResponseCollection
 
 export type AccountLoadBalancerPoolsPatchPoolsStatus400 = LoadBalancingApiResponseCommonFailure
@@ -342265,7 +352266,7 @@ export type AccountLoadBalancerPoolsPatchPoolsBody = {
 export type AccountLoadBalancerPoolsPatchPoolsOptions = {
   body: AccountLoadBalancerPoolsPatchPoolsBody;
   path: AccountLoadBalancerPoolsPatchPoolsPath;
-  query?: never | undefined;
+  query?: AccountLoadBalancerPoolsPatchPoolsQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -351308,6 +361309,913 @@ export type GetAccountVulnerabilityDiscoveryConsolidatedReportResponses = {
  */
 export type GetAccountVulnerabilityDiscoveryConsolidatedReportResponse = GetAccountVulnerabilityDiscoveryConsolidatedReportStatus200
 
+export type StreamVideosListVideosMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosListVideosMediaAliasQuery = {
+  /**
+   * @description Specifies the processing status for all quality levels for a video.
+   * @example inprogress
+   */
+  status?: StreamMediaStateKey | undefined;
+  /**
+   * @description A user-defined identifier for the media creator.
+   * @maxLength 64
+   * @example creator-id_abcde12345
+   */
+  creator?: StreamCreator | undefined;
+  /**
+   * @description Specifies whether the video is `vod` or `live`.
+   * @example live
+   */
+  type?: StreamType | undefined;
+  /**
+   * @description Lists videos in ascending order of creation.
+   * @default false
+   * @example true
+   */
+  asc?: StreamAsc | undefined;
+  /**
+   * @description Provides a fast, exact string match on the `name` key in the `meta` field.
+   * @example puppy.mp4
+   */
+  video_name?: StreamVideoName | undefined;
+  /**
+   * @description Provides a partial word match of the `name` key in the `meta` field. Slow for medium to large video libraries. May be unavailable for very large libraries.
+   * @example puppy.mp4
+   */
+  search?: StreamSearch | undefined;
+  /**
+   * @description Lists videos created after the specified date.
+   *
+   * Format: `date-time`
+   * @example 2014-01-02T02:20:00Z
+   */
+  start?: StreamStart | undefined;
+  /**
+   * @description Lists videos created before the specified date.
+   *
+   * Format: `date-time`
+   * @example 2014-01-02T02:20:00Z
+   */
+  end?: StreamEnd | undefined;
+  /**
+   * @description Includes the total number of videos associated with the submitted query parameters.
+   * @default false
+   * @example true
+   */
+  include_counts?: StreamIncludeCounts | undefined;
+  /**
+   * @description Filter by video ID(s). Can be a single ID or a comma-separated list of IDs.
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  id?: string | undefined;
+  /**
+   * @description Filter by video name/UID(s). Can be a single name or a comma-separated list.
+   */
+  name?: string | undefined;
+  /**
+   * @description Filter by live input ID to find videos associated with a specific live stream.
+   */
+  live_input_id?: string | undefined;
+  /**
+   * @description Alias for 'end'. Returns videos created before this date/time (RFC 3339 format).
+   *
+   * Format: `date-time`
+   */
+  before?: string | undefined;
+  /**
+   * @description Alias for 'start'. Returns videos created after this date/time (RFC 3339 format).
+   *
+   * Format: `date-time`
+   */
+  after?: string | undefined;
+  /**
+   * @description Maximum number of videos to return (default 1000, max 1000).
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+}
+
+export type StreamVideosListVideosMediaAliasStatus200 = StreamVideoResponseCollection
+
+export type StreamVideosListVideosMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosListVideosMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamVideosListVideosMediaAliasPath;
+  query?: StreamVideosListVideosMediaAliasQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosListVideosMediaAliasResponses = {
+  '200': StreamVideosListVideosMediaAliasStatus200;
+  '400': StreamVideosListVideosMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosListVideosMediaAliasResponse = StreamVideosListVideosMediaAliasStatus200
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasQuery = {
+  /**
+   * @description Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients.
+   * @default false
+   * @example true
+   */
+  direct_user?: StreamDirectUser | undefined;
+}
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasHeaders = {
+  /**
+   * @description Specifies the TUS protocol version. This value must be included in every upload request.
+   * Notes: The only supported version of TUS protocol is 1.0.0.
+   * @example 1.0.0
+   */
+  'Tus-Resumable': StreamTusResumableKey;
+  /**
+   * @description A user-defined identifier for the media creator.
+   * @maxLength 64
+   * @example creator-id_abcde12345
+   */
+  'Upload-Creator'?: StreamCreator | undefined;
+  /**
+   * @description Indicates the size of the entire upload in bytes. The value must be a non-negative integer.
+   * @minimum 0
+   */
+  'Upload-Length': StreamUploadLength;
+  /**
+   * @description Comma-separated key-value pairs following the TUS protocol specification. Values are Base-64 encoded.
+   * Supported keys: `name`, `requiresignedurls`, `allowedorigins`, `thumbnailtimestamppct`, `watermark`, `scheduleddeletion`, `maxdurationseconds`, `encodingmode`.
+   * `encodingmode` accepts `default` or `previewFirst`.
+   * @example name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=, encodingmode cHJldmlld0ZpcnN0
+   */
+  'Upload-Metadata'?: StreamUploadMetadata | undefined;
+}
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus201 = unknown
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus201Headers = {
+  /**
+   * @description The URL where the upload should be sent.
+   */
+  Location?: string | undefined;
+  /**
+   * @description The unique identifier for the video being uploaded.
+   */
+  'Stream-Media-ID'?: string | undefined;
+  /**
+   * @description The TUS protocol version.
+   * @example 1.0.0
+   */
+  'Tus-Resumable'?: string | undefined;
+}
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamVideosInitiateVideoUploadsUsingTusMediaAliasPath;
+  query?: StreamVideosInitiateVideoUploadsUsingTusMediaAliasQuery | undefined;
+  headers: StreamVideosInitiateVideoUploadsUsingTusMediaAliasHeaders;
+}
+
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasResponses = {
+  '201': StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus201;
+  '400': StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosInitiateVideoUploadsUsingTusMediaAliasResponse = StreamVideosInitiateVideoUploadsUsingTusMediaAliasStatus201
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasStatus200 = StreamClipResponseSingle
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasBody = StreamVideoClipStandard
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasOptions = {
+  body: StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasBody;
+  path: StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasResponses = {
+  '200': StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasStatus200;
+  '400': StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasResponse = StreamVideoClippingClipVideosGivenAStartAndEndTimeMediaAliasStatus200
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasHeaders = {
+  /**
+   * @description A user-defined identifier for the media creator.
+   * @maxLength 64
+   * @example creator-id_abcde12345
+   */
+  'Upload-Creator'?: StreamCreator | undefined;
+}
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasStatus200 = StreamVideoResponseSingle
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+/**
+ * @description Copy upload request. Provide `input` (preferred) or `url` (deprecated).
+ */
+export type StreamVideosUploadVideosFromAUrlMediaAliasBody = StreamVideoCopyRequest
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasOptions = {
+  body: StreamVideosUploadVideosFromAUrlMediaAliasBody;
+  path: StreamVideosUploadVideosFromAUrlMediaAliasPath;
+  query?: never | undefined;
+  headers?: StreamVideosUploadVideosFromAUrlMediaAliasHeaders | undefined;
+}
+
+export type StreamVideosUploadVideosFromAUrlMediaAliasResponses = {
+  '200': StreamVideosUploadVideosFromAUrlMediaAliasStatus200;
+  '400': StreamVideosUploadVideosFromAUrlMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosUploadVideosFromAUrlMediaAliasResponse = StreamVideosUploadVideosFromAUrlMediaAliasStatus200
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasHeaders = {
+  /**
+   * @description A user-defined identifier for the media creator.
+   * @maxLength 64
+   * @example creator-id_abcde12345
+   */
+  'Upload-Creator'?: StreamCreator | undefined;
+}
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasStatus200 = StreamDirectUploadResponse
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasBody = StreamDirectUploadRequest
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasOptions = {
+  body: StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasBody;
+  path: StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasPath;
+  query?: never | undefined;
+  headers?: StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasHeaders | undefined;
+}
+
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasResponses = {
+  '200': StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasStatus200;
+  '400': StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasResponse = StreamVideosUploadVideosViaDirectUploadUrLsMediaAliasStatus200
+
+export type StreamSigningKeysListSigningKeysMediaAliasPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSigningKeysListSigningKeysMediaAliasStatus200 = StreamKeyResponseCollection
+
+export type StreamSigningKeysListSigningKeysMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSigningKeysListSigningKeysMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSigningKeysListSigningKeysMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSigningKeysListSigningKeysMediaAliasResponses = {
+  '200': StreamSigningKeysListSigningKeysMediaAliasStatus200;
+  '400': StreamSigningKeysListSigningKeysMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSigningKeysListSigningKeysMediaAliasResponse = StreamSigningKeysListSigningKeysMediaAliasStatus200
+
+export type StreamSigningKeysCreateSigningKeysMediaAliasPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSigningKeysCreateSigningKeysMediaAliasStatus200 = StreamKeyGenerationResponse
+
+export type StreamSigningKeysCreateSigningKeysMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSigningKeysCreateSigningKeysMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSigningKeysCreateSigningKeysMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSigningKeysCreateSigningKeysMediaAliasResponses = {
+  '200': StreamSigningKeysCreateSigningKeysMediaAliasStatus200;
+  '400': StreamSigningKeysCreateSigningKeysMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSigningKeysCreateSigningKeysMediaAliasResponse = StreamSigningKeysCreateSigningKeysMediaAliasStatus200
+
+export type StreamSigningKeysDeleteSigningKeysMediaAliasPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  identifier: StreamIdentifier2;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSigningKeysDeleteSigningKeysMediaAliasStatus200 = StreamDeletedResponse
+
+export type StreamSigningKeysDeleteSigningKeysMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSigningKeysDeleteSigningKeysMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSigningKeysDeleteSigningKeysMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSigningKeysDeleteSigningKeysMediaAliasResponses = {
+  '200': StreamSigningKeysDeleteSigningKeysMediaAliasStatus200;
+  '400': StreamSigningKeysDeleteSigningKeysMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSigningKeysDeleteSigningKeysMediaAliasResponse = StreamSigningKeysDeleteSigningKeysMediaAliasStatus200
+
+export type StreamLiveInputsListLiveInputsMediaAliasPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsListLiveInputsMediaAliasQuery = {
+  /**
+   * @description Includes the total number of videos associated with the submitted query parameters.
+   * @default false
+   * @example true
+   */
+  include_counts?: StreamIncludeCounts | undefined;
+}
+
+export type StreamLiveInputsListLiveInputsMediaAliasStatus200 = StreamLiveInputResponseCollection
+
+export type StreamLiveInputsListLiveInputsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsListLiveInputsMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsListLiveInputsMediaAliasPath;
+  query?: StreamLiveInputsListLiveInputsMediaAliasQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsListLiveInputsMediaAliasResponses = {
+  '200': StreamLiveInputsListLiveInputsMediaAliasStatus200;
+  '400': StreamLiveInputsListLiveInputsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsListLiveInputsMediaAliasResponse = StreamLiveInputsListLiveInputsMediaAliasStatus200
+
+export type StreamLiveInputsCreateALiveInputMediaAliasPath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsCreateALiveInputMediaAliasHeaders = {
+  /**
+   * @description Prevents duplicate live inputs from being created when retrying this request. The key is scoped to the account, may contain up to 255 bytes, and expires six hours after the live input is created. Reusing a key for a deleted input before expiry returns a 409 Conflict response.
+   * @maxLength 255
+   */
+  'Idempotency-Key'?: string | undefined;
+}
+
+export type StreamLiveInputsCreateALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsCreateALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsCreateALiveInputMediaAliasBody = StreamCreateInputRequest
+
+export type StreamLiveInputsCreateALiveInputMediaAliasOptions = {
+  body: StreamLiveInputsCreateALiveInputMediaAliasBody;
+  path: StreamLiveInputsCreateALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: StreamLiveInputsCreateALiveInputMediaAliasHeaders | undefined;
+}
+
+export type StreamLiveInputsCreateALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsCreateALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsCreateALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsCreateALiveInputMediaAliasResponse = StreamLiveInputsCreateALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsDeleteALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsDeleteALiveInputMediaAliasStatus200 = unknown
+
+export type StreamLiveInputsDeleteALiveInputMediaAliasStatus400 = unknown
+
+export type StreamLiveInputsDeleteALiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsDeleteALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsDeleteALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsDeleteALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsDeleteALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsDeleteALiveInputMediaAliasResponse = StreamLiveInputsDeleteALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsRetrieveALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsRetrieveALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsRetrieveALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsRetrieveALiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsRetrieveALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsRetrieveALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsRetrieveALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsRetrieveALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsRetrieveALiveInputMediaAliasResponse = StreamLiveInputsRetrieveALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasBody = StreamUpdateInputRequest
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasOptions = {
+  body: StreamLiveInputsUpdateALiveInputMediaAliasBody;
+  path: StreamLiveInputsUpdateALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsUpdateALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsUpdateALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsUpdateALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsUpdateALiveInputMediaAliasResponse = StreamLiveInputsUpdateALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsDisableALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsDisableALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsDisableALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsDisableALiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsDisableALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsDisableALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsDisableALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsDisableALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsDisableALiveInputMediaAliasResponse = StreamLiveInputsDisableALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsEnableALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsEnableALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsEnableALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsEnableALiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsEnableALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsEnableALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsEnableALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsEnableALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsEnableALiveInputMediaAliasResponse = StreamLiveInputsEnableALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasStatus200 = StreamOutputResponseCollection
+
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasResponse = StreamLiveInputsListAllOutputsAssociatedWithASpecifiedLiveInputMediaAliasStatus200
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasStatus200 = StreamOutputResponseSingle
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasBody = StreamCreateOutputRequest
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasOptions = {
+  body: StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasBody;
+  path: StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasResponse = StreamLiveInputsCreateANewOutputConnectedToALiveInputMediaAliasStatus200
+
+export type StreamLiveInputsDeleteAnOutputMediaAliasPath = {
+  /**
+   * @description A unique identifier for the output.
+   * @maxLength 32
+   * @example baea4d9c515887b80289d5c33cf01145
+   */
+  outputIdentifier: StreamOutputIdentifier;
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsDeleteAnOutputMediaAliasStatus200 = unknown
+
+export type StreamLiveInputsDeleteAnOutputMediaAliasStatus400 = unknown
+
+export type StreamLiveInputsDeleteAnOutputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsDeleteAnOutputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsDeleteAnOutputMediaAliasResponses = {
+  '200': StreamLiveInputsDeleteAnOutputMediaAliasStatus200;
+  '400': StreamLiveInputsDeleteAnOutputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsDeleteAnOutputMediaAliasResponse = StreamLiveInputsDeleteAnOutputMediaAliasStatus200
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasPath = {
+  /**
+   * @description A unique identifier for the output.
+   * @maxLength 32
+   * @example baea4d9c515887b80289d5c33cf01145
+   */
+  outputIdentifier: StreamOutputIdentifier;
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasStatus200 = StreamOutputResponseSingle
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasBody = StreamUpdateOutputRequest
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasOptions = {
+  body: StreamLiveInputsUpdateAnOutputMediaAliasBody;
+  path: StreamLiveInputsUpdateAnOutputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsUpdateAnOutputMediaAliasResponses = {
+  '200': StreamLiveInputsUpdateAnOutputMediaAliasStatus200;
+  '400': StreamLiveInputsUpdateAnOutputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsUpdateAnOutputMediaAliasResponse = StreamLiveInputsUpdateAnOutputMediaAliasStatus200
+
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasPath = {
+  /**
+   * @description A unique identifier for a live input.
+   * @maxLength 32
+   * @example 66be4bf738797e01e1fca35a7bdecdcd
+   */
+  liveInputIdentifier: StreamLiveInputIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasStatus200 = StreamLiveInputResponseSingle
+
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamLiveInputsRotateKeysForALiveInputMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasResponses = {
+  '200': StreamLiveInputsRotateKeysForALiveInputMediaAliasStatus200;
+  '400': StreamLiveInputsRotateKeysForALiveInputMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamLiveInputsRotateKeysForALiveInputMediaAliasResponse = StreamLiveInputsRotateKeysForALiveInputMediaAliasStatus200
+
+export type StreamVideosStorageUsageMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosStorageUsageMediaAliasQuery = {
+  /**
+   * @description A user-defined identifier for the media creator.
+   * @maxLength 64
+   * @example creator-id_abcde12345
+   */
+  creator?: StreamCreator | undefined;
+}
+
+export type StreamVideosStorageUsageMediaAliasStatus200 = StreamStorageUseResponse
+
+export type StreamVideosStorageUsageMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosStorageUsageMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamVideosStorageUsageMediaAliasPath;
+  query?: StreamVideosStorageUsageMediaAliasQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosStorageUsageMediaAliasResponses = {
+  '200': StreamVideosStorageUsageMediaAliasStatus200;
+  '400': StreamVideosStorageUsageMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosStorageUsageMediaAliasResponse = StreamVideosStorageUsageMediaAliasStatus200
+
 export type UsageAnalyticsGetAccountMediaUsagePath = {
   /**
    * @description Standard Cloudflare hex account identifier. The API gateway translates this to an internal numeric ID before forwarding to the backend service.
@@ -351417,6 +362325,920 @@ export type UsageAnalyticsGetAccountMediaUsageResponses = {
  * @description Union of all possible responses
  */
 export type UsageAnalyticsGetAccountMediaUsageResponse = UsageAnalyticsGetAccountMediaUsageStatus200
+
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasStatus200 = StreamWatermarkResponseCollection
+
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamWatermarkProfileListWatermarkProfilesMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasResponses = {
+  '200': StreamWatermarkProfileListWatermarkProfilesMediaAliasStatus200;
+  '400': StreamWatermarkProfileListWatermarkProfilesMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWatermarkProfileListWatermarkProfilesMediaAliasResponse = StreamWatermarkProfileListWatermarkProfilesMediaAliasStatus200
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasStatus200 = StreamWatermarkResponseSingle
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasBody = {
+  /**
+   * @description A short description of the watermark profile.
+   * @default ''
+   * @example Marketing Videos
+   */
+  name?: StreamName | undefined;
+  /**
+   * @description The translucency of the image. A value of `0.0` makes the image completely transparent, and `1.0` makes the image completely opaque. Note that if the image is already semi-transparent, setting this to `1.0` will not make the image completely opaque.
+   * @minimum 0
+   * @maximum 1
+   * @default 1
+   * @example 0.75
+   */
+  opacity?: StreamOpacity | undefined;
+  /**
+   * @description The whitespace between the adjacent edges (determined by position) of the video and the image. `0.0` indicates no padding, and `1.0` indicates a fully padded video width or length, as determined by the algorithm.
+   * @minimum 0
+   * @maximum 1
+   * @default 0.05
+   * @example 0.1
+   */
+  padding?: StreamPadding | undefined;
+  /**
+   * @description The location of the image. Valid positions are: `upperRight`, `upperLeft`, `lowerLeft`, `lowerRight`, and `center`. Note that `center` ignores the `padding` parameter.
+   * @default 'upperRight'
+   * @example center
+   */
+  position?: StreamPosition | undefined;
+  /**
+   * @description The size of the image relative to the overall size of the video. This parameter will adapt to horizontal and vertical videos automatically. `0.0` indicates no scaling (use the size of the image as-is), and `1.0 `fills the entire video.
+   * @minimum 0
+   * @maximum 1
+   * @default 0.15
+   * @example 0.1
+   */
+  scale?: StreamScale | undefined;
+  /**
+   * @description URL of the watermark image to copy.
+   *
+   * Format: `uri`
+   */
+  url?: string | undefined;
+}
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasOptions = {
+  body: StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasBody;
+  path: StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasResponses = {
+  '200': StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasStatus200;
+  '400': StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasResponse = StreamWatermarkProfileCreateWatermarkProfilesViaBasicUploadMediaAliasStatus200
+
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasPath = {
+  /**
+   * @description The unique identifier for a watermark profile.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamWatermarkIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasStatus200 = StreamApiResponseSingle & {
+  /**
+   * @example
+   */
+  result?: string | undefined;
+}
+
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasResponses = {
+  '200': StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasStatus200;
+  '400': StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasResponse = StreamWatermarkProfileDeleteWatermarkProfilesMediaAliasStatus200
+
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasPath = {
+  /**
+   * @description The unique identifier for a watermark profile.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamWatermarkIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasStatus200 = StreamWatermarkResponseSingle
+
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamWatermarkProfileWatermarkProfileDetailsMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasResponses = {
+  '200': StreamWatermarkProfileWatermarkProfileDetailsMediaAliasStatus200;
+  '400': StreamWatermarkProfileWatermarkProfileDetailsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWatermarkProfileWatermarkProfileDetailsMediaAliasResponse = StreamWatermarkProfileWatermarkProfileDetailsMediaAliasStatus200
+
+export type StreamWebhookDeleteWebhooksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWebhookDeleteWebhooksMediaAliasStatus200 = StreamDeletedResponse
+
+export type StreamWebhookDeleteWebhooksMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWebhookDeleteWebhooksMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamWebhookDeleteWebhooksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWebhookDeleteWebhooksMediaAliasResponses = {
+  '200': StreamWebhookDeleteWebhooksMediaAliasStatus200;
+  '400': StreamWebhookDeleteWebhooksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWebhookDeleteWebhooksMediaAliasResponse = StreamWebhookDeleteWebhooksMediaAliasStatus200
+
+export type StreamWebhookViewWebhooksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWebhookViewWebhooksMediaAliasStatus200 = StreamWebhookResponseSingle
+
+export type StreamWebhookViewWebhooksMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWebhookViewWebhooksMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamWebhookViewWebhooksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWebhookViewWebhooksMediaAliasResponses = {
+  '200': StreamWebhookViewWebhooksMediaAliasStatus200;
+  '400': StreamWebhookViewWebhooksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWebhookViewWebhooksMediaAliasResponse = StreamWebhookViewWebhooksMediaAliasStatus200
+
+export type StreamWebhookCreateWebhooksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamWebhookCreateWebhooksMediaAliasStatus200 = StreamWebhookResponseSingle
+
+export type StreamWebhookCreateWebhooksMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamWebhookCreateWebhooksMediaAliasBody = StreamWebhookRequest
+
+export type StreamWebhookCreateWebhooksMediaAliasOptions = {
+  body: StreamWebhookCreateWebhooksMediaAliasBody;
+  path: StreamWebhookCreateWebhooksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamWebhookCreateWebhooksMediaAliasResponses = {
+  '200': StreamWebhookCreateWebhooksMediaAliasStatus200;
+  '400': StreamWebhookCreateWebhooksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamWebhookCreateWebhooksMediaAliasResponse = StreamWebhookCreateWebhooksMediaAliasStatus200
+
+export type StreamVideosDeleteVideoMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosDeleteVideoMediaAliasStatus200 = unknown
+
+export type StreamVideosDeleteVideoMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosDeleteVideoMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamVideosDeleteVideoMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosDeleteVideoMediaAliasResponses = {
+  '200': StreamVideosDeleteVideoMediaAliasStatus200;
+  '400': StreamVideosDeleteVideoMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosDeleteVideoMediaAliasResponse = StreamVideosDeleteVideoMediaAliasStatus200
+
+export type StreamVideosRetrieveVideoDetailsMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosRetrieveVideoDetailsMediaAliasStatus200 = StreamVideoResponseSingle
+
+export type StreamVideosRetrieveVideoDetailsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosRetrieveVideoDetailsMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamVideosRetrieveVideoDetailsMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosRetrieveVideoDetailsMediaAliasResponses = {
+  '200': StreamVideosRetrieveVideoDetailsMediaAliasStatus200;
+  '400': StreamVideosRetrieveVideoDetailsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosRetrieveVideoDetailsMediaAliasResponse = StreamVideosRetrieveVideoDetailsMediaAliasStatus200
+
+export type StreamVideosUpdateVideoDetailsMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosUpdateVideoDetailsMediaAliasStatus200 = StreamVideoResponseSingle
+
+export type StreamVideosUpdateVideoDetailsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosUpdateVideoDetailsMediaAliasBody = StreamVideoUpdate
+
+export type StreamVideosUpdateVideoDetailsMediaAliasOptions = {
+  body: StreamVideosUpdateVideoDetailsMediaAliasBody;
+  path: StreamVideosUpdateVideoDetailsMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosUpdateVideoDetailsMediaAliasResponses = {
+  '200': StreamVideosUpdateVideoDetailsMediaAliasStatus200;
+  '400': StreamVideosUpdateVideoDetailsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosUpdateVideoDetailsMediaAliasResponse = StreamVideosUpdateVideoDetailsMediaAliasStatus200
+
+export type ListAudioTracksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+}
+
+export type ListAudioTracksMediaAliasStatus200 = StreamListAudioTrackResponse
+
+export type ListAudioTracksMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type ListAudioTracksMediaAliasOptions = {
+  body?: never | undefined;
+  path: ListAudioTracksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ListAudioTracksMediaAliasResponses = {
+  '200': ListAudioTracksMediaAliasStatus200;
+  '400': ListAudioTracksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAudioTracksMediaAliasResponse = ListAudioTracksMediaAliasStatus200
+
+export type AddAudioTrackMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+}
+
+export type AddAudioTrackMediaAliasStatus200 = StreamAddAudioTrackResponse
+
+export type AddAudioTrackMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type AddAudioTrackMediaAliasBody = StreamCopyAudioTrack
+
+export type AddAudioTrackMediaAliasOptions = {
+  body: AddAudioTrackMediaAliasBody;
+  path: AddAudioTrackMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AddAudioTrackMediaAliasResponses = {
+  '200': AddAudioTrackMediaAliasStatus200;
+  '400': AddAudioTrackMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AddAudioTrackMediaAliasResponse = AddAudioTrackMediaAliasStatus200
+
+export type DeleteAudioTracksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The unique identifier for an additional audio track.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  audioIdentifier: StreamAudioIdentifier;
+}
+
+export type DeleteAudioTracksMediaAliasStatus200 = StreamDeletedResponse
+
+export type DeleteAudioTracksMediaAliasStatus400 = StreamDeletedResponse
+
+export type DeleteAudioTracksMediaAliasOptions = {
+  body?: never | undefined;
+  path: DeleteAudioTracksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type DeleteAudioTracksMediaAliasResponses = {
+  '200': DeleteAudioTracksMediaAliasStatus200;
+  '400': DeleteAudioTracksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteAudioTracksMediaAliasResponse = DeleteAudioTracksMediaAliasStatus200
+
+export type EditAudioTracksMediaAliasPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The unique identifier for an additional audio track.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  audioIdentifier: StreamAudioIdentifier;
+}
+
+export type EditAudioTracksMediaAliasStatus200 = StreamAddAudioTrackResponse
+
+export type EditAudioTracksMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type EditAudioTracksMediaAliasBody = StreamEditAudioTrack
+
+export type EditAudioTracksMediaAliasOptions = {
+  body: EditAudioTracksMediaAliasBody;
+  path: EditAudioTracksMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type EditAudioTracksMediaAliasResponses = {
+  '200': EditAudioTracksMediaAliasStatus200;
+  '400': EditAudioTracksMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type EditAudioTracksMediaAliasResponse = EditAudioTracksMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasStatus200 = StreamLanguageResponseCollection
+
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasResponse = StreamSubtitlesCaptionsListCaptionsOrSubtitlesMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasPath = {
+  /**
+   * @description The language tag in BCP 47 format.
+   * @example tr
+   */
+  language: StreamLanguage;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasStatus200 = StreamApiResponseCommon & {
+  /**
+   * @example
+   */
+  result?: string | undefined;
+}
+
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasResponse = StreamSubtitlesCaptionsDeleteCaptionsOrSubtitlesMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasPath = {
+  /**
+   * @description The language tag in BCP 47 format.
+   * @example tr
+   */
+  language: StreamLanguage;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasStatus200 = StreamLanguageResponseSingle
+
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasResponse = StreamSubtitlesCaptionsGetCaptionOrSubtitleForLanguageMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasPath = {
+  /**
+   * @description The language tag in BCP 47 format.
+   * @example tr
+   */
+  language: StreamLanguage;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasStatus200 = StreamLanguageResponseSingle
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasBody = StreamCaptionBasicUpload
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasOptions = {
+  body: StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasBody;
+  path: StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasResponse = StreamSubtitlesCaptionsUploadCaptionsOrSubtitlesMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasPath = {
+  /**
+   * @description The language tag in BCP 47 format.
+   * @example tr
+   */
+  language: StreamLanguage;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasStatus200 = StreamLanguageResponseSingle
+
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasResponse = StreamSubtitlesCaptionsGenerateCaptionOrSubtitleForLanguageMediaAliasStatus200
+
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasPath = {
+  /**
+   * @description The language tag in BCP 47 format.
+   * @example tr
+   */
+  language: StreamLanguage;
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+}
+
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasStatus200 = string
+
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasResponses = {
+  '200': StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasStatus200;
+  '400': StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasResponse = StreamSubtitlesCaptionsGetVttCaptionOrSubtitleMediaAliasStatus200
+
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+  /**
+   * @description The type of downloads available are: `default`, `audio`.
+   * @default 'default'
+   * @example audio
+   */
+  downloadType: StreamDownloadTypeKey;
+}
+
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasStatus200 = StreamDeletedResponse
+
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasResponses = {
+  '200': StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasStatus200;
+  '400': StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasResponse = StreamDownloadsDeleteTypeSpecificDownloadsMediaAliasStatus200
+
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamIdentifier2;
+  /**
+   * @description The type of downloads available are: `default`, `audio`.
+   * @default 'default'
+   * @example audio
+   */
+  downloadType: StreamDownloadTypeKey;
+}
+
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasStatus200 = StreamDownloadsResponse
+
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasOptions = {
+  body?: never | undefined;
+  path: StreamDownloadsCreateTypeSpecificDownloadsMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasResponses = {
+  '200': StreamDownloadsCreateTypeSpecificDownloadsMediaAliasStatus200;
+  '400': StreamDownloadsCreateTypeSpecificDownloadsMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamDownloadsCreateTypeSpecificDownloadsMediaAliasResponse = StreamDownloadsCreateTypeSpecificDownloadsMediaAliasStatus200
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasPath = {
+  /**
+   * @description A Cloudflare-generated unique identifier for a media item.
+   * @maxLength 32
+   * @example ea95132c15732412d22c1476fa83f27a
+   */
+  identifier: StreamIdentifier;
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: StreamAccountIdentifier;
+}
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasStatus200 = StreamSignedTokenResponse
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasStatus400 = StreamApiResponseCommonFailure
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasBody = StreamSignedTokenRequest
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasOptions = {
+  body: StreamVideosCreateSignedUrlTokensForVideosMediaAliasBody;
+  path: StreamVideosCreateSignedUrlTokensForVideosMediaAliasPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasResponses = {
+  '200': StreamVideosCreateSignedUrlTokensForVideosMediaAliasStatus200;
+  '400': StreamVideosCreateSignedUrlTokensForVideosMediaAliasStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type StreamVideosCreateSignedUrlTokensForVideosMediaAliasResponse = StreamVideosCreateSignedUrlTokensForVideosMediaAliasStatus200
 
 export type AccountMembersListMembersPath = {
   /**
@@ -356269,57 +368091,6 @@ export type PayPerCrawlPostPPUDealActionResponses = {
  */
 export type PayPerCrawlPostPPUDealActionResponse = PayPerCrawlPostPPUDealActionStatus200
 
-export type PayPerUseListEnabledDomainsPath = {
-  /**
-   * @description Account identifier for the participant
-   */
-  accountId: string;
-}
-
-export type PayPerUseListEnabledDomainsQuery = {
-  /**
-   * @description Opaque, account-bound cursor returned by the previous page. Cursors expire after one hour; restart pagination without a cursor after receiving a 400 response for an expired cursor.
-   */
-  cursor?: string | undefined;
-  /**
-   * @description Maximum number of domains to return
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type PayPerUseListEnabledDomainsStatus200 = PayPerCrawlEnabledDomainsResponse
-
-export type PayPerUseListEnabledDomainsStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerUseListEnabledDomainsStatus401 = PayPerCrawlApiErrorResponse
-
-export type PayPerUseListEnabledDomainsStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerUseListEnabledDomainsStatus500 = PayPerCrawlApiErrorResponse
-
-export type PayPerUseListEnabledDomainsOptions = {
-  body?: never | undefined;
-  path: PayPerUseListEnabledDomainsPath;
-  query?: PayPerUseListEnabledDomainsQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerUseListEnabledDomainsResponses = {
-  '200': PayPerUseListEnabledDomainsStatus200;
-  '400': PayPerUseListEnabledDomainsStatus400;
-  '401': PayPerUseListEnabledDomainsStatus401;
-  '403': PayPerUseListEnabledDomainsStatus403;
-  '500': PayPerUseListEnabledDomainsStatus500;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerUseListEnabledDomainsResponse = PayPerUseListEnabledDomainsStatus200
-
 export type PayPerUseListEnabledPublishersPath = {
   /**
    * @description Account identifier for the participant
@@ -356370,98 +368141,6 @@ export type PayPerUseListEnabledPublishersResponses = {
  * @description Union of all possible responses
  */
 export type PayPerUseListEnabledPublishersResponse = PayPerUseListEnabledPublishersStatus200
-
-export type PayPerCrawlListPPUProposalsPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlListPPUProposalsQuery = {
-  /**
-   * @description Page number.
-   * @minimum 1
-   * @default 1
-   */
-  page?: number | undefined;
-  /**
-   * @description Results per page.
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type PayPerCrawlListPPUProposalsStatus200 = PayPerCrawlPPUProposalsResponse
-
-export type PayPerCrawlListPPUProposalsStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUProposalsStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUProposalsStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUProposalsOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlListPPUProposalsPath;
-  query?: PayPerCrawlListPPUProposalsQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlListPPUProposalsResponses = {
-  '200': PayPerCrawlListPPUProposalsStatus200;
-  '400': PayPerCrawlListPPUProposalsStatus400;
-  '403': PayPerCrawlListPPUProposalsStatus403;
-  '404': PayPerCrawlListPPUProposalsStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlListPPUProposalsResponse = PayPerCrawlListPPUProposalsStatus200
-
-export type PayPerCrawlPostPPUProposalDecisionPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlPostPPUProposalDecisionStatus200 = PayPerCrawlPPUPriceResponse
-
-export type PayPerCrawlPostPPUProposalDecisionStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUProposalDecisionStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUProposalDecisionStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUProposalDecisionStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use operator proposal decision
- */
-export type PayPerCrawlPostPPUProposalDecisionBody = PayPerCrawlPPUOperatorProposalActionRequest
-
-export type PayPerCrawlPostPPUProposalDecisionOptions = {
-  body: PayPerCrawlPostPPUProposalDecisionBody;
-  path: PayPerCrawlPostPPUProposalDecisionPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlPostPPUProposalDecisionResponses = {
-  '200': PayPerCrawlPostPPUProposalDecisionStatus200;
-  '400': PayPerCrawlPostPPUProposalDecisionStatus400;
-  '403': PayPerCrawlPostPPUProposalDecisionStatus403;
-  '404': PayPerCrawlPostPPUProposalDecisionStatus404;
-  '409': PayPerCrawlPostPPUProposalDecisionStatus409;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlPostPPUProposalDecisionResponse = PayPerCrawlPostPPUProposalDecisionStatus200
 
 export type PayPerCrawlGetPPUPublisherBalancePath = {
   /**
@@ -356771,7 +368450,7 @@ export type PayPerUseSubmitUsageReportStatus429 = PayPerCrawlApiErrorResponse
 export type PayPerUseSubmitUsageReportStatus500 = PayPerCrawlApiErrorResponse
 
 /**
- * @description UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, and the content used. Usage of a publisher requires publisher_id, agreement_id and uri: publisher_id and agreement_id are the 32-character lowercase hexadecimal identifiers of the publisher and of one of its price agreements, the agreement_id of a price returned by the enabled publishers and deals endpoints, and the line is charged at that price agreement's price for each unit it reports. units is optional, an integer from 1 to 1000000, and a line without it reports one unit: a deal priced per use sends none, and a deal priced per word or per second sends the count. Cloudflare does not interpret what a unit is; the charge is units times the price. Its uri is one absolute URI with a scheme or a nonempty list of them; it describes the use and does not change the charge. Usage of a domain returned by the enabled domains endpoint requires only uri, a single absolute HTTP or HTTPS URI with a hostname, does not accept units, and is charged at that domain's price. A null value counts as absent. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.
+ * @description UTF-8 JSON Lines document with exactly one object per line and a maximum entry size of 32 KiB, excluding its LF or CRLF line terminator. Each object requires used_at (an RFC 3339 timestamp string, any UTC offset, between the Unix epoch and now), an opaque id that is a nonempty string or a number, publisher_id, agreement_id and uri. publisher_id and agreement_id are the 32-character lowercase hexadecimal identifiers of the publisher and of one of its price agreements, the agreement_id of a price returned by the enabled publishers and deals endpoints, and the line is charged at that price agreement's price for each unit it reports. units is optional, an integer from 1 to 1000000, and a line without it reports one unit: a deal priced per use sends none, and a deal priced per word or per second sends the count. Cloudflare does not interpret what a unit is; the charge is units times the price. Its uri is one absolute URI with a scheme or a nonempty list of them; it describes the use and does not change the charge. A null value counts as absent. Event IDs are assumed unique within a participant and are not enforced by this endpoint. No other or duplicate fields are accepted.
  */
 export type PayPerUseSubmitUsageReportBody = string
 
@@ -356799,104 +368478,6 @@ export type PayPerUseSubmitUsageReportResponses = {
  * @description Union of all possible responses
  */
 export type PayPerUseSubmitUsageReportResponse = PayPerUseSubmitUsageReportStatus200 | PayPerUseSubmitUsageReportStatus201
-
-export type PayPerCrawlGetPPUUsageStatsPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlGetPPUUsageStatsQuery = {
-  /**
-   * @description Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.
-   *
-   * Format: `date-time`
-   */
-  since: string;
-  /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
-   *
-   * Format: `date-time`
-   */
-  until: string;
-  /**
-   * @description Page number.
-   * @minimum 1
-   * @default 1
-   */
-  page?: number | undefined;
-  /**
-   * @description Results per page.
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type PayPerCrawlGetPPUUsageStatsStatus200 = PayPerCrawlPPUUsageStatsResponse
-
-export type PayPerCrawlGetPPUUsageStatsStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUUsageStatsStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUUsageStatsStatus500 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUUsageStatsOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlGetPPUUsageStatsPath;
-  query: PayPerCrawlGetPPUUsageStatsQuery;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlGetPPUUsageStatsResponses = {
-  '200': PayPerCrawlGetPPUUsageStatsStatus200;
-  '400': PayPerCrawlGetPPUUsageStatsStatus400;
-  '403': PayPerCrawlGetPPUUsageStatsStatus403;
-  '500': PayPerCrawlGetPPUUsageStatsStatus500;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlGetPPUUsageStatsResponse = PayPerCrawlGetPPUUsageStatsStatus200
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledPath = {
-  /**
-   * @description account id
-   */
-  accountId: string;
-}
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledStatus200 = PayPerCrawlApiNoResultResponse
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledStatus403 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use zone eligibility updates
- */
-export type PayPerCrawlSetPPUZonesCanBeEnabledBody = PayPerCrawlPPUZonesCanBeEnabledPayload
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledOptions = {
-  body: PayPerCrawlSetPPUZonesCanBeEnabledBody;
-  path: PayPerCrawlSetPPUZonesCanBeEnabledPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlSetPPUZonesCanBeEnabledResponses = {
-  '200': PayPerCrawlSetPPUZonesCanBeEnabledStatus200;
-  '400': PayPerCrawlSetPPUZonesCanBeEnabledStatus400;
-  '403': PayPerCrawlSetPPUZonesCanBeEnabledStatus403;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlSetPPUZonesCanBeEnabledResponse = PayPerCrawlSetPPUZonesCanBeEnabledStatus200
 
 export type AccountBillingListPaymentMethodsPath = {
   /**
@@ -433833,6 +445414,31 @@ export type LoadBalancersListLoadBalancersPath = {
   zoneId: LoadBalancingLoadBalancerComponentsSchemasIdentifier;
 }
 
+export type LoadBalancersListLoadBalancersQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type LoadBalancersListLoadBalancersStatus200 = LoadBalancingLoadBalancerComponentsSchemasResponseCollection
 
 export type LoadBalancersListLoadBalancersStatus400 = LoadBalancingApiResponseCommonFailure
@@ -433840,7 +445446,7 @@ export type LoadBalancersListLoadBalancersStatus400 = LoadBalancingApiResponseCo
 export type LoadBalancersListLoadBalancersOptions = {
   body?: never | undefined;
   path: LoadBalancersListLoadBalancersPath;
-  query?: never | undefined;
+  query?: LoadBalancersListLoadBalancersQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -439123,309 +450729,6 @@ export type PayPerCrawlCreateConfigResponses = {
  */
 export type PayPerCrawlCreateConfigResponse = PayPerCrawlCreateConfigStatus200
 
-export type PayPerCrawlGetPPUZoneCanBeEnabledPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-}
-
-export type PayPerCrawlGetPPUZoneCanBeEnabledStatus200 = PayPerCrawlPPUZoneCanBeEnabledResponse
-
-export type PayPerCrawlGetPPUZoneCanBeEnabledStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneCanBeEnabledOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlGetPPUZoneCanBeEnabledPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlGetPPUZoneCanBeEnabledResponses = {
-  '200': PayPerCrawlGetPPUZoneCanBeEnabledStatus200;
-  '403': PayPerCrawlGetPPUZoneCanBeEnabledStatus403;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlGetPPUZoneCanBeEnabledResponse = PayPerCrawlGetPPUZoneCanBeEnabledStatus200
-
-export type PayPerCrawlGetPPUZoneConfigurationPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-}
-
-export type PayPerCrawlGetPPUZoneConfigurationStatus200 = PayPerCrawlPPUZoneConfigurationResultResponse
-
-export type PayPerCrawlGetPPUZoneConfigurationStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneConfigurationOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlGetPPUZoneConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlGetPPUZoneConfigurationResponses = {
-  '200': PayPerCrawlGetPPUZoneConfigurationStatus200;
-  '403': PayPerCrawlGetPPUZoneConfigurationStatus403;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlGetPPUZoneConfigurationResponse = PayPerCrawlGetPPUZoneConfigurationStatus200
-
-export type PayPerCrawlPatchPPUZoneConfigurationPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-}
-
-export type PayPerCrawlPatchPPUZoneConfigurationStatus200 = PayPerCrawlPPUZoneConfigurationResponse
-
-export type PayPerCrawlPatchPPUZoneConfigurationStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUZoneConfigurationStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUZoneConfigurationStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPatchPPUZoneConfigurationStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use zone configuration update
- */
-export type PayPerCrawlPatchPPUZoneConfigurationBody = PayPerCrawlPPUZoneConfigurationUpdate
-
-export type PayPerCrawlPatchPPUZoneConfigurationOptions = {
-  body: PayPerCrawlPatchPPUZoneConfigurationBody;
-  path: PayPerCrawlPatchPPUZoneConfigurationPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlPatchPPUZoneConfigurationResponses = {
-  '200': PayPerCrawlPatchPPUZoneConfigurationStatus200;
-  '400': PayPerCrawlPatchPPUZoneConfigurationStatus400;
-  '403': PayPerCrawlPatchPPUZoneConfigurationStatus403;
-  '404': PayPerCrawlPatchPPUZoneConfigurationStatus404;
-  '409': PayPerCrawlPatchPPUZoneConfigurationStatus409;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlPatchPPUZoneConfigurationResponse = PayPerCrawlPatchPPUZoneConfigurationStatus200
-
-export type PayPerCrawlListPPUOperatorsPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-}
-
-export type PayPerCrawlListPPUOperatorsQuery = {
-  /**
-   * @description Page number.
-   * @minimum 1
-   * @default 1
-   */
-  page?: number | undefined;
-  /**
-   * @description Results per page.
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type PayPerCrawlListPPUOperatorsStatus200 = PayPerCrawlPPUOperatorPricesResponse
-
-export type PayPerCrawlListPPUOperatorsStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUOperatorsStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUOperatorsStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlListPPUOperatorsOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlListPPUOperatorsPath;
-  query?: PayPerCrawlListPPUOperatorsQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlListPPUOperatorsResponses = {
-  '200': PayPerCrawlListPPUOperatorsStatus200;
-  '400': PayPerCrawlListPPUOperatorsStatus400;
-  '403': PayPerCrawlListPPUOperatorsStatus403;
-  '404': PayPerCrawlListPPUOperatorsStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlListPPUOperatorsResponse = PayPerCrawlListPPUOperatorsStatus200
-
-export type PayPerCrawlDeletePPUPublisherPricePath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-  /**
-   * @description Stable pay-per-use operator identifier.
-   * @minLength 32
-   * @maxLength 32
-   * @pattern ^[0-9a-f]{32}$
-   */
-  operatorId: string;
-}
-
-export type PayPerCrawlDeletePPUPublisherPriceStatus200 = PayPerCrawlApiNoResultResponse
-
-export type PayPerCrawlDeletePPUPublisherPriceStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlDeletePPUPublisherPriceStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlDeletePPUPublisherPriceStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlDeletePPUPublisherPriceOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlDeletePPUPublisherPricePath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlDeletePPUPublisherPriceResponses = {
-  '200': PayPerCrawlDeletePPUPublisherPriceStatus200;
-  '400': PayPerCrawlDeletePPUPublisherPriceStatus400;
-  '403': PayPerCrawlDeletePPUPublisherPriceStatus403;
-  '404': PayPerCrawlDeletePPUPublisherPriceStatus404;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlDeletePPUPublisherPriceResponse = PayPerCrawlDeletePPUPublisherPriceStatus200
-
-export type PayPerCrawlPostPPUPublisherPriceActionPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-  /**
-   * @description Stable pay-per-use operator identifier.
-   * @minLength 32
-   * @maxLength 32
-   * @pattern ^[0-9a-f]{32}$
-   */
-  operatorId: string;
-}
-
-export type PayPerCrawlPostPPUPublisherPriceActionStatus200 = PayPerCrawlPPUPriceResponse
-
-export type PayPerCrawlPostPPUPublisherPriceActionStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUPublisherPriceActionStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUPublisherPriceActionStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlPostPPUPublisherPriceActionStatus409 = PayPerCrawlApiErrorResponse
-
-/**
- * @description Pay-per-use publisher price action
- */
-export type PayPerCrawlPostPPUPublisherPriceActionBody = PayPerCrawlPPUPublisherPriceActionRequest
-
-export type PayPerCrawlPostPPUPublisherPriceActionOptions = {
-  body: PayPerCrawlPostPPUPublisherPriceActionBody;
-  path: PayPerCrawlPostPPUPublisherPriceActionPath;
-  query?: never | undefined;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlPostPPUPublisherPriceActionResponses = {
-  '200': PayPerCrawlPostPPUPublisherPriceActionStatus200;
-  '400': PayPerCrawlPostPPUPublisherPriceActionStatus400;
-  '403': PayPerCrawlPostPPUPublisherPriceActionStatus403;
-  '404': PayPerCrawlPostPPUPublisherPriceActionStatus404;
-  '409': PayPerCrawlPostPPUPublisherPriceActionStatus409;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlPostPPUPublisherPriceActionResponse = PayPerCrawlPostPPUPublisherPriceActionStatus200
-
-export type PayPerCrawlGetPPUZoneUsageStatsPath = {
-  /**
-   * @description zone id
-   */
-  zoneId: string;
-}
-
-export type PayPerCrawlGetPPUZoneUsageStatsQuery = {
-  /**
-   * @description Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.
-   *
-   * Format: `date-time`
-   */
-  since: string;
-  /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
-   *
-   * Format: `date-time`
-   */
-  until: string;
-  /**
-   * @description Page number.
-   * @minimum 1
-   * @default 1
-   */
-  page?: number | undefined;
-  /**
-   * @description Results per page.
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type PayPerCrawlGetPPUZoneUsageStatsStatus200 = PayPerCrawlPPUUsageStatsResponse
-
-export type PayPerCrawlGetPPUZoneUsageStatsStatus400 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneUsageStatsStatus403 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneUsageStatsStatus404 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneUsageStatsStatus500 = PayPerCrawlApiErrorResponse
-
-export type PayPerCrawlGetPPUZoneUsageStatsOptions = {
-  body?: never | undefined;
-  path: PayPerCrawlGetPPUZoneUsageStatsPath;
-  query: PayPerCrawlGetPPUZoneUsageStatsQuery;
-  headers?: never | undefined;
-}
-
-export type PayPerCrawlGetPPUZoneUsageStatsResponses = {
-  '200': PayPerCrawlGetPPUZoneUsageStatsStatus200;
-  '400': PayPerCrawlGetPPUZoneUsageStatsStatus400;
-  '403': PayPerCrawlGetPPUZoneUsageStatsStatus403;
-  '404': PayPerCrawlGetPPUZoneUsageStatsStatus404;
-  '500': PayPerCrawlGetPPUZoneUsageStatsStatus500;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type PayPerCrawlGetPPUZoneUsageStatsResponse = PayPerCrawlGetPPUZoneUsageStatsStatus200
-
 export type PrecursorForAZoneGetConfigPath = {
   /**
    * @description Identifier.
@@ -442869,6 +454172,140 @@ export type UpdateSecurityTxtResponses = {
  * @description Union of all possible responses
  */
 export type UpdateSecurityTxtResponse = UpdateSecurityTxtStatus200
+
+export type ApiShieldSessionIdentifierDeletePath = {
+  zoneId: ApiShieldIdentifier2;
+}
+
+export type ApiShieldSessionIdentifierDeleteHeaders = {
+  /**
+   * @description Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if
+   * the zone has fields. Otherwise the request fails with `412`.
+   *
+   * @example "0bb653b8c6d96e6d"
+   */
+  'If-Match'?: string | undefined;
+}
+
+export type ApiShieldSessionIdentifierDeleteStatus200 = ApiShieldSessionIdentifierResponse
+
+export type ApiShieldSessionIdentifierDeleteStatus400 = ApiShieldApiResponseCommonFailure
+
+export type ApiShieldSessionIdentifierDeleteStatus412 = ApiShieldApiResponseCommonFailure
+
+export type ApiShieldSessionIdentifierDeleteStatus200Headers = {
+  /**
+   * @description Identifies the zone's current fields. Send it back in `If-Match`.
+   * @example "0bb653b8c6d96e6d"
+   */
+  ETag?: string | undefined;
+}
+
+export type ApiShieldSessionIdentifierDeleteOptions = {
+  body?: never | undefined;
+  path: ApiShieldSessionIdentifierDeletePath;
+  query?: never | undefined;
+  headers?: ApiShieldSessionIdentifierDeleteHeaders | undefined;
+}
+
+export type ApiShieldSessionIdentifierDeleteResponses = {
+  '200': ApiShieldSessionIdentifierDeleteStatus200;
+  '400': ApiShieldSessionIdentifierDeleteStatus400;
+  '412': ApiShieldSessionIdentifierDeleteStatus412;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ApiShieldSessionIdentifierDeleteResponse = ApiShieldSessionIdentifierDeleteStatus200
+
+export type ApiShieldSessionIdentifierGetPath = {
+  zoneId: ApiShieldIdentifier2;
+}
+
+export type ApiShieldSessionIdentifierGetStatus200 = ApiShieldSessionIdentifierResponse
+
+export type ApiShieldSessionIdentifierGetStatus400 = ApiShieldApiResponseCommonFailure
+
+export type ApiShieldSessionIdentifierGetStatus200Headers = {
+  /**
+   * @description Identifies the zone's current fields. Send it back in `If-Match`.
+   * @example "0bb653b8c6d96e6d"
+   */
+  ETag?: string | undefined;
+}
+
+export type ApiShieldSessionIdentifierGetOptions = {
+  body?: never | undefined;
+  path: ApiShieldSessionIdentifierGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ApiShieldSessionIdentifierGetResponses = {
+  '200': ApiShieldSessionIdentifierGetStatus200;
+  '400': ApiShieldSessionIdentifierGetStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ApiShieldSessionIdentifierGetResponse = ApiShieldSessionIdentifierGetStatus200
+
+export type ApiShieldSessionIdentifierUpdatePath = {
+  zoneId: ApiShieldIdentifier2;
+}
+
+export type ApiShieldSessionIdentifierUpdateHeaders = {
+  /**
+   * @description Writes only if the zone's fields are still the ones this ETag came with, or, with `*`, if
+   * the zone has fields. Otherwise the request fails with `412`.
+   *
+   * @example "0bb653b8c6d96e6d"
+   */
+  'If-Match'?: string | undefined;
+  /**
+   * @description With `*`, writes only if the zone has no fields. With an ETag, writes only if the zone's
+   * fields are no longer the ones this ETag came with. Otherwise the request fails with `412`.
+   *
+   * @example *
+   */
+  'If-None-Match'?: string | undefined;
+}
+
+export type ApiShieldSessionIdentifierUpdateStatus200 = ApiShieldSessionIdentifierResponse
+
+export type ApiShieldSessionIdentifierUpdateStatus400 = ApiShieldApiResponseCommonFailure
+
+export type ApiShieldSessionIdentifierUpdateStatus412 = ApiShieldApiResponseCommonFailure
+
+export type ApiShieldSessionIdentifierUpdateStatus200Headers = {
+  /**
+   * @description Identifies the zone's current fields. Send it back in `If-Match`.
+   * @example "0bb653b8c6d96e6d"
+   */
+  ETag?: string | undefined;
+}
+
+export type ApiShieldSessionIdentifierUpdateBody = ApiShieldSessionIdentifierUpdate
+
+export type ApiShieldSessionIdentifierUpdateOptions = {
+  body: ApiShieldSessionIdentifierUpdateBody;
+  path: ApiShieldSessionIdentifierUpdatePath;
+  query?: never | undefined;
+  headers?: ApiShieldSessionIdentifierUpdateHeaders | undefined;
+}
+
+export type ApiShieldSessionIdentifierUpdateResponses = {
+  '200': ApiShieldSessionIdentifierUpdateStatus200;
+  '400': ApiShieldSessionIdentifierUpdateStatus400;
+  '412': ApiShieldSessionIdentifierUpdateStatus412;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ApiShieldSessionIdentifierUpdateResponse = ApiShieldSessionIdentifierUpdateStatus200
 
 export type ZoneSettingsGetAllZoneSettingsPath = {
   /**
@@ -454351,6 +465788,31 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersPath = {
   readonly accountOrZoneId: LoadBalancingComponentsSchemasIdentifier;
 }
 
+export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersQuery = {
+  /**
+   * @description Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+   * @minimum 1
+   * @maximum 1000
+   */
+  limit?: number | undefined;
+  /**
+   * @description Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
+   * @minimum 0
+   */
+  offset?: number | undefined;
+}
+
 export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersStatus200 = LoadBalancingLoadBalancerComponentsSchemasResponseCollection
 
 export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersStatus400 = LoadBalancingApiResponseCommonFailure
@@ -454358,7 +465820,7 @@ export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersStatus400 = Loa
 export type GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersOptions = {
   body?: never | undefined;
   path: GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersPath;
-  query?: never | undefined;
+  query?: GeneratedGetAccountOrZoneAccountOrZoneIdLoadBalancersQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -456029,79 +467491,6 @@ export type GeneratedPostAccountOrZoneAccountOrZoneIdMonetizationResponses = {
  * @description Union of all possible responses
  */
 export type GeneratedPostAccountOrZoneAccountOrZoneIdMonetizationResponse = GeneratedPostAccountOrZoneAccountOrZoneIdMonetizationStatus200
-
-export const generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsAccountOrZoneEnum = {
-  accounts: 'accounts',
-  zones: 'zones',
-} as const;
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsAccountOrZoneEnumKey = (typeof generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsAccountOrZoneEnum)[keyof typeof generatedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsAccountOrZoneEnum]
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsPath = {
-  /**
-   * @description Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).
-   */
-  accountOrZone: GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsAccountOrZoneEnumKey;
-  /**
-   * @description The account ID or zone ID, as selected by ${account_or_zone}.
-   */
-  accountOrZoneId: string;
-}
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsQuery = {
-  /**
-   * @description Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.
-   *
-   * Format: `date-time`
-   */
-  since: string;
-  /**
-   * @description Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
-   *
-   * Format: `date-time`
-   */
-  until: string;
-  /**
-   * @description Page number.
-   * @minimum 1
-   * @default 1
-   */
-  page?: number | undefined;
-  /**
-   * @description Results per page.
-   * @minimum 1
-   * @maximum 100
-   * @default 100
-   */
-  per_page?: number | undefined;
-}
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus200 = PayPerCrawlPPUUsageStatsResponse
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus400 = PayPerCrawlApiErrorResponse
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus403 = PayPerCrawlApiErrorResponse
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus500 = PayPerCrawlApiErrorResponse
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsOptions = {
-  body?: never | undefined;
-  path: GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsPath;
-  query: GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsQuery;
-  headers?: never | undefined;
-}
-
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsResponses = {
-  '200': GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus200;
-  '400': GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus400;
-  '403': GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus403;
-  '500': GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus500;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsResponse = GeneratedGetAccountOrZoneAccountOrZoneIdPayPerUseUsageStatsStatus200
 
 export const generatedGetAccountOrZoneAccountOrZoneIdRulesetsAccountOrZoneEnum = {
   accounts: 'accounts',
