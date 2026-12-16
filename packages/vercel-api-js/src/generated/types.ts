@@ -7791,7 +7791,16 @@ export const userEventPayloadDataPlanSlugEnum = {
 export type UserEventPayloadDataPlanSlugEnumKey =
 	(typeof userEventPayloadDataPlanSlugEnum)[keyof typeof userEventPayloadDataPlanSlugEnum];
 
+export const userEventPayloadDataPlanSlugEnum2 = {
+	hobby: "hobby",
+	pro: "pro",
+} as const;
+
+export type UserEventPayloadDataPlanSlugEnum2Key =
+	(typeof userEventPayloadDataPlanSlugEnum2)[keyof typeof userEventPayloadDataPlanSlugEnum2];
+
 export const userEventPayloadDataPlanSlugEnum3 = {
+	pro: "pro",
 	v0_business: "v0_business",
 	v0_teams: "v0_teams",
 } as const;
@@ -8379,6 +8388,7 @@ export const userEventTypeEnum = {
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
 	"ai-gateway-access-policy-member-removed": "ai-gateway-access-policy-member-removed",
 	"ai-gateway-access-policy-updated": "ai-gateway-access-policy-updated",
+	"ai-gateway-ai-tracing-retention-updated": "ai-gateway-ai-tracing-retention-updated",
 	"ai-gateway-api-key-created": "ai-gateway-api-key-created",
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
@@ -8684,6 +8694,7 @@ export const userEventTypeEnum = {
 	"flat-rate-cdn-auto-upgrade-consent": "flat-rate-cdn-auto-upgrade-consent",
 	"flat-rate-cdn-migration-opt-out": "flat-rate-cdn-migration-opt-out",
 	"git-integration-repo-push": "git-integration-repo-push",
+	"git-repository-claim-updated": "git-repository-claim-updated",
 	git_account_integration_link_added: "git_account_integration_link_added",
 	"global-config-backup-restored": "global-config-backup-restored",
 	"global-config-created": "global-config-created",
@@ -8862,6 +8873,8 @@ export const userEventTypeEnum = {
 	"perimeter-rolled-back": "perimeter-rolled-back",
 	"perimeter-updated": "perimeter-updated",
 	plan: "plan",
+	"plan-cancelation-scheduled": "plan-cancelation-scheduled",
+	"plan-cancelation-unscheduled": "plan-cancelation-unscheduled",
 	"preview-deployment-suffix-disabled": "preview-deployment-suffix-disabled",
 	"preview-deployment-suffix-enabled": "preview-deployment-suffix-enabled",
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
@@ -9311,6 +9324,34 @@ export type UserEvent = {
 		| (
 				| object
 				| {
+						actAsReferences?:
+							| (
+									| {
+											issuer: "github";
+											kind: "id";
+											value: string;
+											githubUserId: string;
+									  }
+									| {
+											issuer: "github";
+											kind: "username";
+											value: string;
+											githubUserId: string;
+									  }
+									| {
+											issuer: "vercel";
+											kind: "id";
+											value: string;
+											githubUserId: string;
+									  }
+									| {
+											issuer: "vercel";
+											kind: "username";
+											value: string;
+											githubUserId: string;
+									  }
+							  )[]
+							| undefined;
 						policyId: string;
 						projectId: string;
 						projectName: string;
@@ -13360,6 +13401,12 @@ export type UserEvent = {
 						usedAppToken: false | true;
 				  }
 				| {
+						claimed: false | true;
+						externalId: string;
+						namespaceId: string;
+						projectId: string;
+				  }
+				| {
 						enabled: false | true;
 						organizationId?: string | undefined;
 						repository?: string | undefined;
@@ -13941,6 +13988,10 @@ export type UserEvent = {
 							defaultDays?: number | undefined;
 							defaultMode: UserEventPayloadRetentionDefaultModeEnumKey;
 						};
+				  }
+				| {
+						previousRetention?: string | undefined;
+						retention: string;
 				  }
 				| {
 						virtualModelConfig: {
@@ -15565,7 +15616,7 @@ export type UserEvent = {
 									reason?: "non-payment" | undefined;
 							  }
 							| {
-									planSlug: "hobby";
+									planSlug: UserEventPayloadDataPlanSlugEnum2Key;
 							  };
 				  }
 				| {
@@ -17291,6 +17342,7 @@ export const listEventTypeNameEnum = {
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
 	"ai-gateway-access-policy-member-removed": "ai-gateway-access-policy-member-removed",
 	"ai-gateway-access-policy-updated": "ai-gateway-access-policy-updated",
+	"ai-gateway-ai-tracing-retention-updated": "ai-gateway-ai-tracing-retention-updated",
 	"ai-gateway-api-key-created": "ai-gateway-api-key-created",
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
@@ -17596,6 +17648,7 @@ export const listEventTypeNameEnum = {
 	"flat-rate-cdn-auto-upgrade-consent": "flat-rate-cdn-auto-upgrade-consent",
 	"flat-rate-cdn-migration-opt-out": "flat-rate-cdn-migration-opt-out",
 	"git-integration-repo-push": "git-integration-repo-push",
+	"git-repository-claim-updated": "git-repository-claim-updated",
 	git_account_integration_link_added: "git_account_integration_link_added",
 	"global-config-backup-restored": "global-config-backup-restored",
 	"global-config-created": "global-config-created",
@@ -17774,6 +17827,8 @@ export const listEventTypeNameEnum = {
 	"perimeter-rolled-back": "perimeter-rolled-back",
 	"perimeter-updated": "perimeter-updated",
 	plan: "plan",
+	"plan-cancelation-scheduled": "plan-cancelation-scheduled",
+	"plan-cancelation-unscheduled": "plan-cancelation-unscheduled",
 	"preview-deployment-suffix-disabled": "preview-deployment-suffix-disabled",
 	"preview-deployment-suffix-enabled": "preview-deployment-suffix-enabled",
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
@@ -18209,6 +18264,7 @@ export const listEventTypeReplacedByEnum = {
 	"ai-gateway-access-policy-member-added": "ai-gateway-access-policy-member-added",
 	"ai-gateway-access-policy-member-removed": "ai-gateway-access-policy-member-removed",
 	"ai-gateway-access-policy-updated": "ai-gateway-access-policy-updated",
+	"ai-gateway-ai-tracing-retention-updated": "ai-gateway-ai-tracing-retention-updated",
 	"ai-gateway-api-key-created": "ai-gateway-api-key-created",
 	"ai-gateway-api-key-deleted": "ai-gateway-api-key-deleted",
 	"ai-gateway-api-key-quota-updated": "ai-gateway-api-key-quota-updated",
@@ -18514,6 +18570,7 @@ export const listEventTypeReplacedByEnum = {
 	"flat-rate-cdn-auto-upgrade-consent": "flat-rate-cdn-auto-upgrade-consent",
 	"flat-rate-cdn-migration-opt-out": "flat-rate-cdn-migration-opt-out",
 	"git-integration-repo-push": "git-integration-repo-push",
+	"git-repository-claim-updated": "git-repository-claim-updated",
 	git_account_integration_link_added: "git_account_integration_link_added",
 	"global-config-backup-restored": "global-config-backup-restored",
 	"global-config-created": "global-config-created",
@@ -18692,6 +18749,8 @@ export const listEventTypeReplacedByEnum = {
 	"perimeter-rolled-back": "perimeter-rolled-back",
 	"perimeter-updated": "perimeter-updated",
 	plan: "plan",
+	"plan-cancelation-scheduled": "plan-cancelation-scheduled",
+	"plan-cancelation-unscheduled": "plan-cancelation-unscheduled",
 	"preview-deployment-suffix-disabled": "preview-deployment-suffix-disabled",
 	"preview-deployment-suffix-enabled": "preview-deployment-suffix-enabled",
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
@@ -21548,7 +21607,7 @@ export type Team = {
 	 */
 	platform?: (false | true) | undefined;
 	/**
-	 * @description The hostname that is current set as preview deployment suffix.
+	 * @description The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix).
 	 * @example example.dev
 	 */
 	previewDeploymentSuffix?: (string | null) | undefined;
@@ -22251,8 +22310,15 @@ export type AuthToken = {
 	scopes?:
 		| (
 				| {
+						/**
+						 * @description When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+						 */
 						createdAt: number;
 						expiresAt?: number | undefined;
+						/**
+						 * @description When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+						 */
+						lastAuthenticatedAt?: number | undefined;
 						origin?: AuthTokenScopesOriginEnumKey | undefined;
 						sudo?:
 							| {
@@ -22271,8 +22337,15 @@ export type AuthToken = {
 						type: "user";
 				  }
 				| {
+						/**
+						 * @description When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+						 */
 						createdAt: number;
 						expiresAt?: number | undefined;
+						/**
+						 * @description When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+						 */
+						lastAuthenticatedAt?: number | undefined;
 						origin?: AuthTokenScopesOriginEnum2Key | undefined;
 						teamId: string;
 						type: "team";
@@ -55193,6 +55266,10 @@ export type GetAllLogDrainsStatus200 =
 												  }
 										  )
 										| undefined;
+									/**
+									 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+									 */
+									staticIp?: (false | true) | undefined;
 									type: "http";
 							  }
 							| {
@@ -55239,6 +55316,10 @@ export type GetAllLogDrainsStatus200 =
 												  }
 										  )
 										| undefined;
+									/**
+									 * @description See {@link DrainDeliveryHttp.staticIp}.
+									 */
+									staticIp?: (false | true) | undefined;
 									type: "otlphttp";
 							  }
 							| {
@@ -55427,6 +55508,10 @@ export type GetAllLogDrainsStatus200 =
 												  }
 										  )
 										| undefined;
+									/**
+									 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+									 */
+									staticIp?: (false | true) | undefined;
 									type: "http";
 							  }
 							| {
@@ -55473,6 +55558,10 @@ export type GetAllLogDrainsStatus200 =
 												  }
 										  )
 										| undefined;
+									/**
+									 * @description See {@link DrainDeliveryHttp.staticIp}.
+									 */
+									staticIp?: (false | true) | undefined;
 									type: "otlphttp";
 							  }
 							| {
@@ -56112,6 +56201,10 @@ export type CreateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "http";
 				  }
 				| {
@@ -56158,6 +56251,10 @@ export type CreateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "otlphttp";
 				  }
 				| {
@@ -56342,6 +56439,10 @@ export type CreateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "http";
 				  }
 				| {
@@ -56388,6 +56489,10 @@ export type CreateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "otlphttp";
 				  }
 				| {
@@ -57202,6 +57307,10 @@ export type GetDrainsStatus200 = {
 										  }
 								  )
 								| undefined;
+							/**
+							 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+							 */
+							staticIp?: (false | true) | undefined;
 							type: "http";
 					  }
 					| {
@@ -57248,6 +57357,10 @@ export type GetDrainsStatus200 = {
 										  }
 								  )
 								| undefined;
+							/**
+							 * @description See {@link DrainDeliveryHttp.staticIp}.
+							 */
+							staticIp?: (false | true) | undefined;
 							type: "otlphttp";
 					  }
 					| {
@@ -57434,6 +57547,10 @@ export type GetDrainsStatus200 = {
 										  }
 								  )
 								| undefined;
+							/**
+							 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+							 */
+							staticIp?: (false | true) | undefined;
 							type: "http";
 					  }
 					| {
@@ -57480,6 +57597,10 @@ export type GetDrainsStatus200 = {
 										  }
 								  )
 								| undefined;
+							/**
+							 * @description See {@link DrainDeliveryHttp.staticIp}.
+							 */
+							staticIp?: (false | true) | undefined;
 							type: "otlphttp";
 					  }
 					| {
@@ -57923,6 +58044,10 @@ export type GetDrainStatus200 = {
 							  }
 					  )
 					| undefined;
+				/**
+				 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+				 */
+				staticIp?: (false | true) | undefined;
 				type: "http";
 		  }
 		| {
@@ -57969,6 +58094,10 @@ export type GetDrainStatus200 = {
 							  }
 					  )
 					| undefined;
+				/**
+				 * @description See {@link DrainDeliveryHttp.staticIp}.
+				 */
+				staticIp?: (false | true) | undefined;
 				type: "otlphttp";
 		  }
 		| {
@@ -58478,6 +58607,10 @@ export type UpdateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "http";
 				  }
 				| {
@@ -58524,6 +58657,10 @@ export type UpdateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "otlphttp";
 				  }
 				| {
@@ -58708,6 +58845,10 @@ export type UpdateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "http";
 				  }
 				| {
@@ -58754,6 +58895,10 @@ export type UpdateDrainStatus200 =
 									  }
 							  )
 							| undefined;
+						/**
+						 * @description See {@link DrainDeliveryHttp.staticIp}.
+						 */
+						staticIp?: (false | true) | undefined;
 						type: "otlphttp";
 				  }
 				| {
@@ -70152,18 +70297,21 @@ export type SubmitInvoiceBody = {
 		name: string;
 		details?: string | undefined;
 		/**
-		 * @description Currency amount as a decimal string.
+		 * @description Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`).
 		 * @pattern ^[0-9]+(\.[0-9]+)?$
 		 */
 		price: string;
 		quantity: number;
 		units: string;
 		/**
-		 * @description Currency amount as a decimal string.
+		 * @description Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field.
 		 * @pattern ^[0-9]+(\.[0-9]+)?$
 		 */
 		total: string;
 	}[];
+	/**
+	 * @description Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.
+	 */
 	discounts?:
 		| {
 				/**
@@ -70189,7 +70337,7 @@ export type SubmitInvoiceBody = {
 				name: string;
 				details?: string | undefined;
 				/**
-				 * @description Currency amount as a decimal string.
+				 * @description Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended.
 				 * @pattern ^[0-9]+(\.[0-9]+)?$
 				 */
 				amount: string;
@@ -70200,11 +70348,17 @@ export type SubmitInvoiceBody = {
 	 */
 	final?: boolean | undefined;
 	/**
-	 * @description Test mode
+	 * @description Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.
 	 */
 	test?:
 		| {
+				/**
+				 * @description When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record.
+				 */
 				validate?: boolean | undefined;
+				/**
+				 * @description Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+				 */
 				result?: SubmitInvoiceRequestTestResultEnumKey | undefined;
 		  }
 		| undefined;
@@ -70300,7 +70454,7 @@ export type GetInvoiceStatus200 = {
 	discounts?:
 		| {
 				/**
-				 * @description Discount amount. A dollar-based decimal string.
+				 * @description Discount amount as submitted by the partner (unrounded). A dollar-based decimal string.
 				 */
 				amount: string;
 				/**
@@ -70366,7 +70520,7 @@ export type GetInvoiceStatus200 = {
 		 */
 		name: string;
 		/**
-		 * @description Item price. A dollar-based decimal string.
+		 * @description Item price as submitted by the partner (unrounded). A dollar-based decimal string.
 		 */
 		price: string;
 		/**
@@ -70382,7 +70536,7 @@ export type GetInvoiceStatus200 = {
 		 */
 		start?: string | undefined;
 		/**
-		 * @description Item total. A dollar-based decimal string.
+		 * @description Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string.
 		 */
 		total: string;
 		/**
@@ -70442,7 +70596,7 @@ export type GetInvoiceStatus200 = {
 	 */
 	test?: (false | true) | undefined;
 	/**
-	 * @description Invoice total amount. A dollar-based decimal string.
+	 * @description Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.
 	 */
 	total: string;
 	/**
@@ -85504,6 +85658,11 @@ export type GetProjectsQuery = {
 	 */
 	search?: string | undefined;
 	/**
+	 * @description Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.
+	 * @example prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB,prj_9MhD2FaSaLwCGbSVJvdSjPGcIOsV
+	 */
+	ids?: string | undefined;
+	/**
 	 * @description Filter results by repo. Also used for project count
 	 */
 	repo?: string | undefined;
@@ -98296,7 +98455,7 @@ export type CreateProjectBody =
 			 */
 			previewDeploymentsDisabled?: (boolean | null) | undefined;
 			/**
-			 * @description Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+			 * @description Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
 			 * @maxLength 253
 			 */
 			previewDeploymentSuffix?: (string | null) | undefined;
@@ -107307,7 +107466,7 @@ export type UpdateProjectBody = {
 	 */
 	previewDeploymentsDisabled?: (boolean | null) | undefined;
 	/**
-	 * @description Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
+	 * @description Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
 	 * @maxLength 253
 	 */
 	previewDeploymentSuffix?: (string | null) | undefined;
@@ -129063,7 +129222,7 @@ export type CreateSandboxesV2Body =
 				  }
 				| undefined;
 			/**
-			 * @description The target project slug or ID in which the sandbox will be assigned to.
+			 * @description The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 			 * @example prj_abc123
 			 */
 			projectId?: string | undefined;
@@ -133440,7 +133599,7 @@ export type CreateSandboxesV3Body =
 				  }
 				| undefined;
 			/**
-			 * @description The target project slug or ID in which the sandbox will be assigned to.
+			 * @description The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 			 * @example prj_abc123
 			 */
 			projectId?: string | undefined;
@@ -134807,7 +134966,7 @@ export type CreateSandboxesV4Body =
 				  }
 				| undefined;
 			/**
-			 * @description The target project slug or ID in which the sandbox will be assigned to.
+			 * @description The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.
 			 * @example prj_abc123
 			 */
 			projectId?: string | undefined;
@@ -156357,6 +156516,16 @@ export type GetStorageStoresByIdPath = {
 export type GetStorageStoresByIdQuery = {
 	"skip-metadata"?: boolean | undefined;
 	"include-guides"?: boolean | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
 };
 
 export const getStorageStoresByIdStatus200StoreProjectFilterGitProvidersEnum = {
@@ -156536,6 +156705,19 @@ export type GetStorageStoresByIdResponses = {
  * @description Union of all possible responses
  */
 export type GetStorageStoresByIdResponse = GetStorageStoresByIdStatus200;
+
+export type CreateStorageStoresBlobQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
 
 export const createStorageStoresBlobStatus200StoreProjectFilterGitProvidersEnum = {
 	bitbucket: "bitbucket",
@@ -156811,7 +156993,7 @@ export type CreateStorageStoresBlobBody =
 export type CreateStorageStoresBlobOptions = {
 	body?: CreateStorageStoresBlobBody | undefined;
 	path?: never | undefined;
-	query?: never | undefined;
+	query?: CreateStorageStoresBlobQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -156836,6 +157018,19 @@ export type DeleteStorageStoresBlobByIdPath = {
 	id: string;
 };
 
+export type DeleteStorageStoresBlobByIdQuery = {
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
 export type DeleteStorageStoresBlobByIdStatus200 = {
 	id: string;
 };
@@ -156855,7 +157050,7 @@ export type DeleteStorageStoresBlobByIdStatus410 = unknown;
 export type DeleteStorageStoresBlobByIdOptions = {
 	body?: never | undefined;
 	path: DeleteStorageStoresBlobByIdPath;
-	query?: never | undefined;
+	query?: DeleteStorageStoresBlobByIdQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -159902,7 +160097,7 @@ export type PatchTeamBody = {
 	 */
 	name?: string | undefined;
 	/**
-	 * @description Suffix that will be used for all preview deployments.
+	 * @description Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments.
 	 *
 	 * Format: `hostname`
 	 * @example example.dev
@@ -163543,18 +163738,32 @@ export type ListVercelCiInvocationsStatus200 = {
 					 */
 					mode: "cancel" | "stop";
 					requestedAt: number;
-					requestedBy: {
-						userId: string;
-					};
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
 					/**
 					 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop?:
 						| {
 								raisedAt: number;
-								raisedBy: {
-									userId: string;
-								};
+								/**
+								 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+								 */
+								raisedBy:
+									| {
+											userId: string;
+									  }
+									| {
+											staff: true;
+									  };
 						  }
 						| undefined;
 			  }
@@ -164223,18 +164432,32 @@ export type ListVercelCiInvocationAttemptsStatus200 = {
 					 */
 					mode: "cancel" | "stop";
 					requestedAt: number;
-					requestedBy: {
-						userId: string;
-					};
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
 					/**
 					 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop?:
 						| {
 								raisedAt: number;
-								raisedBy: {
-									userId: string;
-								};
+								/**
+								 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+								 */
+								raisedBy:
+									| {
+											userId: string;
+									  }
+									| {
+											staff: true;
+									  };
 						  }
 						| undefined;
 			  }
@@ -164453,18 +164676,32 @@ export type GetVercelCiInvocationTreeStatus200 = {
 					 */
 					mode: "cancel" | "stop";
 					requestedAt: number;
-					requestedBy: {
-						userId: string;
-					};
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
 					/**
 					 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop?:
 						| {
 								raisedAt: number;
-								raisedBy: {
-									userId: string;
-								};
+								/**
+								 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+								 */
+								raisedBy:
+									| {
+											userId: string;
+									  }
+									| {
+											staff: true;
+									  };
 						  }
 						| undefined;
 			  }
@@ -164776,18 +165013,32 @@ export type GetVercelCiInvocationStatus200 = {
 					 */
 					mode: "cancel" | "stop";
 					requestedAt: number;
-					requestedBy: {
-						userId: string;
-					};
+					/**
+					 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					 */
+					requestedBy:
+						| {
+								userId: string;
+						  }
+						| {
+								staff: true;
+						  };
 					/**
 					 * @description Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					 */
 					raisedToStop?:
 						| {
 								raisedAt: number;
-								raisedBy: {
-									userId: string;
-								};
+								/**
+								 * @description The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+								 */
+								raisedBy:
+									| {
+											userId: string;
+									  }
+									| {
+											staff: true;
+									  };
 						  }
 						| undefined;
 			  }
