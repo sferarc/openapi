@@ -10855,10 +10855,17 @@ export const userEventSchema = z.object({
 			}),
 			z.strictObject({
 				algorithm: z.string(),
+				appId: z.string().optional(),
+				grantId: z.string().optional(),
 				issuerId: z.string(),
 				issuerName: z.string(),
+				issuerUrl: z.string().optional(),
 				managedBy: z.string().optional(),
 				origin: z.string(),
+				/**
+				 * The kind of the policy attached while creating the issuer, if any.
+				 */
+				policyKind: z.string().optional(),
 			}),
 			z.strictObject({
 				issuerId: z.string(),
@@ -10871,16 +10878,35 @@ export const userEventSchema = z.object({
 				keyId: z.string().optional(),
 			}),
 			z.strictObject({
+				appId: z.string().optional(),
 				clientId: z.string().optional(),
 				environments: z.array(z.string()).optional(),
+				grantId: z.string().optional(),
 				issuerId: z.string(),
 				issuerName: z.string(),
+				issuerUrl: z.string().optional(),
 				kind: z.string(),
 				projectId: z.string().optional(),
 			}),
 			z.strictObject({
+				appId: z.string().optional(),
+				/**
+				 * The names of the fields the update changed. Their values stay out of the event, which every team member can read.
+				 */
+				changedFields: z.array(z.string()).optional(),
+				grantId: z.string().optional(),
 				issuerId: z.string(),
 				issuerName: z.string(),
+				issuerUrl: z.string().optional(),
+				kind: z.string(),
+				policyKey: z.string(),
+			}),
+			z.strictObject({
+				appId: z.string().optional(),
+				grantId: z.string().optional(),
+				issuerId: z.string(),
+				issuerName: z.string(),
+				issuerUrl: z.string().optional(),
 				kind: z.string(),
 				policyKey: z.string(),
 			}),
@@ -13408,6 +13434,10 @@ export const userEventSchema = z.object({
 				 */
 				policy: z.object({
 					/**
+					 * Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+					 */
+					accessTokenTtl: z.number().nullish(),
+					/**
 					 * Claim matchers an OIDC token must satisfy to use the policy.
 					 */
 					claims: z.array(
@@ -13458,6 +13488,10 @@ export const userEventSchema = z.object({
 				 */
 				after: z.object({
 					/**
+					 * Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+					 */
+					accessTokenTtl: z.number().nullish(),
+					/**
 					 * Claim matchers an OIDC token must satisfy to use the policy.
 					 */
 					claims: z.array(
@@ -13504,6 +13538,10 @@ export const userEventSchema = z.object({
 				 * A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
 				 */
 				before: z.object({
+					/**
+					 * Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
+					 */
+					accessTokenTtl: z.number().nullish(),
 					/**
 					 * Claim matchers an OIDC token must satisfy to use the policy.
 					 */
@@ -31757,6 +31795,10 @@ export const getProjectBoxesStatus200Schema = z.object({
 						timeoutSeconds: z.number().optional(),
 					})
 					.optional(),
+				/**
+				 * ID of the perimeter the daemon runs in. Absent when it runs in none.
+				 */
+				perimeter: z.string().optional(),
 				resources: z.object({
 					requests: z.object({
 						memory: z.string(),
@@ -45897,6 +45939,9 @@ export const getOrderStatus200Schema = z.strictObject({
 							reason: z.enum(["authentication-required"]),
 						})
 						.optional(),
+				}),
+				z.strictObject({
+					code: z.enum(["retry-later"]),
 				}),
 				z.strictObject({
 					code: z.enum(["tld-outage"]),
@@ -63506,6 +63551,8 @@ export const signKmsMessageStatus404Schema = z.unknown();
 
 export const signKmsMessageStatus429Schema = z.unknown();
 
+export const signKmsMessageStatus500Schema = z.unknown();
+
 export const signKmsMessageResponseSchema = signKmsMessageStatus200Schema;
 
 export const signKmsMessageErrorSchema = z.union([
@@ -63514,6 +63561,7 @@ export const signKmsMessageErrorSchema = z.union([
 	signKmsMessageStatus403Schema,
 	signKmsMessageStatus404Schema,
 	signKmsMessageStatus429Schema,
+	signKmsMessageStatus500Schema,
 ]);
 
 export const signKmsMessageBodySchema = z
@@ -63566,6 +63614,8 @@ export const signKmsTokenStatus404Schema = z.unknown();
 
 export const signKmsTokenStatus429Schema = z.unknown();
 
+export const signKmsTokenStatus500Schema = z.unknown();
+
 export const signKmsTokenResponseSchema = signKmsTokenStatus200Schema;
 
 export const signKmsTokenErrorSchema = z.union([
@@ -63574,6 +63624,7 @@ export const signKmsTokenErrorSchema = z.union([
 	signKmsTokenStatus403Schema,
 	signKmsTokenStatus404Schema,
 	signKmsTokenStatus429Schema,
+	signKmsTokenStatus500Schema,
 ]);
 
 export const signKmsTokenBodySchema = z
@@ -63934,6 +63985,8 @@ export const createKmsIssuerStatus409Schema = z.unknown();
 
 export const createKmsIssuerStatus410Schema = z.unknown();
 
+export const createKmsIssuerStatus500Schema = z.unknown();
+
 export const createKmsIssuerResponseSchema = createKmsIssuerStatus201Schema;
 
 export const createKmsIssuerErrorSchema = z.union([
@@ -63943,6 +63996,7 @@ export const createKmsIssuerErrorSchema = z.union([
 	createKmsIssuerStatus404Schema,
 	createKmsIssuerStatus409Schema,
 	createKmsIssuerStatus410Schema,
+	createKmsIssuerStatus500Schema,
 ]);
 
 export const createKmsIssuerBodySchema = z
@@ -63984,7 +64038,7 @@ export const createKmsIssuerBodySchema = z
 							message: "Array entries must be unique",
 						}),
 					/**
-					 * The claims that KMS should include in signed JWTs for this policy.
+					 * The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 					 */
 					tokenClaims: z.looseObject({}).optional(),
 				}),
@@ -63995,7 +64049,7 @@ export const createKmsIssuerBodySchema = z
 					 */
 					clientId: z.string(),
 					/**
-					 * The claims that KMS should include in signed JWTs for this policy.
+					 * The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 					 */
 					tokenClaims: z.looseObject({}).optional(),
 				}),
@@ -64006,7 +64060,7 @@ export const createKmsIssuerBodySchema = z
 					 */
 					integrationId: z.string(),
 					/**
-					 * The claims that KMS should include in signed JWTs for this policy.
+					 * The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 					 */
 					tokenClaims: z.looseObject({}).optional(),
 				}),
@@ -64109,6 +64163,8 @@ export const createKmsSigningKeyStatus409Schema = z.unknown();
 
 export const createKmsSigningKeyStatus410Schema = z.unknown();
 
+export const createKmsSigningKeyStatus500Schema = z.unknown();
+
 export const createKmsSigningKeyResponseSchema = createKmsSigningKeyStatus200Schema;
 
 export const createKmsSigningKeyErrorSchema = z.union([
@@ -64118,6 +64174,7 @@ export const createKmsSigningKeyErrorSchema = z.union([
 	createKmsSigningKeyStatus404Schema,
 	createKmsSigningKeyStatus409Schema,
 	createKmsSigningKeyStatus410Schema,
+	createKmsSigningKeyStatus500Schema,
 ]);
 
 export const createKmsSigningKeyBodySchema = z
@@ -64240,6 +64297,8 @@ export const activateKmsSigningKeyStatus409Schema = z.unknown();
 
 export const activateKmsSigningKeyStatus410Schema = z.unknown();
 
+export const activateKmsSigningKeyStatus500Schema = z.unknown();
+
 export const activateKmsSigningKeyResponseSchema = activateKmsSigningKeyStatus200Schema;
 
 export const activateKmsSigningKeyErrorSchema = z.union([
@@ -64249,6 +64308,7 @@ export const activateKmsSigningKeyErrorSchema = z.union([
 	activateKmsSigningKeyStatus404Schema,
 	activateKmsSigningKeyStatus409Schema,
 	activateKmsSigningKeyStatus410Schema,
+	activateKmsSigningKeyStatus500Schema,
 ]);
 
 export const activateKmsSigningKeyBodySchema = z
@@ -64414,6 +64474,8 @@ export const revokeKmsSigningKeyStatus409Schema = z.unknown();
 
 export const revokeKmsSigningKeyStatus410Schema = z.unknown();
 
+export const revokeKmsSigningKeyStatus500Schema = z.unknown();
+
 export const revokeKmsSigningKeyResponseSchema = revokeKmsSigningKeyStatus200Schema;
 
 export const revokeKmsSigningKeyErrorSchema = z.union([
@@ -64423,6 +64485,7 @@ export const revokeKmsSigningKeyErrorSchema = z.union([
 	revokeKmsSigningKeyStatus404Schema,
 	revokeKmsSigningKeyStatus409Schema,
 	revokeKmsSigningKeyStatus410Schema,
+	revokeKmsSigningKeyStatus500Schema,
 ]);
 
 export const revokeKmsSigningKeyPathSchema = z.object({
@@ -64572,6 +64635,8 @@ export const getKmsIssuerStatus404Schema = z.unknown();
 
 export const getKmsIssuerStatus410Schema = z.unknown();
 
+export const getKmsIssuerStatus500Schema = z.unknown();
+
 export const getKmsIssuerResponseSchema = getKmsIssuerStatus200Schema;
 
 export const getKmsIssuerErrorSchema = z.union([
@@ -64580,6 +64645,7 @@ export const getKmsIssuerErrorSchema = z.union([
 	getKmsIssuerStatus403Schema,
 	getKmsIssuerStatus404Schema,
 	getKmsIssuerStatus410Schema,
+	getKmsIssuerStatus500Schema,
 ]);
 
 export const getKmsIssuerPathSchema = z.object({
@@ -64730,6 +64796,8 @@ export const updateKmsIssuerStatus409Schema = z.unknown();
 
 export const updateKmsIssuerStatus410Schema = z.unknown();
 
+export const updateKmsIssuerStatus500Schema = z.unknown();
+
 export const updateKmsIssuerResponseSchema = updateKmsIssuerStatus200Schema;
 
 export const updateKmsIssuerErrorSchema = z.union([
@@ -64739,6 +64807,7 @@ export const updateKmsIssuerErrorSchema = z.union([
 	updateKmsIssuerStatus404Schema,
 	updateKmsIssuerStatus409Schema,
 	updateKmsIssuerStatus410Schema,
+	updateKmsIssuerStatus500Schema,
 ]);
 
 export const updateKmsIssuerBodySchema = z
@@ -64804,7 +64873,11 @@ export const deleteKmsIssuerStatus403Schema = z.unknown();
 
 export const deleteKmsIssuerStatus404Schema = z.unknown();
 
+export const deleteKmsIssuerStatus409Schema = z.unknown();
+
 export const deleteKmsIssuerStatus410Schema = z.unknown();
+
+export const deleteKmsIssuerStatus500Schema = z.unknown();
 
 export const deleteKmsIssuerResponseSchema = deleteKmsIssuerStatus204Schema;
 
@@ -64813,7 +64886,9 @@ export const deleteKmsIssuerErrorSchema = z.union([
 	deleteKmsIssuerStatus401Schema,
 	deleteKmsIssuerStatus403Schema,
 	deleteKmsIssuerStatus404Schema,
+	deleteKmsIssuerStatus409Schema,
 	deleteKmsIssuerStatus410Schema,
+	deleteKmsIssuerStatus500Schema,
 ]);
 
 export const deleteKmsIssuerPathSchema = z.object({
@@ -64879,7 +64954,11 @@ export const createKmsIssuerPolicyStatus403Schema = z.unknown();
 
 export const createKmsIssuerPolicyStatus404Schema = z.unknown();
 
+export const createKmsIssuerPolicyStatus409Schema = z.unknown();
+
 export const createKmsIssuerPolicyStatus410Schema = z.unknown();
+
+export const createKmsIssuerPolicyStatus500Schema = z.unknown();
 
 export const createKmsIssuerPolicyResponseSchema = createKmsIssuerPolicyStatus201Schema;
 
@@ -64888,7 +64967,9 @@ export const createKmsIssuerPolicyErrorSchema = z.union([
 	createKmsIssuerPolicyStatus401Schema,
 	createKmsIssuerPolicyStatus403Schema,
 	createKmsIssuerPolicyStatus404Schema,
+	createKmsIssuerPolicyStatus409Schema,
 	createKmsIssuerPolicyStatus410Schema,
+	createKmsIssuerPolicyStatus500Schema,
 ]);
 
 export const createKmsIssuerPolicyBodySchema = z
@@ -64908,7 +64989,7 @@ export const createKmsIssuerPolicyBodySchema = z
 				message: "Array entries must be unique",
 			}),
 		/**
-		 * The claims that KMS should include in signed JWTs for this policy.
+		 * The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 		 */
 		tokenClaims: z.looseObject({}).optional(),
 	})
@@ -64931,10 +65012,10 @@ export const updateKmsIssuerPolicyPathIssuerIdSchema = z.string();
 /**
  * The issuer policy kind.
  */
-export const updateKmsIssuerPolicyPathKindSchema = z.enum(["project-grant"]);
+export const updateKmsIssuerPolicyPathKindSchema = z.enum(["project-grant", "oidc-grant"]);
 
 /**
- * The policy identifier.
+ * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
  */
 export const updateKmsIssuerPolicyPathPolicyKeySchema = z.string();
 
@@ -64987,7 +65068,11 @@ export const updateKmsIssuerPolicyStatus403Schema = z.unknown();
 
 export const updateKmsIssuerPolicyStatus404Schema = z.unknown();
 
+export const updateKmsIssuerPolicyStatus409Schema = z.unknown();
+
 export const updateKmsIssuerPolicyStatus410Schema = z.unknown();
+
+export const updateKmsIssuerPolicyStatus500Schema = z.unknown();
 
 export const updateKmsIssuerPolicyResponseSchema = updateKmsIssuerPolicyStatus200Schema;
 
@@ -64996,7 +65081,9 @@ export const updateKmsIssuerPolicyErrorSchema = z.union([
 	updateKmsIssuerPolicyStatus401Schema,
 	updateKmsIssuerPolicyStatus403Schema,
 	updateKmsIssuerPolicyStatus404Schema,
+	updateKmsIssuerPolicyStatus409Schema,
 	updateKmsIssuerPolicyStatus410Schema,
+	updateKmsIssuerPolicyStatus500Schema,
 ]);
 
 export const updateKmsIssuerPolicyBodySchema = z
@@ -65012,7 +65099,7 @@ export const updateKmsIssuerPolicyBodySchema = z
 			})
 			.optional(),
 		/**
-		 * The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.
+		 * The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.
 		 */
 		tokenClaims: z.looseObject({}).nullish(),
 	})
@@ -65040,11 +65127,12 @@ export const deleteKmsIssuerPolicyPathIssuerIdSchema = z.string();
 export const deleteKmsIssuerPolicyPathKindSchema = z.enum([
 	"project-grant",
 	"connex-grant",
+	"oidc-grant",
 	"integration-tokens-grant",
 ]);
 
 /**
- * The policy identifier.
+ * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
  */
 export const deleteKmsIssuerPolicyPathPolicyKeySchema = z.string();
 
@@ -65070,7 +65158,11 @@ export const deleteKmsIssuerPolicyStatus403Schema = z.unknown();
 
 export const deleteKmsIssuerPolicyStatus404Schema = z.unknown();
 
+export const deleteKmsIssuerPolicyStatus409Schema = z.unknown();
+
 export const deleteKmsIssuerPolicyStatus410Schema = z.unknown();
+
+export const deleteKmsIssuerPolicyStatus500Schema = z.unknown();
 
 export const deleteKmsIssuerPolicyResponseSchema = deleteKmsIssuerPolicyStatus204Schema;
 
@@ -65079,7 +65171,9 @@ export const deleteKmsIssuerPolicyErrorSchema = z.union([
 	deleteKmsIssuerPolicyStatus401Schema,
 	deleteKmsIssuerPolicyStatus403Schema,
 	deleteKmsIssuerPolicyStatus404Schema,
+	deleteKmsIssuerPolicyStatus409Schema,
 	deleteKmsIssuerPolicyStatus410Schema,
+	deleteKmsIssuerPolicyStatus500Schema,
 ]);
 
 export const deleteKmsIssuerPolicyPathSchema = z.object({
@@ -85419,7 +85513,7 @@ export const getProjectStatus200Schema = z.object({
 				target: z
 					.union([
 						z.array(z.enum(["development", "preview", "production"])),
-						z.enum(["production", "preview", "development"]),
+						z.enum(["development", "preview", "production"]),
 					])
 					.optional(),
 				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
@@ -89000,7 +89094,10 @@ export const updateProjectStatus200Schema = z.object({
 				 */
 				sunsetSecretId: z.string().optional(),
 				target: z
-					.union([z.array(z.string()), z.enum(["production", "preview", "development"])])
+					.union([
+						z.array(z.enum(["development", "preview", "production"])),
+						z.enum(["development", "preview", "production"]),
+					])
 					.optional(),
 				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
 				updatedAt: z.number().optional(),
@@ -102133,8 +102230,8 @@ export const createProjectEnvStatus201Schema = z.object({
 				sunsetSecretId: z.string().optional(),
 				target: z
 					.union([
-						z.array(z.enum(["production", "preview", "development"])),
-						z.enum(["production", "preview", "development"]),
+						z.array(z.enum(["development", "preview", "production"])),
+						z.enum(["development", "preview", "production"]),
 					])
 					.optional(),
 				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
@@ -102260,7 +102357,10 @@ export const createProjectEnvStatus201Schema = z.object({
 					 */
 					sunsetSecretId: z.string().optional(),
 					target: z
-						.union([z.array(z.string()), z.enum(["production", "preview", "development"])])
+						.union([
+							z.array(z.enum(["development", "preview", "production"])),
+							z.enum(["development", "preview", "production"]),
+						])
 						.optional(),
 					type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
 					updatedAt: z.number().optional(),
@@ -102291,11 +102391,11 @@ export const createProjectEnvStatus201Schema = z.object({
 				target: z
 					.union([
 						z.array(z.enum(["development", "preview", "production"])),
-						z.enum(["production", "preview", "development"]),
+						z.enum(["development", "preview", "production"]),
 					])
 					.optional(),
 				value: z
-					.union([z.string(), z.array(z.enum(["production", "preview", "development"]))])
+					.union([z.string(), z.array(z.enum(["development", "preview", "production"]))])
 					.optional(),
 			}),
 		}),
@@ -102578,7 +102678,7 @@ export const getProjectEnvStatus200Schema = z.union([
 		target: z
 			.union([
 				z.array(z.enum(["development", "preview", "production"])),
-				z.enum(["production", "preview", "development"]),
+				z.enum(["development", "preview", "production"]),
 			])
 			.optional(),
 		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
@@ -102685,8 +102785,8 @@ export const getProjectEnvStatus200Schema = z.union([
 		sunsetSecretId: z.string().optional(),
 		target: z
 			.union([
-				z.array(z.enum(["production", "preview", "development"])),
-				z.enum(["production", "preview", "development"]),
+				z.array(z.enum(["development", "preview", "production"])),
+				z.enum(["development", "preview", "production"]),
 			])
 			.optional(),
 		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
@@ -102809,7 +102909,10 @@ export const getProjectEnvStatus200Schema = z.union([
 		 */
 		sunsetSecretId: z.string().optional(),
 		target: z
-			.union([z.array(z.string()), z.enum(["production", "preview", "development"])])
+			.union([
+				z.array(z.enum(["development", "preview", "production"])),
+				z.enum(["development", "preview", "production"]),
+			])
 			.optional(),
 		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
 		updatedAt: z.number().optional(),
@@ -102884,262 +102987,7 @@ export const removeProjectEnvQuerySlugSchema = z.string().optional();
 
 export const removeProjectEnvStatus200Schema = z.union([
 	z.array(
-		z
-			.object({
-				comment: z.string().optional(),
-				configurationId: z.string().nullish(),
-				contentHint: z
-					.union([
-						z.discriminatedUnion("type", [
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["redis-url"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["redis-rest-api-url"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["redis-rest-api-token"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["redis-rest-api-read-only-token"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["blob-read-write-token"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["blob-store-id"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["blob-webhook-public-key"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-url"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-url-non-pooling"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-prisma-url"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-user"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-host"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-password"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-database"]),
-							}),
-							z.object({
-								storeId: z.string(),
-								type: z.enum(["postgres-url-no-ssl"]),
-							}),
-							z.object({
-								integrationConfigurationId: z.string(),
-								integrationId: z.string(),
-								integrationProductId: z.string(),
-								storeId: z.string(),
-								type: z.enum(["integration-store-secret"]),
-							}),
-							z.object({
-								projectId: z.string(),
-								type: z.enum(["flags-connection-string"]),
-							}),
-						]),
-						z.null().nullable(),
-					])
-					.optional(),
-				createdAt: z.number().optional(),
-				createdBy: z.string().nullish(),
-				customEnvironmentIds: z.array(z.string()).optional(),
-				decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
-				edgeConfigId: z.string().nullish(),
-				edgeConfigTokenId: z.string().nullish(),
-				gitBranch: z.string().optional(),
-				id: z.string().optional(),
-				/**
-				 * Similar to `contentHints`, but should not be exposed to the user.
-				 */
-				internalContentHint: z
-					.object({
-						/**
-						 * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-						 */
-						encryptedValue: z.string(),
-						type: z.enum(["flags-secret"]),
-					})
-					.nullish(),
-				key: z.string(),
-				/**
-				 * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-				 */
-				legacyValue: z.string().optional(),
-				/**
-				 * This is used to identify variables that have been migrated from type secret to sensitive.
-				 */
-				sunsetSecretId: z.string().optional(),
-				target: z
-					.union([
-						z.array(z.enum(["development", "preview", "production"])),
-						z.enum(["production", "preview", "development"]),
-					])
-					.optional(),
-				type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
-				updatedAt: z.number().optional(),
-				updatedBy: z.string().nullish(),
-				value: z.string(),
-				/**
-				 * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-				 */
-				visibility: z.enum(["config", "secret"]).optional(),
-			})
-			.nullable(),
-	),
-	z.strictObject({
-		comment: z.string().optional(),
-		configurationId: z.string().nullish(),
-		contentHint: z
-			.union([
-				z.discriminatedUnion("type", [
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["redis-rest-api-read-only-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-read-write-token"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-store-id"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["blob-webhook-public-key"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url-non-pooling"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-prisma-url"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-user"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-host"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-password"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-database"]),
-					}),
-					z.object({
-						storeId: z.string(),
-						type: z.enum(["postgres-url-no-ssl"]),
-					}),
-					z.object({
-						integrationConfigurationId: z.string(),
-						integrationId: z.string(),
-						integrationProductId: z.string(),
-						storeId: z.string(),
-						type: z.enum(["integration-store-secret"]),
-					}),
-					z.object({
-						projectId: z.string(),
-						type: z.enum(["flags-connection-string"]),
-					}),
-				]),
-				z.null().nullable(),
-			])
-			.optional(),
-		createdAt: z.number().optional(),
-		createdBy: z.string().nullish(),
-		customEnvironmentIds: z.array(z.string()).optional(),
-		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
-		edgeConfigId: z.string().nullish(),
-		edgeConfigTokenId: z.string().nullish(),
-		gitBranch: z.string().optional(),
-		id: z.string().optional(),
-		/**
-		 * Similar to `contentHints`, but should not be exposed to the user.
-		 */
-		internalContentHint: z
-			.object({
-				/**
-				 * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-				 */
-				encryptedValue: z.string(),
-				type: z.enum(["flags-secret"]),
-			})
-			.nullish(),
-		key: z.string(),
-		/**
-		 * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-		 */
-		legacyValue: z.string().optional(),
-		/**
-		 * This is used to identify variables that have been migrated from type secret to sensitive.
-		 */
-		sunsetSecretId: z.string().optional(),
-		system: z.union([z.literal(false), z.literal(true)]).optional(),
-		target: z
-			.union([
-				z.array(z.enum(["development", "preview", "production"])),
-				z.enum(["production", "preview", "development"]),
-			])
-			.optional(),
-		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
-		updatedAt: z.number().optional(),
-		updatedBy: z.string().nullish(),
-		value: z.string(),
-		/**
-		 * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-		 */
-		visibility: z.enum(["config", "secret"]).optional(),
-	}),
-	z
-		.strictObject({
+		z.object({
 			comment: z.string().optional(),
 			configurationId: z.string().nullish(),
 			contentHint: z
@@ -103252,7 +103100,7 @@ export const removeProjectEnvStatus200Schema = z.union([
 			target: z
 				.union([
 					z.array(z.enum(["development", "preview", "production"])),
-					z.enum(["production", "preview", "development"]),
+					z.enum(["development", "preview", "production"]),
 				])
 				.optional(),
 			type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
@@ -103263,8 +103111,259 @@ export const removeProjectEnvStatus200Schema = z.union([
 			 * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
 			 */
 			visibility: z.enum(["config", "secret"]).optional(),
-		})
-		.nullable(),
+		}),
+	),
+	z.strictObject({
+		comment: z.string().optional(),
+		configurationId: z.string().nullish(),
+		contentHint: z
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
+			])
+			.optional(),
+		createdAt: z.number().optional(),
+		createdBy: z.string().nullish(),
+		customEnvironmentIds: z.array(z.string()).optional(),
+		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
+		edgeConfigId: z.string().nullish(),
+		edgeConfigTokenId: z.string().nullish(),
+		gitBranch: z.string().optional(),
+		id: z.string().optional(),
+		/**
+		 * Similar to `contentHints`, but should not be exposed to the user.
+		 */
+		internalContentHint: z
+			.object({
+				/**
+				 * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+				 */
+				encryptedValue: z.string(),
+				type: z.enum(["flags-secret"]),
+			})
+			.nullish(),
+		key: z.string(),
+		/**
+		 * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+		 */
+		legacyValue: z.string().optional(),
+		/**
+		 * This is used to identify variables that have been migrated from type secret to sensitive.
+		 */
+		sunsetSecretId: z.string().optional(),
+		system: z.union([z.literal(false), z.literal(true)]),
+		target: z
+			.union([
+				z.array(z.enum(["development", "preview", "production"])),
+				z.enum(["development", "preview", "production"]),
+			])
+			.optional(),
+		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
+		updatedAt: z.number().optional(),
+		updatedBy: z.string().nullish(),
+		value: z.string(),
+		/**
+		 * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+		 */
+		visibility: z.enum(["config", "secret"]).optional(),
+	}),
+	z.strictObject({
+		comment: z.string().optional(),
+		configurationId: z.string().nullish(),
+		contentHint: z
+			.union([
+				z.discriminatedUnion("type", [
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["redis-rest-api-read-only-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-read-write-token"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-store-id"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["blob-webhook-public-key"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-non-pooling"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-prisma-url"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-user"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-host"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-password"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-database"]),
+					}),
+					z.object({
+						storeId: z.string(),
+						type: z.enum(["postgres-url-no-ssl"]),
+					}),
+					z.object({
+						integrationConfigurationId: z.string(),
+						integrationId: z.string(),
+						integrationProductId: z.string(),
+						storeId: z.string(),
+						type: z.enum(["integration-store-secret"]),
+					}),
+					z.object({
+						projectId: z.string(),
+						type: z.enum(["flags-connection-string"]),
+					}),
+				]),
+				z.null().nullable(),
+			])
+			.optional(),
+		createdAt: z.number().optional(),
+		createdBy: z.string().nullish(),
+		customEnvironmentIds: z.array(z.string()).optional(),
+		decrypted: z.union([z.literal(false), z.literal(true)]).optional(),
+		edgeConfigId: z.string().nullish(),
+		edgeConfigTokenId: z.string().nullish(),
+		gitBranch: z.string().optional(),
+		id: z.string().optional(),
+		/**
+		 * Similar to `contentHints`, but should not be exposed to the user.
+		 */
+		internalContentHint: z
+			.object({
+				/**
+				 * Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+				 */
+				encryptedValue: z.string(),
+				type: z.enum(["flags-secret"]),
+			})
+			.nullish(),
+		key: z.string(),
+		/**
+		 * Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+		 */
+		legacyValue: z.string().optional(),
+		/**
+		 * This is used to identify variables that have been migrated from type secret to sensitive.
+		 */
+		sunsetSecretId: z.string().optional(),
+		target: z
+			.union([
+				z.array(z.enum(["development", "preview", "production"])),
+				z.enum(["development", "preview", "production"]),
+			])
+			.optional(),
+		type: z.enum(["encrypted", "plain", "secret", "sensitive", "system"]),
+		updatedAt: z.number().optional(),
+		updatedBy: z.string().nullish(),
+		value: z.string(),
+		/**
+		 * User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+		 */
+		visibility: z.enum(["config", "secret"]).optional(),
+	}),
 ]);
 
 export const removeProjectEnvStatus400Schema = z.unknown();
@@ -142291,6 +142390,9 @@ export const createWebhookStatus200Schema = z.object({
 			"page-integrity.script.detected",
 			"project-created",
 			"project-removed",
+			"project.connection.created",
+			"project.connection.deleted",
+			"project.connection.updated",
 			"project.created",
 			"project.domain.created",
 			"project.domain.deleted",
@@ -142470,6 +142572,9 @@ export const createWebhookBodySchema = z.strictObject({
 				"page-integrity.script.detected",
 				"project-created",
 				"project-removed",
+				"project.connection.created",
+				"project.connection.deleted",
+				"project.connection.updated",
 				"project.created",
 				"project.domain.created",
 				"project.domain.deleted",
@@ -142639,6 +142744,9 @@ export const getWebhooksStatus200Schema = z.union([
 					"page-integrity.script.detected",
 					"project-created",
 					"project-removed",
+					"project.connection.created",
+					"project.connection.deleted",
+					"project.connection.updated",
 					"project.created",
 					"project.domain.created",
 					"project.domain.deleted",
@@ -142891,6 +142999,9 @@ export const getWebhooksStatus200Schema = z.union([
 					"page-integrity.script.detected",
 					"project-created",
 					"project-removed",
+					"project.connection.created",
+					"project.connection.deleted",
+					"project.connection.updated",
 					"project.created",
 					"project.domain.created",
 					"project.domain.deleted",
@@ -143097,6 +143208,9 @@ export const getWebhookStatus200Schema = z.object({
 			"page-integrity.script.detected",
 			"project-created",
 			"project-removed",
+			"project.connection.created",
+			"project.connection.deleted",
+			"project.connection.updated",
 			"project.created",
 			"project.domain.created",
 			"project.domain.deleted",

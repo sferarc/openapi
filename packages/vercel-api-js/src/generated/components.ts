@@ -28,6 +28,7 @@ import type {
 	ActivateKmsSigningKeyStatus404,
 	ActivateKmsSigningKeyStatus409,
 	ActivateKmsSigningKeyStatus410,
+	ActivateKmsSigningKeyStatus500,
 	ActivateTeamFirewallConfigPath,
 	ActivateTeamFirewallConfigQuery,
 	ActivateTeamFirewallConfigResponse,
@@ -588,7 +589,9 @@ import type {
 	CreateKmsIssuerPolicyStatus401,
 	CreateKmsIssuerPolicyStatus403,
 	CreateKmsIssuerPolicyStatus404,
+	CreateKmsIssuerPolicyStatus409,
 	CreateKmsIssuerPolicyStatus410,
+	CreateKmsIssuerPolicyStatus500,
 	CreateKmsIssuerQuery,
 	CreateKmsIssuerResponse,
 	CreateKmsIssuerStatus400,
@@ -597,6 +600,7 @@ import type {
 	CreateKmsIssuerStatus404,
 	CreateKmsIssuerStatus409,
 	CreateKmsIssuerStatus410,
+	CreateKmsIssuerStatus500,
 	CreateKmsSigningKeyBody,
 	CreateKmsSigningKeyPath,
 	CreateKmsSigningKeyQuery,
@@ -607,6 +611,7 @@ import type {
 	CreateKmsSigningKeyStatus404,
 	CreateKmsSigningKeyStatus409,
 	CreateKmsSigningKeyStatus410,
+	CreateKmsSigningKeyStatus500,
 	CreateLogDrainBody,
 	CreateLogDrainQuery,
 	CreateLogDrainResponse,
@@ -1284,14 +1289,18 @@ import type {
 	DeleteKmsIssuerPolicyStatus401,
 	DeleteKmsIssuerPolicyStatus403,
 	DeleteKmsIssuerPolicyStatus404,
+	DeleteKmsIssuerPolicyStatus409,
 	DeleteKmsIssuerPolicyStatus410,
+	DeleteKmsIssuerPolicyStatus500,
 	DeleteKmsIssuerQuery,
 	DeleteKmsIssuerResponse,
 	DeleteKmsIssuerStatus400,
 	DeleteKmsIssuerStatus401,
 	DeleteKmsIssuerStatus403,
 	DeleteKmsIssuerStatus404,
+	DeleteKmsIssuerStatus409,
 	DeleteKmsIssuerStatus410,
+	DeleteKmsIssuerStatus500,
 	DeleteMicrofrontendsGroupPath,
 	DeleteMicrofrontendsGroupQuery,
 	DeleteMicrofrontendsGroupResponse,
@@ -2286,6 +2295,7 @@ import type {
 	GetKmsIssuerStatus403,
 	GetKmsIssuerStatus404,
 	GetKmsIssuerStatus410,
+	GetKmsIssuerStatus500,
 	GetMemberPath,
 	GetMemberResponse,
 	GetMemberStatus400,
@@ -4120,6 +4130,7 @@ import type {
 	RevokeKmsSigningKeyStatus404,
 	RevokeKmsSigningKeyStatus409,
 	RevokeKmsSigningKeyStatus410,
+	RevokeKmsSigningKeyStatus500,
 	RollbackPerimeterBody,
 	RollbackPerimeterPath,
 	RollbackPerimeterQuery,
@@ -4194,6 +4205,7 @@ import type {
 	SignKmsMessageStatus403,
 	SignKmsMessageStatus404,
 	SignKmsMessageStatus429,
+	SignKmsMessageStatus500,
 	SignKmsTokenBody,
 	SignKmsTokenPath,
 	SignKmsTokenResponse,
@@ -4202,6 +4214,7 @@ import type {
 	SignKmsTokenStatus403,
 	SignKmsTokenStatus404,
 	SignKmsTokenStatus429,
+	SignKmsTokenStatus500,
 	StageRedirectsBody,
 	StageRedirectsQuery,
 	StageRedirectsResponse,
@@ -4574,7 +4587,9 @@ import type {
 	UpdateKmsIssuerPolicyStatus401,
 	UpdateKmsIssuerPolicyStatus403,
 	UpdateKmsIssuerPolicyStatus404,
+	UpdateKmsIssuerPolicyStatus409,
 	UpdateKmsIssuerPolicyStatus410,
+	UpdateKmsIssuerPolicyStatus500,
 	UpdateKmsIssuerQuery,
 	UpdateKmsIssuerResponse,
 	UpdateKmsIssuerStatus400,
@@ -4583,6 +4598,7 @@ import type {
 	UpdateKmsIssuerStatus404,
 	UpdateKmsIssuerStatus409,
 	UpdateKmsIssuerStatus410,
+	UpdateKmsIssuerStatus500,
 	UpdateMicrofrontendsBody,
 	UpdateMicrofrontendsGroupBody,
 	UpdateMicrofrontendsGroupPath,
@@ -8148,7 +8164,8 @@ export async function updateDeploymentCheckRun(
 }
 
 /**
- * @summary Creates a new Check
+ * @summary Deprecated:
+ * . Creates a new Check
  * @description Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
  * @deprecated
  * @link /v1/deployments/{deploymentId}/checks
@@ -8197,7 +8214,8 @@ export async function createCheck(
 }
 
 /**
- * @summary Retrieve a list of all checks
+ * @summary Deprecated:
+ * . Retrieve a list of all checks
  * @description List all of the checks created for a deployment.
  * @deprecated
  * @link /v1/deployments/{deploymentId}/checks
@@ -8243,7 +8261,8 @@ export async function getAllChecks(
 }
 
 /**
- * @summary Get a single check
+ * @summary Deprecated:
+ * . Get a single check
  * @description Return a detailed response for a single check.
  * @deprecated
  * @link /v1/deployments/{deploymentId}/checks/{checkId}
@@ -8293,7 +8312,8 @@ export async function getCheck(
 }
 
 /**
- * @summary Update a check
+ * @summary Deprecated:
+ * . Update a check
  * @description Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
  * @deprecated
  * @link /v1/deployments/{deploymentId}/checks/{checkId}
@@ -8347,7 +8367,8 @@ export async function updateCheck(
 }
 
 /**
- * @summary Rerequest a check
+ * @summary Deprecated:
+ * . Rerequest a check
  * @description Rerequest a selected check that has failed.
  * @deprecated
  * @link /v1/deployments/{deploymentId}/checks/{checkId}/rerequest
@@ -17188,6 +17209,7 @@ export async function signKmsMessage(
 			| SignKmsMessageStatus403
 			| SignKmsMessageStatus404
 			| SignKmsMessageStatus429
+			| SignKmsMessageStatus500
 		>,
 		SignKmsMessageBody,
 		Record<string, string>,
@@ -17233,6 +17255,7 @@ export async function signKmsToken(
 			| SignKmsTokenStatus403
 			| SignKmsTokenStatus404
 			| SignKmsTokenStatus429
+			| SignKmsTokenStatus500
 		>,
 		SignKmsTokenBody,
 		Record<string, string>,
@@ -17316,6 +17339,7 @@ export async function createKmsIssuer(
 			| CreateKmsIssuerStatus404
 			| CreateKmsIssuerStatus409
 			| CreateKmsIssuerStatus410
+			| CreateKmsIssuerStatus500
 		>,
 		CreateKmsIssuerBody,
 		Record<string, string>,
@@ -17365,6 +17389,7 @@ export async function createKmsSigningKey(
 			| CreateKmsSigningKeyStatus404
 			| CreateKmsSigningKeyStatus409
 			| CreateKmsSigningKeyStatus410
+			| CreateKmsSigningKeyStatus500
 		>,
 		CreateKmsSigningKeyBody,
 		Record<string, string>,
@@ -17418,6 +17443,7 @@ export async function activateKmsSigningKey(
 			| ActivateKmsSigningKeyStatus404
 			| ActivateKmsSigningKeyStatus409
 			| ActivateKmsSigningKeyStatus410
+			| ActivateKmsSigningKeyStatus500
 		>,
 		ActivateKmsSigningKeyBody,
 		Record<string, string>,
@@ -17469,6 +17495,7 @@ export async function revokeKmsSigningKey(
 			| RevokeKmsSigningKeyStatus404
 			| RevokeKmsSigningKeyStatus409
 			| RevokeKmsSigningKeyStatus410
+			| RevokeKmsSigningKeyStatus500
 		>,
 		null,
 		Record<string, string>,
@@ -17514,6 +17541,7 @@ export async function getKmsIssuer(
 			| GetKmsIssuerStatus403
 			| GetKmsIssuerStatus404
 			| GetKmsIssuerStatus410
+			| GetKmsIssuerStatus500
 		>,
 		null,
 		Record<string, string>,
@@ -17562,6 +17590,7 @@ export async function updateKmsIssuer(
 			| UpdateKmsIssuerStatus404
 			| UpdateKmsIssuerStatus409
 			| UpdateKmsIssuerStatus410
+			| UpdateKmsIssuerStatus500
 		>,
 		UpdateKmsIssuerBody,
 		Record<string, string>,
@@ -17607,7 +17636,9 @@ export async function deleteKmsIssuer(
 			| DeleteKmsIssuerStatus401
 			| DeleteKmsIssuerStatus403
 			| DeleteKmsIssuerStatus404
+			| DeleteKmsIssuerStatus409
 			| DeleteKmsIssuerStatus410
+			| DeleteKmsIssuerStatus500
 		>,
 		null,
 		Record<string, string>,
@@ -17626,7 +17657,7 @@ export async function deleteKmsIssuer(
 
 /**
  * @summary Create an issuer policy
- * @description Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+ * @description Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
  * @link /v1/kms/issuers/{issuerId}/policies
  */
 export async function createKmsIssuerPolicy(
@@ -17654,7 +17685,9 @@ export async function createKmsIssuerPolicy(
 			| CreateKmsIssuerPolicyStatus401
 			| CreateKmsIssuerPolicyStatus403
 			| CreateKmsIssuerPolicyStatus404
+			| CreateKmsIssuerPolicyStatus409
 			| CreateKmsIssuerPolicyStatus410
+			| CreateKmsIssuerPolicyStatus500
 		>,
 		CreateKmsIssuerPolicyBody,
 		Record<string, string>,
@@ -17674,7 +17707,7 @@ export async function createKmsIssuerPolicy(
 
 /**
  * @summary Update an issuer policy
- * @description Update an existing KMS issuer policy's environments or token claims.
+ * @description Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
  * @link /v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}
  */
 export async function updateKmsIssuerPolicy(
@@ -17710,7 +17743,9 @@ export async function updateKmsIssuerPolicy(
 			| UpdateKmsIssuerPolicyStatus401
 			| UpdateKmsIssuerPolicyStatus403
 			| UpdateKmsIssuerPolicyStatus404
+			| UpdateKmsIssuerPolicyStatus409
 			| UpdateKmsIssuerPolicyStatus410
+			| UpdateKmsIssuerPolicyStatus500
 		>,
 		UpdateKmsIssuerPolicyBody,
 		Record<string, string>,
@@ -17764,7 +17799,9 @@ export async function deleteKmsIssuerPolicy(
 			| DeleteKmsIssuerPolicyStatus401
 			| DeleteKmsIssuerPolicyStatus403
 			| DeleteKmsIssuerPolicyStatus404
+			| DeleteKmsIssuerPolicyStatus409
 			| DeleteKmsIssuerPolicyStatus410
+			| DeleteKmsIssuerPolicyStatus500
 		>,
 		null,
 		Record<string, string>,
@@ -23757,7 +23794,7 @@ export async function updateAttackChallengeMode(
 
 /**
  * @summary Returns activated WAF config
- * @description Lists WAF configs for a project
+ * @description Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
  * @link /v1/security/firewall/config
  */
 export async function getSecurityFirewallConfig(
@@ -23971,7 +24008,7 @@ export async function deleteSecurityFirewallConfigByConfigVersion(
 
 /**
  * @summary Read Team Firewall Configuration
- * @description List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+ * @description Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
  * @link /v1/security/firewall/team-config
  */
 export async function listTeamFirewallConfigs(

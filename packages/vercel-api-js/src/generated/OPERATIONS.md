@@ -112,11 +112,11 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. C
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.checks.createCheck` | `POST /v1/deployments/{deploymentId}/checks` | Creates a new Check |
-| `client.api.checks.getAllChecks` | `GET /v1/deployments/{deploymentId}/checks` | Retrieve a list of all checks |
-| `client.api.checks.getCheck` | `GET /v1/deployments/{deploymentId}/checks/{checkId}` | Get a single check |
-| `client.api.checks.updateCheck` | `PATCH /v1/deployments/{deploymentId}/checks/{checkId}` | Update a check |
-| `client.api.checks.rerequestCheck` | `POST /v1/deployments/{deploymentId}/checks/{checkId}/rerequest` | Rerequest a check |
+| `client.api.checks.createCheck` | `POST /v1/deployments/{deploymentId}/checks` | Deprecated: . Creates a new Check |
+| `client.api.checks.getAllChecks` | `GET /v1/deployments/{deploymentId}/checks` | Deprecated: . Retrieve a list of all checks |
+| `client.api.checks.getCheck` | `GET /v1/deployments/{deploymentId}/checks/{checkId}` | Deprecated: . Get a single check |
+| `client.api.checks.updateCheck` | `PATCH /v1/deployments/{deploymentId}/checks/{checkId}` | Deprecated: . Update a check |
+| `client.api.checks.rerequestCheck` | `POST /v1/deployments/{deploymentId}/checks/{checkId}/rerequest` | Deprecated: . Rerequest a check |
 
 ## networking
 
