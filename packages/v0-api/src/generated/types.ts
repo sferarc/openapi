@@ -6837,6 +6837,7 @@ export type ReportsGetUsageStatus200 = {
 		type?: ReportsGetUsageStatus200DataTypeEnumKey | undefined;
 		promptCost?: string | undefined;
 		completionCost?: string | undefined;
+		vercelTokenRateCost?: string | undefined;
 		/**
 		 * @description Whether the cost components are estimated or unavailable. Unavailable components are omitted; totalCost remains authoritative.
 		 */

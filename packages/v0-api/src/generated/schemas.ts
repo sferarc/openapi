@@ -5775,6 +5775,7 @@ export const reportsGetUsageStatus200Schema = z.strictObject({
 				.optional(),
 			promptCost: z.string().optional(),
 			completionCost: z.string().optional(),
+			vercelTokenRateCost: z.string().optional(),
 			/**
 			 * Whether the cost components are estimated or unavailable. Unavailable components are omitted; totalCost remains authoritative.
 			 */
