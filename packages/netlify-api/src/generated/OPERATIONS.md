@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Netlify's API documentation 3.1.1 OpenAPI spec; do not edit. 188 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Netlify's API documentation 3.2.0 OpenAPI spec; do not edit. 190 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## site
 
@@ -67,6 +67,8 @@ Generated from the Netlify's API documentation 3.1.1 OpenAPI spec; do not edit. 
 | --- | --- | --- |
 | `client.api.file.listSiteFiles` | `GET /sites/{site_id}/files` | List a site's files |
 | `client.api.file.getSiteFileByPathName` | `GET /sites/{site_id}/files/{file_path}` | Get a site file by path |
+| `client.api.file.listDeployFiles` | `GET /deploys/{deploy_id}/files` | List a deploy's files |
+| `client.api.file.getDeployFileByPathName` | `GET /deploys/{deploy_id}/files/{path}` | Get a deploy file by path |
 | `client.api.file.uploadDeployFile` | `PUT /deploys/{deploy_id}/files/{path}` | Upload a deploy file |
 
 ## asset

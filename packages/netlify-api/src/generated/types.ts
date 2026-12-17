@@ -6163,6 +6163,10 @@ export type GetSiteFileByPathNamePath = {
 	file_path: string;
 };
 
+export type GetSiteFileByPathNameQuery = {
+	raw?: boolean | undefined;
+};
+
 export type GetSiteFileByPathNameStatus200 = {
 	id?: string | undefined;
 	path?: string | undefined;
@@ -6185,7 +6189,7 @@ export type GetSiteFileByPathNameStatusDefault = {
 export type GetSiteFileByPathNameOptions = {
 	body?: never | undefined;
 	path: GetSiteFileByPathNamePath;
-	query?: never | undefined;
+	query?: GetSiteFileByPathNameQuery | undefined;
 	headers?: never | undefined;
 };
 
@@ -9208,6 +9212,91 @@ export type UnlockDeployResponses = {
  * @description Union of all possible responses
  */
 export type UnlockDeployResponse = UnlockDeployStatus200;
+
+export type ListDeployFilesPath = {
+	deploy_id: string;
+};
+
+export type ListDeployFilesStatus200 = {
+	id?: string | undefined;
+	path?: string | undefined;
+	sha?: string | undefined;
+	mime_type?: string | undefined;
+	/**
+	 * Format: `int64`
+	 */
+	size?: number | undefined;
+}[];
+
+export type ListDeployFilesStatusDefault = {
+	/**
+	 * Format: `int64`
+	 */
+	code?: number | undefined;
+	message: string;
+};
+
+export type ListDeployFilesOptions = {
+	body?: never | undefined;
+	path: ListDeployFilesPath;
+	query?: never | undefined;
+	headers?: never | undefined;
+};
+
+export type ListDeployFilesResponses = {
+	"200": ListDeployFilesStatus200;
+	default: ListDeployFilesStatusDefault;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListDeployFilesResponse = ListDeployFilesStatus200;
+
+export type GetDeployFileByPathNamePath = {
+	deploy_id: string;
+	path: string;
+};
+
+export type GetDeployFileByPathNameQuery = {
+	raw?: boolean | undefined;
+};
+
+export type GetDeployFileByPathNameStatus200 = {
+	id?: string | undefined;
+	path?: string | undefined;
+	sha?: string | undefined;
+	mime_type?: string | undefined;
+	/**
+	 * Format: `int64`
+	 */
+	size?: number | undefined;
+};
+
+export type GetDeployFileByPathNameStatusDefault = {
+	/**
+	 * Format: `int64`
+	 */
+	code?: number | undefined;
+	message: string;
+};
+
+export type GetDeployFileByPathNameOptions = {
+	body?: never | undefined;
+	path: GetDeployFileByPathNamePath;
+	query?: GetDeployFileByPathNameQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetDeployFileByPathNameResponses = {
+	"200": GetDeployFileByPathNameStatus200;
+	default: GetDeployFileByPathNameStatusDefault;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetDeployFileByPathNameResponse = GetDeployFileByPathNameStatus200;
 
 export type UploadDeployFilePath = {
 	deploy_id: string;
