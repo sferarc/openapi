@@ -6941,6 +6941,12 @@ export const userEventSchema = z.object({
 									 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 									 */
 									groupIds: z.array(z.string()).min(1),
+									/**
+									 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+									 */
+									inheritStandardProtectionAsAll: z
+										.union([z.literal(false), z.literal(true)])
+										.optional(),
 									isDefaultApp: z.literal(false).optional(),
 									/**
 									 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -7021,6 +7027,12 @@ export const userEventSchema = z.object({
 								 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 								 */
 								groupIds: z.array(z.string()).min(1),
+								/**
+								 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+								 */
+								inheritStandardProtectionAsAll: z
+									.union([z.literal(false), z.literal(true)])
+									.optional(),
 								isDefaultApp: z.literal(false).optional(),
 								/**
 								 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -18543,6 +18555,14 @@ export const teamSchema = z.looseObject({
 				"medium_under_5_percent",
 				"metered_opt_in",
 			]),
+			/**
+			 * When a temporary 100% storage discount was applied ahead of metering.
+			 */
+			discountAppliedAt: z.number().optional(),
+			/**
+			 * How many days that discount was granted for.
+			 */
+			discountDays: z.number().optional(),
 			/**
 			 * When team-wide metering was recorded for this rollout.
 			 */
@@ -34758,9 +34778,13 @@ export const getDeploymentStatus200Schema = z.union([
 									publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 									rust: z.string().optional(),
 									/**
-									 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+									 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 									 */
-									schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+									schedulesEntrypoint: z
+										.object({
+											files: z.array(z.string()),
+										})
+										.optional(),
 									/**
 									 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 									 */
@@ -35176,9 +35200,13 @@ export const getDeploymentStatus200Schema = z.union([
 									publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 									rust: z.string().optional(),
 									/**
-									 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+									 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 									 */
-									schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+									schedulesEntrypoint: z
+										.object({
+											files: z.array(z.string()),
+										})
+										.optional(),
 									/**
 									 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 									 */
@@ -38680,9 +38708,13 @@ export const createDeploymentStatus200Schema = z.union([
 									publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 									rust: z.string().optional(),
 									/**
-									 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+									 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 									 */
-									schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+									schedulesEntrypoint: z
+										.object({
+											files: z.array(z.string()),
+										})
+										.optional(),
 									/**
 									 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 									 */
@@ -39098,9 +39130,13 @@ export const createDeploymentStatus200Schema = z.union([
 									publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 									rust: z.string().optional(),
 									/**
-									 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+									 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 									 */
-									schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+									schedulesEntrypoint: z
+										.object({
+											files: z.array(z.string()),
+										})
+										.optional(),
 									/**
 									 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 									 */
@@ -42383,9 +42419,13 @@ export const cancelDeploymentStatus200Schema = z.object({
 								publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 								rust: z.string().optional(),
 								/**
-								 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+								 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 								 */
-								schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+								schedulesEntrypoint: z
+									.object({
+										files: z.array(z.string()),
+									})
+									.optional(),
 								/**
 								 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 								 */
@@ -42799,9 +42839,13 @@ export const cancelDeploymentStatus200Schema = z.object({
 								publishContainerImages: z.union([z.literal(false), z.literal(true)]).optional(),
 								rust: z.string().optional(),
 								/**
-								 * Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+								 * Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 								 */
-								schedulesEntrypoint: z.union([z.literal(false), z.literal(true)]).optional(),
+								schedulesEntrypoint: z
+									.object({
+										files: z.array(z.string()),
+									})
+									.optional(),
 								/**
 								 * Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 								 */
@@ -47125,6 +47169,14 @@ export const deleteDomainQuerySchema = z.object({
 export const getConfigurableLogDrainPathIdSchema = z.string();
 
 /**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const getConfigurableLogDrainQueryIncludeSecretsSchema = z
+	.boolean()
+	.optional()
+	.default(false);
+
+/**
  * The Team identifier to perform the request on behalf of.
  * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
  */
@@ -47257,6 +47309,7 @@ export const getConfigurableLogDrainPathSchema = z.object({
 });
 
 export const getConfigurableLogDrainQuerySchema = z.object({
+	includeSecrets: getConfigurableLogDrainQueryIncludeSecretsSchema,
 	teamId: getConfigurableLogDrainQueryTeamIdSchema,
 	slug: getConfigurableLogDrainQuerySlugSchema,
 });
@@ -47316,12 +47369,10 @@ export const getAllLogDrainsQueryProjectIdSchema = z
 
 export const getAllLogDrainsQueryProjectIdOrNameSchema = z.string().optional();
 
-export const getAllLogDrainsQueryIncludeMetadataSchema = z.boolean().optional().default(false);
-
 /**
- * Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics.
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
  */
-export const getAllLogDrainsQueryIncludeDeliveryStatsSchema = z.boolean().optional().default(false);
+export const getAllLogDrainsQueryIncludeSecretsSchema = z.boolean().optional().default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -47335,665 +47386,103 @@ export const getAllLogDrainsQueryTeamIdSchema = z.string().optional();
  */
 export const getAllLogDrainsQuerySlugSchema = z.string().optional();
 
-export const getAllLogDrainsStatus200Schema = z.union([
-	z.array(
-		z.object({
-			clientId: z.string().optional(),
-			configurationId: z.string().optional(),
-			createdFrom: z.string(),
-			integrationConfigurationUri: z.string().optional(),
-			integrationIcon: z.string().optional(),
-			integrationWebsite: z.string().optional(),
-			projectsMetadata: z
-				.array(
-					z.object({
-						framework: z
-							.enum([
-								"actix-web",
-								"angular",
-								"ash",
-								"astro",
-								"axum",
-								"blitzjs",
-								"brunch",
-								"bun",
-								"container",
-								"create-react-app",
-								"django",
-								"docusaurus",
-								"docusaurus-2",
-								"dojo",
-								"eleventy",
-								"elysia",
-								"ember",
-								"eve",
-								"express",
-								"factory-eve",
-								"fastapi",
-								"fasthtml",
-								"fastify",
-								"flask",
-								"gatsby",
-								"go",
-								"gridsome",
-								"h3",
-								"hexo",
-								"hono",
-								"hugo",
-								"hydrogen",
-								"ionic-angular",
-								"ionic-react",
-								"jekyll",
-								"koa",
-								"mastra",
-								"middleman",
-								"nestjs",
-								"nextjs",
-								"nitro",
-								"node",
-								"nuxtjs",
-								"parcel",
-								"polymer",
-								"preact",
-								"python",
-								"react-router",
-								"redwoodjs",
-								"remix",
-								"ruby",
-								"rust",
-								"saber",
-								"sanity",
-								"sanity-v2",
-								"sapper",
-								"scully",
-								"services",
-								"solidstart",
-								"solidstart-1",
-								"stencil",
-								"storybook",
-								"svelte",
-								"sveltekit",
-								"sveltekit-1",
-								"tanstack-start",
-								"tanstack-start-lovable",
-								"umijs",
-								"vite",
-								"vitepress",
-								"vue",
-								"vuepress",
-								"xmcp",
-								"zola",
-							])
-							.nullish(),
-						id: z.string(),
-						latestDeployment: z.string().optional(),
-						name: z.string(),
-					}),
-				)
-				.nullish(),
-		}),
-	),
-	z.strictObject({
-		drains: z.union([
-			z.array(
+export const getAllLogDrainsStatus200Schema = z.array(
+	z.object({
+		clientId: z.string().optional(),
+		configurationId: z.string().optional(),
+		createdFrom: z.string().optional(),
+		integrationConfigurationUri: z.string().optional(),
+		integrationIcon: z.string().optional(),
+		integrationWebsite: z.string().optional(),
+		projectsMetadata: z
+			.array(
 				z.object({
-					createdAt: z.number(),
-					delivery: z.discriminatedUnion("type", [
-						z.object({
-							auth: z
-								.discriminatedUnion("mode", [
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										mode: z.enum(["jwt_bearer"]),
-										type: z.enum(["oidc"]),
-									}),
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										/**
-										 * RFC 9396 authorization details, as a JSON object or array string.
-										 */
-										authorizationDetails: z.string().optional(),
-										clientId: z.string().optional(),
-										mode: z.enum(["token_exchange"]),
-										resource: z.string().optional(),
-										scope: z.string().optional(),
-										tokenUrl: z.string(),
-										type: z.enum(["oidc"]),
-									}),
-								])
-								.optional(),
-							compression: z.enum(["gzip", "none"]).optional(),
-							encoding: z.enum(["json", "ndjson"]),
-							endpoint: z.string(),
-							headers: z.record(z.string(), z.string()),
-							secret: z
-								.union([
-									z.string(),
-									z.strictObject({
-										kind: z.enum(["INTEGRATION_SECRET"]),
-									}),
-								])
-								.optional(),
-							/**
-							 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
-							 */
-							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
-							type: z.enum(["http"]),
-						}),
-						z.object({
-							auth: z
-								.discriminatedUnion("mode", [
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										mode: z.enum(["jwt_bearer"]),
-										type: z.enum(["oidc"]),
-									}),
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										/**
-										 * RFC 9396 authorization details, as a JSON object or array string.
-										 */
-										authorizationDetails: z.string().optional(),
-										clientId: z.string().optional(),
-										mode: z.enum(["token_exchange"]),
-										resource: z.string().optional(),
-										scope: z.string().optional(),
-										tokenUrl: z.string(),
-										type: z.enum(["oidc"]),
-									}),
-								])
-								.optional(),
-							encoding: z.enum(["json", "proto"]),
-							endpoint: z.object({
-								traces: z.string(),
-							}),
-							headers: z.record(z.string(), z.string()),
-							secret: z
-								.union([
-									z.string(),
-									z.strictObject({
-										kind: z.enum(["INTEGRATION_SECRET"]),
-									}),
-								])
-								.optional(),
-							/**
-							 * See {@link DrainDeliveryHttp.staticIp}.
-							 */
-							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
-							type: z.enum(["otlphttp"]),
-						}),
-						z.object({
-							endpoint: z.string(),
-							table: z.string(),
-							type: z.enum(["clickhouse"]),
-						}),
-						z.object({
-							compression: z.enum(["gzip", "none"]),
-							encoding: z.enum(["json", "ndjson"]),
-							endpoint: z.string(),
-							fileStructure: z.enum(["hive"]),
-							kmsKeyId: z.string().optional(),
-							objectAcl: z
-								.enum([
-									"authenticated-read",
-									"aws-exec-read",
-									"bucket-owner-full-control",
-									"bucket-owner-read",
-									"private",
-									"public-read",
-									"public-read-write",
-								])
-								.optional(),
-							region: z.string(),
-							roleArn: z.string(),
-							serverSideEncryption: z.enum(["AES256", "aws:kms", "aws:kms:dsse"]).optional(),
-							type: z.enum(["s3"]),
-						}),
-						z.object({
-							target: z.enum(["vercel-otel-traces-db"]),
-							type: z.enum(["internal"]),
-						}),
-					]),
-					disabledAt: z.number().optional(),
-					disabledBy: z.string().optional(),
-					disabledReason: z
+					framework: z
 						.enum([
-							"account-plan-downgrade",
-							"auto-paused-delivery-errors",
-							"disabled-by-admin",
-							"disabled-by-owner",
-							"feature-not-available",
-							"limits-exceeded",
+							"actix-web",
+							"angular",
+							"ash",
+							"astro",
+							"axum",
+							"blitzjs",
+							"brunch",
+							"bun",
+							"container",
+							"create-react-app",
+							"django",
+							"docusaurus",
+							"docusaurus-2",
+							"dojo",
+							"eleventy",
+							"elysia",
+							"ember",
+							"eve",
+							"express",
+							"factory-eve",
+							"fastapi",
+							"fasthtml",
+							"fastify",
+							"flask",
+							"gatsby",
+							"go",
+							"gridsome",
+							"h3",
+							"hexo",
+							"hono",
+							"hugo",
+							"hydrogen",
+							"ionic-angular",
+							"ionic-react",
+							"jekyll",
+							"koa",
+							"mastra",
+							"middleman",
+							"nestjs",
+							"nextjs",
+							"nitro",
+							"node",
+							"nuxtjs",
+							"parcel",
+							"polymer",
+							"preact",
+							"python",
+							"react-router",
+							"redwoodjs",
+							"remix",
+							"ruby",
+							"rust",
+							"saber",
+							"sanity",
+							"sanity-v2",
+							"sapper",
+							"scully",
+							"services",
+							"solidstart",
+							"solidstart-1",
+							"stencil",
+							"storybook",
+							"svelte",
+							"sveltekit",
+							"sveltekit-1",
+							"tanstack-start",
+							"tanstack-start-lovable",
+							"umijs",
+							"vite",
+							"vitepress",
+							"vue",
+							"vuepress",
+							"xmcp",
+							"zola",
 						])
-						.optional(),
-					firstErrorTimestamp: z.number().optional(),
+						.nullish(),
 					id: z.string(),
+					latestDeployment: z.string().optional(),
 					name: z.string(),
-					ownerId: z.string(),
-					projectIds: z.array(z.string()).optional(),
-					sampling: z
-						.array(
-							z.object({
-								env: z.enum(["preview", "production"]).optional(),
-								rate: z.number(),
-								requestPath: z.string().optional(),
-								type: z.enum(["head_sampling"]),
-							}),
-						)
-						.optional(),
-					schemas: z.object({
-						ai_gateway: z.object({}).optional(),
-						analytics: z.object({}).optional(),
-						audit_log: z.object({}).optional(),
-						cdn_request: z.object({}).optional(),
-						connect: z.object({}).optional(),
-						log: z.object({}).optional(),
-						speed_insights: z.object({}).optional(),
-						trace: z.object({}).optional(),
-					}),
-					source: z.discriminatedUnion("kind", [
-						z.object({
-							/**
-							 * Informational marker for a system-owned default drain.
-							 */
-							defaultFor: z.enum(["eve-tracing", "nextjs-tracing"]).optional(),
-							kind: z.enum(["self-served"]),
-						}),
-						z.object({
-							externalResourceId: z.string().optional(),
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							kind: z.enum(["integration"]),
-							resourceId: z.string().optional(),
-						}),
-					]),
-					status: z.enum(["disabled", "enabled", "errored"]).optional(),
-					teamId: z.string().nullish(),
-					updatedAt: z.number(),
-					/**
-					 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
-					 */
-					deliveryStats: z
-						.object({
-							/**
-							 * Finished deliveries in the window: delivered plus finally failed.
-							 */
-							attempts: z.number(),
-							/**
-							 * Deliveries that finally failed in the window.
-							 */
-							failures: z.number(),
-							state: z.enum(["failing", "healthy", "unknown"]),
-							/**
-							 * Deliveries that finally failed in the window, after any automatic retries.
-							 */
-							totalFailedDeliveries: z.number(),
-							/**
-							 * Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
-							 */
-							totalRetriedDeliveries: z.number(),
-							/**
-							 * Deliveries delivered in the window, on the first try or after automatic retries.
-							 */
-							totalSuccessfulDeliveries: z.number(),
-							window: z.enum(["24h"]),
-						})
-						.optional(),
-					/**
-					 * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
-					 */
-					enableAutoPause: z.union([z.literal(false), z.literal(true)]).optional(),
-					filterV2: z
-						.object({
-							filter: z.discriminatedUnion("type", [
-								z.object({
-									deployment: z
-										.object({
-											environments: z.array(z.enum(["preview", "production"])).optional(),
-										})
-										.optional(),
-									log: z
-										.object({
-											legacy_excludeCachedStaticAssetLogs: z
-												.union([z.literal(false), z.literal(true)])
-												.optional(),
-											sources: z
-												.array(
-													z.enum([
-														"build",
-														"edge",
-														"external",
-														"firewall",
-														"lambda",
-														"redirect",
-														"static",
-													]),
-												)
-												.optional(),
-										})
-										.optional(),
-									project: z
-										.object({
-											ids: z.array(z.string()).optional(),
-										})
-										.optional(),
-									type: z.enum(["basic"]),
-								}),
-								z.object({
-									text: z.string(),
-									type: z.enum(["odata"]),
-								}),
-								z.object({
-									text: z.string(),
-									type: z.enum(["kql"]),
-								}),
-							]),
-							version: z.enum(["v2"]),
-						})
-						.optional(),
 				}),
-			),
-			z.array(
-				z.object({
-					createdAt: z.number(),
-					delivery: z.discriminatedUnion("type", [
-						z.object({
-							auth: z
-								.discriminatedUnion("mode", [
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										mode: z.enum(["jwt_bearer"]),
-										type: z.enum(["oidc"]),
-									}),
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										/**
-										 * RFC 9396 authorization details, as a JSON object or array string.
-										 */
-										authorizationDetails: z.string().optional(),
-										clientId: z.string().optional(),
-										mode: z.enum(["token_exchange"]),
-										resource: z.string().optional(),
-										scope: z.string().optional(),
-										tokenUrl: z.string(),
-										type: z.enum(["oidc"]),
-									}),
-								])
-								.optional(),
-							compression: z.enum(["gzip", "none"]).optional(),
-							encoding: z.enum(["json", "ndjson"]),
-							endpoint: z.string(),
-							headers: z.record(z.string(), z.string()),
-							secret: z
-								.union([
-									z.string(),
-									z.strictObject({
-										kind: z.enum(["INTEGRATION_SECRET"]),
-									}),
-								])
-								.optional(),
-							/**
-							 * Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
-							 */
-							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
-							type: z.enum(["http"]),
-						}),
-						z.object({
-							auth: z
-								.discriminatedUnion("mode", [
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										mode: z.enum(["jwt_bearer"]),
-										type: z.enum(["oidc"]),
-									}),
-									z.object({
-										/**
-										 * Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-										 */
-										audience: z.string().optional(),
-										/**
-										 * RFC 9396 authorization details, as a JSON object or array string.
-										 */
-										authorizationDetails: z.string().optional(),
-										clientId: z.string().optional(),
-										mode: z.enum(["token_exchange"]),
-										resource: z.string().optional(),
-										scope: z.string().optional(),
-										tokenUrl: z.string(),
-										type: z.enum(["oidc"]),
-									}),
-								])
-								.optional(),
-							encoding: z.enum(["json", "proto"]),
-							endpoint: z.object({
-								traces: z.string(),
-							}),
-							headers: z.record(z.string(), z.string()),
-							secret: z
-								.union([
-									z.string(),
-									z.strictObject({
-										kind: z.enum(["INTEGRATION_SECRET"]),
-									}),
-								])
-								.optional(),
-							/**
-							 * See {@link DrainDeliveryHttp.staticIp}.
-							 */
-							staticIp: z.union([z.literal(false), z.literal(true)]).optional(),
-							type: z.enum(["otlphttp"]),
-						}),
-						z.object({
-							endpoint: z.string(),
-							table: z.string(),
-							type: z.enum(["clickhouse"]),
-						}),
-						z.object({
-							compression: z.enum(["gzip", "none"]),
-							encoding: z.enum(["json", "ndjson"]),
-							endpoint: z.string(),
-							fileStructure: z.enum(["hive"]),
-							kmsKeyId: z.string().optional(),
-							objectAcl: z
-								.enum([
-									"authenticated-read",
-									"aws-exec-read",
-									"bucket-owner-full-control",
-									"bucket-owner-read",
-									"private",
-									"public-read",
-									"public-read-write",
-								])
-								.optional(),
-							region: z.string(),
-							roleArn: z.string(),
-							serverSideEncryption: z.enum(["AES256", "aws:kms", "aws:kms:dsse"]).optional(),
-							type: z.enum(["s3"]),
-						}),
-						z.object({
-							target: z.enum(["vercel-otel-traces-db"]),
-							type: z.enum(["internal"]),
-						}),
-					]),
-					disabledAt: z.number().optional(),
-					disabledBy: z.string().optional(),
-					disabledReason: z
-						.enum([
-							"account-plan-downgrade",
-							"auto-paused-delivery-errors",
-							"disabled-by-admin",
-							"disabled-by-owner",
-							"feature-not-available",
-							"limits-exceeded",
-						])
-						.optional(),
-					firstErrorTimestamp: z.number().optional(),
-					id: z.string(),
-					name: z.string(),
-					ownerId: z.string(),
-					projectIds: z.array(z.string()).optional(),
-					sampling: z
-						.array(
-							z.object({
-								env: z.enum(["preview", "production"]).optional(),
-								rate: z.number(),
-								requestPath: z.string().optional(),
-								type: z.enum(["head_sampling"]),
-							}),
-						)
-						.optional(),
-					schemas: z.object({
-						ai_gateway: z.object({}).optional(),
-						analytics: z.object({}).optional(),
-						audit_log: z.object({}).optional(),
-						cdn_request: z.object({}).optional(),
-						connect: z.object({}).optional(),
-						log: z.object({}).optional(),
-						speed_insights: z.object({}).optional(),
-						trace: z.object({}).optional(),
-					}),
-					source: z.discriminatedUnion("kind", [
-						z.object({
-							/**
-							 * Informational marker for a system-owned default drain.
-							 */
-							defaultFor: z.enum(["eve-tracing", "nextjs-tracing"]).optional(),
-							kind: z.enum(["self-served"]),
-						}),
-						z.object({
-							externalResourceId: z.string().optional(),
-							integrationConfigurationId: z.string(),
-							integrationId: z.string(),
-							kind: z.enum(["integration"]),
-							resourceId: z.string().optional(),
-						}),
-					]),
-					status: z.enum(["disabled", "enabled", "errored"]).optional(),
-					teamId: z.string().nullish(),
-					updatedAt: z.number(),
-					/**
-					 * Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
-					 */
-					deliveryStats: z
-						.object({
-							/**
-							 * Finished deliveries in the window: delivered plus finally failed.
-							 */
-							attempts: z.number(),
-							/**
-							 * Deliveries that finally failed in the window.
-							 */
-							failures: z.number(),
-							state: z.enum(["failing", "healthy", "unknown"]),
-							/**
-							 * Deliveries that finally failed in the window, after any automatic retries.
-							 */
-							totalFailedDeliveries: z.number(),
-							/**
-							 * Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
-							 */
-							totalRetriedDeliveries: z.number(),
-							/**
-							 * Deliveries delivered in the window, on the first try or after automatic retries.
-							 */
-							totalSuccessfulDeliveries: z.number(),
-							window: z.enum(["24h"]),
-						})
-						.optional(),
-					/**
-					 * Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
-					 */
-					enableAutoPause: z.union([z.literal(false), z.literal(true)]).optional(),
-					filterV2: z
-						.object({
-							filter: z.discriminatedUnion("type", [
-								z.object({
-									deployment: z
-										.object({
-											environments: z.array(z.enum(["preview", "production"])).optional(),
-										})
-										.optional(),
-									log: z
-										.object({
-											legacy_excludeCachedStaticAssetLogs: z
-												.union([z.literal(false), z.literal(true)])
-												.optional(),
-											sources: z
-												.array(
-													z.enum([
-														"build",
-														"edge",
-														"external",
-														"firewall",
-														"lambda",
-														"redirect",
-														"static",
-													]),
-												)
-												.optional(),
-										})
-										.optional(),
-									project: z
-										.object({
-											ids: z.array(z.string()).optional(),
-										})
-										.optional(),
-									type: z.enum(["basic"]),
-								}),
-								z.object({
-									text: z.string(),
-									type: z.enum(["odata"]),
-								}),
-								z.object({
-									text: z.string(),
-									type: z.enum(["kql"]),
-								}),
-							]),
-							version: z.enum(["v2"]),
-						})
-						.optional(),
-					integrationConfigurationUri: z.string().optional(),
-					integrationIcon: z.string().optional(),
-					integrationWebsite: z.string().optional(),
-					projectAccess: z
-						.discriminatedUnion("access", [
-							z.object({
-								access: z.enum(["all"]),
-								managedBy: z.enum(["drain", "integration"]),
-							}),
-							z.object({
-								access: z.enum(["some"]),
-								projectIds: z.array(z.string()),
-								managedBy: z.enum(["drain", "integration"]),
-							}),
-						])
-						.optional(),
-				}),
-			),
-		]),
+			)
+			.nullish(),
 	}),
-]);
+);
 
 export const getAllLogDrainsStatus400Schema = z.unknown();
 
@@ -48018,11 +47507,18 @@ export const getAllLogDrainsErrorSchema = z.union([
 export const getAllLogDrainsQuerySchema = z.object({
 	projectId: getAllLogDrainsQueryProjectIdSchema,
 	projectIdOrName: getAllLogDrainsQueryProjectIdOrNameSchema,
-	includeMetadata: getAllLogDrainsQueryIncludeMetadataSchema,
-	includeDeliveryStats: getAllLogDrainsQueryIncludeDeliveryStatsSchema,
+	includeSecrets: getAllLogDrainsQueryIncludeSecretsSchema,
 	teamId: getAllLogDrainsQueryTeamIdSchema,
 	slug: getAllLogDrainsQuerySlugSchema,
 });
+
+/**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const createConfigurableLogDrainQueryIncludeSecretsSchema = z
+	.boolean()
+	.optional()
+	.default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -48105,9 +47601,15 @@ export const createConfigurableLogDrainBodySchema = z.strictObject({
 });
 
 export const createConfigurableLogDrainQuerySchema = z.object({
+	includeSecrets: createConfigurableLogDrainQueryIncludeSecretsSchema,
 	teamId: createConfigurableLogDrainQueryTeamIdSchema,
 	slug: createConfigurableLogDrainQuerySlugSchema,
 });
+
+/**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const createDrainQueryIncludeSecretsSchema = z.boolean().optional().default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -48882,6 +48384,7 @@ export const createDrainBodySchema = z
 	.optional();
 
 export const createDrainQuerySchema = z.object({
+	includeSecrets: createDrainQueryIncludeSecretsSchema,
 	teamId: createDrainQueryTeamIdSchema,
 	slug: createDrainQuerySlugSchema,
 });
@@ -48894,6 +48397,11 @@ export const getDrainsQueryIncludeMetadataSchema = z.boolean().optional().defaul
  * Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics.
  */
 export const getDrainsQueryIncludeDeliveryStatsSchema = z.boolean().optional().default(false);
+
+/**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const getDrainsQueryIncludeSecretsSchema = z.boolean().optional().default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -49495,6 +49003,7 @@ export const getDrainsQuerySchema = z.object({
 	projectId: getDrainsQueryProjectIdSchema,
 	includeMetadata: getDrainsQueryIncludeMetadataSchema,
 	includeDeliveryStats: getDrainsQueryIncludeDeliveryStatsSchema,
+	includeSecrets: getDrainsQueryIncludeSecretsSchema,
 	teamId: getDrainsQueryTeamIdSchema,
 	slug: getDrainsQuerySlugSchema,
 });
@@ -49552,6 +49061,11 @@ export const getDrainQueryIncludeMetadataSchema = z.boolean().optional().default
  * Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics.
  */
 export const getDrainQueryIncludeDeliveryStatsSchema = z.boolean().optional().default(false);
+
+/**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const getDrainQueryIncludeSecretsSchema = z.boolean().optional().default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -49856,11 +49370,17 @@ export const getDrainPathSchema = z.object({
 export const getDrainQuerySchema = z.object({
 	includeMetadata: getDrainQueryIncludeMetadataSchema,
 	includeDeliveryStats: getDrainQueryIncludeDeliveryStatsSchema,
+	includeSecrets: getDrainQueryIncludeSecretsSchema,
 	teamId: getDrainQueryTeamIdSchema,
 	slug: getDrainQuerySlugSchema,
 });
 
 export const updateDrainPathIdSchema = z.string();
+
+/**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const updateDrainQueryIncludeSecretsSchema = z.boolean().optional().default(false);
 
 /**
  * The Team identifier to perform the request on behalf of.
@@ -50645,6 +50165,7 @@ export const updateDrainPathSchema = z.object({
 });
 
 export const updateDrainQuerySchema = z.object({
+	includeSecrets: updateDrainQueryIncludeSecretsSchema,
 	teamId: updateDrainQueryTeamIdSchema,
 	slug: updateDrainQuerySlugSchema,
 });
@@ -66208,6 +65729,12 @@ export const getMicrofrontendsGroupsStatus200Schema = z.object({
 							 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 							 */
 							groupIds: z.array(z.string()).min(1),
+							/**
+							 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+							 */
+							inheritStandardProtectionAsAll: z
+								.union([z.literal(false), z.literal(true)])
+								.optional(),
 							isDefaultApp: z.literal(false).optional(),
 							/**
 							 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -67501,6 +67028,10 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 						 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: z.array(z.string()).min(1),
+						/**
+						 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 						isDefaultApp: z.literal(false).optional(),
 						/**
 						 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -78522,6 +78053,12 @@ export const getProjectsStatus200Schema = z.union([
 								 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 								 */
 								groupIds: z.array(z.string()).min(1),
+								/**
+								 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+								 */
+								inheritStandardProtectionAsAll: z
+									.union([z.literal(false), z.literal(true)])
+									.optional(),
 								isDefaultApp: z.literal(false).optional(),
 								/**
 								 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -82211,6 +81748,10 @@ export const createProjectStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -86309,6 +85850,10 @@ export const getProjectStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -89879,6 +89424,10 @@ export const updateProjectStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -94361,6 +93910,10 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -97937,6 +97490,10 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -108095,6 +107652,10 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 				 * The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 				 */
 				groupIds: z.array(z.string()).min(1),
+				/**
+				 * Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+				 */
+				inheritStandardProtectionAsAll: z.union([z.literal(false), z.literal(true)]).optional(),
 				isDefaultApp: z.literal(false).optional(),
 				/**
 				 * Whether observability data should be routed to this microfrontend project or a root project.
@@ -110327,6 +109888,10 @@ export const updateMicrofrontendsBodySchema = z
 		 * Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications.
 		 */
 		doNotInheritDefaultAppManagedRules: z.boolean().optional(),
+		/**
+		 * Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications.
+		 */
+		inheritStandardProtectionAsAll: z.boolean().optional(),
 	})
 	.optional();
 
@@ -134571,6 +134136,8 @@ export const inviteUserToTeamStatus403Schema = z.unknown();
 
 export const inviteUserToTeamStatus404Schema = z.unknown();
 
+export const inviteUserToTeamStatus409Schema = z.unknown();
+
 export const inviteUserToTeamStatus410Schema = z.unknown();
 
 export const inviteUserToTeamStatus503Schema = z.unknown();
@@ -134582,6 +134149,7 @@ export const inviteUserToTeamErrorSchema = z.union([
 	inviteUserToTeamStatus401Schema,
 	inviteUserToTeamStatus403Schema,
 	inviteUserToTeamStatus404Schema,
+	inviteUserToTeamStatus409Schema,
 	inviteUserToTeamStatus410Schema,
 	inviteUserToTeamStatus503Schema,
 ]);
@@ -134715,6 +134283,8 @@ export const requestAccessToTeamStatus403Schema = z.unknown();
 
 export const requestAccessToTeamStatus404Schema = z.unknown();
 
+export const requestAccessToTeamStatus409Schema = z.unknown();
+
 export const requestAccessToTeamStatus410Schema = z.unknown();
 
 export const requestAccessToTeamStatus429Schema = z.unknown();
@@ -134730,6 +134300,7 @@ export const requestAccessToTeamErrorSchema = z.union([
 	requestAccessToTeamStatus401Schema,
 	requestAccessToTeamStatus403Schema,
 	requestAccessToTeamStatus404Schema,
+	requestAccessToTeamStatus409Schema,
 	requestAccessToTeamStatus410Schema,
 	requestAccessToTeamStatus429Schema,
 	requestAccessToTeamStatus502Schema,
@@ -135740,6 +135311,8 @@ export const createTeamStatus403Schema = z.unknown();
 
 export const createTeamStatus404Schema = z.unknown();
 
+export const createTeamStatus409Schema = z.unknown();
+
 export const createTeamStatus410Schema = z.unknown();
 
 export const createTeamResponseSchema = createTeamStatus200Schema;
@@ -135749,6 +135322,7 @@ export const createTeamErrorSchema = z.union([
 	createTeamStatus401Schema,
 	createTeamStatus403Schema,
 	createTeamStatus404Schema,
+	createTeamStatus409Schema,
 	createTeamStatus410Schema,
 ]);
 
@@ -143880,6 +143454,10 @@ export const listAliasesStatus200Schema = z.object({
 					defaultApp: z.object({
 						projectId: z.string(),
 					}),
+					/**
+					 * Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+					 */
+					inheritStandardProtectionAsAll: z.literal(true).optional(),
 				})
 				.optional(),
 			/**
@@ -144156,6 +143734,10 @@ export const getAliasStatus200Schema = z.object({
 			defaultApp: z.object({
 				projectId: z.string(),
 			}),
+			/**
+			 * Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+			 */
+			inheritStandardProtectionAsAll: z.literal(true).optional(),
 		})
 		.optional(),
 	/**

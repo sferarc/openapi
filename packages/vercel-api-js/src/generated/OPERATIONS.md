@@ -60,7 +60,7 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. C
 | `client.api.aiGateway.listAiGatewayBudgetDefaults` | `GET /ai-gateway/budgets/defaults/list` | List AI Gateway budget defaults |
 | `client.api.aiGateway.upsertAiGatewayBudgetDefault` | `PUT /ai-gateway/budgets/defaults` | Upsert AI Gateway budget default |
 | `client.api.aiGateway.archiveAiGatewayBudgetDefault` | `DELETE /ai-gateway/budgets/defaults` | Archive AI Gateway budget default |
-| `client.api.aiGateway.updateApiKeyQuota` | `PATCH /api-keys/{apiKeyID}/quota` | Update an AI Gateway API key budget |
+| `client.api.aiGateway.updateApiKeyQuota` | `PATCH /v1/api-keys/{apiKeyID}/quota` | Update an AI Gateway API key budget |
 
 ## artifacts
 
@@ -213,7 +213,7 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. C
 | --- | --- | --- |
 | `client.api.default.replaceDomainsByDomainRecords` | `PUT /domains/{domain}/records` |  |
 | `client.api.default.getDomainsRecordsByRecordId` | `GET /domains/records/{recordId}` |  |
-| `client.api.default.createApiKeys` | `POST /api-keys` |  |
+| `client.api.default.createApiKeys` | `POST /v1/api-keys` |  |
 | `client.api.default.createObservabilityQuery` | `POST /v2/observability/query` |  |
 | `client.api.default.getObservabilitySchema` | `GET /v2/observability/schema` |  |
 | `client.api.default.getObservabilitySchemaByMetricId` | `GET /v2/observability/schema/{metricId}` |  |

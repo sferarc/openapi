@@ -931,6 +931,7 @@ import type {
 	CreateTeamStatus401,
 	CreateTeamStatus403,
 	CreateTeamStatus404,
+	CreateTeamStatus409,
 	CreateTeamStatus410,
 	CreateTraceSessionBody,
 	CreateTraceSessionQuery,
@@ -2999,6 +3000,7 @@ import type {
 	InviteUserToTeamStatus401,
 	InviteUserToTeamStatus403,
 	InviteUserToTeamStatus404,
+	InviteUserToTeamStatus409,
 	InviteUserToTeamStatus410,
 	InviteUserToTeamStatus503,
 	IssueCertBody,
@@ -4025,6 +4027,7 @@ import type {
 	RequestAccessToTeamStatus401,
 	RequestAccessToTeamStatus403,
 	RequestAccessToTeamStatus404,
+	RequestAccessToTeamStatus409,
 	RequestAccessToTeamStatus410,
 	RequestAccessToTeamStatus429,
 	RequestAccessToTeamStatus502,
@@ -12205,7 +12208,7 @@ export async function getDrain(
 
 /**
  * @summary Update an existing Drain
- * @description Update the configuration of an existing drain. A `delivery` with masked values is rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
+ * @description Update the configuration of an existing drain. Masked values in `delivery` that match what the API returned keep the stored values; other masked values are rejected, and only a drain connected to a Marketplace store can take its delivery from it. Endpoint and header values of a drain connected to a Marketplace store are masked for every caller.
  * @link /v1/drains/{id}
  */
 export async function updateDrain(
@@ -17101,7 +17104,7 @@ export async function deleteIntegrationLogDrain(
 }
 
 /**
- * @link /api-keys
+ * @link /v1/api-keys
  */
 export async function createApiKeys(
 	{
@@ -17132,7 +17135,7 @@ export async function createApiKeys(
 		Record<string, string>
 	>({
 		method: "POST",
-		url: `/api-keys`,
+		url: `/v1/api-keys`,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -17144,7 +17147,7 @@ export async function createApiKeys(
 /**
  * @summary Update an AI Gateway API key budget
  * @description Set, change, or remove the AI Gateway budget on an API key. Creates the budget if the key does not have one.
- * @link /api-keys/{apiKeyID}/quota
+ * @link /v1/api-keys/{apiKeyID}/quota
  */
 export async function updateApiKeyQuota(
 	{
@@ -17179,7 +17182,7 @@ export async function updateApiKeyQuota(
 		UpdateApiKeyQuotaPath
 	>({
 		method: "PATCH",
-		url: `/api-keys/${encodeURIComponent(String(pathParams.apiKeyID))}/quota`,
+		url: `/v1/api-keys/${encodeURIComponent(String(pathParams.apiKeyID))}/quota`,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -17522,7 +17525,7 @@ export async function revokeKmsSigningKey(
 
 /**
  * @summary Get an issuer
- * @description Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.
+ * @description Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access.
  * @link /v1/kms/issuers/{issuerId}
  */
 export async function getKmsIssuer(
@@ -25573,6 +25576,7 @@ export async function inviteUserToTeam(
 			| InviteUserToTeamStatus401
 			| InviteUserToTeamStatus403
 			| InviteUserToTeamStatus404
+			| InviteUserToTeamStatus409
 			| InviteUserToTeamStatus410
 			| InviteUserToTeamStatus503
 		>,
@@ -25620,6 +25624,7 @@ export async function requestAccessToTeam(
 			| RequestAccessToTeamStatus401
 			| RequestAccessToTeamStatus403
 			| RequestAccessToTeamStatus404
+			| RequestAccessToTeamStatus409
 			| RequestAccessToTeamStatus410
 			| RequestAccessToTeamStatus429
 			| RequestAccessToTeamStatus502
@@ -25995,6 +26000,7 @@ export async function createTeam(
 			| CreateTeamStatus401
 			| CreateTeamStatus403
 			| CreateTeamStatus404
+			| CreateTeamStatus409
 			| CreateTeamStatus410
 		>,
 		CreateTeamBody,
@@ -30441,8 +30447,8 @@ export const operationsByPath = {
 	"GET /v2/integrations/log-drains": getIntegrationLogDrains,
 	"POST /v2/integrations/log-drains": createLogDrain,
 	"DELETE /v1/integrations/log-drains/{id}": deleteIntegrationLogDrain,
-	"POST /api-keys": createApiKeys,
-	"PATCH /api-keys/{apiKeyID}/quota": updateApiKeyQuota,
+	"POST /v1/api-keys": createApiKeys,
+	"PATCH /v1/api-keys/{apiKeyID}/quota": updateApiKeyQuota,
 	"POST /v1/kms/issuers/{issuerId}/sign/message": signKmsMessage,
 	"POST /v1/kms/issuers/{issuerId}/sign/token": signKmsToken,
 	"GET /v1/kms/issuers": listKmsIssuers,
