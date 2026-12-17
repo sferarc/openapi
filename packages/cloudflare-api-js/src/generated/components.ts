@@ -187,6 +187,10 @@ import type {
 	AccessKeyConfigurationUpdateTheAccessKeyConfigurationPath,
 	AccessKeyConfigurationUpdateTheAccessKeyConfigurationResponse,
 	AccessKeyConfigurationUpdateTheAccessKeyConfigurationStatus400,
+	AccessLogsListIdpDiagnosticsPath,
+	AccessLogsListIdpDiagnosticsQuery,
+	AccessLogsListIdpDiagnosticsResponse,
+	AccessLogsListIdpDiagnosticsStatus400,
 	AccessMtlsAuthenticationAddAnMtlsCertificateBody,
 	AccessMtlsAuthenticationAddAnMtlsCertificatePath,
 	AccessMtlsAuthenticationAddAnMtlsCertificateResponse,
@@ -2898,6 +2902,10 @@ import type {
 	CallsAppsRetrieveAppDetailsPath,
 	CallsAppsRetrieveAppDetailsResponse,
 	CallsAppsRetrieveAppDetailsStatus400,
+	CallsAppsRotateSecretPath,
+	CallsAppsRotateSecretResponse,
+	CallsAppsRotateSecretStatus400,
+	CallsAppsRotateSecretStatus500,
 	CallsAppsUpdateAppDetailsBody,
 	CallsAppsUpdateAppDetailsPath,
 	CallsAppsUpdateAppDetailsResponse,
@@ -3542,6 +3550,14 @@ import type {
 	CreateAppPath,
 	CreateAppResponse,
 	CreateAppStatus400,
+	CreateAssetRemediationJobsBody,
+	CreateAssetRemediationJobsPath,
+	CreateAssetRemediationJobsResponse,
+	CreateAssetRemediationJobsStatus400,
+	CreateAssetRemediationJobsStatus401,
+	CreateAssetRemediationJobsStatus403,
+	CreateAssetRemediationJobsStatus404,
+	CreateAssetRemediationJobsStatus429,
 	CreateBuildByScriptBody,
 	CreateBuildByScriptPath,
 	CreateBuildByScriptResponse,
@@ -3722,6 +3738,14 @@ import type {
 	CreateTriggerResponse,
 	CreateTriggerStatus401,
 	CreateWatermarkBody,
+	CreateWatermarkDeprecatedBody,
+	CreateWatermarkDeprecatedPath,
+	CreateWatermarkDeprecatedResponse,
+	CreateWatermarkDeprecatedStatus400,
+	CreateWatermarkDeprecatedStatus401,
+	CreateWatermarkDeprecatedStatus403,
+	CreateWatermarkDeprecatedStatus422,
+	CreateWatermarkDeprecatedStatus500,
 	CreateWatermarkPath,
 	CreateWatermarkResponse,
 	CreateWatermarkStatus400,
@@ -4773,6 +4797,16 @@ import type {
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdPath,
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdResponse,
 	DeleteV4AccountsByAccountIdPipelinesV1StreamsByStreamIdStatus400,
+	DeleteWatermarkDeprecatedPath,
+	DeleteWatermarkDeprecatedResponse,
+	DeleteWatermarkDeprecatedStatus400,
+	DeleteWatermarkDeprecatedStatus401,
+	DeleteWatermarkDeprecatedStatus403,
+	DeleteWatermarkDeprecatedStatus404,
+	DeleteWatermarkDeprecatedStatus409,
+	DeleteWatermarkDeprecatedStatus422,
+	DeleteWatermarkDeprecatedStatus500,
+	DeleteWatermarkDeprecatedStatus503,
 	DeleteWatermarkPath,
 	DeleteWatermarkResponse,
 	DeleteWatermarkStatus400,
@@ -7742,6 +7776,9 @@ import type {
 	GetMessageReadResponse,
 	GetMessageReadStatus404,
 	GetMessageReadStatus500,
+	GetOauthAppV2Path,
+	GetOauthAppV2Response,
+	GetOauthAppV2Status404,
 	GetOneRecordingPath,
 	GetOneRecordingResponse,
 	GetOneRecordingStatus400,
@@ -8181,6 +8218,15 @@ import type {
 	GetV4AccountsByAccountIdPipelinesV1StreamsQuery,
 	GetV4AccountsByAccountIdPipelinesV1StreamsResponse,
 	GetV4AccountsByAccountIdPipelinesV1StreamsStatus400,
+	GetWatermarkDeprecatedPath,
+	GetWatermarkDeprecatedQuery,
+	GetWatermarkDeprecatedResponse,
+	GetWatermarkDeprecatedStatus400,
+	GetWatermarkDeprecatedStatus401,
+	GetWatermarkDeprecatedStatus403,
+	GetWatermarkDeprecatedStatus404,
+	GetWatermarkDeprecatedStatus422,
+	GetWatermarkDeprecatedStatus500,
 	GetWatermarkPath,
 	GetWatermarkQuery,
 	GetWatermarkResponse,
@@ -8786,6 +8832,13 @@ import type {
 	ListApplicationVersionsStatus401,
 	ListApplicationVersionsStatus404,
 	ListApplicationVersionsStatus500,
+	ListAssetSchemaActionTypesPath,
+	ListAssetSchemaActionTypesQuery,
+	ListAssetSchemaActionTypesResponse,
+	ListAssetSchemaActionTypesStatus400,
+	ListAssetSchemaActionTypesStatus401,
+	ListAssetSchemaActionTypesStatus403,
+	ListAssetSchemaActionTypesStatus429,
 	ListAssetSchemasPath,
 	ListAssetSchemasQuery,
 	ListAssetSchemasResponse,
@@ -8957,6 +9010,19 @@ import type {
 	ListNamespacesStatus403,
 	ListNamespacesStatus404,
 	ListNamespacesStatus500,
+	ListOauthAppGlobalGrantsV2Path,
+	ListOauthAppGlobalGrantsV2Response,
+	ListOauthAppGlobalGrantsV2Status404,
+	ListOauthAppsV2Path,
+	ListOauthAppsV2Query,
+	ListOauthAppsV2Response,
+	ListOauthAppsV2Status400,
+	ListOauthAppsV2Status404,
+	ListOauthAppUsersV2Path,
+	ListOauthAppUsersV2Query,
+	ListOauthAppUsersV2Response,
+	ListOauthAppUsersV2Status400,
+	ListOauthAppUsersV2Status404,
 	ListPoliciesPath,
 	ListPoliciesQuery,
 	ListPoliciesResponse,
@@ -9099,6 +9165,14 @@ import type {
 	ListWarpChangeEventsQuery,
 	ListWarpChangeEventsResponse,
 	ListWarpChangeEventsStatus400,
+	ListWatermarksDeprecatedPath,
+	ListWatermarksDeprecatedQuery,
+	ListWatermarksDeprecatedResponse,
+	ListWatermarksDeprecatedStatus400,
+	ListWatermarksDeprecatedStatus401,
+	ListWatermarksDeprecatedStatus403,
+	ListWatermarksDeprecatedStatus422,
+	ListWatermarksDeprecatedStatus500,
 	ListWatermarksPath,
 	ListWatermarksQuery,
 	ListWatermarksResponse,
@@ -10263,6 +10337,48 @@ import type {
 	OauthClientsUpdateStatus400,
 	OauthScopesListResponse,
 	OauthScopesListStatus400,
+	ObservabilityConfigDatasetsDeletePath,
+	ObservabilityConfigDatasetsDeleteResponse,
+	ObservabilityConfigDatasetsDeleteStatus400,
+	ObservabilityConfigDatasetsDeleteStatus401,
+	ObservabilityConfigDatasetsDeleteStatus403,
+	ObservabilityConfigDatasetsDeleteStatus404,
+	ObservabilityConfigDatasetsDeleteStatus500,
+	ObservabilityConfigDatasetsDeleteStatus503,
+	ObservabilityConfigDatasetsGetPath,
+	ObservabilityConfigDatasetsGetResponse,
+	ObservabilityConfigDatasetsGetStatus400,
+	ObservabilityConfigDatasetsGetStatus401,
+	ObservabilityConfigDatasetsGetStatus403,
+	ObservabilityConfigDatasetsGetStatus404,
+	ObservabilityConfigDatasetsGetStatus500,
+	ObservabilityConfigDatasetsUpdateBody,
+	ObservabilityConfigDatasetsUpdatePath,
+	ObservabilityConfigDatasetsUpdateResponse,
+	ObservabilityConfigDatasetsUpdateStatus400,
+	ObservabilityConfigDatasetsUpdateStatus401,
+	ObservabilityConfigDatasetsUpdateStatus403,
+	ObservabilityConfigDatasetsUpdateStatus404,
+	ObservabilityConfigDatasetsUpdateStatus500,
+	ObservabilityConfigDatasetsUpdateStatus503,
+	ObservabilityConfigEffectiveGetPath,
+	ObservabilityConfigEffectiveGetQuery,
+	ObservabilityConfigEffectiveGetResponse,
+	ObservabilityConfigEffectiveGetStatus400,
+	ObservabilityConfigEffectiveGetStatus401,
+	ObservabilityConfigEffectiveGetStatus403,
+	ObservabilityConfigEffectiveGetStatus404,
+	ObservabilityConfigEffectiveGetStatus500,
+	ObservabilityConfigGetPath,
+	ObservabilityConfigGetResponse,
+	ObservabilityConfigGetStatus401,
+	ObservabilityConfigGetStatus403,
+	ObservabilityConfigGetStatus500,
+	ObservabilityDatasetsListPath,
+	ObservabilityDatasetsListResponse,
+	ObservabilityDatasetsListStatus401,
+	ObservabilityDatasetsListStatus403,
+	ObservabilityDatasetsListStatus500,
 	ObservabilityUsageLimitGetPath,
 	ObservabilityUsageLimitGetResponse,
 	ObservabilityUsageLimitGetStatus401,
@@ -12975,6 +13091,10 @@ import type {
 	RealtimeSfuAppsListPath,
 	RealtimeSfuAppsListResponse,
 	RealtimeSfuAppsListStatus400,
+	RealtimeSfuAppsRotateSecretPath,
+	RealtimeSfuAppsRotateSecretResponse,
+	RealtimeSfuAppsRotateSecretStatus400,
+	RealtimeSfuAppsRotateSecretStatus500,
 	RealtimeSfuAppsUpdateBody,
 	RealtimeSfuAppsUpdatePath,
 	RealtimeSfuAppsUpdateResponse,
@@ -14820,6 +14940,17 @@ import type {
 	UpdateUrlNormalizationResponse,
 	UpdateUrlNormalizationStatus400,
 	UpdateWatermarkBody,
+	UpdateWatermarkDeprecatedBody,
+	UpdateWatermarkDeprecatedPath,
+	UpdateWatermarkDeprecatedResponse,
+	UpdateWatermarkDeprecatedStatus400,
+	UpdateWatermarkDeprecatedStatus401,
+	UpdateWatermarkDeprecatedStatus403,
+	UpdateWatermarkDeprecatedStatus404,
+	UpdateWatermarkDeprecatedStatus412,
+	UpdateWatermarkDeprecatedStatus422,
+	UpdateWatermarkDeprecatedStatus428,
+	UpdateWatermarkDeprecatedStatus500,
 	UpdateWatermarkPath,
 	UpdateWatermarkResponse,
 	UpdateWatermarkStatus400,
@@ -32574,6 +32705,49 @@ export async function accessAuthenticationLogsGetAccessAuthenticationLogs(
 }
 
 /**
+ * @summary List Access identity provider diagnostic sessions
+ * @description Lists captured authentication attempts from the last 30 days, newest first.
+ * Requires permission to list identity providers in this account. Results include
+ * only providers the caller can read. All supplied filters must match.
+ * The public endpoint does not support protocol filtering or return the protocol.
+ * It rejects the `until` parameter.
+ * @link /accounts/{accountId}/access/logs/idp_diagnostics
+ */
+export async function accessLogsListIdpDiagnostics(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AccessLogsListIdpDiagnosticsPath;
+		queryParams?: Partial<AccessLogsListIdpDiagnosticsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		AccessLogsListIdpDiagnosticsResponse,
+		ErrorWrapper<AccessLogsListIdpDiagnosticsStatus400>,
+		null,
+		Record<string, string>,
+		Partial<AccessLogsListIdpDiagnosticsQuery>,
+		AccessLogsListIdpDiagnosticsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/logs/idp_diagnostics`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List Access JIT request logs
  * @description Lists account-wide Access JIT request logs reconstructed from request lifecycle events.
  * @link /accounts/{accountId}/access/logs/jit_requests
@@ -36446,7 +36620,8 @@ export async function ipAddressManagementServiceBindingsCreateServiceBinding(
 
 /**
  * @summary Delete Service Binding
- * @description Delete a Service Binding
+ * @description Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted through
+ * this endpoint. Contact Cloudflare Support to request manual deletion.
  * @link /accounts/{accountId}/addressing/prefixes/{prefixId}/bindings/{bindingId}
  */
 export async function ipAddressManagementServiceBindingsDeleteServiceBinding(
@@ -51477,16 +51652,17 @@ export async function accountsBrowserExtensionConfigExtensionEventsTimeseries(
 /**
  * @summary List all watermarks for an account
  * @description Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.
+ * @deprecated
  * @link /accounts/{accountId}/browser-isolation/watermarks
  */
-export async function listWatermarks(
+export async function listWatermarksDeprecated(
 	{
 		pathParams,
 		queryParams,
 		config,
 	}: {
-		pathParams: ListWatermarksPath;
-		queryParams?: Partial<ListWatermarksQuery>;
+		pathParams: ListWatermarksDeprecatedPath;
+		queryParams?: Partial<ListWatermarksDeprecatedQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -51496,18 +51672,18 @@ export async function listWatermarks(
 		throw new Error(`Missing required path parameter: accountId`);
 	}
 	const data = await request<
-		ListWatermarksResponse,
+		ListWatermarksDeprecatedResponse,
 		ErrorWrapper<
-			| ListWatermarksStatus400
-			| ListWatermarksStatus401
-			| ListWatermarksStatus403
-			| ListWatermarksStatus422
-			| ListWatermarksStatus500
+			| ListWatermarksDeprecatedStatus400
+			| ListWatermarksDeprecatedStatus401
+			| ListWatermarksDeprecatedStatus403
+			| ListWatermarksDeprecatedStatus422
+			| ListWatermarksDeprecatedStatus500
 		>,
 		null,
 		Record<string, string>,
-		Partial<ListWatermarksQuery>,
-		ListWatermarksPath
+		Partial<ListWatermarksDeprecatedQuery>,
+		ListWatermarksDeprecatedPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks`,
@@ -51522,16 +51698,17 @@ export async function listWatermarks(
 /**
  * @summary Create a new watermark
  * @description Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.
+ * @deprecated
  * @link /accounts/{accountId}/browser-isolation/watermarks
  */
-export async function createWatermark(
+export async function createWatermarkDeprecated(
 	{
 		pathParams,
 		body,
 		config,
 	}: {
-		pathParams: CreateWatermarkPath;
-		body?: CreateWatermarkBody;
+		pathParams: CreateWatermarkDeprecatedPath;
+		body?: CreateWatermarkDeprecatedBody;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -51559,18 +51736,18 @@ export async function createWatermark(
 		}
 	}
 	const data = await request<
-		CreateWatermarkResponse,
+		CreateWatermarkDeprecatedResponse,
 		ErrorWrapper<
-			| CreateWatermarkStatus400
-			| CreateWatermarkStatus401
-			| CreateWatermarkStatus403
-			| CreateWatermarkStatus422
-			| CreateWatermarkStatus500
+			| CreateWatermarkDeprecatedStatus400
+			| CreateWatermarkDeprecatedStatus401
+			| CreateWatermarkDeprecatedStatus403
+			| CreateWatermarkDeprecatedStatus422
+			| CreateWatermarkDeprecatedStatus500
 		>,
 		FormData,
 		Record<string, string>,
 		Record<string, string>,
-		CreateWatermarkPath
+		CreateWatermarkDeprecatedPath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks`,
@@ -51585,14 +51762,15 @@ export async function createWatermark(
 /**
  * @summary Delete a watermark
  * @description Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.
+ * @deprecated
  * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
  */
-export async function deleteWatermark(
+export async function deleteWatermarkDeprecated(
 	{
 		pathParams,
 		config,
 	}: {
-		pathParams: DeleteWatermarkPath;
+		pathParams: DeleteWatermarkDeprecatedPath;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -51606,21 +51784,21 @@ export async function deleteWatermark(
 		throw new Error(`Missing required path parameter: watermarkId`);
 	}
 	const data = await request<
-		DeleteWatermarkResponse,
+		DeleteWatermarkDeprecatedResponse,
 		ErrorWrapper<
-			| DeleteWatermarkStatus400
-			| DeleteWatermarkStatus401
-			| DeleteWatermarkStatus403
-			| DeleteWatermarkStatus404
-			| DeleteWatermarkStatus409
-			| DeleteWatermarkStatus422
-			| DeleteWatermarkStatus500
-			| DeleteWatermarkStatus503
+			| DeleteWatermarkDeprecatedStatus400
+			| DeleteWatermarkDeprecatedStatus401
+			| DeleteWatermarkDeprecatedStatus403
+			| DeleteWatermarkDeprecatedStatus404
+			| DeleteWatermarkDeprecatedStatus409
+			| DeleteWatermarkDeprecatedStatus422
+			| DeleteWatermarkDeprecatedStatus500
+			| DeleteWatermarkDeprecatedStatus503
 		>,
 		null,
 		Record<string, string>,
 		Record<string, string>,
-		DeleteWatermarkPath
+		DeleteWatermarkDeprecatedPath
 	>({
 		method: "DELETE",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
@@ -51634,16 +51812,17 @@ export async function deleteWatermark(
 /**
  * @summary Get a specific watermark
  * @description Returns details for a specific watermark including the base64-encoded logo.
+ * @deprecated
  * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
  */
-export async function getWatermark(
+export async function getWatermarkDeprecated(
 	{
 		pathParams,
 		queryParams,
 		config,
 	}: {
-		pathParams: GetWatermarkPath;
-		queryParams?: Partial<GetWatermarkQuery>;
+		pathParams: GetWatermarkDeprecatedPath;
+		queryParams?: Partial<GetWatermarkDeprecatedQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -51657,19 +51836,19 @@ export async function getWatermark(
 		throw new Error(`Missing required path parameter: watermarkId`);
 	}
 	const data = await request<
-		GetWatermarkResponse,
+		GetWatermarkDeprecatedResponse,
 		ErrorWrapper<
-			| GetWatermarkStatus400
-			| GetWatermarkStatus401
-			| GetWatermarkStatus403
-			| GetWatermarkStatus404
-			| GetWatermarkStatus422
-			| GetWatermarkStatus500
+			| GetWatermarkDeprecatedStatus400
+			| GetWatermarkDeprecatedStatus401
+			| GetWatermarkDeprecatedStatus403
+			| GetWatermarkDeprecatedStatus404
+			| GetWatermarkDeprecatedStatus422
+			| GetWatermarkDeprecatedStatus500
 		>,
 		null,
 		Record<string, string>,
-		Partial<GetWatermarkQuery>,
-		GetWatermarkPath
+		Partial<GetWatermarkDeprecatedQuery>,
+		GetWatermarkDeprecatedPath
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
@@ -51684,16 +51863,17 @@ export async function getWatermark(
 /**
  * @summary Update a watermark
  * @description Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.
+ * @deprecated
  * @link /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}
  */
-export async function updateWatermark(
+export async function updateWatermarkDeprecated(
 	{
 		pathParams,
 		body,
 		config,
 	}: {
-		pathParams: UpdateWatermarkPath;
-		body?: UpdateWatermarkBody;
+		pathParams: UpdateWatermarkDeprecatedPath;
+		body?: UpdateWatermarkDeprecatedBody;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -51725,21 +51905,21 @@ export async function updateWatermark(
 		}
 	}
 	const data = await request<
-		UpdateWatermarkResponse,
+		UpdateWatermarkDeprecatedResponse,
 		ErrorWrapper<
-			| UpdateWatermarkStatus400
-			| UpdateWatermarkStatus401
-			| UpdateWatermarkStatus403
-			| UpdateWatermarkStatus404
-			| UpdateWatermarkStatus412
-			| UpdateWatermarkStatus422
-			| UpdateWatermarkStatus428
-			| UpdateWatermarkStatus500
+			| UpdateWatermarkDeprecatedStatus400
+			| UpdateWatermarkDeprecatedStatus401
+			| UpdateWatermarkDeprecatedStatus403
+			| UpdateWatermarkDeprecatedStatus404
+			| UpdateWatermarkDeprecatedStatus412
+			| UpdateWatermarkDeprecatedStatus422
+			| UpdateWatermarkDeprecatedStatus428
+			| UpdateWatermarkDeprecatedStatus500
 		>,
 		FormData,
 		Record<string, string>,
 		Record<string, string>,
-		UpdateWatermarkPath
+		UpdateWatermarkDeprecatedPath
 	>({
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser-isolation/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
@@ -54925,6 +55105,283 @@ export async function brapiPostSnapshot(
 }
 
 /**
+ * @summary List all watermarks for an account
+ * @description Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.
+ * @link /accounts/{accountId}/browser/watermarks
+ */
+export async function listWatermarks(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListWatermarksPath;
+		queryParams?: Partial<ListWatermarksQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ListWatermarksResponse,
+		ErrorWrapper<
+			| ListWatermarksStatus400
+			| ListWatermarksStatus401
+			| ListWatermarksStatus403
+			| ListWatermarksStatus422
+			| ListWatermarksStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListWatermarksQuery>,
+		ListWatermarksPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser/watermarks`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Create a new watermark
+ * @description Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.
+ * @link /accounts/{accountId}/browser/watermarks
+ */
+export async function createWatermark(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CreateWatermarkPath;
+		body?: CreateWatermarkBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const formData = new FormData();
+	if (body) {
+		for (const [key, value] of Object.entries(body as Record<string, unknown>)) {
+			for (const item of Array.isArray(value) ? value : [value]) {
+				if (typeof item === "string" || item instanceof Blob) {
+					formData.append(key, item);
+				} else if (
+					typeof item === "number" ||
+					typeof item === "boolean" ||
+					typeof item === "bigint"
+				) {
+					formData.append(key, String(item));
+				} else if (item != null) {
+					formData.append(key, JSON.stringify(item));
+				}
+			}
+		}
+	}
+	const data = await request<
+		CreateWatermarkResponse,
+		ErrorWrapper<
+			| CreateWatermarkStatus400
+			| CreateWatermarkStatus401
+			| CreateWatermarkStatus403
+			| CreateWatermarkStatus422
+			| CreateWatermarkStatus500
+		>,
+		FormData,
+		Record<string, string>,
+		Record<string, string>,
+		CreateWatermarkPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser/watermarks`,
+		body: formData,
+		...requestConfig,
+		headers: { "Content-Type": "multipart/form-data", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete a watermark
+ * @description Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.
+ * @link /accounts/{accountId}/browser/watermarks/{watermarkId}
+ */
+export async function deleteWatermark(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: DeleteWatermarkPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const data = await request<
+		DeleteWatermarkResponse,
+		ErrorWrapper<
+			| DeleteWatermarkStatus400
+			| DeleteWatermarkStatus401
+			| DeleteWatermarkStatus403
+			| DeleteWatermarkStatus404
+			| DeleteWatermarkStatus409
+			| DeleteWatermarkStatus422
+			| DeleteWatermarkStatus500
+			| DeleteWatermarkStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		DeleteWatermarkPath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a specific watermark
+ * @description Returns details for a specific watermark including the base64-encoded logo.
+ * @link /accounts/{accountId}/browser/watermarks/{watermarkId}
+ */
+export async function getWatermark(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetWatermarkPath;
+		queryParams?: Partial<GetWatermarkQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const data = await request<
+		GetWatermarkResponse,
+		ErrorWrapper<
+			| GetWatermarkStatus400
+			| GetWatermarkStatus401
+			| GetWatermarkStatus403
+			| GetWatermarkStatus404
+			| GetWatermarkStatus422
+			| GetWatermarkStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetWatermarkQuery>,
+		GetWatermarkPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update a watermark
+ * @description Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.
+ * @link /accounts/{accountId}/browser/watermarks/{watermarkId}
+ */
+export async function updateWatermark(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: UpdateWatermarkPath;
+		body?: UpdateWatermarkBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.watermarkId == null || String(pathParams.watermarkId) === "") {
+		throw new Error(`Missing required path parameter: watermarkId`);
+	}
+	const formData = new FormData();
+	if (body) {
+		for (const [key, value] of Object.entries(body as Record<string, unknown>)) {
+			for (const item of Array.isArray(value) ? value : [value]) {
+				if (typeof item === "string" || item instanceof Blob) {
+					formData.append(key, item);
+				} else if (
+					typeof item === "number" ||
+					typeof item === "boolean" ||
+					typeof item === "bigint"
+				) {
+					formData.append(key, String(item));
+				} else if (item != null) {
+					formData.append(key, JSON.stringify(item));
+				}
+			}
+		}
+	}
+	const data = await request<
+		UpdateWatermarkResponse,
+		ErrorWrapper<
+			| UpdateWatermarkStatus400
+			| UpdateWatermarkStatus401
+			| UpdateWatermarkStatus403
+			| UpdateWatermarkStatus404
+			| UpdateWatermarkStatus412
+			| UpdateWatermarkStatus422
+			| UpdateWatermarkStatus428
+			| UpdateWatermarkStatus500
+		>,
+		FormData,
+		Record<string, string>,
+		Record<string, string>,
+		UpdateWatermarkPath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/browser/watermarks/${encodeURIComponent(String(pathParams.watermarkId))}`,
+		body: formData,
+		...requestConfig,
+		headers: { "Content-Type": "multipart/form-data", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get build-minute availability
  * @description Return whether the account's build-minute allowance is exhausted and when it refreshes.
  * @link /accounts/{accountId}/builds/account/limits
@@ -56876,6 +57333,47 @@ export async function callsAppsUpdateAppDetails(
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/calls/apps/${encodeURIComponent(String(pathParams.appId))}`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Rotate an SFU app secret (deprecated endpoint)
+ * @description Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate` instead.
+ * @deprecated
+ * @link /accounts/{accountId}/calls/apps/{appId}/secrets/rotate
+ */
+export async function callsAppsRotateSecret(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: CallsAppsRotateSecretPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+	const data = await request<
+		CallsAppsRotateSecretResponse,
+		ErrorWrapper<CallsAppsRotateSecretStatus400 | CallsAppsRotateSecretStatus500>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		CallsAppsRotateSecretPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/calls/apps/${encodeURIComponent(String(pathParams.appId))}/secrets/rotate`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -76054,6 +76552,51 @@ export async function d1UpdateInsightsSettings(
 }
 
 /**
+ * @summary Create asset remediation jobs
+ * @description Create one or more asset-based remediation jobs per asset.
+ * @link /accounts/{accountId}/data-security/posture/actions/jobs
+ */
+export async function createAssetRemediationJobs(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: CreateAssetRemediationJobsPath;
+		body: CreateAssetRemediationJobsBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		CreateAssetRemediationJobsResponse,
+		ErrorWrapper<
+			| CreateAssetRemediationJobsStatus400
+			| CreateAssetRemediationJobsStatus401
+			| CreateAssetRemediationJobsStatus403
+			| CreateAssetRemediationJobsStatus404
+			| CreateAssetRemediationJobsStatus429
+		>,
+		CreateAssetRemediationJobsBody,
+		Record<string, string>,
+		Record<string, string>,
+		CreateAssetRemediationJobsPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/data-security/posture/actions/jobs`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List asset schemas
  * @description Returns the catalog of asset classes available when authoring custom
  * findings, grouped by vendor. Optionally filter to a single vendor with
@@ -76138,6 +76681,56 @@ export async function getAssetSchema(
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/data-security/posture/asset_schemas/${encodeURIComponent(String(pathParams.assetClass))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List action types for an asset class
+ * @description Lists the actions that can be run on assets of the given asset class, ordered by display name.
+ * Actions behind a feature gate the account does not hold are not returned.
+ * Results are paginated with a cursor; pass `result_info.cursor` from a response as `cursor` to get the next page.
+ * @link /accounts/{accountId}/data-security/posture/asset_schemas/{assetClass}/action_types
+ */
+export async function listAssetSchemaActionTypes(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListAssetSchemaActionTypesPath;
+		queryParams?: Partial<ListAssetSchemaActionTypesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.assetClass == null || String(pathParams.assetClass) === "") {
+		throw new Error(`Missing required path parameter: assetClass`);
+	}
+	const data = await request<
+		ListAssetSchemaActionTypesResponse,
+		ErrorWrapper<
+			| ListAssetSchemaActionTypesStatus400
+			| ListAssetSchemaActionTypesStatus401
+			| ListAssetSchemaActionTypesStatus403
+			| ListAssetSchemaActionTypesStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListAssetSchemaActionTypesQuery>,
+		ListAssetSchemaActionTypesPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/data-security/posture/asset_schemas/${encodeURIComponent(String(pathParams.assetClass))}/action_types`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -114168,6 +114761,274 @@ export async function oauthClientsRotateSecret(
 }
 
 /**
+ * @summary Get observability config
+ * @description Get every dataset's observability config.
+ * @link /accounts/{accountId}/observability/config
+ */
+export async function observabilityConfigGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ObservabilityConfigGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ObservabilityConfigGetResponse,
+		ErrorWrapper<
+			| ObservabilityConfigGetStatus401
+			| ObservabilityConfigGetStatus403
+			| ObservabilityConfigGetStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ObservabilityConfigGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/config`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Delete dataset observability config
+ * @description Remove one dataset's observability config, which turns it off for every resource.
+ * @link /accounts/{accountId}/observability/config/datasets/{dataset}
+ */
+export async function observabilityConfigDatasetsDelete(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ObservabilityConfigDatasetsDeletePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.dataset == null || String(pathParams.dataset) === "") {
+		throw new Error(`Missing required path parameter: dataset`);
+	}
+	const data = await request<
+		ObservabilityConfigDatasetsDeleteResponse,
+		ErrorWrapper<
+			| ObservabilityConfigDatasetsDeleteStatus400
+			| ObservabilityConfigDatasetsDeleteStatus401
+			| ObservabilityConfigDatasetsDeleteStatus403
+			| ObservabilityConfigDatasetsDeleteStatus404
+			| ObservabilityConfigDatasetsDeleteStatus500
+			| ObservabilityConfigDatasetsDeleteStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ObservabilityConfigDatasetsDeletePath
+	>({
+		method: "DELETE",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/config/datasets/${encodeURIComponent(String(pathParams.dataset))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get dataset observability config
+ * @description Get one dataset's observability config.
+ * @link /accounts/{accountId}/observability/config/datasets/{dataset}
+ */
+export async function observabilityConfigDatasetsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ObservabilityConfigDatasetsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.dataset == null || String(pathParams.dataset) === "") {
+		throw new Error(`Missing required path parameter: dataset`);
+	}
+	const data = await request<
+		ObservabilityConfigDatasetsGetResponse,
+		ErrorWrapper<
+			| ObservabilityConfigDatasetsGetStatus400
+			| ObservabilityConfigDatasetsGetStatus401
+			| ObservabilityConfigDatasetsGetStatus403
+			| ObservabilityConfigDatasetsGetStatus404
+			| ObservabilityConfigDatasetsGetStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ObservabilityConfigDatasetsGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/config/datasets/${encodeURIComponent(String(pathParams.dataset))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Replace dataset observability config
+ * @description Create or replace one dataset's observability config.
+ * @link /accounts/{accountId}/observability/config/datasets/{dataset}
+ */
+export async function observabilityConfigDatasetsUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ObservabilityConfigDatasetsUpdatePath;
+		body: ObservabilityConfigDatasetsUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.dataset == null || String(pathParams.dataset) === "") {
+		throw new Error(`Missing required path parameter: dataset`);
+	}
+	const data = await request<
+		ObservabilityConfigDatasetsUpdateResponse,
+		ErrorWrapper<
+			| ObservabilityConfigDatasetsUpdateStatus400
+			| ObservabilityConfigDatasetsUpdateStatus401
+			| ObservabilityConfigDatasetsUpdateStatus403
+			| ObservabilityConfigDatasetsUpdateStatus404
+			| ObservabilityConfigDatasetsUpdateStatus500
+			| ObservabilityConfigDatasetsUpdateStatus503
+		>,
+		ObservabilityConfigDatasetsUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		ObservabilityConfigDatasetsUpdatePath
+	>({
+		method: "PUT",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/config/datasets/${encodeURIComponent(String(pathParams.dataset))}`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get effective observability config
+ * @description Resolve the config that applies to one resource, with where each value came from.
+ * @link /accounts/{accountId}/observability/config/effective
+ */
+export async function observabilityConfigEffectiveGet(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ObservabilityConfigEffectiveGetPath;
+		queryParams: ObservabilityConfigEffectiveGetQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ObservabilityConfigEffectiveGetResponse,
+		ErrorWrapper<
+			| ObservabilityConfigEffectiveGetStatus400
+			| ObservabilityConfigEffectiveGetStatus401
+			| ObservabilityConfigEffectiveGetStatus403
+			| ObservabilityConfigEffectiveGetStatus404
+			| ObservabilityConfigEffectiveGetStatus500
+		>,
+		null,
+		Record<string, string>,
+		ObservabilityConfigEffectiveGetQuery,
+		ObservabilityConfigEffectiveGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/config/effective`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List configurable datasets
+ * @description List the datasets an account can configure, with each dataset's config defaults.
+ * @link /accounts/{accountId}/observability/datasets
+ */
+export async function observabilityDatasetsList(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ObservabilityDatasetsListPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ObservabilityDatasetsListResponse,
+		ErrorWrapper<
+			| ObservabilityDatasetsListStatus401
+			| ObservabilityDatasetsListStatus403
+			| ObservabilityDatasetsListStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ObservabilityDatasetsListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/datasets`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get usage limit status
  * @description Whether Workers Observability is keeping fewer of the account's events, because it passed its daily limit or for another reason, and what that limit is. Daily limits reset at 00:00 UTC; paid accounts are brought back in stages over the following hours.
  * @link /accounts/{accountId}/observability/usage/limit
@@ -114578,6 +115439,141 @@ export async function updateIntegrationV2(
 }
 
 /**
+ * @summary Get OAuth app
+ * @description Returns one third-party OAuth app authorized in the integration, with its permissions.
+ * @link /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}
+ */
+export async function getOauthAppV2(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: GetOauthAppV2Path;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		GetOauthAppV2Response,
+		ErrorWrapper<GetOauthAppV2Status404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		GetOauthAppV2Path
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/one/integrations/${encodeURIComponent(String(pathParams.id))}/oauth-apps/${encodeURIComponent(String(pathParams.appId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List OAuth app global grants
+ * @description Returns the app's grants to all users, one per vendor grant.
+ * @link /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/global-grants
+ */
+export async function listOauthAppGlobalGrantsV2(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ListOauthAppGlobalGrantsV2Path;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		ListOauthAppGlobalGrantsV2Response,
+		ErrorWrapper<ListOauthAppGlobalGrantsV2Status404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ListOauthAppGlobalGrantsV2Path
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/one/integrations/${encodeURIComponent(String(pathParams.id))}/oauth-apps/${encodeURIComponent(String(pathParams.appId))}/global-grants`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List OAuth app users
+ * @description Returns a paginated list of users who authorized the OAuth app.
+ * @link /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/users
+ */
+export async function listOauthAppUsersV2(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListOauthAppUsersV2Path;
+		queryParams?: Partial<ListOauthAppUsersV2Query>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+
+	if (pathParams?.id == null || String(pathParams.id) === "") {
+		throw new Error(`Missing required path parameter: id`);
+	}
+	const data = await request<
+		ListOauthAppUsersV2Response,
+		ErrorWrapper<ListOauthAppUsersV2Status400 | ListOauthAppUsersV2Status404>,
+		null,
+		Record<string, string>,
+		Partial<ListOauthAppUsersV2Query>,
+		ListOauthAppUsersV2Path
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/one/integrations/${encodeURIComponent(String(pathParams.id))}/oauth-apps/${encodeURIComponent(String(pathParams.appId))}/users`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Pause integration
  * @description Pauses an integration, stopping all crawlers.
  * @link /accounts/{accountId}/one/integrations/{id}/pause
@@ -114650,6 +115646,45 @@ export async function resumeIntegrationV2(
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/one/integrations/${encodeURIComponent(String(pathParams.id))}/resume`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List OAuth apps
+ * @description Returns a paginated list of third-party OAuth apps authorized in the account's integrations.
+ * @link /accounts/{accountId}/one/oauth-apps
+ */
+export async function listOauthAppsV2(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListOauthAppsV2Path;
+		queryParams?: Partial<ListOauthAppsV2Query>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ListOauthAppsV2Response,
+		ErrorWrapper<ListOauthAppsV2Status400 | ListOauthAppsV2Status404>,
+		null,
+		Record<string, string>,
+		Partial<ListOauthAppsV2Query>,
+		ListOauthAppsV2Path
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/one/oauth-apps`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -125263,6 +126298,46 @@ export async function realtimeSfuAppsUpdate(
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps/${encodeURIComponent(String(pathParams.appId))}`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Rotate an SFU app secret
+ * @description Issues a new secret without changing the app ID. Store the returned secret securely; it cannot be retrieved later. The previous secret remains valid for up to seven days. Rotating again replaces that previous secret, so do not automatically retry this request.
+ * @link /accounts/{accountId}/realtime/sfu_apps/{appId}/secrets/rotate
+ */
+export async function realtimeSfuAppsRotateSecret(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RealtimeSfuAppsRotateSecretPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.appId == null || String(pathParams.appId) === "") {
+		throw new Error(`Missing required path parameter: appId`);
+	}
+	const data = await request<
+		RealtimeSfuAppsRotateSecretResponse,
+		ErrorWrapper<RealtimeSfuAppsRotateSecretStatus400 | RealtimeSfuAppsRotateSecretStatus500>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RealtimeSfuAppsRotateSecretPath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/realtime/sfu_apps/${encodeURIComponent(String(pathParams.appId))}/secrets/rotate`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -188866,6 +189941,7 @@ export const operationsByPath = {
 	"POST /accounts/{accountId}/access/keys/rotate": accessKeyConfigurationRotateAccessKeys,
 	"GET /accounts/{accountId}/access/logs/access_requests":
 		accessAuthenticationLogsGetAccessAuthenticationLogs,
+	"GET /accounts/{accountId}/access/logs/idp_diagnostics": accessLogsListIdpDiagnostics,
 	"GET /accounts/{accountId}/access/logs/jit_requests": accessJitRequestLogsList,
 	"GET /accounts/{accountId}/access/logs/jit_requests/{knockRequestId}": accessJitRequestLogsGet,
 	"GET /accounts/{accountId}/access/logs/scim/updates":
@@ -189533,11 +190609,12 @@ export const operationsByPath = {
 		accountsBrowserExtensionConfigExtensionEventsSearch,
 	"POST /accounts/{accountId}/browser-extension/config/logs/extension-events/timeseries":
 		accountsBrowserExtensionConfigExtensionEventsTimeseries,
-	"GET /accounts/{accountId}/browser-isolation/watermarks": listWatermarks,
-	"POST /accounts/{accountId}/browser-isolation/watermarks": createWatermark,
-	"DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": deleteWatermark,
-	"GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": getWatermark,
-	"PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": updateWatermark,
+	"GET /accounts/{accountId}/browser-isolation/watermarks": listWatermarksDeprecated,
+	"POST /accounts/{accountId}/browser-isolation/watermarks": createWatermarkDeprecated,
+	"DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}":
+		deleteWatermarkDeprecated,
+	"GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": getWatermarkDeprecated,
+	"PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}": updateWatermarkDeprecated,
 	"POST /accounts/{accountId}/browser-rendering/accessibilityTree":
 		brapiPostAccessibilityTreeBrowserRenderingDeprecated,
 	"POST /accounts/{accountId}/browser-rendering/batch": brapiPostBatchBrowserRenderingDeprecated,
@@ -189645,6 +190722,11 @@ export const operationsByPath = {
 	"POST /accounts/{accountId}/browser-run/script": brapiPostScript,
 	"POST /accounts/{accountId}/browser-run/script/{sessionId}": brapiPostScriptSessionExecute,
 	"POST /accounts/{accountId}/browser-run/snapshot": brapiPostSnapshot,
+	"GET /accounts/{accountId}/browser/watermarks": listWatermarks,
+	"POST /accounts/{accountId}/browser/watermarks": createWatermark,
+	"DELETE /accounts/{accountId}/browser/watermarks/{watermarkId}": deleteWatermark,
+	"GET /accounts/{accountId}/browser/watermarks/{watermarkId}": getWatermark,
+	"PUT /accounts/{accountId}/browser/watermarks/{watermarkId}": updateWatermark,
 	"GET /accounts/{accountId}/builds/account/limits": getAccountLimits,
 	"GET /accounts/{accountId}/builds/builds": getBuildsByVersionIds,
 	"GET /accounts/{accountId}/builds/builds/latest": getLatestBuildsByScripts,
@@ -189704,6 +190786,7 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/calls/apps/{appId}": callsAppsDeleteApp,
 	"GET /accounts/{accountId}/calls/apps/{appId}": callsAppsRetrieveAppDetails,
 	"PUT /accounts/{accountId}/calls/apps/{appId}": callsAppsUpdateAppDetails,
+	"POST /accounts/{accountId}/calls/apps/{appId}/secrets/rotate": callsAppsRotateSecret,
 	"GET /accounts/{accountId}/calls/turn_keys": callsTurnKeyList,
 	"POST /accounts/{accountId}/calls/turn_keys": callsTurnKeyCreate,
 	"DELETE /accounts/{accountId}/calls/turn_keys/{keyId}": callsDeleteTurnKey,
@@ -190346,8 +191429,11 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/d1/insights/recommendations": d1ListInsightsRecommendations,
 	"GET /accounts/{accountId}/d1/insights/settings": d1GetInsightsSettings,
 	"PUT /accounts/{accountId}/d1/insights/settings": d1UpdateInsightsSettings,
+	"POST /accounts/{accountId}/data-security/posture/actions/jobs": createAssetRemediationJobs,
 	"GET /accounts/{accountId}/data-security/posture/asset_schemas": listAssetSchemas,
 	"GET /accounts/{accountId}/data-security/posture/asset_schemas/{assetClass}": getAssetSchema,
+	"GET /accounts/{accountId}/data-security/posture/asset_schemas/{assetClass}/action_types":
+		listAssetSchemaActionTypes,
 	"GET /accounts/{accountId}/data-security/posture/content": listContentAssets,
 	"POST /accounts/{accountId}/data-security/posture/content/export": createContentExport,
 	"GET /accounts/{accountId}/data-security/posture/exports": listExportJobs,
@@ -191685,6 +192771,15 @@ export const operationsByPath = {
 		oauthClientsDeleteRotatedSecret,
 	"POST /accounts/{accountId}/oauth_clients/{oauthClientId}/rotate_secret":
 		oauthClientsRotateSecret,
+	"GET /accounts/{accountId}/observability/config": observabilityConfigGet,
+	"DELETE /accounts/{accountId}/observability/config/datasets/{dataset}":
+		observabilityConfigDatasetsDelete,
+	"GET /accounts/{accountId}/observability/config/datasets/{dataset}":
+		observabilityConfigDatasetsGet,
+	"PUT /accounts/{accountId}/observability/config/datasets/{dataset}":
+		observabilityConfigDatasetsUpdate,
+	"GET /accounts/{accountId}/observability/config/effective": observabilityConfigEffectiveGet,
+	"GET /accounts/{accountId}/observability/datasets": observabilityDatasetsList,
 	"GET /accounts/{accountId}/observability/usage/limit": observabilityUsageLimitGet,
 	"GET /accounts/{accountId}/one/applications": listApplicationsV2,
 	"GET /accounts/{accountId}/one/applications/{applicationId}": getApplicationV2,
@@ -191697,8 +192792,13 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/one/integrations/{id}": deleteIntegrationV2,
 	"GET /accounts/{accountId}/one/integrations/{id}": getIntegrationV2,
 	"PATCH /accounts/{accountId}/one/integrations/{id}": updateIntegrationV2,
+	"GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}": getOauthAppV2,
+	"GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/global-grants":
+		listOauthAppGlobalGrantsV2,
+	"GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/users": listOauthAppUsersV2,
 	"POST /accounts/{accountId}/one/integrations/{id}/pause": pauseIntegrationV2,
 	"POST /accounts/{accountId}/one/integrations/{id}/resume": resumeIntegrationV2,
+	"GET /accounts/{accountId}/one/oauth-apps": listOauthAppsV2,
 	"GET /accounts/{accountId}/organizations": accountsListAccountOrganizations,
 	"GET /accounts/{accountId}/pages/projects": pagesProjectGetProjects,
 	"POST /accounts/{accountId}/pages/projects": pagesProjectCreateProject,
@@ -192021,6 +193121,8 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsDelete,
 	"GET /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsGet,
 	"PUT /accounts/{accountId}/realtime/sfu_apps/{appId}": realtimeSfuAppsUpdate,
+	"POST /accounts/{accountId}/realtime/sfu_apps/{appId}/secrets/rotate":
+		realtimeSfuAppsRotateSecret,
 	"GET /accounts/{accountId}/realtime/turn_keys": realtimeTurnKeysList,
 	"POST /accounts/{accountId}/realtime/turn_keys": realtimeTurnKeysCreate,
 	"DELETE /accounts/{accountId}/realtime/turn_keys/{keyId}": realtimeTurnKeysDelete,
@@ -194923,6 +196025,9 @@ export const operationsByTag = {
 	accessAuthenticationLogs: {
 		accessAuthenticationLogsGetAccessAuthenticationLogs,
 	},
+	accessIdentityProviderDiagnostics: {
+		accessLogsListIdpDiagnostics,
+	},
 	accessJitRequestLogs: {
 		accessJitRequestLogsList,
 		accessJitRequestLogsGet,
@@ -195505,6 +196610,11 @@ export const operationsByTag = {
 		accountsBrowserExtensionInventoriesGet,
 	},
 	watermarks: {
+		listWatermarksDeprecated,
+		createWatermarkDeprecated,
+		deleteWatermarkDeprecated,
+		getWatermarkDeprecated,
+		updateWatermarkDeprecated,
 		listWatermarks,
 		createWatermark,
 		deleteWatermark,
@@ -195663,11 +196773,13 @@ export const operationsByTag = {
 		callsAppsDeleteApp,
 		callsAppsRetrieveAppDetails,
 		callsAppsUpdateAppDetails,
+		callsAppsRotateSecret,
 		realtimeSfuAppsList,
 		realtimeSfuAppsCreate,
 		realtimeSfuAppsDelete,
 		realtimeSfuAppsGet,
 		realtimeSfuAppsUpdate,
+		realtimeSfuAppsRotateSecret,
 	},
 	realtimeTurnKeys: {
 		callsTurnKeyList,
@@ -196265,6 +197377,10 @@ export const operationsByTag = {
 		d1ListInsightsRecommendations,
 		d1GetInsightsSettings,
 		d1UpdateInsightsSettings,
+	},
+	actions: {
+		createAssetRemediationJobs,
+		listAssetSchemaActionTypes,
 	},
 	assetSchemas: {
 		listAssetSchemas,
@@ -197616,6 +198732,12 @@ export const operationsByTag = {
 		networkQualityCreateAuthorizationToken,
 	},
 	observability: {
+		observabilityConfigGet,
+		observabilityConfigDatasetsDelete,
+		observabilityConfigDatasetsGet,
+		observabilityConfigDatasetsUpdate,
+		observabilityConfigEffectiveGet,
+		observabilityDatasetsList,
 		observabilityUsageLimitGet,
 		zoneObservabilityTracingRulesDelete,
 		zoneObservabilityTracingRulesGet,
@@ -197630,8 +198752,12 @@ export const operationsByTag = {
 		deleteIntegrationV2,
 		getIntegrationV2,
 		updateIntegrationV2,
+		getOauthAppV2,
+		listOauthAppGlobalGrantsV2,
+		listOauthAppUsersV2,
 		pauseIntegrationV2,
 		resumeIntegrationV2,
+		listOauthAppsV2,
 	},
 	pagesProject: {
 		pagesProjectGetProjects,
@@ -200380,6 +201506,9 @@ export const tagDictionary = {
 	accessAuthenticationLogs: {
 		GET: ["accessAuthenticationLogsGetAccessAuthenticationLogs"],
 	},
+	accessIdentityProviderDiagnostics: {
+		GET: ["accessLogsListIdpDiagnostics"],
+	},
 	accessJitRequestLogs: {
 		GET: ["accessJitRequestLogsList", "accessJitRequestLogsGet"],
 	},
@@ -200987,10 +202116,10 @@ export const tagDictionary = {
 		GET: ["accountsBrowserExtensionInventoriesList", "accountsBrowserExtensionInventoriesGet"],
 	},
 	watermarks: {
-		GET: ["listWatermarks", "getWatermark"],
-		POST: ["createWatermark"],
-		DELETE: ["deleteWatermark"],
-		PUT: ["updateWatermark"],
+		GET: ["listWatermarksDeprecated", "getWatermarkDeprecated", "listWatermarks", "getWatermark"],
+		POST: ["createWatermarkDeprecated", "createWatermark"],
+		DELETE: ["deleteWatermarkDeprecated", "deleteWatermark"],
+		PUT: ["updateWatermarkDeprecated", "updateWatermark"],
 	},
 	brapi: {
 		POST: [
@@ -201148,7 +202277,12 @@ export const tagDictionary = {
 			"realtimeSfuAppsList",
 			"realtimeSfuAppsGet",
 		],
-		POST: ["callsAppsCreateANewApp", "realtimeSfuAppsCreate"],
+		POST: [
+			"callsAppsCreateANewApp",
+			"callsAppsRotateSecret",
+			"realtimeSfuAppsCreate",
+			"realtimeSfuAppsRotateSecret",
+		],
 		DELETE: ["callsAppsDeleteApp", "realtimeSfuAppsDelete"],
 		PUT: ["callsAppsUpdateAppDetails", "realtimeSfuAppsUpdate"],
 	},
@@ -201765,6 +202899,10 @@ export const tagDictionary = {
 		DELETE: ["d1DeleteDatabase"],
 		PATCH: ["d1UpdatePartialDatabase"],
 		PUT: ["d1UpdateDatabase", "d1UpdateInsightsSettings"],
+	},
+	actions: {
+		POST: ["createAssetRemediationJobs"],
+		GET: ["listAssetSchemaActionTypes"],
 	},
 	assetSchemas: {
 		GET: ["listAssetSchemas", "getAssetSchema"],
@@ -203243,16 +204381,31 @@ export const tagDictionary = {
 	},
 	observability: {
 		GET: [
+			"observabilityConfigGet",
+			"observabilityConfigDatasetsGet",
+			"observabilityConfigEffectiveGet",
+			"observabilityDatasetsList",
 			"observabilityUsageLimitGet",
 			"zoneObservabilityTracingRulesGet",
 			"zoneObservabilityTracingSettingsGet",
 		],
-		DELETE: ["zoneObservabilityTracingRulesDelete", "zoneObservabilityTracingSettingsDelete"],
-		PUT: ["zoneObservabilityTracingRulesUpdate"],
+		DELETE: [
+			"observabilityConfigDatasetsDelete",
+			"zoneObservabilityTracingRulesDelete",
+			"zoneObservabilityTracingSettingsDelete",
+		],
+		PUT: ["observabilityConfigDatasetsUpdate", "zoneObservabilityTracingRulesUpdate"],
 		PATCH: ["zoneObservabilityTracingSettingsUpdate"],
 	},
 	integrations: {
-		GET: ["listIntegrationsV2", "getIntegrationV2"],
+		GET: [
+			"listIntegrationsV2",
+			"getIntegrationV2",
+			"getOauthAppV2",
+			"listOauthAppGlobalGrantsV2",
+			"listOauthAppUsersV2",
+			"listOauthAppsV2",
+		],
 		POST: ["createIntegrationV2", "pauseIntegrationV2", "resumeIntegrationV2"],
 		DELETE: ["deleteIntegrationV2"],
 		PATCH: ["updateIntegrationV2"],

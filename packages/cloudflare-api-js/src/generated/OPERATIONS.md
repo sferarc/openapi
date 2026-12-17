@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -1088,6 +1088,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 | --- | --- | --- |
 | `client.api.accessAuthenticationLogs.accessAuthenticationLogsGetAccessAuthenticationLogs` | `GET /accounts/{accountId}/access/logs/access_requests` | Get Access authentication logs |
 
+## accessIdentityProviderDiagnostics
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.accessIdentityProviderDiagnostics.accessLogsListIdpDiagnostics` | `GET /accounts/{accountId}/access/logs/idp_diagnostics` | List Access identity provider diagnostic sessions |
+
 ## accessJitRequestLogs
 
 | Call | Request | Summary |
@@ -1904,11 +1910,16 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.watermarks.listWatermarks` | `GET /accounts/{accountId}/browser-isolation/watermarks` | List all watermarks for an account |
-| `client.api.watermarks.createWatermark` | `POST /accounts/{accountId}/browser-isolation/watermarks` | Create a new watermark |
-| `client.api.watermarks.deleteWatermark` | `DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Delete a watermark |
-| `client.api.watermarks.getWatermark` | `GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Get a specific watermark |
-| `client.api.watermarks.updateWatermark` | `PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Update a watermark |
+| `client.api.watermarks.listWatermarksDeprecated` | `GET /accounts/{accountId}/browser-isolation/watermarks` | List all watermarks for an account |
+| `client.api.watermarks.createWatermarkDeprecated` | `POST /accounts/{accountId}/browser-isolation/watermarks` | Create a new watermark |
+| `client.api.watermarks.deleteWatermarkDeprecated` | `DELETE /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Delete a watermark |
+| `client.api.watermarks.getWatermarkDeprecated` | `GET /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Get a specific watermark |
+| `client.api.watermarks.updateWatermarkDeprecated` | `PUT /accounts/{accountId}/browser-isolation/watermarks/{watermarkId}` | Update a watermark |
+| `client.api.watermarks.listWatermarks` | `GET /accounts/{accountId}/browser/watermarks` | List all watermarks for an account |
+| `client.api.watermarks.createWatermark` | `POST /accounts/{accountId}/browser/watermarks` | Create a new watermark |
+| `client.api.watermarks.deleteWatermark` | `DELETE /accounts/{accountId}/browser/watermarks/{watermarkId}` | Delete a watermark |
+| `client.api.watermarks.getWatermark` | `GET /accounts/{accountId}/browser/watermarks/{watermarkId}` | Get a specific watermark |
+| `client.api.watermarks.updateWatermark` | `PUT /accounts/{accountId}/browser/watermarks/{watermarkId}` | Update a watermark |
 
 ## brapi
 
@@ -2095,11 +2106,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 | `client.api.realtimeSfuApps.callsAppsDeleteApp` | `DELETE /accounts/{accountId}/calls/apps/{appId}` | Delete an SFU app (deprecated endpoint) |
 | `client.api.realtimeSfuApps.callsAppsRetrieveAppDetails` | `GET /accounts/{accountId}/calls/apps/{appId}` | Retrieve SFU app details (deprecated endpoint) |
 | `client.api.realtimeSfuApps.callsAppsUpdateAppDetails` | `PUT /accounts/{accountId}/calls/apps/{appId}` | Update SFU app details (deprecated endpoint) |
+| `client.api.realtimeSfuApps.callsAppsRotateSecret` | `POST /accounts/{accountId}/calls/apps/{appId}/secrets/rotate` | Rotate an SFU app secret (deprecated endpoint) |
 | `client.api.realtimeSfuApps.realtimeSfuAppsList` | `GET /accounts/{accountId}/realtime/sfu_apps` | List apps |
 | `client.api.realtimeSfuApps.realtimeSfuAppsCreate` | `POST /accounts/{accountId}/realtime/sfu_apps` | Create an SFU app |
 | `client.api.realtimeSfuApps.realtimeSfuAppsDelete` | `DELETE /accounts/{accountId}/realtime/sfu_apps/{appId}` | Delete an SFU app |
 | `client.api.realtimeSfuApps.realtimeSfuAppsGet` | `GET /accounts/{accountId}/realtime/sfu_apps/{appId}` | Retrieve SFU app details |
 | `client.api.realtimeSfuApps.realtimeSfuAppsUpdate` | `PUT /accounts/{accountId}/realtime/sfu_apps/{appId}` | Update SFU app details |
+| `client.api.realtimeSfuApps.realtimeSfuAppsRotateSecret` | `POST /accounts/{accountId}/realtime/sfu_apps/{appId}/secrets/rotate` | Rotate an SFU app secret |
 
 ## realtimeTurnKeys
 
@@ -2883,6 +2896,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 | `client.api.d1.d1ListInsightsRecommendations` | `GET /accounts/{accountId}/d1/insights/recommendations` | List D1 Index Recommendations |
 | `client.api.d1.d1GetInsightsSettings` | `GET /accounts/{accountId}/d1/insights/settings` | Get D1 Insights Settings |
 | `client.api.d1.d1UpdateInsightsSettings` | `PUT /accounts/{accountId}/d1/insights/settings` | Update D1 Insights Settings |
+
+## actions
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.actions.createAssetRemediationJobs` | `POST /accounts/{accountId}/data-security/posture/actions/jobs` | Create asset remediation jobs |
+| `client.api.actions.listAssetSchemaActionTypes` | `GET /accounts/{accountId}/data-security/posture/asset_schemas/{assetClass}/action_types` | List action types for an asset class |
 
 ## assetSchemas
 
@@ -4675,6 +4695,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
+| `client.api.observability.observabilityConfigGet` | `GET /accounts/{accountId}/observability/config` | Get observability config |
+| `client.api.observability.observabilityConfigDatasetsDelete` | `DELETE /accounts/{accountId}/observability/config/datasets/{dataset}` | Delete dataset observability config |
+| `client.api.observability.observabilityConfigDatasetsGet` | `GET /accounts/{accountId}/observability/config/datasets/{dataset}` | Get dataset observability config |
+| `client.api.observability.observabilityConfigDatasetsUpdate` | `PUT /accounts/{accountId}/observability/config/datasets/{dataset}` | Replace dataset observability config |
+| `client.api.observability.observabilityConfigEffectiveGet` | `GET /accounts/{accountId}/observability/config/effective` | Get effective observability config |
+| `client.api.observability.observabilityDatasetsList` | `GET /accounts/{accountId}/observability/datasets` | List configurable datasets |
 | `client.api.observability.observabilityUsageLimitGet` | `GET /accounts/{accountId}/observability/usage/limit` | Get usage limit status |
 | `client.api.observability.zoneObservabilityTracingRulesDelete` | `DELETE /zones/{zoneId}/observability/tracing/rules` | Delete zone trace rules |
 | `client.api.observability.zoneObservabilityTracingRulesGet` | `GET /zones/{zoneId}/observability/tracing/rules` | View zone trace rules |
@@ -4692,8 +4718,12 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4099 operatio
 | `client.api.integrations.deleteIntegrationV2` | `DELETE /accounts/{accountId}/one/integrations/{id}` | Delete integration |
 | `client.api.integrations.getIntegrationV2` | `GET /accounts/{accountId}/one/integrations/{id}` | Get integration details |
 | `client.api.integrations.updateIntegrationV2` | `PATCH /accounts/{accountId}/one/integrations/{id}` | Update integration |
+| `client.api.integrations.getOauthAppV2` | `GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}` | Get OAuth app |
+| `client.api.integrations.listOauthAppGlobalGrantsV2` | `GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/global-grants` | List OAuth app global grants |
+| `client.api.integrations.listOauthAppUsersV2` | `GET /accounts/{accountId}/one/integrations/{id}/oauth-apps/{appId}/users` | List OAuth app users |
 | `client.api.integrations.pauseIntegrationV2` | `POST /accounts/{accountId}/one/integrations/{id}/pause` | Pause integration |
 | `client.api.integrations.resumeIntegrationV2` | `POST /accounts/{accountId}/one/integrations/{id}/resume` | Resume integration |
+| `client.api.integrations.listOauthAppsV2` | `GET /accounts/{accountId}/one/oauth-apps` | List OAuth apps |
 
 ## pagesProject
 
