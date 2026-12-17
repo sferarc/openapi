@@ -6568,6 +6568,16 @@ export const userEventPayloadChangedFieldsEnum4 = {
 export type UserEventPayloadChangedFieldsEnum4Key =
 	(typeof userEventPayloadChangedFieldsEnum4)[keyof typeof userEventPayloadChangedFieldsEnum4];
 
+export const userEventPayloadQueryTypeEnum = {
+	"data-edit": "data-edit",
+	"data-view": "data-view",
+	schema: "schema",
+	user: "user",
+} as const;
+
+export type UserEventPayloadQueryTypeEnumKey =
+	(typeof userEventPayloadQueryTypeEnum)[keyof typeof userEventPayloadQueryTypeEnum];
+
 export const actionEnum = {
 	challenge: "challenge",
 	deny: "deny",
@@ -7710,15 +7720,15 @@ export const userEventPayloadContextEnum = {
 export type UserEventPayloadContextEnumKey =
 	(typeof userEventPayloadContextEnum)[keyof typeof userEventPayloadContextEnum];
 
-export const userEventPayloadQueryTypeEnum = {
+export const userEventPayloadQueryTypeEnum2 = {
 	"data-edit": "data-edit",
 	"data-view": "data-view",
 	schema: "schema",
 	user: "user",
 } as const;
 
-export type UserEventPayloadQueryTypeEnumKey =
-	(typeof userEventPayloadQueryTypeEnum)[keyof typeof userEventPayloadQueryTypeEnum];
+export type UserEventPayloadQueryTypeEnum2Key =
+	(typeof userEventPayloadQueryTypeEnum2)[keyof typeof userEventPayloadQueryTypeEnum2];
 
 export const userEventPayloadActivationEnum = {
 	automatic: "automatic",
@@ -8753,6 +8763,8 @@ export const userEventTypeEnum = {
 	login: "login",
 	"login-connection-linked": "login-connection-linked",
 	"login-connection-unlinked": "login-connection-unlinked",
+	"managed-project-config-updated": "managed-project-config-updated",
+	"managed-project-request-token-created": "managed-project-request-token-created",
 	"manual-deployment-promotion-created": "manual-deployment-promotion-created",
 	"marketplace-auto-card-collection-updated": "marketplace-auto-card-collection-updated",
 	"marketplace-billing-collection-updated": "marketplace-billing-collection-updated",
@@ -9058,6 +9070,7 @@ export const userEventTypeEnum = {
 	"schedule-disabled": "schedule-disabled",
 	"schedule-enabled": "schedule-enabled",
 	"schedule-invoked": "schedule-invoked",
+	"schedule-payload-read": "schedule-payload-read",
 	"schedule-updated": "schedule-updated",
 	"secondary-email-added": "secondary-email-added",
 	"secondary-email-removed": "secondary-email-removed",
@@ -9251,6 +9264,10 @@ export const userEventTypeEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-database-created": "vercel-postgres-database-created",
+	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
+	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
 	"vpc-peering-connection-deleted": "vpc-peering-connection-deleted",
@@ -11530,6 +11547,19 @@ export type UserEvent = {
 				  }
 				| {
 						provider: UserEventPayloadProviderEnum8Key;
+				  }
+				| {
+						configRevision: number;
+						managedProductId: string;
+						projectId: string;
+						projectName: string;
+				  }
+				| {
+						managedProductId: string;
+						method: string;
+						path: string;
+						projectId: string;
+						projectName: string;
 				  }
 				| {
 						projectId: string;
@@ -14013,6 +14043,46 @@ export type UserEvent = {
 						ownerId: string;
 				  }
 				| {
+						branch?: string | undefined;
+						databaseId: string;
+						/**
+						 * @description Set when a deployment's OIDC token, not a user, made the request.
+						 */
+						deploymentId?: string | undefined;
+						environment: string;
+						projectId: string;
+						projectName: string;
+						region: string;
+				  }
+				| {
+						branch?: string | undefined;
+						databaseId: string;
+						environment: string;
+						projectId: string;
+						projectName: string;
+						errorCode: string | null;
+						failedQueryIndex: number | null;
+						/**
+						 * @description Each statement's command tag and row count. Query text and results are never recorded.
+						 */
+						queries: {
+							command: string | null;
+							rowCount?: number | undefined;
+						}[];
+						queryCount: number;
+						queryType: UserEventPayloadQueryTypeEnumKey;
+						readonly: false | true;
+						rolledBack: false | true;
+				  }
+				| {
+						next: {
+							poolTier: string | null;
+						};
+						previous: {
+							poolTier: string | null;
+						};
+				  }
+				| {
 						projectId: string;
 						projectName: string;
 						srcImages: string[];
@@ -15516,7 +15586,7 @@ export type UserEvent = {
 							tables?: string[] | undefined;
 						}[];
 						queryCount: number;
-						queryType: UserEventPayloadQueryTypeEnumKey;
+						queryType: UserEventPayloadQueryTypeEnum2Key;
 						readonly: false | true;
 						resourceId: string;
 						rolledBack: false | true;
@@ -17745,6 +17815,8 @@ export const listEventTypeNameEnum = {
 	login: "login",
 	"login-connection-linked": "login-connection-linked",
 	"login-connection-unlinked": "login-connection-unlinked",
+	"managed-project-config-updated": "managed-project-config-updated",
+	"managed-project-request-token-created": "managed-project-request-token-created",
 	"manual-deployment-promotion-created": "manual-deployment-promotion-created",
 	"marketplace-auto-card-collection-updated": "marketplace-auto-card-collection-updated",
 	"marketplace-billing-collection-updated": "marketplace-billing-collection-updated",
@@ -18050,6 +18122,7 @@ export const listEventTypeNameEnum = {
 	"schedule-disabled": "schedule-disabled",
 	"schedule-enabled": "schedule-enabled",
 	"schedule-invoked": "schedule-invoked",
+	"schedule-payload-read": "schedule-payload-read",
 	"schedule-updated": "schedule-updated",
 	"secondary-email-added": "secondary-email-added",
 	"secondary-email-removed": "secondary-email-removed",
@@ -18243,6 +18316,10 @@ export const listEventTypeNameEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-database-created": "vercel-postgres-database-created",
+	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
+	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
 	"vpc-peering-connection-deleted": "vpc-peering-connection-deleted",
@@ -18667,6 +18744,8 @@ export const listEventTypeReplacedByEnum = {
 	login: "login",
 	"login-connection-linked": "login-connection-linked",
 	"login-connection-unlinked": "login-connection-unlinked",
+	"managed-project-config-updated": "managed-project-config-updated",
+	"managed-project-request-token-created": "managed-project-request-token-created",
 	"manual-deployment-promotion-created": "manual-deployment-promotion-created",
 	"marketplace-auto-card-collection-updated": "marketplace-auto-card-collection-updated",
 	"marketplace-billing-collection-updated": "marketplace-billing-collection-updated",
@@ -18972,6 +19051,7 @@ export const listEventTypeReplacedByEnum = {
 	"schedule-disabled": "schedule-disabled",
 	"schedule-enabled": "schedule-enabled",
 	"schedule-invoked": "schedule-invoked",
+	"schedule-payload-read": "schedule-payload-read",
 	"schedule-updated": "schedule-updated",
 	"secondary-email-added": "secondary-email-added",
 	"secondary-email-removed": "secondary-email-removed",
@@ -19165,6 +19245,10 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-ci-run-approved": "vercel-ci-run-approved",
 	"vercel-ci-run-canceled": "vercel-ci-run-canceled",
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
+	"vercel-postgres-database-created": "vercel-postgres-database-created",
+	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
+	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
 	"vpc-peering-connection-accepted": "vpc-peering-connection-accepted",
 	"vpc-peering-connection-deleted": "vpc-peering-connection-deleted",
@@ -80029,6 +80113,14 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					schedulePayload?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					schedulePayloadPreview?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					schedulePreview?: ACLActionKey[] | undefined;
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -93126,6 +93218,14 @@ export type GetProjectsStatus200 =
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
+									schedulePayload?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
+									schedulePayloadPreview?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
 									schedulePreview?: ACLActionKey[] | undefined;
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -97365,6 +97465,14 @@ export type CreateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				schedule?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -102162,6 +102270,14 @@ export type GetProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				schedulePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -106288,6 +106404,14 @@ export type UpdateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				schedule?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -111405,6 +111529,14 @@ export type UploadProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				schedulePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -115558,6 +115690,14 @@ export type DeleteProjectAvatarStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				schedule?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -127459,6 +127599,14 @@ export type UpdateMicrofrontendsStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				schedulePayload?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				schedulePayloadPreview?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				schedulePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -128720,7 +128868,7 @@ export type ListNamedSandboxesStatusEnumKey =
 
 export type ListNamedSandboxesQuery = {
 	/**
-	 * @description The unique identifier or name of the project to list named sandboxes for.
+	 * @description The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.
 	 * @example prj_abc123
 	 */
 	project?: string | undefined;
