@@ -448,41 +448,41 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operatio
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByArc` | `GET /radar/email/routing/summary/arc` | Get email ARC validation summary |
-| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByDkim` | `GET /radar/email/routing/summary/dkim` | Get email DKIM validation summary |
-| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByDmarc` | `GET /radar/email/routing/summary/dmarc` | Get email DMARC validation summary |
+| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByArc` | `GET /radar/email/routing/summary/arc` | Get email routing ARC validation summary |
+| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByDkim` | `GET /radar/email/routing/summary/dkim` | Get email routing DKIM validation summary |
+| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByDmarc` | `GET /radar/email/routing/summary/dmarc` | Get email routing DMARC validation summary |
 | `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByEncrypted` | `GET /radar/email/routing/summary/encrypted` | Get email encryption status summary |
 | `client.api.radarEmailRouting.radarGetEmailRoutingSummaryByIpVersion` | `GET /radar/email/routing/summary/ip_version` | Get email IP version summary |
-| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryBySpf` | `GET /radar/email/routing/summary/spf` | Get email SPF validation summary |
+| `client.api.radarEmailRouting.radarGetEmailRoutingSummaryBySpf` | `GET /radar/email/routing/summary/spf` | Get email routing SPF validation summary |
 | `client.api.radarEmailRouting.radarGetEmailRoutingSummary` | `GET /radar/email/routing/summary/{dimension}` | Get email routing summary by dimension |
-| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByArc` | `GET /radar/email/routing/timeseries_groups/arc` | Get email ARC validation time series |
-| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByDkim` | `GET /radar/email/routing/timeseries_groups/dkim` | Get email DKIM validation time series |
-| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByDmarc` | `GET /radar/email/routing/timeseries_groups/dmarc` | Get email DMARC validation time series |
+| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByArc` | `GET /radar/email/routing/timeseries_groups/arc` | Get email routing ARC validation time series |
+| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByDkim` | `GET /radar/email/routing/timeseries_groups/dkim` | Get email routing DKIM validation time series |
+| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByDmarc` | `GET /radar/email/routing/timeseries_groups/dmarc` | Get email routing DMARC validation time series |
 | `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByEncrypted` | `GET /radar/email/routing/timeseries_groups/encrypted` | Get email encryption status time series |
 | `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupByIpVersion` | `GET /radar/email/routing/timeseries_groups/ip_version` | Get email IP version time series |
-| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupBySpf` | `GET /radar/email/routing/timeseries_groups/spf` | Get email SPF validation time series |
+| `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroupBySpf` | `GET /radar/email/routing/timeseries_groups/spf` | Get email routing SPF validation time series |
 | `client.api.radarEmailRouting.radarGetEmailRoutingTimeseriesGroup` | `GET /radar/email/routing/timeseries_groups/{dimension}` | Get email routing time series grouped by dimension |
 
 ## radarEmailSecurity
 
 | Call | Request | Summary |
 | --- | --- | --- |
-| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByArc` | `GET /radar/email/security/summary/arc` | Get email ARC validation summary |
-| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByDkim` | `GET /radar/email/security/summary/dkim` | Get email DKIM validation summary |
-| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByDmarc` | `GET /radar/email/security/summary/dmarc` | Get email DMARC validation summary |
+| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByArc` | `GET /radar/email/security/summary/arc` | Get email security ARC validation summary |
+| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByDkim` | `GET /radar/email/security/summary/dkim` | Get email security DKIM validation summary |
+| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByDmarc` | `GET /radar/email/security/summary/dmarc` | Get email security DMARC validation summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByMalicious` | `GET /radar/email/security/summary/malicious` | Get email malicious classification summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryBySpam` | `GET /radar/email/security/summary/spam` | Get email spam classification summary |
-| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryBySpf` | `GET /radar/email/security/summary/spf` | Get email SPF validation summary |
+| `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryBySpf` | `GET /radar/email/security/summary/spf` | Get email security SPF validation summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryBySpoof` | `GET /radar/email/security/summary/spoof` | Get email spoof classification summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByThreatCategory` | `GET /radar/email/security/summary/threat_category` | Get email threat category summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummaryByTlsVersion` | `GET /radar/email/security/summary/tls_version` | Get email TLS version summary |
 | `client.api.radarEmailSecurity.radarGetEmailSecuritySummary` | `GET /radar/email/security/summary/{dimension}` | Get email security summary by dimension |
-| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByArc` | `GET /radar/email/security/timeseries_groups/arc` | Get email ARC validation time series |
-| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByDkim` | `GET /radar/email/security/timeseries_groups/dkim` | Get email DKIM validation time series |
-| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByDmarc` | `GET /radar/email/security/timeseries_groups/dmarc` | Get email DMARC validation time series |
+| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByArc` | `GET /radar/email/security/timeseries_groups/arc` | Get email security ARC validation time series |
+| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByDkim` | `GET /radar/email/security/timeseries_groups/dkim` | Get email security DKIM validation time series |
+| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByDmarc` | `GET /radar/email/security/timeseries_groups/dmarc` | Get email security DMARC validation time series |
 | `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByMalicious` | `GET /radar/email/security/timeseries_groups/malicious` | Get email malicious classification time series |
 | `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupBySpam` | `GET /radar/email/security/timeseries_groups/spam` | Get email spam classification time series |
-| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupBySpf` | `GET /radar/email/security/timeseries_groups/spf` | Get email SPF validation time series |
+| `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupBySpf` | `GET /radar/email/security/timeseries_groups/spf` | Get email security SPF validation time series |
 | `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupBySpoof` | `GET /radar/email/security/timeseries_groups/spoof` | Get email spoof classification time series |
 | `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByThreatCategory` | `GET /radar/email/security/timeseries_groups/threat_category` | Get email threat category time series |
 | `client.api.radarEmailSecurity.radarGetEmailSecurityTimeseriesGroupByTlsVersion` | `GET /radar/email/security/timeseries_groups/tls_version` | Get email TLS version time series |

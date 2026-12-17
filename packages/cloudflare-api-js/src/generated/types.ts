@@ -49018,6 +49018,10 @@ export type FlagshipBaseCondition = {
    * @maxLength 64
    */
   attribute: string;
+  /**
+   * @description Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.
+   */
+  case_sensitive?: boolean | undefined;
   operator: FlagshipBaseConditionOperatorEnumKey;
   value: FlagshipJsonValue;
 }
@@ -56197,7 +56201,10 @@ export type LexCreateDatasetRequest = {
   dataset: string;
   /**
    * @description Controls which fields the API ingests. Defaults to all available
-   * fields when absent.
+   * fields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:
+   * selecting a partial subset of fields on dataset creation is
+   * rejected with HTTP 400 (omitting `fields` or enabling all
+   * available fields remains allowed).
    *
    */
   fields?: LexLogField[] | undefined;
@@ -56372,7 +56379,11 @@ export type LexUpdateDatasetRequest = {
   enabled: boolean;
   /**
    * @description Controls which fields the API ingests after the update. Defaults
-   * to all available fields when absent.
+   * to all available fields when absent. Deprecated from
+   * 2027-01-01T00:00:00Z onwards: changing the field selection to a
+   * different partial subset is rejected with HTTP 400 (omitting
+   * `fields`, enabling all available fields, or resending the
+   * dataset's existing field selection remains allowed).
    *
    */
   fields?: LexLogField[] | undefined;
@@ -90158,11 +90169,6 @@ export type RulesetsSetConfigRule = RulesetsRuleSchema & {
      */
     rocket_loader?: boolean | undefined;
     /**
-     * @description Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
-     * @example true
-     */
-    search_for_agents?: boolean | undefined;
-    /**
      * @description The Security Level to configure.
      * @example off
      */
@@ -90184,12 +90190,16 @@ export type RulesetsSetConfigRule = RulesetsRuleSchema & {
      */
     sxg?: boolean | undefined;
     /**
+     * @description Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.
+     */
+    webmcp_default_packs?: true | undefined;
+    /**
      * @description Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.
      * @example true
      */
     webmcp_enabled?: boolean | undefined;
     /**
-     * @description Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
+     * @description Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
      * @example ["c2pa","mcp-server-client"]
      */
     webmcp_packs?: string[] | undefined;
@@ -91112,11 +91122,6 @@ export type RulesetsSetConfigRuleWritable = RulesetsRuleWritable & {
      */
     rocket_loader?: boolean | undefined;
     /**
-     * @description Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
-     * @example true
-     */
-    search_for_agents?: boolean | undefined;
-    /**
      * @description The Security Level to configure.
      * @example off
      */
@@ -91138,12 +91143,16 @@ export type RulesetsSetConfigRuleWritable = RulesetsRuleWritable & {
      */
     sxg?: boolean | undefined;
     /**
+     * @description Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.
+     */
+    webmcp_default_packs?: true | undefined;
+    /**
      * @description Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.
      * @example true
      */
     webmcp_enabled?: boolean | undefined;
     /**
-     * @description Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
+     * @description Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
      * @example ["c2pa","mcp-server-client"]
      */
     webmcp_packs?: string[] | undefined;
@@ -130255,7 +130264,7 @@ export type RadarGetAgentReadinessSummaryQuery = {
   name?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAgentReadinessSummaryFormatEnumKey | undefined;
 }
@@ -130419,7 +130428,7 @@ export type RadarGetAiBotsSummaryByUserAgentQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiBotsSummaryByUserAgentFormatEnumKey | undefined;
 }
@@ -130731,7 +130740,7 @@ export type RadarGetAiBotsSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiBotsSummaryFormatEnumKey | undefined;
 }
@@ -131035,7 +131044,7 @@ export type RadarGetAiBotsTimeseriesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiBotsTimeseriesFormatEnumKey | undefined;
 }
@@ -131289,7 +131298,7 @@ export type RadarGetAiBotsTimeseriesGroupByUserAgentQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiBotsTimeseriesGroupByUserAgentFormatEnumKey | undefined;
 }
@@ -131644,7 +131653,7 @@ export type RadarGetAiBotsTimeseriesGroupQuery = {
   normalization?: RadarGetAiBotsTimeseriesGroupNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiBotsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -131875,7 +131884,7 @@ export type RadarGetAiInferenceSummaryByModelQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceSummaryByModelFormatEnumKey | undefined;
 }
@@ -132094,7 +132103,7 @@ export type RadarGetAiInferenceSummaryByTaskQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceSummaryByTaskFormatEnumKey | undefined;
 }
@@ -132342,7 +132351,7 @@ export type RadarGetAiInferenceSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceSummaryFormatEnumKey | undefined;
 }
@@ -132572,7 +132581,7 @@ export type RadarGetAiInferenceTimeseriesGroupByModelQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceTimeseriesGroupByModelFormatEnumKey | undefined;
 }
@@ -132820,7 +132829,7 @@ export type RadarGetAiInferenceTimeseriesGroupByTaskQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceTimeseriesGroupByTaskFormatEnumKey | undefined;
 }
@@ -133110,7 +133119,7 @@ export type RadarGetAiInferenceTimeseriesGroupQuery = {
   normalization?: RadarGetAiInferenceTimeseriesGroupNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiInferenceTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -133336,7 +133345,7 @@ export type RadarGetAiMarkdownForAgentsSummaryQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiMarkdownForAgentsSummaryFormatEnumKey | undefined;
 }
@@ -133566,7 +133575,7 @@ export type RadarGetAiMarkdownForAgentsTimeseriesQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAiMarkdownForAgentsTimeseriesFormatEnumKey | undefined;
 }
@@ -134048,7 +134057,7 @@ export type RadarGetAnnotationsQuery = {
   bot?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAnnotationsFormatEnumKey | undefined;
 }
@@ -134473,7 +134482,7 @@ export type RadarGetAnnotationsOutagesQuery = {
   bot?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAnnotationsOutagesFormatEnumKey | undefined;
 }
@@ -134659,7 +134668,7 @@ export type RadarGetAnnotationsOutagesTopQuery = {
   dateEnd?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAnnotationsOutagesTopFormatEnumKey | undefined;
 }
@@ -134736,7 +134745,7 @@ export type RadarGetAnnotationByIdFormatEnumKey = (typeof radarGetAnnotationById
 export type RadarGetAnnotationByIdQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAnnotationByIdFormatEnumKey | undefined;
 }
@@ -135059,7 +135068,7 @@ export type RadarGetDnsAs112TimeseriesByDnssecQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesByDnssecResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByDnssecFormatEnumKey | undefined;
 }
@@ -135429,7 +135438,7 @@ export type RadarGetDnsAs112TimeseriesByEdnsQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesByEdnsResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByEdnsFormatEnumKey | undefined;
 }
@@ -135799,7 +135808,7 @@ export type RadarGetDnsAs112TimeseriesByIpVersionQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesByIpVersionResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByIpVersionFormatEnumKey | undefined;
 }
@@ -136156,7 +136165,7 @@ export type RadarGetDnsAs112TimeseriesByProtocolQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesByProtocolResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByProtocolFormatEnumKey | undefined;
 }
@@ -136446,7 +136455,7 @@ export type RadarGetDnsAs112TimeseriesByQueryTypeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByQueryTypeFormatEnumKey | undefined;
 }
@@ -136785,7 +136794,7 @@ export type RadarGetDnsAs112TimeseriesByResponseCodesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesByResponseCodesFormatEnumKey | undefined;
 }
@@ -137170,7 +137179,7 @@ export type RadarGetDnsAs112SummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112SummaryFormatEnumKey | undefined;
 }
@@ -137543,7 +137552,7 @@ export type RadarGetDnsAs112TimeseriesQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesFormatEnumKey | undefined;
 }
@@ -137925,7 +137934,7 @@ export type RadarGetDnsAs112TimeseriesGroupByDnssecQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesGroupByDnssecResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByDnssecFormatEnumKey | undefined;
 }
@@ -138313,7 +138322,7 @@ export type RadarGetDnsAs112TimeseriesGroupByEdnsQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesGroupByEdnsResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByEdnsFormatEnumKey | undefined;
 }
@@ -138701,7 +138710,7 @@ export type RadarGetDnsAs112TimeseriesGroupByIpVersionQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesGroupByIpVersionResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -139076,7 +139085,7 @@ export type RadarGetDnsAs112TimeseriesGroupByProtocolQuery = {
   responseCode?: RadarGetDnsAs112TimeseriesGroupByProtocolResponseCodeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByProtocolFormatEnumKey | undefined;
 }
@@ -139374,7 +139383,7 @@ export type RadarGetDnsAs112TimeseriesGroupByQueryTypeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByQueryTypeFormatEnumKey | undefined;
 }
@@ -139742,7 +139751,7 @@ export type RadarGetDnsAs112TimeseriesGroupByResponseCodesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupByResponseCodesFormatEnumKey | undefined;
 }
@@ -140156,7 +140165,7 @@ export type RadarGetDnsAs112TimeseriesGroupQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TimeseriesGroupFormatEnumKey | undefined;
 }
@@ -140398,7 +140407,7 @@ export type RadarGetDnsAs112TopLocationsQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TopLocationsFormatEnumKey | undefined;
 }
@@ -140646,7 +140655,7 @@ export type RadarGetDnsAs112TopLocationsByDnssecQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TopLocationsByDnssecFormatEnumKey | undefined;
 }
@@ -140894,7 +140903,7 @@ export type RadarGetDnsAs112TopLocationsByEdnsQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TopLocationsByEdnsFormatEnumKey | undefined;
 }
@@ -141158,7 +141167,7 @@ export type RadarGetAttacksLayer3SummaryByBitrateQuery = {
   direction?: RadarGetAttacksLayer3SummaryByBitrateDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByBitrateFormatEnumKey | undefined;
 }
@@ -141445,7 +141454,7 @@ export type RadarGetAttacksLayer3SummaryByDurationQuery = {
   direction?: RadarGetAttacksLayer3SummaryByDurationDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByDurationFormatEnumKey | undefined;
 }
@@ -141743,7 +141752,7 @@ export type RadarGetAttacksLayer3SummaryByIndustryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByIndustryFormatEnumKey | undefined;
 }
@@ -141992,7 +142001,7 @@ export type RadarGetAttacksLayer3SummaryByIpVersionQuery = {
   direction?: RadarGetAttacksLayer3SummaryByIpVersionDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByIpVersionFormatEnumKey | undefined;
 }
@@ -142248,7 +142257,7 @@ export type RadarGetAttacksLayer3SummaryByProtocolQuery = {
   direction?: RadarGetAttacksLayer3SummaryByProtocolDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByProtocolFormatEnumKey | undefined;
 }
@@ -142534,7 +142543,7 @@ export type RadarGetAttacksLayer3SummaryByVectorQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByVectorFormatEnumKey | undefined;
 }
@@ -142800,7 +142809,7 @@ export type RadarGetAttacksLayer3SummaryByVerticalQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryByVerticalFormatEnumKey | undefined;
 }
@@ -143085,7 +143094,7 @@ export type RadarGetAttacksLayer3SummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3SummaryFormatEnumKey | undefined;
 }
@@ -143386,7 +143395,7 @@ export type RadarGetAttacksLayer3TimeseriesByBytesQuery = {
   direction?: RadarGetAttacksLayer3TimeseriesByBytesDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesByBytesFormatEnumKey | undefined;
 }
@@ -143680,7 +143689,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByBitrateQuery = {
   direction?: RadarGetAttacksLayer3TimeseriesGroupByBitrateDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByBitrateFormatEnumKey | undefined;
 }
@@ -143984,7 +143993,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByDurationQuery = {
   direction?: RadarGetAttacksLayer3TimeseriesGroupByDurationDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByDurationFormatEnumKey | undefined;
 }
@@ -144294,7 +144303,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIndustryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByIndustryFormatEnumKey | undefined;
 }
@@ -144585,7 +144594,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByIpVersionQuery = {
   direction?: RadarGetAttacksLayer3TimeseriesGroupByIpVersionDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -144873,7 +144882,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByProtocolQuery = {
   direction?: RadarGetAttacksLayer3TimeseriesGroupByProtocolDirectionEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByProtocolFormatEnumKey | undefined;
 }
@@ -145181,7 +145190,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVectorQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByVectorFormatEnumKey | undefined;
 }
@@ -145489,7 +145498,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupByVerticalQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupByVerticalFormatEnumKey | undefined;
 }
@@ -145816,7 +145825,7 @@ export type RadarGetAttacksLayer3TimeseriesGroupQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TimeseriesGroupFormatEnumKey | undefined;
 }
@@ -146127,7 +146136,7 @@ export type RadarGetAttacksLayer3TopAttacksQuery = {
   normalization?: RadarGetAttacksLayer3TopAttacksNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TopAttacksFormatEnumKey | undefined;
 }
@@ -146383,7 +146392,7 @@ export type RadarGetAttacksLayer3TopIndustriesQuery = {
   protocol?: RadarGetAttacksLayer3TopIndustriesProtocolEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TopIndustriesFormatEnumKey | undefined;
 }
@@ -146638,7 +146647,7 @@ export type RadarGetAttacksLayer3TopOriginLocationsQuery = {
   protocol?: RadarGetAttacksLayer3TopOriginLocationsProtocolEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TopOriginLocationsFormatEnumKey | undefined;
 }
@@ -146898,7 +146907,7 @@ export type RadarGetAttacksLayer3TopTargetLocationsQuery = {
   protocol?: RadarGetAttacksLayer3TopTargetLocationsProtocolEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TopTargetLocationsFormatEnumKey | undefined;
 }
@@ -147158,7 +147167,7 @@ export type RadarGetAttacksLayer3TopVerticalsQuery = {
   protocol?: RadarGetAttacksLayer3TopVerticalsProtocolEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer3TopVerticalsFormatEnumKey | undefined;
 }
@@ -147433,7 +147442,7 @@ export type RadarGetAttacksLayer7SummaryByHttpMethodQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByHttpMethodFormatEnumKey | undefined;
 }
@@ -147746,7 +147755,7 @@ export type RadarGetAttacksLayer7SummaryByHttpVersionQuery = {
   mitigationProduct?: RadarGetAttacksLayer7SummaryByHttpVersionMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByHttpVersionFormatEnumKey | undefined;
 }
@@ -148079,7 +148088,7 @@ export type RadarGetAttacksLayer7SummaryByIndustryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByIndustryFormatEnumKey | undefined;
 }
@@ -148393,7 +148402,7 @@ export type RadarGetAttacksLayer7SummaryByIpVersionQuery = {
   mitigationProduct?: RadarGetAttacksLayer7SummaryByIpVersionMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByIpVersionFormatEnumKey | undefined;
 }
@@ -148725,7 +148734,7 @@ export type RadarGetAttacksLayer7SummaryByManagedRulesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByManagedRulesFormatEnumKey | undefined;
 }
@@ -149040,7 +149049,7 @@ export type RadarGetAttacksLayer7SummaryByMitigationProductQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByMitigationProductFormatEnumKey | undefined;
 }
@@ -149371,7 +149380,7 @@ export type RadarGetAttacksLayer7SummaryByVerticalQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryByVerticalFormatEnumKey | undefined;
 }
@@ -149736,7 +149745,7 @@ export type RadarGetAttacksLayer7SummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7SummaryFormatEnumKey | undefined;
 }
@@ -150099,7 +150108,7 @@ export type RadarGetAttacksLayer7TimeseriesQuery = {
   mitigationProduct?: RadarGetAttacksLayer7TimeseriesMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesFormatEnumKey | undefined;
 }
@@ -150410,7 +150419,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpMethodQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByHttpMethodFormatEnumKey | undefined;
 }
@@ -150765,7 +150774,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByHttpVersionQuery = {
   normalization?: RadarGetAttacksLayer7TimeseriesGroupByHttpVersionNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByHttpVersionFormatEnumKey | undefined;
 }
@@ -151140,7 +151149,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIndustryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByIndustryFormatEnumKey | undefined;
 }
@@ -151496,7 +151505,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByIpVersionQuery = {
   normalization?: RadarGetAttacksLayer7TimeseriesGroupByIpVersionNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -151870,7 +151879,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByManagedRulesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByManagedRulesFormatEnumKey | undefined;
 }
@@ -152227,7 +152236,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByMitigationProductQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByMitigationProductFormatEnumKey | undefined;
 }
@@ -152600,7 +152609,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupByVerticalQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupByVerticalFormatEnumKey | undefined;
 }
@@ -153007,7 +153016,7 @@ export type RadarGetAttacksLayer7TimeseriesGroupQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TimeseriesGroupFormatEnumKey | undefined;
 }
@@ -153360,7 +153369,7 @@ export type RadarGetAttacksLayer7TopOriginAsQuery = {
   asCategory?: RadarGetAttacksLayer7TopOriginAsAsCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopOriginAsFormatEnumKey | undefined;
 }
@@ -153648,7 +153657,7 @@ export type RadarGetAttacksLayer7TopAttacksQuery = {
   normalization?: RadarGetAttacksLayer7TopAttacksNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopAttacksFormatEnumKey | undefined;
 }
@@ -153989,7 +153998,7 @@ export type RadarGetAttacksLayer7TopIndustriesQuery = {
   mitigationProduct?: RadarGetAttacksLayer7TopIndustriesMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopIndustriesFormatEnumKey | undefined;
 }
@@ -154330,7 +154339,7 @@ export type RadarGetAttacksLayer7TopOriginLocationQuery = {
   asCategory?: RadarGetAttacksLayer7TopOriginLocationAsCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopOriginLocationFormatEnumKey | undefined;
 }
@@ -154576,7 +154585,7 @@ export type RadarGetAttacksLayer7TopTargetLocationQuery = {
   mitigationProduct?: RadarGetAttacksLayer7TopTargetLocationMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopTargetLocationFormatEnumKey | undefined;
 }
@@ -154913,7 +154922,7 @@ export type RadarGetAttacksLayer7TopVerticalsQuery = {
   mitigationProduct?: RadarGetAttacksLayer7TopVerticalsMitigationProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAttacksLayer7TopVerticalsFormatEnumKey | undefined;
 }
@@ -155193,12 +155202,12 @@ export type RadarGetBgpHijacksEventsQuery = {
   sortBy?: RadarGetBgpHijacksEventsSortByEnumKey | undefined;
   /**
    * @description Sort order.
-   * @example desc
+   * @example DESC
    */
   sortOrder?: RadarGetBgpHijacksEventsSortOrderEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpHijacksEventsFormatEnumKey | undefined;
 }
@@ -155330,7 +155339,7 @@ export type RadarGetBgpIpsTimeseriesQuery = {
   includeDelay?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpIpsTimeseriesFormatEnumKey | undefined;
 }
@@ -155592,7 +155601,7 @@ export type RadarGetBgpIpsTopAsesQuery = {
   country?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpIpsTopAsesFormatEnumKey | undefined;
 }
@@ -155743,12 +155752,12 @@ export type RadarGetBgpRouteLeakEventsQuery = {
   sortBy?: RadarGetBgpRouteLeakEventsSortByEnumKey | undefined;
   /**
    * @description Sort order.
-   * @example desc
+   * @example DESC
    */
   sortOrder?: RadarGetBgpRouteLeakEventsSortOrderEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRouteLeakEventsFormatEnumKey | undefined;
 }
@@ -155863,12 +155872,12 @@ export type RadarGetBgpRoutesAsnsQuery = {
   sortBy?: RadarGetBgpRoutesAsnsSortByEnumKey | undefined;
   /**
    * @description Sort order.
-   * @example desc
+   * @example DESC
    */
   sortOrder?: RadarGetBgpRoutesAsnsSortOrderEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRoutesAsnsFormatEnumKey | undefined;
 }
@@ -155989,7 +155998,7 @@ export type RadarGetBgpPfx2AsMoasQuery = {
   invalid_only?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpPfx2AsMoasFormatEnumKey | undefined;
 }
@@ -156081,7 +156090,7 @@ export type RadarGetBgpRoutesPathsQuery = {
   collector?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRoutesPathsFormatEnumKey | undefined;
 }
@@ -156201,7 +156210,7 @@ export type RadarGetBgpPfx2AsQuery = {
   longestPrefixMatch?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpPfx2AsFormatEnumKey | undefined;
 }
@@ -156268,7 +156277,7 @@ export type RadarGetBgpRoutesRealtimeQuery = {
   prefix?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRoutesRealtimeFormatEnumKey | undefined;
 }
@@ -156442,7 +156451,7 @@ export type RadarGetBgpRoutesStatsQuery = {
   location?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRoutesStatsFormatEnumKey | undefined;
 }
@@ -156559,7 +156568,7 @@ export type RadarGetBgpRoutesUpstreamsTimeseriesQuery = {
   limit?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRoutesUpstreamsTimeseriesFormatEnumKey | undefined;
 }
@@ -156657,7 +156666,7 @@ export type RadarGetBgpRpkiAspaChangesQuery = {
   includeAsnInfo?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRpkiAspaChangesFormatEnumKey | undefined;
 }
@@ -156805,7 +156814,7 @@ export type RadarGetBgpRpkiAspaSnapshotQuery = {
   includeAsnInfo?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRpkiAspaSnapshotFormatEnumKey | undefined;
 }
@@ -156936,7 +156945,7 @@ export type RadarGetBgpRpkiAspaTimeseriesQuery = {
   location?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRpkiAspaTimeseriesFormatEnumKey | undefined;
 }
@@ -157051,7 +157060,7 @@ export type RadarGetBgpRpkiRoasTimeseriesQuery = {
   name?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpRpkiRoasTimeseriesFormatEnumKey | undefined;
 }
@@ -157176,7 +157185,7 @@ export type RadarGetBgpTimeseriesQuery = {
   asn?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpTimeseriesFormatEnumKey | undefined;
 }
@@ -157388,7 +157397,7 @@ export type RadarGetBgpTopAsesQuery = {
   updateType?: RadarGetBgpTopAsesUpdateTypeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpTopAsesFormatEnumKey | undefined;
 }
@@ -157483,7 +157492,7 @@ export type RadarGetBgpTopAsnsByPrefixesQuery = {
   limit?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpTopAsnsByPrefixesFormatEnumKey | undefined;
 }
@@ -157584,7 +157593,7 @@ export type RadarGetBgpTopPrefixesQuery = {
   updateType?: RadarGetBgpTopPrefixesUpdateTypeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBgpTopPrefixesFormatEnumKey | undefined;
 }
@@ -157726,7 +157735,7 @@ export type RadarGetBotsQuery = {
   botVerificationStatus?: 'VERIFIED' | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBotsFormatEnumKey | undefined;
 }
@@ -157914,7 +157923,7 @@ export type RadarGetCrawlersSummaryQuery = {
   responseStatusCategory?: RadarGetCrawlersSummaryResponseStatusCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCrawlersSummaryFormatEnumKey | undefined;
 }
@@ -158221,7 +158230,7 @@ export type RadarGetCrawlersTimeseriesGroupQuery = {
   responseStatusCategory?: RadarGetCrawlersTimeseriesGroupResponseStatusCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCrawlersTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -158534,7 +158543,7 @@ export type RadarGetBotsSummaryQuery = {
   botVerificationStatus?: 'VERIFIED'[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBotsSummaryFormatEnumKey | undefined;
 }
@@ -158825,7 +158834,7 @@ export type RadarGetBotsTimeseriesQuery = {
   botVerificationStatus?: 'VERIFIED'[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBotsTimeseriesFormatEnumKey | undefined;
 }
@@ -159146,7 +159155,7 @@ export type RadarGetBotsTimeseriesGroupQuery = {
   botVerificationStatus?: 'VERIFIED'[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBotsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -159365,7 +159374,7 @@ export type RadarGetCertificateAuthoritiesQuery = {
   offset?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCertificateAuthoritiesFormatEnumKey | undefined;
 }
@@ -159489,7 +159498,7 @@ export type RadarGetCertificateLogsQuery = {
   offset?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCertificateLogsFormatEnumKey | undefined;
 }
@@ -159810,7 +159819,7 @@ export type RadarGetCtSummaryQuery = {
   normalization?: RadarGetCtSummaryNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCtSummaryFormatEnumKey | undefined;
 }
@@ -160197,7 +160206,7 @@ export type RadarGetCtTimeseriesQuery = {
   uniqueEntries?: RadarGetCtTimeseriesUniqueEntriesEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCtTimeseriesFormatEnumKey | undefined;
 }
@@ -160612,7 +160621,7 @@ export type RadarGetCtTimeseriesGroupQuery = {
   uniqueEntries?: RadarGetCtTimeseriesGroupUniqueEntriesEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCtTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -160948,7 +160957,7 @@ export type RadarGetCvesQuery = {
   sortBy?: RadarGetCvesSortByEnumKey | undefined;
   /**
    * @description Sort order.
-   * @example desc
+   * @example DESC
    */
   sortOrder?: RadarGetCvesSortOrderEnumKey | undefined;
   /**
@@ -160965,7 +160974,7 @@ export type RadarGetCvesQuery = {
   offset?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCvesFormatEnumKey | undefined;
 }
@@ -161215,7 +161224,7 @@ export type RadarGetCvesSummaryQuery = {
   normalization?: RadarGetCvesSummaryNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCvesSummaryFormatEnumKey | undefined;
 }
@@ -161490,7 +161499,7 @@ export type RadarGetCvesTimeseriesQuery = {
   cvssSource?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCvesTimeseriesFormatEnumKey | undefined;
 }
@@ -161802,7 +161811,7 @@ export type RadarGetCvesTimeseriesGroupsQuery = {
   normalization?: RadarGetCvesTimeseriesGroupsNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCvesTimeseriesGroupsFormatEnumKey | undefined;
 }
@@ -162039,7 +162048,7 @@ export type RadarGetReportsDatasetsQuery = {
   date?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetReportsDatasetsFormatEnumKey | undefined;
 }
@@ -162111,7 +162120,7 @@ export type RadarPostReportsDatasetDownloadUrlFormatEnumKey = (typeof radarPostR
 export type RadarPostReportsDatasetDownloadUrlQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarPostReportsDatasetDownloadUrlFormatEnumKey | undefined;
 }
@@ -162392,7 +162401,7 @@ export type RadarGetDnsSummaryByCacheHitStatusQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByCacheHitStatusFormatEnumKey | undefined;
 }
@@ -162777,7 +162786,7 @@ export type RadarGetDnsSummaryByDnssecQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByDnssecFormatEnumKey | undefined;
 }
@@ -163174,7 +163183,7 @@ export type RadarGetDnsSummaryByDnssecAwarenessQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByDnssecAwarenessFormatEnumKey | undefined;
 }
@@ -163559,7 +163568,7 @@ export type RadarGetDnsSummaryByDnssecE2EVersionQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByDnssecE2EVersionFormatEnumKey | undefined;
 }
@@ -163944,7 +163953,7 @@ export type RadarGetDnsSummaryByIpVersionQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByIpVersionFormatEnumKey | undefined;
 }
@@ -164329,7 +164338,7 @@ export type RadarGetDnsSummaryByMatchingAnswerStatusQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByMatchingAnswerStatusFormatEnumKey | undefined;
 }
@@ -164701,7 +164710,7 @@ export type RadarGetDnsSummaryByProtocolQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByProtocolFormatEnumKey | undefined;
 }
@@ -165006,7 +165015,7 @@ export type RadarGetDnsSummaryByQueryTypeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByQueryTypeFormatEnumKey | undefined;
 }
@@ -165360,7 +165369,7 @@ export type RadarGetDnsSummaryByResponseCodeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByResponseCodeFormatEnumKey | undefined;
 }
@@ -165737,7 +165746,7 @@ export type RadarGetDnsSummaryByResponseTtlQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryByResponseTtlFormatEnumKey | undefined;
 }
@@ -166262,7 +166271,7 @@ export type RadarGetDnsSummaryQuery = {
   tld?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsSummaryFormatEnumKey | undefined;
 }
@@ -166728,7 +166737,7 @@ export type RadarGetDnsTimeseriesQuery = {
   tld?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesFormatEnumKey | undefined;
 }
@@ -167125,7 +167134,7 @@ export type RadarGetDnsTimeseriesGroupByCacheHitStatusQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByCacheHitStatusFormatEnumKey | undefined;
 }
@@ -167528,7 +167537,7 @@ export type RadarGetDnsTimeseriesGroupByDnssecQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByDnssecFormatEnumKey | undefined;
 }
@@ -167933,7 +167942,7 @@ export type RadarGetDnsTimeseriesGroupByDnssecAwarenessQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByDnssecAwarenessFormatEnumKey | undefined;
 }
@@ -168336,7 +168345,7 @@ export type RadarGetDnsTimeseriesGroupByDnssecE2EVersionQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByDnssecE2EVersionFormatEnumKey | undefined;
 }
@@ -168739,7 +168748,7 @@ export type RadarGetDnsTimeseriesGroupByIpVersionQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -169142,7 +169151,7 @@ export type RadarGetDnsTimeseriesGroupByMatchingAnswerStatusQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByMatchingAnswerStatusFormatEnumKey | undefined;
 }
@@ -169532,7 +169541,7 @@ export type RadarGetDnsTimeseriesGroupByProtocolQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByProtocolFormatEnumKey | undefined;
 }
@@ -169845,7 +169854,7 @@ export type RadarGetDnsTimeseriesGroupByQueryTypeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByQueryTypeFormatEnumKey | undefined;
 }
@@ -170228,7 +170237,7 @@ export type RadarGetDnsTimeseriesGroupByResponseCodeQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByResponseCodeFormatEnumKey | undefined;
 }
@@ -170634,7 +170643,7 @@ export type RadarGetDnsTimeseriesGroupByResponseTtlQuery = {
   nodata?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupByResponseTtlFormatEnumKey | undefined;
 }
@@ -171166,7 +171175,7 @@ export type RadarGetDnsTimeseriesGroupQuery = {
   normalization?: RadarGetDnsTimeseriesGroupNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -171639,7 +171648,7 @@ export type RadarGetDnsTopAsesQuery = {
   matchingAnswer?: boolean[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTopAsesFormatEnumKey | undefined;
 }
@@ -172108,7 +172117,7 @@ export type RadarGetDnsTopLocationsQuery = {
   tld?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsTopLocationsFormatEnumKey | undefined;
 }
@@ -172388,7 +172397,7 @@ export type RadarGetEmailRoutingSummaryByArcQuery = {
   encrypted?: RadarGetEmailRoutingSummaryByArcEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryByArcFormatEnumKey | undefined;
 }
@@ -172679,7 +172688,7 @@ export type RadarGetEmailRoutingSummaryByDkimQuery = {
   encrypted?: RadarGetEmailRoutingSummaryByDkimEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryByDkimFormatEnumKey | undefined;
 }
@@ -172970,7 +172979,7 @@ export type RadarGetEmailRoutingSummaryByDmarcQuery = {
   encrypted?: RadarGetEmailRoutingSummaryByDmarcEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryByDmarcFormatEnumKey | undefined;
 }
@@ -173262,7 +173271,7 @@ export type RadarGetEmailRoutingSummaryByEncryptedQuery = {
   ipVersion?: RadarGetEmailRoutingSummaryByEncryptedIpVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryByEncryptedFormatEnumKey | undefined;
 }
@@ -173548,7 +173557,7 @@ export type RadarGetEmailRoutingSummaryByIpVersionQuery = {
   encrypted?: RadarGetEmailRoutingSummaryByIpVersionEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryByIpVersionFormatEnumKey | undefined;
 }
@@ -173833,7 +173842,7 @@ export type RadarGetEmailRoutingSummaryBySpfQuery = {
   encrypted?: RadarGetEmailRoutingSummaryBySpfEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryBySpfFormatEnumKey | undefined;
 }
@@ -174160,7 +174169,7 @@ export type RadarGetEmailRoutingSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingSummaryFormatEnumKey | undefined;
 }
@@ -174448,7 +174457,7 @@ export type RadarGetEmailRoutingTimeseriesGroupByArcQuery = {
   encrypted?: RadarGetEmailRoutingTimeseriesGroupByArcEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupByArcFormatEnumKey | undefined;
 }
@@ -174752,7 +174761,7 @@ export type RadarGetEmailRoutingTimeseriesGroupByDkimQuery = {
   encrypted?: RadarGetEmailRoutingTimeseriesGroupByDkimEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupByDkimFormatEnumKey | undefined;
 }
@@ -175056,7 +175065,7 @@ export type RadarGetEmailRoutingTimeseriesGroupByDmarcQuery = {
   encrypted?: RadarGetEmailRoutingTimeseriesGroupByDmarcEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupByDmarcFormatEnumKey | undefined;
 }
@@ -175361,7 +175370,7 @@ export type RadarGetEmailRoutingTimeseriesGroupByEncryptedQuery = {
   ipVersion?: RadarGetEmailRoutingTimeseriesGroupByEncryptedIpVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupByEncryptedFormatEnumKey | undefined;
 }
@@ -175665,7 +175674,7 @@ export type RadarGetEmailRoutingTimeseriesGroupByIpVersionQuery = {
   encrypted?: RadarGetEmailRoutingTimeseriesGroupByIpVersionEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -175968,7 +175977,7 @@ export type RadarGetEmailRoutingTimeseriesGroupBySpfQuery = {
   encrypted?: RadarGetEmailRoutingTimeseriesGroupBySpfEncryptedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupBySpfFormatEnumKey | undefined;
 }
@@ -176308,7 +176317,7 @@ export type RadarGetEmailRoutingTimeseriesGroupQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailRoutingTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -176587,7 +176596,7 @@ export type RadarGetEmailSecuritySummaryByArcQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryByArcTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByArcFormatEnumKey | undefined;
 }
@@ -176868,7 +176877,7 @@ export type RadarGetEmailSecuritySummaryByDkimQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryByDkimTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByDkimFormatEnumKey | undefined;
 }
@@ -177149,7 +177158,7 @@ export type RadarGetEmailSecuritySummaryByDmarcQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryByDmarcTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByDmarcFormatEnumKey | undefined;
 }
@@ -177443,7 +177452,7 @@ export type RadarGetEmailSecuritySummaryByMaliciousQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryByMaliciousTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByMaliciousFormatEnumKey | undefined;
 }
@@ -177731,7 +177740,7 @@ export type RadarGetEmailSecuritySummaryBySpamQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryBySpamTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryBySpamFormatEnumKey | undefined;
 }
@@ -178006,7 +178015,7 @@ export type RadarGetEmailSecuritySummaryBySpfQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryBySpfTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryBySpfFormatEnumKey | undefined;
 }
@@ -178300,7 +178309,7 @@ export type RadarGetEmailSecuritySummaryBySpoofQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryBySpoofTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryBySpoofFormatEnumKey | undefined;
 }
@@ -178588,7 +178597,7 @@ export type RadarGetEmailSecuritySummaryByThreatCategoryQuery = {
   tlsVersion?: RadarGetEmailSecuritySummaryByThreatCategoryTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByThreatCategoryFormatEnumKey | undefined;
 }
@@ -178874,7 +178883,7 @@ export type RadarGetEmailSecuritySummaryByTlsVersionQuery = {
   spf?: RadarGetEmailSecuritySummaryByTlsVersionSpfEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryByTlsVersionFormatEnumKey | undefined;
 }
@@ -179200,7 +179209,7 @@ export type RadarGetEmailSecuritySummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecuritySummaryFormatEnumKey | undefined;
 }
@@ -179478,7 +179487,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByArcQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupByArcTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByArcFormatEnumKey | undefined;
 }
@@ -179772,7 +179781,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByDkimQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupByDkimTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByDkimFormatEnumKey | undefined;
 }
@@ -180066,7 +180075,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByDmarcQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupByDmarcTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByDmarcFormatEnumKey | undefined;
 }
@@ -180373,7 +180382,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByMaliciousQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupByMaliciousTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByMaliciousFormatEnumKey | undefined;
 }
@@ -180679,7 +180688,7 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpamQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupBySpamTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupBySpamFormatEnumKey | undefined;
 }
@@ -180972,7 +180981,7 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpfQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupBySpfTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupBySpfFormatEnumKey | undefined;
 }
@@ -181279,7 +181288,7 @@ export type RadarGetEmailSecurityTimeseriesGroupBySpoofQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupBySpoofTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupBySpoofFormatEnumKey | undefined;
 }
@@ -181585,7 +181594,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByThreatCategoryQuery = {
   tlsVersion?: RadarGetEmailSecurityTimeseriesGroupByThreatCategoryTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByThreatCategoryFormatEnumKey | undefined;
 }
@@ -181879,7 +181888,7 @@ export type RadarGetEmailSecurityTimeseriesGroupByTlsVersionQuery = {
   spf?: RadarGetEmailSecurityTimeseriesGroupByTlsVersionSpfEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupByTlsVersionFormatEnumKey | undefined;
 }
@@ -182213,7 +182222,7 @@ export type RadarGetEmailSecurityTimeseriesGroupQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -182523,7 +182532,7 @@ export type RadarGetEmailSecurityTopTldsByMessagesQuery = {
   tldCategory?: RadarGetEmailSecurityTopTldsByMessagesTldCategoryEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTopTldsByMessagesFormatEnumKey | undefined;
 }
@@ -182835,7 +182844,7 @@ export type RadarGetEmailSecurityTopTldsByMaliciousQuery = {
   tldCategory?: RadarGetEmailSecurityTopTldsByMaliciousTldCategoryEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTopTldsByMaliciousFormatEnumKey | undefined;
 }
@@ -183147,7 +183156,7 @@ export type RadarGetEmailSecurityTopTldsBySpamQuery = {
   tldCategory?: RadarGetEmailSecurityTopTldsBySpamTldCategoryEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTopTldsBySpamFormatEnumKey | undefined;
 }
@@ -183459,7 +183468,7 @@ export type RadarGetEmailSecurityTopTldsBySpoofQuery = {
   tldCategory?: RadarGetEmailSecurityTopTldsBySpoofTldCategoryEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEmailSecurityTopTldsBySpoofFormatEnumKey | undefined;
 }
@@ -183689,7 +183698,7 @@ export type RadarGetEntitiesAsnListQuery = {
   orderBy?: RadarGetEntitiesAsnListOrderByEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesAsnListFormatEnumKey | undefined;
 }
@@ -183841,12 +183850,12 @@ export type RadarGetAsBotnetThreatFeedQuery = {
   asn?: string[] | undefined;
   /**
    * @description Sort order.
-   * @example desc
+   * @example DESC
    */
   sortOrder?: RadarGetAsBotnetThreatFeedSortOrderEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAsBotnetThreatFeedFormatEnumKey | undefined;
 }
@@ -183939,7 +183948,7 @@ export type RadarGetEntitiesAsnByIpQuery = {
   ip: string | string;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesAsnByIpFormatEnumKey | undefined;
 }
@@ -184087,7 +184096,7 @@ export type RadarGetEntitiesAsnByIdQuery = {
   includeConfidenceLevel?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesAsnByIdFormatEnumKey | undefined;
 }
@@ -184241,7 +184250,7 @@ export type RadarGetAsnsAsSetFormatEnumKey = (typeof radarGetAsnsAsSetFormatEnum
 export type RadarGetAsnsAsSetQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAsnsAsSetFormatEnumKey | undefined;
 }
@@ -184347,7 +184356,7 @@ export type RadarGetAsnsRelQuery = {
   asn2?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetAsnsRelFormatEnumKey | undefined;
 }
@@ -184418,7 +184427,7 @@ export type RadarGetEntitiesIpQuery = {
   ip: string | string;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesIpFormatEnumKey | undefined;
 }
@@ -184545,7 +184554,7 @@ export type RadarGetEntitiesLocationsQuery = {
   continent?: RadarGetEntitiesLocationsContinentEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesLocationsFormatEnumKey | undefined;
 }
@@ -184641,7 +184650,7 @@ export type RadarGetEntitiesLocationByAlpha2FormatEnumKey = (typeof radarGetEnti
 export type RadarGetEntitiesLocationByAlpha2Query = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetEntitiesLocationByAlpha2FormatEnumKey | undefined;
 }
@@ -184749,7 +184758,7 @@ export type RadarGetGeolocationsQuery = {
   location?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetGeolocationsFormatEnumKey | undefined;
 }
@@ -185065,7 +185074,7 @@ export type RadarGetHttpSummaryByBotClassQuery = {
   browserFamily?: RadarGetHttpSummaryByBotClassBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByBotClassFormatEnumKey | undefined;
 }
@@ -185402,7 +185411,7 @@ export type RadarGetHttpSummaryByDeviceTypeQuery = {
   browserFamily?: RadarGetHttpSummaryByDeviceTypeBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByDeviceTypeFormatEnumKey | undefined;
 }
@@ -185746,7 +185755,7 @@ export type RadarGetHttpSummaryByHttpProtocolQuery = {
   browserFamily?: RadarGetHttpSummaryByHttpProtocolBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByHttpProtocolFormatEnumKey | undefined;
 }
@@ -186083,7 +186092,7 @@ export type RadarGetHttpSummaryByHttpVersionQuery = {
   browserFamily?: RadarGetHttpSummaryByHttpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByHttpVersionFormatEnumKey | undefined;
 }
@@ -186427,7 +186436,7 @@ export type RadarGetHttpSummaryByIpVersionQuery = {
   browserFamily?: RadarGetHttpSummaryByIpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByIpVersionFormatEnumKey | undefined;
 }
@@ -186760,7 +186769,7 @@ export type RadarGetHttpSummaryByOperatingSystemQuery = {
   browserFamily?: RadarGetHttpSummaryByOperatingSystemBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByOperatingSystemFormatEnumKey | undefined;
 }
@@ -187110,7 +187119,7 @@ export type RadarGetHttpSummaryByPostQuantumQuery = {
   browserFamily?: RadarGetHttpSummaryByPostQuantumBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByPostQuantumFormatEnumKey | undefined;
 }
@@ -187445,7 +187454,7 @@ export type RadarGetHttpSummaryByTlsVersionQuery = {
   browserFamily?: RadarGetHttpSummaryByTlsVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryByTlsVersionFormatEnumKey | undefined;
 }
@@ -187883,7 +187892,7 @@ export type RadarGetHttpSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpSummaryFormatEnumKey | undefined;
 }
@@ -188299,7 +188308,7 @@ export type RadarGetHttpTimeseriesQuery = {
   browserFamily?: RadarGetHttpTimeseriesBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesFormatEnumKey | undefined;
 }
@@ -188649,7 +188658,7 @@ export type RadarGetHttpTimeseriesGroupByBotClassQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByBotClassBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByBotClassFormatEnumKey | undefined;
 }
@@ -189023,7 +189032,7 @@ export type RadarGetHttpTimeseriesGroupByBrowsersQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByBrowsersFormatEnumKey | undefined;
 }
@@ -189385,7 +189394,7 @@ export type RadarGetHttpTimeseriesGroupByBrowserFamiliesQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByBrowserFamiliesFormatEnumKey | undefined;
 }
@@ -189743,7 +189752,7 @@ export type RadarGetHttpTimeseriesGroupByDeviceTypeQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByDeviceTypeBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByDeviceTypeFormatEnumKey | undefined;
 }
@@ -190101,7 +190110,7 @@ export type RadarGetHttpTimeseriesGroupByHttpProtocolQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByHttpProtocolBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByHttpProtocolFormatEnumKey | undefined;
 }
@@ -190457,7 +190466,7 @@ export type RadarGetHttpTimeseriesGroupByHttpVersionQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByHttpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByHttpVersionFormatEnumKey | undefined;
 }
@@ -190815,7 +190824,7 @@ export type RadarGetHttpTimeseriesGroupByIpVersionQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByIpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByIpVersionFormatEnumKey | undefined;
 }
@@ -191167,7 +191176,7 @@ export type RadarGetHttpTimeseriesGroupByOperatingSystemQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByOperatingSystemBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByOperatingSystemFormatEnumKey | undefined;
 }
@@ -191538,7 +191547,7 @@ export type RadarGetHttpTimeseriesGroupByPostQuantumQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByPostQuantumBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByPostQuantumFormatEnumKey | undefined;
 }
@@ -191892,7 +191901,7 @@ export type RadarGetHttpTimeseriesGroupByTlsVersionQuery = {
   browserFamily?: RadarGetHttpTimeseriesGroupByTlsVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupByTlsVersionFormatEnumKey | undefined;
 }
@@ -192347,7 +192356,7 @@ export type RadarGetHttpTimeseriesGroupQuery = {
   tlsVersion?: RadarGetHttpTimeseriesGroupTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -192721,7 +192730,7 @@ export type RadarGetHttpTopAsesByHttpRequestsQuery = {
   browserFamily?: RadarGetHttpTopAsesByHttpRequestsBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByHttpRequestsFormatEnumKey | undefined;
 }
@@ -193088,7 +193097,7 @@ export type RadarGetHttpTopAsesByOperatingSystemQuery = {
   browserFamily?: RadarGetHttpTopAsesByOperatingSystemBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByOperatingSystemFormatEnumKey | undefined;
 }
@@ -193439,7 +193448,7 @@ export type RadarGetHttpTopBrowsersQuery = {
   browserFamily?: RadarGetHttpTopBrowsersBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopBrowsersFormatEnumKey | undefined;
 }
@@ -193770,7 +193779,7 @@ export type RadarGetHttpTopBrowserFamiliesQuery = {
   tlsVersion?: RadarGetHttpTopBrowserFamiliesTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopBrowserFamiliesFormatEnumKey | undefined;
 }
@@ -194129,7 +194138,7 @@ export type RadarGetHttpTopLocationsByHttpRequestsQuery = {
   browserFamily?: RadarGetHttpTopLocationsByHttpRequestsBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByHttpRequestsFormatEnumKey | undefined;
 }
@@ -194496,7 +194505,7 @@ export type RadarGetHttpTopLocationsByOperatingSystemQuery = {
   browserFamily?: RadarGetHttpTopLocationsByOperatingSystemBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByOperatingSystemFormatEnumKey | undefined;
 }
@@ -194725,7 +194734,7 @@ export type RadarGetLeakedCredentialChecksSummaryByBotClassQuery = {
   compromised?: RadarGetLeakedCredentialChecksSummaryByBotClassCompromisedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksSummaryByBotClassFormatEnumKey | undefined;
 }
@@ -194959,7 +194968,7 @@ export type RadarGetLeakedCredentialChecksSummaryByCompromisedQuery = {
   botClass?: RadarGetLeakedCredentialChecksSummaryByCompromisedBotClassEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksSummaryByCompromisedFormatEnumKey | undefined;
 }
@@ -195239,7 +195248,7 @@ export type RadarGetLeakedCredentialChecksSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksSummaryFormatEnumKey | undefined;
 }
@@ -195476,7 +195485,7 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByBotClassQuery = {
   compromised?: RadarGetLeakedCredentialChecksTimeseriesGroupByBotClassCompromisedEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksTimeseriesGroupByBotClassFormatEnumKey | undefined;
 }
@@ -195729,7 +195738,7 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupByCompromisedQuery = {
   botClass?: RadarGetLeakedCredentialChecksTimeseriesGroupByCompromisedBotClassEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksTimeseriesGroupByCompromisedFormatEnumKey | undefined;
 }
@@ -196055,7 +196064,7 @@ export type RadarGetLeakedCredentialChecksTimeseriesGroupQuery = {
   normalization?: RadarGetLeakedCredentialChecksTimeseriesGroupNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetLeakedCredentialChecksTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -196301,7 +196310,7 @@ export type RadarGetNetflowsSummaryDeprecatedQuery = {
   geoId?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsSummaryDeprecatedFormatEnumKey | undefined;
 }
@@ -196591,7 +196600,7 @@ export type RadarGetNetflowsSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsSummaryFormatEnumKey | undefined;
 }
@@ -196874,7 +196883,7 @@ export type RadarGetNetflowsTimeseriesQuery = {
   normalization?: RadarGetNetflowsTimeseriesNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsTimeseriesFormatEnumKey | undefined;
 }
@@ -197193,7 +197202,7 @@ export type RadarGetNetflowsTimeseriesGroupQuery = {
   product?: RadarGetNetflowsTimeseriesGroupProductEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -197459,7 +197468,7 @@ export type RadarGetNetflowsTopAsesQuery = {
   asCategory?: RadarGetNetflowsTopAsesAsCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsTopAsesFormatEnumKey | undefined;
 }
@@ -197716,7 +197725,7 @@ export type RadarGetNetflowsTopLocationsQuery = {
   asCategory?: RadarGetNetflowsTopLocationsAsCategoryEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetNetflowsTopLocationsFormatEnumKey | undefined;
 }
@@ -197926,7 +197935,7 @@ export type RadarGetOriginsQuery = {
   offset?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginsFormatEnumKey | undefined;
 }
@@ -198067,7 +198076,7 @@ export type RadarGetOriginsSummaryQuery = {
   region?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginsSummaryFormatEnumKey | undefined;
 }
@@ -198327,7 +198336,7 @@ export type RadarGetOriginsTimeseriesQuery = {
   region?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginsTimeseriesFormatEnumKey | undefined;
 }
@@ -198630,7 +198639,7 @@ export type RadarGetOriginsTimeseriesGroupQuery = {
   normalization?: RadarGetOriginsTimeseriesGroupNormalizationEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -198839,7 +198848,7 @@ export type RadarGetOriginDetailsSlugEnumKey = (typeof radarGetOriginDetailsSlug
 export type RadarGetOriginDetailsPath = {
   /**
    * @description Origin slug.
-   * @example amazon
+   * @example AMAZON
    */
   slug: RadarGetOriginDetailsSlugEnumKey;
 }
@@ -198854,7 +198863,7 @@ export type RadarGetOriginDetailsFormatEnumKey = (typeof radarGetOriginDetailsFo
 export type RadarGetOriginDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginDetailsFormatEnumKey | undefined;
 }
@@ -198942,7 +198951,7 @@ export type RadarGetOriginPostQuantumSummaryQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginPostQuantumSummaryFormatEnumKey | undefined;
 }
@@ -199160,7 +199169,7 @@ export type RadarGetOriginPostQuantumTimeseriesGroupsQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetOriginPostQuantumTimeseriesGroupsFormatEnumKey | undefined;
 }
@@ -199485,12 +199494,12 @@ export type RadarGetQualityIndexSummaryQuery = {
   continent?: string[] | undefined;
   /**
    * @description Defines which metric to return (bandwidth, latency, or DNS response time).
-   * @example latency
+   * @example LATENCY
    */
   metric: RadarGetQualityIndexSummaryMetricEnumKey;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualityIndexSummaryFormatEnumKey | undefined;
 }
@@ -199756,12 +199765,12 @@ export type RadarGetQualityIndexTimeseriesGroupQuery = {
   interpolation?: boolean | undefined;
   /**
    * @description Defines which metric to return (bandwidth, latency, or DNS response time).
-   * @example latency
+   * @example LATENCY
    */
   metric: RadarGetQualityIndexTimeseriesGroupMetricEnumKey;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualityIndexTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -200010,7 +200019,7 @@ export type RadarGetQualitySpeedHistogramQuery = {
   metricGroup?: RadarGetQualitySpeedHistogramMetricGroupEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualitySpeedHistogramFormatEnumKey | undefined;
 }
@@ -200230,7 +200239,7 @@ export type RadarGetQualitySpeedSummaryQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualitySpeedSummaryFormatEnumKey | undefined;
 }
@@ -200510,7 +200519,7 @@ export type RadarGetQualitySpeedTopAsesQuery = {
   reverse?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualitySpeedTopAsesFormatEnumKey | undefined;
 }
@@ -200796,7 +200805,7 @@ export type RadarGetQualitySpeedTopLocationsQuery = {
   reverse?: boolean | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetQualitySpeedTopLocationsFormatEnumKey | undefined;
 }
@@ -201074,7 +201083,7 @@ export type RadarGetRankingDomainDetailsQuery = {
   date?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingDomainDetailsFormatEnumKey | undefined;
 }
@@ -201197,7 +201206,7 @@ export type RadarGetRankingInternetServicesCategoriesQuery = {
   date?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingInternetServicesCategoriesFormatEnumKey | undefined;
 }
@@ -201285,7 +201294,7 @@ export type RadarGetRankingInternetServicesTimeseriesQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingInternetServicesTimeseriesFormatEnumKey | undefined;
 }
@@ -201511,7 +201520,7 @@ export type RadarGetRankingTopInternetServicesQuery = {
   date?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingTopInternetServicesFormatEnumKey | undefined;
 }
@@ -201768,7 +201777,7 @@ export type RadarGetRankingDomainTimeseriesQuery = {
   dateEnd?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingDomainTimeseriesFormatEnumKey | undefined;
 }
@@ -202013,7 +202022,7 @@ export type RadarGetRankingTopDomainsQuery = {
   rankingType?: RadarGetRankingTopDomainsRankingTypeEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRankingTopDomainsFormatEnumKey | undefined;
 }
@@ -202252,7 +202261,7 @@ export type RadarGetRobotsTxtTopDomainCategoriesByFilesParsedQuery = {
   date?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRobotsTxtTopDomainCategoriesByFilesParsedFormatEnumKey | undefined;
 }
@@ -202481,7 +202490,7 @@ export type RadarGetRobotsTxtTopUserAgentsByDirectiveQuery = {
   directive?: RadarGetRobotsTxtTopUserAgentsByDirectiveDirectiveEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetRobotsTxtTopUserAgentsByDirectiveFormatEnumKey | undefined;
 }
@@ -202744,7 +202753,7 @@ export type RadarGetSearchGlobalQuery = {
   exclude?: RadarGetSearchGlobalExcludeEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetSearchGlobalFormatEnumKey | undefined;
 }
@@ -202912,7 +202921,7 @@ export type RadarGetTcpResetsTimeoutsSummaryQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTcpResetsTimeoutsSummaryFormatEnumKey | undefined;
 }
@@ -203173,7 +203182,7 @@ export type RadarGetTcpResetsTimeoutsTimeseriesGroupQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTcpResetsTimeoutsTimeseriesGroupFormatEnumKey | undefined;
 }
@@ -203418,7 +203427,7 @@ export type RadarGetTldsQuery = {
   tld?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTldsFormatEnumKey | undefined;
 }
@@ -203549,7 +203558,7 @@ export type RadarGetTldsPerformanceSummaryQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTldsPerformanceSummaryFormatEnumKey | undefined;
 }
@@ -203817,7 +203826,7 @@ export type RadarGetTldsPerformanceTimeseriesGroupsQuery = {
   limitPerGroup?: number | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTldsPerformanceTimeseriesGroupsFormatEnumKey | undefined;
 }
@@ -204035,7 +204044,7 @@ export type RadarGetTldDetailsFormatEnumKey = (typeof radarGetTldDetailsFormatEn
 export type RadarGetTldDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTldDetailsFormatEnumKey | undefined;
 }
@@ -204206,7 +204215,7 @@ export type RadarGetTrafficAnomaliesQuery = {
   origin?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTrafficAnomaliesFormatEnumKey | undefined;
 }
@@ -204362,7 +204371,7 @@ export type RadarGetTrafficAnomaliesTopQuery = {
   status?: RadarGetTrafficAnomaliesTopStatusEnumKey | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTrafficAnomaliesTopFormatEnumKey | undefined;
 }
@@ -204439,7 +204448,7 @@ export type RadarGetTrafficAnomalyByUuidFormatEnumKey = (typeof radarGetTrafficA
 export type RadarGetTrafficAnomalyByUuidQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetTrafficAnomalyByUuidFormatEnumKey | undefined;
 }
@@ -204597,7 +204606,7 @@ export type RadarGetVerifiedBotsTopByHttpRequestsQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetVerifiedBotsTopByHttpRequestsFormatEnumKey | undefined;
 }
@@ -204842,7 +204851,7 @@ export type RadarGetVerifiedBotsTopCategoriesByHttpRequestsQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetVerifiedBotsTopCategoriesByHttpRequestsFormatEnumKey | undefined;
 }
@@ -205053,7 +205062,7 @@ export type RadarGetZeroWireBriefingsQuery = {
   tag?: string[] | undefined;
   /**
    * @description Filters briefings covering this CVE.
-   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @pattern ^[Cc][Vv][Ee]-\d{4}-\d{4,}$
    * @example CVE-2026-1234
    */
   cve?: string | undefined;
@@ -424583,7 +424592,7 @@ export type RadarGetDnsAs112TopLocationsByIpVersionQuery = {
   continent?: string[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetDnsAs112TopLocationsByIpVersionFormatEnumKey | undefined;
 }
@@ -424790,7 +424799,7 @@ export type RadarGetBotDetailsFormatEnumKey = (typeof radarGetBotDetailsFormatEn
 export type RadarGetBotDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetBotDetailsFormatEnumKey | undefined;
 }
@@ -424902,7 +424911,7 @@ export type RadarGetBotDetailsResponse = RadarGetBotDetailsStatus200
 export type RadarGetCertificateAuthorityDetailsPath = {
   /**
    * @description Certificate authority SHA256 fingerprint.
-   * @pattern ^[A-F0-9]{64}$
+   * @pattern ^[A-Fa-f0-9]{64}$
    * @example 24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3
    */
   caSlug: string;
@@ -424918,7 +424927,7 @@ export type RadarGetCertificateAuthorityDetailsFormatEnumKey = (typeof radarGetC
 export type RadarGetCertificateAuthorityDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCertificateAuthorityDetailsFormatEnumKey | undefined;
 }
@@ -425161,7 +425170,7 @@ export type RadarGetCertificateLogDetailsFormatEnumKey = (typeof radarGetCertifi
 export type RadarGetCertificateLogDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCertificateLogDetailsFormatEnumKey | undefined;
 }
@@ -425365,7 +425374,7 @@ export type RadarGetCertificateLogDetailsResponse = RadarGetCertificateLogDetail
 export type RadarGetCveCapecPath = {
   /**
    * @description CAPEC ID, with or without its `CAPEC-` prefix.
-   * @pattern ^(CAPEC-)?\d+$/i
+   * @pattern ^([Cc][Aa][Pp][Ee][Cc]-)?\d+$
    * @example CAPEC-586
    */
   capecId: string;
@@ -425381,7 +425390,7 @@ export type RadarGetCveCapecFormatEnumKey = (typeof radarGetCveCapecFormatEnum)[
 export type RadarGetCveCapecQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCveCapecFormatEnumKey | undefined;
 }
@@ -425665,7 +425674,7 @@ export type RadarGetCveCapecResponse = RadarGetCveCapecStatus200
 export type RadarGetCveCwePath = {
   /**
    * @description CWE ID, with or without its `CWE-` prefix.
-   * @pattern ^(CWE-)?\d+$/i
+   * @pattern ^([Cc][Ww][Ee]-)?\d+$
    * @example CWE-502
    */
   cweId: string;
@@ -425681,7 +425690,7 @@ export type RadarGetCveCweFormatEnumKey = (typeof radarGetCveCweFormatEnum)[keyo
 export type RadarGetCveCweQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCveCweFormatEnumKey | undefined;
 }
@@ -426090,7 +426099,7 @@ export type RadarGetCveCweResponse = RadarGetCveCweStatus200
 export type RadarGetCvePath = {
   /**
    * @description CVE ID, in any case.
-   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @pattern ^[Cc][Vv][Ee]-\d{4}-\d{4,}$
    * @example CVE-2021-44228
    */
   cveId: string;
@@ -426106,7 +426115,7 @@ export type RadarGetCveFormatEnumKey = (typeof radarGetCveFormatEnum)[keyof type
 export type RadarGetCveQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCveFormatEnumKey | undefined;
 }
@@ -426856,7 +426865,7 @@ export type RadarGetCveResponse = RadarGetCveStatus200
 export type RadarGetCveEpssPath = {
   /**
    * @description CVE ID, in any case.
-   * @pattern ^CVE-\d{4}-\d{4,}$/i
+   * @pattern ^[Cc][Vv][Ee]-\d{4}-\d{4,}$
    * @example CVE-2021-44228
    */
   cveId: string;
@@ -426892,7 +426901,7 @@ export type RadarGetCveEpssQuery = {
   dateEnd?: string | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetCveEpssFormatEnumKey | undefined;
 }
@@ -427018,7 +427027,7 @@ export type RadarGetGeolocationDetailsFormatEnumKey = (typeof radarGetGeolocatio
 export type RadarGetGeolocationDetailsQuery = {
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetGeolocationDetailsFormatEnumKey | undefined;
 }
@@ -427364,7 +427373,7 @@ export type RadarGetHttpTopAsesByBotClassQuery = {
   browserFamily?: RadarGetHttpTopAsesByBotClassBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByBotClassFormatEnumKey | undefined;
 }
@@ -427731,7 +427740,7 @@ export type RadarGetHttpTopAsesByBrowserFamilyQuery = {
   tlsVersion?: RadarGetHttpTopAsesByBrowserFamilyTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByBrowserFamilyFormatEnumKey | undefined;
 }
@@ -428098,7 +428107,7 @@ export type RadarGetHttpTopAsesByDeviceTypeQuery = {
   browserFamily?: RadarGetHttpTopAsesByDeviceTypeBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByDeviceTypeFormatEnumKey | undefined;
 }
@@ -428465,7 +428474,7 @@ export type RadarGetHttpTopAsesByHttpProtocolQuery = {
   browserFamily?: RadarGetHttpTopAsesByHttpProtocolBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByHttpProtocolFormatEnumKey | undefined;
 }
@@ -428832,7 +428841,7 @@ export type RadarGetHttpTopAsesByHttpVersionQuery = {
   browserFamily?: RadarGetHttpTopAsesByHttpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByHttpVersionFormatEnumKey | undefined;
 }
@@ -429199,7 +429208,7 @@ export type RadarGetHttpTopAsesByIpVersionQuery = {
   browserFamily?: RadarGetHttpTopAsesByIpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByIpVersionFormatEnumKey | undefined;
 }
@@ -429566,7 +429575,7 @@ export type RadarGetHttpTopAsesByTlsVersionQuery = {
   browserFamily?: RadarGetHttpTopAsesByTlsVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopAsesByTlsVersionFormatEnumKey | undefined;
 }
@@ -429933,7 +429942,7 @@ export type RadarGetHttpTopLocationsByBotClassQuery = {
   browserFamily?: RadarGetHttpTopLocationsByBotClassBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByBotClassFormatEnumKey | undefined;
 }
@@ -430300,7 +430309,7 @@ export type RadarGetHttpTopLocationsByBrowserFamilyQuery = {
   tlsVersion?: RadarGetHttpTopLocationsByBrowserFamilyTlsVersionEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByBrowserFamilyFormatEnumKey | undefined;
 }
@@ -430667,7 +430676,7 @@ export type RadarGetHttpTopLocationsByDeviceTypeQuery = {
   browserFamily?: RadarGetHttpTopLocationsByDeviceTypeBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByDeviceTypeFormatEnumKey | undefined;
 }
@@ -431034,7 +431043,7 @@ export type RadarGetHttpTopLocationsByHttpProtocolQuery = {
   browserFamily?: RadarGetHttpTopLocationsByHttpProtocolBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByHttpProtocolFormatEnumKey | undefined;
 }
@@ -431401,7 +431410,7 @@ export type RadarGetHttpTopLocationsByHttpVersionQuery = {
   browserFamily?: RadarGetHttpTopLocationsByHttpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByHttpVersionFormatEnumKey | undefined;
 }
@@ -431768,7 +431777,7 @@ export type RadarGetHttpTopLocationsByIpVersionQuery = {
   browserFamily?: RadarGetHttpTopLocationsByIpVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByIpVersionFormatEnumKey | undefined;
 }
@@ -432135,7 +432144,7 @@ export type RadarGetHttpTopLocationsByTlsVersionQuery = {
   browserFamily?: RadarGetHttpTopLocationsByTlsVersionBrowserFamilyEnumKey[] | undefined;
   /**
    * @description Format in which results will be returned.
-   * @example json
+   * @example JSON
    */
   format?: RadarGetHttpTopLocationsByTlsVersionFormatEnumKey | undefined;
 }
