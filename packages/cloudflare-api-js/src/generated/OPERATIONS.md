@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4141 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4152 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -15,6 +15,21 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4141 operatio
 | `client.api.accounts.accountsListAccountOrganizations` | `GET /accounts/{accountId}/organizations` | List account organizations |
 | `client.api.accounts.accountsGetAccountProfile` | `GET /accounts/{accountId}/profile` | Get account profile |
 | `client.api.accounts.accountsModifyAccountProfile` | `PUT /accounts/{accountId}/profile` | Update account profile |
+
+## aiModelCatalog
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.aiModelCatalog.aiModelCatalogListModels` | `GET /ai/catalog/models` | List public models |
+| `client.api.aiModelCatalog.aiModelCatalogGetWorkersAiModel` | `GET /ai/catalog/models/@cf/{author}/{name}` | Get a public Workers AI model |
+| `client.api.aiModelCatalog.aiModelCatalogGetWorkersAiModelSchema` | `GET /ai/catalog/models/@cf/{author}/{name}/schema` | Get a public Workers AI model schema |
+| `client.api.aiModelCatalog.aiModelCatalogGetModel` | `GET /ai/catalog/models/{author}/{name}` | Get a public model |
+| `client.api.aiModelCatalog.aiModelCatalogGetModelSchema` | `GET /ai/catalog/models/{author}/{name}/schema` | Get a public model schema |
+| `client.api.aiModelCatalog.aiModelCatalogListAccountModels` | `GET /accounts/{accountId}/ai/models` | List models for an account |
+| `client.api.aiModelCatalog.aiModelCatalogGetAccountWorkersAiModel` | `GET /accounts/{accountId}/ai/models/@cf/{author}/{name}` | Get a Workers AI model for an account |
+| `client.api.aiModelCatalog.aiModelCatalogGetAccountWorkersAiModelSchema` | `GET /accounts/{accountId}/ai/models/@cf/{author}/{name}/schema` | Get a Workers AI model schema for an account |
+| `client.api.aiModelCatalog.aiModelCatalogGetAccountModel` | `GET /accounts/{accountId}/ai/models/{author}/{name}` | Get a model for an account |
+| `client.api.aiModelCatalog.aiModelCatalogGetAccountModelSchema` | `GET /accounts/{accountId}/ai/models/{author}/{name}/schema` | Get a model schema for an account |
 
 ## analyticsSql
 
@@ -1137,6 +1152,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4141 operatio
 | `client.api.accessReusablePolicies.accessPoliciesDeleteAnAccessReusablePolicy` | `DELETE /accounts/{accountId}/access/policies/{policyId}` | Delete an Access reusable policy |
 | `client.api.accessReusablePolicies.accessPoliciesGetAnAccessReusablePolicy` | `GET /accounts/{accountId}/access/policies/{policyId}` | Get an Access reusable policy |
 | `client.api.accessReusablePolicies.accessPoliciesUpdateAnAccessReusablePolicy` | `PUT /accounts/{accountId}/access/policies/{policyId}` | Update an Access reusable policy |
+| `client.api.accessReusablePolicies.accessPoliciesGetAccessReusablePolicyUsage` | `GET /accounts/{accountId}/access/policies/{policyId}/usage` | Get Access reusable policy usage |
 
 ## accessPolicyTester
 
