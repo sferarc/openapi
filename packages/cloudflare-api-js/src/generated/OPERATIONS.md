@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4141 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -5054,12 +5054,20 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operatio
 | `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationCreate` | `POST /accounts/{accountId}/registrar-sandbox/registrations` | Create Registration |
 | `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationGet` | `GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}` | Get Registration |
 | `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationUpdate` | `PATCH /accounts/{accountId}/registrar-sandbox/registrations/{domainName}` | Update Registration |
+| `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationContactsGet` | `GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts` | Get Registration Contacts |
+| `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationContactsUpdate` | `PATCH /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts` | Update Registration Contacts |
+| `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationContactsCancelUpdate` | `POST /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-cancel` | Cancel Registration Contacts Update |
+| `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationContactsGetUpdateStatus` | `GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-status` | Get Registration Contacts Update Status |
 | `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationGetStatus` | `GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/registration-status` | Get Registration Status |
 | `client.api.registrarRegistration.sandboxRegistrarDomainRegistrationGetUpdateStatus` | `GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/update-status` | Get Update Status |
 | `client.api.registrarRegistration.registrarDomainRegistrationList` | `GET /accounts/{accountId}/registrar/registrations` | List Registrations |
 | `client.api.registrarRegistration.registrarDomainRegistrationCreate` | `POST /accounts/{accountId}/registrar/registrations` | Create Registration |
 | `client.api.registrarRegistration.registrarDomainRegistrationGet` | `GET /accounts/{accountId}/registrar/registrations/{domainName}` | Get Registration |
 | `client.api.registrarRegistration.registrarDomainRegistrationUpdate` | `PATCH /accounts/{accountId}/registrar/registrations/{domainName}` | Update Registration |
+| `client.api.registrarRegistration.registrarDomainRegistrationContactsGet` | `GET /accounts/{accountId}/registrar/registrations/{domainName}/contacts` | Get Registration Contacts |
+| `client.api.registrarRegistration.registrarDomainRegistrationContactsUpdate` | `PATCH /accounts/{accountId}/registrar/registrations/{domainName}/contacts` | Update Registration Contacts |
+| `client.api.registrarRegistration.registrarDomainRegistrationContactsCancelUpdate` | `POST /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-cancel` | Cancel Registration Contacts Update |
+| `client.api.registrarRegistration.registrarDomainRegistrationContactsGetUpdateStatus` | `GET /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-status` | Get Registration Contacts Update Status |
 | `client.api.registrarRegistration.registrarDomainRegistrationGetStatus` | `GET /accounts/{accountId}/registrar/registrations/{domainName}/registration-status` | Get Registration Status |
 | `client.api.registrarRegistration.registrarDomainRegistrationGetUpdateStatus` | `GET /accounts/{accountId}/registrar/registrations/{domainName}/update-status` | Get Update Status |
 
@@ -5464,6 +5472,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operatio
 | `client.api.resourceTagging.tagsSet` | `PUT /accounts/{accountId}/tags` | Set tags for an account-level resource |
 | `client.api.resourceTagging.tagsListKeys` | `GET /accounts/{accountId}/tags/keys` | List tag keys |
 | `client.api.resourceTagging.tagsList` | `GET /accounts/{accountId}/tags/resources` | List tagged resources |
+| `client.api.resourceTagging.tagsSuggestions` | `GET /accounts/{accountId}/tags/suggestions` | Get tag suggestions |
 | `client.api.resourceTagging.tagsListKeySummary` | `GET /accounts/{accountId}/tags/summary` | List tag key summary |
 | `client.api.resourceTagging.tagsListValues` | `GET /accounts/{accountId}/tags/values/{tagKey}` | List tag values |
 | `client.api.resourceTagging.tagsZoneDelete` | `DELETE /zones/{zoneId}/tags` | Delete tags from a zone-level resource |
@@ -6048,6 +6057,24 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4119 operatio
 | `client.api.organizationmembers.membersDelete` | `DELETE /organizations/{organizationId}/members/{memberId}` | Delete organization member |
 | `client.api.organizationmembers.membersRetrieve` | `GET /organizations/{organizationId}/members/{memberId}` | Get organization member |
 | `client.api.organizationmembers.membersBatchCreate` | `POST /organizations/{organizationId}/members:batchCreate` | Batch create organization members |
+
+## organizationPolicies
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.organizationPolicies.organizationPoliciesList` | `GET /organizations/{organizationId}/policies` | List supported organization policies |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyGet` | `GET /organizations/{organizationId}/policies/default-deny` | Read the default-deny policy and business progress |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyUpdate` | `PUT /organizations/{organizationId}/policies/default-deny` | Enable or disable the default-deny policy |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyAccountsList` | `GET /organizations/{organizationId}/policies/default-deny/accounts` | Page default-deny Account monitoring |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyExclusionsList` | `GET /organizations/{organizationId}/policies/default-deny/exclusions` | Page whole-Account exclusions |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyExclusionDelete` | `DELETE /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}` | Remove one Account exclusion |
+| `client.api.organizationPolicies.organizationPoliciesDefaultDenyExclusionPut` | `PUT /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}` | Exclude one Account from default deny |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorGet` | `GET /organizations/{organizationId}/policies/enforce-twofactor` | Read the enforce-twofactor policy and business progress |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorUpdate` | `PUT /organizations/{organizationId}/policies/enforce-twofactor` | Enable or disable the enforce-twofactor policy |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorAccountsList` | `GET /organizations/{organizationId}/policies/enforce-twofactor/accounts` | Page enforce-twofactor Account monitoring |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorExclusionsList` | `GET /organizations/{organizationId}/policies/enforce-twofactor/exclusions` | Page enforce-twofactor whole-Account exclusions |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorExclusionDelete` | `DELETE /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}` | Remove one enforce-twofactor Account exclusion |
+| `client.api.organizationPolicies.organizationPoliciesEnforceTwofactorExclusionPut` | `PUT /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}` | Exclude one Account from enforce-twofactor |
 
 ## pagesDeployHooks
 

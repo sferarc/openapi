@@ -10404,6 +10404,140 @@ import type {
 	OrganizationListOrganizationsResponse,
 	OrganizationListOrganizationsStatus400,
 	OrganizationListOrganizationsStatus500,
+	OrganizationPoliciesDefaultDenyAccountsListPath,
+	OrganizationPoliciesDefaultDenyAccountsListQuery,
+	OrganizationPoliciesDefaultDenyAccountsListResponse,
+	OrganizationPoliciesDefaultDenyAccountsListStatus400,
+	OrganizationPoliciesDefaultDenyAccountsListStatus401,
+	OrganizationPoliciesDefaultDenyAccountsListStatus403,
+	OrganizationPoliciesDefaultDenyAccountsListStatus404,
+	OrganizationPoliciesDefaultDenyAccountsListStatus500,
+	OrganizationPoliciesDefaultDenyAccountsListStatus503,
+	OrganizationPoliciesDefaultDenyAccountsListStatus504,
+	OrganizationPoliciesDefaultDenyExclusionDeleteHeaders,
+	OrganizationPoliciesDefaultDenyExclusionDeletePath,
+	OrganizationPoliciesDefaultDenyExclusionDeleteResponse,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus400,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus401,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus403,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus404,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus412,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus500,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus503,
+	OrganizationPoliciesDefaultDenyExclusionDeleteStatus504,
+	OrganizationPoliciesDefaultDenyExclusionPutHeaders,
+	OrganizationPoliciesDefaultDenyExclusionPutPath,
+	OrganizationPoliciesDefaultDenyExclusionPutResponse,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus400,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus401,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus403,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus404,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus412,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus500,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus503,
+	OrganizationPoliciesDefaultDenyExclusionPutStatus504,
+	OrganizationPoliciesDefaultDenyExclusionsListPath,
+	OrganizationPoliciesDefaultDenyExclusionsListQuery,
+	OrganizationPoliciesDefaultDenyExclusionsListResponse,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus400,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus401,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus403,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus404,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus500,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus503,
+	OrganizationPoliciesDefaultDenyExclusionsListStatus504,
+	OrganizationPoliciesDefaultDenyGetPath,
+	OrganizationPoliciesDefaultDenyGetResponse,
+	OrganizationPoliciesDefaultDenyGetStatus400,
+	OrganizationPoliciesDefaultDenyGetStatus401,
+	OrganizationPoliciesDefaultDenyGetStatus403,
+	OrganizationPoliciesDefaultDenyGetStatus500,
+	OrganizationPoliciesDefaultDenyGetStatus503,
+	OrganizationPoliciesDefaultDenyGetStatus504,
+	OrganizationPoliciesDefaultDenyUpdateBody,
+	OrganizationPoliciesDefaultDenyUpdateHeaders,
+	OrganizationPoliciesDefaultDenyUpdatePath,
+	OrganizationPoliciesDefaultDenyUpdateResponse,
+	OrganizationPoliciesDefaultDenyUpdateStatus400,
+	OrganizationPoliciesDefaultDenyUpdateStatus401,
+	OrganizationPoliciesDefaultDenyUpdateStatus403,
+	OrganizationPoliciesDefaultDenyUpdateStatus409,
+	OrganizationPoliciesDefaultDenyUpdateStatus412,
+	OrganizationPoliciesDefaultDenyUpdateStatus413,
+	OrganizationPoliciesDefaultDenyUpdateStatus500,
+	OrganizationPoliciesDefaultDenyUpdateStatus503,
+	OrganizationPoliciesDefaultDenyUpdateStatus504,
+	OrganizationPoliciesEnforceTwofactorAccountsListPath,
+	OrganizationPoliciesEnforceTwofactorAccountsListQuery,
+	OrganizationPoliciesEnforceTwofactorAccountsListResponse,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus400,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus401,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus403,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus404,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus500,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus503,
+	OrganizationPoliciesEnforceTwofactorAccountsListStatus504,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteHeaders,
+	OrganizationPoliciesEnforceTwofactorExclusionDeletePath,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteResponse,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus400,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus401,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus403,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus404,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus412,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus500,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus503,
+	OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus504,
+	OrganizationPoliciesEnforceTwofactorExclusionPutHeaders,
+	OrganizationPoliciesEnforceTwofactorExclusionPutPath,
+	OrganizationPoliciesEnforceTwofactorExclusionPutResponse,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus400,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus401,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus403,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus404,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus412,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus500,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus503,
+	OrganizationPoliciesEnforceTwofactorExclusionPutStatus504,
+	OrganizationPoliciesEnforceTwofactorExclusionsListPath,
+	OrganizationPoliciesEnforceTwofactorExclusionsListQuery,
+	OrganizationPoliciesEnforceTwofactorExclusionsListResponse,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus400,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus401,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus403,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus404,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus500,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus503,
+	OrganizationPoliciesEnforceTwofactorExclusionsListStatus504,
+	OrganizationPoliciesEnforceTwofactorGetPath,
+	OrganizationPoliciesEnforceTwofactorGetResponse,
+	OrganizationPoliciesEnforceTwofactorGetStatus400,
+	OrganizationPoliciesEnforceTwofactorGetStatus401,
+	OrganizationPoliciesEnforceTwofactorGetStatus403,
+	OrganizationPoliciesEnforceTwofactorGetStatus500,
+	OrganizationPoliciesEnforceTwofactorGetStatus503,
+	OrganizationPoliciesEnforceTwofactorGetStatus504,
+	OrganizationPoliciesEnforceTwofactorUpdateBody,
+	OrganizationPoliciesEnforceTwofactorUpdateHeaders,
+	OrganizationPoliciesEnforceTwofactorUpdatePath,
+	OrganizationPoliciesEnforceTwofactorUpdateResponse,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus400,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus401,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus403,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus409,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus412,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus413,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus500,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus503,
+	OrganizationPoliciesEnforceTwofactorUpdateStatus504,
+	OrganizationPoliciesListPath,
+	OrganizationPoliciesListResponse,
+	OrganizationPoliciesListStatus400,
+	OrganizationPoliciesListStatus401,
+	OrganizationPoliciesListStatus403,
+	OrganizationPoliciesListStatus500,
+	OrganizationPoliciesListStatus503,
+	OrganizationPoliciesListStatus504,
 	OrganizationSharesListPath,
 	OrganizationSharesListQuery,
 	OrganizationSharesListResponse,
@@ -13134,6 +13268,26 @@ import type {
 	RegistrarDomainDiscoveryTransferCheckResponse,
 	RegistrarDomainDiscoveryTransferCheckStatus400,
 	RegistrarDomainDiscoveryTransferCheckStatus503,
+	RegistrarDomainRegistrationContactsCancelUpdatePath,
+	RegistrarDomainRegistrationContactsCancelUpdateResponse,
+	RegistrarDomainRegistrationContactsCancelUpdateStatus404,
+	RegistrarDomainRegistrationContactsCancelUpdateStatus409,
+	RegistrarDomainRegistrationContactsCancelUpdateStatus422,
+	RegistrarDomainRegistrationContactsGetPath,
+	RegistrarDomainRegistrationContactsGetResponse,
+	RegistrarDomainRegistrationContactsGetStatus404,
+	RegistrarDomainRegistrationContactsGetStatus422,
+	RegistrarDomainRegistrationContactsGetUpdateStatusPath,
+	RegistrarDomainRegistrationContactsGetUpdateStatusResponse,
+	RegistrarDomainRegistrationContactsGetUpdateStatusStatus404,
+	RegistrarDomainRegistrationContactsUpdateBody,
+	RegistrarDomainRegistrationContactsUpdateHeaders,
+	RegistrarDomainRegistrationContactsUpdatePath,
+	RegistrarDomainRegistrationContactsUpdateResponse,
+	RegistrarDomainRegistrationContactsUpdateStatus400,
+	RegistrarDomainRegistrationContactsUpdateStatus404,
+	RegistrarDomainRegistrationContactsUpdateStatus409,
+	RegistrarDomainRegistrationContactsUpdateStatus422,
 	RegistrarDomainRegistrationCreateBody,
 	RegistrarDomainRegistrationCreateHeaders,
 	RegistrarDomainRegistrationCreatePath,
@@ -13381,6 +13535,26 @@ import type {
 	SandboxRegistrarDomainDiscoverySearchQuery,
 	SandboxRegistrarDomainDiscoverySearchResponse,
 	SandboxRegistrarDomainDiscoverySearchStatus400,
+	SandboxRegistrarDomainRegistrationContactsCancelUpdatePath,
+	SandboxRegistrarDomainRegistrationContactsCancelUpdateResponse,
+	SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus404,
+	SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus409,
+	SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus422,
+	SandboxRegistrarDomainRegistrationContactsGetPath,
+	SandboxRegistrarDomainRegistrationContactsGetResponse,
+	SandboxRegistrarDomainRegistrationContactsGetStatus404,
+	SandboxRegistrarDomainRegistrationContactsGetStatus422,
+	SandboxRegistrarDomainRegistrationContactsGetUpdateStatusPath,
+	SandboxRegistrarDomainRegistrationContactsGetUpdateStatusResponse,
+	SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus404,
+	SandboxRegistrarDomainRegistrationContactsUpdateBody,
+	SandboxRegistrarDomainRegistrationContactsUpdateHeaders,
+	SandboxRegistrarDomainRegistrationContactsUpdatePath,
+	SandboxRegistrarDomainRegistrationContactsUpdateResponse,
+	SandboxRegistrarDomainRegistrationContactsUpdateStatus400,
+	SandboxRegistrarDomainRegistrationContactsUpdateStatus404,
+	SandboxRegistrarDomainRegistrationContactsUpdateStatus409,
+	SandboxRegistrarDomainRegistrationContactsUpdateStatus422,
 	SandboxRegistrarDomainRegistrationCreateBody,
 	SandboxRegistrarDomainRegistrationCreateHeaders,
 	SandboxRegistrarDomainRegistrationCreatePath,
@@ -14531,6 +14705,11 @@ import type {
 	TagsSetStatus400,
 	TagsSetStatus412,
 	TagsSetStatus500,
+	TagsSuggestionsPath,
+	TagsSuggestionsQuery,
+	TagsSuggestionsResponse,
+	TagsSuggestionsStatus400,
+	TagsSuggestionsStatus500,
 	TagsZoneDeleteHeaders,
 	TagsZoneDeletePath,
 	TagsZoneDeleteQuery,
@@ -127034,6 +127213,265 @@ export async function sandboxRegistrarDomainRegistrationUpdate(
 }
 
 /**
+ * @summary Get Registration Contacts
+ * @description Returns the stored contacts for a domain registered with Cloudflare under
+ * this account.
+ * Roles without a stored contact are omitted. For example, if the domain has
+ * no technical contact, `result.contacts` omits the `technical` key.
+ * @link /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts
+ */
+export async function sandboxRegistrarDomainRegistrationContactsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: SandboxRegistrarDomainRegistrationContactsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		SandboxRegistrarDomainRegistrationContactsGetResponse,
+		ErrorWrapper<
+			| SandboxRegistrarDomainRegistrationContactsGetStatus404
+			| SandboxRegistrarDomainRegistrationContactsGetStatus422
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		SandboxRegistrarDomainRegistrationContactsGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar-sandbox/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update Registration Contacts
+ * @description Updates existing contacts for a domain registered with Cloudflare under
+ * this account.
+ * ### Request modes
+ * Choose one format for the `contacts` object:
+ * - **All contacts:** Put a partial contact directly under `contacts` to
+ *   apply the same changes to every role that has a stored contact.
+ * - **Per role:** Put partial contacts under the keys for the roles you want
+ *   to update: `registrant`, `administrator`, `technical`, or `billing`. Use
+ *   `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+ *   to see which roles exist. Adding and removing roles is not supported.
+ * You can send a full contact or just the fields you want to change, such as
+ * `phone` or `email`. Omitted fields keep their current values. Send `null`
+ * to clear `fax` or `postal_info.organization` where the registry allows it.
+ * Within `contacts`, empty objects, blank strings, and unknown fields are
+ * rejected.
+ * The server ignores unchanged fields. If the request would make no changes,
+ * the server returns `422 Unprocessable Entity`.
+ * ### Synchronous and asynchronous responses
+ * By default, the server waits a limited time for the update to finish. If
+ * it succeeds during that window, the server returns `200 OK`. Otherwise, an
+ * accepted update returns `202 Accepted`. Check `result.state` before polling
+ * the URL in `result.links.self`.
+ * Send `Prefer: respond-async` to skip the wait and receive `202 Accepted`
+ * immediately.
+ * ### Change of Registrant approval
+ * A material change to the registrant may require
+ * [Change of Registrant approval](https://developers.cloudflare.com/registrar/account-options/domain-contact-updates/).
+ * When the state is `action_required` and `context.cor_status` is `pending`,
+ * a Change of Registrant request is sent to each email address in
+ * `context.confirmation_sent_to`. Each recipient must
+ * approve by `context.cor_expires_at`. No contact changes from this request
+ * are applied until all required approvals are received, including changes
+ * to other roles.
+ * @link /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts
+ */
+export async function sandboxRegistrarDomainRegistrationContactsUpdate(
+	{
+		pathParams,
+		body,
+		headers,
+		config,
+	}: {
+		pathParams: SandboxRegistrarDomainRegistrationContactsUpdatePath;
+		body: SandboxRegistrarDomainRegistrationContactsUpdateBody;
+		headers?: Partial<SandboxRegistrarDomainRegistrationContactsUpdateHeaders>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		SandboxRegistrarDomainRegistrationContactsUpdateResponse,
+		ErrorWrapper<
+			| SandboxRegistrarDomainRegistrationContactsUpdateStatus400
+			| SandboxRegistrarDomainRegistrationContactsUpdateStatus404
+			| SandboxRegistrarDomainRegistrationContactsUpdateStatus409
+			| SandboxRegistrarDomainRegistrationContactsUpdateStatus422
+		>,
+		SandboxRegistrarDomainRegistrationContactsUpdateBody,
+		Partial<SandboxRegistrarDomainRegistrationContactsUpdateHeaders>,
+		Record<string, string>,
+		SandboxRegistrarDomainRegistrationContactsUpdatePath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar-sandbox/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts`,
+		body: body,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Cancel Registration Contacts Update
+ * @description Cancels an active contact update workflow while it is awaiting Change of
+ * Registrant approval. Send this request without a body.
+ * When cancellation finishes, the workflow has `state: failed`,
+ * `completed: true`, `context.cor_status: cancelled`, and
+ * `error.code: cor_cancelled`. The requested contact changes are not applied.
+ * If cancellation is still being finalized, the response is `202 Accepted`.
+ * Poll the workflow using the URL in `links.self` of the workflow response.
+ * @link /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-cancel
+ */
+export async function sandboxRegistrarDomainRegistrationContactsCancelUpdate(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: SandboxRegistrarDomainRegistrationContactsCancelUpdatePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		SandboxRegistrarDomainRegistrationContactsCancelUpdateResponse,
+		ErrorWrapper<
+			| SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus404
+			| SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus409
+			| SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus422
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		SandboxRegistrarDomainRegistrationContactsCancelUpdatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar-sandbox/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts/update-cancel`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Registration Contacts Update Status
+ * @description Returns the current status of a domain registration contact update
+ * workflow.
+ * If `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+ * returns `202 Accepted`, poll this endpoint using the URL in
+ * `result.links.self`.
+ * Poll this endpoint until the workflow reaches a terminal state or a
+ * state that requires user attention.
+ * **Terminal states:** `succeeded` and `failed` are terminal and always
+ * have `completed: true`.
+ * **Non-terminal states:**
+ * - `action_required` has `completed: false` and will not resolve on its
+ *   own. The workflow is paused pending user intervention (specifically,
+ *   awaiting Change of Registrant validation).
+ * - `blocked` has `completed: false` and indicates the workflow is waiting
+ *   on a third party such as the extension registry.
+ *   Continue polling while informing the user of the delay.
+ * Use increasing backoff between polls. When `state: blocked`, use a
+ * longer polling interval and do not poll indefinitely.
+ * A naive polling loop that only checks `completed` can run indefinitely
+ * when `state: action_required`. Break explicitly on `action_required`:
+ * ```js
+ * let status;
+ * do {
+ *   await new Promise(r => setTimeout(r, 2000));
+ *   status = await cloudflare.request({
+ *     method: 'GET',
+ *     path: reg.result.links.self,
+ *   });
+ * } while (
+ *   !status.result.completed &&
+ *   status.result.state !== 'action_required'
+ * );
+ * if (status.result.state === 'action_required') {
+ *   // Surface context.cor_status and context.confirmation_sent_to to the user.
+ *   // Do not re-submit the request.
+ * }
+ * ```
+ * @link /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-status
+ */
+export async function sandboxRegistrarDomainRegistrationContactsGetUpdateStatus(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: SandboxRegistrarDomainRegistrationContactsGetUpdateStatusPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		SandboxRegistrarDomainRegistrationContactsGetUpdateStatusResponse,
+		ErrorWrapper<SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		SandboxRegistrarDomainRegistrationContactsGetUpdateStatusPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar-sandbox/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts/update-status`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get Registration Status
  * @description Returns the current status of a domain registration workflow.
  * Use this endpoint to poll for completion when the POST response
@@ -127671,6 +128109,265 @@ export async function registrarDomainRegistrationUpdate(
 				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
 			),
 		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Registration Contacts
+ * @description Returns the stored contacts for a domain registered with Cloudflare under
+ * this account.
+ * Roles without a stored contact are omitted. For example, if the domain has
+ * no technical contact, `result.contacts` omits the `technical` key.
+ * @link /accounts/{accountId}/registrar/registrations/{domainName}/contacts
+ */
+export async function registrarDomainRegistrationContactsGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RegistrarDomainRegistrationContactsGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		RegistrarDomainRegistrationContactsGetResponse,
+		ErrorWrapper<
+			| RegistrarDomainRegistrationContactsGetStatus404
+			| RegistrarDomainRegistrationContactsGetStatus422
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RegistrarDomainRegistrationContactsGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Update Registration Contacts
+ * @description Updates existing contacts for a domain registered with Cloudflare under
+ * this account.
+ * ### Request modes
+ * Choose one format for the `contacts` object:
+ * - **All contacts:** Put a partial contact directly under `contacts` to
+ *   apply the same changes to every role that has a stored contact.
+ * - **Per role:** Put partial contacts under the keys for the roles you want
+ *   to update: `registrant`, `administrator`, `technical`, or `billing`. Use
+ *   `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+ *   to see which roles exist. Adding and removing roles is not supported.
+ * You can send a full contact or just the fields you want to change, such as
+ * `phone` or `email`. Omitted fields keep their current values. Send `null`
+ * to clear `fax` or `postal_info.organization` where the registry allows it.
+ * Within `contacts`, empty objects, blank strings, and unknown fields are
+ * rejected.
+ * The server ignores unchanged fields. If the request would make no changes,
+ * the server returns `422 Unprocessable Entity`.
+ * ### Synchronous and asynchronous responses
+ * By default, the server waits a limited time for the update to finish. If
+ * it succeeds during that window, the server returns `200 OK`. Otherwise, an
+ * accepted update returns `202 Accepted`. Check `result.state` before polling
+ * the URL in `result.links.self`.
+ * Send `Prefer: respond-async` to skip the wait and receive `202 Accepted`
+ * immediately.
+ * ### Change of Registrant approval
+ * A material change to the registrant may require
+ * [Change of Registrant approval](https://developers.cloudflare.com/registrar/account-options/domain-contact-updates/).
+ * When the state is `action_required` and `context.cor_status` is `pending`,
+ * a Change of Registrant request is sent to each email address in
+ * `context.confirmation_sent_to`. Each recipient must
+ * approve by `context.cor_expires_at`. No contact changes from this request
+ * are applied until all required approvals are received, including changes
+ * to other roles.
+ * @link /accounts/{accountId}/registrar/registrations/{domainName}/contacts
+ */
+export async function registrarDomainRegistrationContactsUpdate(
+	{
+		pathParams,
+		body,
+		headers,
+		config,
+	}: {
+		pathParams: RegistrarDomainRegistrationContactsUpdatePath;
+		body: RegistrarDomainRegistrationContactsUpdateBody;
+		headers?: Partial<RegistrarDomainRegistrationContactsUpdateHeaders>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		RegistrarDomainRegistrationContactsUpdateResponse,
+		ErrorWrapper<
+			| RegistrarDomainRegistrationContactsUpdateStatus400
+			| RegistrarDomainRegistrationContactsUpdateStatus404
+			| RegistrarDomainRegistrationContactsUpdateStatus409
+			| RegistrarDomainRegistrationContactsUpdateStatus422
+		>,
+		RegistrarDomainRegistrationContactsUpdateBody,
+		Partial<RegistrarDomainRegistrationContactsUpdateHeaders>,
+		Record<string, string>,
+		RegistrarDomainRegistrationContactsUpdatePath
+	>({
+		method: "PATCH",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts`,
+		body: body,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Cancel Registration Contacts Update
+ * @description Cancels an active contact update workflow while it is awaiting Change of
+ * Registrant approval. Send this request without a body.
+ * When cancellation finishes, the workflow has `state: failed`,
+ * `completed: true`, `context.cor_status: cancelled`, and
+ * `error.code: cor_cancelled`. The requested contact changes are not applied.
+ * If cancellation is still being finalized, the response is `202 Accepted`.
+ * Poll the workflow using the URL in `links.self` of the workflow response.
+ * @link /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-cancel
+ */
+export async function registrarDomainRegistrationContactsCancelUpdate(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RegistrarDomainRegistrationContactsCancelUpdatePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		RegistrarDomainRegistrationContactsCancelUpdateResponse,
+		ErrorWrapper<
+			| RegistrarDomainRegistrationContactsCancelUpdateStatus404
+			| RegistrarDomainRegistrationContactsCancelUpdateStatus409
+			| RegistrarDomainRegistrationContactsCancelUpdateStatus422
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RegistrarDomainRegistrationContactsCancelUpdatePath
+	>({
+		method: "POST",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts/update-cancel`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Registration Contacts Update Status
+ * @description Returns the current status of a domain registration contact update
+ * workflow.
+ * If `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+ * returns `202 Accepted`, poll this endpoint using the URL in
+ * `result.links.self`.
+ * Poll this endpoint until the workflow reaches a terminal state or a
+ * state that requires user attention.
+ * **Terminal states:** `succeeded` and `failed` are terminal and always
+ * have `completed: true`.
+ * **Non-terminal states:**
+ * - `action_required` has `completed: false` and will not resolve on its
+ *   own. The workflow is paused pending user intervention (specifically,
+ *   awaiting Change of Registrant validation).
+ * - `blocked` has `completed: false` and indicates the workflow is waiting
+ *   on a third party such as the extension registry.
+ *   Continue polling while informing the user of the delay.
+ * Use increasing backoff between polls. When `state: blocked`, use a
+ * longer polling interval and do not poll indefinitely.
+ * A naive polling loop that only checks `completed` can run indefinitely
+ * when `state: action_required`. Break explicitly on `action_required`:
+ * ```js
+ * let status;
+ * do {
+ *   await new Promise(r => setTimeout(r, 2000));
+ *   status = await cloudflare.request({
+ *     method: 'GET',
+ *     path: reg.result.links.self,
+ *   });
+ * } while (
+ *   !status.result.completed &&
+ *   status.result.state !== 'action_required'
+ * );
+ * if (status.result.state === 'action_required') {
+ *   // Surface context.cor_status and context.confirmation_sent_to to the user.
+ *   // Do not re-submit the request.
+ * }
+ * ```
+ * @link /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-status
+ */
+export async function registrarDomainRegistrationContactsGetUpdateStatus(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: RegistrarDomainRegistrationContactsGetUpdateStatusPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.domainName == null || String(pathParams.domainName) === "") {
+		throw new Error(`Missing required path parameter: domainName`);
+	}
+	const data = await request<
+		RegistrarDomainRegistrationContactsGetUpdateStatusResponse,
+		ErrorWrapper<RegistrarDomainRegistrationContactsGetUpdateStatusStatus404>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		RegistrarDomainRegistrationContactsGetUpdateStatusPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/registrar/registrations/${encodeURIComponent(String(pathParams.domainName))}/contacts/update-status`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
 	});
 
 	return data;
@@ -138054,6 +138751,54 @@ export async function tagsList(
 	>({
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tags/resources`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get tag suggestions
+ * @description Returns account-wide autocomplete suggestions from committed tags: distinct
+ * tag keys (kind=key), or the distinct values of one exact, case-sensitive
+ * original tag key (kind=value&key=...). The query must contain at least two
+ * Unicode code points. Matching uses versioned Unicode simple folding without
+ * normalization; %, _, backslash and punctuation are literal characters, not
+ * operators. Results preserve full original strings and are ordered by match
+ * quality (exact, word-start, then other substring) with original-byte ties.
+ * The suggestions are backed by the asynchronously maintained tag catalogue
+ * and are eventually consistent with committed tags; no cross-page snapshot
+ * is promised.
+ * @link /accounts/{accountId}/tags/suggestions
+ */
+export async function tagsSuggestions(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: TagsSuggestionsPath;
+		queryParams: TagsSuggestionsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		TagsSuggestionsResponse,
+		ErrorWrapper<TagsSuggestionsStatus400 | TagsSuggestionsStatus500>,
+		null,
+		Record<string, string>,
+		TagsSuggestionsQuery,
+		TagsSuggestionsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/tags/suggestions`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -152871,6 +153616,659 @@ export async function membersBatchCreate(
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List supported organization policies
+ * @description Lists the fully mounted policy types for the selected organization, including local and inherited state without exposing Account coverage. When the selected Org moved after storing a local policy, that policy is listed read-only with its local_state and source self (its own retained row, not an active manager), so the owner can clean it up, also when an active ancestor is on the new path; the ancestor is not shown. A moved Disabled policy under an active ancestor is listed as a Disabled local_state under the inherited policy, and a moved ancestor's Disabled row is ignored. The collection carries no revision; read it from the policy detail. Other ambiguous policy state, including a moved ancestor row that is still active, returns 503.
+ * @link /organizations/{organizationId}/policies
+ */
+export async function organizationPoliciesList(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesListPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesListResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesListStatus400
+			| OrganizationPoliciesListStatus401
+			| OrganizationPoliciesListStatus403
+			| OrganizationPoliciesListStatus500
+			| OrganizationPoliciesListStatus503
+			| OrganizationPoliciesListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		OrganizationPoliciesListPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read the default-deny policy and business progress
+ * @description Inherited responses omit the ancestor's Account coverage, revision and progress. The revision field describes the selected Org's local policy, or zero when no local policy exists. When the selected Org moved after storing its local policy, the response is read-only with blocked_reason organization_path_changed: it keeps the local state and revision for cleanup (disable or exclusion DELETE) and omits coverage and progress, also when an active ancestor is on the new path. Once the moved local policy is disabled under an active ancestor, the response is inherited from that ancestor with blocked_reason overlapping_policy.
+ * @link /organizations/{organizationId}/policies/default-deny
+ */
+export async function organizationPoliciesDefaultDenyGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyGetResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyGetStatus400
+			| OrganizationPoliciesDefaultDenyGetStatus401
+			| OrganizationPoliciesDefaultDenyGetStatus403
+			| OrganizationPoliciesDefaultDenyGetStatus500
+			| OrganizationPoliciesDefaultDenyGetStatus503
+			| OrganizationPoliciesDefaultDenyGetStatus504
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		OrganizationPoliciesDefaultDenyGetPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Enable or disable the default-deny policy
+ * @description Accept desired intent, not proof of Account application or edge protection. Only a validated enabled:true request consults the selected-Org enable Gate. The JSON request body is limited to 65,536 bytes (64 KiB) on the wire, including whitespace and escape sequences; exceeding that limit returns HTTP 413 independently of the 1,000 initial-exclusion limit.
+ * @link /organizations/{organizationId}/policies/default-deny
+ */
+export async function organizationPoliciesDefaultDenyUpdate(
+	{
+		pathParams,
+		body,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyUpdatePath;
+		body: OrganizationPoliciesDefaultDenyUpdateBody;
+		headers: OrganizationPoliciesDefaultDenyUpdateHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyUpdateResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyUpdateStatus400
+			| OrganizationPoliciesDefaultDenyUpdateStatus401
+			| OrganizationPoliciesDefaultDenyUpdateStatus403
+			| OrganizationPoliciesDefaultDenyUpdateStatus409
+			| OrganizationPoliciesDefaultDenyUpdateStatus412
+			| OrganizationPoliciesDefaultDenyUpdateStatus413
+			| OrganizationPoliciesDefaultDenyUpdateStatus500
+			| OrganizationPoliciesDefaultDenyUpdateStatus503
+			| OrganizationPoliciesDefaultDenyUpdateStatus504
+		>,
+		OrganizationPoliciesDefaultDenyUpdateBody,
+		Partial<OrganizationPoliciesDefaultDenyUpdateHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesDefaultDenyUpdatePath
+	>({
+		method: "PUT",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny`,
+		body: body,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Page default-deny Account monitoring
+ * @description Owner-only, selected-Org Account monitoring. has_issue filters current recorded issues, not complete failure or health coverage. Failed status and error_code filtering are unavailable. Search uses PostgreSQL lower(), not full Unicode case folding. Refresh to see new matches behind a cursor.
+ * @link /organizations/{organizationId}/policies/default-deny/accounts
+ */
+export async function organizationPoliciesDefaultDenyAccountsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyAccountsListPath;
+		queryParams?: Partial<OrganizationPoliciesDefaultDenyAccountsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyAccountsListResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyAccountsListStatus400
+			| OrganizationPoliciesDefaultDenyAccountsListStatus401
+			| OrganizationPoliciesDefaultDenyAccountsListStatus403
+			| OrganizationPoliciesDefaultDenyAccountsListStatus404
+			| OrganizationPoliciesDefaultDenyAccountsListStatus500
+			| OrganizationPoliciesDefaultDenyAccountsListStatus503
+			| OrganizationPoliciesDefaultDenyAccountsListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<OrganizationPoliciesDefaultDenyAccountsListQuery>,
+		OrganizationPoliciesDefaultDenyAccountsListPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny/accounts`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Page whole-Account exclusions
+ * @description Pages exclusions stored at the selected owning organization, including moved-out Accounts marked in_scope:false, from a fresh completed scope.
+ * @link /organizations/{organizationId}/policies/default-deny/exclusions
+ */
+export async function organizationPoliciesDefaultDenyExclusionsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyExclusionsListPath;
+		queryParams?: Partial<OrganizationPoliciesDefaultDenyExclusionsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyExclusionsListResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus400
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus401
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus403
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus404
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus500
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus503
+			| OrganizationPoliciesDefaultDenyExclusionsListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<OrganizationPoliciesDefaultDenyExclusionsListQuery>,
+		OrganizationPoliciesDefaultDenyExclusionsListPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny/exclusions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Remove one Account exclusion
+ * @description Removes the stored whole-Account exclusion. An included Account may be reapplied during reconciliation without turning its Access setting Off.
+ * @link /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}
+ */
+export async function organizationPoliciesDefaultDenyExclusionDelete(
+	{
+		pathParams,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyExclusionDeletePath;
+		headers: OrganizationPoliciesDefaultDenyExclusionDeleteHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+
+	if (pathParams?.excludedAccountId == null || String(pathParams.excludedAccountId) === "") {
+		throw new Error(`Missing required path parameter: excludedAccountId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyExclusionDeleteResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus400
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus401
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus403
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus404
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus412
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus500
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus503
+			| OrganizationPoliciesDefaultDenyExclusionDeleteStatus504
+		>,
+		null,
+		Partial<OrganizationPoliciesDefaultDenyExclusionDeleteHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesDefaultDenyExclusionDeletePath
+	>({
+		method: "DELETE",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny/exclusions/${encodeURIComponent(String(pathParams.excludedAccountId))}`,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Exclude one Account from default deny
+ * @description Adds an idempotent whole-Account exclusion within the selected policy's subtree. A later exclusion releases only the matching lock asynchronously.
+ * @link /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}
+ */
+export async function organizationPoliciesDefaultDenyExclusionPut(
+	{
+		pathParams,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesDefaultDenyExclusionPutPath;
+		headers: OrganizationPoliciesDefaultDenyExclusionPutHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+
+	if (pathParams?.excludedAccountId == null || String(pathParams.excludedAccountId) === "") {
+		throw new Error(`Missing required path parameter: excludedAccountId`);
+	}
+	const data = await request<
+		OrganizationPoliciesDefaultDenyExclusionPutResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus400
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus401
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus403
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus404
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus412
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus500
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus503
+			| OrganizationPoliciesDefaultDenyExclusionPutStatus504
+		>,
+		null,
+		Partial<OrganizationPoliciesDefaultDenyExclusionPutHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesDefaultDenyExclusionPutPath
+	>({
+		method: "PUT",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/default-deny/exclusions/${encodeURIComponent(String(pathParams.excludedAccountId))}`,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read the enforce-twofactor policy and business progress
+ * @description Only a root organization can own this policy. A Sub-Org reads an inherited read-only summary without the root's Account coverage, revision or progress, or blocked_reason root_organization_required when no root policy is active. The revision field describes the selected Org's local policy, or zero when no local policy exists. When the owner is no longer a root, the response is read-only with blocked_reason organization_path_changed: it keeps the local state and revision for cleanup (disable or exclusion DELETE) and omits coverage and progress, also when the new root has an active policy. Once the moved local policy is disabled under an active root policy, the response is inherited from that root with blocked_reason overlapping_policy.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor
+ */
+export async function organizationPoliciesEnforceTwofactorGet(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorGetPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorGetResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorGetStatus400
+			| OrganizationPoliciesEnforceTwofactorGetStatus401
+			| OrganizationPoliciesEnforceTwofactorGetStatus403
+			| OrganizationPoliciesEnforceTwofactorGetStatus500
+			| OrganizationPoliciesEnforceTwofactorGetStatus503
+			| OrganizationPoliciesEnforceTwofactorGetStatus504
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		OrganizationPoliciesEnforceTwofactorGetPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Enable or disable the enforce-twofactor policy
+ * @description Accept desired intent, not proof that any Account requires two-factor authentication yet. Only a root organization can enable this policy; a Sub-Org enable returns 409 (2015). Only a validated enabled:true request consults the selected-Org enable Gate. Disable releases this policy's locks without changing any Account's current 2FA value. The JSON request body is limited to 65,536 bytes (64 KiB) on the wire, including whitespace and escape sequences; exceeding that limit returns HTTP 413 independently of the 1,000 initial-exclusion limit.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor
+ */
+export async function organizationPoliciesEnforceTwofactorUpdate(
+	{
+		pathParams,
+		body,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorUpdatePath;
+		body: OrganizationPoliciesEnforceTwofactorUpdateBody;
+		headers: OrganizationPoliciesEnforceTwofactorUpdateHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorUpdateResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus400
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus401
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus403
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus409
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus412
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus413
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus500
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus503
+			| OrganizationPoliciesEnforceTwofactorUpdateStatus504
+		>,
+		OrganizationPoliciesEnforceTwofactorUpdateBody,
+		Partial<OrganizationPoliciesEnforceTwofactorUpdateHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesEnforceTwofactorUpdatePath
+	>({
+		method: "PUT",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor`,
+		body: body,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Page enforce-twofactor Account monitoring
+ * @description Owner-only, selected-Org Account monitoring. has_issue filters current recorded issues, not complete failure or health coverage. Failed status and error_code filtering are unavailable. Search uses PostgreSQL lower(), not full Unicode case folding. Refresh to see new matches behind a cursor.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor/accounts
+ */
+export async function organizationPoliciesEnforceTwofactorAccountsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorAccountsListPath;
+		queryParams?: Partial<OrganizationPoliciesEnforceTwofactorAccountsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorAccountsListResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus400
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus401
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus403
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus404
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus500
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus503
+			| OrganizationPoliciesEnforceTwofactorAccountsListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<OrganizationPoliciesEnforceTwofactorAccountsListQuery>,
+		OrganizationPoliciesEnforceTwofactorAccountsListPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor/accounts`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Page enforce-twofactor whole-Account exclusions
+ * @description Pages exclusions stored at the selected owning root organization, including moved-out Accounts marked in_scope:false, from a fresh completed scope.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor/exclusions
+ */
+export async function organizationPoliciesEnforceTwofactorExclusionsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorExclusionsListPath;
+		queryParams?: Partial<OrganizationPoliciesEnforceTwofactorExclusionsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorExclusionsListResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus400
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus401
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus403
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus404
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus500
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus503
+			| OrganizationPoliciesEnforceTwofactorExclusionsListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<OrganizationPoliciesEnforceTwofactorExclusionsListQuery>,
+		OrganizationPoliciesEnforceTwofactorExclusionsListPath
+	>({
+		method: "GET",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor/exclusions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Remove one enforce-twofactor Account exclusion
+ * @description Removes the stored whole-Account exclusion. While the policy is enabled, reconciliation can then require two-factor authentication on the Account.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}
+ */
+export async function organizationPoliciesEnforceTwofactorExclusionDelete(
+	{
+		pathParams,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorExclusionDeletePath;
+		headers: OrganizationPoliciesEnforceTwofactorExclusionDeleteHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+
+	if (pathParams?.excludedAccountId == null || String(pathParams.excludedAccountId) === "") {
+		throw new Error(`Missing required path parameter: excludedAccountId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorExclusionDeleteResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus400
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus401
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus403
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus404
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus412
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus500
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus503
+			| OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus504
+		>,
+		null,
+		Partial<OrganizationPoliciesEnforceTwofactorExclusionDeleteHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesEnforceTwofactorExclusionDeletePath
+	>({
+		method: "DELETE",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor/exclusions/${encodeURIComponent(String(pathParams.excludedAccountId))}`,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Exclude one Account from enforce-twofactor
+ * @description Adds an idempotent whole-Account exclusion within the root policy's tree. A later exclusion releases only this policy's lock asynchronously, without changing the Account's current 2FA value.
+ * @link /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}
+ */
+export async function organizationPoliciesEnforceTwofactorExclusionPut(
+	{
+		pathParams,
+		headers,
+		config,
+	}: {
+		pathParams: OrganizationPoliciesEnforceTwofactorExclusionPutPath;
+		headers: OrganizationPoliciesEnforceTwofactorExclusionPutHeaders;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+
+	if (pathParams?.excludedAccountId == null || String(pathParams.excludedAccountId) === "") {
+		throw new Error(`Missing required path parameter: excludedAccountId`);
+	}
+	const data = await request<
+		OrganizationPoliciesEnforceTwofactorExclusionPutResponse,
+		ErrorWrapper<
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus400
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus401
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus403
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus404
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus412
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus500
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus503
+			| OrganizationPoliciesEnforceTwofactorExclusionPutStatus504
+		>,
+		null,
+		Partial<OrganizationPoliciesEnforceTwofactorExclusionPutHeaders>,
+		Record<string, string>,
+		OrganizationPoliciesEnforceTwofactorExclusionPutPath
+	>({
+		method: "PUT",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/policies/enforce-twofactor/exclusions/${encodeURIComponent(String(pathParams.excludedAccountId))}`,
+		...requestConfig,
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
 	});
 
 	return data;
@@ -193143,6 +194541,14 @@ export const operationsByPath = {
 		sandboxRegistrarDomainRegistrationGet,
 	"PATCH /accounts/{accountId}/registrar-sandbox/registrations/{domainName}":
 		sandboxRegistrarDomainRegistrationUpdate,
+	"GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts":
+		sandboxRegistrarDomainRegistrationContactsGet,
+	"PATCH /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts":
+		sandboxRegistrarDomainRegistrationContactsUpdate,
+	"POST /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-cancel":
+		sandboxRegistrarDomainRegistrationContactsCancelUpdate,
+	"GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/contacts/update-status":
+		sandboxRegistrarDomainRegistrationContactsGetUpdateStatus,
 	"GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/registration-status":
 		sandboxRegistrarDomainRegistrationGetStatus,
 	"GET /accounts/{accountId}/registrar-sandbox/registrations/{domainName}/update-status":
@@ -193158,6 +194564,14 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/registrar/registrations/{domainName}": registrarDomainRegistrationGet,
 	"PATCH /accounts/{accountId}/registrar/registrations/{domainName}":
 		registrarDomainRegistrationUpdate,
+	"GET /accounts/{accountId}/registrar/registrations/{domainName}/contacts":
+		registrarDomainRegistrationContactsGet,
+	"PATCH /accounts/{accountId}/registrar/registrations/{domainName}/contacts":
+		registrarDomainRegistrationContactsUpdate,
+	"POST /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-cancel":
+		registrarDomainRegistrationContactsCancelUpdate,
+	"GET /accounts/{accountId}/registrar/registrations/{domainName}/contacts/update-status":
+		registrarDomainRegistrationContactsGetUpdateStatus,
 	"GET /accounts/{accountId}/registrar/registrations/{domainName}/registration-status":
 		registrarDomainRegistrationGetStatus,
 	"POST /accounts/{accountId}/registrar/registrations/{domainName}/transfer-in":
@@ -193479,6 +194893,7 @@ export const operationsByPath = {
 	"PUT /accounts/{accountId}/tags": tagsSet,
 	"GET /accounts/{accountId}/tags/keys": tagsListKeys,
 	"GET /accounts/{accountId}/tags/resources": tagsList,
+	"GET /accounts/{accountId}/tags/suggestions": tagsSuggestions,
 	"GET /accounts/{accountId}/tags/summary": tagsListKeySummary,
 	"GET /accounts/{accountId}/tags/values/{tagKey}": tagsListValues,
 	"GET /accounts/{accountId}/teamnet/routes": tunnelRouteListTunnelRoutes,
@@ -193964,6 +195379,30 @@ export const operationsByPath = {
 	"DELETE /organizations/{organizationId}/members/{memberId}": membersDelete,
 	"GET /organizations/{organizationId}/members/{memberId}": membersRetrieve,
 	"POST /organizations/{organizationId}/members:batchCreate": membersBatchCreate,
+	"GET /organizations/{organizationId}/policies": organizationPoliciesList,
+	"GET /organizations/{organizationId}/policies/default-deny": organizationPoliciesDefaultDenyGet,
+	"PUT /organizations/{organizationId}/policies/default-deny":
+		organizationPoliciesDefaultDenyUpdate,
+	"GET /organizations/{organizationId}/policies/default-deny/accounts":
+		organizationPoliciesDefaultDenyAccountsList,
+	"GET /organizations/{organizationId}/policies/default-deny/exclusions":
+		organizationPoliciesDefaultDenyExclusionsList,
+	"DELETE /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}":
+		organizationPoliciesDefaultDenyExclusionDelete,
+	"PUT /organizations/{organizationId}/policies/default-deny/exclusions/{excludedAccountId}":
+		organizationPoliciesDefaultDenyExclusionPut,
+	"GET /organizations/{organizationId}/policies/enforce-twofactor":
+		organizationPoliciesEnforceTwofactorGet,
+	"PUT /organizations/{organizationId}/policies/enforce-twofactor":
+		organizationPoliciesEnforceTwofactorUpdate,
+	"GET /organizations/{organizationId}/policies/enforce-twofactor/accounts":
+		organizationPoliciesEnforceTwofactorAccountsList,
+	"GET /organizations/{organizationId}/policies/enforce-twofactor/exclusions":
+		organizationPoliciesEnforceTwofactorExclusionsList,
+	"DELETE /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}":
+		organizationPoliciesEnforceTwofactorExclusionDelete,
+	"PUT /organizations/{organizationId}/policies/enforce-twofactor/exclusions/{excludedAccountId}":
+		organizationPoliciesEnforceTwofactorExclusionPut,
 	"GET /organizations/{organizationId}/profile": organizationsGetProfile,
 	"PUT /organizations/{organizationId}/profile": organizationsModifyProfile,
 	"GET /organizations/{organizationId}/shares": organizationSharesList,
@@ -198992,12 +200431,20 @@ export const operationsByTag = {
 		sandboxRegistrarDomainRegistrationCreate,
 		sandboxRegistrarDomainRegistrationGet,
 		sandboxRegistrarDomainRegistrationUpdate,
+		sandboxRegistrarDomainRegistrationContactsGet,
+		sandboxRegistrarDomainRegistrationContactsUpdate,
+		sandboxRegistrarDomainRegistrationContactsCancelUpdate,
+		sandboxRegistrarDomainRegistrationContactsGetUpdateStatus,
 		sandboxRegistrarDomainRegistrationGetStatus,
 		sandboxRegistrarDomainRegistrationGetUpdateStatus,
 		registrarDomainRegistrationList,
 		registrarDomainRegistrationCreate,
 		registrarDomainRegistrationGet,
 		registrarDomainRegistrationUpdate,
+		registrarDomainRegistrationContactsGet,
+		registrarDomainRegistrationContactsUpdate,
+		registrarDomainRegistrationContactsCancelUpdate,
+		registrarDomainRegistrationContactsGetUpdateStatus,
 		registrarDomainRegistrationGetStatus,
 		registrarDomainRegistrationGetUpdateStatus,
 	},
@@ -199306,6 +200753,7 @@ export const operationsByTag = {
 		tagsSet,
 		tagsListKeys,
 		tagsList,
+		tagsSuggestions,
 		tagsListKeySummary,
 		tagsListValues,
 		tagsZoneDelete,
@@ -199740,6 +201188,21 @@ export const operationsByTag = {
 		membersDelete,
 		membersRetrieve,
 		membersBatchCreate,
+	},
+	organizationPolicies: {
+		organizationPoliciesList,
+		organizationPoliciesDefaultDenyGet,
+		organizationPoliciesDefaultDenyUpdate,
+		organizationPoliciesDefaultDenyAccountsList,
+		organizationPoliciesDefaultDenyExclusionsList,
+		organizationPoliciesDefaultDenyExclusionDelete,
+		organizationPoliciesDefaultDenyExclusionPut,
+		organizationPoliciesEnforceTwofactorGet,
+		organizationPoliciesEnforceTwofactorUpdate,
+		organizationPoliciesEnforceTwofactorAccountsList,
+		organizationPoliciesEnforceTwofactorExclusionsList,
+		organizationPoliciesEnforceTwofactorExclusionDelete,
+		organizationPoliciesEnforceTwofactorExclusionPut,
 	},
 	pagesDeployHooks: {
 		pagesDeployHookTrigger,
@@ -204631,15 +206094,29 @@ export const tagDictionary = {
 		GET: [
 			"sandboxRegistrarDomainRegistrationList",
 			"sandboxRegistrarDomainRegistrationGet",
+			"sandboxRegistrarDomainRegistrationContactsGet",
+			"sandboxRegistrarDomainRegistrationContactsGetUpdateStatus",
 			"sandboxRegistrarDomainRegistrationGetStatus",
 			"sandboxRegistrarDomainRegistrationGetUpdateStatus",
 			"registrarDomainRegistrationList",
 			"registrarDomainRegistrationGet",
+			"registrarDomainRegistrationContactsGet",
+			"registrarDomainRegistrationContactsGetUpdateStatus",
 			"registrarDomainRegistrationGetStatus",
 			"registrarDomainRegistrationGetUpdateStatus",
 		],
-		POST: ["sandboxRegistrarDomainRegistrationCreate", "registrarDomainRegistrationCreate"],
-		PATCH: ["sandboxRegistrarDomainRegistrationUpdate", "registrarDomainRegistrationUpdate"],
+		POST: [
+			"sandboxRegistrarDomainRegistrationCreate",
+			"sandboxRegistrarDomainRegistrationContactsCancelUpdate",
+			"registrarDomainRegistrationCreate",
+			"registrarDomainRegistrationContactsCancelUpdate",
+		],
+		PATCH: [
+			"sandboxRegistrarDomainRegistrationUpdate",
+			"sandboxRegistrarDomainRegistrationContactsUpdate",
+			"registrarDomainRegistrationUpdate",
+			"registrarDomainRegistrationContactsUpdate",
+		],
 	},
 	registrarTransfer: {
 		POST: ["registrarDomainTransferInCreate"],
@@ -204980,6 +206457,7 @@ export const tagDictionary = {
 			"tagsGet",
 			"tagsListKeys",
 			"tagsList",
+			"tagsSuggestions",
 			"tagsListKeySummary",
 			"tagsListValues",
 			"tagsZoneGet",
@@ -205443,6 +206921,27 @@ export const tagDictionary = {
 		GET: ["membersList", "membersRetrieve"],
 		POST: ["membersCreate", "membersBatchCreate"],
 		DELETE: ["membersDelete"],
+	},
+	organizationPolicies: {
+		GET: [
+			"organizationPoliciesList",
+			"organizationPoliciesDefaultDenyGet",
+			"organizationPoliciesDefaultDenyAccountsList",
+			"organizationPoliciesDefaultDenyExclusionsList",
+			"organizationPoliciesEnforceTwofactorGet",
+			"organizationPoliciesEnforceTwofactorAccountsList",
+			"organizationPoliciesEnforceTwofactorExclusionsList",
+		],
+		PUT: [
+			"organizationPoliciesDefaultDenyUpdate",
+			"organizationPoliciesDefaultDenyExclusionPut",
+			"organizationPoliciesEnforceTwofactorUpdate",
+			"organizationPoliciesEnforceTwofactorExclusionPut",
+		],
+		DELETE: [
+			"organizationPoliciesDefaultDenyExclusionDelete",
+			"organizationPoliciesEnforceTwofactorExclusionDelete",
+		],
 	},
 	pagesDeployHooks: {
 		POST: ["pagesDeployHookTrigger"],
