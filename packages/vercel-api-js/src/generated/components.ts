@@ -3643,6 +3643,7 @@ import type {
 	PatchDomainStatus410,
 	PatchDomainStatus500,
 	PatchEdgeConfigItemsBody,
+	PatchEdgeConfigItemsHeaders,
 	PatchEdgeConfigItemsPath,
 	PatchEdgeConfigItemsQuery,
 	PatchEdgeConfigItemsResponse,
@@ -13234,7 +13235,7 @@ export async function getEdgeConfigItems(
 
 /**
  * @summary Update Global Config items in batch
- * @description Update multiple Global Config Items in batch.
+ * @description Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
  * @link /v1/global-config/{edgeConfigId}/items
  */
 export async function patchEdgeConfigItems(
@@ -13242,11 +13243,13 @@ export async function patchEdgeConfigItems(
 		pathParams,
 		body,
 		queryParams,
+		headers,
 		config,
 	}: {
 		pathParams: PatchEdgeConfigItemsPath;
 		body?: PatchEdgeConfigItemsBody;
 		queryParams?: Partial<PatchEdgeConfigItemsQuery>;
+		headers?: Partial<PatchEdgeConfigItemsHeaders>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -13268,7 +13271,7 @@ export async function patchEdgeConfigItems(
 			| PatchEdgeConfigItemsStatus412
 		>,
 		PatchEdgeConfigItemsBody,
-		Record<string, string>,
+		Partial<PatchEdgeConfigItemsHeaders>,
 		Partial<PatchEdgeConfigItemsQuery>,
 		PatchEdgeConfigItemsPath
 	>({
@@ -13277,7 +13280,12 @@ export async function patchEdgeConfigItems(
 		queryParams,
 		body: body,
 		...requestConfig,
-		headers: { ...requestConfig.headers },
+		headers: {
+			...requestConfig.headers,
+			...Object.fromEntries(
+				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
+			),
+		},
 	});
 
 	return data;

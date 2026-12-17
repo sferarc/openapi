@@ -61297,7 +61297,16 @@ export type PatchEdgeConfigItemsQuery = {
 	slug?: string | undefined;
 };
 
+export type PatchEdgeConfigItemsHeaders = {
+	/**
+	 * @description A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update.
+	 * @pattern ^"[0-9a-f]{64}"$
+	 */
+	"If-Match"?: string | undefined;
+};
+
 export type PatchEdgeConfigItemsStatus200 = {
+	digest: string;
 	status: string;
 };
 
@@ -61404,7 +61413,7 @@ export type PatchEdgeConfigItemsOptions = {
 	body?: PatchEdgeConfigItemsBody | undefined;
 	path: PatchEdgeConfigItemsPath;
 	query?: PatchEdgeConfigItemsQuery | undefined;
-	headers?: never | undefined;
+	headers?: PatchEdgeConfigItemsHeaders | undefined;
 };
 
 export type PatchEdgeConfigItemsResponses = {
