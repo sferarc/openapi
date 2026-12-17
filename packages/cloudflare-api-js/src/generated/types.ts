@@ -8187,6 +8187,13 @@ export type AccessEmptyResponse2 = {
   success?: (true | false) | undefined;
 }
 
+export const accessEnvironment = {
+  test: 'test',
+  prod: 'prod',
+} as const;
+
+export type AccessEnvironmentKey = (typeof accessEnvironment)[keyof typeof accessEnvironment]
+
 /**
  * @description Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules.
  */
@@ -9581,6 +9588,14 @@ export type AccessOnetimepin2 = AccessIdentityProvider2 & {
   type?: 'onetimepin' | undefined;
 }
 
+export const accessOutcome = {
+  success: 'success',
+  failed: 'failed',
+  degraded: 'degraded',
+} as const;
+
+export type AccessOutcomeKey = (typeof accessOutcome)[keyof typeof accessOutcome]
+
 /**
  * @description The percentage of (processed) users approved based on policy evaluation results.
  */
@@ -10754,6 +10769,70 @@ export type AccessSeat = {
 }
 
 export type AccessSeatsDefinition = AccessSeat[]
+
+/**
+ * @description Diagnostic information for one identity provider authentication attempt.
+ */
+export type AccessSession = {
+  /**
+   * @description Identifier for the authentication attempt. Matches the session `id`.
+   *
+   * Format: `uuid`
+   */
+  attempt_id: string;
+  /**
+   * @description Whether the authentication attempt occurred in test or production.
+   */
+  environment: AccessEnvironmentKey;
+  /**
+   * @description Unique identifier of the diagnostic session within the account.
+   *
+   * Format: `uuid`
+   */
+  id: string;
+  /**
+   * @description UUID of the identity provider used for the attempt.
+   *
+   * Format: `uuid`
+   */
+  idp_id: string;
+  /**
+   * @description Name of the identity provider.
+   */
+  idp_name: string;
+  /**
+   * @description Time the authentication attempt was logged.
+   *
+   * Format: `date-time`
+   */
+  logged_at: string;
+  /**
+   * @description Result of the authentication attempt.
+   */
+  outcome: AccessOutcomeKey;
+  /**
+   * @description Diagnostic details vary by provider. At every nesting depth, values of
+   * fields matching client_secret, access_token, id_token, raw_token,
+   * refresh_token, ssn, password, secret, credential or private_key after
+   * name normalization are replaced with `[REDACTED]`.
+   *
+   */
+  payload: {
+    [key: string]: unknown;
+  };
+  /**
+   * @description Cloudflare Ray ID associated with the authentication attempt.
+   */
+  ray_id?: string | undefined;
+  /**
+   * @description Email address of the user attempting to sign in, when available.
+   */
+  user_email?: string | undefined;
+  /**
+   * @description Name of the user attempting to sign in, when available.
+   */
+  user_name?: string | undefined;
+}
 
 /**
  * @description the timestamp of the earliest update log.
@@ -24167,6 +24246,25 @@ export type CallsAppResponseSingleWithSecret = CallsApiResponseSingle & {
   result?: CallsAppWithSecret | undefined;
 }
 
+export type CallsAppSecretRotationResponse = CallsApiResponseSingle & {
+  result: {
+    /**
+     * @description A Cloudflare-generated unique identifier for a item.
+     * @minLength 32
+     * @maxLength 32
+     * @example 2a95132c15732412d22c1476fa83f27a
+     */
+    id: CallsIdentifier;
+    /**
+     * @description Bearer token
+     * @minLength 64
+     * @maxLength 64
+     * @example 66bcf64aa8907b9f9d90ac17746a77ce394c393b92b3916633dc02846e608ad4
+     */
+    secret: CallsSecret;
+  };
+}
+
 /**
  * @description Bearer token
  * @minLength 64
@@ -26025,7 +26123,7 @@ export const ccImageRegistryPermissions = {
 export type CcImageRegistryPermissionsKey = (typeof ccImageRegistryPermissions)[keyof typeof ccImageRegistryPermissions]
 
 /**
- * @description Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime.
+ * @description Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials' permissions and lifetime.
  */
 export type CcImageRegistryCredentialsConfiguration = {
   /**
@@ -26037,6 +26135,12 @@ export type CcImageRegistryCredentialsConfiguration = {
    * @description The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries.
    */
   permissions?: CcImageRegistryPermissionsKey[] | undefined;
+  /**
+   * @description A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it.
+   * @maxLength 63
+   * @pattern ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$
+   */
+  service?: string | undefined;
 }
 
 export const ccSnapshotSnapshotTypeEnum = {
@@ -69870,6 +69974,10 @@ export type OneIntegrationV2Detail = {
     link: string | null;
   } | null;
   /**
+   * @description Whether the integration has auto remediation enabled, so a user can remediate findings.
+   */
+  readonly can_remediate: boolean;
+  /**
    * @description Vendor-specific integration configuration.
    */
   readonly config: OneIntegrationConfig;
@@ -70148,6 +70256,10 @@ export type OneIntegrationV2ListItem = {
     id: string;
   } | null;
   /**
+   * @description Whether the integration has auto remediation enabled, so a user can remediate findings.
+   */
+  readonly can_remediate: boolean;
+  /**
    * @description Vendor-specific integration configuration.
    */
   readonly config: OneIntegrationConfig;
@@ -70185,6 +70297,302 @@ export type OneIntegrationV2ListItem = {
    * @description Use cases enabled for the integration.
    */
   readonly use_cases: string[];
+}
+
+export type OneOAuthPermission = {
+  /**
+   * @description Whether an admin granted the permission to all users.
+   */
+  applies_to_all_users: boolean;
+  /**
+   * @description Readable description of the permission.
+   */
+  description: string | null;
+  /**
+   * @description Original vendor scope or permission identifier.
+   */
+  id: string;
+  /**
+   * @description Short permission name.
+   */
+  name: string;
+  /**
+   * @description API the permission applies to. Null when the vendor has no resource concept.
+   */
+  readonly resource: {
+    /**
+     * @description Vendor identifier of the API the permission applies to.
+     */
+    id?: string | undefined;
+    /**
+     * @description Name of the API, such as Microsoft Graph.
+     */
+    name?: (string | null) | undefined;
+  } | null;
+  /**
+   * @description Permission type. Currently always delegated.
+   */
+  type: string;
+  /**
+   * @description Number of users holding the permission. Null when it is granted to all users.
+   */
+  readonly user_count: number | null;
+}
+
+export type OneOAuthAppDetail = {
+  /**
+   * @description Whether any permission was granted to all users by an admin.
+   */
+  applies_to_all_users: boolean;
+  /**
+   * @description OAuth client ID, when the vendor provides it.
+   */
+  client_id: string | null;
+  /**
+   * @description When the app was created, when available.
+   *
+   * Format: `date-time`
+   */
+  created_at: string | null;
+  /**
+   * @description Whether the app is enabled, when available.
+   */
+  enabled: boolean | null;
+  /**
+   * @description Vendor identifier of the app.
+   */
+  id: string;
+  /**
+   * @description App display name.
+   */
+  name: string;
+  /**
+   * @description Number of distinct permissions granted to the app.
+   */
+  permission_count: number;
+  /**
+   * @description Permissions granted to the app.
+   */
+  permissions: OneOAuthPermission[];
+  /**
+   * @description Verified publisher name, when available.
+   */
+  publisher: string | null;
+  /**
+   * @description Number of users who authorized the app themselves.
+   */
+  user_count: number;
+}
+
+export type OneOAuthAppDetailResponse = {
+  /**
+   * @description List of errors.
+   * @default []
+   */
+  errors?: {
+    [key: string]: unknown;
+  }[] | undefined;
+  /**
+   * @description List of messages.
+   * @default []
+   */
+  messages?: string[] | undefined;
+  /**
+   * @description The requested item.
+   */
+  result: OneOAuthAppDetail;
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: boolean;
+}
+
+export type OneOAuthAppIntegration = {
+  /**
+   * @description Application of the integration.
+   */
+  readonly application: string;
+  /**
+   * @description Whether the integration has auto remediation enabled, so a user can remediate the app manually.
+   */
+  readonly can_remediate: boolean;
+  /**
+   * @description Integration ID.
+   *
+   * Format: `uuid`
+   */
+  id: string;
+  /**
+   * @description Name of the integration.
+   */
+  name: string;
+}
+
+export type OneOAuthPermissionType = {
+  /**
+   * @description Original vendor scope or permission identifier.
+   */
+  id: string;
+  /**
+   * @description Short permission name.
+   */
+  name: string;
+}
+
+/**
+ * @description Expects ``integrations`` in the context: the app integrations by ID.
+ */
+export type OneOAuthAppListItem = {
+  /**
+   * @description Whether any permission was granted to all users by an admin.
+   */
+  applies_to_all_users: boolean;
+  /**
+   * @description OAuth client ID, when the vendor provides it.
+   */
+  client_id: string | null;
+  /**
+   * @description When the app was created, when available.
+   *
+   * Format: `date-time`
+   */
+  created_at: string | null;
+  /**
+   * @description Whether the app is enabled, when available.
+   */
+  enabled: boolean | null;
+  /**
+   * @description Vendor identifier of the app.
+   */
+  id: string;
+  /**
+   * @description Integration the app is authorized in.
+   */
+  readonly integration: OneOAuthAppIntegration;
+  /**
+   * @description App display name.
+   */
+  name: string;
+  /**
+   * @description Number of distinct permissions granted to the app.
+   */
+  permission_count: number;
+  /**
+   * @description Distinct permissions granted to the app, sorted by name.
+   */
+  readonly permission_types: OneOAuthPermissionType[];
+  /**
+   * @description Verified publisher name, when available.
+   */
+  publisher: string | null;
+  /**
+   * @description Number of users who authorized the app themselves.
+   */
+  user_count: number;
+}
+
+export type OneOAuthUserPermission = {
+  /**
+   * @description Original vendor scope or permission identifier.
+   */
+  id: string;
+  /**
+   * @description Short permission name.
+   */
+  name: string;
+  /**
+   * @description API the permission applies to. Null when the vendor has no resource concept.
+   */
+  readonly resource: {
+    /**
+     * @description Vendor identifier of the API the permission applies to.
+     */
+    id?: string | undefined;
+    /**
+     * @description Name of the API, such as Microsoft Graph.
+     */
+    name?: (string | null) | undefined;
+  } | null;
+}
+
+export type OneOAuthUserGrant = {
+  /**
+   * @description Asset identifier of the grant, if known.
+   *
+   * Format: `uuid`
+   */
+  asset_id: string | null;
+  /**
+   * @description Asset type of the grant, such as GoogleWorkspaceThirdPartyApp. Null when asset_id is null.
+   */
+  asset_type: string | null;
+  /**
+   * @description Vendor identifier of the grant. Null when the vendor has no grant object, as with Google Workspace.
+   */
+  id: string | null;
+  /**
+   * @description Permissions the grant gives the app.
+   */
+  permissions: OneOAuthUserPermission[];
+}
+
+export type OneOAuthUser = {
+  /**
+   * @description Asset identifier of the user, if known.
+   *
+   * Format: `uuid`
+   */
+  asset_id: string | null;
+  /**
+   * @description Asset type of the user, such as GoogleWorkspaceUser. Null when asset_id is null.
+   */
+  readonly asset_type: string | null;
+  /**
+   * @description User email address.
+   */
+  email: string | null;
+  /**
+   * @description Vendor identifier of the user.
+   */
+  id: string;
+  /**
+   * @description User display name.
+   */
+  name: string | null;
+}
+
+/**
+ * @description Expects ``asset_types`` in the context: the asset types of the integration's vendor.
+ */
+export type OneOAuthAppUser = {
+  /**
+   * @description How the user's grant was given. Currently always user.
+   */
+  consent_type: string;
+  /**
+   * @description When the user first granted access.
+   *
+   * Format: `date-time`
+   */
+  granted_at: string | null;
+  /**
+   * @description The user's grants of the app. A Microsoft user has one grant per resource.
+   */
+  readonly grants: OneOAuthUserGrant[];
+  /**
+   * @description When the user's grant was last used.
+   *
+   * Format: `date-time`
+   */
+  last_used_at: string | null;
+  /**
+   * @description Number of times the user's grant was used.
+   */
+  use_count: number | null;
+  /**
+   * @description The user who authorized the app.
+   */
+  user: OneOAuthUser;
 }
 
 export type OnePaginatedApplicationListList = {
@@ -70310,6 +70718,168 @@ export type OnePaginatedIntegrationV2ListItemList = {
    * @description List of items.
    */
   result: OneIntegrationV2ListItem[];
+  /**
+   * @description Pagination metadata.
+   */
+  result_info: {
+    /**
+     * @description Number of items in current page.
+     */
+    count?: number | undefined;
+    /**
+     * @description URL for next page.
+     *
+     * Format: `uri`
+     */
+    next?: (string | null) | undefined;
+    /**
+     * @description Current page number.
+     */
+    page?: number | undefined;
+    /**
+     * @description Number of items per page.
+     */
+    per_page?: number | undefined;
+    /**
+     * @description URL for previous page.
+     *
+     * Format: `uri`
+     */
+    previous?: (string | null) | undefined;
+    /**
+     * @description Total number of items.
+     */
+    total_count?: number | undefined;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: boolean;
+}
+
+export type OnePaginatedOAuthAppListItemList = {
+  /**
+   * @description List of errors.
+   * @default []
+   */
+  errors: object[];
+  /**
+   * @description List of messages.
+   * @default []
+   */
+  messages: string[];
+  /**
+   * @description List of items.
+   */
+  result: OneOAuthAppListItem[];
+  /**
+   * @description Pagination metadata.
+   */
+  result_info: {
+    /**
+     * @description Number of items in current page.
+     */
+    count?: number | undefined;
+    /**
+     * @description URL for next page.
+     *
+     * Format: `uri`
+     */
+    next?: (string | null) | undefined;
+    /**
+     * @description Current page number.
+     */
+    page?: number | undefined;
+    /**
+     * @description Number of items per page.
+     */
+    per_page?: number | undefined;
+    /**
+     * @description URL for previous page.
+     *
+     * Format: `uri`
+     */
+    previous?: (string | null) | undefined;
+    /**
+     * @description Total number of items.
+     */
+    total_count?: number | undefined;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: boolean;
+}
+
+export type OnePaginatedOAuthAppUserList = {
+  /**
+   * @description List of errors.
+   * @default []
+   */
+  errors: object[];
+  /**
+   * @description List of messages.
+   * @default []
+   */
+  messages: string[];
+  /**
+   * @description List of items.
+   */
+  result: OneOAuthAppUser[];
+  /**
+   * @description Pagination metadata.
+   */
+  result_info: {
+    /**
+     * @description Number of items in current page.
+     */
+    count?: number | undefined;
+    /**
+     * @description URL for next page.
+     *
+     * Format: `uri`
+     */
+    next?: (string | null) | undefined;
+    /**
+     * @description Current page number.
+     */
+    page?: number | undefined;
+    /**
+     * @description Number of items per page.
+     */
+    per_page?: number | undefined;
+    /**
+     * @description URL for previous page.
+     *
+     * Format: `uri`
+     */
+    previous?: (string | null) | undefined;
+    /**
+     * @description Total number of items.
+     */
+    total_count?: number | undefined;
+  };
+  /**
+   * @description Whether the request succeeded.
+   */
+  success: boolean;
+}
+
+export type OnePaginatedOAuthUserGrantList = {
+  /**
+   * @description List of errors.
+   * @default []
+   */
+  errors: object[];
+  /**
+   * @description List of messages.
+   * @default []
+   */
+  messages: string[];
+  /**
+   * @description List of items.
+   */
+  result: OneOAuthUserGrant[];
   /**
    * @description Pagination metadata.
    */
@@ -73940,6 +74510,372 @@ export type PostureApiAsset = {
 }
 
 /**
+ * @description An action that can be run on assets of one asset class.
+ */
+export type PostureApiAssetActionType = {
+  /**
+   * @description The machine name of the action type.
+   * @example Google Workspace: Revoke Third-Party App Access
+   */
+  action_type: string;
+  /**
+   * @description The asset class (PascalCase) the action runs on.
+   * @example GoogleWorkspaceThirdPartyApp
+   */
+  asset_class: string;
+  /**
+   * @description What the action does.
+   * @example Disconnects a single third-party OAuth application from a single user.
+   */
+  description: string;
+  /**
+   * @description The name shown to users.
+   * @example Revoke Third-Party App Access
+   */
+  display_name: string;
+  /**
+   * @description The action type identifier.
+   *
+   * Format: `uuid`
+   * @example 7d736ac5-ed3b-46d5-9375-7025175ba1d9
+   */
+  id: string;
+}
+
+export type PostureApiMessages = {
+  /**
+   * @description Error or message code.
+   * @minimum 1000
+   * @example 1000
+   */
+  code: number;
+  /**
+   * @description Link to relevant documentation.
+   *
+   * Format: `uri`
+   * @example https://developers.cloudflare.com/api/operations/list-findings
+   */
+  documentation_url?: string | undefined;
+  /**
+   * @description Human-readable message.
+   * @example Request processed successfully
+   */
+  message: string;
+  source?: {
+    /**
+     * @description JSON pointer to the source of the error.
+     * @example /data/attributes/name
+     */
+    pointer?: string | undefined;
+  } | undefined;
+}[]
+
+/**
+ * @description Common response structure for all API endpoints.
+ */
+export type PostureApiApiResponseCommon = {
+  /**
+   * @example []
+   */
+  errors: PostureApiMessages;
+  /**
+   * @example []
+   */
+  messages: PostureApiMessages;
+  /**
+   * @description Whether the API call was successful.
+   * @example true
+   */
+  success: boolean;
+}
+
+export type PostureApiAssetActionTypePaginatedListResponse = PostureApiApiResponseCommon & {
+  /**
+   * @description Action types available for the asset class.
+   */
+  result: PostureApiAssetActionType[];
+  /**
+   * @description Pagination and result information.
+   */
+  result_info: {
+    /**
+     * @description Cursor for the next page. Null when there are no more results.
+     * @example next_cursor_value
+     */
+    cursor?: (string | null) | undefined;
+  };
+}
+
+export const postureApiVendorsDisplayNameEnum = {
+  AWS: 'AWS',
+  Anthropic: 'Anthropic',
+  Bitbucket: 'Bitbucket',
+  Box: 'Box',
+  Confluence: 'Confluence',
+  Dropbox: 'Dropbox',
+  GitHub: 'GitHub',
+  'Google Cloud Platform': 'Google Cloud Platform',
+  'Google Workspace': 'Google Workspace',
+  Jira: 'Jira',
+  Microsoft: 'Microsoft',
+  'Microsoft Internal': 'Microsoft Internal',
+  OpenAI: 'OpenAI',
+  Slack: 'Slack',
+  Salesforce: 'Salesforce',
+  ServiceNow: 'ServiceNow',
+  Zoom: 'Zoom',
+} as const;
+
+export type PostureApiVendorsDisplayNameEnumKey = (typeof postureApiVendorsDisplayNameEnum)[keyof typeof postureApiVendorsDisplayNameEnum]
+
+/**
+ * @description Category information for a remediation job asset.
+ */
+export type PostureApiRemediationJobAssetCategory = {
+  /**
+   * @description Specific service within the vendor.
+   * @example OneDrive
+   */
+  service: string;
+  /**
+   * @description Asset type.
+   * @example SaaS
+   */
+  type: string;
+  /**
+   * @description Display names for vendor types.
+   * @example Google Workspace
+   */
+  vendor: PostureApiVendorsDisplayNameEnumKey;
+}
+
+/**
+ * @description Additional field information for a remediation job asset.
+ */
+export type PostureApiRemediationJobAssetField = {
+  /**
+   * @description Optional link associated with the field.
+   *
+   * Format: `uri`
+   * @example https://dashboard.microsoft.com/files/details
+   */
+  link?: (string | null) | undefined;
+  /**
+   * @description Field name.
+   * @example File Name
+   */
+  name: string;
+  /**
+   * @description Field value (can be string, number, or boolean).
+   * @example sensitive-document.xlsx
+   */
+  value: string | number | boolean;
+}
+
+/**
+ * @description Asset information for a remediation job.
+ */
+export type PostureApiRemediationJobAsset = {
+  /**
+   * @description Category information for a remediation job asset.
+   */
+  category: PostureApiRemediationJobAssetCategory;
+  /**
+   * @description External identifier from the source system.
+   * @example c416bc38-75db-425f-ae25-c37b5df5c37f
+   */
+  external_id: string;
+  /**
+   * @description Additional fields associated with the asset.
+   */
+  fields: PostureApiRemediationJobAssetField[];
+  /**
+   * @description Unique identifier for the asset.
+   *
+   * Format: `uuid`
+   * @example a1b2c3d4-5678-9abc-def0-123456789abc
+   */
+  id: string;
+  /**
+   * @description Direct link to the asset.
+   *
+   * Format: `uri`
+   * @example https://dashboard.microsoft.com/files/details
+   */
+  link?: (string | null) | undefined;
+  /**
+   * @description Human-readable name of the asset.
+   * @example Microsoft File Publicly Accessible
+   */
+  name: string;
+}
+
+export const postureApiRemediationJobStatusEnum = {
+  pending: 'pending',
+  processing: 'processing',
+  completed: 'completed',
+  failed: 'failed',
+  validating: 'validating',
+} as const;
+
+export type PostureApiRemediationJobStatusEnumKey = (typeof postureApiRemediationJobStatusEnum)[keyof typeof postureApiRemediationJobStatusEnum]
+
+export const postureApiAssetRemediationJobTriggeredByActorEnum = {
+  user: 'user',
+  account_token: 'account_token',
+} as const;
+
+export type PostureApiAssetRemediationJobTriggeredByActorEnumKey = (typeof postureApiAssetRemediationJobTriggeredByActorEnum)[keyof typeof postureApiAssetRemediationJobTriggeredByActorEnum]
+
+/**
+ * @description A remediation job that acts directly on an asset.
+ */
+export type PostureApiAssetRemediationJob = {
+  /**
+   * @description When the vendor-side action succeeded. Absent until the action completes.
+   *
+   * Format: `date-time`
+   */
+  action_completed_at?: string | undefined;
+  /**
+   * @description Asset information for a remediation job.
+   */
+  asset: PostureApiRemediationJobAsset;
+  /**
+   * @description The asset class (PascalCase) of the asset.
+   * @example GoogleWorkspaceThirdPartyApp
+   */
+  asset_class: string;
+  /**
+   * @description The identifier of the asset the job acts on.
+   *
+   * Format: `uuid`
+   * @example 0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f
+   */
+  asset_id: string;
+  /**
+   * @description When the job was created.
+   *
+   * Format: `date-time`
+   */
+  created_at: string;
+  /**
+   * @description Why the job failed. Only present on failed jobs.
+   * @example Permission Denied
+   */
+  failure_reason?: string | undefined;
+  /**
+   * @description The job identifier. Also the workflow instance identifier suffix.
+   *
+   * Format: `uuid`
+   * @example 0192f1c4-9b3f-7e4c-8a7b-3c8d5f2e9b6a
+   */
+  id: string;
+  /**
+   * @description The integration that owns the asset.
+   *
+   * Format: `uuid`
+   * @example 46f9b4f6-d274-4cf9-8c90-a5691ab9d163
+   */
+  integration_id: string;
+  /**
+   * @description The name of the integration that owns the asset.
+   * @example Acme Google Workspace
+   */
+  integration_name: string;
+  /**
+   * @description When the job last changed.
+   *
+   * Format: `date-time`
+   */
+  last_updated_at: string;
+  /**
+   * @description Parameters supplied when the job was created.
+   * @example {}
+   */
+  parameters: {
+    [key: string]: unknown;
+  };
+  /**
+   * @description The machine name of the asset remediation type.
+   * @example Google Workspace: Revoke Third-Party App Access
+   */
+  remediation_type: string;
+  /**
+   * @description The asset remediation type the job runs.
+   *
+   * Format: `uuid`
+   * @example 7d736ac5-ed3b-46d5-9375-7025175ba1d9
+   */
+  remediation_type_id: string;
+  /**
+   * @description Status of a remediation job.
+   * @example pending
+   */
+  status: PostureApiRemediationJobStatusEnumKey;
+  /**
+   * @description The kind of principal that created the job.
+   * @example user
+   */
+  triggered_by_actor: PostureApiAssetRemediationJobTriggeredByActorEnumKey;
+  /**
+   * @description The user tag or account tag of the principal that created the job.
+   * @example 411ce92c0211a4bbefad792618f76bc8
+   */
+  triggered_by_id: string;
+}
+
+/**
+ * @description An asset no job could be created or enqueued for.
+ */
+export type PostureApiAssetRemediationJobFailure = {
+  /**
+   * @description The asset the failure refers to.
+   *
+   * Format: `uuid`
+   * @example 0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f
+   */
+  asset_id: string;
+  /**
+   * @description Why no job was created for the asset.
+   * @example asset not found
+   */
+  error: string;
+}
+
+/**
+ * @description Request body for creating asset remediation jobs.
+ */
+export type PostureApiAssetRemediationJobsCreateRequest = {
+  /**
+   * @description The action to run against the provided asset(s).
+   *
+   * Format: `uuid`
+   * @example 7d736ac5-ed3b-46d5-9375-7025175ba1d9
+   */
+  action_id: string;
+  /**
+   * @description The assets to act on. At most 500 per request. Duplicates are ignored.
+   * @example ["0192f1c4-8a2e-7d3b-9f6a-2b7c4e1d8a5f"]
+   */
+  asset_ids: string[];
+  /**
+   * @description The integration that owns every asset in `asset_ids`.
+   *
+   * Format: `uuid`
+   * @example 46f9b4f6-d274-4cf9-8c90-a5691ab9d163
+   */
+  integration_id: string;
+  /**
+   * @description Parameters passed to the remediation action. Defaults to an empty object.
+   * @example {}
+   */
+  parameters?: {
+    [key: string]: unknown;
+  } | undefined;
+}
+
+/**
  * @description JSON Schema subset describing the content of each asset of this type. The top level is an `object` with `properties` and an optional `required` list. Property names must be 1 to 32 letters, digits or underscores. A property may be nullable by listing `null` alongside its type.
  */
 export type PostureApiAssetTypeContentSchema = {
@@ -73997,53 +74933,6 @@ export type PostureApiAssetSchemaDetail = {
    * @example 3
    */
   version?: number | undefined;
-}
-
-export type PostureApiMessages = {
-  /**
-   * @description Error or message code.
-   * @minimum 1000
-   * @example 1000
-   */
-  code: number;
-  /**
-   * @description Link to relevant documentation.
-   *
-   * Format: `uri`
-   * @example https://developers.cloudflare.com/api/operations/list-findings
-   */
-  documentation_url?: string | undefined;
-  /**
-   * @description Human-readable message.
-   * @example Request processed successfully
-   */
-  message: string;
-  source?: {
-    /**
-     * @description JSON pointer to the source of the error.
-     * @example /data/attributes/name
-     */
-    pointer?: string | undefined;
-  } | undefined;
-}[]
-
-/**
- * @description Common response structure for all API endpoints.
- */
-export type PostureApiApiResponseCommon = {
-  /**
-   * @example []
-   */
-  errors: PostureApiMessages;
-  /**
-   * @example []
-   */
-  messages: PostureApiMessages;
-  /**
-   * @description Whether the API call was successful.
-   * @example true
-   */
-  success: boolean;
 }
 
 export const postureApiAssetSchemaSummaryOriginEnum = {
@@ -74762,6 +75651,26 @@ export type PostureApiContentExportRequest = {
   vendors?: PostureApiVendorsEnumKey[] | undefined;
 }
 
+export type PostureApiCreateAssetRemediationJobsResponse = PostureApiApiResponseCommon & {
+  /**
+   * @description Created, existing, and failed asset remediation jobs for the request.
+   */
+  result: {
+    /**
+     * @description Jobs created by this request and handed to the remediation queue.
+     */
+    created: PostureApiAssetRemediationJob[];
+    /**
+     * @description Jobs already active for an asset in the request. At most one job per asset is active at a time, so no new job was created for these assets.
+     */
+    existing: PostureApiAssetRemediationJob[];
+    /**
+     * @description Assets no job could be created or enqueued for.
+     */
+    failed: PostureApiAssetRemediationJobFailure[];
+  };
+}
+
 /**
  * @description A remediation action to be executed.
  */
@@ -74849,120 +75758,6 @@ export type PostureApiCreatePolicyRequest = {
    */
   integration_ids?: string[] | undefined;
 }
-
-export const postureApiVendorsDisplayNameEnum = {
-  AWS: 'AWS',
-  Anthropic: 'Anthropic',
-  Bitbucket: 'Bitbucket',
-  Box: 'Box',
-  Confluence: 'Confluence',
-  Dropbox: 'Dropbox',
-  GitHub: 'GitHub',
-  'Google Cloud Platform': 'Google Cloud Platform',
-  'Google Workspace': 'Google Workspace',
-  Jira: 'Jira',
-  Microsoft: 'Microsoft',
-  'Microsoft Internal': 'Microsoft Internal',
-  OpenAI: 'OpenAI',
-  Slack: 'Slack',
-  Salesforce: 'Salesforce',
-  ServiceNow: 'ServiceNow',
-  Zoom: 'Zoom',
-} as const;
-
-export type PostureApiVendorsDisplayNameEnumKey = (typeof postureApiVendorsDisplayNameEnum)[keyof typeof postureApiVendorsDisplayNameEnum]
-
-/**
- * @description Category information for a remediation job asset.
- */
-export type PostureApiRemediationJobAssetCategory = {
-  /**
-   * @description Specific service within the vendor.
-   * @example OneDrive
-   */
-  service: string;
-  /**
-   * @description Asset type.
-   * @example SaaS
-   */
-  type: string;
-  /**
-   * @description Display names for vendor types.
-   * @example Google Workspace
-   */
-  vendor: PostureApiVendorsDisplayNameEnumKey;
-}
-
-/**
- * @description Additional field information for a remediation job asset.
- */
-export type PostureApiRemediationJobAssetField = {
-  /**
-   * @description Optional link associated with the field.
-   *
-   * Format: `uri`
-   * @example https://dashboard.microsoft.com/files/details
-   */
-  link?: (string | null) | undefined;
-  /**
-   * @description Field name.
-   * @example File Name
-   */
-  name: string;
-  /**
-   * @description Field value (can be string, number, or boolean).
-   * @example sensitive-document.xlsx
-   */
-  value: string | number | boolean;
-}
-
-/**
- * @description Asset information for a remediation job.
- */
-export type PostureApiRemediationJobAsset = {
-  /**
-   * @description Category information for a remediation job asset.
-   */
-  category: PostureApiRemediationJobAssetCategory;
-  /**
-   * @description External identifier from the source system.
-   * @example c416bc38-75db-425f-ae25-c37b5df5c37f
-   */
-  external_id: string;
-  /**
-   * @description Additional fields associated with the asset.
-   */
-  fields: PostureApiRemediationJobAssetField[];
-  /**
-   * @description Unique identifier for the asset.
-   *
-   * Format: `uuid`
-   * @example a1b2c3d4-5678-9abc-def0-123456789abc
-   */
-  id: string;
-  /**
-   * @description Direct link to the asset.
-   *
-   * Format: `uri`
-   * @example https://dashboard.microsoft.com/files/details
-   */
-  link?: (string | null) | undefined;
-  /**
-   * @description Human-readable name of the asset.
-   * @example Microsoft File Publicly Accessible
-   */
-  name: string;
-}
-
-export const postureApiRemediationJobStatusEnum = {
-  pending: 'pending',
-  processing: 'processing',
-  completed: 'completed',
-  failed: 'failed',
-  validating: 'validating',
-} as const;
-
-export type PostureApiRemediationJobStatusEnumKey = (typeof postureApiRemediationJobStatusEnum)[keyof typeof postureApiRemediationJobStatusEnum]
 
 export const postureApiRemediationJobTriggeredByActorEnum = {
   user: 'user',
@@ -77301,6 +78096,13 @@ export const r2DataCatalogCredentialStatus = {
 
 export type R2DataCatalogCredentialStatusKey = (typeof r2DataCatalogCredentialStatus)[keyof typeof r2DataCatalogCredentialStatus]
 
+export const r2DataCatalogCatalogJurisdiction = {
+  default: 'default',
+  fedramp: 'fedramp',
+} as const;
+
+export type R2DataCatalogCatalogJurisdictionKey = (typeof r2DataCatalogCatalogJurisdiction)[keyof typeof r2DataCatalogCatalogJurisdiction]
+
 export const r2DataCatalogCatalogMaintenanceState = {
   enabled: 'enabled',
   disabled: 'disabled',
@@ -77424,10 +78226,10 @@ export type R2DataCatalogCatalog = {
    */
   id: string;
   /**
-   * @description Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.
+   * @description Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
    * @example default
    */
-  jurisdiction?: string | undefined;
+  jurisdiction?: R2DataCatalogCatalogJurisdictionKey | undefined;
   /**
    * @description Configures maintenance for the catalog.
    */
@@ -77457,15 +78259,22 @@ export type R2DataCatalogCatalogCredentialRequest = {
 
 /**
  * @description Contains the optional request to enable a catalog. Send an empty body
- * to keep the defaults. If you include `credential`, the service checks
- * that the token can access the bucket, then stores it as the catalog's
- * maintenance credential, like the store credentials operation.
+ * to keep the defaults. Omitting `jurisdiction` means `default`. A
+ * `fedramp` catalog requires an account enabled for FedRAMP and, on
+ * first enable, a `credential`. If you include `credential`, the service
+ * checks that the token can access the bucket, then stores it as the
+ * catalog's maintenance credential, like the store credentials operation.
  */
 export type R2DataCatalogCatalogActivationRequest = {
   /**
    * @description Contains request to store catalog credentials.
    */
   credential?: R2DataCatalogCatalogCredentialRequest | undefined;
+  /**
+   * @description Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
+   * @example default
+   */
+  jurisdiction?: R2DataCatalogCatalogJurisdictionKey | undefined;
 }
 
 /**
@@ -90733,12 +91542,14 @@ export const rumOrderBy = {
 export type RumOrderByKey = (typeof rumOrderBy)[keyof typeof rumOrderBy]
 
 /**
- * @description Current page within the paginated list of results.
+ * @description Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1.
+ * @default 1
  */
 export type RumPage = number
 
 /**
- * @description Number of items to return per page of results.
+ * @description Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10.
+ * @default 10
  */
 export type RumPerPage = number
 
@@ -114174,10 +114985,364 @@ export type WorkersBindingKindWorkerLoader = {
   type: 'worker_loader';
 }
 
+export const workersBindingKindOidcTokenAlgEnum = {
+  ES256: 'ES256',
+  RS256: 'RS256',
+} as const;
+
+export type WorkersBindingKindOidcTokenAlgEnumKey = (typeof workersBindingKindOidcTokenAlgEnum)[keyof typeof workersBindingKindOidcTokenAlgEnum]
+
+export const workersBindingKindOidcTokenTypEnum = {
+  JWT: 'JWT',
+  'oauth-wag+jwt': 'oauth-wag+jwt',
+} as const;
+
+export type WorkersBindingKindOidcTokenTypEnumKey = (typeof workersBindingKindOidcTokenTypEnum)[keyof typeof workersBindingKindOidcTokenTypEnum]
+
+/**
+ * @description Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's `getToken()` method.
+ */
+export type WorkersBindingKindOidcToken = {
+  /**
+   * @description The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.
+   *
+   */
+  alg?: WorkersBindingKindOidcTokenAlgEnumKey | undefined;
+  /**
+   * @description The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example https://api.example.com
+   */
+  audience: string;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.
+   *
+   */
+  typ?: WorkersBindingKindOidcTokenTypEnumKey | undefined;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: 'oidc_token';
+}
+
+/**
+ * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+ * @minLength 1
+ * @maxLength 2048
+ */
+export type WorkersFederatedCredentialAudience = string
+
+export const workersFederatedCredentialType = {
+  federated_credential: 'federated_credential',
+} as const;
+
+export type WorkersFederatedCredentialTypeKey = (typeof workersFederatedCredentialType)[keyof typeof workersFederatedCredentialType]
+
+/**
+ * @description Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4.
+ */
+export type WorkersBindingKindFederatedCredentialAws = {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example sts.amazonaws.com
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: 'aws';
+  /**
+   * @description The AWS region of the STS endpoint that the binding exchanges tokens with.
+   * @example eu-west-1
+   */
+  region: string;
+  /**
+   * @description The IAM role to assume, in the `aws` partition.
+   * @example arn:aws:iam::123456789012:role/orders-worker
+   */
+  role_arn: string;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+}
+
+export const workersFederatedCredentialGcpProvider = {
+  gcp: 'gcp',
+} as const;
+
+export type WorkersFederatedCredentialGcpProviderKey = (typeof workersFederatedCredentialGcpProvider)[keyof typeof workersFederatedCredentialGcpProvider]
+
+/**
+ * @description The resource name of the workload identity pool provider that trusts the Worker's issuer.
+ */
+export type WorkersFederatedCredentialGcpWorkloadIdentityProvider = string
+
+/**
+ * @description Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation.
+ */
+export type WorkersBindingKindFederatedCredentialGcpAccessToken = (object | {
+  /**
+   * @description The email address of a service account to impersonate.
+   * @example orders@my-project.iam.gserviceaccount.com
+   */
+  service_account: string;
+  /**
+   * @description 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.
+   *
+   * @example ["https://www.googleapis.com/auth/cloud-platform"]
+   */
+  scopes: string[];
+}) & {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: WorkersFederatedCredentialGcpProviderKey;
+  /**
+   * @description 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`.
+   *
+   * @example ["https://www.googleapis.com/auth/cloud-platform"]
+   */
+  scopes?: string[] | undefined;
+  /**
+   * @description The email address of a service account to impersonate.
+   * @example orders@my-project.iam.gserviceaccount.com
+   */
+  service_account?: string | undefined;
+  /**
+   * @description The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`.
+   *
+   * @example reports@example.com
+   */
+  subject?: string | undefined;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+  /**
+   * @description The resource name of the workload identity pool provider that trusts the Worker's issuer.
+   *
+   * @example projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare
+   */
+  workload_identity_provider: WorkersFederatedCredentialGcpWorkloadIdentityProvider;
+}
+
+/**
+ * @description Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host.
+ */
+export type WorkersBindingKindFederatedCredentialGcpCloudRun = {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: WorkersFederatedCredentialGcpProviderKey;
+  /**
+   * @description The email address of the service account whose ID token the service receives.
+   * @example orders@my-project.iam.gserviceaccount.com
+   */
+  service_account: string;
+  /**
+   * @description The URL of the Cloud Run service, such as `https://<service>-<project number>.<region>.run.app`, with no path, port or trailing slash. Use the service URL, not a tag URL.
+   *
+   * @maxLength 261
+   * @example https://orders-123456789012.us-central1.run.app
+   */
+  target_url: string;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+  /**
+   * @description The resource name of the workload identity pool provider that trusts the Worker's issuer.
+   *
+   * @example projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare
+   */
+  workload_identity_provider: WorkersFederatedCredentialGcpWorkloadIdentityProvider;
+}
+
+/**
+ * @description Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs.
+ */
+export type WorkersBindingKindFederatedCredentialGcp = WorkersBindingKindFederatedCredentialGcpAccessToken | WorkersBindingKindFederatedCredentialGcpCloudRun
+
+/**
+ * @description Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token.
+ */
+export type WorkersBindingKindFederatedCredentialAnthropic = {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example https://api.anthropic.com
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description The federation rule to exchange tokens under, starting with `fdrl_`.
+   * @maxLength 128
+   * @example fdrl_01AbCdEfGh
+   */
+  federation_rule_id: string;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The Anthropic organization's UUID, in lowercase.
+   * @example 6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d
+   */
+  organization_id: string;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: 'anthropic';
+  /**
+   * @description The service account the rule targets, starting with `svac_`.
+   * @maxLength 128
+   * @example svac_01AbCdEfGh
+   */
+  service_account_id?: string | undefined;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+  /**
+   * @description The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.
+   *
+   * @maxLength 128
+   * @example wrkspc_01AbCdEfGh
+   */
+  workspace_id?: string | undefined;
+}
+
+/**
+ * @description Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token.
+ */
+export type WorkersBindingKindFederatedCredentialOpenai = {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example https://api.openai.com/v1
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description The OpenAI workload identity provider that trusts the Worker's issuer.
+   * @minLength 1
+   * @maxLength 128
+   * @example idp_abc123
+   */
+  identity_provider_id: string;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: 'openai';
+  /**
+   * @description The OpenAI service account to get credentials for.
+   * @minLength 1
+   * @maxLength 128
+   * @example svcacct_abc123
+   */
+  service_account_id: string;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+}
+
+/**
+ * @description Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token.
+ */
+export type WorkersBindingKindFederatedCredentialAzure = {
+  /**
+   * @description The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+   *
+   * @minLength 1
+   * @maxLength 2048
+   * @example api://AzureADTokenExchange
+   */
+  audience?: WorkersFederatedCredentialAudience | undefined;
+  /**
+   * @description The application (client) ID of the app registration, a GUID.
+   * @example 11111111-1111-1111-1111-111111111111
+   */
+  client_id: string;
+  /**
+   * @description A JavaScript variable name for the binding.
+   * @example myBinding
+   */
+  name: WorkersBindingName;
+  /**
+   * @description The provider the binding exchanges credentials with.
+   */
+  provider: 'azure';
+  /**
+   * @description The directory (tenant) ID of the Microsoft Entra tenant, a GUID.
+   * @example 00000000-0000-0000-0000-000000000000
+   */
+  tenant_id: string;
+  /**
+   * @description The kind of resource that the binding provides.
+   */
+  type: WorkersFederatedCredentialTypeKey;
+}
+
+/**
+ * @description Exchanges the Worker's OIDC identity for short-lived credentials at a cloud or AI provider, and authenticates the Worker's requests to that provider, so no long-lived key is stored. The `provider` field selects the variant, and each variant lists its provider's fields.
+ */
+export type WorkersBindingKindFederatedCredential = WorkersBindingKindFederatedCredentialAws | WorkersBindingKindFederatedCredentialGcp | WorkersBindingKindFederatedCredentialAnthropic | WorkersBindingKindFederatedCredentialOpenai | WorkersBindingKindFederatedCredentialAzure
+
 /**
  * @description A binding to allow the Worker to communicate with resources.
  */
-export type WorkersBindingItem = WorkersBindingKindAi | WorkersBindingKindAiSearch | WorkersBindingKindAiSearchNamespace | WorkersBindingKindMessaging | WorkersBindingKindAnalyticsEngine | WorkersBindingKindArtifacts | WorkersBindingKindAssets | WorkersBindingKindBrowser | WorkersBindingKindD1 | WorkersBindingKindDataBlob | WorkersBindingKindDispatchNamespace | WorkersBindingKindDurableObjectNamespace | WorkersBindingKindHyperdrive | WorkersBindingKindInherit | WorkersBindingKindImages | WorkersBindingKindJson | WorkersBindingKindKvNamespace | WorkersBindingKindMedia | WorkersBindingKindMtlsCertificate | WorkersBindingKindPlainText | WorkersBindingKindPipelines | WorkersBindingKindK2 | WorkersBindingKindQueue | WorkersBindingKindRatelimit | WorkersBindingKindR2Bucket | WorkersBindingKindSecretText | WorkersBindingKindSendEmail | WorkersBindingKindService | WorkersBindingKindTextBlob | WorkersBindingKindVectorize | WorkersBindingKindVersionMetadata | WorkersBindingKindSecretsStoreSecret | WorkersBindingKindFlagship | WorkersBindingKindSecretKey | WorkersBindingKindWorkflow | WorkersBindingKindWasmModule | WorkersBindingKindVpcService | WorkersBindingKindVpcNetwork | WorkersBindingKindWorkerLoader
+export type WorkersBindingItem = WorkersBindingKindAi | WorkersBindingKindAiSearch | WorkersBindingKindAiSearchNamespace | WorkersBindingKindMessaging | WorkersBindingKindAnalyticsEngine | WorkersBindingKindArtifacts | WorkersBindingKindAssets | WorkersBindingKindBrowser | WorkersBindingKindD1 | WorkersBindingKindDataBlob | WorkersBindingKindDispatchNamespace | WorkersBindingKindDurableObjectNamespace | WorkersBindingKindHyperdrive | WorkersBindingKindInherit | WorkersBindingKindImages | WorkersBindingKindJson | WorkersBindingKindKvNamespace | WorkersBindingKindMedia | WorkersBindingKindMtlsCertificate | WorkersBindingKindPlainText | WorkersBindingKindPipelines | WorkersBindingKindK2 | WorkersBindingKindQueue | WorkersBindingKindRatelimit | WorkersBindingKindR2Bucket | WorkersBindingKindSecretText | WorkersBindingKindSendEmail | WorkersBindingKindService | WorkersBindingKindTextBlob | WorkersBindingKindVectorize | WorkersBindingKindVersionMetadata | WorkersBindingKindSecretsStoreSecret | WorkersBindingKindFlagship | WorkersBindingKindSecretKey | WorkersBindingKindWorkflow | WorkersBindingKindWasmModule | WorkersBindingKindVpcService | WorkersBindingKindVpcNetwork | WorkersBindingKindWorkerLoader | WorkersBindingKindOidcToken | WorkersBindingKindFederatedCredential
 
 /**
  * @description List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
@@ -213913,6 +215078,108 @@ export type AccessAuthenticationLogsGetAccessAuthenticationLogsResponses = {
  */
 export type AccessAuthenticationLogsGetAccessAuthenticationLogsResponse = AccessAuthenticationLogsGetAccessAuthenticationLogsStatus200
 
+export type AccessLogsListIdpDiagnosticsPath = {
+  /**
+   * @description Identifier of the account whose sessions to list.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: AccessIdentifier;
+}
+
+export type AccessLogsListIdpDiagnosticsQuery = {
+  /**
+   * @description Filter by a single identity provider UUID. Specify at most once.
+   *
+   * Format: `uuid`
+   */
+  idp_id?: string | undefined;
+  /**
+   * @description Filter by the Cloudflare Ray ID. Specify at most once.
+   * @minLength 1
+   */
+  ray_id?: string | undefined;
+  /**
+   * @description Filter by the user's email address.
+   */
+  user_email?: string | undefined;
+  /**
+   * @description Filter by the authentication environment.
+   */
+  env?: AccessEnvironmentKey | undefined;
+  /**
+   * @description Filter by the authentication outcome.
+   */
+  outcome?: AccessOutcomeKey | undefined;
+  /**
+   * @description Lower time bound in Unix seconds or RFC 3339 format. Cannot extend the 30-day window.
+   */
+  since?: (number | string) | undefined;
+  /**
+   * @description Page number of results.
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of sessions per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 20
+   */
+  per_page?: number | undefined;
+}
+
+export type AccessLogsListIdpDiagnosticsStatus200 = AccessApiResponseCommon & {
+  /**
+   * @description Matching diagnostic sessions on this page.
+   */
+  result?: AccessSession[] | undefined;
+  /**
+   * @description Pagination details for the filtered sessions.
+   */
+  result_info?: {
+    /**
+     * @description Number of sessions on this page.
+     */
+    count?: number | undefined;
+    /**
+     * @description Current page number, starting at 1.
+     */
+    page?: number | undefined;
+    /**
+     * @description Maximum number of sessions per page.
+     */
+    per_page?: number | undefined;
+    /**
+     * @description Number of matching sessions across all pages.
+     */
+    total_count?: number | undefined;
+    /**
+     * @description Number of pages of matching sessions.
+     */
+    total_pages?: number | undefined;
+  } | undefined;
+}
+
+export type AccessLogsListIdpDiagnosticsStatus400 = AccessApiResponseCommonFailure
+
+export type AccessLogsListIdpDiagnosticsOptions = {
+  body?: never | undefined;
+  path: AccessLogsListIdpDiagnosticsPath;
+  query?: AccessLogsListIdpDiagnosticsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AccessLogsListIdpDiagnosticsResponses = {
+  '200': AccessLogsListIdpDiagnosticsStatus200;
+  '400': AccessLogsListIdpDiagnosticsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AccessLogsListIdpDiagnosticsResponse = AccessLogsListIdpDiagnosticsStatus200
+
 export type AccessJitRequestLogsListPath = {
   /**
    * @description Identifier.
@@ -216826,7 +218093,7 @@ export type IpAddressManagementAddressMapsListAddressMapsPath = {
 
 export type IpAddressManagementAddressMapsListAddressMapsStatus200 = AddressingResponseCollection3
 
-export type IpAddressManagementAddressMapsListAddressMapsStatus400 = AddressingResponseCollection3 & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsListAddressMapsStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsListAddressMapsOptions = {
   body?: never | undefined;
@@ -216856,7 +218123,7 @@ export type IpAddressManagementAddressMapsCreateAddressMapPath = {
 
 export type IpAddressManagementAddressMapsCreateAddressMapStatus201 = AddressingFullResponse
 
-export type IpAddressManagementAddressMapsCreateAddressMapStatus400 = AddressingFullResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsCreateAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsCreateAddressMapBody = {
   /**
@@ -216915,7 +218182,7 @@ export type IpAddressManagementAddressMapsDeleteAddressMapPath = {
 
 export type IpAddressManagementAddressMapsDeleteAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsDeleteAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsDeleteAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsDeleteAddressMapOptions = {
   body?: never | undefined;
@@ -216951,7 +218218,7 @@ export type IpAddressManagementAddressMapsAddressMapDetailsPath = {
 
 export type IpAddressManagementAddressMapsAddressMapDetailsStatus200 = AddressingFullResponse
 
-export type IpAddressManagementAddressMapsAddressMapDetailsStatus400 = AddressingFullResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddressMapDetailsStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddressMapDetailsOptions = {
   body?: never | undefined;
@@ -216987,7 +218254,7 @@ export type IpAddressManagementAddressMapsUpdateAddressMapPath = {
 
 export type IpAddressManagementAddressMapsUpdateAddressMapStatus200 = AddressingSingleResponse3
 
-export type IpAddressManagementAddressMapsUpdateAddressMapStatus400 = AddressingSingleResponse3 & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsUpdateAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsUpdateAddressMapBody = {
   /**
@@ -217048,7 +218315,7 @@ export type IpAddressManagementAddressMapsRemoveAnAccountMembershipFromAnAddress
 
 export type IpAddressManagementAddressMapsRemoveAnAccountMembershipFromAnAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsRemoveAnAccountMembershipFromAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsRemoveAnAccountMembershipFromAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsRemoveAnAccountMembershipFromAnAddressMapOptions = {
   body?: never | undefined;
@@ -217090,7 +218357,7 @@ export type IpAddressManagementAddressMapsAddAnAccountMembershipToAnAddressMapPa
 
 export type IpAddressManagementAddressMapsAddAnAccountMembershipToAnAddressMapStatus201 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsAddAnAccountMembershipToAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddAnAccountMembershipToAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddAnAccountMembershipToAnAddressMapOptions = {
   body?: never | undefined;
@@ -217126,7 +218393,7 @@ export type IpAddressManagementAddressMapsRemoveMultipleIpsFromAnAddressMapPath 
 
 export type IpAddressManagementAddressMapsRemoveMultipleIpsFromAnAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsRemoveMultipleIpsFromAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsRemoveMultipleIpsFromAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsRemoveMultipleIpsFromAnAddressMapBody = {
   ips: AddressingIpAddress[];
@@ -217166,7 +218433,7 @@ export type IpAddressManagementAddressMapsAddMultipleIpsToAnAddressMapPath = {
 
 export type IpAddressManagementAddressMapsAddMultipleIpsToAnAddressMapStatus201 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsAddMultipleIpsToAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddMultipleIpsToAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddMultipleIpsToAnAddressMapBody = {
   ips: AddressingIpAddress[];
@@ -217211,7 +218478,7 @@ export type IpAddressManagementAddressMapsRemoveAnIpFromAnAddressMapPath = {
 
 export type IpAddressManagementAddressMapsRemoveAnIpFromAnAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsRemoveAnIpFromAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsRemoveAnIpFromAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsRemoveAnIpFromAnAddressMapOptions = {
   body?: never | undefined;
@@ -217252,7 +218519,7 @@ export type IpAddressManagementAddressMapsAddAnIpToAnAddressMapPath = {
 
 export type IpAddressManagementAddressMapsAddAnIpToAnAddressMapStatus201 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsAddAnIpToAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddAnIpToAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddAnIpToAnAddressMapOptions = {
   body?: never | undefined;
@@ -217288,7 +218555,7 @@ export type IpAddressManagementAddressMapsRemoveMultipleZonesFromAnAddressMapPat
 
 export type IpAddressManagementAddressMapsRemoveMultipleZonesFromAnAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsRemoveMultipleZonesFromAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsRemoveMultipleZonesFromAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsRemoveMultipleZonesFromAnAddressMapBody = {
   zones: AddressingZoneIdentifier[];
@@ -217328,7 +218595,7 @@ export type IpAddressManagementAddressMapsAddMultipleZonesToAnAddressMapPath = {
 
 export type IpAddressManagementAddressMapsAddMultipleZonesToAnAddressMapStatus201 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsAddMultipleZonesToAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddMultipleZonesToAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddMultipleZonesToAnAddressMapBody = {
   zones: AddressingZoneIdentifier[];
@@ -217374,7 +218641,7 @@ export type IpAddressManagementAddressMapsRemoveAZoneMembershipFromAnAddressMapP
 
 export type IpAddressManagementAddressMapsRemoveAZoneMembershipFromAnAddressMapStatus200 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsRemoveAZoneMembershipFromAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsRemoveAZoneMembershipFromAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsRemoveAZoneMembershipFromAnAddressMapOptions = {
   body?: never | undefined;
@@ -217416,7 +218683,7 @@ export type IpAddressManagementAddressMapsAddAZoneMembershipToAnAddressMapPath =
 
 export type IpAddressManagementAddressMapsAddAZoneMembershipToAnAddressMapStatus201 = AddressingApiResponseCollection
 
-export type IpAddressManagementAddressMapsAddAZoneMembershipToAnAddressMapStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementAddressMapsAddAZoneMembershipToAnAddressMapStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementAddressMapsAddAZoneMembershipToAnAddressMapOptions = {
   body?: never | undefined;
@@ -217446,7 +218713,7 @@ export type IpAddressManagementListLeasesPath = {
 
 export type IpAddressManagementListLeasesStatus200 = AddressingResponseCollection4
 
-export type IpAddressManagementListLeasesStatus400 = AddressingResponseCollection4 & AddressingApiResponseCommonFailure
+export type IpAddressManagementListLeasesStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementListLeasesOptions = {
   body?: never | undefined;
@@ -217476,7 +218743,7 @@ export type IpAddressManagementPrefixesListLoaDocumentsPath = {
 
 export type IpAddressManagementPrefixesListLoaDocumentsStatus200 = AddressingLoaDocumentCollection
 
-export type IpAddressManagementPrefixesListLoaDocumentsStatus400 = AddressingLoaDocumentCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesListLoaDocumentsStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesListLoaDocumentsOptions = {
   body?: never | undefined;
@@ -217506,7 +218773,7 @@ export type IpAddressManagementPrefixesUploadLoaDocumentPath = {
 
 export type IpAddressManagementPrefixesUploadLoaDocumentStatus201 = AddressingLoaUploadResponse
 
-export type IpAddressManagementPrefixesUploadLoaDocumentStatus400 = AddressingLoaUploadResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesUploadLoaDocumentStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesUploadLoaDocumentBody = {
   /**
@@ -217580,7 +218847,7 @@ export type IpAddressManagementPrefixesListPrefixesPath = {
 
 export type IpAddressManagementPrefixesListPrefixesStatus200 = AddressingResponseCollection
 
-export type IpAddressManagementPrefixesListPrefixesStatus400 = AddressingResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesListPrefixesStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesListPrefixesOptions = {
   body?: never | undefined;
@@ -217610,7 +218877,7 @@ export type IpAddressManagementPrefixesAddPrefixPath = {
 
 export type IpAddressManagementPrefixesAddPrefixStatus201 = AddressingSingleResponse
 
-export type IpAddressManagementPrefixesAddPrefixStatus400 = AddressingSingleResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesAddPrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesAddPrefixBody = {
   /**
@@ -217677,7 +218944,7 @@ export type IpAddressManagementPrefixesDeletePrefixPath = {
 
 export type IpAddressManagementPrefixesDeletePrefixStatus200 = AddressingApiResponseSingle
 
-export type IpAddressManagementPrefixesDeletePrefixStatus400 = AddressingApiResponseCollection & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesDeletePrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesDeletePrefixOptions = {
   body?: never | undefined;
@@ -217713,7 +218980,7 @@ export type IpAddressManagementPrefixesPrefixDetailsPath = {
 
 export type IpAddressManagementPrefixesPrefixDetailsStatus200 = AddressingSingleResponse
 
-export type IpAddressManagementPrefixesPrefixDetailsStatus400 = AddressingSingleResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesPrefixDetailsStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesPrefixDetailsOptions = {
   body?: never | undefined;
@@ -217749,7 +219016,7 @@ export type IpAddressManagementPrefixesUpdatePrefixDescriptionPath = {
 
 export type IpAddressManagementPrefixesUpdatePrefixDescriptionStatus200 = AddressingSingleResponse
 
-export type IpAddressManagementPrefixesUpdatePrefixDescriptionStatus400 = AddressingSingleResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesUpdatePrefixDescriptionStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesUpdatePrefixDescriptionBody = {
   /**
@@ -217794,7 +219061,7 @@ export type IpAddressManagementPrefixesListBgpPrefixesPath = {
 
 export type IpAddressManagementPrefixesListBgpPrefixesStatus200 = AddressingResponseCollectionBgp
 
-export type IpAddressManagementPrefixesListBgpPrefixesStatus400 = AddressingResponseCollectionBgp & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesListBgpPrefixesStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesListBgpPrefixesOptions = {
   body?: never | undefined;
@@ -217830,7 +219097,7 @@ export type IpAddressManagementPrefixesCreateBgpPrefixPath = {
 
 export type IpAddressManagementPrefixesCreateBgpPrefixStatus201 = AddressingSingleResponseBgp
 
-export type IpAddressManagementPrefixesCreateBgpPrefixStatus400 = AddressingSingleResponseBgp & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesCreateBgpPrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesCreateBgpPrefixBody = AddressingBgpPrefixCreate
 
@@ -217916,7 +219183,7 @@ export type IpAddressManagementPrefixesFetchBgpPrefixPath = {
 
 export type IpAddressManagementPrefixesFetchBgpPrefixStatus200 = AddressingSingleResponseBgp
 
-export type IpAddressManagementPrefixesFetchBgpPrefixStatus400 = AddressingSingleResponseBgp & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesFetchBgpPrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesFetchBgpPrefixOptions = {
   body?: never | undefined;
@@ -217958,7 +219225,7 @@ export type IpAddressManagementPrefixesUpdateBgpPrefixPath = {
 
 export type IpAddressManagementPrefixesUpdateBgpPrefixStatus200 = AddressingSingleResponseBgp
 
-export type IpAddressManagementPrefixesUpdateBgpPrefixStatus400 = AddressingSingleResponseBgp & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesUpdateBgpPrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesUpdateBgpPrefixBody = AddressingBgpPrefixUpdateAdvertisement
 
@@ -217996,7 +219263,7 @@ export type IpAddressManagementDynamicAdvertisementGetAdvertisementStatusPath = 
 
 export type IpAddressManagementDynamicAdvertisementGetAdvertisementStatusStatus200 = AddressingAdvertisedResponse
 
-export type IpAddressManagementDynamicAdvertisementGetAdvertisementStatusStatus400 = AddressingAdvertisedResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementDynamicAdvertisementGetAdvertisementStatusStatus400 = AddressingApiResponseCommonFailure
 
 /**
  * @deprecated
@@ -218035,7 +219302,7 @@ export type IpAddressManagementDynamicAdvertisementUpdatePrefixDynamicAdvertisem
 
 export type IpAddressManagementDynamicAdvertisementUpdatePrefixDynamicAdvertisementStatusStatus200 = AddressingAdvertisedResponse
 
-export type IpAddressManagementDynamicAdvertisementUpdatePrefixDynamicAdvertisementStatusStatus400 = AddressingAdvertisedResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementDynamicAdvertisementUpdatePrefixDynamicAdvertisementStatusStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementDynamicAdvertisementUpdatePrefixDynamicAdvertisementStatusBody = {
   /**
@@ -218248,7 +219515,7 @@ export type IpAddressManagementPrefixDelegationListPrefixDelegationsPath = {
 
 export type IpAddressManagementPrefixDelegationListPrefixDelegationsStatus200 = AddressingResponseCollection2
 
-export type IpAddressManagementPrefixDelegationListPrefixDelegationsStatus400 = AddressingResponseCollection2 & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixDelegationListPrefixDelegationsStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixDelegationListPrefixDelegationsOptions = {
   body?: never | undefined;
@@ -218284,7 +219551,7 @@ export type IpAddressManagementPrefixDelegationCreatePrefixDelegationPath = {
 
 export type IpAddressManagementPrefixDelegationCreatePrefixDelegationStatus201 = AddressingSingleResponse2
 
-export type IpAddressManagementPrefixDelegationCreatePrefixDelegationStatus400 = AddressingSingleResponse2 & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixDelegationCreatePrefixDelegationStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixDelegationCreatePrefixDelegationBody = {
   /**
@@ -218340,7 +219607,7 @@ export type IpAddressManagementPrefixDelegationDeletePrefixDelegationPath = {
 
 export type IpAddressManagementPrefixDelegationDeletePrefixDelegationStatus200 = AddressingIdResponse
 
-export type IpAddressManagementPrefixDelegationDeletePrefixDelegationStatus400 = AddressingIdResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixDelegationDeletePrefixDelegationStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixDelegationDeletePrefixDelegationOptions = {
   body?: never | undefined;
@@ -218376,7 +219643,7 @@ export type IpAddressManagementPrefixesValidatePrefixPath = {
 
 export type IpAddressManagementPrefixesValidatePrefixStatus202 = AddressingSingleResponse
 
-export type IpAddressManagementPrefixesValidatePrefixStatus400 = AddressingSingleResponse & AddressingApiResponseCommonFailure
+export type IpAddressManagementPrefixesValidatePrefixStatus400 = AddressingApiResponseCommonFailure
 
 export type IpAddressManagementPrefixesValidatePrefixOptions = {
   body?: never | undefined;
@@ -261188,9 +262455,11 @@ export type BasinEnableCatalogStatus500 = R2DataCatalogApiResponseCommonFailure
 
 /**
  * @description Contains the optional request to enable a catalog. Send an empty body
- * to keep the defaults. If you include `credential`, the service checks
- * that the token can access the bucket, then stores it as the catalog's
- * maintenance credential, like the store credentials operation.
+ * to keep the defaults. Omitting `jurisdiction` means `default`. A
+ * `fedramp` catalog requires an account enabled for FedRAMP and, on
+ * first enable, a `credential`. If you include `credential`, the service
+ * checks that the token can access the bucket, then stores it as the
+ * catalog's maintenance credential, like the store credentials operation.
  */
 export type BasinEnableCatalogBody = R2DataCatalogCatalogActivationRequest | undefined
 
@@ -265429,29 +266698,29 @@ export type AccountsBrowserExtensionConfigExtensionEventsTimeseriesResponses = {
  */
 export type AccountsBrowserExtensionConfigExtensionEventsTimeseriesResponse = AccountsBrowserExtensionConfigExtensionEventsTimeseriesStatus200
 
-export type ListWatermarksPath = {
+export type ListWatermarksDeprecatedPath = {
   /**
    * @description Account identifier tag
    */
   accountId: string;
 }
 
-export const listWatermarksIncludeLogoEnum = {
+export const listWatermarksDeprecatedIncludeLogoEnum = {
   true: 'true',
   false: 'false',
 } as const;
 
-export type ListWatermarksIncludeLogoEnumKey = (typeof listWatermarksIncludeLogoEnum)[keyof typeof listWatermarksIncludeLogoEnum]
+export type ListWatermarksDeprecatedIncludeLogoEnumKey = (typeof listWatermarksDeprecatedIncludeLogoEnum)[keyof typeof listWatermarksDeprecatedIncludeLogoEnum]
 
-export type ListWatermarksQuery = {
+export type ListWatermarksDeprecatedQuery = {
   /**
    * @description Include base64-encoded logo in response (default: false)
    * @default 'false'
    */
-  include_logo?: ListWatermarksIncludeLogoEnumKey | undefined;
+  include_logo?: ListWatermarksDeprecatedIncludeLogoEnumKey | undefined;
 }
 
-export type ListWatermarksStatus200 = {
+export type ListWatermarksDeprecatedStatus200 = {
   result: {
     /**
      * @description ISO 8601 timestamp
@@ -265526,7 +266795,7 @@ export type ListWatermarksStatus200 = {
   success: true;
 }
 
-export type ListWatermarksStatus400 = {
+export type ListWatermarksDeprecatedStatus400 = {
   errors: {
     code: number;
     message: string;
@@ -265534,7 +266803,7 @@ export type ListWatermarksStatus400 = {
   success: false;
 }
 
-export type ListWatermarksStatus401 = {
+export type ListWatermarksDeprecatedStatus401 = {
   errors: {
     code: number;
     message: string;
@@ -265542,7 +266811,7 @@ export type ListWatermarksStatus401 = {
   success: false;
 }
 
-export type ListWatermarksStatus403 = {
+export type ListWatermarksDeprecatedStatus403 = {
   errors: {
     code: number;
     message: string;
@@ -265550,7 +266819,7 @@ export type ListWatermarksStatus403 = {
   success: false;
 }
 
-export type ListWatermarksStatus422 = {
+export type ListWatermarksDeprecatedStatus422 = {
   errors: {
     code: number;
     message: string;
@@ -265558,7 +266827,7 @@ export type ListWatermarksStatus422 = {
   success: false;
 }
 
-export type ListWatermarksStatus500 = {
+export type ListWatermarksDeprecatedStatus500 = {
   errors: {
     code: number;
     message: string;
@@ -265566,35 +266835,38 @@ export type ListWatermarksStatus500 = {
   success: false;
 }
 
-export type ListWatermarksOptions = {
+/**
+ * @deprecated
+ */
+export type ListWatermarksDeprecatedOptions = {
   body?: never | undefined;
-  path: ListWatermarksPath;
-  query?: ListWatermarksQuery | undefined;
+  path: ListWatermarksDeprecatedPath;
+  query?: ListWatermarksDeprecatedQuery | undefined;
   headers?: never | undefined;
 }
 
-export type ListWatermarksResponses = {
-  '200': ListWatermarksStatus200;
-  '400': ListWatermarksStatus400;
-  '401': ListWatermarksStatus401;
-  '403': ListWatermarksStatus403;
-  '422': ListWatermarksStatus422;
-  '500': ListWatermarksStatus500;
+export type ListWatermarksDeprecatedResponses = {
+  '200': ListWatermarksDeprecatedStatus200;
+  '400': ListWatermarksDeprecatedStatus400;
+  '401': ListWatermarksDeprecatedStatus401;
+  '403': ListWatermarksDeprecatedStatus403;
+  '422': ListWatermarksDeprecatedStatus422;
+  '500': ListWatermarksDeprecatedStatus500;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type ListWatermarksResponse = ListWatermarksStatus200
+export type ListWatermarksDeprecatedResponse = ListWatermarksDeprecatedStatus200
 
-export type CreateWatermarkPath = {
+export type CreateWatermarkDeprecatedPath = {
   /**
    * @description Account identifier tag
    */
   accountId: string;
 }
 
-export type CreateWatermarkStatus201 = {
+export type CreateWatermarkDeprecatedStatus201 = {
   result: {
     /**
      * @description ISO 8601 timestamp
@@ -265669,7 +266941,7 @@ export type CreateWatermarkStatus201 = {
   success: true;
 }
 
-export type CreateWatermarkStatus400 = {
+export type CreateWatermarkDeprecatedStatus400 = {
   errors: {
     code: number;
     message: string;
@@ -265677,7 +266949,7 @@ export type CreateWatermarkStatus400 = {
   success: false;
 }
 
-export type CreateWatermarkStatus401 = {
+export type CreateWatermarkDeprecatedStatus401 = {
   errors: {
     code: number;
     message: string;
@@ -265685,7 +266957,7 @@ export type CreateWatermarkStatus401 = {
   success: false;
 }
 
-export type CreateWatermarkStatus403 = {
+export type CreateWatermarkDeprecatedStatus403 = {
   errors: {
     code: number;
     message: string;
@@ -265693,7 +266965,7 @@ export type CreateWatermarkStatus403 = {
   success: false;
 }
 
-export type CreateWatermarkStatus422 = {
+export type CreateWatermarkDeprecatedStatus422 = {
   errors: {
     code: number;
     message: string;
@@ -265701,7 +266973,7 @@ export type CreateWatermarkStatus422 = {
   success: false;
 }
 
-export type CreateWatermarkStatus500 = {
+export type CreateWatermarkDeprecatedStatus500 = {
   errors: {
     code: number;
     message: string;
@@ -265709,7 +266981,7 @@ export type CreateWatermarkStatus500 = {
   success: false;
 }
 
-export type CreateWatermarkBody = {
+export type CreateWatermarkDeprecatedBody = {
   /**
    * @description Optional PNG logo file
    * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
@@ -265745,28 +267017,31 @@ export type CreateWatermarkBody = {
   };
 } | undefined
 
-export type CreateWatermarkOptions = {
-  body?: CreateWatermarkBody | undefined;
-  path: CreateWatermarkPath;
+/**
+ * @deprecated
+ */
+export type CreateWatermarkDeprecatedOptions = {
+  body?: CreateWatermarkDeprecatedBody | undefined;
+  path: CreateWatermarkDeprecatedPath;
   query?: never | undefined;
   headers?: never | undefined;
 }
 
-export type CreateWatermarkResponses = {
-  '201': CreateWatermarkStatus201;
-  '400': CreateWatermarkStatus400;
-  '401': CreateWatermarkStatus401;
-  '403': CreateWatermarkStatus403;
-  '422': CreateWatermarkStatus422;
-  '500': CreateWatermarkStatus500;
+export type CreateWatermarkDeprecatedResponses = {
+  '201': CreateWatermarkDeprecatedStatus201;
+  '400': CreateWatermarkDeprecatedStatus400;
+  '401': CreateWatermarkDeprecatedStatus401;
+  '403': CreateWatermarkDeprecatedStatus403;
+  '422': CreateWatermarkDeprecatedStatus422;
+  '500': CreateWatermarkDeprecatedStatus500;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type CreateWatermarkResponse = CreateWatermarkStatus201
+export type CreateWatermarkDeprecatedResponse = CreateWatermarkDeprecatedStatus201
 
-export type DeleteWatermarkPath = {
+export type DeleteWatermarkDeprecatedPath = {
   /**
    * @description Account identifier tag
    */
@@ -265779,7 +267054,7 @@ export type DeleteWatermarkPath = {
   watermarkId: string;
 }
 
-export type DeleteWatermarkStatus200 = {
+export type DeleteWatermarkDeprecatedStatus200 = {
   result: {
     deleted: boolean;
     /**
@@ -265790,7 +267065,7 @@ export type DeleteWatermarkStatus200 = {
   success: true;
 }
 
-export type DeleteWatermarkStatus400 = {
+export type DeleteWatermarkDeprecatedStatus400 = {
   errors: {
     code: number;
     message: string;
@@ -265798,7 +267073,7 @@ export type DeleteWatermarkStatus400 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus401 = {
+export type DeleteWatermarkDeprecatedStatus401 = {
   errors: {
     code: number;
     message: string;
@@ -265806,7 +267081,7 @@ export type DeleteWatermarkStatus401 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus403 = {
+export type DeleteWatermarkDeprecatedStatus403 = {
   errors: {
     code: number;
     message: string;
@@ -265814,7 +267089,7 @@ export type DeleteWatermarkStatus403 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus404 = {
+export type DeleteWatermarkDeprecatedStatus404 = {
   errors: {
     code: number;
     message: string;
@@ -265822,7 +267097,7 @@ export type DeleteWatermarkStatus404 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus409 = {
+export type DeleteWatermarkDeprecatedStatus409 = {
   errors: {
     code: number;
     message: string;
@@ -265830,7 +267105,7 @@ export type DeleteWatermarkStatus409 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus422 = {
+export type DeleteWatermarkDeprecatedStatus422 = {
   errors: {
     code: number;
     message: string;
@@ -265838,7 +267113,7 @@ export type DeleteWatermarkStatus422 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus500 = {
+export type DeleteWatermarkDeprecatedStatus500 = {
   errors: {
     code: number;
     message: string;
@@ -265846,7 +267121,7 @@ export type DeleteWatermarkStatus500 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus503 = {
+export type DeleteWatermarkDeprecatedStatus503 = {
   errors: {
     code: number;
     message: string;
@@ -265854,38 +267129,41 @@ export type DeleteWatermarkStatus503 = {
   success: false;
 }
 
-export type DeleteWatermarkStatus503Headers = {
+export type DeleteWatermarkDeprecatedStatus503Headers = {
   /**
    * @description Seconds to wait before retrying
    */
   'Retry-After': string;
 }
 
-export type DeleteWatermarkOptions = {
+/**
+ * @deprecated
+ */
+export type DeleteWatermarkDeprecatedOptions = {
   body?: never | undefined;
-  path: DeleteWatermarkPath;
+  path: DeleteWatermarkDeprecatedPath;
   query?: never | undefined;
   headers?: never | undefined;
 }
 
-export type DeleteWatermarkResponses = {
-  '200': DeleteWatermarkStatus200;
-  '400': DeleteWatermarkStatus400;
-  '401': DeleteWatermarkStatus401;
-  '403': DeleteWatermarkStatus403;
-  '404': DeleteWatermarkStatus404;
-  '409': DeleteWatermarkStatus409;
-  '422': DeleteWatermarkStatus422;
-  '500': DeleteWatermarkStatus500;
-  '503': DeleteWatermarkStatus503;
+export type DeleteWatermarkDeprecatedResponses = {
+  '200': DeleteWatermarkDeprecatedStatus200;
+  '400': DeleteWatermarkDeprecatedStatus400;
+  '401': DeleteWatermarkDeprecatedStatus401;
+  '403': DeleteWatermarkDeprecatedStatus403;
+  '404': DeleteWatermarkDeprecatedStatus404;
+  '409': DeleteWatermarkDeprecatedStatus409;
+  '422': DeleteWatermarkDeprecatedStatus422;
+  '500': DeleteWatermarkDeprecatedStatus500;
+  '503': DeleteWatermarkDeprecatedStatus503;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type DeleteWatermarkResponse = DeleteWatermarkStatus200
+export type DeleteWatermarkDeprecatedResponse = DeleteWatermarkDeprecatedStatus200
 
-export type GetWatermarkPath = {
+export type GetWatermarkDeprecatedPath = {
   /**
    * @description Account identifier tag
    */
@@ -265898,22 +267176,22 @@ export type GetWatermarkPath = {
   watermarkId: string;
 }
 
-export const getWatermarkIncludeLogoEnum = {
+export const getWatermarkDeprecatedIncludeLogoEnum = {
   true: 'true',
   false: 'false',
 } as const;
 
-export type GetWatermarkIncludeLogoEnumKey = (typeof getWatermarkIncludeLogoEnum)[keyof typeof getWatermarkIncludeLogoEnum]
+export type GetWatermarkDeprecatedIncludeLogoEnumKey = (typeof getWatermarkDeprecatedIncludeLogoEnum)[keyof typeof getWatermarkDeprecatedIncludeLogoEnum]
 
-export type GetWatermarkQuery = {
+export type GetWatermarkDeprecatedQuery = {
   /**
    * @description Include base64-encoded logo in response (default: false)
    * @default 'false'
    */
-  include_logo?: GetWatermarkIncludeLogoEnumKey | undefined;
+  include_logo?: GetWatermarkDeprecatedIncludeLogoEnumKey | undefined;
 }
 
-export type GetWatermarkStatus200 = {
+export type GetWatermarkDeprecatedStatus200 = {
   result: {
     /**
      * @description ISO 8601 timestamp
@@ -265988,7 +267266,7 @@ export type GetWatermarkStatus200 = {
   success: true;
 }
 
-export type GetWatermarkStatus400 = {
+export type GetWatermarkDeprecatedStatus400 = {
   errors: {
     code: number;
     message: string;
@@ -265996,7 +267274,7 @@ export type GetWatermarkStatus400 = {
   success: false;
 }
 
-export type GetWatermarkStatus401 = {
+export type GetWatermarkDeprecatedStatus401 = {
   errors: {
     code: number;
     message: string;
@@ -266004,7 +267282,7 @@ export type GetWatermarkStatus401 = {
   success: false;
 }
 
-export type GetWatermarkStatus403 = {
+export type GetWatermarkDeprecatedStatus403 = {
   errors: {
     code: number;
     message: string;
@@ -266012,7 +267290,7 @@ export type GetWatermarkStatus403 = {
   success: false;
 }
 
-export type GetWatermarkStatus404 = {
+export type GetWatermarkDeprecatedStatus404 = {
   errors: {
     code: number;
     message: string;
@@ -266020,7 +267298,7 @@ export type GetWatermarkStatus404 = {
   success: false;
 }
 
-export type GetWatermarkStatus422 = {
+export type GetWatermarkDeprecatedStatus422 = {
   errors: {
     code: number;
     message: string;
@@ -266028,7 +267306,7 @@ export type GetWatermarkStatus422 = {
   success: false;
 }
 
-export type GetWatermarkStatus500 = {
+export type GetWatermarkDeprecatedStatus500 = {
   errors: {
     code: number;
     message: string;
@@ -266036,29 +267314,32 @@ export type GetWatermarkStatus500 = {
   success: false;
 }
 
-export type GetWatermarkOptions = {
+/**
+ * @deprecated
+ */
+export type GetWatermarkDeprecatedOptions = {
   body?: never | undefined;
-  path: GetWatermarkPath;
-  query?: GetWatermarkQuery | undefined;
+  path: GetWatermarkDeprecatedPath;
+  query?: GetWatermarkDeprecatedQuery | undefined;
   headers?: never | undefined;
 }
 
-export type GetWatermarkResponses = {
-  '200': GetWatermarkStatus200;
-  '400': GetWatermarkStatus400;
-  '401': GetWatermarkStatus401;
-  '403': GetWatermarkStatus403;
-  '404': GetWatermarkStatus404;
-  '422': GetWatermarkStatus422;
-  '500': GetWatermarkStatus500;
+export type GetWatermarkDeprecatedResponses = {
+  '200': GetWatermarkDeprecatedStatus200;
+  '400': GetWatermarkDeprecatedStatus400;
+  '401': GetWatermarkDeprecatedStatus401;
+  '403': GetWatermarkDeprecatedStatus403;
+  '404': GetWatermarkDeprecatedStatus404;
+  '422': GetWatermarkDeprecatedStatus422;
+  '500': GetWatermarkDeprecatedStatus500;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type GetWatermarkResponse = GetWatermarkStatus200
+export type GetWatermarkDeprecatedResponse = GetWatermarkDeprecatedStatus200
 
-export type UpdateWatermarkPath = {
+export type UpdateWatermarkDeprecatedPath = {
   /**
    * @description Account identifier tag
    */
@@ -266071,7 +267352,7 @@ export type UpdateWatermarkPath = {
   watermarkId: string;
 }
 
-export type UpdateWatermarkStatus200 = {
+export type UpdateWatermarkDeprecatedStatus200 = {
   result: {
     /**
      * @description ISO 8601 timestamp
@@ -266146,7 +267427,7 @@ export type UpdateWatermarkStatus200 = {
   success: true;
 }
 
-export type UpdateWatermarkStatus400 = {
+export type UpdateWatermarkDeprecatedStatus400 = {
   errors: {
     code: number;
     message: string;
@@ -266154,7 +267435,7 @@ export type UpdateWatermarkStatus400 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus401 = {
+export type UpdateWatermarkDeprecatedStatus401 = {
   errors: {
     code: number;
     message: string;
@@ -266162,7 +267443,7 @@ export type UpdateWatermarkStatus401 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus403 = {
+export type UpdateWatermarkDeprecatedStatus403 = {
   errors: {
     code: number;
     message: string;
@@ -266170,7 +267451,7 @@ export type UpdateWatermarkStatus403 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus404 = {
+export type UpdateWatermarkDeprecatedStatus404 = {
   errors: {
     code: number;
     message: string;
@@ -266178,7 +267459,7 @@ export type UpdateWatermarkStatus404 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus412 = {
+export type UpdateWatermarkDeprecatedStatus412 = {
   errors: {
     code: number;
     message: string;
@@ -266186,7 +267467,7 @@ export type UpdateWatermarkStatus412 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus422 = {
+export type UpdateWatermarkDeprecatedStatus422 = {
   errors: {
     code: number;
     message: string;
@@ -266194,7 +267475,7 @@ export type UpdateWatermarkStatus422 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus428 = {
+export type UpdateWatermarkDeprecatedStatus428 = {
   errors: {
     code: number;
     message: string;
@@ -266202,7 +267483,7 @@ export type UpdateWatermarkStatus428 = {
   success: false;
 }
 
-export type UpdateWatermarkStatus500 = {
+export type UpdateWatermarkDeprecatedStatus500 = {
   errors: {
     code: number;
     message: string;
@@ -266210,7 +267491,7 @@ export type UpdateWatermarkStatus500 = {
   success: false;
 }
 
-export type UpdateWatermarkBody = {
+export type UpdateWatermarkDeprecatedBody = {
   /**
    * @description Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo.
    * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
@@ -266246,29 +267527,32 @@ export type UpdateWatermarkBody = {
   };
 } | undefined
 
-export type UpdateWatermarkOptions = {
-  body?: UpdateWatermarkBody | undefined;
-  path: UpdateWatermarkPath;
+/**
+ * @deprecated
+ */
+export type UpdateWatermarkDeprecatedOptions = {
+  body?: UpdateWatermarkDeprecatedBody | undefined;
+  path: UpdateWatermarkDeprecatedPath;
   query?: never | undefined;
   headers?: never | undefined;
 }
 
-export type UpdateWatermarkResponses = {
-  '200': UpdateWatermarkStatus200;
-  '400': UpdateWatermarkStatus400;
-  '401': UpdateWatermarkStatus401;
-  '403': UpdateWatermarkStatus403;
-  '404': UpdateWatermarkStatus404;
-  '412': UpdateWatermarkStatus412;
-  '422': UpdateWatermarkStatus422;
-  '428': UpdateWatermarkStatus428;
-  '500': UpdateWatermarkStatus500;
+export type UpdateWatermarkDeprecatedResponses = {
+  '200': UpdateWatermarkDeprecatedStatus200;
+  '400': UpdateWatermarkDeprecatedStatus400;
+  '401': UpdateWatermarkDeprecatedStatus401;
+  '403': UpdateWatermarkDeprecatedStatus403;
+  '404': UpdateWatermarkDeprecatedStatus404;
+  '412': UpdateWatermarkDeprecatedStatus412;
+  '422': UpdateWatermarkDeprecatedStatus422;
+  '428': UpdateWatermarkDeprecatedStatus428;
+  '500': UpdateWatermarkDeprecatedStatus500;
 }
 
 /**
  * @description Union of all possible responses
  */
-export type UpdateWatermarkResponse = UpdateWatermarkStatus200
+export type UpdateWatermarkDeprecatedResponse = UpdateWatermarkDeprecatedStatus200
 
 export type BrapiPostAccessibilityTreeBrowserRenderingDeprecatedPath = {
   /**
@@ -282698,6 +283982,847 @@ export type BrapiPostSnapshotResponses = {
  */
 export type BrapiPostSnapshotResponse = BrapiPostSnapshotStatus200
 
+export type ListWatermarksPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+}
+
+export const listWatermarksIncludeLogoEnum = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type ListWatermarksIncludeLogoEnumKey = (typeof listWatermarksIncludeLogoEnum)[keyof typeof listWatermarksIncludeLogoEnum]
+
+export type ListWatermarksQuery = {
+  /**
+   * @description Include base64-encoded logo in response (default: false)
+   * @default 'false'
+   */
+  include_logo?: ListWatermarksIncludeLogoEnumKey | undefined;
+}
+
+export type ListWatermarksStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  }[];
+  success: true;
+}
+
+export type ListWatermarksStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ListWatermarksOptions = {
+  body?: never | undefined;
+  path: ListWatermarksPath;
+  query?: ListWatermarksQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ListWatermarksResponses = {
+  '200': ListWatermarksStatus200;
+  '400': ListWatermarksStatus400;
+  '401': ListWatermarksStatus401;
+  '403': ListWatermarksStatus403;
+  '422': ListWatermarksStatus422;
+  '500': ListWatermarksStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListWatermarksResponse = ListWatermarksStatus200
+
+export type CreateWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+}
+
+export type CreateWatermarkStatus201 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type CreateWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type CreateWatermarkBody = {
+  /**
+   * @description Optional PNG logo file
+   * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
+   */
+  logo?: Blob | undefined;
+  /**
+   * @description Watermark fields, sent as a JSON-encoded part
+   */
+  metadata: {
+    /**
+     * @description Display name for the watermark
+     * @minLength 1
+     * @maxLength 100
+     */
+    name: string;
+    /**
+     * @description Opacity percentage (1-100)
+     * @minimum 1
+     * @maximum 100
+     */
+    opacity: number;
+    /**
+     * @description Rotation angle (0-45)
+     * @minimum 0
+     * @maximum 45
+     */
+    rotation: number;
+    /**
+     * @description Optional text template with placeholders
+     * @maxLength 150
+     */
+    text?: string | undefined;
+  };
+} | undefined
+
+export type CreateWatermarkOptions = {
+  body?: CreateWatermarkBody | undefined;
+  path: CreateWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CreateWatermarkResponses = {
+  '201': CreateWatermarkStatus201;
+  '400': CreateWatermarkStatus400;
+  '401': CreateWatermarkStatus401;
+  '403': CreateWatermarkStatus403;
+  '422': CreateWatermarkStatus422;
+  '500': CreateWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateWatermarkResponse = CreateWatermarkStatus201
+
+export type DeleteWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export type DeleteWatermarkStatus200 = {
+  result: {
+    deleted: boolean;
+    /**
+     * Format: `uuid`
+     */
+    id: string;
+  };
+  success: true;
+}
+
+export type DeleteWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus409 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus503 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type DeleteWatermarkStatus503Headers = {
+  /**
+   * @description Seconds to wait before retrying
+   */
+  'Retry-After': string;
+}
+
+export type DeleteWatermarkOptions = {
+  body?: never | undefined;
+  path: DeleteWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type DeleteWatermarkResponses = {
+  '200': DeleteWatermarkStatus200;
+  '400': DeleteWatermarkStatus400;
+  '401': DeleteWatermarkStatus401;
+  '403': DeleteWatermarkStatus403;
+  '404': DeleteWatermarkStatus404;
+  '409': DeleteWatermarkStatus409;
+  '422': DeleteWatermarkStatus422;
+  '500': DeleteWatermarkStatus500;
+  '503': DeleteWatermarkStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type DeleteWatermarkResponse = DeleteWatermarkStatus200
+
+export type GetWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export const getWatermarkIncludeLogoEnum = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type GetWatermarkIncludeLogoEnumKey = (typeof getWatermarkIncludeLogoEnum)[keyof typeof getWatermarkIncludeLogoEnum]
+
+export type GetWatermarkQuery = {
+  /**
+   * @description Include base64-encoded logo in response (default: false)
+   * @default 'false'
+   */
+  include_logo?: GetWatermarkIncludeLogoEnumKey | undefined;
+}
+
+export type GetWatermarkStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type GetWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type GetWatermarkOptions = {
+  body?: never | undefined;
+  path: GetWatermarkPath;
+  query?: GetWatermarkQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type GetWatermarkResponses = {
+  '200': GetWatermarkStatus200;
+  '400': GetWatermarkStatus400;
+  '401': GetWatermarkStatus401;
+  '403': GetWatermarkStatus403;
+  '404': GetWatermarkStatus404;
+  '422': GetWatermarkStatus422;
+  '500': GetWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetWatermarkResponse = GetWatermarkStatus200
+
+export type UpdateWatermarkPath = {
+  /**
+   * @description Account identifier tag
+   */
+  accountId: string;
+  /**
+   * @description Watermark UUID
+   *
+   * Format: `uuid`
+   */
+  watermarkId: string;
+}
+
+export type UpdateWatermarkStatus200 = {
+  result: {
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    created_at: string;
+    /**
+     * @description ETag for optimistic concurrency control
+     */
+    etag: string;
+    /**
+     * @description Watermark UUID
+     *
+     * Format: `uuid`
+     */
+    id: string;
+    /**
+     * @description Base64-encoded logo image (only when include_logo=true)
+     */
+    logo?: string | undefined;
+    metadata: {
+      /**
+       * @description Logo metadata (null if no logo)
+       */
+      logo: {
+        /**
+         * @description Logo format (e.g., png)
+         */
+        format: string;
+        /**
+         * @description Logo height in pixels
+         */
+        height: number;
+        /**
+         * @description Logo file size in bytes
+         */
+        size: number;
+        /**
+         * @description Logo width in pixels
+         */
+        width: number;
+      } | null;
+      /**
+       * @description Opacity percentage (1-100)
+       * @minimum 1
+       * @maximum 100
+       */
+      opacity: number;
+      /**
+       * @description Rotation angle in degrees (0-45)
+       * @minimum 0
+       * @maximum 45
+       */
+      rotation: number;
+    };
+    /**
+     * @description Display name for the watermark
+     */
+    name: string;
+    /**
+     * @description Text template with placeholders like {{user.id}}
+     */
+    text?: string | undefined;
+    /**
+     * @description ISO 8601 timestamp
+     *
+     * Format: `date-time`
+     */
+    updated_at: string;
+  };
+  success: true;
+}
+
+export type UpdateWatermarkStatus400 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus401 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus403 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus404 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus412 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus422 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus428 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkStatus500 = {
+  errors: {
+    code: number;
+    message: string;
+  }[];
+  success: false;
+}
+
+export type UpdateWatermarkBody = {
+  /**
+   * @description Optional PNG logo file. Absent means preserve existing logo; present but empty/null means remove logo; present with a file means replace logo.
+   * @remarks Pass a `File` to send its filename. A plain `Blob` is sent with the filename `blob`.
+   */
+  logo?: Blob | undefined;
+  /**
+   * @description Watermark fields, sent as a JSON-encoded part
+   */
+  metadata: {
+    /**
+     * @description Display name for the watermark
+     * @minLength 1
+     * @maxLength 100
+     */
+    name: string;
+    /**
+     * @description Opacity percentage (1-100)
+     * @minimum 1
+     * @maximum 100
+     */
+    opacity: number;
+    /**
+     * @description Rotation angle (0-45)
+     * @minimum 0
+     * @maximum 45
+     */
+    rotation: number;
+    /**
+     * @description Optional text template with placeholders
+     * @maxLength 150
+     */
+    text?: string | undefined;
+  };
+} | undefined
+
+export type UpdateWatermarkOptions = {
+  body?: UpdateWatermarkBody | undefined;
+  path: UpdateWatermarkPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type UpdateWatermarkResponses = {
+  '200': UpdateWatermarkStatus200;
+  '400': UpdateWatermarkStatus400;
+  '401': UpdateWatermarkStatus401;
+  '403': UpdateWatermarkStatus403;
+  '404': UpdateWatermarkStatus404;
+  '412': UpdateWatermarkStatus412;
+  '422': UpdateWatermarkStatus422;
+  '428': UpdateWatermarkStatus428;
+  '500': UpdateWatermarkStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type UpdateWatermarkResponse = UpdateWatermarkStatus200
+
 export type GetAccountLimitsPath = {
   /**
    * @description Account identifier.
@@ -284697,6 +286822,53 @@ export type CallsAppsUpdateAppDetailsResponses = {
  * @description Union of all possible responses
  */
 export type CallsAppsUpdateAppDetailsResponse = CallsAppsUpdateAppDetailsStatus200
+
+export type CallsAppsRotateSecretPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  appId: CallsIdentifier;
+}
+
+export type CallsAppsRotateSecretStatus200 = CallsAppSecretRotationResponse
+
+export type CallsAppsRotateSecretStatus400 = CallsApiResponseCommonFailure
+
+export type CallsAppsRotateSecretStatus500 = CallsApiResponseCommonFailure
+
+export type CallsAppsRotateSecretStatus200Headers = {
+  'Cache-Control'?: 'no-store' | undefined;
+}
+
+/**
+ * @deprecated
+ */
+export type CallsAppsRotateSecretOptions = {
+  body?: never | undefined;
+  path: CallsAppsRotateSecretPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CallsAppsRotateSecretResponses = {
+  '200': CallsAppsRotateSecretStatus200;
+  '400': CallsAppsRotateSecretStatus400;
+  '500': CallsAppsRotateSecretStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CallsAppsRotateSecretResponse = CallsAppsRotateSecretStatus200
 
 export type CallsTurnKeyListPath = {
   /**
@@ -316937,7 +319109,7 @@ export type GenerateImageRegistryCredentialsStatus409 = CcV4BaseErrorResponse
 export type GenerateImageRegistryCredentialsStatus500 = CcV4BaseErrorResponse
 
 /**
- * @description Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime.
+ * @description Specifies the configuration for the image registry credential to create. Cloudflare requires `permissions` and `expiration_minutes` for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials' permissions and lifetime.
  */
 export type GenerateImageRegistryCredentialsBody = CcImageRegistryCredentialsConfiguration
 
@@ -321765,6 +323937,75 @@ export type D1UpdateInsightsSettingsResponses = {
  */
 export type D1UpdateInsightsSettingsResponse = D1UpdateInsightsSettingsStatus200
 
+export type CreateAssetRemediationJobsPath = {
+  /**
+   * @description Cloudflare account ID for the user making the request.
+   * @example 46148281d8a93d002ef242d8b0d5f9f6
+   */
+  accountId: string;
+}
+
+export type CreateAssetRemediationJobsStatus200 = PostureApiCreateAssetRemediationJobsResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type CreateAssetRemediationJobsStatus400 = PostureApiErrorResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type CreateAssetRemediationJobsStatus401 = PostureApiErrorResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type CreateAssetRemediationJobsStatus403 = PostureApiErrorResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type CreateAssetRemediationJobsStatus404 = PostureApiErrorResponse
+
+/**
+ * @description Common response structure for all API endpoints.
+ */
+export type CreateAssetRemediationJobsStatus429 = PostureApiApiResponseCommon
+
+export type CreateAssetRemediationJobsStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @minimum 1
+   */
+  'Retry-After'?: number | undefined;
+}
+
+/**
+ * @description Request body for creating asset remediation jobs.
+ */
+export type CreateAssetRemediationJobsBody = PostureApiAssetRemediationJobsCreateRequest
+
+export type CreateAssetRemediationJobsOptions = {
+  body: CreateAssetRemediationJobsBody;
+  path: CreateAssetRemediationJobsPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type CreateAssetRemediationJobsResponses = {
+  '200': CreateAssetRemediationJobsStatus200;
+  '400': CreateAssetRemediationJobsStatus400;
+  '401': CreateAssetRemediationJobsStatus401;
+  '403': CreateAssetRemediationJobsStatus403;
+  '404': CreateAssetRemediationJobsStatus404;
+  '429': CreateAssetRemediationJobsStatus429;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type CreateAssetRemediationJobsResponse = CreateAssetRemediationJobsStatus200
+
 export type ListAssetSchemasPath = {
   /**
    * @description Cloudflare account ID for the user making the request.
@@ -321915,6 +324156,88 @@ export type GetAssetSchemaResponses = {
  * @description Union of all possible responses
  */
 export type GetAssetSchemaResponse = GetAssetSchemaStatus200
+
+export const listAssetSchemaActionTypesAssetClassEnum = {
+  GoogleWorkspaceThirdPartyApp: 'GoogleWorkspaceThirdPartyApp',
+  MicrosoftOAuth2PermissionGrant: 'MicrosoftOAuth2PermissionGrant',
+} as const;
+
+export type ListAssetSchemaActionTypesAssetClassEnumKey = (typeof listAssetSchemaActionTypesAssetClassEnum)[keyof typeof listAssetSchemaActionTypesAssetClassEnum]
+
+export type ListAssetSchemaActionTypesPath = {
+  /**
+   * @description Cloudflare account ID for the user making the request.
+   * @example 46148281d8a93d002ef242d8b0d5f9f6
+   */
+  accountId: string;
+  /**
+   * @description Asset class identifier (PascalCase), e.g. GoogleWorkspaceThirdPartyApp.
+   * @example GoogleWorkspaceThirdPartyApp
+   */
+  assetClass: ListAssetSchemaActionTypesAssetClassEnumKey;
+}
+
+export type ListAssetSchemaActionTypesQuery = {
+  /**
+   * @description A cursor for pagination. Obtained from the `result_info.cursor` field of a previous response.
+   */
+  cursor?: string | undefined;
+  /**
+   * @description Number of results to return per page.
+   * @minimum 1
+   */
+  per_page?: number | undefined;
+}
+
+export type ListAssetSchemaActionTypesStatus200 = PostureApiAssetActionTypePaginatedListResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type ListAssetSchemaActionTypesStatus400 = PostureApiErrorResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type ListAssetSchemaActionTypesStatus401 = PostureApiErrorResponse
+
+/**
+ * @description Standard error response structure.
+ */
+export type ListAssetSchemaActionTypesStatus403 = PostureApiErrorResponse
+
+/**
+ * @description Common response structure for all API endpoints.
+ */
+export type ListAssetSchemaActionTypesStatus429 = PostureApiApiResponseCommon
+
+export type ListAssetSchemaActionTypesStatus429Headers = {
+  /**
+   * @description Number of seconds to wait before retrying the request.
+   * @minimum 1
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type ListAssetSchemaActionTypesOptions = {
+  body?: never | undefined;
+  path: ListAssetSchemaActionTypesPath;
+  query?: ListAssetSchemaActionTypesQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ListAssetSchemaActionTypesResponses = {
+  '200': ListAssetSchemaActionTypesStatus200;
+  '400': ListAssetSchemaActionTypesStatus400;
+  '401': ListAssetSchemaActionTypesStatus401;
+  '403': ListAssetSchemaActionTypesStatus403;
+  '429': ListAssetSchemaActionTypesStatus429;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListAssetSchemaActionTypesResponse = ListAssetSchemaActionTypesStatus200
 
 export type ListContentAssetsPath = {
   /**
@@ -365180,6 +367503,1181 @@ export type OauthClientsRotateSecretResponses = {
  */
 export type OauthClientsRotateSecretResponse = OauthClientsRotateSecretStatus200
 
+export type ObservabilityConfigGetPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+}
+
+export type ObservabilityConfigGetStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: {
+    /**
+     * @description Every configured dataset. Datasets left out are off.
+     */
+    datasets: {
+      /**
+       * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+       */
+      config?: {
+        /**
+         * @description workers-logs: whether each invocation gets a log with its request and response details.
+         */
+        invocation_logs?: boolean | undefined;
+        /**
+         * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+         */
+        redact_query_string?: boolean | undefined;
+      } | undefined;
+      /**
+       * @description The dataset name, as listed by the datasets endpoint.
+       * @minLength 1
+       * @maxLength 64
+       */
+      dataset: string;
+      /**
+       * @description Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.
+       */
+      enabled: boolean;
+      /**
+       * @description Ratio of events kept, from 0 to 1. Defaults to 1.
+       * @minimum 0
+       * @maximum 1
+       */
+      head_sampling_rate?: number | undefined;
+      /**
+       * @description Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.
+       */
+      overrides?: {
+        /**
+         * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+         */
+        config?: {
+          /**
+           * @description workers-logs: whether each invocation gets a log with its request and response details.
+           */
+          invocation_logs?: boolean | undefined;
+          /**
+           * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+           */
+          redact_query_string?: boolean | undefined;
+        } | undefined;
+        /**
+         * @description Whether these resources' data is collected, instead of the dataset's setting.
+         */
+        enabled?: boolean | undefined;
+        /**
+         * @description Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.
+         * @minimum 0
+         * @maximum 1
+         */
+        head_sampling_rate?: number | undefined;
+        /**
+         * @description Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.
+         */
+        match: {
+          /**
+           * @description Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.
+           */
+          resources?: string[] | undefined;
+          /**
+           * @description Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.
+           */
+          tags?: {
+            [key: string]: string;
+          } | undefined;
+        };
+        /**
+         * @description Where these resources' data goes instead of the dataset's list.
+         */
+        send_to?: ({
+          /**
+           * @description Send the data to Cloudflare.
+           */
+          type: 'cloudflare';
+        } | {
+          /**
+           * @description The destination's slug. It must use the dataset's destination dataset.
+           * @minLength 1
+           * @maxLength 256
+           */
+          name: string;
+          /**
+           * @description Send a copy to a destination.
+           */
+          type: 'destination';
+        })[] | undefined;
+      }[] | undefined;
+      /**
+       * @description Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.
+       */
+      send_to: ({
+        /**
+         * @description Send the data to Cloudflare.
+         */
+        type: 'cloudflare';
+      } | {
+        /**
+         * @description The destination's slug. It must use the dataset's destination dataset.
+         * @minLength 1
+         * @maxLength 256
+         */
+        name: string;
+        /**
+         * @description Send a copy to a destination.
+         */
+        type: 'destination';
+      })[];
+    }[];
+  };
+  success: true;
+}
+
+export type ObservabilityConfigGetStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigGetStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigGetStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigGetOptions = {
+  body?: never | undefined;
+  path: ObservabilityConfigGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ObservabilityConfigGetResponses = {
+  '200': ObservabilityConfigGetStatus200;
+  '401': ObservabilityConfigGetStatus401;
+  '403': ObservabilityConfigGetStatus403;
+  '500': ObservabilityConfigGetStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityConfigGetResponse = ObservabilityConfigGetStatus200
+
+export type ObservabilityConfigDatasetsDeletePath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+  /**
+   * @description The dataset name, as listed by the datasets endpoint.
+   * @minLength 1
+   * @maxLength 64
+   */
+  dataset: string;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: object | null;
+  success: true;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteStatus503 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Service unavailable';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsDeleteOptions = {
+  body?: never | undefined;
+  path: ObservabilityConfigDatasetsDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ObservabilityConfigDatasetsDeleteResponses = {
+  '200': ObservabilityConfigDatasetsDeleteStatus200;
+  '400': ObservabilityConfigDatasetsDeleteStatus400;
+  '401': ObservabilityConfigDatasetsDeleteStatus401;
+  '403': ObservabilityConfigDatasetsDeleteStatus403;
+  '404': ObservabilityConfigDatasetsDeleteStatus404;
+  '500': ObservabilityConfigDatasetsDeleteStatus500;
+  '503': ObservabilityConfigDatasetsDeleteStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityConfigDatasetsDeleteResponse = ObservabilityConfigDatasetsDeleteStatus200
+
+export type ObservabilityConfigDatasetsGetPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+  /**
+   * @description The dataset name, as listed by the datasets endpoint.
+   * @minLength 1
+   * @maxLength 64
+   */
+  dataset: string;
+}
+
+export type ObservabilityConfigDatasetsGetStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: {
+    /**
+     * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+     */
+    config?: {
+      /**
+       * @description workers-logs: whether each invocation gets a log with its request and response details.
+       */
+      invocation_logs?: boolean | undefined;
+      /**
+       * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+       */
+      redact_query_string?: boolean | undefined;
+    } | undefined;
+    /**
+     * @description The dataset name, as listed by the datasets endpoint.
+     * @minLength 1
+     * @maxLength 64
+     */
+    dataset: string;
+    /**
+     * @description Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.
+     */
+    enabled: boolean;
+    /**
+     * @description Ratio of events kept, from 0 to 1. Defaults to 1.
+     * @minimum 0
+     * @maximum 1
+     */
+    head_sampling_rate?: number | undefined;
+    /**
+     * @description Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.
+     */
+    overrides?: {
+      /**
+       * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+       */
+      config?: {
+        /**
+         * @description workers-logs: whether each invocation gets a log with its request and response details.
+         */
+        invocation_logs?: boolean | undefined;
+        /**
+         * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+         */
+        redact_query_string?: boolean | undefined;
+      } | undefined;
+      /**
+       * @description Whether these resources' data is collected, instead of the dataset's setting.
+       */
+      enabled?: boolean | undefined;
+      /**
+       * @description Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.
+       * @minimum 0
+       * @maximum 1
+       */
+      head_sampling_rate?: number | undefined;
+      /**
+       * @description Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.
+       */
+      match: {
+        /**
+         * @description Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.
+         */
+        resources?: string[] | undefined;
+        /**
+         * @description Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.
+         */
+        tags?: {
+          [key: string]: string;
+        } | undefined;
+      };
+      /**
+       * @description Where these resources' data goes instead of the dataset's list.
+       */
+      send_to?: ({
+        /**
+         * @description Send the data to Cloudflare.
+         */
+        type: 'cloudflare';
+      } | {
+        /**
+         * @description The destination's slug. It must use the dataset's destination dataset.
+         * @minLength 1
+         * @maxLength 256
+         */
+        name: string;
+        /**
+         * @description Send a copy to a destination.
+         */
+        type: 'destination';
+      })[] | undefined;
+    }[] | undefined;
+    /**
+     * @description Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.
+     */
+    send_to: ({
+      /**
+       * @description Send the data to Cloudflare.
+       */
+      type: 'cloudflare';
+    } | {
+      /**
+       * @description The destination's slug. It must use the dataset's destination dataset.
+       * @minLength 1
+       * @maxLength 256
+       */
+      name: string;
+      /**
+       * @description Send a copy to a destination.
+       */
+      type: 'destination';
+    })[];
+  };
+  success: true;
+}
+
+export type ObservabilityConfigDatasetsGetStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsGetStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsGetStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsGetStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsGetStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsGetOptions = {
+  body?: never | undefined;
+  path: ObservabilityConfigDatasetsGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ObservabilityConfigDatasetsGetResponses = {
+  '200': ObservabilityConfigDatasetsGetStatus200;
+  '400': ObservabilityConfigDatasetsGetStatus400;
+  '401': ObservabilityConfigDatasetsGetStatus401;
+  '403': ObservabilityConfigDatasetsGetStatus403;
+  '404': ObservabilityConfigDatasetsGetStatus404;
+  '500': ObservabilityConfigDatasetsGetStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityConfigDatasetsGetResponse = ObservabilityConfigDatasetsGetStatus200
+
+export type ObservabilityConfigDatasetsUpdatePath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+  /**
+   * @description The dataset name, as listed by the datasets endpoint.
+   * @minLength 1
+   * @maxLength 64
+   */
+  dataset: string;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: {
+    /**
+     * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+     */
+    config?: {
+      /**
+       * @description workers-logs: whether each invocation gets a log with its request and response details.
+       */
+      invocation_logs?: boolean | undefined;
+      /**
+       * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+       */
+      redact_query_string?: boolean | undefined;
+    } | undefined;
+    /**
+     * @description The dataset name, as listed by the datasets endpoint.
+     * @minLength 1
+     * @maxLength 64
+     */
+    dataset: string;
+    /**
+     * @description Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.
+     */
+    enabled: boolean;
+    /**
+     * @description Ratio of events kept, from 0 to 1. Defaults to 1.
+     * @minimum 0
+     * @maximum 1
+     */
+    head_sampling_rate?: number | undefined;
+    /**
+     * @description Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.
+     */
+    overrides?: {
+      /**
+       * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+       */
+      config?: {
+        /**
+         * @description workers-logs: whether each invocation gets a log with its request and response details.
+         */
+        invocation_logs?: boolean | undefined;
+        /**
+         * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+         */
+        redact_query_string?: boolean | undefined;
+      } | undefined;
+      /**
+       * @description Whether these resources' data is collected, instead of the dataset's setting.
+       */
+      enabled?: boolean | undefined;
+      /**
+       * @description Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.
+       * @minimum 0
+       * @maximum 1
+       */
+      head_sampling_rate?: number | undefined;
+      /**
+       * @description Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.
+       */
+      match: {
+        /**
+         * @description Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.
+         */
+        resources?: string[] | undefined;
+        /**
+         * @description Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.
+         */
+        tags?: {
+          [key: string]: string;
+        } | undefined;
+      };
+      /**
+       * @description Where these resources' data goes instead of the dataset's list.
+       */
+      send_to?: ({
+        /**
+         * @description Send the data to Cloudflare.
+         */
+        type: 'cloudflare';
+      } | {
+        /**
+         * @description The destination's slug. It must use the dataset's destination dataset.
+         * @minLength 1
+         * @maxLength 256
+         */
+        name: string;
+        /**
+         * @description Send a copy to a destination.
+         */
+        type: 'destination';
+      })[] | undefined;
+    }[] | undefined;
+    /**
+     * @description Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.
+     */
+    send_to: ({
+      /**
+       * @description Send the data to Cloudflare.
+       */
+      type: 'cloudflare';
+    } | {
+      /**
+       * @description The destination's slug. It must use the dataset's destination dataset.
+       * @minLength 1
+       * @maxLength 256
+       */
+      name: string;
+      /**
+       * @description Send a copy to a destination.
+       */
+      type: 'destination';
+    })[];
+  };
+  success: true;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateStatus503 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Service unavailable';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigDatasetsUpdateBody = {
+  /**
+   * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+   */
+  config?: {
+    /**
+     * @description workers-logs: whether each invocation gets a log with its request and response details.
+     */
+    invocation_logs?: boolean | undefined;
+    /**
+     * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+     */
+    redact_query_string?: boolean | undefined;
+  } | undefined;
+  /**
+   * @description Whether the data is collected. Turning it off keeps `send_to` for when it's turned back on.
+   */
+  enabled: boolean;
+  /**
+   * @description Ratio of events kept, from 0 to 1. Defaults to 1.
+   * @minimum 0
+   * @maximum 1
+   */
+  head_sampling_rate?: number | undefined;
+  /**
+   * @description Settings for matching resources. Fields set here replace the dataset's values, except config, which is merged key by key; the rest are inherited.
+   */
+  overrides?: {
+    /**
+     * @description Dataset-specific config. Each field says which datasets accept it, and the datasets endpoint lists the defaults.
+     */
+    config?: {
+      /**
+       * @description workers-logs: whether each invocation gets a log with its request and response details.
+       */
+      invocation_logs?: boolean | undefined;
+      /**
+       * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+       */
+      redact_query_string?: boolean | undefined;
+    } | undefined;
+    /**
+     * @description Whether these resources' data is collected, instead of the dataset's setting.
+     */
+    enabled?: boolean | undefined;
+    /**
+     * @description Ratio of these resources' events kept, from 0 to 1, instead of the dataset's rate.
+     * @minimum 0
+     * @maximum 1
+     */
+    head_sampling_rate?: number | undefined;
+    /**
+     * @description Which resources the override applies to. Set exactly one of `resources` or `tags`. An override listing the resource wins, then the first tag override in list order that matches. A dataset can have at most 50 overrides. Producers don't apply tag overrides yet.
+     */
+    match: {
+      /**
+       * @description Resources the settings apply to, by name. A dataset's overrides can list at most 50 resources in total.
+       */
+      resources?: string[] | undefined;
+      /**
+       * @description Resource tags the resource must all have, with the same value, such as {"env": "staging"}. 1 to 10 tags. Only for datasets the datasets endpoint lists with `tags`.
+       */
+      tags?: {
+        [key: string]: string;
+      } | undefined;
+    };
+    /**
+     * @description Where these resources' data goes instead of the dataset's list.
+     */
+    send_to?: ({
+      /**
+       * @description Send the data to Cloudflare.
+       */
+      type: 'cloudflare';
+    } | {
+      /**
+       * @description The destination's slug. It must use the dataset's destination dataset.
+       * @minLength 1
+       * @maxLength 256
+       */
+      name: string;
+      /**
+       * @description Send a copy to a destination.
+       */
+      type: 'destination';
+    })[] | undefined;
+  }[] | undefined;
+  /**
+   * @description Where the data goes: Cloudflare, your destinations, or both. Needs at least one place while the data is collected.
+   */
+  send_to: ({
+    /**
+     * @description Send the data to Cloudflare.
+     */
+    type: 'cloudflare';
+  } | {
+    /**
+     * @description The destination's slug. It must use the dataset's destination dataset.
+     * @minLength 1
+     * @maxLength 256
+     */
+    name: string;
+    /**
+     * @description Send a copy to a destination.
+     */
+    type: 'destination';
+  })[];
+}
+
+export type ObservabilityConfigDatasetsUpdateOptions = {
+  body: ObservabilityConfigDatasetsUpdateBody;
+  path: ObservabilityConfigDatasetsUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ObservabilityConfigDatasetsUpdateResponses = {
+  '200': ObservabilityConfigDatasetsUpdateStatus200;
+  '400': ObservabilityConfigDatasetsUpdateStatus400;
+  '401': ObservabilityConfigDatasetsUpdateStatus401;
+  '403': ObservabilityConfigDatasetsUpdateStatus403;
+  '404': ObservabilityConfigDatasetsUpdateStatus404;
+  '500': ObservabilityConfigDatasetsUpdateStatus500;
+  '503': ObservabilityConfigDatasetsUpdateStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityConfigDatasetsUpdateResponse = ObservabilityConfigDatasetsUpdateStatus200
+
+export type ObservabilityConfigEffectiveGetPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+}
+
+export type ObservabilityConfigEffectiveGetQuery = {
+  /**
+   * @description The dataset name, as listed by the datasets endpoint.
+   * @minLength 1
+   * @maxLength 64
+   */
+  dataset: string;
+  /**
+   * @description The resource name, such as a bucket, gateway or Worker name.
+   * @minLength 1
+   * @maxLength 256
+   */
+  resource: string;
+  /**
+   * @description The resource's tags as "key:value", repeated for each tag, up to 10. Without them, tag overrides don't match.
+   */
+  tag?: (string | string[]) | undefined;
+}
+
+export type ObservabilityConfigEffectiveGetStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: {
+    /**
+     * @description Dataset-specific config that applies to this resource.
+     */
+    config: {
+      /**
+       * @description "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched.
+       */
+      source: string;
+      /**
+       * @description The value that applies to this resource.
+       */
+      value: {
+        /**
+         * @description workers-logs: whether each invocation gets a log with its request and response details.
+         */
+        invocation_logs?: boolean | undefined;
+        /**
+         * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+         */
+        redact_query_string?: boolean | undefined;
+      };
+    };
+    /**
+     * @description The dataset this config is for.
+     */
+    dataset: string;
+    /**
+     * @description Whether this resource's data is collected.
+     */
+    enabled: {
+      /**
+       * @description "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched.
+       */
+      source: string;
+      /**
+       * @description The value that applies to this resource.
+       */
+      value: boolean;
+    };
+    /**
+     * @description Ratio of this resource's events kept, from 0 to 1.
+     */
+    head_sampling_rate: {
+      /**
+       * @description "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched.
+       */
+      source: string;
+      /**
+       * @description The value that applies to this resource.
+       */
+      value: number;
+    };
+    /**
+     * @description The resource the config was resolved for.
+     */
+    resource: string;
+    /**
+     * @description Where this resource's data goes while it's collected.
+     */
+    send_to: {
+      /**
+       * @description "default", "dataset", "override:<resource>" naming the override resource that matched, or "tags:<key>=<value>,..." naming the tag override that matched.
+       */
+      source: string;
+      /**
+       * @description The value that applies to this resource.
+       */
+      value: ({
+        /**
+         * @description Send the data to Cloudflare.
+         */
+        type: 'cloudflare';
+      } | {
+        /**
+         * @description The destination's slug. It must use the dataset's destination dataset.
+         * @minLength 1
+         * @maxLength 256
+         */
+        name: string;
+        /**
+         * @description Send a copy to a destination.
+         */
+        type: 'destination';
+      })[];
+    };
+  };
+  success: true;
+}
+
+export type ObservabilityConfigEffectiveGetStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigEffectiveGetStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigEffectiveGetStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigEffectiveGetStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigEffectiveGetStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityConfigEffectiveGetOptions = {
+  body?: never | undefined;
+  path: ObservabilityConfigEffectiveGetPath;
+  query: ObservabilityConfigEffectiveGetQuery;
+  headers?: never | undefined;
+}
+
+export type ObservabilityConfigEffectiveGetResponses = {
+  '200': ObservabilityConfigEffectiveGetStatus200;
+  '400': ObservabilityConfigEffectiveGetStatus400;
+  '401': ObservabilityConfigEffectiveGetStatus401;
+  '403': ObservabilityConfigEffectiveGetStatus403;
+  '404': ObservabilityConfigEffectiveGetStatus404;
+  '500': ObservabilityConfigEffectiveGetStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityConfigEffectiveGetResponse = ObservabilityConfigEffectiveGetStatus200
+
+export type ObservabilityDatasetsListPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+}
+
+export const observabilityDatasetsListStatus200ResultDatasetsDestinationDatasetEnum = {
+  'opentelemetry-logs': 'opentelemetry-logs',
+  'opentelemetry-traces': 'opentelemetry-traces',
+} as const;
+
+export type ObservabilityDatasetsListStatus200ResultDatasetsDestinationDatasetEnumKey = (typeof observabilityDatasetsListStatus200ResultDatasetsDestinationDatasetEnum)[keyof typeof observabilityDatasetsListStatus200ResultDatasetsDestinationDatasetEnum]
+
+export type ObservabilityDatasetsListStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: {
+    /**
+     * @description Every dataset the account can configure.
+     */
+    datasets: {
+      /**
+       * @description Config producers use when nothing is set.
+       */
+      config_defaults: {
+        /**
+         * @description workers-logs: whether each invocation gets a log with its request and response details.
+         */
+        invocation_logs?: boolean | undefined;
+        /**
+         * @description workers-logs, workers-traces: whether URL query strings are removed before they're stored.
+         */
+        redact_query_string?: boolean | undefined;
+      };
+      /**
+       * @description What data the dataset holds.
+       */
+      description: string;
+      /**
+       * @description Destinations must use this dataset to receive a copy. Null means the dataset can't be exported.
+       */
+      destination_dataset: ObservabilityDatasetsListStatus200ResultDatasetsDestinationDatasetEnumKey | null;
+      /**
+       * @description The dataset name to use in config routes.
+       */
+      name: string;
+      /**
+       * @description Set when overrides can match the dataset's resources by their tags.
+       */
+      tags?: {
+        /**
+         * @description The Resource Tagging resource type the dataset's resources are tagged as.
+         */
+        resource_type: 'r2_bucket';
+      } | undefined;
+    }[];
+  };
+  success: true;
+}
+
+export type ObservabilityDatasetsListStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityDatasetsListStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityDatasetsListStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type ObservabilityDatasetsListOptions = {
+  body?: never | undefined;
+  path: ObservabilityDatasetsListPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ObservabilityDatasetsListResponses = {
+  '200': ObservabilityDatasetsListStatus200;
+  '401': ObservabilityDatasetsListStatus401;
+  '403': ObservabilityDatasetsListStatus403;
+  '500': ObservabilityDatasetsListStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ObservabilityDatasetsListResponse = ObservabilityDatasetsListStatus200
+
 export type ObservabilityUsageLimitGetPath = {
   /**
    * @description Your Cloudflare account ID.
@@ -365779,6 +369277,143 @@ export type UpdateIntegrationV2Responses = {
  */
 export type UpdateIntegrationV2Response = UpdateIntegrationV2Status200
 
+export type GetOauthAppV2Path = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description Vendor app ID.
+   */
+  appId: string;
+  /**
+   * @description Integration ID.
+   */
+  id: string;
+}
+
+export type GetOauthAppV2Status200 = OneOAuthAppDetailResponse
+
+export type GetOauthAppV2Status404 = unknown
+
+export type GetOauthAppV2Options = {
+  body?: never | undefined;
+  path: GetOauthAppV2Path;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type GetOauthAppV2Responses = {
+  '200': GetOauthAppV2Status200;
+  '404': GetOauthAppV2Status404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetOauthAppV2Response = GetOauthAppV2Status200
+
+export type ListOauthAppGlobalGrantsV2Path = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description Vendor app ID.
+   */
+  appId: string;
+  /**
+   * @description Integration ID.
+   */
+  id: string;
+}
+
+export type ListOauthAppGlobalGrantsV2Status200 = OnePaginatedOAuthUserGrantList
+
+export type ListOauthAppGlobalGrantsV2Status404 = unknown
+
+export type ListOauthAppGlobalGrantsV2Options = {
+  body?: never | undefined;
+  path: ListOauthAppGlobalGrantsV2Path;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ListOauthAppGlobalGrantsV2Responses = {
+  '200': ListOauthAppGlobalGrantsV2Status200;
+  '404': ListOauthAppGlobalGrantsV2Status404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListOauthAppGlobalGrantsV2Response = ListOauthAppGlobalGrantsV2Status200
+
+export type ListOauthAppUsersV2Path = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description Vendor app ID.
+   */
+  appId: string;
+  /**
+   * @description Integration ID.
+   */
+  id: string;
+}
+
+export type ListOauthAppUsersV2Query = {
+  /**
+   * @description Page number.
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of results per page (max 100).
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Only return users holding this permission, on any resource unless resource is set.
+   */
+  permission?: string | undefined;
+  /**
+   * @description Only return users holding a permission on this resource, given as a resource ID.
+   */
+  resource?: string | undefined;
+  /**
+   * @description Case-insensitive prefix search on the user email.
+   */
+  search?: string | undefined;
+}
+
+export type ListOauthAppUsersV2Status200 = OnePaginatedOAuthAppUserList
+
+export type ListOauthAppUsersV2Status400 = unknown
+
+export type ListOauthAppUsersV2Status404 = unknown
+
+export type ListOauthAppUsersV2Options = {
+  body?: never | undefined;
+  path: ListOauthAppUsersV2Path;
+  query?: ListOauthAppUsersV2Query | undefined;
+  headers?: never | undefined;
+}
+
+export type ListOauthAppUsersV2Responses = {
+  '200': ListOauthAppUsersV2Status200;
+  '400': ListOauthAppUsersV2Status400;
+  '404': ListOauthAppUsersV2Status404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListOauthAppUsersV2Response = ListOauthAppUsersV2Status200
+
 export type PauseIntegrationV2Path = {
   /**
    * @description Cloudflare account identifier.
@@ -365844,6 +369479,57 @@ export type ResumeIntegrationV2Responses = {
  * @description Union of all possible responses
  */
 export type ResumeIntegrationV2Response = ResumeIntegrationV2Status200
+
+export type ListOauthAppsV2Path = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export type ListOauthAppsV2Query = {
+  /**
+   * @description Only return apps of this integration.
+   */
+  integration?: string | undefined;
+  /**
+   * @description Page number.
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of results per page (max 100).
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Case-insensitive prefix search on the app name or the integration name.
+   */
+  search?: string | undefined;
+}
+
+export type ListOauthAppsV2Status200 = OnePaginatedOAuthAppListItemList
+
+export type ListOauthAppsV2Status400 = unknown
+
+export type ListOauthAppsV2Status404 = unknown
+
+export type ListOauthAppsV2Options = {
+  body?: never | undefined;
+  path: ListOauthAppsV2Path;
+  query?: ListOauthAppsV2Query | undefined;
+  headers?: never | undefined;
+}
+
+export type ListOauthAppsV2Responses = {
+  '200': ListOauthAppsV2Status200;
+  '400': ListOauthAppsV2Status400;
+  '404': ListOauthAppsV2Status404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListOauthAppsV2Response = ListOauthAppsV2Status200
 
 export type AccountsListAccountOrganizationsPath = {
   accountId: string;
@@ -372614,9 +376300,11 @@ export type EnableCatalogStatus500 = R2DataCatalogApiResponseCommonFailure
 
 /**
  * @description Contains the optional request to enable a catalog. Send an empty body
- * to keep the defaults. If you include `credential`, the service checks
- * that the token can access the bucket, then stores it as the catalog's
- * maintenance credential, like the store credentials operation.
+ * to keep the defaults. Omitting `jurisdiction` means `default`. A
+ * `fedramp` catalog requires an account enabled for FedRAMP and, on
+ * first enable, a `credential`. If you include `credential`, the service
+ * checks that the token can access the bucket, then stores it as the
+ * catalog's maintenance credential, like the store credentials operation.
  */
 export type EnableCatalogBody = R2DataCatalogCatalogActivationRequest | undefined
 
@@ -380181,6 +383869,50 @@ export type RealtimeSfuAppsUpdateResponses = {
  */
 export type RealtimeSfuAppsUpdateResponse = RealtimeSfuAppsUpdateStatus200
 
+export type RealtimeSfuAppsRotateSecretPath = {
+  /**
+   * @description The account identifier tag.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: CallsAccountIdentifier;
+  /**
+   * @description A Cloudflare-generated unique identifier for a item.
+   * @minLength 32
+   * @maxLength 32
+   * @example 2a95132c15732412d22c1476fa83f27a
+   */
+  appId: CallsIdentifier;
+}
+
+export type RealtimeSfuAppsRotateSecretStatus200 = CallsAppSecretRotationResponse
+
+export type RealtimeSfuAppsRotateSecretStatus400 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsRotateSecretStatus500 = CallsApiResponseCommonFailure
+
+export type RealtimeSfuAppsRotateSecretStatus200Headers = {
+  'Cache-Control'?: 'no-store' | undefined;
+}
+
+export type RealtimeSfuAppsRotateSecretOptions = {
+  body?: never | undefined;
+  path: RealtimeSfuAppsRotateSecretPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RealtimeSfuAppsRotateSecretResponses = {
+  '200': RealtimeSfuAppsRotateSecretStatus200;
+  '400': RealtimeSfuAppsRotateSecretStatus400;
+  '500': RealtimeSfuAppsRotateSecretStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RealtimeSfuAppsRotateSecretResponse = RealtimeSfuAppsRotateSecretStatus200
+
 export type RealtimeTurnKeysListPath = {
   /**
    * @description The account identifier tag.
@@ -384280,12 +388012,14 @@ export type WebAnalyticsListSitesPath = {
 
 export type WebAnalyticsListSitesQuery = {
   /**
-   * @description Number of items to return per page of results.
+   * @description Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10.
+   * @default 10
    * @example 10
    */
   per_page?: RumPerPage | undefined;
   /**
-   * @description Current page within the paginated list of results.
+   * @description Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1.
+   * @default 1
    * @example 1
    */
   page?: RumPage | undefined;
@@ -410317,6 +414051,13 @@ export type UsageGetPath = {
   accountId: WorkersObservabilityIdentifier;
 }
 
+export const usageGetIncludeZoneNamesEnum = {
+  true: 'true',
+  false: 'false',
+} as const;
+
+export type UsageGetIncludeZoneNamesEnumKey = (typeof usageGetIncludeZoneNamesEnum)[keyof typeof usageGetIncludeZoneNamesEnum]
+
 export type UsageGetQuery = {
   /**
    * @description Unix timestamp in milliseconds for the start of the range.
@@ -410335,6 +414076,10 @@ export type UsageGetQuery = {
    * @example America/Chicago
    */
   tz?: string | undefined;
+  /**
+   * @description Group Cloudflare Traces by zone and return available zone names.
+   */
+  includeZoneNames?: UsageGetIncludeZoneNamesEnumKey | undefined;
 }
 
 export type UsageGetStatus200 = {
@@ -410365,8 +414110,9 @@ export type UsageGetStatus200 = {
        * @description ABR-adjusted total event size in bytes for this bucket.
        */
       eventSize: number;
+      resourceType?: 'zone' | undefined;
       /**
-       * @description Worker or service name that produced the events.
+       * @description Worker, service or zone name. Empty when the name is unavailable.
        */
       service: string;
     }[];
