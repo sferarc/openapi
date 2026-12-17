@@ -4844,6 +4844,8 @@ export const getSiteFileByPathNamePathSiteIdSchema = z.string();
 
 export const getSiteFileByPathNamePathFilePathSchema = z.string();
 
+export const getSiteFileByPathNameQueryRawSchema = z.boolean().optional();
+
 export const getSiteFileByPathNameStatus200Schema = z.object({
 	id: z.string().optional(),
 	path: z.string().optional(),
@@ -4864,6 +4866,10 @@ export const getSiteFileByPathNameErrorSchema = getSiteFileByPathNameStatusDefau
 export const getSiteFileByPathNamePathSchema = z.object({
 	site_id: getSiteFileByPathNamePathSiteIdSchema,
 	file_path: getSiteFileByPathNamePathFilePathSchema,
+});
+
+export const getSiteFileByPathNameQuerySchema = z.object({
+	raw: getSiteFileByPathNameQueryRawSchema,
 });
 
 export const purgeCacheStatus202Schema = z.unknown();
@@ -7232,6 +7238,63 @@ export const unlockDeployErrorSchema = unlockDeployStatusDefaultSchema;
 
 export const unlockDeployPathSchema = z.object({
 	deploy_id: unlockDeployPathDeployIdSchema,
+});
+
+export const listDeployFilesPathDeployIdSchema = z.string();
+
+export const listDeployFilesStatus200Schema = z.array(
+	z.object({
+		id: z.string().optional(),
+		path: z.string().optional(),
+		sha: z.string().optional(),
+		mime_type: z.string().optional(),
+		size: z.int().optional(),
+	}),
+);
+
+export const listDeployFilesStatusDefaultSchema = z.object({
+	code: z.int().optional(),
+	message: z.string(),
+});
+
+export const listDeployFilesResponseSchema = listDeployFilesStatus200Schema;
+
+export const listDeployFilesErrorSchema = listDeployFilesStatusDefaultSchema;
+
+export const listDeployFilesPathSchema = z.object({
+	deploy_id: listDeployFilesPathDeployIdSchema,
+});
+
+export const getDeployFileByPathNamePathDeployIdSchema = z.string();
+
+export const getDeployFileByPathNamePathPathSchema = z.string();
+
+export const getDeployFileByPathNameQueryRawSchema = z.boolean().optional();
+
+export const getDeployFileByPathNameStatus200Schema = z.object({
+	id: z.string().optional(),
+	path: z.string().optional(),
+	sha: z.string().optional(),
+	mime_type: z.string().optional(),
+	size: z.int().optional(),
+});
+
+export const getDeployFileByPathNameStatusDefaultSchema = z.object({
+	code: z.int().optional(),
+	message: z.string(),
+});
+
+export const getDeployFileByPathNameResponseSchema = getDeployFileByPathNameStatus200Schema;
+
+export const getDeployFileByPathNameErrorSchema = getDeployFileByPathNameStatusDefaultSchema;
+
+export const getDeployFileByPathNamePathSchema = z.object({
+	deploy_id: getDeployFileByPathNamePathDeployIdSchema,
+	path: getDeployFileByPathNamePathPathSchema,
+});
+
+export const getDeployFileByPathNameQuerySchema = z.object({
+	raw: getDeployFileByPathNameQueryRawSchema,
 });
 
 export const uploadDeployFilePathDeployIdSchema = z.string();

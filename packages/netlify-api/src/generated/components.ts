@@ -229,6 +229,9 @@ import type {
 	GetAllCertificatesStatus404,
 	GetAllCertificatesStatus422,
 	GetCurrentUserResponse,
+	GetDeployFileByPathNamePath,
+	GetDeployFileByPathNameQuery,
+	GetDeployFileByPathNameResponse,
 	GetDeployKeyPath,
 	GetDeployKeyResponse,
 	GetDeployPath,
@@ -293,6 +296,7 @@ import type {
 	GetSiteEnvVarsQuery,
 	GetSiteEnvVarsResponse,
 	GetSiteFileByPathNamePath,
+	GetSiteFileByPathNameQuery,
 	GetSiteFileByPathNameResponse,
 	GetSiteMetadataPath,
 	GetSiteMetadataResponse,
@@ -316,6 +320,8 @@ import type {
 	ListAgentRunnerSessionsResponse,
 	ListAgentRunnersQuery,
 	ListAgentRunnersResponse,
+	ListDeployFilesPath,
+	ListDeployFilesResponse,
 	ListDeployKeysResponse,
 	ListFormSubmissionPath,
 	ListFormSubmissionQuery,
@@ -1601,14 +1607,17 @@ export async function getSiteAssetPublicSignature(
 
 /**
  * @summary Get a site file by path
+ * @description Returns the details of a file in the published deploy. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.
  * @link /sites/{site_id}/files/{file_path}
  */
 export async function getSiteFileByPathName(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: GetSiteFileByPathNamePath;
+		queryParams?: Partial<GetSiteFileByPathNameQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -1626,11 +1635,12 @@ export async function getSiteFileByPathName(
 		ErrorWrapper<Error>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<GetSiteFileByPathNameQuery>,
 		GetSiteFileByPathNamePath
 	>({
 		method: "GET",
 		url: `/sites/${encodeURIComponent(String(pathParams.site_id))}/files/${String(pathParams.file_path).replace(/[^/%]+|%(?![0-9A-Fa-f]{2})/g, encodeURIComponent)}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -3088,6 +3098,84 @@ export async function unlockDeploy(
 	>({
 		method: "POST",
 		url: `/deploys/${encodeURIComponent(String(pathParams.deploy_id))}/unlock`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List a deploy's files
+ * @link /deploys/{deploy_id}/files
+ */
+export async function listDeployFiles(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ListDeployFilesPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.deploy_id == null || String(pathParams.deploy_id) === "") {
+		throw new Error(`Missing required path parameter: deploy_id`);
+	}
+	const data = await request<
+		ListDeployFilesResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ListDeployFilesPath
+	>({
+		method: "GET",
+		url: `/deploys/${encodeURIComponent(String(pathParams.deploy_id))}/files`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a deploy file by path
+ * @description Returns the file's details. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.
+ * @link /deploys/{deploy_id}/files/{path}
+ */
+export async function getDeployFileByPathName(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetDeployFileByPathNamePath;
+		queryParams?: Partial<GetDeployFileByPathNameQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.deploy_id == null || String(pathParams.deploy_id) === "") {
+		throw new Error(`Missing required path parameter: deploy_id`);
+	}
+
+	if (pathParams?.path == null || String(pathParams.path) === "") {
+		throw new Error(`Missing required path parameter: path`);
+	}
+	const data = await request<
+		GetDeployFileByPathNameResponse,
+		ErrorWrapper<Error>,
+		null,
+		Record<string, string>,
+		Partial<GetDeployFileByPathNameQuery>,
+		GetDeployFileByPathNamePath
+	>({
+		method: "GET",
+		url: `/deploys/${encodeURIComponent(String(pathParams.deploy_id))}/files/${String(pathParams.path).replace(/[^/%]+|%(?![0-9A-Fa-f]{2})/g, encodeURIComponent)}`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -7841,6 +7929,8 @@ export const operationsByPath = {
 	"PATCH /deploys/{deploy_id}/validations_report": updateDeployValidations,
 	"POST /deploys/{deploy_id}/lock": lockDeploy,
 	"POST /deploys/{deploy_id}/unlock": unlockDeploy,
+	"GET /deploys/{deploy_id}/files": listDeployFiles,
+	"GET /deploys/{deploy_id}/files/{path}": getDeployFileByPathName,
 	"PUT /deploys/{deploy_id}/files/{path}": uploadDeployFile,
 	"PUT /deploys/{deploy_id}/functions/{name}": uploadDeployFunction,
 	"PUT /deploys/{deploy_id}/server/{code_sha}": uploadDeployServer,
@@ -8015,6 +8105,8 @@ export const operationsByTag = {
 	file: {
 		listSiteFiles,
 		getSiteFileByPathName,
+		listDeployFiles,
+		getDeployFileByPathName,
 		uploadDeployFile,
 	},
 	asset: {
@@ -8279,7 +8371,7 @@ export const tagDictionary = {
 		DELETE: ["deleteSubmission"],
 	},
 	file: {
-		GET: ["listSiteFiles", "getSiteFileByPathName"],
+		GET: ["listSiteFiles", "getSiteFileByPathName", "listDeployFiles", "getDeployFileByPathName"],
 		PUT: ["uploadDeployFile"],
 	},
 	asset: {
