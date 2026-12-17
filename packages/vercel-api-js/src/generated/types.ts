@@ -11640,6 +11640,10 @@ export type UserEvent = {
 													 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 													 */
 													groupIds: string[];
+													/**
+													 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+													 */
+													inheritStandardProtectionAsAll?: (false | true) | undefined;
 													isDefaultApp?: false | undefined;
 													/**
 													 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -11712,6 +11716,10 @@ export type UserEvent = {
 												 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 												 */
 												groupIds: string[];
+												/**
+												 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+												 */
+												inheritStandardProtectionAsAll?: (false | true) | undefined;
 												isDefaultApp?: false | undefined;
 												/**
 												 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -21566,6 +21574,14 @@ export type Team = {
 	deploymentStorageRollout?:
 		| {
 				cohort: TeamDeploymentStorageRolloutCohortEnumKey;
+				/**
+				 * @description When a temporary 100% storage discount was applied ahead of metering.
+				 */
+				discountAppliedAt?: number | undefined;
+				/**
+				 * @description How many days that discount was granted for.
+				 */
+				discountDays?: number | undefined;
 				/**
 				 * @description When team-wide metering was recorded for this rollout.
 				 */
@@ -40654,9 +40670,13 @@ export type GetDeploymentStatus200 =
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
-												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+												 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 												 */
-												schedulesEntrypoint?: (false | true) | undefined;
+												schedulesEntrypoint?:
+													| {
+															files: string[];
+													  }
+													| undefined;
 												/**
 												 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 												 */
@@ -41070,9 +41090,13 @@ export type GetDeploymentStatus200 =
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
-												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+												 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 												 */
-												schedulesEntrypoint?: (false | true) | undefined;
+												schedulesEntrypoint?:
+													| {
+															files: string[];
+													  }
+													| undefined;
 												/**
 												 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 												 */
@@ -45165,9 +45189,13 @@ export type CreateDeploymentStatus200 =
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
-												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+												 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 												 */
-												schedulesEntrypoint?: (false | true) | undefined;
+												schedulesEntrypoint?:
+													| {
+															files: string[];
+													  }
+													| undefined;
 												/**
 												 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 												 */
@@ -45581,9 +45609,13 @@ export type CreateDeploymentStatus200 =
 												publishContainerImages?: (false | true) | undefined;
 												rust?: string | undefined;
 												/**
-												 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+												 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 												 */
-												schedulesEntrypoint?: (false | true) | undefined;
+												schedulesEntrypoint?:
+													| {
+															files: string[];
+													  }
+													| undefined;
 												/**
 												 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 												 */
@@ -49494,9 +49526,13 @@ export type CancelDeploymentStatus200 = {
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
 										/**
-										 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+										 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 										 */
-										schedulesEntrypoint?: (false | true) | undefined;
+										schedulesEntrypoint?:
+											| {
+													files: string[];
+											  }
+											| undefined;
 										/**
 										 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 										 */
@@ -49910,9 +49946,13 @@ export type CancelDeploymentStatus200 = {
 										publishContainerImages?: (false | true) | undefined;
 										rust?: string | undefined;
 										/**
-										 * @description Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+										 * @description Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
 										 */
-										schedulesEntrypoint?: (false | true) | undefined;
+										schedulesEntrypoint?:
+											| {
+													files: string[];
+											  }
+											| undefined;
 										/**
 										 * @description Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 										 */
@@ -54745,6 +54785,11 @@ export type GetConfigurableLogDrainPath = {
 
 export type GetConfigurableLogDrainQuery = {
 	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
+	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
 	 */
@@ -54949,14 +54994,10 @@ export type GetAllLogDrainsQuery = {
 	projectId?: string | undefined;
 	projectIdOrName?: string | undefined;
 	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
 	 * @default false
 	 */
-	includeMetadata?: boolean | undefined;
-	/**
-	 * @description Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics.
-	 * @default false
-	 */
-	includeDeliveryStats?: boolean | undefined;
+	includeSecrets?: boolean | undefined;
 	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
@@ -55049,805 +55090,27 @@ export const getAllLogDrainsStatus200ProjectsMetadataFrameworkEnum = {
 export type GetAllLogDrainsStatus200ProjectsMetadataFrameworkEnumKey =
 	(typeof getAllLogDrainsStatus200ProjectsMetadataFrameworkEnum)[keyof typeof getAllLogDrainsStatus200ProjectsMetadataFrameworkEnum];
 
-export const getAllLogDrainsStatus200DrainsDeliveryCompressionEnum = {
-	gzip: "gzip",
-	none: "none",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryCompressionEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum = {
-	json: "json",
-	ndjson: "ndjson",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum2 = {
-	json: "json",
-	proto: "proto",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum2];
-
-export const getAllLogDrainsStatus200DrainsDeliveryCompressionEnum2 = {
-	gzip: "gzip",
-	none: "none",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum2];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum3 = {
-	json: "json",
-	ndjson: "ndjson",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum3Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum3)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum3];
-
-export const getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum = {
-	"authenticated-read": "authenticated-read",
-	"aws-exec-read": "aws-exec-read",
-	"bucket-owner-full-control": "bucket-owner-full-control",
-	"bucket-owner-read": "bucket-owner-read",
-	private: "private",
-	"public-read": "public-read",
-	"public-read-write": "public-read-write",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryObjectAclEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum];
-
-export const getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum = {
-	AES256: "AES256",
-	"aws:kms": "aws:kms",
-	"aws:kms:dsse": "aws:kms:dsse",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum];
-
-export const getAllLogDrainsStatus200DrainsDisabledReasonEnum = {
-	"account-plan-downgrade": "account-plan-downgrade",
-	"auto-paused-delivery-errors": "auto-paused-delivery-errors",
-	"disabled-by-admin": "disabled-by-admin",
-	"disabled-by-owner": "disabled-by-owner",
-	"feature-not-available": "feature-not-available",
-	"limits-exceeded": "limits-exceeded",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDisabledReasonEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDisabledReasonEnum)[keyof typeof getAllLogDrainsStatus200DrainsDisabledReasonEnum];
-
-export const getAllLogDrainsStatus200DrainsSamplingEnvEnum = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsSamplingEnvEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsSamplingEnvEnum)[keyof typeof getAllLogDrainsStatus200DrainsSamplingEnvEnum];
-
-export const getAllLogDrainsStatus200DrainsSourceDefaultForEnum = {
-	"eve-tracing": "eve-tracing",
-	"nextjs-tracing": "nextjs-tracing",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsSourceDefaultForEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsSourceDefaultForEnum)[keyof typeof getAllLogDrainsStatus200DrainsSourceDefaultForEnum];
-
-export const getAllLogDrainsStatus200DrainsStatusEnum = {
-	disabled: "disabled",
-	enabled: "enabled",
-	errored: "errored",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsStatusEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsStatusEnum)[keyof typeof getAllLogDrainsStatus200DrainsStatusEnum];
-
-export const getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum = {
-	failing: "failing",
-	healthy: "healthy",
-	unknown: "unknown",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryStatsStateEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum];
-
-export const getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum)[keyof typeof getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum];
-
-export const getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum = {
-	build: "build",
-	edge: "edge",
-	external: "external",
-	firewall: "firewall",
-	lambda: "lambda",
-	redirect: "redirect",
-	static: "static",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum)[keyof typeof getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum];
-
-export const getAllLogDrainsStatus200DrainsDeliveryCompressionEnum3 = {
-	gzip: "gzip",
-	none: "none",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum3Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum3)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum3];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum4 = {
-	json: "json",
-	ndjson: "ndjson",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum4Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum4)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum4];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum5 = {
-	json: "json",
-	proto: "proto",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum5Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum5)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum5];
-
-export const getAllLogDrainsStatus200DrainsDeliveryCompressionEnum4 = {
-	gzip: "gzip",
-	none: "none",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum4Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum4)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryCompressionEnum4];
-
-export const getAllLogDrainsStatus200DrainsDeliveryEncodingEnum6 = {
-	json: "json",
-	ndjson: "ndjson",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum6Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum6)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryEncodingEnum6];
-
-export const getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum2 = {
-	"authenticated-read": "authenticated-read",
-	"aws-exec-read": "aws-exec-read",
-	"bucket-owner-full-control": "bucket-owner-full-control",
-	"bucket-owner-read": "bucket-owner-read",
-	private: "private",
-	"public-read": "public-read",
-	"public-read-write": "public-read-write",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryObjectAclEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryObjectAclEnum2];
-
-export const getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum2 = {
-	AES256: "AES256",
-	"aws:kms": "aws:kms",
-	"aws:kms:dsse": "aws:kms:dsse",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum2];
-
-export const getAllLogDrainsStatus200DrainsDisabledReasonEnum2 = {
-	"account-plan-downgrade": "account-plan-downgrade",
-	"auto-paused-delivery-errors": "auto-paused-delivery-errors",
-	"disabled-by-admin": "disabled-by-admin",
-	"disabled-by-owner": "disabled-by-owner",
-	"feature-not-available": "feature-not-available",
-	"limits-exceeded": "limits-exceeded",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDisabledReasonEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDisabledReasonEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDisabledReasonEnum2];
-
-export const getAllLogDrainsStatus200DrainsSamplingEnvEnum2 = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsSamplingEnvEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsSamplingEnvEnum2)[keyof typeof getAllLogDrainsStatus200DrainsSamplingEnvEnum2];
-
-export const getAllLogDrainsStatus200DrainsSourceDefaultForEnum2 = {
-	"eve-tracing": "eve-tracing",
-	"nextjs-tracing": "nextjs-tracing",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsSourceDefaultForEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsSourceDefaultForEnum2)[keyof typeof getAllLogDrainsStatus200DrainsSourceDefaultForEnum2];
-
-export const getAllLogDrainsStatus200DrainsStatusEnum2 = {
-	disabled: "disabled",
-	enabled: "enabled",
-	errored: "errored",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsStatusEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsStatusEnum2)[keyof typeof getAllLogDrainsStatus200DrainsStatusEnum2];
-
-export const getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum2 = {
-	failing: "failing",
-	healthy: "healthy",
-	unknown: "unknown",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsDeliveryStatsStateEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum2)[keyof typeof getAllLogDrainsStatus200DrainsDeliveryStatsStateEnum2];
-
-export const getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum2 = {
-	preview: "preview",
-	production: "production",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum2)[keyof typeof getAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum2];
-
-export const getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum2 = {
-	build: "build",
-	edge: "edge",
-	external: "external",
-	firewall: "firewall",
-	lambda: "lambda",
-	redirect: "redirect",
-	static: "static",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum2)[keyof typeof getAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum2];
-
-export const getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum = {
-	drain: "drain",
-	integration: "integration",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsProjectAccessManagedByEnumKey =
-	(typeof getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum)[keyof typeof getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum];
-
-export const getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum2 = {
-	drain: "drain",
-	integration: "integration",
-} as const;
-
-export type GetAllLogDrainsStatus200DrainsProjectAccessManagedByEnum2Key =
-	(typeof getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum2)[keyof typeof getAllLogDrainsStatus200DrainsProjectAccessManagedByEnum2];
-
-export type GetAllLogDrainsStatus200 =
-	| {
-			clientId?: string | undefined;
-			configurationId?: string | undefined;
-			createdFrom: string;
-			integrationConfigurationUri?: string | undefined;
-			integrationIcon?: string | undefined;
-			integrationWebsite?: string | undefined;
-			projectsMetadata?:
-				| (
-						| {
-								framework?:
-									| (GetAllLogDrainsStatus200ProjectsMetadataFrameworkEnumKey | null)
-									| undefined;
-								id: string;
-								latestDeployment?: string | undefined;
-								name: string;
-						  }[]
-						| null
-				  )
-				| undefined;
-	  }[]
-	| {
-			drains:
+export type GetAllLogDrainsStatus200 = {
+	clientId?: string | undefined;
+	configurationId?: string | undefined;
+	createdFrom?: string | undefined;
+	integrationConfigurationUri?: string | undefined;
+	integrationIcon?: string | undefined;
+	integrationWebsite?: string | undefined;
+	projectsMetadata?:
+		| (
 				| {
-						createdAt: number;
-						delivery:
-							| {
-									auth?:
-										| (
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														mode: "jwt_bearer";
-														type: "oidc";
-												  }
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														/**
-														 * @description RFC 9396 authorization details, as a JSON object or array string.
-														 */
-														authorizationDetails?: string | undefined;
-														clientId?: string | undefined;
-														mode: "token_exchange";
-														resource?: string | undefined;
-														scope?: string | undefined;
-														tokenUrl: string;
-														type: "oidc";
-												  }
-										  )
-										| undefined;
-									compression?:
-										| GetAllLogDrainsStatus200DrainsDeliveryCompressionEnumKey
-										| undefined;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnumKey;
-									endpoint: string;
-									headers: {
-										[key: string]: string;
-									};
-									secret?:
-										| (
-												| string
-												| {
-														kind: "INTEGRATION_SECRET";
-												  }
-										  )
-										| undefined;
-									/**
-									 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
-									 */
-									staticIp?: (false | true) | undefined;
-									type: "http";
-							  }
-							| {
-									auth?:
-										| (
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														mode: "jwt_bearer";
-														type: "oidc";
-												  }
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														/**
-														 * @description RFC 9396 authorization details, as a JSON object or array string.
-														 */
-														authorizationDetails?: string | undefined;
-														clientId?: string | undefined;
-														mode: "token_exchange";
-														resource?: string | undefined;
-														scope?: string | undefined;
-														tokenUrl: string;
-														type: "oidc";
-												  }
-										  )
-										| undefined;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum2Key;
-									endpoint: {
-										traces: string;
-									};
-									headers: {
-										[key: string]: string;
-									};
-									secret?:
-										| (
-												| string
-												| {
-														kind: "INTEGRATION_SECRET";
-												  }
-										  )
-										| undefined;
-									/**
-									 * @description See {@link DrainDeliveryHttp.staticIp}.
-									 */
-									staticIp?: (false | true) | undefined;
-									type: "otlphttp";
-							  }
-							| {
-									endpoint: string;
-									table: string;
-									type: "clickhouse";
-							  }
-							| {
-									compression: GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum2Key;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum3Key;
-									endpoint: string;
-									fileStructure: "hive";
-									kmsKeyId?: string | undefined;
-									objectAcl?: GetAllLogDrainsStatus200DrainsDeliveryObjectAclEnumKey | undefined;
-									region: string;
-									roleArn: string;
-									serverSideEncryption?:
-										| GetAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnumKey
-										| undefined;
-									type: "s3";
-							  }
-							| {
-									target: "vercel-otel-traces-db";
-									type: "internal";
-							  };
-						disabledAt?: number | undefined;
-						disabledBy?: string | undefined;
-						disabledReason?: GetAllLogDrainsStatus200DrainsDisabledReasonEnumKey | undefined;
-						firstErrorTimestamp?: number | undefined;
+						framework?:
+							| (GetAllLogDrainsStatus200ProjectsMetadataFrameworkEnumKey | null)
+							| undefined;
 						id: string;
+						latestDeployment?: string | undefined;
 						name: string;
-						ownerId: string;
-						projectIds?: string[] | undefined;
-						sampling?:
-							| {
-									env?: GetAllLogDrainsStatus200DrainsSamplingEnvEnumKey | undefined;
-									rate: number;
-									requestPath?: string | undefined;
-									type: "head_sampling";
-							  }[]
-							| undefined;
-						schemas: {
-							ai_gateway?: object | undefined;
-							analytics?: object | undefined;
-							audit_log?: object | undefined;
-							cdn_request?: object | undefined;
-							connect?: object | undefined;
-							log?: object | undefined;
-							speed_insights?: object | undefined;
-							trace?: object | undefined;
-						};
-						source:
-							| {
-									/**
-									 * @description Informational marker for a system-owned default drain.
-									 */
-									defaultFor?: GetAllLogDrainsStatus200DrainsSourceDefaultForEnumKey | undefined;
-									kind: "self-served";
-							  }
-							| {
-									externalResourceId?: string | undefined;
-									integrationConfigurationId: string;
-									integrationId: string;
-									kind: "integration";
-									resourceId?: string | undefined;
-							  };
-						status?: GetAllLogDrainsStatus200DrainsStatusEnumKey | undefined;
-						teamId?: (string | null) | undefined;
-						updatedAt: number;
-						/**
-						 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
-						 */
-						deliveryStats?:
-							| {
-									/**
-									 * @description Finished deliveries in the window: delivered plus finally failed.
-									 */
-									attempts: number;
-									/**
-									 * @description Deliveries that finally failed in the window.
-									 */
-									failures: number;
-									state: GetAllLogDrainsStatus200DrainsDeliveryStatsStateEnumKey;
-									/**
-									 * @description Deliveries that finally failed in the window, after any automatic retries.
-									 */
-									totalFailedDeliveries: number;
-									/**
-									 * @description Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
-									 */
-									totalRetriedDeliveries: number;
-									/**
-									 * @description Deliveries delivered in the window, on the first try or after automatic retries.
-									 */
-									totalSuccessfulDeliveries: number;
-									window: "24h";
-							  }
-							| undefined;
-						/**
-						 * @description Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
-						 */
-						enableAutoPause?: (false | true) | undefined;
-						filterV2?:
-							| {
-									filter:
-										| {
-												deployment?:
-													| {
-															environments?:
-																| GetAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnumKey[]
-																| undefined;
-													  }
-													| undefined;
-												log?:
-													| {
-															legacy_excludeCachedStaticAssetLogs?: (false | true) | undefined;
-															sources?:
-																| GetAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnumKey[]
-																| undefined;
-													  }
-													| undefined;
-												project?:
-													| {
-															ids?: string[] | undefined;
-													  }
-													| undefined;
-												type: "basic";
-										  }
-										| {
-												text: string;
-												type: "odata";
-										  }
-										| {
-												text: string;
-												type: "kql";
-										  };
-									version: "v2";
-							  }
-							| undefined;
 				  }[]
-				| {
-						createdAt: number;
-						delivery:
-							| {
-									auth?:
-										| (
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														mode: "jwt_bearer";
-														type: "oidc";
-												  }
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														/**
-														 * @description RFC 9396 authorization details, as a JSON object or array string.
-														 */
-														authorizationDetails?: string | undefined;
-														clientId?: string | undefined;
-														mode: "token_exchange";
-														resource?: string | undefined;
-														scope?: string | undefined;
-														tokenUrl: string;
-														type: "oidc";
-												  }
-										  )
-										| undefined;
-									compression?:
-										| GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum3Key
-										| undefined;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum4Key;
-									endpoint: string;
-									headers: {
-										[key: string]: string;
-									};
-									secret?:
-										| (
-												| string
-												| {
-														kind: "INTEGRATION_SECRET";
-												  }
-										  )
-										| undefined;
-									/**
-									 * @description Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
-									 */
-									staticIp?: (false | true) | undefined;
-									type: "http";
-							  }
-							| {
-									auth?:
-										| (
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														mode: "jwt_bearer";
-														type: "oidc";
-												  }
-												| {
-														/**
-														 * @description Defaults to `https://vercel.com/<ownerSlug>` at delivery time.
-														 */
-														audience?: string | undefined;
-														/**
-														 * @description RFC 9396 authorization details, as a JSON object or array string.
-														 */
-														authorizationDetails?: string | undefined;
-														clientId?: string | undefined;
-														mode: "token_exchange";
-														resource?: string | undefined;
-														scope?: string | undefined;
-														tokenUrl: string;
-														type: "oidc";
-												  }
-										  )
-										| undefined;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum5Key;
-									endpoint: {
-										traces: string;
-									};
-									headers: {
-										[key: string]: string;
-									};
-									secret?:
-										| (
-												| string
-												| {
-														kind: "INTEGRATION_SECRET";
-												  }
-										  )
-										| undefined;
-									/**
-									 * @description See {@link DrainDeliveryHttp.staticIp}.
-									 */
-									staticIp?: (false | true) | undefined;
-									type: "otlphttp";
-							  }
-							| {
-									endpoint: string;
-									table: string;
-									type: "clickhouse";
-							  }
-							| {
-									compression: GetAllLogDrainsStatus200DrainsDeliveryCompressionEnum4Key;
-									encoding: GetAllLogDrainsStatus200DrainsDeliveryEncodingEnum6Key;
-									endpoint: string;
-									fileStructure: "hive";
-									kmsKeyId?: string | undefined;
-									objectAcl?: GetAllLogDrainsStatus200DrainsDeliveryObjectAclEnum2Key | undefined;
-									region: string;
-									roleArn: string;
-									serverSideEncryption?:
-										| GetAllLogDrainsStatus200DrainsDeliveryServerSideEncryptionEnum2Key
-										| undefined;
-									type: "s3";
-							  }
-							| {
-									target: "vercel-otel-traces-db";
-									type: "internal";
-							  };
-						disabledAt?: number | undefined;
-						disabledBy?: string | undefined;
-						disabledReason?: GetAllLogDrainsStatus200DrainsDisabledReasonEnum2Key | undefined;
-						firstErrorTimestamp?: number | undefined;
-						id: string;
-						name: string;
-						ownerId: string;
-						projectIds?: string[] | undefined;
-						sampling?:
-							| {
-									env?: GetAllLogDrainsStatus200DrainsSamplingEnvEnum2Key | undefined;
-									rate: number;
-									requestPath?: string | undefined;
-									type: "head_sampling";
-							  }[]
-							| undefined;
-						schemas: {
-							ai_gateway?: object | undefined;
-							analytics?: object | undefined;
-							audit_log?: object | undefined;
-							cdn_request?: object | undefined;
-							connect?: object | undefined;
-							log?: object | undefined;
-							speed_insights?: object | undefined;
-							trace?: object | undefined;
-						};
-						source:
-							| {
-									/**
-									 * @description Informational marker for a system-owned default drain.
-									 */
-									defaultFor?: GetAllLogDrainsStatus200DrainsSourceDefaultForEnum2Key | undefined;
-									kind: "self-served";
-							  }
-							| {
-									externalResourceId?: string | undefined;
-									integrationConfigurationId: string;
-									integrationId: string;
-									kind: "integration";
-									resourceId?: string | undefined;
-							  };
-						status?: GetAllLogDrainsStatus200DrainsStatusEnum2Key | undefined;
-						teamId?: (string | null) | undefined;
-						updatedAt: number;
-						/**
-						 * @description Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
-						 */
-						deliveryStats?:
-							| {
-									/**
-									 * @description Finished deliveries in the window: delivered plus finally failed.
-									 */
-									attempts: number;
-									/**
-									 * @description Deliveries that finally failed in the window.
-									 */
-									failures: number;
-									state: GetAllLogDrainsStatus200DrainsDeliveryStatsStateEnum2Key;
-									/**
-									 * @description Deliveries that finally failed in the window, after any automatic retries.
-									 */
-									totalFailedDeliveries: number;
-									/**
-									 * @description Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
-									 */
-									totalRetriedDeliveries: number;
-									/**
-									 * @description Deliveries delivered in the window, on the first try or after automatic retries.
-									 */
-									totalSuccessfulDeliveries: number;
-									window: "24h";
-							  }
-							| undefined;
-						/**
-						 * @description Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
-						 */
-						enableAutoPause?: (false | true) | undefined;
-						filterV2?:
-							| {
-									filter:
-										| {
-												deployment?:
-													| {
-															environments?:
-																| GetAllLogDrainsStatus200DrainsFilterV2FilterDeploymentEnvironmentsEnum2Key[]
-																| undefined;
-													  }
-													| undefined;
-												log?:
-													| {
-															legacy_excludeCachedStaticAssetLogs?: (false | true) | undefined;
-															sources?:
-																| GetAllLogDrainsStatus200DrainsFilterV2FilterLogSourcesEnum2Key[]
-																| undefined;
-													  }
-													| undefined;
-												project?:
-													| {
-															ids?: string[] | undefined;
-													  }
-													| undefined;
-												type: "basic";
-										  }
-										| {
-												text: string;
-												type: "odata";
-										  }
-										| {
-												text: string;
-												type: "kql";
-										  };
-									version: "v2";
-							  }
-							| undefined;
-						integrationConfigurationUri?: string | undefined;
-						integrationIcon?: string | undefined;
-						integrationWebsite?: string | undefined;
-						projectAccess?:
-							| (
-									| {
-											access: "all";
-											managedBy: GetAllLogDrainsStatus200DrainsProjectAccessManagedByEnumKey;
-									  }
-									| {
-											access: "some";
-											projectIds: string[];
-											managedBy: GetAllLogDrainsStatus200DrainsProjectAccessManagedByEnum2Key;
-									  }
-							  )
-							| undefined;
-				  }[];
-	  };
+				| null
+		  )
+		| undefined;
+}[];
 
 export type GetAllLogDrainsStatus400 = unknown;
 
@@ -55881,6 +55144,11 @@ export type GetAllLogDrainsResponses = {
 export type GetAllLogDrainsResponse = GetAllLogDrainsStatus200;
 
 export type CreateConfigurableLogDrainQuery = {
+	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
 	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
@@ -55997,6 +55265,11 @@ export type CreateConfigurableLogDrainResponses = {
 export type CreateConfigurableLogDrainResponse = CreateConfigurableLogDrainStatus200;
 
 export type CreateDrainQuery = {
+	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
 	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
@@ -57103,6 +56376,11 @@ export type GetDrainsQuery = {
 	 */
 	includeDeliveryStats?: boolean | undefined;
 	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
+	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
 	 */
@@ -57987,6 +57265,11 @@ export type GetDrainQuery = {
 	 */
 	includeDeliveryStats?: boolean | undefined;
 	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
+	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
 	 */
@@ -58403,6 +57686,11 @@ export type UpdateDrainPath = {
 };
 
 export type UpdateDrainQuery = {
+	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
 	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
@@ -76966,6 +76254,10 @@ export type GetMicrofrontendsGroupsStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -79048,6 +78340,10 @@ export type GetMicrofrontendsInGroupStatus200 = {
 							 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 							 */
 							groupIds: string[];
+							/**
+							 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+							 */
+							inheritStandardProtectionAsAll?: (false | true) | undefined;
 							isDefaultApp?: false | undefined;
 							/**
 							 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -92153,6 +91449,10 @@ export type GetProjectsStatus200 =
 											 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 											 */
 											groupIds: string[];
+											/**
+											 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+											 */
+											inheritStandardProtectionAsAll?: (false | true) | undefined;
 											isDefaultApp?: false | undefined;
 											/**
 											 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -96405,6 +95705,10 @@ export type CreateProjectStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -101207,6 +100511,10 @@ export type GetProjectStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -105344,6 +104652,10 @@ export type UpdateProjectStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -110466,6 +109778,10 @@ export type UploadProjectAvatarStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -114630,6 +113946,10 @@ export type DeleteProjectAvatarStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -126536,6 +125856,10 @@ export type UpdateMicrofrontendsStatus200 = {
 						 * @description The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
 						 */
 						groupIds: string[];
+						/**
+						 * @description Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+						 */
+						inheritStandardProtectionAsAll?: (false | true) | undefined;
 						isDefaultApp?: false | undefined;
 						/**
 						 * @description Whether observability data should be routed to this microfrontend project or a root project.
@@ -128550,6 +127874,10 @@ export type UpdateMicrofrontendsBody =
 			 * @description Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications.
 			 */
 			doNotInheritDefaultAppManagedRules?: boolean | undefined;
+			/**
+			 * @description Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications.
+			 */
+			inheritStandardProtectionAsAll?: boolean | undefined;
 	  }
 	| undefined;
 
@@ -159464,6 +158792,8 @@ export type InviteUserToTeamStatus403 = unknown;
 
 export type InviteUserToTeamStatus404 = unknown;
 
+export type InviteUserToTeamStatus409 = unknown;
+
 export type InviteUserToTeamStatus410 = unknown;
 
 export type InviteUserToTeamStatus503 = unknown;
@@ -159538,6 +158868,7 @@ export type InviteUserToTeamResponses = {
 	"401": InviteUserToTeamStatus401;
 	"403": InviteUserToTeamStatus403;
 	"404": InviteUserToTeamStatus404;
+	"409": InviteUserToTeamStatus409;
 	"410": InviteUserToTeamStatus410;
 	"503": InviteUserToTeamStatus503;
 };
@@ -159624,6 +158955,8 @@ export type RequestAccessToTeamStatus403 = unknown;
 
 export type RequestAccessToTeamStatus404 = unknown;
 
+export type RequestAccessToTeamStatus409 = unknown;
+
 export type RequestAccessToTeamStatus410 = unknown;
 
 export type RequestAccessToTeamStatus429 = unknown;
@@ -159693,6 +159026,7 @@ export type RequestAccessToTeamResponses = {
 	"401": RequestAccessToTeamStatus401;
 	"403": RequestAccessToTeamStatus403;
 	"404": RequestAccessToTeamStatus404;
+	"409": RequestAccessToTeamStatus409;
 	"410": RequestAccessToTeamStatus410;
 	"429": RequestAccessToTeamStatus429;
 	"502": RequestAccessToTeamStatus502;
@@ -160850,6 +160184,8 @@ export type CreateTeamStatus403 = unknown;
 
 export type CreateTeamStatus404 = unknown;
 
+export type CreateTeamStatus409 = unknown;
+
 export type CreateTeamStatus410 = unknown;
 
 export type CreateTeamBody = {
@@ -160919,6 +160255,7 @@ export type CreateTeamResponses = {
 	"401": CreateTeamStatus401;
 	"403": CreateTeamStatus403;
 	"404": CreateTeamStatus404;
+	"409": CreateTeamStatus409;
 	"410": CreateTeamStatus410;
 };
 
@@ -169089,6 +168426,10 @@ export type ListAliasesStatus200 = {
 					defaultApp: {
 						projectId: string;
 					};
+					/**
+					 * @description Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+					 */
+					inheritStandardProtectionAsAll?: true | undefined;
 			  }
 			| undefined;
 		/**
@@ -169370,6 +168711,10 @@ export type GetAliasStatus200 = {
 				defaultApp: {
 					projectId: string;
 				};
+				/**
+				 * @description Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group.
+				 */
+				inheritStandardProtectionAsAll?: true | undefined;
 		  }
 		| undefined;
 	/**
