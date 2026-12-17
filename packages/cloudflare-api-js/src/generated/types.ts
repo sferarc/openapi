@@ -2514,6 +2514,8 @@ export const abuseReportsMitigatedEntityType = {
   domain: 'domain',
   workers_script: 'workers_script',
   custom_expression: 'custom_expression',
+  r2_bucket: 'r2_bucket',
+  r2_object: 'r2_object',
 } as const;
 
 export type AbuseReportsMitigatedEntityTypeKey = (typeof abuseReportsMitigatedEntityType)[keyof typeof abuseReportsMitigatedEntityType]
@@ -55186,6 +55188,13 @@ export const infraSortingDirection = {
 
 export type InfraSortingDirectionKey = (typeof infraSortingDirection)[keyof typeof infraSortingDirection]
 
+export const infraTargetTargetTypeEnum = {
+  ip: 'ip',
+  hostname: 'hostname',
+} as const;
+
+export type InfraTargetTargetTypeEnumKey = (typeof infraTargetTargetTypeEnum)[keyof typeof infraTargetTargetTypeEnum]
+
 export type InfraTarget = {
   /**
    * @description Date and time at which the target was created
@@ -55195,7 +55204,9 @@ export type InfraTarget = {
    */
   created_at: string;
   /**
-   * @description A non-unique field that refers to a target
+   * @description For an IP target, a non-unique label for the target. For a hostname
+   * target, the canonical fully qualified domain name that identifies the
+   * target.
    * @example infra-access-target
    */
   hostname: string;
@@ -55210,7 +55221,7 @@ export type InfraTarget = {
   /**
    * @description The IPv4/IPv6 address that identifies where to reach a target
    */
-  ip: InfraIPInfo;
+  ip?: InfraIPInfo | undefined;
   /**
    * @description Date and time at which the target was modified
    *
@@ -55224,6 +55235,11 @@ export type InfraTarget = {
   tags?: ({
     [key: string]: string;
   } | null) | undefined;
+  /**
+   * @description The type of target: `ip` or `hostname`. Only IP targets have `ip`.
+   * @example ip
+   */
+  target_type: InfraTargetTargetTypeEnumKey;
 }
 
 export type InfraTargetArray = InfraTarget[]
@@ -56201,17 +56217,12 @@ export type LexCreateDatasetRequest = {
   dataset: string;
   /**
    * @description Controls which fields the API ingests. Defaults to all available
-   * fields when absent. Deprecated from 2027-01-01T00:00:00Z onwards:
-   * selecting a partial subset of fields on dataset creation is
-   * rejected with HTTP 400 (omitting `fields` or enabling all
-   * available fields remains allowed).
+   * fields when absent.
    *
    */
   fields?: LexLogField[] | undefined;
   /**
    * @description Optional Logpush filter predicate to restrict which events are ingested.
-   * Deprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter
-   * on dataset creation is rejected with HTTP 400.
    * See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
    * for syntax and examples.
    *
@@ -56379,11 +56390,7 @@ export type LexUpdateDatasetRequest = {
   enabled: boolean;
   /**
    * @description Controls which fields the API ingests after the update. Defaults
-   * to all available fields when absent. Deprecated from
-   * 2027-01-01T00:00:00Z onwards: changing the field selection to a
-   * different partial subset is rejected with HTTP 400 (omitting
-   * `fields`, enabling all available fields, or resending the
-   * dataset's existing field selection remains allowed).
+   * to all available fields when absent.
    *
    */
   fields?: LexLogField[] | undefined;
@@ -56391,11 +56398,7 @@ export type LexUpdateDatasetRequest = {
    * @description Optional Logpush filter predicate to restrict which events are
    * ingested. If omitted, the existing filter is left unchanged. Set
    * to an empty string (`""`) to clear the filter. Otherwise,
-   * replaces the dataset's filter entirely. Deprecated from
-   * 2027-01-01T00:00:00Z onwards: adding a filter or changing it to a
-   * different filter is rejected with HTTP 400 (omitting the filter,
-   * clearing it with `""`, or resending the existing filter remains
-   * allowed).
+   * replaces the dataset's filter entirely.
    * See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/)
    * for syntax and examples.
    *
@@ -71136,6 +71139,545 @@ export type OnePatchedUpdateIntegrationV2Request = {
   use_cases?: OnePatchedUpdateIntegrationV2RequestUseCasesEnumKey[] | undefined;
 }
 
+/**
+ * @minLength 32
+ * @maxLength 32
+ * @pattern ^[0-9a-f]{32}$
+ */
+export type OrganizationPoliciesIdentifier = string
+
+export const organizationPoliciesAccountStatusEnum = {
+  configured: 'configured',
+  applying: 'applying',
+  excluded: 'excluded',
+  removing: 'removing',
+  unknown: 'unknown',
+} as const;
+
+export type OrganizationPoliciesAccountStatusEnumKey = (typeof organizationPoliciesAccountStatusEnum)[keyof typeof organizationPoliciesAccountStatusEnum]
+
+export type OrganizationPoliciesAccount = {
+  /**
+   * @description Revision paired with the last confirmed apply, when known.
+   *
+   * Format: `int64`
+   */
+  applied_revision?: number | undefined;
+  /**
+   * @description Account tag within or historically affected by this policy.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  id: OrganizationPoliciesIdentifier;
+  /**
+   * @description Whether the Account is in the selected Org's current scope.
+   */
+  in_scope: boolean;
+  /**
+   * @description Time of the last confirmed policy apply, when available.
+   *
+   * Format: `date-time`
+   */
+  last_confirmed_at?: string | undefined;
+  /**
+   * @description Last known Account name from completed scope snapshots.
+   */
+  name: string;
+  /**
+   * @description Completion time of the snapshot containing this name.
+   *
+   * Format: `date-time`
+   */
+  name_scope_sync?: string | undefined;
+  /**
+   * @description Recorded application state; failed status is unavailable.
+   */
+  status: OrganizationPoliciesAccountStatusEnumKey;
+}
+
+export type OrganizationPoliciesError = {
+  /**
+   * @description Existing read/auth codes include 444, 777 and 2004-2012. Proposed enable Gate and conflict codes are 2013 and 2014; 2015 rejects a root-only policy enable on a Sub-Org.
+   *
+   */
+  code: number;
+  /**
+   * @description Absolute documentation link when supplied by the error path; shared authentication and collection errors can omit it.
+   *
+   *
+   * Format: `uri`
+   */
+  documentation_url?: string | undefined;
+  /**
+   * @description Safe human-readable explanation of the error.
+   */
+  message: string;
+}
+
+export type OrganizationPoliciesCursorResultInfo = {
+  /**
+   * @description Number of Accounts returned in this page.
+   */
+  count: number;
+  /**
+   * @description Opaque continuation cursor; empty when no more pages remain.
+   */
+  cursor: string;
+  /**
+   * @description Maximum requested page size.
+   */
+  per_page: number;
+}
+
+export type OrganizationPoliciesAccountsPageResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Account states scoped to the selected owning Org.
+   */
+  result: {
+    /**
+     * @description Accounts returned after filtering and pagination.
+     */
+    accounts: OrganizationPoliciesAccount[];
+  };
+  /**
+   * @description Count, page size and continuation cursor for this page.
+   */
+  result_info: OrganizationPoliciesCursorResultInfo;
+  /**
+   * @description True when Account monitoring succeeded.
+   */
+  success: true;
+}
+
+export type OrganizationPoliciesDisablePolicyRequest = {
+  /**
+   * @description Must be false to request lock-only policy disablement.
+   */
+  enabled: false;
+}
+
+export const organizationPoliciesManagerSourceEnum = {
+  none: 'none',
+  self: 'self',
+  inherited: 'inherited',
+} as const;
+
+export type OrganizationPoliciesManagerSourceEnumKey = (typeof organizationPoliciesManagerSourceEnum)[keyof typeof organizationPoliciesManagerSourceEnum]
+
+export type OrganizationPoliciesManager = {
+  /**
+   * @description Managing organization, when the viewer may see its identity.
+   */
+  organization?: {
+    /**
+     * @description Managing organization tag.
+     * @minLength 32
+     * @maxLength 32
+     * @pattern ^[0-9a-f]{32}$
+     */
+    id: OrganizationPoliciesIdentifier;
+    /**
+     * @description Managing organization name, when available.
+     */
+    name?: string | undefined;
+  } | undefined;
+  /**
+   * @description Whether the policy is managed locally, inherited, or absent.
+   */
+  source: OrganizationPoliciesManagerSourceEnumKey;
+}
+
+export const organizationPoliciesPolicyState = {
+  enabled: 'enabled',
+  disabling: 'disabling',
+  disabled: 'disabled',
+} as const;
+
+export type OrganizationPoliciesPolicyStateKey = (typeof organizationPoliciesPolicyState)[keyof typeof organizationPoliciesPolicyState]
+
+export type OrganizationPoliciesEffectivePolicy = {
+  /**
+   * @description Whether effective desired policy intent is On.
+   */
+  enabled: boolean;
+  /**
+   * @description Effective policy manager, with permission-gated identity.
+   */
+  manager: OrganizationPoliciesManager;
+  /**
+   * @description Whether this caller can edit the policy at the selected Org.
+   */
+  read_only: boolean;
+  /**
+   * @description Effective policy lifecycle state for this Org.
+   */
+  state: OrganizationPoliciesPolicyStateKey;
+}
+
+export type OrganizationPoliciesEnableDefaultDenyRequest = {
+  /**
+   * @description Must be true to request default-deny On intent.
+   */
+  enabled: true;
+  /**
+   * @description Whole-Account exclusions committed atomically on first enable.
+   */
+  initial_excluded_account_ids?: OrganizationPoliciesIdentifier[] | undefined;
+  /**
+   * @description Required acknowledgement of the default-deny traffic risk.
+   */
+  risk_acknowledged: true;
+}
+
+export type OrganizationPoliciesEnableEnforceTwoFactorRequest = {
+  /**
+   * @description Must be true to request enforce-twofactor On intent at a root organization.
+   */
+  enabled: true;
+  /**
+   * @description Whole-Account exclusions committed atomically on first enable.
+   */
+  initial_excluded_account_ids?: OrganizationPoliciesIdentifier[] | undefined;
+}
+
+export type OrganizationPoliciesExclusion = {
+  /**
+   * @description Excluded Account tag.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  account_id: OrganizationPoliciesIdentifier;
+  /**
+   * @description Whether the excluded Account is still in the selected subtree.
+   */
+  in_scope: boolean;
+}
+
+export const organizationPoliciesPolicyKey = {
+  'default-deny': 'default-deny',
+  'enforce-twofactor': 'enforce-twofactor',
+} as const;
+
+export type OrganizationPoliciesPolicyKeyKey = (typeof organizationPoliciesPolicyKey)[keyof typeof organizationPoliciesPolicyKey]
+
+export type OrganizationPoliciesExclusionWriteResult = {
+  /**
+   * @description Key of the policy whose exclusion intent was accepted.
+   */
+  id: OrganizationPoliciesPolicyKeyKey;
+  /**
+   * @description Local edit revision after this exclusion write.
+   *
+   * Format: `int64`
+   */
+  revision: number;
+  /**
+   * @description Pending asynchronous apply or lock release.
+   */
+  status: 'pending';
+}
+
+export type OrganizationPoliciesExclusionWriteResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Accepted exclusion revision and pending status.
+   */
+  result: OrganizationPoliciesExclusionWriteResult;
+  /**
+   * @description True when the exclusion intent write was accepted.
+   */
+  success: true;
+}
+
+export type OrganizationPoliciesExclusionsPageResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Stored exclusions owned by the selected Org.
+   */
+  result: {
+    /**
+     * @description Whole-Account exclusions on this page.
+     */
+    accounts: OrganizationPoliciesExclusion[];
+  };
+  /**
+   * @description Count, page size and continuation cursor for this page.
+   */
+  result_info: OrganizationPoliciesCursorResultInfo;
+  /**
+   * @description True when exclusion listing succeeded.
+   */
+  success: true;
+}
+
+export type OrganizationPoliciesFailureResponse = {
+  /**
+   * @description At least one error on a failed request.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Null on failure.
+   */
+  result: object | null;
+  /**
+   * @description False when the request failed.
+   */
+  success: false;
+}
+
+export type OrganizationPoliciesLocalPolicy = {
+  /**
+   * @description Whether local desired policy intent is On.
+   */
+  enabled: boolean;
+  /**
+   * @description Local policy record identifier, not the stable policy key.
+   */
+  id: string;
+  /**
+   * @description Current locally retained policy lifecycle state.
+   */
+  state: OrganizationPoliciesPolicyStateKey;
+} | null
+
+export const organizationPoliciesNullablePolicyState = {
+  enabled: 'enabled',
+  disabling: 'disabling',
+  disabled: 'disabled',
+} as const;
+
+export type OrganizationPoliciesNullablePolicyStateKey = (typeof organizationPoliciesNullablePolicyState)[keyof typeof organizationPoliciesNullablePolicyState]
+
+export type OrganizationPoliciesPolicySummary = {
+  /**
+   * @description Whether the selected Org is eligible for local edits by this caller.
+   */
+  editable: boolean;
+  /**
+   * @description Effective owner without exposing private Account coverage.
+   */
+  effective_manager: OrganizationPoliciesManager;
+  /**
+   * @description Supported policy key.
+   */
+  id: OrganizationPoliciesPolicyKeyKey;
+  /**
+   * @description Active ancestor state, or null when not inherited.
+   */
+  inherited_state: OrganizationPoliciesNullablePolicyStateKey | null;
+  /**
+   * @description Local retained state, or null if no local policy exists.
+   */
+  local_state: OrganizationPoliciesNullablePolicyStateKey | null;
+}
+
+export type OrganizationPoliciesPolicyCollection = {
+  /**
+   * @description Policy types with complete handlers mounted on this API.
+   */
+  policies: OrganizationPoliciesPolicySummary[];
+}
+
+export type OrganizationPoliciesPolicyCollectionResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Supported policy types and safe local/inherited summaries.
+   */
+  result: OrganizationPoliciesPolicyCollection;
+  /**
+   * @description True when the collection read succeeded.
+   */
+  success: true;
+}
+
+export type OrganizationPoliciesPolicyCoverage = {
+  /**
+   * @description Accounts with current unconfirmed apply operations.
+   *
+   * Format: `int64`
+   */
+  applying_accounts: number;
+  /**
+   * @description Accounts with a confirmed matching policy setting and lock.
+   *
+   * Format: `int64`
+   */
+  configured_accounts: number;
+  /**
+   * @description Known Accounts excluded from this policy.
+   *
+   * Format: `int64`
+   */
+  excluded_accounts: number;
+  /**
+   * @description Known Accounts not excluded from this policy.
+   *
+   * Format: `int64`
+   */
+  included_accounts: number;
+  /**
+   * @description Historical policy locks not yet confirmed released.
+   *
+   * Format: `int64`
+   */
+  pending_releases: number;
+  /**
+   * @description Known Accounts in the last completed selected-Org scope.
+   *
+   * Format: `int64`
+   */
+  total_accounts: number;
+  /**
+   * @description Accounts whose current policy outcome cannot be confirmed.
+   *
+   * Format: `int64`
+   */
+  unknown_accounts: number;
+}
+
+export const organizationPoliciesPolicyProgress = {
+  pending: 'pending',
+  unknown: 'unknown',
+  applying: 'applying',
+  removing: 'removing',
+  up_to_date: 'up_to_date',
+  off: 'off',
+} as const;
+
+export type OrganizationPoliciesPolicyProgressKey = (typeof organizationPoliciesPolicyProgress)[keyof typeof organizationPoliciesPolicyProgress]
+
+export const organizationPoliciesPolicyDetailBlockedReasonEnum = {
+  unavailable: 'unavailable',
+  overlapping_policy: 'overlapping_policy',
+  organization_path_changed: 'organization_path_changed',
+  cleanup_pending: 'cleanup_pending',
+  permission_denied: 'permission_denied',
+  root_organization_required: 'root_organization_required',
+} as const;
+
+export type OrganizationPoliciesPolicyDetailBlockedReasonEnumKey = (typeof organizationPoliciesPolicyDetailBlockedReasonEnum)[keyof typeof organizationPoliciesPolicyDetailBlockedReasonEnum]
+
+export type OrganizationPoliciesPolicyDetail = {
+  /**
+   * @description Advisory reason local enablement is currently unavailable. organization_path_changed with a local_policy marks a moved owner's read-only cleanup view; the revision belongs to that local policy and its manager source self names that retained row, not an active manager.
+   *
+   */
+  blocked_reason?: OrganizationPoliciesPolicyDetailBlockedReasonEnumKey | undefined;
+  /**
+   * @description Time this business progress snapshot was calculated.
+   *
+   * Format: `date-time`
+   */
+  calculated_at: string;
+  /**
+   * @description Advisory only; the write repeats overlap, scope and Gate checks.
+   */
+  can_enable: boolean;
+  /**
+   * @description Selected-Org Account counts when a completed scope exists.
+   */
+  coverage?: OrganizationPoliciesPolicyCoverage | undefined;
+  /**
+   * @description Effective desired policy state at the selected Org.
+   */
+  effective_policy: OrganizationPoliciesEffectivePolicy;
+  /**
+   * @description Stable policy key, not a persisted record identifier.
+   */
+  id: OrganizationPoliciesPolicyKeyKey;
+  /**
+   * @description Completion time of the last usable Account scope scan.
+   *
+   * Format: `date-time`
+   */
+  last_completed_scope_sync?: string | undefined;
+  /**
+   * @description Local retained policy record, or null if absent.
+   */
+  local_policy: OrganizationPoliciesLocalPolicy | null;
+  /**
+   * @description Current DB-backed progress for the selected owning Org.
+   */
+  progress_status?: OrganizationPoliciesPolicyProgressKey | undefined;
+  /**
+   * @description Local edit revision; zero when no local policy exists.
+   *
+   * Format: `int64`
+   */
+  revision: number;
+}
+
+export type OrganizationPoliciesPolicyDetailResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Policy detail or an inherited read-only summary.
+   */
+  result: OrganizationPoliciesPolicyDetail;
+  /**
+   * @description True when the detail read succeeded.
+   */
+  success: true;
+}
+
+export type OrganizationPoliciesPolicyUpdateResult = {
+  /**
+   * @description Requested local desired On or Off intent.
+   */
+  enabled: boolean;
+  /**
+   * @description Stable key of the accepted policy intent.
+   */
+  id: OrganizationPoliciesPolicyKeyKey;
+  /**
+   * @description Intent acknowledgement, not a current progress snapshot. An accepted On reassertion can report pending even if GET detail shows up_to_date.
+   *
+   */
+  progress_status: OrganizationPoliciesPolicyProgressKey;
+  /**
+   * @description Edit revision after accepting the write.
+   *
+   * Format: `int64`
+   */
+  revision: number;
+  /**
+   * @description Locally retained policy lifecycle state after the write.
+   */
+  state: OrganizationPoliciesPolicyStateKey;
+}
+
+export type OrganizationPoliciesPolicyUpdateResponse = {
+  /**
+   * @description Empty on success.
+   */
+  errors: OrganizationPoliciesError[];
+  /**
+   * @description Accepted desired state, revision and intent acknowledgement.
+   */
+  result: OrganizationPoliciesPolicyUpdateResult;
+  /**
+   * @description True when the intent write was accepted.
+   */
+  success: true;
+}
+
 export const organizationsAccountEnterpriseProvisioningStatusEnum = {
   pending: 'pending',
   completed: 'completed',
@@ -83721,27 +84263,8 @@ export type RegistrarSandboxRegistration = {
   status: RegistrarSandboxRegistrationStatusEnumKey;
 }
 
-export type RegistrarSandboxRegistrationResponseCollection = RegistrarSandboxApiResponseCommon & {
-  result: RegistrarSandboxRegistration[];
-  /**
-   * @description Provides cursor-based pagination metadata. List endpoints use this
-   * metadata for cursor pagination. Pass the `cursor` value as a query
-   * parameter in the next request to fetch the next page. An empty string
-   * indicates the end of pagination.
-   *
-   */
-  result_info: RegistrarSandboxCursorResultInfo;
-}
-
-export type RegistrarSandboxRegistrationResponseSingle = RegistrarSandboxApiResponseCommon & {
-  /**
-   * @description A domain registration resource representing the current state of a registered domain.
-   */
-  result?: RegistrarSandboxRegistration | undefined;
-}
-
 /**
- * @description Physical mailing address for the registrant contact.
+ * @description Physical mailing address for the contact.
  */
 export type RegistrarSandboxRegistrationContactAddress = {
   /**
@@ -83780,7 +84303,7 @@ export type RegistrarSandboxRegistrationContactAddress = {
  */
 export type RegistrarSandboxRegistrationContactPostalInfo = {
   /**
-   * @description Physical mailing address for the registrant contact.
+   * @description Physical mailing address for the contact.
    */
   address: RegistrarSandboxRegistrationContactAddress;
   /**
@@ -83802,9 +84325,8 @@ export type RegistrarSandboxRegistrationContactPostalInfo = {
  */
 export type RegistrarSandboxRegistrationContact = {
   /**
-   * @description Email address for the registrant. Used for domain-related
-   * communications from the registry, including ownership verification
-   * and renewal notices.
+   * @description Email address for the contact. Used for domain-related communications,
+   * such as ownership verification and renewal notices for the registrant.
    *
    *
    * Format: `email`
@@ -83832,6 +84354,265 @@ export type RegistrarSandboxRegistrationContact = {
    *
    */
   postal_info: RegistrarSandboxRegistrationContactPostalInfo;
+}
+
+export type RegistrarSandboxRegistrationContactsResult = {
+  /**
+   * @description Contacts keyed by role. Roles without a stored contact are omitted.
+   */
+  contacts: {
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    administrator?: RegistrarSandboxRegistrationContact | undefined;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    billing?: RegistrarSandboxRegistrationContact | undefined;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    registrant: RegistrarSandboxRegistrationContact;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    technical?: RegistrarSandboxRegistrationContact | undefined;
+  };
+}
+
+export type RegistrarSandboxRegistrationContactsResponseSingle = RegistrarSandboxApiResponseCommon & {
+  result?: RegistrarSandboxRegistrationContactsResult | undefined;
+}
+
+/**
+ * @description Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
+ */
+export type RegistrarSandboxWorkflowError = {
+  /**
+   * @description Machine-readable error code identifying the failure reason.
+   * @example registry_rejected
+   */
+  code: string;
+  /**
+   * @description Human-readable explanation of the failure. May include registry-specific details.
+   * @example Registry rejected the request.
+   */
+  message: string;
+} | null
+
+export type RegistrarSandboxWorkflowLinks = {
+  /**
+   * @description URL to the resource affected by the workflow.
+   * @example /accounts/{account_id}/registrar/registrations/example.com
+   */
+  resource?: string | undefined;
+  /**
+   * @description URL to this status resource.
+   * @example /accounts/{account_id}/registrar/registrations/example.com/registration-status
+   */
+  self: string;
+}
+
+export const registrarSandboxWorkflowStatusStateEnum = {
+  pending: 'pending',
+  in_progress: 'in_progress',
+  action_required: 'action_required',
+  blocked: 'blocked',
+  succeeded: 'succeeded',
+  failed: 'failed',
+} as const;
+
+export type RegistrarSandboxWorkflowStatusStateEnumKey = (typeof registrarSandboxWorkflowStatusStateEnum)[keyof typeof registrarSandboxWorkflowStatusStateEnum]
+
+/**
+ * @description Status of an async registration workflow.
+ */
+export type RegistrarSandboxWorkflowStatus = {
+  /**
+   * @description Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`.
+   * @example false
+   */
+  completed: boolean;
+  /**
+   * @description Provides workflow-specific data.
+   *
+   * For domain-centric workflows, `context.domain_name` identifies the
+   * workflow subject.
+   *
+   */
+  context?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * Format: `date-time`
+   */
+  created_at: string;
+  /**
+   * @description Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
+   */
+  error?: (RegistrarSandboxWorkflowError | null) | undefined;
+  links: RegistrarSandboxWorkflowLinks;
+  /**
+   * @description Describes the workflow lifecycle state.
+   * - `pending`: The workflow awaits processing.
+   * - `in_progress`: Processing started. Continue polling `links.self`.
+   *   An internal deadline limits the duration of this state.
+   * - `action_required`: The workflow pauses for user action. See
+   *   `context` for details. Stop automated polling until the user
+   *   completes the required action.
+   * - `blocked`: A third party, such as the domain extension's registry or
+   *   a losing registrar, prevents progress. Continue polling because the
+   *   block may resolve when the third party responds.
+   * - `succeeded`: Terminal state. The operation completed successfully.
+   *   `completed` equals `true`. For registrations,
+   *   `context.registration` contains the resulting registration resource.
+   * - `failed`: Terminal state. The operation failed. `completed` equals
+   *   `true`. See `error.code` and `error.message` for the reason. Require
+   *   user review before retrying.
+   *
+   * @example in_progress
+   */
+  state: RegistrarSandboxWorkflowStatusStateEnumKey;
+  /**
+   * Format: `date-time`
+   */
+  updated_at: string;
+}
+
+export const registrarSandboxRegistrationContactsUpdateContextCorStatusEnum = {
+  pending: 'pending',
+  verified: 'verified',
+  failed: 'failed',
+  cancelled: 'cancelled',
+} as const;
+
+export type RegistrarSandboxRegistrationContactsUpdateContextCorStatusEnumKey = (typeof registrarSandboxRegistrationContactsUpdateContextCorStatusEnum)[keyof typeof registrarSandboxRegistrationContactsUpdateContextCorStatusEnum]
+
+export type RegistrarSandboxRegistrationContactsUpdateContext = {
+  /**
+   * @description Email addresses that received a confirmation request. Present while approval is pending.
+   */
+  confirmation_sent_to?: string[] | undefined;
+  /**
+   * @description Deadline for all required approvals. Present while approval is pending.
+   *
+   * Format: `date-time`
+   */
+  cor_expires_at?: string | undefined;
+  /**
+   * @description Whether this update requires Change of Registrant approval.
+   */
+  cor_required: boolean;
+  /**
+   * @description Approval status, when available. `pending` means at least one
+   * recipient must still approve. `verified` means all required
+   * recipients approved; check `result.state` for the update outcome.
+   *
+   */
+  cor_status?: RegistrarSandboxRegistrationContactsUpdateContextCorStatusEnumKey | undefined;
+  /**
+   * @description Provides a fully qualified domain name (FQDN), including the extension
+   * (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies
+   * a registration. Cloudflare permits only one registration per domain, making
+   * the domain name a natural idempotency key for registration requests.
+   *
+   * @example example.com
+   */
+  domain_name: RegistrarSandboxDomainName;
+}
+
+export type RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle = RegistrarSandboxApiResponseCommon & {
+  result?: RegistrarSandboxWorkflowStatus & {
+    context: RegistrarSandboxRegistrationContactsUpdateContext;
+  } | undefined;
+}
+
+export type RegistrarSandboxRegistrationResponseCollection = RegistrarSandboxApiResponseCommon & {
+  result: RegistrarSandboxRegistration[];
+  /**
+   * @description Provides cursor-based pagination metadata. List endpoints use this
+   * metadata for cursor pagination. Pass the `cursor` value as a query
+   * parameter in the next request to fetch the next page. An empty string
+   * indicates the end of pagination.
+   *
+   */
+  result_info: RegistrarSandboxCursorResultInfo;
+}
+
+export type RegistrarSandboxRegistrationResponseSingle = RegistrarSandboxApiResponseCommon & {
+  /**
+   * @description A domain registration resource representing the current state of a registered domain.
+   */
+  result?: RegistrarSandboxRegistration | undefined;
+}
+
+export type RegistrarSandboxRegistrationContactPatch = {
+  /**
+   * @description Email address for the contact.
+   * @pattern \S
+   */
+  email?: string | undefined;
+  /**
+   * @description Fax number in international format (`+{country_code}.{number}`). Send `null` to clear it.
+   * @pattern \S
+   */
+  fax?: (string | null) | undefined;
+  /**
+   * @description Phone number in international format (`+{country_code}.{number}`).
+   * @pattern \S
+   */
+  phone?: string | undefined;
+  postal_info?: {
+    address?: {
+      /**
+       * @description City or locality name.
+       * @pattern \S
+       */
+      city?: string | undefined;
+      /**
+       * @description Two-letter country code per ISO 3166-1 alpha-2.
+       * @pattern \S
+       */
+      country_code?: string | undefined;
+      /**
+       * @description Postal or ZIP code.
+       * @pattern \S
+       */
+      postal_code?: string | undefined;
+      /**
+       * @description State, province, or region.
+       * @pattern \S
+       */
+      state?: string | undefined;
+      /**
+       * @description Complete street address, including any building or suite number.
+       * @pattern \S
+       */
+      street?: string | undefined;
+    } | undefined;
+    /**
+     * @description Full contact name as a single string.
+     * @pattern \S
+     */
+    name?: string | undefined;
+    /**
+     * @description Organization or company name. Send `null` to clear it where the registry allows.
+     * @pattern \S
+     */
+    organization?: (string | null) | undefined;
+  } | undefined;
 }
 
 /**
@@ -83881,6 +84662,20 @@ export type RegistrarSandboxRegistrationContacts = {
    *
    */
   technical?: RegistrarSandboxRegistrationContact | undefined;
+}
+
+export type RegistrarSandboxRegistrationContactsByRolePatch = {
+  administrator?: RegistrarSandboxRegistrationContactPatch | undefined;
+  billing?: RegistrarSandboxRegistrationContactPatch | undefined;
+  registrant?: RegistrarSandboxRegistrationContactPatch | undefined;
+  technical?: RegistrarSandboxRegistrationContactPatch | undefined;
+}
+
+export type RegistrarSandboxRegistrationContactsUpdateRequest = {
+  /**
+   * @description One partial contact for all existing roles, or a map of partial contacts keyed by role.
+   */
+  contacts: RegistrarSandboxRegistrationContactPatch | RegistrarSandboxRegistrationContactsByRolePatch;
 }
 
 export const registrarSandboxRegistrationCreateRequestPrivacyModeEnum = {
@@ -84002,101 +84797,6 @@ export type RegistrarSandboxRegistrationUpdateRequest = {
    * @example true
    */
   auto_renew?: boolean | undefined;
-}
-
-/**
- * @description Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
- */
-export type RegistrarSandboxWorkflowError = {
-  /**
-   * @description Machine-readable error code identifying the failure reason.
-   * @example registry_rejected
-   */
-  code: string;
-  /**
-   * @description Human-readable explanation of the failure. May include registry-specific details.
-   * @example Registry rejected the request.
-   */
-  message: string;
-}
-
-export type RegistrarSandboxWorkflowLinks = {
-  /**
-   * @description URL to the domain resource.
-   * @example /accounts/{account_id}/registrar/registrations/example.com
-   */
-  resource?: string | undefined;
-  /**
-   * @description URL to this status resource.
-   * @example /accounts/{account_id}/registrar/registrations/example.com/registration-status
-   */
-  self: string;
-}
-
-export const registrarSandboxWorkflowStatusStateEnum = {
-  pending: 'pending',
-  in_progress: 'in_progress',
-  action_required: 'action_required',
-  blocked: 'blocked',
-  succeeded: 'succeeded',
-  failed: 'failed',
-} as const;
-
-export type RegistrarSandboxWorkflowStatusStateEnumKey = (typeof registrarSandboxWorkflowStatusStateEnum)[keyof typeof registrarSandboxWorkflowStatusStateEnum]
-
-/**
- * @description Status of an async registration workflow.
- */
-export type RegistrarSandboxWorkflowStatus = {
-  /**
-   * @description Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`.
-   * @example false
-   */
-  completed: boolean;
-  /**
-   * @description Provides workflow-specific data.
-   *
-   * For domain-centric workflows, `context.domain_name` identifies the
-   * workflow subject.
-   *
-   */
-  context?: {
-    [key: string]: unknown;
-  } | undefined;
-  /**
-   * Format: `date-time`
-   */
-  created_at: string;
-  /**
-   * @description Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
-   */
-  error?: (RegistrarSandboxWorkflowError | null) | undefined;
-  links: RegistrarSandboxWorkflowLinks;
-  /**
-   * @description Describes the workflow lifecycle state.
-   * - `pending`: The workflow awaits processing.
-   * - `in_progress`: Processing started. Continue polling `links.self`.
-   *   An internal deadline limits the duration of this state.
-   * - `action_required`: The workflow pauses for user action. See
-   *   `context.action` for details. Stop automated polling until the user
-   *   completes the required action.
-   * - `blocked`: A third party, such as the domain extension's registry or
-   *   a losing registrar, prevents progress. Continue polling because the
-   *   block may resolve when the third party responds.
-   * - `succeeded`: Terminal state. The operation completed successfully.
-   *   `completed` equals `true`. For registrations,
-   *   `context.registration` contains the resulting registration resource.
-   * - `failed`: Terminal state. The operation failed. `completed` equals
-   *   `true`. See `error.code` and `error.message` for the reason. Require
-   *   user review before retrying.
-   *
-   * @example in_progress
-   */
-  state: RegistrarSandboxWorkflowStatusStateEnumKey;
-  /**
-   * Format: `date-time`
-   */
-  updated_at: string;
 }
 
 export type RegistrarSandboxWorkflowStatusResponseSingle = RegistrarSandboxApiResponseCommon & {
@@ -84738,27 +85438,8 @@ export type RegistrarRegistration = {
   status: RegistrarRegistrationStatusEnumKey;
 }
 
-export type RegistrarRegistrationResponseCollection = RegistrarApiResponseCommon & {
-  result: RegistrarRegistration[];
-  /**
-   * @description Provides cursor-based pagination metadata. List endpoints use this
-   * metadata for cursor pagination. Pass the `cursor` value as a query
-   * parameter in the next request to fetch the next page. An empty string
-   * indicates the end of pagination.
-   *
-   */
-  result_info: RegistrarCursorResultInfo;
-}
-
-export type RegistrarRegistrationResponseSingle = RegistrarApiResponseCommon & {
-  /**
-   * @description A domain registration resource representing the current state of a registered domain.
-   */
-  result?: RegistrarRegistration | undefined;
-}
-
 /**
- * @description Physical mailing address for the registrant contact.
+ * @description Physical mailing address for the contact.
  */
 export type RegistrarRegistrationContactAddress = {
   /**
@@ -84797,7 +85478,7 @@ export type RegistrarRegistrationContactAddress = {
  */
 export type RegistrarRegistrationContactPostalInfo = {
   /**
-   * @description Physical mailing address for the registrant contact.
+   * @description Physical mailing address for the contact.
    */
   address: RegistrarRegistrationContactAddress;
   /**
@@ -84819,9 +85500,8 @@ export type RegistrarRegistrationContactPostalInfo = {
  */
 export type RegistrarRegistrationContact = {
   /**
-   * @description Email address for the registrant. Used for domain-related
-   * communications from the registry, including ownership verification
-   * and renewal notices.
+   * @description Email address for the contact. Used for domain-related communications,
+   * such as ownership verification and renewal notices for the registrant.
    *
    *
    * Format: `email`
@@ -84849,6 +85529,265 @@ export type RegistrarRegistrationContact = {
    *
    */
   postal_info: RegistrarRegistrationContactPostalInfo;
+}
+
+export type RegistrarRegistrationContactsResult = {
+  /**
+   * @description Contacts keyed by role. Roles without a stored contact are omitted.
+   */
+  contacts: {
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    administrator?: RegistrarRegistrationContact | undefined;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    billing?: RegistrarRegistrationContact | undefined;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    registrant: RegistrarRegistrationContact;
+    /**
+     * @description Contact data for the domain registration. This information
+     * is submitted to the domain registry and, depending on extension and
+     * privacy settings, may appear in public WHOIS records.
+     *
+     */
+    technical?: RegistrarRegistrationContact | undefined;
+  };
+}
+
+export type RegistrarRegistrationContactsResponseSingle = RegistrarApiResponseCommon & {
+  result?: RegistrarRegistrationContactsResult | undefined;
+}
+
+/**
+ * @description Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
+ */
+export type RegistrarWorkflowError = {
+  /**
+   * @description Machine-readable error code identifying the failure reason.
+   * @example registry_rejected
+   */
+  code: string;
+  /**
+   * @description Human-readable explanation of the failure. May include registry-specific details.
+   * @example Registry rejected the request.
+   */
+  message: string;
+} | null
+
+export type RegistrarWorkflowLinks = {
+  /**
+   * @description URL to the resource affected by the workflow.
+   * @example /accounts/{account_id}/registrar/registrations/example.com
+   */
+  resource?: string | undefined;
+  /**
+   * @description URL to this status resource.
+   * @example /accounts/{account_id}/registrar/registrations/example.com/registration-status
+   */
+  self: string;
+}
+
+export const registrarWorkflowStatusStateEnum = {
+  pending: 'pending',
+  in_progress: 'in_progress',
+  action_required: 'action_required',
+  blocked: 'blocked',
+  succeeded: 'succeeded',
+  failed: 'failed',
+} as const;
+
+export type RegistrarWorkflowStatusStateEnumKey = (typeof registrarWorkflowStatusStateEnum)[keyof typeof registrarWorkflowStatusStateEnum]
+
+/**
+ * @description Status of an async registration workflow.
+ */
+export type RegistrarWorkflowStatus = {
+  /**
+   * @description Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`.
+   * @example false
+   */
+  completed: boolean;
+  /**
+   * @description Provides workflow-specific data.
+   *
+   * For domain-centric workflows, `context.domain_name` identifies the
+   * workflow subject.
+   *
+   */
+  context?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * Format: `date-time`
+   */
+  created_at: string;
+  /**
+   * @description Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
+   */
+  error?: (RegistrarWorkflowError | null) | undefined;
+  links: RegistrarWorkflowLinks;
+  /**
+   * @description Describes the workflow lifecycle state.
+   * - `pending`: The workflow awaits processing.
+   * - `in_progress`: Processing started. Continue polling `links.self`.
+   *   An internal deadline limits the duration of this state.
+   * - `action_required`: The workflow pauses for user action. See
+   *   `context` for details. Stop automated polling until the user
+   *   completes the required action.
+   * - `blocked`: A third party, such as the domain extension's registry or
+   *   a losing registrar, prevents progress. Continue polling because the
+   *   block may resolve when the third party responds.
+   * - `succeeded`: Terminal state. The operation completed successfully.
+   *   `completed` equals `true`. For registrations,
+   *   `context.registration` contains the resulting registration resource.
+   * - `failed`: Terminal state. The operation failed. `completed` equals
+   *   `true`. See `error.code` and `error.message` for the reason. Require
+   *   user review before retrying.
+   *
+   * @example in_progress
+   */
+  state: RegistrarWorkflowStatusStateEnumKey;
+  /**
+   * Format: `date-time`
+   */
+  updated_at: string;
+}
+
+export const registrarRegistrationContactsUpdateContextCorStatusEnum = {
+  pending: 'pending',
+  verified: 'verified',
+  failed: 'failed',
+  cancelled: 'cancelled',
+} as const;
+
+export type RegistrarRegistrationContactsUpdateContextCorStatusEnumKey = (typeof registrarRegistrationContactsUpdateContextCorStatusEnum)[keyof typeof registrarRegistrationContactsUpdateContextCorStatusEnum]
+
+export type RegistrarRegistrationContactsUpdateContext = {
+  /**
+   * @description Email addresses that received a confirmation request. Present while approval is pending.
+   */
+  confirmation_sent_to?: string[] | undefined;
+  /**
+   * @description Deadline for all required approvals. Present while approval is pending.
+   *
+   * Format: `date-time`
+   */
+  cor_expires_at?: string | undefined;
+  /**
+   * @description Whether this update requires Change of Registrant approval.
+   */
+  cor_required: boolean;
+  /**
+   * @description Approval status, when available. `pending` means at least one
+   * recipient must still approve. `verified` means all required
+   * recipients approved; check `result.state` for the update outcome.
+   *
+   */
+  cor_status?: RegistrarRegistrationContactsUpdateContextCorStatusEnumKey | undefined;
+  /**
+   * @description Provides a fully qualified domain name (FQDN), including the extension
+   * (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies
+   * a registration. Cloudflare permits only one registration per domain, making
+   * the domain name a natural idempotency key for registration requests.
+   *
+   * @example example.com
+   */
+  domain_name: RegistrarDomainName;
+}
+
+export type RegistrarRegistrationContactsUpdateStatusResponseSingle = RegistrarApiResponseCommon & {
+  result?: RegistrarWorkflowStatus & {
+    context: RegistrarRegistrationContactsUpdateContext;
+  } | undefined;
+}
+
+export type RegistrarRegistrationResponseCollection = RegistrarApiResponseCommon & {
+  result: RegistrarRegistration[];
+  /**
+   * @description Provides cursor-based pagination metadata. List endpoints use this
+   * metadata for cursor pagination. Pass the `cursor` value as a query
+   * parameter in the next request to fetch the next page. An empty string
+   * indicates the end of pagination.
+   *
+   */
+  result_info: RegistrarCursorResultInfo;
+}
+
+export type RegistrarRegistrationResponseSingle = RegistrarApiResponseCommon & {
+  /**
+   * @description A domain registration resource representing the current state of a registered domain.
+   */
+  result?: RegistrarRegistration | undefined;
+}
+
+export type RegistrarRegistrationContactPatch = {
+  /**
+   * @description Email address for the contact.
+   * @pattern \S
+   */
+  email?: string | undefined;
+  /**
+   * @description Fax number in international format (`+{country_code}.{number}`). Send `null` to clear it.
+   * @pattern \S
+   */
+  fax?: (string | null) | undefined;
+  /**
+   * @description Phone number in international format (`+{country_code}.{number}`).
+   * @pattern \S
+   */
+  phone?: string | undefined;
+  postal_info?: {
+    address?: {
+      /**
+       * @description City or locality name.
+       * @pattern \S
+       */
+      city?: string | undefined;
+      /**
+       * @description Two-letter country code per ISO 3166-1 alpha-2.
+       * @pattern \S
+       */
+      country_code?: string | undefined;
+      /**
+       * @description Postal or ZIP code.
+       * @pattern \S
+       */
+      postal_code?: string | undefined;
+      /**
+       * @description State, province, or region.
+       * @pattern \S
+       */
+      state?: string | undefined;
+      /**
+       * @description Complete street address, including any building or suite number.
+       * @pattern \S
+       */
+      street?: string | undefined;
+    } | undefined;
+    /**
+     * @description Full contact name as a single string.
+     * @pattern \S
+     */
+    name?: string | undefined;
+    /**
+     * @description Organization or company name. Send `null` to clear it where the registry allows.
+     * @pattern \S
+     */
+    organization?: (string | null) | undefined;
+  } | undefined;
 }
 
 /**
@@ -84898,6 +85837,20 @@ export type RegistrarRegistrationContacts = {
    *
    */
   technical?: RegistrarRegistrationContact | undefined;
+}
+
+export type RegistrarRegistrationContactsByRolePatch = {
+  administrator?: RegistrarRegistrationContactPatch | undefined;
+  billing?: RegistrarRegistrationContactPatch | undefined;
+  registrant?: RegistrarRegistrationContactPatch | undefined;
+  technical?: RegistrarRegistrationContactPatch | undefined;
+}
+
+export type RegistrarRegistrationContactsUpdateRequest = {
+  /**
+   * @description One partial contact for all existing roles, or a map of partial contacts keyed by role.
+   */
+  contacts: RegistrarRegistrationContactPatch | RegistrarRegistrationContactsByRolePatch;
 }
 
 export const registrarRegistrationCreateRequestPrivacyModeEnum = {
@@ -85090,101 +86043,6 @@ export type RegistrarTransferInCreateRequest = {
    * @example redaction
    */
   privacy_mode?: RegistrarTransferInCreateRequestPrivacyModeEnumKey | undefined;
-}
-
-/**
- * @description Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
- */
-export type RegistrarWorkflowError = {
-  /**
-   * @description Machine-readable error code identifying the failure reason.
-   * @example registry_rejected
-   */
-  code: string;
-  /**
-   * @description Human-readable explanation of the failure. May include registry-specific details.
-   * @example Registry rejected the request.
-   */
-  message: string;
-}
-
-export type RegistrarWorkflowLinks = {
-  /**
-   * @description URL to the domain resource.
-   * @example /accounts/{account_id}/registrar/registrations/example.com
-   */
-  resource?: string | undefined;
-  /**
-   * @description URL to this status resource.
-   * @example /accounts/{account_id}/registrar/registrations/example.com/registration-status
-   */
-  self: string;
-}
-
-export const registrarWorkflowStatusStateEnum = {
-  pending: 'pending',
-  in_progress: 'in_progress',
-  action_required: 'action_required',
-  blocked: 'blocked',
-  succeeded: 'succeeded',
-  failed: 'failed',
-} as const;
-
-export type RegistrarWorkflowStatusStateEnumKey = (typeof registrarWorkflowStatusStateEnum)[keyof typeof registrarWorkflowStatusStateEnum]
-
-/**
- * @description Status of an async registration workflow.
- */
-export type RegistrarWorkflowStatus = {
-  /**
-   * @description Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`.
-   * @example false
-   */
-  completed: boolean;
-  /**
-   * @description Provides workflow-specific data.
-   *
-   * For domain-centric workflows, `context.domain_name` identifies the
-   * workflow subject.
-   *
-   */
-  context?: {
-    [key: string]: unknown;
-  } | undefined;
-  /**
-   * Format: `date-time`
-   */
-  created_at: string;
-  /**
-   * @description Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context.
-   */
-  error?: (RegistrarWorkflowError | null) | undefined;
-  links: RegistrarWorkflowLinks;
-  /**
-   * @description Describes the workflow lifecycle state.
-   * - `pending`: The workflow awaits processing.
-   * - `in_progress`: Processing started. Continue polling `links.self`.
-   *   An internal deadline limits the duration of this state.
-   * - `action_required`: The workflow pauses for user action. See
-   *   `context.action` for details. Stop automated polling until the user
-   *   completes the required action.
-   * - `blocked`: A third party, such as the domain extension's registry or
-   *   a losing registrar, prevents progress. Continue polling because the
-   *   block may resolve when the third party responds.
-   * - `succeeded`: Terminal state. The operation completed successfully.
-   *   `completed` equals `true`. For registrations,
-   *   `context.registration` contains the resulting registration resource.
-   * - `failed`: Terminal state. The operation failed. `completed` equals
-   *   `true`. See `error.code` and `error.message` for the reason. Require
-   *   user review before retrying.
-   *
-   * @example in_progress
-   */
-  state: RegistrarWorkflowStatusStateEnumKey;
-  /**
-   * Format: `date-time`
-   */
-  updated_at: string;
 }
 
 export type RegistrarWorkflowStatusResponseSingle = RegistrarApiResponseCommon & {
@@ -87053,6 +87911,54 @@ export type ResourceTaggingTagKeysResponseCollection = ResourceTaggingApiRespons
    */
   result?: string[] | undefined;
   result_info?: ResourceTaggingCursorResultInfo | undefined;
+}
+
+export const resourceTaggingTagSuggestionTypeEnum = {
+  key: 'key',
+  value: 'value',
+} as const;
+
+export type ResourceTaggingTagSuggestionTypeEnumKey = (typeof resourceTaggingTagSuggestionTypeEnum)[keyof typeof resourceTaggingTagSuggestionTypeEnum]
+
+export type ResourceTaggingTagSuggestion = {
+  /**
+   * @description The full original tag key or value string.
+   */
+  text: string;
+  /**
+   * @description Whether text is a tag key, or a value of the selected key.
+   */
+  type: ResourceTaggingTagSuggestionTypeEnumKey;
+}
+
+export type ResourceTaggingTagSuggestionsResultInfo = {
+  /**
+   * @description Indicates the number of suggestions returned in the current page.
+   * @example 20
+   */
+  count: number;
+  /**
+   * @description Present only when a following page exists; include it, with the same
+   * kind, key, q and per_page, to continue traversal. Absent on the last
+   * page. Cursors expire or become invalid on an incompatible request or
+   * serving generation, or a missing anchor; a rejected cursor must restart
+   * from the first page.
+   *
+   */
+  cursor?: string | undefined;
+  /**
+   * @description The page size bound to this traversal.
+   * @example 20
+   */
+  per_page: number;
+}
+
+export type ResourceTaggingTagSuggestionsResponseCollection = ResourceTaggingApiResponseCommon & {
+  /**
+   * @description Distinct suggestions in match-quality order.
+   */
+  result?: ResourceTaggingTagSuggestion[] | undefined;
+  result_info?: ResourceTaggingTagSuggestionsResultInfo | undefined;
 }
 
 export type ResourceTaggingTagValuesResponseCollection = ResourceTaggingApiResponseCommon & {
@@ -351440,6 +352346,14 @@ export type InfraTargetsListPath = {
   accountId: InfraAccountTag;
 }
 
+export const infraTargetsListTargetType = {
+  ip: 'ip',
+  hostname: 'hostname',
+  all: 'all',
+} as const;
+
+export type InfraTargetsListTargetTypeKey = (typeof infraTargetsListTargetType)[keyof typeof infraTargetsListTargetType]
+
 export const infraTargetsListOrderEnum = {
   hostname: 'hostname',
   created_at: 'created_at',
@@ -351537,6 +352451,18 @@ export type InfraTargetsListQuery = {
    */
   tag?: string[] | undefined;
   /**
+   * @description Filters by target type: `ip`, `hostname`, or `all` (the default).
+   */
+  target_type?: (InfraTargetsListTargetTypeKey | null) | undefined;
+  /**
+   * @description Filters for targets whose hostname is this name or one of its
+   * subdomains, on label boundaries (`acme.com` matches `acme.com` and
+   * `ssh.acme.com`, not `notacme.com`). Matches the hostnames of hostname
+   * targets and the hostname labels of IP targets; combine it with
+   * `target_type=hostname` to list only hostname targets.
+   */
+  hostname_suffix?: (string | null) | undefined;
+  /**
    * @description Current page in the response
    *
    * Format: `int32`
@@ -351601,19 +352527,32 @@ export type InfraTargetsPostStatus200 = InfraApiResponseSingle & {
 
 export type InfraTargetsPostStatus400 = InfraApiResponseCommonFailure
 
+export const infraTargetsPostRequestTargetTypeEnum = {
+  ip: 'ip',
+  hostname: 'hostname',
+} as const;
+
+export type InfraTargetsPostRequestTargetTypeEnumKey = (typeof infraTargetsPostRequestTargetTypeEnum)[keyof typeof infraTargetsPostRequestTargetTypeEnum]
+
 export type InfraTargetsPostBody = {
   /**
-   * @description A non-unique field that refers to a target. Case insensitive, maximum
-   * length of 255 characters, supports the use of special characters dash
-   * and period, does not support spaces, and must start and end with an
-   * alphanumeric character.
+   * @description For an IP target, a non-unique label for the target. Case
+   * insensitive, maximum length of 255 characters, supports the use of
+   * special characters dash and period, does not support spaces, and must
+   * start and end with an alphanumeric character.
+   *
+   * For a hostname target, the fully qualified domain name that
+   * identifies the target, unique in the account. It must be in canonical
+   * form: lowercase, without a trailing dot, with internationalized names
+   * in Punycode, and without wildcards. A name that is not canonical is
+   * rejected, and the error includes its canonical form.
    * @example infra-access-target
    */
   hostname: string;
   /**
    * @description The IPv4/IPv6 address that identifies where to reach a target
    */
-  ip: InfraIPInfo;
+  ip?: InfraIPInfo | undefined;
   /**
    * @description Optional tags to associate with the target. Keys and values are
    * user-defined strings.
@@ -351621,6 +352560,11 @@ export type InfraTargetsPostBody = {
   tags?: ({
     [key: string]: string;
   } | null) | undefined;
+  /**
+   * @description The type of target. `ip` (the default) targets a server by its IP addresses and requires `ip`. `hostname` targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include `ip`. The type of an existing target cannot be changed.
+   * @example ip
+   */
+  target_type?: InfraTargetsPostRequestTargetTypeEnumKey | undefined;
 }
 
 export type InfraTargetsPostOptions = {
@@ -351695,19 +352639,32 @@ export type InfraTargetsPutBatchStatus200 = InfraApiResponseSingle & {
 
 export type InfraTargetsPutBatchStatus400 = InfraApiResponseCommonFailure
 
+export const infraTargetsPutBatchRequestTargetTypeEnum = {
+  ip: 'ip',
+  hostname: 'hostname',
+} as const;
+
+export type InfraTargetsPutBatchRequestTargetTypeEnumKey = (typeof infraTargetsPutBatchRequestTargetTypeEnum)[keyof typeof infraTargetsPutBatchRequestTargetTypeEnum]
+
 export type InfraTargetsPutBatchBody = {
   /**
-   * @description A non-unique field that refers to a target. Case insensitive, maximum
-   * length of 255 characters, supports the use of special characters dash
-   * and period, does not support spaces, and must start and end with an
-   * alphanumeric character.
+   * @description For an IP target, a non-unique label for the target. Case
+   * insensitive, maximum length of 255 characters, supports the use of
+   * special characters dash and period, does not support spaces, and must
+   * start and end with an alphanumeric character.
+   *
+   * For a hostname target, the fully qualified domain name that
+   * identifies the target, unique in the account. It must be in canonical
+   * form: lowercase, without a trailing dot, with internationalized names
+   * in Punycode, and without wildcards. A name that is not canonical is
+   * rejected, and the error includes its canonical form.
    * @example infra-access-target
    */
   hostname: string;
   /**
    * @description The IPv4/IPv6 address that identifies where to reach a target
    */
-  ip: InfraIPInfo;
+  ip?: InfraIPInfo | undefined;
   /**
    * @description Optional tags to associate with the target. Keys and values are
    * user-defined strings.
@@ -351715,6 +352672,11 @@ export type InfraTargetsPutBatchBody = {
   tags?: ({
     [key: string]: string;
   } | null) | undefined;
+  /**
+   * @description The type of target. `ip` (the default) targets a server by its IP addresses and requires `ip`. `hostname` targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include `ip`. The type of an existing target cannot be changed.
+   * @example ip
+   */
+  target_type?: InfraTargetsPutBatchRequestTargetTypeEnumKey | undefined;
 }[]
 
 export type InfraTargetsPutBatchOptions = {
@@ -351908,19 +352870,32 @@ export type InfraTargetsPutStatus200 = InfraApiResponseSingle & {
 
 export type InfraTargetsPutStatus400 = InfraApiResponseCommonFailure
 
+export const infraTargetsPutRequestTargetTypeEnum = {
+  ip: 'ip',
+  hostname: 'hostname',
+} as const;
+
+export type InfraTargetsPutRequestTargetTypeEnumKey = (typeof infraTargetsPutRequestTargetTypeEnum)[keyof typeof infraTargetsPutRequestTargetTypeEnum]
+
 export type InfraTargetsPutBody = {
   /**
-   * @description A non-unique field that refers to a target. Case insensitive, maximum
-   * length of 255 characters, supports the use of special characters dash
-   * and period, does not support spaces, and must start and end with an
-   * alphanumeric character.
+   * @description For an IP target, a non-unique label for the target. Case
+   * insensitive, maximum length of 255 characters, supports the use of
+   * special characters dash and period, does not support spaces, and must
+   * start and end with an alphanumeric character.
+   *
+   * For a hostname target, the fully qualified domain name that
+   * identifies the target, unique in the account. It must be in canonical
+   * form: lowercase, without a trailing dot, with internationalized names
+   * in Punycode, and without wildcards. A name that is not canonical is
+   * rejected, and the error includes its canonical form.
    * @example infra-access-target
    */
   hostname: string;
   /**
    * @description The IPv4/IPv6 address that identifies where to reach a target
    */
-  ip: InfraIPInfo;
+  ip?: InfraIPInfo | undefined;
   /**
    * @description Optional tags to associate with the target. Keys and values are
    * user-defined strings.
@@ -351928,6 +352903,11 @@ export type InfraTargetsPutBody = {
   tags?: ({
     [key: string]: string;
   } | null) | undefined;
+  /**
+   * @description The type of target. `ip` (the default) targets a server by its IP addresses and requires `ip`. `hostname` targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include `ip`. The type of an existing target cannot be changed.
+   * @example ip
+   */
+  target_type?: InfraTargetsPutRequestTargetTypeEnumKey | undefined;
 }
 
 export type InfraTargetsPutOptions = {
@@ -384595,6 +385575,210 @@ export type SandboxRegistrarDomainRegistrationUpdateResponses = {
  */
 export type SandboxRegistrarDomainRegistrationUpdateResponse = SandboxRegistrarDomainRegistrationUpdateStatus200 | SandboxRegistrarDomainRegistrationUpdateStatus202
 
+export type SandboxRegistrarDomainRegistrationContactsGetPath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarSandboxIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarSandboxDomainName;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsGetStatus200 = RegistrarSandboxRegistrationContactsResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsGetStatus404 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsGetStatus422 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsGetOptions = {
+  body?: never | undefined;
+  path: SandboxRegistrarDomainRegistrationContactsGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsGetResponses = {
+  '200': SandboxRegistrarDomainRegistrationContactsGetStatus200;
+  '404': SandboxRegistrarDomainRegistrationContactsGetStatus404;
+  '422': SandboxRegistrarDomainRegistrationContactsGetStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type SandboxRegistrarDomainRegistrationContactsGetResponse = SandboxRegistrarDomainRegistrationContactsGetStatus200
+
+export type SandboxRegistrarDomainRegistrationContactsUpdatePath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarSandboxIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarSandboxDomainName;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateHeaders = {
+  /**
+   * @description Set to `respond-async` to receive an immediate `202 Accepted`
+   * without waiting for the operation to complete (RFC 7240).
+   *
+   * Combine multiple preferences in the same header using standard
+   * comma-separated syntax.
+   *
+   * @example respond-async
+   */
+  Prefer?: string | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus200 = RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus202 = RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus400 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus404 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus409 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus422 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus200Headers = {
+  /**
+   * @description The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+   */
+  'Preference-Applied'?: string | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateStatus202Headers = {
+  /**
+   * @description Path to the contact update status resource (same as `result.links.self`).
+   */
+  Location?: string | undefined;
+  /**
+   * @description The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+   */
+  'Preference-Applied'?: string | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateBody = RegistrarSandboxRegistrationContactsUpdateRequest
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateOptions = {
+  body: SandboxRegistrarDomainRegistrationContactsUpdateBody;
+  path: SandboxRegistrarDomainRegistrationContactsUpdatePath;
+  query?: never | undefined;
+  headers?: SandboxRegistrarDomainRegistrationContactsUpdateHeaders | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsUpdateResponses = {
+  '200': SandboxRegistrarDomainRegistrationContactsUpdateStatus200;
+  '202': SandboxRegistrarDomainRegistrationContactsUpdateStatus202;
+  '400': SandboxRegistrarDomainRegistrationContactsUpdateStatus400;
+  '404': SandboxRegistrarDomainRegistrationContactsUpdateStatus404;
+  '409': SandboxRegistrarDomainRegistrationContactsUpdateStatus409;
+  '422': SandboxRegistrarDomainRegistrationContactsUpdateStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type SandboxRegistrarDomainRegistrationContactsUpdateResponse = SandboxRegistrarDomainRegistrationContactsUpdateStatus200 | SandboxRegistrarDomainRegistrationContactsUpdateStatus202
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdatePath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarSandboxIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarSandboxDomainName;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus200 = RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus202 = RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus404 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus409 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus422 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus202Headers = {
+  /**
+   * @description Path to the contact update status resource (same as `result.links.self`).
+   */
+  Location?: string | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateOptions = {
+  body?: never | undefined;
+  path: SandboxRegistrarDomainRegistrationContactsCancelUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateResponses = {
+  '200': SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus200;
+  '202': SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus202;
+  '404': SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus404;
+  '409': SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus409;
+  '422': SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type SandboxRegistrarDomainRegistrationContactsCancelUpdateResponse = SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus200 | SandboxRegistrarDomainRegistrationContactsCancelUpdateStatus202
+
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusPath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarSandboxIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarSandboxDomainName;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus200 = RegistrarSandboxRegistrationContactsUpdateStatusResponseSingle
+
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus404 = RegistrarSandboxApiResponseCommonFailure
+
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusOptions = {
+  body?: never | undefined;
+  path: SandboxRegistrarDomainRegistrationContactsGetUpdateStatusPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusResponses = {
+  '200': SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus200;
+  '404': SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type SandboxRegistrarDomainRegistrationContactsGetUpdateStatusResponse = SandboxRegistrarDomainRegistrationContactsGetUpdateStatusStatus200
+
 export type SandboxRegistrarDomainRegistrationGetStatusPath = {
   /**
    * @description Cloudflare account ID. Required for all Registrar API operations.
@@ -385187,6 +386371,210 @@ export type RegistrarDomainRegistrationUpdateResponses = {
  * @description Union of all possible responses
  */
 export type RegistrarDomainRegistrationUpdateResponse = RegistrarDomainRegistrationUpdateStatus200 | RegistrarDomainRegistrationUpdateStatus202
+
+export type RegistrarDomainRegistrationContactsGetPath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarDomainName;
+}
+
+export type RegistrarDomainRegistrationContactsGetStatus200 = RegistrarRegistrationContactsResponseSingle
+
+export type RegistrarDomainRegistrationContactsGetStatus404 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsGetStatus422 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsGetOptions = {
+  body?: never | undefined;
+  path: RegistrarDomainRegistrationContactsGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsGetResponses = {
+  '200': RegistrarDomainRegistrationContactsGetStatus200;
+  '404': RegistrarDomainRegistrationContactsGetStatus404;
+  '422': RegistrarDomainRegistrationContactsGetStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RegistrarDomainRegistrationContactsGetResponse = RegistrarDomainRegistrationContactsGetStatus200
+
+export type RegistrarDomainRegistrationContactsUpdatePath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarDomainName;
+}
+
+export type RegistrarDomainRegistrationContactsUpdateHeaders = {
+  /**
+   * @description Set to `respond-async` to receive an immediate `202 Accepted`
+   * without waiting for the operation to complete (RFC 7240).
+   *
+   * Combine multiple preferences in the same header using standard
+   * comma-separated syntax.
+   *
+   * @example respond-async
+   */
+  Prefer?: string | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsUpdateStatus200 = RegistrarRegistrationContactsUpdateStatusResponseSingle
+
+export type RegistrarDomainRegistrationContactsUpdateStatus202 = RegistrarRegistrationContactsUpdateStatusResponseSingle
+
+export type RegistrarDomainRegistrationContactsUpdateStatus400 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsUpdateStatus404 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsUpdateStatus409 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsUpdateStatus422 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsUpdateStatus200Headers = {
+  /**
+   * @description The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+   */
+  'Preference-Applied'?: string | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsUpdateStatus202Headers = {
+  /**
+   * @description Path to the contact update status resource (same as `result.links.self`).
+   */
+  Location?: string | undefined;
+  /**
+   * @description The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+   */
+  'Preference-Applied'?: string | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsUpdateBody = RegistrarRegistrationContactsUpdateRequest
+
+export type RegistrarDomainRegistrationContactsUpdateOptions = {
+  body: RegistrarDomainRegistrationContactsUpdateBody;
+  path: RegistrarDomainRegistrationContactsUpdatePath;
+  query?: never | undefined;
+  headers?: RegistrarDomainRegistrationContactsUpdateHeaders | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsUpdateResponses = {
+  '200': RegistrarDomainRegistrationContactsUpdateStatus200;
+  '202': RegistrarDomainRegistrationContactsUpdateStatus202;
+  '400': RegistrarDomainRegistrationContactsUpdateStatus400;
+  '404': RegistrarDomainRegistrationContactsUpdateStatus404;
+  '409': RegistrarDomainRegistrationContactsUpdateStatus409;
+  '422': RegistrarDomainRegistrationContactsUpdateStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RegistrarDomainRegistrationContactsUpdateResponse = RegistrarDomainRegistrationContactsUpdateStatus200 | RegistrarDomainRegistrationContactsUpdateStatus202
+
+export type RegistrarDomainRegistrationContactsCancelUpdatePath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarDomainName;
+}
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus200 = RegistrarRegistrationContactsUpdateStatusResponseSingle
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus202 = RegistrarRegistrationContactsUpdateStatusResponseSingle
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus404 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus409 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus422 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsCancelUpdateStatus202Headers = {
+  /**
+   * @description Path to the contact update status resource (same as `result.links.self`).
+   */
+  Location?: string | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsCancelUpdateOptions = {
+  body?: never | undefined;
+  path: RegistrarDomainRegistrationContactsCancelUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsCancelUpdateResponses = {
+  '200': RegistrarDomainRegistrationContactsCancelUpdateStatus200;
+  '202': RegistrarDomainRegistrationContactsCancelUpdateStatus202;
+  '404': RegistrarDomainRegistrationContactsCancelUpdateStatus404;
+  '409': RegistrarDomainRegistrationContactsCancelUpdateStatus409;
+  '422': RegistrarDomainRegistrationContactsCancelUpdateStatus422;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RegistrarDomainRegistrationContactsCancelUpdateResponse = RegistrarDomainRegistrationContactsCancelUpdateStatus200 | RegistrarDomainRegistrationContactsCancelUpdateStatus202
+
+export type RegistrarDomainRegistrationContactsGetUpdateStatusPath = {
+  /**
+   * @description Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  readonly accountId: RegistrarIdentifier;
+  /**
+   * @description Fully qualified name of the registered domain.
+   * @example example.com
+   */
+  domainName: RegistrarDomainName;
+}
+
+export type RegistrarDomainRegistrationContactsGetUpdateStatusStatus200 = RegistrarRegistrationContactsUpdateStatusResponseSingle
+
+export type RegistrarDomainRegistrationContactsGetUpdateStatusStatus404 = RegistrarApiResponseCommonFailure
+
+export type RegistrarDomainRegistrationContactsGetUpdateStatusOptions = {
+  body?: never | undefined;
+  path: RegistrarDomainRegistrationContactsGetUpdateStatusPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type RegistrarDomainRegistrationContactsGetUpdateStatusResponses = {
+  '200': RegistrarDomainRegistrationContactsGetUpdateStatusStatus200;
+  '404': RegistrarDomainRegistrationContactsGetUpdateStatusStatus404;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type RegistrarDomainRegistrationContactsGetUpdateStatusResponse = RegistrarDomainRegistrationContactsGetUpdateStatusStatus200
 
 export type RegistrarDomainRegistrationGetStatusPath = {
   /**
@@ -396534,6 +397922,83 @@ export type TagsListResponses = {
  * @description Union of all possible responses
  */
 export type TagsListResponse = TagsListStatus200
+
+export type TagsSuggestionsPath = {
+  /**
+   * @description Identifier.
+   * @minLength 32
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: ResourceTaggingAccountId;
+}
+
+export const tagsSuggestionsKindEnum = {
+  key: 'key',
+  value: 'value',
+} as const;
+
+export type TagsSuggestionsKindEnumKey = (typeof tagsSuggestionsKindEnum)[keyof typeof tagsSuggestionsKindEnum]
+
+export type TagsSuggestionsQuery = {
+  /**
+   * @description Selects key suggestions, or value suggestions scoped to the exact selected key.
+   */
+  kind: TagsSuggestionsKindEnumKey;
+  /**
+   * @description Required for kind=value: the exact, case-sensitive original tag key whose
+   * values are suggested. Send key= to select the historic empty tag key.
+   * Must not be supplied for kind=key.
+   *
+   */
+  key?: string | undefined;
+  /**
+   * @description The query text to match. At least two Unicode code points, counted as
+   * decoded code points. Case variants of matched text are preserved and
+   * returned in full.
+   *
+   * @minLength 2
+   */
+  q: string;
+  /**
+   * @description Number of suggestions per page. The page size is bound to the traversal cursor.
+   * @minimum 1
+   * @maximum 100
+   * @default 20
+   */
+  per_page?: number | undefined;
+  /**
+   * @description The result_info.cursor from the previous page. Send it with the same
+   * kind, key, q and per_page.
+   *
+   * @minLength 1
+   */
+  cursor?: string | undefined;
+}
+
+export type TagsSuggestionsStatus200 = ResourceTaggingTagSuggestionsResponseCollection
+
+export type TagsSuggestionsStatus400 = ResourceTaggingApiResponseCommonFailure
+
+export type TagsSuggestionsStatus500 = ResourceTaggingApiResponseCommonFailure
+
+export type TagsSuggestionsOptions = {
+  body?: never | undefined;
+  path: TagsSuggestionsPath;
+  query: TagsSuggestionsQuery;
+  headers?: never | undefined;
+}
+
+export type TagsSuggestionsResponses = {
+  '200': TagsSuggestionsStatus200;
+  '400': TagsSuggestionsStatus400;
+  '500': TagsSuggestionsStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type TagsSuggestionsResponse = TagsSuggestionsStatus200
 
 export type TagsListKeySummaryPath = {
   /**
@@ -424344,6 +425809,908 @@ export type MembersBatchCreateResponses = {
  * @description Union of all possible responses
  */
 export type MembersBatchCreateResponse = MembersBatchCreateStatus200
+
+export type OrganizationPoliciesListPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesListStatus200 = OrganizationPoliciesPolicyCollectionResponse
+
+export type OrganizationPoliciesListStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesListStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesListOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesListPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesListResponses = {
+  '200': OrganizationPoliciesListStatus200;
+  '400': OrganizationPoliciesListStatus400;
+  '401': OrganizationPoliciesListStatus401;
+  '403': OrganizationPoliciesListStatus403;
+  '500': OrganizationPoliciesListStatus500;
+  '503': OrganizationPoliciesListStatus503;
+  '504': OrganizationPoliciesListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesListResponse = OrganizationPoliciesListStatus200
+
+export type OrganizationPoliciesDefaultDenyGetPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesDefaultDenyGetStatus200 = OrganizationPoliciesPolicyDetailResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyGetStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyGetOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesDefaultDenyGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyGetResponses = {
+  '200': OrganizationPoliciesDefaultDenyGetStatus200;
+  '400': OrganizationPoliciesDefaultDenyGetStatus400;
+  '401': OrganizationPoliciesDefaultDenyGetStatus401;
+  '403': OrganizationPoliciesDefaultDenyGetStatus403;
+  '500': OrganizationPoliciesDefaultDenyGetStatus500;
+  '503': OrganizationPoliciesDefaultDenyGetStatus503;
+  '504': OrganizationPoliciesDefaultDenyGetStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyGetResponse = OrganizationPoliciesDefaultDenyGetStatus200
+
+export type OrganizationPoliciesDefaultDenyUpdatePath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesDefaultDenyUpdateHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus202 = OrganizationPoliciesPolicyUpdateResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus409 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus413 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyUpdateStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+/**
+ * @description JSON body of at most 65,536 bytes, including whitespace and escapes.
+ */
+export type OrganizationPoliciesDefaultDenyUpdateBody = OrganizationPoliciesEnableDefaultDenyRequest | OrganizationPoliciesDisablePolicyRequest
+
+export type OrganizationPoliciesDefaultDenyUpdateOptions = {
+  body: OrganizationPoliciesDefaultDenyUpdateBody;
+  path: OrganizationPoliciesDefaultDenyUpdatePath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesDefaultDenyUpdateHeaders;
+}
+
+export type OrganizationPoliciesDefaultDenyUpdateResponses = {
+  '202': OrganizationPoliciesDefaultDenyUpdateStatus202;
+  '400': OrganizationPoliciesDefaultDenyUpdateStatus400;
+  '401': OrganizationPoliciesDefaultDenyUpdateStatus401;
+  '403': OrganizationPoliciesDefaultDenyUpdateStatus403;
+  '409': OrganizationPoliciesDefaultDenyUpdateStatus409;
+  '412': OrganizationPoliciesDefaultDenyUpdateStatus412;
+  '413': OrganizationPoliciesDefaultDenyUpdateStatus413;
+  '500': OrganizationPoliciesDefaultDenyUpdateStatus500;
+  '503': OrganizationPoliciesDefaultDenyUpdateStatus503;
+  '504': OrganizationPoliciesDefaultDenyUpdateStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyUpdateResponse = OrganizationPoliciesDefaultDenyUpdateStatus202
+
+export type OrganizationPoliciesDefaultDenyAccountsListPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export const organizationPoliciesDefaultDenyAccountsListStatusEnum = {
+  configured: 'configured',
+  applying: 'applying',
+  excluded: 'excluded',
+  removing: 'removing',
+  unknown: 'unknown',
+} as const;
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatusEnumKey = (typeof organizationPoliciesDefaultDenyAccountsListStatusEnum)[keyof typeof organizationPoliciesDefaultDenyAccountsListStatusEnum]
+
+export type OrganizationPoliciesDefaultDenyAccountsListQuery = {
+  /**
+   * @description Filter by current Account state; failed reporting is not available.
+   */
+  status?: OrganizationPoliciesDefaultDenyAccountsListStatusEnumKey | undefined;
+  /**
+   * @description Literal Account name or tag search using database lowercase semantics.
+   */
+  search?: string | undefined;
+  /**
+   * @description Current recorded issue presence; omitted includes every Account.
+   */
+  has_issue?: boolean | undefined;
+  /**
+   * @description Maximum number of Accounts to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Opaque continuation cursor; restart after policy or scope changes.
+   */
+  page_token?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus200 = OrganizationPoliciesAccountsPageResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyAccountsListStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyAccountsListOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesDefaultDenyAccountsListPath;
+  query?: OrganizationPoliciesDefaultDenyAccountsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyAccountsListResponses = {
+  '200': OrganizationPoliciesDefaultDenyAccountsListStatus200;
+  '400': OrganizationPoliciesDefaultDenyAccountsListStatus400;
+  '401': OrganizationPoliciesDefaultDenyAccountsListStatus401;
+  '403': OrganizationPoliciesDefaultDenyAccountsListStatus403;
+  '404': OrganizationPoliciesDefaultDenyAccountsListStatus404;
+  '500': OrganizationPoliciesDefaultDenyAccountsListStatus500;
+  '503': OrganizationPoliciesDefaultDenyAccountsListStatus503;
+  '504': OrganizationPoliciesDefaultDenyAccountsListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyAccountsListResponse = OrganizationPoliciesDefaultDenyAccountsListStatus200
+
+export type OrganizationPoliciesDefaultDenyExclusionsListPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionsListQuery = {
+  /**
+   * @description Maximum number of Accounts to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Opaque continuation cursor; restart after policy or scope changes.
+   */
+  page_token?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus200 = OrganizationPoliciesExclusionsPageResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionsListStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionsListOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesDefaultDenyExclusionsListPath;
+  query?: OrganizationPoliciesDefaultDenyExclusionsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionsListResponses = {
+  '200': OrganizationPoliciesDefaultDenyExclusionsListStatus200;
+  '400': OrganizationPoliciesDefaultDenyExclusionsListStatus400;
+  '401': OrganizationPoliciesDefaultDenyExclusionsListStatus401;
+  '403': OrganizationPoliciesDefaultDenyExclusionsListStatus403;
+  '404': OrganizationPoliciesDefaultDenyExclusionsListStatus404;
+  '500': OrganizationPoliciesDefaultDenyExclusionsListStatus500;
+  '503': OrganizationPoliciesDefaultDenyExclusionsListStatus503;
+  '504': OrganizationPoliciesDefaultDenyExclusionsListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyExclusionsListResponse = OrganizationPoliciesDefaultDenyExclusionsListStatus200
+
+export type OrganizationPoliciesDefaultDenyExclusionDeletePath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+  /**
+   * @description Lowercase hexadecimal tag of the Account being excluded.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  excludedAccountId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus202 = OrganizationPoliciesExclusionWriteResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesDefaultDenyExclusionDeletePath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesDefaultDenyExclusionDeleteHeaders;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionDeleteResponses = {
+  '202': OrganizationPoliciesDefaultDenyExclusionDeleteStatus202;
+  '400': OrganizationPoliciesDefaultDenyExclusionDeleteStatus400;
+  '401': OrganizationPoliciesDefaultDenyExclusionDeleteStatus401;
+  '403': OrganizationPoliciesDefaultDenyExclusionDeleteStatus403;
+  '404': OrganizationPoliciesDefaultDenyExclusionDeleteStatus404;
+  '412': OrganizationPoliciesDefaultDenyExclusionDeleteStatus412;
+  '500': OrganizationPoliciesDefaultDenyExclusionDeleteStatus500;
+  '503': OrganizationPoliciesDefaultDenyExclusionDeleteStatus503;
+  '504': OrganizationPoliciesDefaultDenyExclusionDeleteStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyExclusionDeleteResponse = OrganizationPoliciesDefaultDenyExclusionDeleteStatus202
+
+export type OrganizationPoliciesDefaultDenyExclusionPutPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+  /**
+   * @description Lowercase hexadecimal tag of the Account being excluded.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  excludedAccountId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionPutHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus202 = OrganizationPoliciesExclusionWriteResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesDefaultDenyExclusionPutStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionPutOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesDefaultDenyExclusionPutPath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesDefaultDenyExclusionPutHeaders;
+}
+
+export type OrganizationPoliciesDefaultDenyExclusionPutResponses = {
+  '202': OrganizationPoliciesDefaultDenyExclusionPutStatus202;
+  '400': OrganizationPoliciesDefaultDenyExclusionPutStatus400;
+  '401': OrganizationPoliciesDefaultDenyExclusionPutStatus401;
+  '403': OrganizationPoliciesDefaultDenyExclusionPutStatus403;
+  '404': OrganizationPoliciesDefaultDenyExclusionPutStatus404;
+  '412': OrganizationPoliciesDefaultDenyExclusionPutStatus412;
+  '500': OrganizationPoliciesDefaultDenyExclusionPutStatus500;
+  '503': OrganizationPoliciesDefaultDenyExclusionPutStatus503;
+  '504': OrganizationPoliciesDefaultDenyExclusionPutStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesDefaultDenyExclusionPutResponse = OrganizationPoliciesDefaultDenyExclusionPutStatus202
+
+export type OrganizationPoliciesEnforceTwofactorGetPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus200 = OrganizationPoliciesPolicyDetailResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorGetStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorGetOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesEnforceTwofactorGetPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorGetResponses = {
+  '200': OrganizationPoliciesEnforceTwofactorGetStatus200;
+  '400': OrganizationPoliciesEnforceTwofactorGetStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorGetStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorGetStatus403;
+  '500': OrganizationPoliciesEnforceTwofactorGetStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorGetStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorGetStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorGetResponse = OrganizationPoliciesEnforceTwofactorGetStatus200
+
+export type OrganizationPoliciesEnforceTwofactorUpdatePath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesEnforceTwofactorUpdateHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus202 = OrganizationPoliciesPolicyUpdateResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus409 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus413 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorUpdateStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+/**
+ * @description JSON body of at most 65,536 bytes, including whitespace and escapes.
+ */
+export type OrganizationPoliciesEnforceTwofactorUpdateBody = OrganizationPoliciesEnableEnforceTwoFactorRequest | OrganizationPoliciesDisablePolicyRequest
+
+export type OrganizationPoliciesEnforceTwofactorUpdateOptions = {
+  body: OrganizationPoliciesEnforceTwofactorUpdateBody;
+  path: OrganizationPoliciesEnforceTwofactorUpdatePath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesEnforceTwofactorUpdateHeaders;
+}
+
+export type OrganizationPoliciesEnforceTwofactorUpdateResponses = {
+  '202': OrganizationPoliciesEnforceTwofactorUpdateStatus202;
+  '400': OrganizationPoliciesEnforceTwofactorUpdateStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorUpdateStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorUpdateStatus403;
+  '409': OrganizationPoliciesEnforceTwofactorUpdateStatus409;
+  '412': OrganizationPoliciesEnforceTwofactorUpdateStatus412;
+  '413': OrganizationPoliciesEnforceTwofactorUpdateStatus413;
+  '500': OrganizationPoliciesEnforceTwofactorUpdateStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorUpdateStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorUpdateStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorUpdateResponse = OrganizationPoliciesEnforceTwofactorUpdateStatus202
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export const organizationPoliciesEnforceTwofactorAccountsListStatusEnum = {
+  configured: 'configured',
+  applying: 'applying',
+  excluded: 'excluded',
+  removing: 'removing',
+  unknown: 'unknown',
+} as const;
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatusEnumKey = (typeof organizationPoliciesEnforceTwofactorAccountsListStatusEnum)[keyof typeof organizationPoliciesEnforceTwofactorAccountsListStatusEnum]
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListQuery = {
+  /**
+   * @description Filter by current Account state; failed reporting is not available.
+   */
+  status?: OrganizationPoliciesEnforceTwofactorAccountsListStatusEnumKey | undefined;
+  /**
+   * @description Literal Account name or tag search using database lowercase semantics.
+   */
+  search?: string | undefined;
+  /**
+   * @description Current recorded issue presence; omitted includes every Account.
+   */
+  has_issue?: boolean | undefined;
+  /**
+   * @description Maximum number of Accounts to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Opaque continuation cursor; restart after policy or scope changes.
+   */
+  page_token?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus200 = OrganizationPoliciesAccountsPageResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesEnforceTwofactorAccountsListPath;
+  query?: OrganizationPoliciesEnforceTwofactorAccountsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorAccountsListResponses = {
+  '200': OrganizationPoliciesEnforceTwofactorAccountsListStatus200;
+  '400': OrganizationPoliciesEnforceTwofactorAccountsListStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorAccountsListStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorAccountsListStatus403;
+  '404': OrganizationPoliciesEnforceTwofactorAccountsListStatus404;
+  '500': OrganizationPoliciesEnforceTwofactorAccountsListStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorAccountsListStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorAccountsListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorAccountsListResponse = OrganizationPoliciesEnforceTwofactorAccountsListStatus200
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListQuery = {
+  /**
+   * @description Maximum number of Accounts to return per page.
+   * @minimum 1
+   * @maximum 100
+   * @default 100
+   */
+  page_size?: number | undefined;
+  /**
+   * @description Opaque continuation cursor; restart after policy or scope changes.
+   */
+  page_token?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus200 = OrganizationPoliciesExclusionsPageResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesEnforceTwofactorExclusionsListPath;
+  query?: OrganizationPoliciesEnforceTwofactorExclusionsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionsListResponses = {
+  '200': OrganizationPoliciesEnforceTwofactorExclusionsListStatus200;
+  '400': OrganizationPoliciesEnforceTwofactorExclusionsListStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorExclusionsListStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorExclusionsListStatus403;
+  '404': OrganizationPoliciesEnforceTwofactorExclusionsListStatus404;
+  '500': OrganizationPoliciesEnforceTwofactorExclusionsListStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorExclusionsListStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorExclusionsListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorExclusionsListResponse = OrganizationPoliciesEnforceTwofactorExclusionsListStatus200
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeletePath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+  /**
+   * @description Lowercase hexadecimal tag of the Account being excluded.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  excludedAccountId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus202 = OrganizationPoliciesExclusionWriteResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesEnforceTwofactorExclusionDeletePath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesEnforceTwofactorExclusionDeleteHeaders;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteResponses = {
+  '202': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus202;
+  '400': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus403;
+  '404': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus404;
+  '412': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus412;
+  '500': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorExclusionDeleteResponse = OrganizationPoliciesEnforceTwofactorExclusionDeleteStatus202
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutPath = {
+  /**
+   * @description Lowercase hexadecimal tag of the selected root or Sub-Org.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  organizationId: OrganizationPoliciesIdentifier;
+  /**
+   * @description Lowercase hexadecimal tag of the Account being excluded.
+   * @minLength 32
+   * @maxLength 32
+   * @pattern ^[0-9a-f]{32}$
+   */
+  excludedAccountId: OrganizationPoliciesIdentifier;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutHeaders = {
+  /**
+   * @description Expected local policy edit revision; 0 means no local policy.
+   *
+   * Format: `int64`
+   * @minimum 0
+   */
+  'If-Policy-Revision': number;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus202 = OrganizationPoliciesExclusionWriteResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus400 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus401 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus403 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus404 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus412 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus500 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus503 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus504 = OrganizationPoliciesFailureResponse
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutStatus503Headers = {
+  'Retry-After'?: string | undefined;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutOptions = {
+  body?: never | undefined;
+  path: OrganizationPoliciesEnforceTwofactorExclusionPutPath;
+  query?: never | undefined;
+  headers: OrganizationPoliciesEnforceTwofactorExclusionPutHeaders;
+}
+
+export type OrganizationPoliciesEnforceTwofactorExclusionPutResponses = {
+  '202': OrganizationPoliciesEnforceTwofactorExclusionPutStatus202;
+  '400': OrganizationPoliciesEnforceTwofactorExclusionPutStatus400;
+  '401': OrganizationPoliciesEnforceTwofactorExclusionPutStatus401;
+  '403': OrganizationPoliciesEnforceTwofactorExclusionPutStatus403;
+  '404': OrganizationPoliciesEnforceTwofactorExclusionPutStatus404;
+  '412': OrganizationPoliciesEnforceTwofactorExclusionPutStatus412;
+  '500': OrganizationPoliciesEnforceTwofactorExclusionPutStatus500;
+  '503': OrganizationPoliciesEnforceTwofactorExclusionPutStatus503;
+  '504': OrganizationPoliciesEnforceTwofactorExclusionPutStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type OrganizationPoliciesEnforceTwofactorExclusionPutResponse = OrganizationPoliciesEnforceTwofactorExclusionPutStatus202
 
 export type OrganizationsGetProfilePath = {
   /**
