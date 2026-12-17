@@ -8592,6 +8592,7 @@ export const userEventTypeEnum = {
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
 	"disconnect-entire": "disconnect-entire",
+	"disconnect-entire-installation": "disconnect-entire-installation",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -9835,6 +9836,9 @@ export type UserEvent = {
 				| {
 						githubLogin: string;
 						host: string;
+				  }
+				| {
+						installationId: string;
 				  }
 				| {
 						gitlabEmail: string;
@@ -17652,6 +17656,7 @@ export const listEventTypeNameEnum = {
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
 	"disconnect-entire": "disconnect-entire",
+	"disconnect-entire-installation": "disconnect-entire-installation",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -18581,6 +18586,7 @@ export const listEventTypeReplacedByEnum = {
 	"disabled-integration-installation-removed": "disabled-integration-installation-removed",
 	"disconnect-bitbucket-app": "disconnect-bitbucket-app",
 	"disconnect-entire": "disconnect-entire",
+	"disconnect-entire-installation": "disconnect-entire-installation",
 	"disconnect-github": "disconnect-github",
 	"disconnect-github-custom-host": "disconnect-github-custom-host",
 	"disconnect-github-limited": "disconnect-github-limited",
@@ -72479,6 +72485,11 @@ export type ExchangeSsoTokenResponses = {
 export type ExchangeSsoTokenResponse = ExchangeSsoTokenStatus200;
 
 export type GetIntegrationLogDrainsQuery = {
+	/**
+	 * @description Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+	 * @default false
+	 */
+	includeSecrets?: boolean | undefined;
 	/**
 	 * @description The Team identifier to perform the request on behalf of.
 	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
