@@ -23145,7 +23145,7 @@ export async function radarGetDnsTopLocations(
 }
 
 /**
- * @summary Get email ARC validation summary
+ * @summary Get email routing ARC validation summary
  * @description Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation.
  * @deprecated
  * @link /radar/email/routing/summary/arc
@@ -23180,7 +23180,7 @@ export async function radarGetEmailRoutingSummaryByArc(
 }
 
 /**
- * @summary Get email DKIM validation summary
+ * @summary Get email routing DKIM validation summary
  * @description Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation.
  * @deprecated
  * @link /radar/email/routing/summary/dkim
@@ -23215,7 +23215,7 @@ export async function radarGetEmailRoutingSummaryByDkim(
 }
 
 /**
- * @summary Get email DMARC validation summary
+ * @summary Get email routing DMARC validation summary
  * @description Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation.
  * @deprecated
  * @link /radar/email/routing/summary/dmarc
@@ -23320,7 +23320,7 @@ export async function radarGetEmailRoutingSummaryByIpVersion(
 }
 
 /**
- * @summary Get email SPF validation summary
+ * @summary Get email routing SPF validation summary
  * @description Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.
  * @deprecated
  * @link /radar/email/routing/summary/spf
@@ -23394,7 +23394,7 @@ export async function radarGetEmailRoutingSummary(
 }
 
 /**
- * @summary Get email ARC validation time series
+ * @summary Get email routing ARC validation time series
  * @description Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time.
  * @deprecated
  * @link /radar/email/routing/timeseries_groups/arc
@@ -23429,7 +23429,7 @@ export async function radarGetEmailRoutingTimeseriesGroupByArc(
 }
 
 /**
- * @summary Get email DKIM validation time series
+ * @summary Get email routing DKIM validation time series
  * @description Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time.
  * @deprecated
  * @link /radar/email/routing/timeseries_groups/dkim
@@ -23464,7 +23464,7 @@ export async function radarGetEmailRoutingTimeseriesGroupByDkim(
 }
 
 /**
- * @summary Get email DMARC validation time series
+ * @summary Get email routing DMARC validation time series
  * @description Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time.
  * @deprecated
  * @link /radar/email/routing/timeseries_groups/dmarc
@@ -23569,7 +23569,7 @@ export async function radarGetEmailRoutingTimeseriesGroupByIpVersion(
 }
 
 /**
- * @summary Get email SPF validation time series
+ * @summary Get email routing SPF validation time series
  * @description Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time.
  * @deprecated
  * @link /radar/email/routing/timeseries_groups/spf
@@ -23643,7 +23643,7 @@ export async function radarGetEmailRoutingTimeseriesGroup(
 }
 
 /**
- * @summary Get email ARC validation summary
+ * @summary Get email security ARC validation summary
  * @description Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation.
  * @deprecated
  * @link /radar/email/security/summary/arc
@@ -23678,7 +23678,7 @@ export async function radarGetEmailSecuritySummaryByArc(
 }
 
 /**
- * @summary Get email DKIM validation summary
+ * @summary Get email security DKIM validation summary
  * @description Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation.
  * @deprecated
  * @link /radar/email/security/summary/dkim
@@ -23713,7 +23713,7 @@ export async function radarGetEmailSecuritySummaryByDkim(
 }
 
 /**
- * @summary Get email DMARC validation summary
+ * @summary Get email security DMARC validation summary
  * @description Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation.
  * @deprecated
  * @link /radar/email/security/summary/dmarc
@@ -23818,7 +23818,7 @@ export async function radarGetEmailSecuritySummaryBySpam(
 }
 
 /**
- * @summary Get email SPF validation summary
+ * @summary Get email security SPF validation summary
  * @description Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.
  * @deprecated
  * @link /radar/email/security/summary/spf
@@ -23997,7 +23997,7 @@ export async function radarGetEmailSecuritySummary(
 }
 
 /**
- * @summary Get email ARC validation time series
+ * @summary Get email security ARC validation time series
  * @description Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time.
  * @deprecated
  * @link /radar/email/security/timeseries_groups/arc
@@ -24032,7 +24032,7 @@ export async function radarGetEmailSecurityTimeseriesGroupByArc(
 }
 
 /**
- * @summary Get email DKIM validation time series
+ * @summary Get email security DKIM validation time series
  * @description Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time.
  * @deprecated
  * @link /radar/email/security/timeseries_groups/dkim
@@ -24067,7 +24067,7 @@ export async function radarGetEmailSecurityTimeseriesGroupByDkim(
 }
 
 /**
- * @summary Get email DMARC validation time series
+ * @summary Get email security DMARC validation time series
  * @description Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time.
  * @deprecated
  * @link /radar/email/security/timeseries_groups/dmarc
@@ -24172,7 +24172,7 @@ export async function radarGetEmailSecurityTimeseriesGroupBySpam(
 }
 
 /**
- * @summary Get email SPF validation time series
+ * @summary Get email security SPF validation time series
  * @description Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time.
  * @deprecated
  * @link /radar/email/security/timeseries_groups/spf
@@ -69386,7 +69386,7 @@ export async function postDashboardAssetMultipartComplete(
 
 /**
  * @summary Upload one part of a chunked asset upload (Customer)
- * @description Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 104857600 bytes). The body is streamed to storage. Keep the returned etag for complete.
+ * @description Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 41943040 bytes). The body is streamed to storage. Keep the returned etag for complete.
  * @link /accounts/{accountId}/cloudforce-one/v2/requests/{projectType}/{requestId}/assets/multipart/parts/{partNumber}
  */
 export async function putDashboardAssetMultipartPart(
