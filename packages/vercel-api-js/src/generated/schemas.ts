@@ -52229,6 +52229,14 @@ export const getEdgeConfigItemsQuerySchema = z.object({
 	slug: getEdgeConfigItemsQuerySlugSchema,
 });
 
+/**
+ * A single store digest in double quotes. Get the `digest` from `GET /v1/global-config/{edgeConfigId}` before reading the items you plan to change. If your changes build on a previous PATCH, use the `digest` from that response. The item list's `ETag` is a cache validator. Omit `If-Match` for an unconditional update.
+ */
+export const patchEdgeConfigItemsHeaderIfMatchSchema = z
+	.string()
+	.regex(/^"[0-9a-f]{64}"$/)
+	.optional();
+
 export const patchEdgeConfigItemsPathEdgeConfigIdSchema = z.string().regex(/^ecfg_/);
 
 /**
@@ -52244,6 +52252,7 @@ export const patchEdgeConfigItemsQueryTeamIdSchema = z.string().optional();
 export const patchEdgeConfigItemsQuerySlugSchema = z.string().optional();
 
 export const patchEdgeConfigItemsStatus200Schema = z.object({
+	digest: z.string(),
 	status: z.string(),
 });
 
@@ -52336,6 +52345,10 @@ export const patchEdgeConfigItemsPathSchema = z.object({
 export const patchEdgeConfigItemsQuerySchema = z.object({
 	teamId: patchEdgeConfigItemsQueryTeamIdSchema,
 	slug: patchEdgeConfigItemsQuerySlugSchema,
+});
+
+export const patchEdgeConfigItemsHeadersSchema = z.object({
+	"If-Match": patchEdgeConfigItemsHeaderIfMatchSchema,
 });
 
 export const getEdgeConfigSchemaPathEdgeConfigIdSchema = z.string();
