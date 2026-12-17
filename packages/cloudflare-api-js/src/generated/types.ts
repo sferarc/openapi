@@ -225025,9 +225025,9 @@ export type AigConfigListGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
      */
-    secret_name_format: AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey;
+    readonly secret_name_format: AigConfigListGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
      * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
      */
@@ -225589,9 +225589,9 @@ export type AigConfigCreateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
      */
-    secret_name_format: AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey;
+    readonly secret_name_format: AigConfigCreateGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
      * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
      */
@@ -225935,13 +225935,6 @@ export const aigConfigCreateGatewayRequestRetryBackoffEnum = {
 
 export type AigConfigCreateGatewayRequestRetryBackoffEnumKey = (typeof aigConfigCreateGatewayRequestRetryBackoffEnum)[keyof typeof aigConfigCreateGatewayRequestRetryBackoffEnum]
 
-export const aigConfigCreateGatewayRequestSecretNameFormatEnum = {
-  id: 'id',
-  internal_id: 'internal_id',
-} as const;
-
-export type AigConfigCreateGatewayRequestSecretNameFormatEnumKey = (typeof aigConfigCreateGatewayRequestSecretNameFormatEnum)[keyof typeof aigConfigCreateGatewayRequestSecretNameFormatEnum]
-
 export const aigConfigCreateGatewayRequestSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -226090,10 +226083,6 @@ export type AigConfigCreateGatewayBody = {
    * @maximum 5
    */
   retry_max_attempts?: (number | null) | undefined;
-  /**
-   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
-   */
-  secret_name_format?: AigConfigCreateGatewayRequestSecretNameFormatEnumKey | undefined;
   spend_limits?: ({
     /**
      * @default false
@@ -234859,9 +234848,9 @@ export type AigConfigDeleteGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
      */
-    secret_name_format: AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey;
+    readonly secret_name_format: AigConfigDeleteGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
      * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
      */
@@ -235446,9 +235435,9 @@ export type AigConfigFetchGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
      */
-    secret_name_format: AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey;
+    readonly secret_name_format: AigConfigFetchGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
      * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
      */
@@ -236033,9 +236022,9 @@ export type AigConfigUpdateGatewayStatus200 = {
      */
     retry_max_attempts?: (number | null) | undefined;
     /**
-     * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+     * @description The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
      */
-    secret_name_format: AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey;
+    readonly secret_name_format: AigConfigUpdateGatewayStatus200ResultSecretNameFormatEnumKey;
     /**
      * @description What every Secrets Store secret name this gateway reads starts with: `<id>_` on `secret_name_format` `id`, `cf-aig-<internal_id>-` on `internal_id`. The rest of a name also depends on `secret_name_format`.
      */
@@ -236393,13 +236382,6 @@ export const aigConfigUpdateGatewayRequestRetryBackoffEnum = {
 
 export type AigConfigUpdateGatewayRequestRetryBackoffEnumKey = (typeof aigConfigUpdateGatewayRequestRetryBackoffEnum)[keyof typeof aigConfigUpdateGatewayRequestRetryBackoffEnum]
 
-export const aigConfigUpdateGatewayRequestSecretNameFormatEnum = {
-  id: 'id',
-  internal_id: 'internal_id',
-} as const;
-
-export type AigConfigUpdateGatewayRequestSecretNameFormatEnumKey = (typeof aigConfigUpdateGatewayRequestSecretNameFormatEnum)[keyof typeof aigConfigUpdateGatewayRequestSecretNameFormatEnum]
-
 export const aigConfigUpdateGatewayRequestSpendLimitsRulesTechniqueEnum = {
   fixed: 'fixed',
   sliding: 'sliding',
@@ -236540,10 +236522,6 @@ export type AigConfigUpdateGatewayBody = {
    * @maximum 5
    */
   retry_max_attempts?: (number | null) | undefined;
-  /**
-   * @description The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
-   */
-  secret_name_format?: AigConfigUpdateGatewayRequestSecretNameFormatEnumKey | undefined;
   spend_limits?: ({
     /**
      * @default false
