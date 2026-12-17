@@ -6842,6 +6842,19 @@ export const userEventSchema = z.object({
 				]),
 			}),
 			z.strictObject({
+				configRevision: z.number(),
+				managedProductId: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+			}),
+			z.strictObject({
+				managedProductId: z.string(),
+				method: z.string(),
+				path: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+			}),
+			z.strictObject({
 				projectId: z.string(),
 				projectName: z.string(),
 				toDeploymentId: z.string(),
@@ -9663,6 +9676,48 @@ export const userEventSchema = z.object({
 			z.strictObject({
 				name: z.string(),
 				ownerId: z.string(),
+			}),
+			z.strictObject({
+				branch: z.string().optional(),
+				databaseId: z.string(),
+				/**
+				 * Set when a deployment's OIDC token, not a user, made the request.
+				 */
+				deploymentId: z.string().optional(),
+				environment: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+				region: z.string(),
+			}),
+			z.strictObject({
+				branch: z.string().optional(),
+				databaseId: z.string(),
+				environment: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+				errorCode: z.string().nullable(),
+				failedQueryIndex: z.number().nullable(),
+				/**
+				 * Each statement's command tag and row count. Query text and results are never recorded.
+				 */
+				queries: z.array(
+					z.object({
+						command: z.string().nullable(),
+						rowCount: z.number().optional(),
+					}),
+				),
+				queryCount: z.number(),
+				queryType: z.enum(["data-edit", "data-view", "schema", "user"]),
+				readonly: z.union([z.literal(false), z.literal(true)]),
+				rolledBack: z.union([z.literal(false), z.literal(true)]),
+			}),
+			z.strictObject({
+				next: z.object({
+					poolTier: z.string().nullable(),
+				}),
+				previous: z.object({
+					poolTier: z.string().nullable(),
+				}),
 			}),
 			z.strictObject({
 				projectId: z.string(),
@@ -14263,6 +14318,8 @@ export const userEventSchema = z.object({
 			"login",
 			"login-connection-linked",
 			"login-connection-unlinked",
+			"managed-project-config-updated",
+			"managed-project-request-token-created",
 			"manual-deployment-promotion-created",
 			"marketplace-auto-card-collection-updated",
 			"marketplace-billing-collection-updated",
@@ -14557,6 +14614,7 @@ export const userEventSchema = z.object({
 			"schedule-disabled",
 			"schedule-enabled",
 			"schedule-invoked",
+			"schedule-payload-read",
 			"schedule-updated",
 			"secondary-email-added",
 			"secondary-email-removed",
@@ -14750,6 +14808,10 @@ export const userEventSchema = z.object({
 			"vercel-ci-run-approved",
 			"vercel-ci-run-canceled",
 			"vercel-ci-task-analysis-created",
+			"vercel-postgres-database-created",
+			"vercel-postgres-database-deleted",
+			"vercel-postgres-pool-tier-changed",
+			"vercel-postgres-sql-query-executed",
 			"vercel-toolbar",
 			"vpc-peering-connection-accepted",
 			"vpc-peering-connection-deleted",
@@ -15277,6 +15339,8 @@ export const listEventTypeSchema = z.object({
 		"login",
 		"login-connection-linked",
 		"login-connection-unlinked",
+		"managed-project-config-updated",
+		"managed-project-request-token-created",
 		"manual-deployment-promotion-created",
 		"marketplace-auto-card-collection-updated",
 		"marketplace-billing-collection-updated",
@@ -15571,6 +15635,7 @@ export const listEventTypeSchema = z.object({
 		"schedule-disabled",
 		"schedule-enabled",
 		"schedule-invoked",
+		"schedule-payload-read",
 		"schedule-updated",
 		"secondary-email-added",
 		"secondary-email-removed",
@@ -15764,6 +15829,10 @@ export const listEventTypeSchema = z.object({
 		"vercel-ci-run-approved",
 		"vercel-ci-run-canceled",
 		"vercel-ci-task-analysis-created",
+		"vercel-postgres-database-created",
+		"vercel-postgres-database-deleted",
+		"vercel-postgres-pool-tier-changed",
+		"vercel-postgres-sql-query-executed",
 		"vercel-toolbar",
 		"vpc-peering-connection-accepted",
 		"vpc-peering-connection-deleted",
@@ -16177,6 +16246,8 @@ export const listEventTypeSchema = z.object({
 				"login",
 				"login-connection-linked",
 				"login-connection-unlinked",
+				"managed-project-config-updated",
+				"managed-project-request-token-created",
 				"manual-deployment-promotion-created",
 				"marketplace-auto-card-collection-updated",
 				"marketplace-billing-collection-updated",
@@ -16471,6 +16542,7 @@ export const listEventTypeSchema = z.object({
 				"schedule-disabled",
 				"schedule-enabled",
 				"schedule-invoked",
+				"schedule-payload-read",
 				"schedule-updated",
 				"secondary-email-added",
 				"secondary-email-removed",
@@ -16664,6 +16736,10 @@ export const listEventTypeSchema = z.object({
 				"vercel-ci-run-approved",
 				"vercel-ci-run-canceled",
 				"vercel-ci-task-analysis-created",
+				"vercel-postgres-database-created",
+				"vercel-postgres-database-deleted",
+				"vercel-postgres-pool-tier-changed",
+				"vercel-postgres-sql-query-executed",
 				"vercel-toolbar",
 				"vpc-peering-connection-accepted",
 				"vpc-peering-connection-deleted",
@@ -68509,6 +68585,14 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					schedulePayload: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					schedulePayloadPreview: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					schedulePreview: z.array(ACLActionSchema).optional(),
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -79522,6 +79606,14 @@ export const getProjectsStatus200Schema = z.union([
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 							 */
+							schedulePayload: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
+							schedulePayloadPreview: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
 							schedulePreview: z.array(ACLActionSchema).optional(),
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -83198,6 +83290,14 @@ export const createProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			schedule: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -87291,6 +87391,14 @@ export const getProjectStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			schedulePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -90850,6 +90958,14 @@ export const updateProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			schedule: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -95327,6 +95443,14 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			schedulePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -98892,6 +99016,14 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			schedule: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -109045,6 +109177,14 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			schedulePayload: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			schedulePayloadPreview: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			schedulePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -110444,7 +110584,7 @@ export const unpauseProjectQuerySchema = z.object({
 });
 
 /**
- * The unique identifier or name of the project to list named sandboxes for.
+ * The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.
  * @example 'prj_abc123'
  */
 export const listNamedSandboxesQueryProjectSchema = z.string().optional();
