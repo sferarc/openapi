@@ -17831,7 +17831,7 @@ export async function deleteKmsIssuerPolicy(
 
 /**
  * @summary Get logs for a deployment
- * @description Returns a stream of logs for a given deployment.
+ * @description Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan's line limit. A final line can indicate a limit with `source: "delimiter"` and `level: "error"`. For a bounded JSON response, call `POST /v1/observability/events` with `event: "vercel.log"` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.
  * @link /v1/projects/{projectId}/deployments/{deploymentId}/runtime-logs
  */
 export async function getRuntimeLogs(
@@ -20806,7 +20806,7 @@ export async function moveProjectDomain(
 
 /**
  * @summary Verify project domain
- * @description Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.
+ * @description Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
  * @link /v9/projects/{idOrName}/domains/{domain}/verify
  */
 export async function verifyProjectDomain(

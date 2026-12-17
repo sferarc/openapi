@@ -4954,6 +4954,9 @@ export const userEventSchema = z.object({
 				host: z.string(),
 			}),
 			z.strictObject({
+				installationId: z.string(),
+			}),
+			z.strictObject({
 				gitlabEmail: z.string(),
 				gitlabLogin: z.string(),
 				gitlabName: z.string().optional(),
@@ -14165,6 +14168,7 @@ export const userEventSchema = z.object({
 			"disabled-integration-installation-removed",
 			"disconnect-bitbucket-app",
 			"disconnect-entire",
+			"disconnect-entire-installation",
 			"disconnect-github",
 			"disconnect-github-custom-host",
 			"disconnect-github-limited",
@@ -15186,6 +15190,7 @@ export const listEventTypeSchema = z.object({
 		"disabled-integration-installation-removed",
 		"disconnect-bitbucket-app",
 		"disconnect-entire",
+		"disconnect-entire-installation",
 		"disconnect-github",
 		"disconnect-github-custom-host",
 		"disconnect-github-limited",
@@ -16093,6 +16098,7 @@ export const listEventTypeSchema = z.object({
 				"disabled-integration-installation-removed",
 				"disconnect-bitbucket-app",
 				"disconnect-entire",
+				"disconnect-entire-installation",
 				"disconnect-github",
 				"disconnect-github-custom-host",
 				"disconnect-github-limited",
@@ -62535,6 +62541,14 @@ export const exchangeSsoTokenBodySchema = z.discriminatedUnion("grant_type", [
 ]);
 
 /**
+ * Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.
+ */
+export const getIntegrationLogDrainsQueryIncludeSecretsSchema = z
+	.boolean()
+	.optional()
+	.default(false);
+
+/**
  * The Team identifier to perform the request on behalf of.
  * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
  */
@@ -62669,6 +62683,7 @@ export const getIntegrationLogDrainsErrorSchema = z.union([
 ]);
 
 export const getIntegrationLogDrainsQuerySchema = z.object({
+	includeSecrets: getIntegrationLogDrainsQueryIncludeSecretsSchema,
 	teamId: getIntegrationLogDrainsQueryTeamIdSchema,
 	slug: getIntegrationLogDrainsQuerySlugSchema,
 });
