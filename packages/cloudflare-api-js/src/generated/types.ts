@@ -8189,6 +8189,12 @@ export type AccessEmptyResponse2 = {
   success?: (true | false) | undefined;
 }
 
+/**
+ * @description Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+ * @default false
+ */
+export type AccessEnablePostQuantumKeys = boolean
+
 export const accessEnvironment = {
   test: 'test',
   prod: 'prod',
@@ -9483,6 +9489,12 @@ export type AccessKeyConfig = {
    * @example 1
    */
   readonly days_until_next_rotation?: AccessDaysUntilNextRotation | undefined;
+  /**
+   * @description Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+   * @default false
+   * @example true
+   */
+  enable_post_quantum_keys?: AccessEnablePostQuantumKeys | undefined;
   /**
    * @description The number of days between key rotations.
    * @minimum 21
@@ -10999,6 +11011,64 @@ export type AccessTrustSettingsResponse = AccessApiResponseSingle & {
  * Format: `date-time`
  */
 export type AccessUntil = string
+
+/**
+ * @description Reusable policy usage and pagination details.
+ */
+export type AccessUsageResponse = AccessApiResponseSingle & {
+  /**
+   * @description Local applications and application counts for other accounts using the policy.
+   */
+  result?: {
+    /**
+     * @description Applications in the policy owner's account on the requested page.
+     */
+    apps: {
+      /**
+       * @description The application ID.
+       *
+       * Format: `uuid`
+       */
+      id: string;
+      /**
+       * @description The name of the application.
+       * @example Admin Site
+       */
+      name: AccessName8;
+    }[];
+    /**
+     * @description Application counts for all other accounts using the policy.
+     */
+    cross_account: {
+      /**
+       * @description The consumer account ID.
+       */
+      account_tag: string;
+      /**
+       * @description Number of access applications currently using this policy.
+       * @example 2
+       */
+      app_count: AccessAppCount;
+    }[];
+  } | undefined;
+  /**
+   * @description Pagination details for applications in the policy owner's account.
+   */
+  result_info?: {
+    /**
+     * @description Current page number, starting at 1.
+     */
+    page?: number | undefined;
+    /**
+     * @description Maximum number of local applications per page.
+     */
+    per_page?: number | undefined;
+    /**
+     * @description Number of readable local applications before pagination.
+     */
+    total_count?: number | undefined;
+  } | undefined;
+}
 
 /**
  * @description The UUID of the authenticating user.
@@ -12861,6 +12931,447 @@ export type AiAuditRobotsRules = {
  */
 export type AiAuditBulkRobotsRules = {
   [key: string]: AiAuditRobotsRules;
+}
+
+/**
+ * @description Code that sends a request.
+ */
+export type AiModelCatalogCodeSnippet = {
+  /**
+   * @description The code.
+   */
+  code: string;
+  /**
+   * @description Display name, such as cURL.
+   */
+  label: string;
+  /**
+   * @description Programming language, for syntax highlighting.
+   */
+  language?: string | undefined;
+}
+
+/**
+ * @description An example request, with its recorded response or error.
+ */
+export type AiModelCatalogExample = {
+  /**
+   * @description Code that sends this example request.
+   */
+  code_snippets?: AiModelCatalogCodeSnippet[] | undefined;
+  /**
+   * @description What the example shows.
+   */
+  description?: string | undefined;
+  /**
+   * @description The error from the last attempt to record a response, when it failed.
+   */
+  error?: {
+    /**
+     * @description Error category.
+     */
+    kind: string;
+    /**
+     * @description Error message.
+     */
+    message: string;
+    /**
+     * @description When the error occurred.
+     */
+    timestamp: string;
+  } | undefined;
+  /**
+   * @description Request body.
+   */
+  input?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * @description Example name.
+   */
+  name?: string | undefined;
+  /**
+   * @description Provider response, when recorded.
+   */
+  output?: ({
+    [key: string]: unknown;
+  } | string | ({
+    [key: string]: unknown;
+  } | string)[]) | undefined;
+  /**
+   * @description Raw provider response, when recorded.
+   */
+  raw_response?: ({
+    [key: string]: unknown;
+  } | {
+    [key: string]: unknown;
+  }[]) | undefined;
+}
+
+/**
+ * @description Rates that share a condition, such as a context-length tier. Rates without a condition form one group with null key, label, and description.
+ */
+export type AiModelCatalogRateGroup = {
+  /**
+   * @description Description of the condition for the group.
+   */
+  description: string | null;
+  /**
+   * @description Path of the group in pricing, such as under_512k.
+   */
+  key: string | null;
+  /**
+   * @description Display name of the group.
+   */
+  label: string | null;
+  /**
+   * @description The rates in this group.
+   */
+  rates: {
+    /**
+     * @description Key of the rate in the group.
+     */
+    key: string;
+    /**
+     * @description Display name of the rate.
+     */
+    label: string;
+    /**
+     * @description What the price is for, such as one million input tokens.
+     */
+    unit: string | null;
+    /**
+     * @description Price in USD for one unit.
+     */
+    value: number;
+  }[];
+}
+
+/**
+ * @description A provider that serves the model, with its prices.
+ */
+export type AiModelCatalogModelProvider = {
+  /**
+   * @description True when the provider runs only with your own provider key. Cloudflare does not bill for these requests.
+   *
+   */
+  byok_only: boolean;
+  /**
+   * @description Present only for verified account-scoped prices.
+   */
+  discounted_pricing?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * @description Prices for this provider, keyed by rate name. Null when unknown.
+   */
+  pricing: {
+    [key: string]: unknown;
+  } | null;
+  /**
+   * @description Provider ID, such as workers-ai.
+   * @example workers-ai
+   */
+  provider: string;
+  /**
+   * @description The prices in pricing, grouped and labelled. Null when they cannot be labelled.
+   */
+  rates: AiModelCatalogRateGroup[] | null;
+}
+
+/**
+ * @description JSON Schemas for the model's request and response bodies.
+ */
+export type AiModelCatalogInputOutputSchema = {
+  /**
+   * @description JSON Schema for the request body.
+   */
+  input: {
+    [key: string]: unknown;
+  };
+  /**
+   * @description JSON Schema for the response body.
+   */
+  output: {
+    [key: string]: unknown;
+  };
+}
+
+/**
+ * @description List responses omit schema and omit examples unless requested. Detail responses always include examples and include schema as an object or null.
+ */
+export type AiModelCatalogModel = {
+  /**
+   * @description Author of the model, such as google. For a @cf/author/name ID, this is the middle part, such as aisingapore.
+   *
+   * @example google
+   */
+  author?: (string | null) | undefined;
+  /**
+   * @description Announcement to show with the model, such as a deprecation notice.
+   */
+  banner?: ({
+    /**
+     * @description True when users can close the banner.
+     */
+    dismissible?: boolean | undefined;
+    /**
+     * @description Revision ID. Changes when the banner content changes.
+     */
+    id?: string | undefined;
+    /**
+     * @description Link to show in the banner.
+     */
+    link?: {
+      /**
+       * @description Link text.
+       */
+      label?: string | undefined;
+      /**
+       * @description Link URL.
+       */
+      url: string;
+    } | undefined;
+    /**
+     * @description How important the banner is, such as info, warning, or critical.
+     */
+    severity: string;
+    /**
+     * @description Banner text.
+     */
+    text: string;
+    /**
+     * @description Banner title.
+     */
+    title?: string | undefined;
+  } | null) | undefined;
+  /**
+   * @description Present only on imported, catalog-only Workers AI listings.
+   */
+  catalog_only?: true | undefined;
+  /**
+   * @description Always empty. Code snippets are on each example. Kept for compatibility.
+   */
+  code_snippets: AiModelCatalogCodeSnippet[];
+  /**
+   * @description Maximum number of tokens in the context window. Null when unknown.
+   */
+  context_length?: (number | null) | undefined;
+  /**
+   * @description URL of the model's cover image.
+   */
+  cover_image_url?: (string | null) | undefined;
+  /**
+   * @description When the model was added to the catalog, in UTC. The value is usually in the form YYYY-MM-DD HH:MM:SS, which is not an RFC 3339 date-time, so parse it leniently.
+   *
+   * @example 2026-05-22 17:52:52
+   */
+  created_at: string;
+  /**
+   * @description Always null. Kept for compatibility.
+   */
+  default_example: {
+    [key: string]: unknown;
+  } | null;
+  /**
+   * @description Description of the model.
+   */
+  description: string;
+  /**
+   * @description Example requests, with recorded responses when available.
+   */
+  examples?: AiModelCatalogExample[] | undefined;
+  /**
+   * @description Link to more information about the model.
+   */
+  external_info?: (string | null) | undefined;
+  /**
+   * @description Maximum number of tokens in one response. Null when unknown.
+   */
+  max_output_tokens?: (number | null) | undefined;
+  /**
+   * @description Other model attributes, as key-value pairs.
+   */
+  metadata: {
+    [key: string]: unknown;
+  };
+  /**
+   * @description What the model does, such as text-generation.
+   * @example text-generation
+   */
+  modality: string;
+  /**
+   * @description Canonical model ID, in the form author/name, such as google/gemini-2.5-flash, or @cf/author/name for Workers AI models.
+   *
+   * @example google/gemini-2.5-flash
+   */
+  model_id: string;
+  /**
+   * @description Providers that serve the model, in routing order, highest priority first.
+   */
+  model_providers?: (AiModelCatalogModelProvider[] | null) | undefined;
+  /**
+   * @description Display name.
+   */
+  name: string;
+  /**
+   * @description True when the model is pinned. Clients show pinned models first.
+   */
+  pinned: boolean;
+  /**
+   * @description Display prices for the model, keyed by rate name.
+   */
+  pricing: {
+    [key: string]: unknown;
+  };
+  /**
+   * @description Legacy list of providers with their prices. Use model_providers instead.
+   */
+  provider_details?: ({
+    /**
+     * @description Provider ID.
+     */
+    id: string;
+    /**
+     * @description Prices for this provider, keyed by rate name. Null when unknown.
+     */
+    pricing: {
+      [key: string]: unknown;
+    } | null;
+  }[] | null) | undefined;
+  /**
+   * @description ID of the catalog provider for the model.
+   */
+  provider_id?: (string | null) | undefined;
+  /**
+   * @description IDs of the providers that serve the model.
+   */
+  providers?: (string[] | null) | undefined;
+  /**
+   * @description Request formats that the model accepts, such as openai.
+   */
+  request_formats?: (string[] | null) | undefined;
+  /**
+   * @description Input and output JSON Schemas. Null when the model has no published schema.
+   */
+  schema?: (AiModelCatalogInputOutputSchema | null) | undefined;
+  /**
+   * @description Version of the schema format, 1.0.0. Null when the model has no published schema. On list results this is a hint: the schema route can still return 404 if the schema cannot be read.
+   *
+   */
+  schema_version?: (string | null) | undefined;
+  /**
+   * @description True when the model accepts asynchronous requests.
+   */
+  supports_async: boolean;
+  /**
+   * @description Tags that describe the model.
+   */
+  tags: string[];
+  /**
+   * @description Legacy title-case name of the modality, such as Text Generation.
+   * @example Text Generation
+   */
+  task: string;
+  /**
+   * @description Link to the model's terms of use.
+   */
+  terms?: (string | null) | undefined;
+  /**
+   * @description True when the model is available with zero data retention.
+   */
+  zdr: boolean;
+  /**
+   * @description Notes about zero data retention for this model.
+   */
+  zdr_comment?: (string | null) | undefined;
+}
+
+/**
+ * @description Detail responses always include examples and a schema object or null.
+ */
+export type AiModelCatalogCatalogModelDetail = AiModelCatalogModel & {
+  /**
+   * @description Example requests, with recorded responses when available.
+   */
+  examples: AiModelCatalogExample[];
+  /**
+   * @description Input and output JSON Schemas. Null when the model has no published schema.
+   */
+  schema: AiModelCatalogInputOutputSchema | null;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogFailure = {
+  /**
+   * @description The errors that caused the request to fail.
+   */
+  errors: {
+    /**
+     * @description Cloudflare API error code.
+     * @example 7004
+     */
+    code: number;
+    /**
+     * @description Human-readable error message.
+     * @example Model not found
+     */
+    message: string;
+  }[];
+  /**
+   * @description Always empty.
+   */
+  messages: object[];
+  /**
+   * @description Always null for a failed request.
+   */
+  result: object | null;
+  /**
+   * @description Always false for a failed request.
+   */
+  success: false;
+}
+
+/**
+ * @description Pagination details for a list.
+ */
+export type AiModelCatalogResultInfo = {
+  /**
+   * @description Number of models on this page.
+   */
+  count: number;
+  /**
+   * @description Page number of this page, starting at 1.
+   */
+  page: number;
+  /**
+   * @description Maximum number of models on each page.
+   */
+  per_page: number;
+  /**
+   * @description Number of models that match the filters, on all pages.
+   */
+  total_count: number;
+}
+
+/**
+ * @description Cloudflare API envelope for a successful request.
+ */
+export type AiModelCatalogSuccess = {
+  /**
+   * @description Always empty for a successful request.
+   */
+  errors: object[];
+  /**
+   * @description Always empty.
+   */
+  messages: object[];
+  /**
+   * @description Always true for a successful request.
+   */
+  success: true;
 }
 
 export type AigBillingCreateTopupResult = {
@@ -73357,20 +73868,28 @@ export type PagesDomain = {
  */
 export type PagesIdentifier = string
 
+/**
+ * @description The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.
+ * Use the file extension without its leading dot, or the empty string for a file without an extension.
+ * Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.
+ * This example is for `hello.txt` containing `Hello, World!` with no trailing newline.
+ */
+export type PagesPagesAssetId = string
+
 export type PagesPagesAssetsCheckMissingRequest = {
   /**
-   * @description List of file content hashes to check for existence in the asset store.
-   * @example ["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]
+   * @description List of asset IDs to check before uploading.
+   * @example ["7d210d8a1c7bde2e87e5d0e0a8d701ba"]
    */
-  hashes: string[];
+  hashes: PagesPagesAssetId[];
 }
 
 export type PagesPagesAssetsCheckMissingResponse = PagesApiResponseCommon & {
   /**
-   * @description List of file content hashes that are missing from the asset store and need to be uploaded.
-   * @example ["b026324c6904b2a9cb4b88d6d61c81d1"]
+   * @description List of asset IDs that need to be uploaded.
+   * @example ["7d210d8a1c7bde2e87e5d0e0a8d701ba"]
    */
-  result: string[];
+  result: PagesPagesAssetId[];
 }
 
 export type PagesPagesAssetsUploadRequest = {
@@ -73380,10 +73899,14 @@ export type PagesPagesAssetsUploadRequest = {
    */
   base64: boolean;
   /**
-   * @description File content hash used as the object key in the Pages asset store.
-   * @example b026324c6904b2a9cb4b88d6d61c81d1
+   * @description The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`.
+   * Use the file extension without its leading dot, or the empty string for a file without an extension.
+   * Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`.
+   * This example is for `hello.txt` containing `Hello, World!` with no trailing newline.
+   *
+   * @example 7d210d8a1c7bde2e87e5d0e0a8d701ba
    */
-  key: string;
+  key: PagesPagesAssetId;
   metadata: {
     /**
      * @description MIME type for the uploaded file.
@@ -73400,10 +73923,10 @@ export type PagesPagesAssetsUploadRequest = {
 
 export type PagesPagesAssetsUpsertHashesRequest = {
   /**
-   * @description List of file content hashes to register in the asset store.
-   * @example ["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]
+   * @description List of asset IDs to register as uploaded.
+   * @example ["7d210d8a1c7bde2e87e5d0e0a8d701ba"]
    */
-  hashes: string[];
+  hashes: PagesPagesAssetId[];
 }
 
 export type PagesPagesDeployHookResponse = {
@@ -74966,7 +75489,7 @@ export type PayPerCrawlQueryZonesCanBeEnabledResponse = {
 /**
  * @description Category information for an asset.
  */
-export type PostureApiAssetCategory = {
+export type PostureAssetCategory = {
   /**
    * @description Unique identifier for the asset category.
    *
@@ -74994,7 +75517,7 @@ export type PostureApiAssetCategory = {
 /**
  * @description Additional field information for an asset.
  */
-export type PostureApiAssetField = {
+export type PostureAssetField = {
   /**
    * @description Optional link associated with the field.
    *
@@ -75017,12 +75540,12 @@ export type PostureApiAssetField = {
 /**
  * @description Asset information including metadata and categorization.
  */
-export type PostureApiAsset = {
+export type PostureAsset = {
   /**
    * @description Category information for an asset.
    * @example {"id":"1a78cbf3-b98f-4289-b1f2-22db64130f4f","service":null,"type":"file","vendor":"Slack"}
    */
-  category: PostureApiAssetCategory;
+  category: PostureAssetCategory;
   /**
    * @description External identifier from the source system.
    * @maxLength 512
@@ -75032,7 +75555,7 @@ export type PostureApiAsset = {
   /**
    * @description The fields associated with the asset.
    */
-  readonly fields: PostureApiAssetField[];
+  readonly fields: PostureAssetField[];
   /**
    * @description Unique identifier for the asset.
    *
@@ -75065,7 +75588,7 @@ export type PostureApiAsset = {
 /**
  * @description An action that can be run on assets of one asset class.
  */
-export type PostureApiAssetActionType = {
+export type PostureAssetActionType = {
   /**
    * @description The machine name of the action type.
    * @example Google Workspace: Revoke Third-Party App Access
@@ -75095,7 +75618,7 @@ export type PostureApiAssetActionType = {
   id: string;
 }
 
-export type PostureApiMessages = {
+export type PostureMessages = {
   /**
    * @description Error or message code.
    * @minimum 1000
@@ -75126,15 +75649,15 @@ export type PostureApiMessages = {
 /**
  * @description Common response structure for all API endpoints.
  */
-export type PostureApiApiResponseCommon = {
+export type PostureApiResponseCommon = {
   /**
    * @example []
    */
-  errors: PostureApiMessages;
+  errors: PostureMessages;
   /**
    * @example []
    */
-  messages: PostureApiMessages;
+  messages: PostureMessages;
   /**
    * @description Whether the API call was successful.
    * @example true
@@ -75142,11 +75665,11 @@ export type PostureApiApiResponseCommon = {
   success: boolean;
 }
 
-export type PostureApiAssetActionTypePaginatedListResponse = PostureApiApiResponseCommon & {
+export type PostureAssetActionTypePaginatedListResponse = PostureApiResponseCommon & {
   /**
    * @description Action types available for the asset class.
    */
-  result: PostureApiAssetActionType[];
+  result: PostureAssetActionType[];
   /**
    * @description Pagination and result information.
    */
@@ -75159,7 +75682,7 @@ export type PostureApiAssetActionTypePaginatedListResponse = PostureApiApiRespon
   };
 }
 
-export const postureApiVendorsDisplayNameEnum = {
+export const postureVendorsDisplayNameEnum = {
   AWS: 'AWS',
   Anthropic: 'Anthropic',
   Bitbucket: 'Bitbucket',
@@ -75179,12 +75702,12 @@ export const postureApiVendorsDisplayNameEnum = {
   Zoom: 'Zoom',
 } as const;
 
-export type PostureApiVendorsDisplayNameEnumKey = (typeof postureApiVendorsDisplayNameEnum)[keyof typeof postureApiVendorsDisplayNameEnum]
+export type PostureVendorsDisplayNameEnumKey = (typeof postureVendorsDisplayNameEnum)[keyof typeof postureVendorsDisplayNameEnum]
 
 /**
  * @description Category information for a remediation job asset.
  */
-export type PostureApiRemediationJobAssetCategory = {
+export type PostureRemediationJobAssetCategory = {
   /**
    * @description Specific service within the vendor.
    * @example OneDrive
@@ -75199,13 +75722,13 @@ export type PostureApiRemediationJobAssetCategory = {
    * @description Display names for vendor types.
    * @example Google Workspace
    */
-  vendor: PostureApiVendorsDisplayNameEnumKey;
+  vendor: PostureVendorsDisplayNameEnumKey;
 }
 
 /**
  * @description Additional field information for a remediation job asset.
  */
-export type PostureApiRemediationJobAssetField = {
+export type PostureRemediationJobAssetField = {
   /**
    * @description Optional link associated with the field.
    *
@@ -75228,11 +75751,11 @@ export type PostureApiRemediationJobAssetField = {
 /**
  * @description Asset information for a remediation job.
  */
-export type PostureApiRemediationJobAsset = {
+export type PostureRemediationJobAsset = {
   /**
    * @description Category information for a remediation job asset.
    */
-  category: PostureApiRemediationJobAssetCategory;
+  category: PostureRemediationJobAssetCategory;
   /**
    * @description External identifier from the source system.
    * @example c416bc38-75db-425f-ae25-c37b5df5c37f
@@ -75241,7 +75764,7 @@ export type PostureApiRemediationJobAsset = {
   /**
    * @description Additional fields associated with the asset.
    */
-  fields: PostureApiRemediationJobAssetField[];
+  fields: PostureRemediationJobAssetField[];
   /**
    * @description Unique identifier for the asset.
    *
@@ -75263,7 +75786,7 @@ export type PostureApiRemediationJobAsset = {
   name: string;
 }
 
-export const postureApiRemediationJobStatusEnum = {
+export const postureRemediationJobStatusEnum = {
   pending: 'pending',
   processing: 'processing',
   completed: 'completed',
@@ -75271,19 +75794,19 @@ export const postureApiRemediationJobStatusEnum = {
   validating: 'validating',
 } as const;
 
-export type PostureApiRemediationJobStatusEnumKey = (typeof postureApiRemediationJobStatusEnum)[keyof typeof postureApiRemediationJobStatusEnum]
+export type PostureRemediationJobStatusEnumKey = (typeof postureRemediationJobStatusEnum)[keyof typeof postureRemediationJobStatusEnum]
 
-export const postureApiAssetRemediationJobTriggeredByActorEnum = {
+export const postureAssetRemediationJobTriggeredByActorEnum = {
   user: 'user',
   account_token: 'account_token',
 } as const;
 
-export type PostureApiAssetRemediationJobTriggeredByActorEnumKey = (typeof postureApiAssetRemediationJobTriggeredByActorEnum)[keyof typeof postureApiAssetRemediationJobTriggeredByActorEnum]
+export type PostureAssetRemediationJobTriggeredByActorEnumKey = (typeof postureAssetRemediationJobTriggeredByActorEnum)[keyof typeof postureAssetRemediationJobTriggeredByActorEnum]
 
 /**
  * @description A remediation job that acts directly on an asset.
  */
-export type PostureApiAssetRemediationJob = {
+export type PostureAssetRemediationJob = {
   /**
    * @description When the vendor-side action succeeded. Absent until the action completes.
    *
@@ -75293,7 +75816,7 @@ export type PostureApiAssetRemediationJob = {
   /**
    * @description Asset information for a remediation job.
    */
-  asset: PostureApiRemediationJobAsset;
+  asset: PostureRemediationJobAsset;
   /**
    * @description The asset class (PascalCase) of the asset.
    * @example GoogleWorkspaceThirdPartyApp
@@ -75365,12 +75888,12 @@ export type PostureApiAssetRemediationJob = {
    * @description Status of a remediation job.
    * @example pending
    */
-  status: PostureApiRemediationJobStatusEnumKey;
+  status: PostureRemediationJobStatusEnumKey;
   /**
    * @description The kind of principal that created the job.
    * @example user
    */
-  triggered_by_actor: PostureApiAssetRemediationJobTriggeredByActorEnumKey;
+  triggered_by_actor: PostureAssetRemediationJobTriggeredByActorEnumKey;
   /**
    * @description The user tag or account tag of the principal that created the job.
    * @example 411ce92c0211a4bbefad792618f76bc8
@@ -75381,7 +75904,7 @@ export type PostureApiAssetRemediationJob = {
 /**
  * @description An asset no job could be created or enqueued for.
  */
-export type PostureApiAssetRemediationJobFailure = {
+export type PostureAssetRemediationJobFailure = {
   /**
    * @description The asset the failure refers to.
    *
@@ -75399,7 +75922,7 @@ export type PostureApiAssetRemediationJobFailure = {
 /**
  * @description Request body for creating asset remediation jobs.
  */
-export type PostureApiAssetRemediationJobsCreateRequest = {
+export type PostureAssetRemediationJobsCreateRequest = {
   /**
    * @description The action to run against the provided asset(s).
    *
@@ -75431,19 +75954,19 @@ export type PostureApiAssetRemediationJobsCreateRequest = {
 /**
  * @description JSON Schema subset describing the content of each asset of this type. The top level is an `object` with `properties` and an optional `required` list. Property names must be 1 to 32 letters, digits or underscores. A property may be nullable by listing `null` alongside its type.
  */
-export type PostureApiAssetTypeContentSchema = {
+export type PostureAssetTypeContentSchema = {
   [key: string]: unknown;
 }
 
-export const postureApiAssetSchemaDetailOriginEnum = {
+export const postureAssetSchemaDetailOriginEnum = {
   system: 'system',
   cloudflare: 'cloudflare',
   custom: 'custom',
 } as const;
 
-export type PostureApiAssetSchemaDetailOriginEnumKey = (typeof postureApiAssetSchemaDetailOriginEnum)[keyof typeof postureApiAssetSchemaDetailOriginEnum]
+export type PostureAssetSchemaDetailOriginEnumKey = (typeof postureAssetSchemaDetailOriginEnum)[keyof typeof postureAssetSchemaDetailOriginEnum]
 
-export type PostureApiAssetSchemaDetail = {
+export type PostureAssetSchemaDetail = {
   /**
    * @description Asset class identifier (PascalCase), e.g. AnthropicApiKey.
    * @example AnthropicApiKey
@@ -75453,7 +75976,7 @@ export type PostureApiAssetSchemaDetail = {
    * @description JSON Schema subset describing the content of each asset of this type. The top level is an `object` with `properties` and an optional `required` list. Property names must be 1 to 32 letters, digits or underscores. A property may be nullable by listing `null` alongside its type.
    * @example {"properties":{"name":{"type":"string"},"owner_email":{"type":["string","null"],"format":"email"},"public":{"type":"boolean"}},"required":["name","public"],"type":"object"}
    */
-  content_schema?: PostureApiAssetTypeContentSchema | undefined;
+  content_schema?: PostureAssetTypeContentSchema | undefined;
   /**
    * @description Human-readable name. Present for `cloudflare` and `custom` asset types.
    * @example Custom file
@@ -75470,7 +75993,7 @@ export type PostureApiAssetSchemaDetail = {
    * @description Who defines the asset class: `system` for built-in asset classes, `cloudflare` for asset types provided by Cloudflare, and `custom` for the account's own asset types.
    * @example system
    */
-  origin: PostureApiAssetSchemaDetailOriginEnumKey;
+  origin: PostureAssetSchemaDetailOriginEnumKey;
   /**
    * @description Fields and related attributes a custom finding type may reference for this asset
    * class, as a JSON Schema. Top-level properties are `asset` and, when related
@@ -75488,15 +76011,15 @@ export type PostureApiAssetSchemaDetail = {
   version?: number | undefined;
 }
 
-export const postureApiAssetSchemaSummaryOriginEnum = {
+export const postureAssetSchemaSummaryOriginEnum = {
   system: 'system',
   cloudflare: 'cloudflare',
   custom: 'custom',
 } as const;
 
-export type PostureApiAssetSchemaSummaryOriginEnumKey = (typeof postureApiAssetSchemaSummaryOriginEnum)[keyof typeof postureApiAssetSchemaSummaryOriginEnum]
+export type PostureAssetSchemaSummaryOriginEnumKey = (typeof postureAssetSchemaSummaryOriginEnum)[keyof typeof postureAssetSchemaSummaryOriginEnum]
 
-export type PostureApiAssetSchemaSummary = {
+export type PostureAssetSchemaSummary = {
   /**
    * @description Asset class identifier (PascalCase), e.g. AnthropicUser.
    * @example AnthropicUser
@@ -75518,7 +76041,7 @@ export type PostureApiAssetSchemaSummary = {
    * @description Who defines the asset class: `system` for built-in asset classes, `cloudflare` for asset types provided by Cloudflare, and `custom` for the account's own asset types.
    * @example system
    */
-  origin: PostureApiAssetSchemaSummaryOriginEnumKey;
+  origin: PostureAssetSchemaSummaryOriginEnumKey;
   /**
    * @description Current version. Present for `cloudflare` and `custom` asset types.
    *
@@ -75528,11 +76051,11 @@ export type PostureApiAssetSchemaSummary = {
   version?: number | undefined;
 }
 
-export type PostureApiAssetSchemaVendorGroup = {
+export type PostureAssetSchemaVendorGroup = {
   /**
    * @description Asset classes belonging to this vendor, sorted by asset_class.
    */
-  asset_classes: PostureApiAssetSchemaSummary[];
+  asset_classes: PostureAssetSchemaSummary[];
   /**
    * @description Canonical vendor enum value, e.g. GOOGLE_WORKSPACE.
    * @example ANTHROPIC
@@ -75540,18 +76063,18 @@ export type PostureApiAssetSchemaVendorGroup = {
   vendor: string;
 }
 
-export type PostureApiAssetSchemaListResponse = PostureApiApiResponseCommon & {
+export type PostureAssetSchemaListResponse = PostureApiResponseCommon & {
   /**
    * @description Asset classes grouped by vendor, sorted by vendor enum.
    */
-  result?: PostureApiAssetSchemaVendorGroup[] | undefined;
+  result?: PostureAssetSchemaVendorGroup[] | undefined;
 }
 
-export type PostureApiAssetSchemaResponse = PostureApiApiResponseCommon & {
-  result?: PostureApiAssetSchemaDetail | undefined;
+export type PostureAssetSchemaResponse = PostureApiResponseCommon & {
+  result?: PostureAssetSchemaDetail | undefined;
 }
 
-export const postureApiFindingTypeVendorsEnum = {
+export const postureFindingTypeVendorsEnum = {
   ANTHROPIC: 'ANTHROPIC',
   AWS: 'AWS',
   BITBUCKET: 'BITBUCKET',
@@ -75570,71 +76093,71 @@ export const postureApiFindingTypeVendorsEnum = {
   ZOOM: 'ZOOM',
 } as const;
 
-export type PostureApiFindingTypeVendorsEnumKey = (typeof postureApiFindingTypeVendorsEnum)[keyof typeof postureApiFindingTypeVendorsEnum]
+export type PostureFindingTypeVendorsEnumKey = (typeof postureFindingTypeVendorsEnum)[keyof typeof postureFindingTypeVendorsEnum]
 
-export const postureApiObservationEnum = {
+export const postureObservationEnum = {
   Issue: 'Issue',
   Insight: 'Insight',
   Activity: 'Activity',
 } as const;
 
-export type PostureApiObservationEnumKey = (typeof postureApiObservationEnum)[keyof typeof postureApiObservationEnum]
+export type PostureObservationEnumKey = (typeof postureObservationEnum)[keyof typeof postureObservationEnum]
 
-export const postureApiProductEnum = {
+export const postureProductEnum = {
   SaaS: 'SaaS',
   Cloud: 'Cloud',
 } as const;
 
-export type PostureApiProductEnumKey = (typeof postureApiProductEnum)[keyof typeof postureApiProductEnum]
+export type PostureProductEnumKey = (typeof postureProductEnum)[keyof typeof postureProductEnum]
 
-export const postureApiFindingCategoryTypeEnum = {
+export const postureFindingCategoryTypeEnum = {
   Content: 'Content',
   Posture: 'Posture',
 } as const;
 
-export type PostureApiFindingCategoryTypeEnumKey = (typeof postureApiFindingCategoryTypeEnum)[keyof typeof postureApiFindingCategoryTypeEnum]
+export type PostureFindingCategoryTypeEnumKey = (typeof postureFindingCategoryTypeEnum)[keyof typeof postureFindingCategoryTypeEnum]
 
 /**
  * @description Category information for a finding.
  */
-export type PostureApiFindingCategory = {
+export type PostureFindingCategory = {
   /**
    * @description The type of the observation.
    * @example Issue
    */
-  observation: PostureApiObservationEnumKey;
+  observation: PostureObservationEnumKey;
   /**
    * @description The product category.
    * @example SaaS
    */
-  product: PostureApiProductEnumKey;
+  product: PostureProductEnumKey;
   /**
    * @description The type of the finding category.
    * @example Content
    */
-  type: PostureApiFindingCategoryTypeEnumKey;
+  type: PostureFindingCategoryTypeEnumKey;
 }
 
-export const postureApiSeverityEnum = {
+export const postureSeverityEnum = {
   Critical: 'Critical',
   High: 'High',
   Medium: 'Medium',
   Low: 'Low',
 } as const;
 
-export type PostureApiSeverityEnumKey = (typeof postureApiSeverityEnum)[keyof typeof postureApiSeverityEnum]
+export type PostureSeverityEnumKey = (typeof postureSeverityEnum)[keyof typeof postureSeverityEnum]
 
-export const postureApiBaseFindingTypeOriginEnum = {
+export const postureBaseFindingTypeOriginEnum = {
   system: 'system',
   custom: 'custom',
 } as const;
 
-export type PostureApiBaseFindingTypeOriginEnumKey = (typeof postureApiBaseFindingTypeOriginEnum)[keyof typeof postureApiBaseFindingTypeOriginEnum]
+export type PostureBaseFindingTypeOriginEnumKey = (typeof postureBaseFindingTypeOriginEnum)[keyof typeof postureBaseFindingTypeOriginEnum]
 
 /**
  * @description Basic finding type information.
  */
-export type PostureApiBaseFindingType = {
+export type PostureBaseFindingType = {
   /**
    * @description Whether this finding type applies to every current and future integration of the vendor.
    */
@@ -75644,8 +76167,8 @@ export type PostureApiBaseFindingType = {
    * @example GoogleWorkspaceFile
    */
   asset_class?: string | undefined;
-  asset_vendor?: PostureApiFindingTypeVendorsEnumKey & string | undefined;
-  category: PostureApiFindingCategory & object;
+  asset_vendor?: PostureFindingTypeVendorsEnumKey & string | undefined;
+  category: PostureFindingCategory & object;
   /**
    * @description Timestamp when the finding type was created.
    *
@@ -75689,12 +76212,12 @@ export type PostureApiBaseFindingType = {
   /**
    * @description Whether the finding type is system-managed or customer-created.
    */
-  readonly origin?: PostureApiBaseFindingTypeOriginEnumKey | undefined;
+  readonly origin?: PostureBaseFindingTypeOriginEnumKey | undefined;
   /**
    * @description Whether evaluation of this finding type is suspended by an operator. Present only when true.
    */
   readonly quarantined?: boolean | undefined;
-  severity: PostureApiSeverityEnumKey & string;
+  severity: PostureSeverityEnumKey & string;
   /**
    * @description Timestamp when the finding type was last updated.
    *
@@ -75718,7 +76241,7 @@ export type PostureApiBaseFindingType = {
 /**
  * @description DLP context information for a finding.
  */
-export type PostureApiDlpContext = {
+export type PostureDlpContext = {
   /**
    * @description When the DLP context was created.
    *
@@ -75782,18 +76305,18 @@ export type PostureApiDlpContext = {
   readonly updated: string;
 }
 
-export const postureApiCredentialHealthStatusEnum = {
+export const postureCredentialHealthStatusEnum = {
   Initializing: 'Initializing',
   Healthy: 'Healthy',
   Unhealthy: 'Unhealthy',
 } as const;
 
-export type PostureApiCredentialHealthStatusEnumKey = (typeof postureApiCredentialHealthStatusEnum)[keyof typeof postureApiCredentialHealthStatusEnum]
+export type PostureCredentialHealthStatusEnumKey = (typeof postureCredentialHealthStatusEnum)[keyof typeof postureCredentialHealthStatusEnum]
 
 /**
  * @description Policy configuration for an integration.
  */
-export type PostureApiIntegrationPolicy = {
+export type PostureIntegrationPolicy = {
   /**
    * @description OAuth client ID for the policy.
    */
@@ -75836,7 +76359,7 @@ export type PostureApiIntegrationPolicy = {
 /**
  * @description Information about a vendor/service provider.
  */
-export type PostureApiVendor = {
+export type PostureVendor = {
   /**
    * @description Detailed information about what kinds of issues are detected for this vendor.
    * @example Identify important security issues across your Google Workspace account ranging from shadow IT, misconfigurations, user access, and more.
@@ -75888,7 +76411,7 @@ export type PostureApiVendor = {
 /**
  * @description Information about a Zero Trust product integration.
  */
-export type PostureApiZeroTrustProduct = {
+export type PostureZeroTrustProduct = {
   /**
    * @description Brief description of the Zero Trust Product.
    * @example example
@@ -75915,7 +76438,7 @@ export type PostureApiZeroTrustProduct = {
 /**
  * @description Summary information about an integration.
  */
-export type PostureApiIntegrationSummary = {
+export type PostureIntegrationSummary = {
   /**
    * @description When entity was created.
    *
@@ -75927,7 +76450,7 @@ export type PostureApiIntegrationSummary = {
    * @description Health status of integration credentials.
    * @example Healthy
    */
-  credential_health_status?: PostureApiCredentialHealthStatusEnumKey | undefined;
+  credential_health_status?: PostureCredentialHealthStatusEnumKey | undefined;
   /**
    * @description The date and time when the integration credentials will expire.
    *
@@ -75970,7 +76493,7 @@ export type PostureApiIntegrationSummary = {
    * @description Policy configuration for an integration.
    * @example {"compliance_level":"standard","dlp_enabled":true,"id":"d647642e-09ac-4b34-8acc-ac30f57adc2c","name":"Google Workspace Standard Policy"}
    */
-  policy: PostureApiIntegrationPolicy;
+  policy: PostureIntegrationPolicy;
   /**
    * @description Current status of the integration.
    * @example Healthy
@@ -75997,17 +76520,17 @@ export type PostureApiIntegrationSummary = {
   /**
    * @description Information about a vendor/service provider.
    */
-  vendor: PostureApiVendor;
+  vendor: PostureVendor;
   /**
    * @description Zero Trust products associated with this integration.
    */
-  readonly zt_enrollments: PostureApiZeroTrustProduct[];
+  readonly zt_enrollments: PostureZeroTrustProduct[];
 }
 
 /**
  * @description Content asset with DLP information.
  */
-export type PostureApiContentAsset = {
+export type PostureContentAsset = {
   /**
    * @description Unique identifier for the asset.
    *
@@ -76023,7 +76546,7 @@ export type PostureApiContentAsset = {
   /**
    * @description DLP context information for this asset.
    */
-  dlp_contexts: PostureApiDlpContext[];
+  dlp_contexts: PostureDlpContext[];
   /**
    * @description Number of DLP profiles that flagged this asset.
    * @example 2
@@ -76037,7 +76560,7 @@ export type PostureApiContentAsset = {
   /**
    * @description Summary information about an integration.
    */
-  integration: PostureApiIntegrationSummary;
+  integration: PostureIntegrationSummary;
   /**
    * @description Most recent date this asset was flagged.
    *
@@ -76050,7 +76573,7 @@ export type PostureApiContentAsset = {
 /**
  * @description Entry within a DLP profile.
  */
-export type PostureApiDLPProfileEntry = {
+export type PostureDLPProfileEntry = {
   /**
    * @description Unique identifier for the DLP profile entry.
    *
@@ -76075,11 +76598,11 @@ export type PostureApiDLPProfileEntry = {
 /**
  * @description DLP profile configuration.
  */
-export type PostureApiDLPProfile = {
+export type PostureDLPProfile = {
   /**
    * @description Entries contained within this DLP profile.
    */
-  entries: PostureApiDLPProfileEntry[];
+  entries: PostureDLPProfileEntry[];
   /**
    * @description Unique identifier for the DLP profile.
    *
@@ -76094,22 +76617,22 @@ export type PostureApiDLPProfile = {
   name: string;
 }
 
-export const postureApiDirectionEnum = {
+export const postureDirectionEnum = {
   asc: 'asc',
   desc: 'desc',
 } as const;
 
-export type PostureApiDirectionEnumKey = (typeof postureApiDirectionEnum)[keyof typeof postureApiDirectionEnum]
+export type PostureDirectionEnumKey = (typeof postureDirectionEnum)[keyof typeof postureDirectionEnum]
 
 /**
  * @description Generic ordering specification.
  */
-export type PostureApiOrder = {
+export type PostureOrder = {
   /**
    * @description Sort direction.
    * @example asc
    */
-  direction: PostureApiDirectionEnumKey;
+  direction: PostureDirectionEnumKey;
   /**
    * @description Field name to order by.
    * @example instance_count
@@ -76117,24 +76640,24 @@ export type PostureApiOrder = {
   name: string;
 }
 
-export const postureApiContentOrderNameEnum = {
+export const postureContentOrderNameEnum = {
   asset_name: 'asset_name',
   dlp_profile_count: 'dlp_profile_count',
   integration_name: 'integration_name',
   latest_affliction_date: 'latest_affliction_date',
 } as const;
 
-export type PostureApiContentOrderNameEnumKey = (typeof postureApiContentOrderNameEnum)[keyof typeof postureApiContentOrderNameEnum]
+export type PostureContentOrderNameEnumKey = (typeof postureContentOrderNameEnum)[keyof typeof postureContentOrderNameEnum]
 
-export type PostureApiContentOrder = PostureApiOrder & {
+export type PostureContentOrder = PostureOrder & {
   /**
    * @description Content-specific field names for ordering.
    * @example asset_name
    */
-  name: PostureApiContentOrderNameEnumKey;
+  name: PostureContentOrderNameEnumKey;
 }
 
-export const postureApiVendorsEnum = {
+export const postureVendorsEnum = {
   ANTHROPIC: 'ANTHROPIC',
   AWS: 'AWS',
   BITBUCKET: 'BITBUCKET',
@@ -76154,12 +76677,12 @@ export const postureApiVendorsEnum = {
   ZOOM: 'ZOOM',
 } as const;
 
-export type PostureApiVendorsEnumKey = (typeof postureApiVendorsEnum)[keyof typeof postureApiVendorsEnum]
+export type PostureVendorsEnumKey = (typeof postureVendorsEnum)[keyof typeof postureVendorsEnum]
 
 /**
  * @description Request body for creating content exports.
  */
-export type PostureApiContentExportRequest = {
+export type PostureContentExportRequest = {
   /**
    * @description Filter by DLP profile IDs.
    * @example ["e91a2360-da51-4fdf-9711-bcdecd462614"]
@@ -76168,7 +76691,7 @@ export type PostureApiContentExportRequest = {
   /**
    * @description DLP profile metadata for the export.
    */
-  dlp_profile_information: PostureApiDLPProfile[];
+  dlp_profile_information: PostureDLPProfile[];
   /**
    * @description Filter by integration IDs.
    * @example ["c416bc38-75dc-425f-ae25-c37b5df5c37f"]
@@ -76191,7 +76714,7 @@ export type PostureApiContentExportRequest = {
   /**
    * @description Ordering specifications for the export.
    */
-  orders?: PostureApiContentOrder[] | undefined;
+  orders?: PostureContentOrder[] | undefined;
   /**
    * @description Search term to filter content.
    * @example sensitive
@@ -76201,10 +76724,10 @@ export type PostureApiContentExportRequest = {
    * @description Filter by vendor types.
    * @example ["GOOGLE_WORKSPACE"]
    */
-  vendors?: PostureApiVendorsEnumKey[] | undefined;
+  vendors?: PostureVendorsEnumKey[] | undefined;
 }
 
-export type PostureApiCreateAssetRemediationJobsResponse = PostureApiApiResponseCommon & {
+export type PostureCreateAssetRemediationJobsResponse = PostureApiResponseCommon & {
   /**
    * @description Created, existing, and failed asset remediation jobs for the request.
    */
@@ -76212,22 +76735,22 @@ export type PostureApiCreateAssetRemediationJobsResponse = PostureApiApiResponse
     /**
      * @description Jobs created by this request and handed to the remediation queue.
      */
-    created: PostureApiAssetRemediationJob[];
+    created: PostureAssetRemediationJob[];
     /**
      * @description Jobs already active for an asset in the request. At most one job per asset is active at a time, so no new job was created for these assets.
      */
-    existing: PostureApiAssetRemediationJob[];
+    existing: PostureAssetRemediationJob[];
     /**
      * @description Assets no job could be created or enqueued for.
      */
-    failed: PostureApiAssetRemediationJobFailure[];
+    failed: PostureAssetRemediationJobFailure[];
   };
 }
 
 /**
  * @description A remediation action to be executed.
  */
-export type PostureApiPolicyRemediationActionInput = {
+export type PosturePolicyRemediationActionInput = {
   /**
    * @description The ID of the remediation type to execute.
    *
@@ -76240,7 +76763,7 @@ export type PostureApiPolicyRemediationActionInput = {
 /**
  * @description A webhook action to be executed.
  */
-export type PostureApiPolicyWebhookActionInput = {
+export type PosturePolicyWebhookActionInput = {
   /**
    * @description The ID of the webhook configuration to use.
    *
@@ -76255,27 +76778,27 @@ export type PostureApiPolicyWebhookActionInput = {
  * A policy must contain at least one action across all groups and may include
  * at most one remediation.
  */
-export type PostureApiPolicyActionsInput = {
+export type PosturePolicyActionsInput = {
   /**
    * @description Remediation actions to execute (at most one).
    */
-  remediation_types?: PostureApiPolicyRemediationActionInput[] | undefined;
+  remediation_types?: PosturePolicyRemediationActionInput[] | undefined;
   /**
    * @description Webhook actions to execute.
    */
-  webhook_configs?: PostureApiPolicyWebhookActionInput[] | undefined;
+  webhook_configs?: PosturePolicyWebhookActionInput[] | undefined;
 }
 
 /**
  * @description Request body for creating a new policy configuration.
  */
-export type PostureApiCreatePolicyRequest = {
+export type PostureCreatePolicyRequest = {
   /**
    * @description Actions to execute when this policy is triggered, grouped by action type.
    * A policy must contain at least one action across all groups and may include
    * at most one remediation.
    */
-  actions: PostureApiPolicyActionsInput;
+  actions: PosturePolicyActionsInput;
   /**
    * @description When true, the policy applies to all integrations for the account. When false, integration_ids must be provided.
    * @example false
@@ -76312,21 +76835,21 @@ export type PostureApiCreatePolicyRequest = {
   integration_ids?: string[] | undefined;
 }
 
-export const postureApiRemediationJobTriggeredByActorEnum = {
+export const postureRemediationJobTriggeredByActorEnum = {
   user: 'user',
   account_token: 'account_token',
 } as const;
 
-export type PostureApiRemediationJobTriggeredByActorEnumKey = (typeof postureApiRemediationJobTriggeredByActorEnum)[keyof typeof postureApiRemediationJobTriggeredByActorEnum]
+export type PostureRemediationJobTriggeredByActorEnumKey = (typeof postureRemediationJobTriggeredByActorEnum)[keyof typeof postureRemediationJobTriggeredByActorEnum]
 
 /**
  * @description Information about a remediation job.
  */
-export type PostureApiRemediationJob = {
+export type PostureRemediationJob = {
   /**
    * @description Asset information for a remediation job.
    */
-  asset: PostureApiRemediationJobAsset;
+  asset: PostureRemediationJobAsset;
   /**
    * @description When the remediation job was created.
    *
@@ -76386,12 +76909,12 @@ export type PostureApiRemediationJob = {
    * @description Status of a remediation job.
    * @example pending
    */
-  status: PostureApiRemediationJobStatusEnumKey;
+  status: PostureRemediationJobStatusEnumKey;
   /**
    * @description Type of actor that triggered the remediation job. Null on legacy rows created before this column was populated.
    * @example user
    */
-  triggered_by_actor?: (PostureApiRemediationJobTriggeredByActorEnumKey | null) | undefined;
+  triggered_by_actor?: (PostureRemediationJobTriggeredByActorEnumKey | null) | undefined;
   /**
    * @description ID of the actor that triggered the job. Meaning depends on triggered_by_actor. Null on legacy rows.
    * @example 0123456789abcdef0123456789abcdef
@@ -76407,7 +76930,7 @@ export type PostureApiRemediationJob = {
 /**
  * @description Information about a failed remediation job creation.
  */
-export type PostureApiRemediationJobFailure = {
+export type PostureRemediationJobFailure = {
   /**
    * @description Error message describing the failure.
    * @example Failed to create remediation job
@@ -76425,7 +76948,7 @@ export type PostureApiRemediationJobFailure = {
 /**
  * @description Response for remediation job creation requests.
  */
-export type PostureApiCreateRemediationJobResponse = {
+export type PostureCreateRemediationJobResponse = {
   /**
    * @description Array of error messages.
    * @example []
@@ -76440,11 +76963,11 @@ export type PostureApiCreateRemediationJobResponse = {
     /**
      * @description Successfully created remediation jobs.
      */
-    created: PostureApiRemediationJob[];
+    created: PostureRemediationJob[];
     /**
      * @description Failed remediation job creation attempts.
      */
-    failed: PostureApiRemediationJobFailure[];
+    failed: PostureRemediationJobFailure[];
   };
   /**
    * @description Whether the API call was successful.
@@ -76456,7 +76979,7 @@ export type PostureApiCreateRemediationJobResponse = {
 /**
  * @description Request body for creating up to 100 webhook jobs. The number of jobs is the product of webhook_ids and finding_instance_ids.
  */
-export type PostureApiCreateWebhookJobsRequest = {
+export type PostureCreateWebhookJobsRequest = {
   /**
    * @description Array of finding instance IDs to send to the webhooks.
    * @example ["770e8400-e29b-41d4-a716-446655440002","660e8400-e29b-41d4-a716-446655440001"]
@@ -76469,19 +76992,19 @@ export type PostureApiCreateWebhookJobsRequest = {
   webhook_ids: string[];
 }
 
-export const postureApiWebhookJobFailureReasonEnum = {
+export const postureWebhookJobFailureReasonEnum = {
   'Permission Denied': 'Permission Denied',
   'Integration Unavailable': 'Integration Unavailable',
   'Service Temporarily Unavailable': 'Service Temporarily Unavailable',
   'System Error': 'System Error',
 } as const;
 
-export type PostureApiWebhookJobFailureReasonEnumKey = (typeof postureApiWebhookJobFailureReasonEnum)[keyof typeof postureApiWebhookJobFailureReasonEnum]
+export type PostureWebhookJobFailureReasonEnumKey = (typeof postureWebhookJobFailureReasonEnum)[keyof typeof postureWebhookJobFailureReasonEnum]
 
 /**
  * @description Parameters for a webhook job.
  */
-export type PostureApiWebhookJobParameters = {
+export type PostureWebhookJobParameters = {
   /**
    * @description ID of the finding instance.
    *
@@ -76491,26 +77014,26 @@ export type PostureApiWebhookJobParameters = {
   finding_instance_id: string;
 }
 
-export const postureApiWebhookJobStatusEnum = {
+export const postureWebhookJobStatusEnum = {
   pending: 'pending',
   processing: 'processing',
   completed: 'completed',
   failed: 'failed',
 } as const;
 
-export type PostureApiWebhookJobStatusEnumKey = (typeof postureApiWebhookJobStatusEnum)[keyof typeof postureApiWebhookJobStatusEnum]
+export type PostureWebhookJobStatusEnumKey = (typeof postureWebhookJobStatusEnum)[keyof typeof postureWebhookJobStatusEnum]
 
-export const postureApiWebhookJobActorTypeEnum = {
+export const postureWebhookJobActorTypeEnum = {
   user: 'user',
   account_token: 'account_token',
 } as const;
 
-export type PostureApiWebhookJobActorTypeEnumKey = (typeof postureApiWebhookJobActorTypeEnum)[keyof typeof postureApiWebhookJobActorTypeEnum]
+export type PostureWebhookJobActorTypeEnumKey = (typeof postureWebhookJobActorTypeEnum)[keyof typeof postureWebhookJobActorTypeEnum]
 
 /**
  * @description Information about a webhook job.
  */
-export type PostureApiWebhookJob = {
+export type PostureWebhookJob = {
   /**
    * @description Asset data associated with this webhook job.
    */
@@ -76533,7 +77056,7 @@ export type PostureApiWebhookJob = {
   /**
    * @description Reason for webhook job failure.
    */
-  failure_reason?: PostureApiWebhookJobFailureReasonEnumKey | undefined;
+  failure_reason?: PostureWebhookJobFailureReasonEnumKey | undefined;
   /**
    * @description Unique identifier for the webhook job.
    *
@@ -76558,15 +77081,15 @@ export type PostureApiWebhookJob = {
   /**
    * @description Parameters for a webhook job.
    */
-  parameters: PostureApiWebhookJobParameters;
+  parameters: PostureWebhookJobParameters;
   /**
    * @description Status of a webhook job.
    */
-  status: PostureApiWebhookJobStatusEnumKey;
+  status: PostureWebhookJobStatusEnumKey;
   /**
    * @description Type of actor that triggered the webhook job.
    */
-  triggered_by_actor: PostureApiWebhookJobActorTypeEnumKey;
+  triggered_by_actor: PostureWebhookJobActorTypeEnumKey;
   /**
    * @description ID of the actor that triggered the job.
    * @example user@example.com
@@ -76584,7 +77107,7 @@ export type PostureApiWebhookJob = {
 /**
  * @description Information about a failed webhook job creation.
  */
-export type PostureApiWebhookJobFailure = {
+export type PostureWebhookJobFailure = {
   /**
    * @description Error message describing the failure.
    * @example Failed to create webhook job
@@ -76609,23 +77132,23 @@ export type PostureApiWebhookJobFailure = {
 /**
  * @description Response for webhook job creation requests.
  */
-export type PostureApiCreateWebhookJobsResponse = PostureApiApiResponseCommon & {
+export type PostureCreateWebhookJobsResponse = PostureApiResponseCommon & {
   result: {
     /**
      * @description Successfully created webhook jobs.
      */
-    created: PostureApiWebhookJob[];
+    created: PostureWebhookJob[];
     /**
      * @description Failed webhook job creation attempts.
      */
-    failed: PostureApiWebhookJobFailure[];
+    failed: PostureWebhookJobFailure[];
   };
 }
 
 /**
  * @description A header to include in webhook requests. On Create/Evaluate, both key and value are required. On Update, omitting value means "keep existing value".
  */
-export type PostureApiWebhookHeaderInput = {
+export type PostureWebhookHeaderInput = {
   /**
    * @description Header key name.
    * @maxLength 255
@@ -76640,7 +77163,7 @@ export type PostureApiWebhookHeaderInput = {
   value?: (string | null) | undefined;
 }
 
-export const postureApiCreateWebhookRequestAuthenticationTypeEnum = {
+export const postureCreateWebhookRequestAuthenticationTypeEnum = {
   'Basic Auth': 'Basic Auth',
   None: 'None',
   'Bearer Auth': 'Bearer Auth',
@@ -76648,24 +77171,24 @@ export const postureApiCreateWebhookRequestAuthenticationTypeEnum = {
   'HMAC-Signing': 'HMAC-Signing',
 } as const;
 
-export type PostureApiCreateWebhookRequestAuthenticationTypeEnumKey = (typeof postureApiCreateWebhookRequestAuthenticationTypeEnum)[keyof typeof postureApiCreateWebhookRequestAuthenticationTypeEnum]
+export type PostureCreateWebhookRequestAuthenticationTypeEnumKey = (typeof postureCreateWebhookRequestAuthenticationTypeEnum)[keyof typeof postureCreateWebhookRequestAuthenticationTypeEnum]
 
-export const postureApiCreateWebhookRequestStatusEnum = {
+export const postureCreateWebhookRequestStatusEnum = {
   enabled: 'enabled',
   disabled: 'disabled',
 } as const;
 
-export type PostureApiCreateWebhookRequestStatusEnumKey = (typeof postureApiCreateWebhookRequestStatusEnum)[keyof typeof postureApiCreateWebhookRequestStatusEnum]
+export type PostureCreateWebhookRequestStatusEnumKey = (typeof postureCreateWebhookRequestStatusEnum)[keyof typeof postureCreateWebhookRequestStatusEnum]
 
 /**
  * @description Request body for creating a new webhook configuration.
  */
-export type PostureApiCreateWebhookRequest = {
+export type PostureCreateWebhookRequest = {
   /**
    * @description Type of authentication used for the webhook.
    * @example HMAC-Signing
    */
-  authentication_type: PostureApiCreateWebhookRequestAuthenticationTypeEnumKey;
+  authentication_type: PostureCreateWebhookRequestAuthenticationTypeEnumKey;
   /**
    * @description Target URL for the webhook configuration. Where resulting data will be sent.
    *
@@ -76677,7 +77200,7 @@ export type PostureApiCreateWebhookRequest = {
    * @description List of custom headers to include in webhook requests.
    * @example [{"key":"X-Custom-Header","value":"value"}]
    */
-  headers?: PostureApiWebhookHeaderInput[] | undefined;
+  headers?: PostureWebhookHeaderInput[] | undefined;
   /**
    * @description Account-specified display label for the webhook configuration.
    * @example Send to Slack
@@ -76693,13 +77216,13 @@ export type PostureApiCreateWebhookRequest = {
    * @default 'enabled'
    * @example enabled
    */
-  status?: PostureApiCreateWebhookRequestStatusEnumKey | undefined;
+  status?: PostureCreateWebhookRequestStatusEnumKey | undefined;
 }
 
 /**
  * @description Response from DeletePolicy operation.
  */
-export type PostureApiDeletePolicyResponse = {
+export type PostureDeletePolicyResponse = {
   /**
    * @description ID of the policy deleted.
    *
@@ -76709,7 +77232,7 @@ export type PostureApiDeletePolicyResponse = {
   id: string;
 }
 
-export const postureApiEvaluateNewWebhookRequestAuthenticationTypeEnum = {
+export const postureEvaluateNewWebhookRequestAuthenticationTypeEnum = {
   'Basic Auth': 'Basic Auth',
   None: 'None',
   'Bearer Auth': 'Bearer Auth',
@@ -76717,17 +77240,17 @@ export const postureApiEvaluateNewWebhookRequestAuthenticationTypeEnum = {
   'HMAC-Signing': 'HMAC-Signing',
 } as const;
 
-export type PostureApiEvaluateNewWebhookRequestAuthenticationTypeEnumKey = (typeof postureApiEvaluateNewWebhookRequestAuthenticationTypeEnum)[keyof typeof postureApiEvaluateNewWebhookRequestAuthenticationTypeEnum]
+export type PostureEvaluateNewWebhookRequestAuthenticationTypeEnumKey = (typeof postureEvaluateNewWebhookRequestAuthenticationTypeEnum)[keyof typeof postureEvaluateNewWebhookRequestAuthenticationTypeEnum]
 
 /**
  * @description Request body for testing a webhook configuration before creating it.
  */
-export type PostureApiEvaluateNewWebhookRequest = {
+export type PostureEvaluateNewWebhookRequest = {
   /**
    * @description Type of authentication to use for the test webhook request.
    * @example HMAC-Signing
    */
-  authentication_type: PostureApiEvaluateNewWebhookRequestAuthenticationTypeEnumKey;
+  authentication_type: PostureEvaluateNewWebhookRequestAuthenticationTypeEnumKey;
   /**
    * @description Target URL to send the test webhook event to.
    *
@@ -76739,7 +77262,7 @@ export type PostureApiEvaluateNewWebhookRequest = {
    * @description List of custom headers to include in the test webhook request.
    * @example [{"key":"X-Custom-Header","value":"value"}]
    */
-  headers?: PostureApiWebhookHeaderInput[] | undefined;
+  headers?: PostureWebhookHeaderInput[] | undefined;
   /**
    * @description Secret key used for HMAC signing when authentication_type is "HMAC-Signing".
    * @example my-secret-key
@@ -76750,7 +77273,7 @@ export type PostureApiEvaluateNewWebhookRequest = {
 /**
  * @description Response body for webhook evaluation test results.
  */
-export type PostureApiEvaluateNewWebhookResponse = {
+export type PostureEvaluateNewWebhookResponse = {
   /**
    * @description Human-readable message describing the test result.
    * @example Webhook test successful
@@ -76768,7 +77291,7 @@ export type PostureApiEvaluateNewWebhookResponse = {
   success: boolean;
 }
 
-export const postureApiStatusEnum = {
+export const postureStatusEnum = {
   Pending: 'Pending',
   Success: 'Success',
   Failure: 'Failure',
@@ -76776,21 +77299,21 @@ export const postureApiStatusEnum = {
   'In-Progress': 'In-Progress',
 } as const;
 
-export type PostureApiStatusEnumKey = (typeof postureApiStatusEnum)[keyof typeof postureApiStatusEnum]
+export type PostureStatusEnumKey = (typeof postureStatusEnum)[keyof typeof postureStatusEnum]
 
-export const postureApiExportJobTypeEnum = {
+export const postureExportJobTypeEnum = {
   finding: 'finding',
   findingInstance: 'findingInstance',
   content: 'content',
   remediationJob: 'remediationJob',
 } as const;
 
-export type PostureApiExportJobTypeEnumKey = (typeof postureApiExportJobTypeEnum)[keyof typeof postureApiExportJobTypeEnum]
+export type PostureExportJobTypeEnumKey = (typeof postureExportJobTypeEnum)[keyof typeof postureExportJobTypeEnum]
 
 /**
  * @description Information about an export job.
  */
-export type PostureApiExportJob = {
+export type PostureExportJob = {
   /**
    * @description The URL by which the successfully created export can be downloaded by the end users.
    *
@@ -76826,12 +77349,12 @@ export type PostureApiExportJob = {
    * @description Status of an export job.
    * @example Success
    */
-  status: PostureApiStatusEnumKey;
+  status: PostureStatusEnumKey;
   /**
    * @description Type of export job.
    * @example finding
    */
-  type: PostureApiExportJobTypeEnumKey;
+  type: PostureExportJobTypeEnumKey;
   /**
    * @description ID of the export-requesting user.
    * @maxLength 128
@@ -76843,7 +77366,7 @@ export type PostureApiExportJob = {
 /**
  * @description Remediation guide information for a finding.
  */
-export type PostureApiFindingRemediation = {
+export type PostureFindingRemediation = {
   /**
    * @description Relevant Compliance Frameworks.
    * @example ["SOC2","ISO27001"]
@@ -76878,13 +77401,13 @@ export type PostureApiFindingRemediation = {
   threat: string;
 } | null
 
-export type PostureApiFindingType = PostureApiBaseFindingType & {
+export type PostureFindingType = PostureBaseFindingType & {
   /**
    * @description Remediation guide information for a finding.
    */
-  remediation?: (PostureApiFindingRemediation | null) | undefined;
+  remediation?: (PostureFindingRemediation | null) | undefined;
 } & {
-  category: PostureApiFindingCategory & object;
+  category: PostureFindingCategory & object;
 } & {
   /**
    * @description The unique identifier of the finding.
@@ -76903,9 +77426,9 @@ export type PostureApiFindingType = PostureApiBaseFindingType & {
   /**
    * @description Remediation guide information for a finding.
    */
-  remediation: PostureApiFindingRemediation | null;
+  remediation: PostureFindingRemediation | null;
 } & {
-  severity: PostureApiSeverityEnumKey & string;
+  severity: PostureSeverityEnumKey & string;
 } & {
   /**
    * @description The SaaS/Cloud vendor of the platform with which the finding is associated.
@@ -76917,7 +77440,7 @@ export type PostureApiFindingType = PostureApiBaseFindingType & {
 /**
  * @description Override information for finding severity.
  */
-export type PostureApiFindingSeverityOverride = {
+export type PostureFindingSeverityOverride = {
   /**
    * @description User ID who created the override.
    * @example 1234
@@ -76927,13 +77450,13 @@ export type PostureApiFindingSeverityOverride = {
    * @description The severity level of a finding.
    * @example High
    */
-  severity: PostureApiSeverityEnumKey;
+  severity: PostureSeverityEnumKey;
 }
 
 /**
  * @description Aggregated finding information with counts and metadata. This is optimized for list API queries and represents a finding along with its instance statistics.
  */
-export type PostureApiFinding = {
+export type PostureFinding = {
   /**
    * @description Number of active problematic instances identified in the security finding.
    * @example 5
@@ -76944,7 +77467,7 @@ export type PostureApiFinding = {
    * @example 2
    */
   readonly archived_count: number;
-  finding: PostureApiFindingType;
+  finding: PostureFindingType;
   /**
    * @description Base64 encoded identifier of the security finding.
    * @example MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxOjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMgo=
@@ -76963,7 +77486,7 @@ export type PostureApiFinding = {
   /**
    * @description Summary information about an integration.
    */
-  integration: PostureApiIntegrationSummary;
+  integration: PostureIntegrationSummary;
   /**
    * @description Timestamp of the latest affliction date of an active finding.
    *
@@ -76975,13 +77498,13 @@ export type PostureApiFinding = {
    * @description Override information for finding severity.
    * @example {"created_by":"1234","severity":"Critical"}
    */
-  severity_override?: PostureApiFindingSeverityOverride | undefined;
+  severity_override?: PostureFindingSeverityOverride | undefined;
 }
 
 /**
  * @description Request body for bulk actions on findings.
  */
-export type PostureApiFindingBulkActionRequest = {
+export type PostureFindingBulkActionRequest = {
   /**
    * @description A list of finding IDs to pass along.
    * @example ["MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxOjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMgo="]
@@ -76989,7 +77512,7 @@ export type PostureApiFindingBulkActionRequest = {
   checks: string[];
 }
 
-export const postureApiFindingExportOrderFilterRequestNameEnum = {
+export const postureFindingExportOrderFilterRequestNameEnum = {
   instance_count: 'instance_count',
   'finding.name': 'finding.name',
   'integration.name': 'integration.name',
@@ -76997,44 +77520,44 @@ export const postureApiFindingExportOrderFilterRequestNameEnum = {
   severity: 'severity',
 } as const;
 
-export type PostureApiFindingExportOrderFilterRequestNameEnumKey = (typeof postureApiFindingExportOrderFilterRequestNameEnum)[keyof typeof postureApiFindingExportOrderFilterRequestNameEnum]
+export type PostureFindingExportOrderFilterRequestNameEnumKey = (typeof postureFindingExportOrderFilterRequestNameEnum)[keyof typeof postureFindingExportOrderFilterRequestNameEnum]
 
 /**
  * @description Order specification for finding exports.
  */
-export type PostureApiFindingExportOrderFilterRequest = {
+export type PostureFindingExportOrderFilterRequest = {
   /**
    * @description Sort direction.
    * @example asc
    */
-  direction: PostureApiDirectionEnumKey;
+  direction: PostureDirectionEnumKey;
   /**
    * @description Which field to use when ordering the findings.
    * @example instance_count
    */
-  name: PostureApiFindingExportOrderFilterRequestNameEnumKey;
+  name: PostureFindingExportOrderFilterRequestNameEnumKey;
 }
 
-export const postureApiSeveritiesEnum = {
+export const postureSeveritiesEnum = {
   CRITICAL: 'CRITICAL',
   HIGH: 'HIGH',
   MEDIUM: 'MEDIUM',
   LOW: 'LOW',
 } as const;
 
-export type PostureApiSeveritiesEnumKey = (typeof postureApiSeveritiesEnum)[keyof typeof postureApiSeveritiesEnum]
+export type PostureSeveritiesEnumKey = (typeof postureSeveritiesEnum)[keyof typeof postureSeveritiesEnum]
 
-export const postureApiFindingExportFilterRequestProductEnum = {
+export const postureFindingExportFilterRequestProductEnum = {
   SaaS: 'SaaS',
   Cloud: 'Cloud',
 } as const;
 
-export type PostureApiFindingExportFilterRequestProductEnumKey = (typeof postureApiFindingExportFilterRequestProductEnum)[keyof typeof postureApiFindingExportFilterRequestProductEnum]
+export type PostureFindingExportFilterRequestProductEnumKey = (typeof postureFindingExportFilterRequestProductEnum)[keyof typeof postureFindingExportFilterRequestProductEnum]
 
 /**
  * @description Filter specification for findings export jobs.
  */
-export type PostureApiFindingExportFilterRequest = {
+export type PostureFindingExportFilterRequest = {
   /**
    * @description Filter for only the ignored findings. Set to false to only see active items.
    * @example true
@@ -77062,12 +77585,12 @@ export type PostureApiFindingExportFilterRequest = {
   /**
    * @description Which fields to use when ordering the findings.
    */
-  orders?: PostureApiFindingExportOrderFilterRequest[] | undefined;
+  orders?: PostureFindingExportOrderFilterRequest[] | undefined;
   /**
    * @description Filter by finding's category product.
    * @example SaaS
    */
-  product?: PostureApiFindingExportFilterRequestProductEnumKey | undefined;
+  product?: PostureFindingExportFilterRequestProductEnumKey | undefined;
   /**
    * @description A search term.
    * @example public access
@@ -77077,18 +77600,18 @@ export type PostureApiFindingExportFilterRequest = {
    * @description Filter by severity levels.
    * @example ["CRITICAL"]
    */
-  severities?: PostureApiSeveritiesEnumKey[] | undefined;
+  severities?: PostureSeveritiesEnumKey[] | undefined;
   /**
    * @description Filter by vendor types.
    * @example ["AWS"]
    */
-  vendors?: PostureApiVendorsEnumKey[] | undefined;
+  vendors?: PostureVendorsEnumKey[] | undefined;
 }
 
 /**
  * @description Summary information about a remediation job.
  */
-export type PostureApiRemediationJobSummary = {
+export type PostureRemediationJobSummary = {
   /**
    * @description When the remediation job was created.
    *
@@ -77112,21 +77635,21 @@ export type PostureApiRemediationJobSummary = {
    * @description Status of a remediation job.
    * @example pending
    */
-  status: PostureApiRemediationJobStatusEnumKey;
+  status: PostureRemediationJobStatusEnumKey;
 }
 
-export const postureApiWebhookInvocationSummaryLatestJobStatusEnum = {
+export const postureWebhookInvocationSummaryLatestJobStatusEnum = {
   pending: 'pending',
   processing: 'processing',
   completed: 'completed',
 } as const;
 
-export type PostureApiWebhookInvocationSummaryLatestJobStatusEnumKey = (typeof postureApiWebhookInvocationSummaryLatestJobStatusEnum)[keyof typeof postureApiWebhookInvocationSummaryLatestJobStatusEnum]
+export type PostureWebhookInvocationSummaryLatestJobStatusEnumKey = (typeof postureWebhookInvocationSummaryLatestJobStatusEnum)[keyof typeof postureWebhookInvocationSummaryLatestJobStatusEnum]
 
 /**
  * @description Summary of the most recent webhook job invocation for a specific webhook configuration.
  */
-export type PostureApiWebhookInvocationSummary = {
+export type PostureWebhookInvocationSummary = {
   /**
    * @description The most recent webhook job for this webhook configuration.
    */
@@ -77154,7 +77677,7 @@ export type PostureApiWebhookInvocationSummary = {
      * @description Current status of the webhook job.
      * @example pending
      */
-    status: PostureApiWebhookInvocationSummaryLatestJobStatusEnumKey;
+    status: PostureWebhookInvocationSummaryLatestJobStatusEnumKey;
   };
   /**
    * @description Unique identifier for the webhook configuration.
@@ -77173,7 +77696,7 @@ export type PostureApiWebhookInvocationSummary = {
 /**
  * @description A specific instance of a security finding. In the API interface, we refer to the 'finding' table in our DB as finding instances, optimized for the p99 use case.
  */
-export type PostureApiFindingInstance = {
+export type PostureFindingInstance = {
   /**
    * @description When this specific instance was identified.
    *
@@ -77185,11 +77708,11 @@ export type PostureApiFindingInstance = {
    * @description Asset information including metadata and categorization.
    * @example {"external_id":"external-file-id-123","id":"8a043daf-def4-403e-9d28-da2e93d9b824","link":"https://slack-files.com/TYJH37DCK-E0238GG6B8-92fd5y5674","name":"Public.svg"}
    */
-  asset: PostureApiAsset;
+  asset: PostureAsset;
   /**
    * @description DLP context information if this is a content finding.
    */
-  readonly dlp_contexts: PostureApiDlpContext[];
+  readonly dlp_contexts: PostureDlpContext[];
   /**
    * @description Unique identifier for the finding instance.
    *
@@ -77206,17 +77729,17 @@ export type PostureApiFindingInstance = {
   /**
    * @description A list of the 10 most recent remediation jobs for this finding instance, ordered by creation time (most recent first). The 'stale' field indicates whether the remediation job was created before the finding instance's affliction_date (true) or after it (false). If there has never been a remediation job for this finding instance, this field will be an empty array.
    */
-  remediations: PostureApiRemediationJobSummary[];
+  remediations: PostureRemediationJobSummary[];
   /**
    * @description The most recent webhook job invocation for each webhook configuration associated with this finding instance. Each entry represents the latest job (any status) per webhook config. The 'stale' field indicates whether the job was invoked before the finding instance's current affliction_date. If no webhook jobs have been created, this field will be an empty array.
    */
-  webhooks: PostureApiWebhookInvocationSummary[];
+  webhooks: PostureWebhookInvocationSummary[];
 }
 
 /**
  * @description Request body for bulk actions on finding instances.
  */
-export type PostureApiFindingInstanceBulkActionRequest = {
+export type PostureFindingInstanceBulkActionRequest = {
   /**
    * @description A list of finding instance IDs to pass along.
    * @example ["497f6eca-6276-4993-bfeb-53cbbbba6f08"]
@@ -77224,33 +77747,33 @@ export type PostureApiFindingInstanceBulkActionRequest = {
   check_instances: string[];
 }
 
-export const postureApiFindingInstanceExportOrderFilterRequestNameEnum = {
+export const postureFindingInstanceExportOrderFilterRequestNameEnum = {
   'asset.name': 'asset.name',
   affliction_date: 'affliction_date',
 } as const;
 
-export type PostureApiFindingInstanceExportOrderFilterRequestNameEnumKey = (typeof postureApiFindingInstanceExportOrderFilterRequestNameEnum)[keyof typeof postureApiFindingInstanceExportOrderFilterRequestNameEnum]
+export type PostureFindingInstanceExportOrderFilterRequestNameEnumKey = (typeof postureFindingInstanceExportOrderFilterRequestNameEnum)[keyof typeof postureFindingInstanceExportOrderFilterRequestNameEnum]
 
 /**
  * @description Order specification for finding instance exports.
  */
-export type PostureApiFindingInstanceExportOrderFilterRequest = {
+export type PostureFindingInstanceExportOrderFilterRequest = {
   /**
    * @description Sort direction.
    * @example asc
    */
-  direction: PostureApiDirectionEnumKey;
+  direction: PostureDirectionEnumKey;
   /**
    * @description Which field to use when ordering the finding instances.
    * @example asset.name
    */
-  name: PostureApiFindingInstanceExportOrderFilterRequestNameEnumKey;
+  name: PostureFindingInstanceExportOrderFilterRequestNameEnumKey;
 }
 
 /**
  * @description Filter specification for finding instance exports.
  */
-export type PostureApiFindingInstanceExportFilterRequest = {
+export type PostureFindingInstanceExportFilterRequest = {
   /**
    * @description Filter for archived status.
    * @example false
@@ -77274,7 +77797,7 @@ export type PostureApiFindingInstanceExportFilterRequest = {
    * @description Ordering specifications for the export.
    * @default []
    */
-  orders?: PostureApiFindingInstanceExportOrderFilterRequest[] | undefined;
+  orders?: PostureFindingInstanceExportOrderFilterRequest[] | undefined;
   /**
    * @description A search term.
    * @example sensitive data
@@ -77282,23 +77805,23 @@ export type PostureApiFindingInstanceExportFilterRequest = {
   search?: string | undefined;
 }
 
-export const postureApiFindingTypeOriginEnum = {
+export const postureFindingTypeOriginEnum = {
   custom: 'custom',
   system: 'system',
 } as const;
 
-export type PostureApiFindingTypeOriginEnumKey = (typeof postureApiFindingTypeOriginEnum)[keyof typeof postureApiFindingTypeOriginEnum]
+export type PostureFindingTypeOriginEnumKey = (typeof postureFindingTypeOriginEnum)[keyof typeof postureFindingTypeOriginEnum]
 
-export const postureApiFindingTypeSeverityEnum = {
+export const postureFindingTypeSeverityEnum = {
   critical: 'critical',
   high: 'high',
   medium: 'medium',
   low: 'low',
 } as const;
 
-export type PostureApiFindingTypeSeverityEnumKey = (typeof postureApiFindingTypeSeverityEnum)[keyof typeof postureApiFindingTypeSeverityEnum]
+export type PostureFindingTypeSeverityEnumKey = (typeof postureFindingTypeSeverityEnum)[keyof typeof postureFindingTypeSeverityEnum]
 
-export type PostureApiFindingTypeValidationError = {
+export type PostureFindingTypeValidationError = {
   /**
    * @description Machine-readable identifier for the class of problem, when one is
    * available. Omitted otherwise.
@@ -77341,7 +77864,7 @@ export type PostureApiFindingTypeValidationError = {
 /**
  * @description Pagination and result information.
  */
-export type PostureApiResultInfo = {
+export type PostureResultInfo = {
   /**
    * @description Total number of results for the requested service.
    * @example 1
@@ -77384,19 +77907,19 @@ export type PostureApiResultInfo = {
 /**
  * @description Response structure for paginated collections.
  */
-export type PostureApiApiResponseCollection = {
+export type PostureApiResponseCollection = {
   /**
    * @example []
    */
-  errors: PostureApiMessages;
+  errors: PostureMessages;
   /**
    * @example []
    */
-  messages: PostureApiMessages;
+  messages: PostureMessages;
   /**
    * @description Pagination and result information.
    */
-  result_info: PostureApiResultInfo;
+  result_info: PostureResultInfo;
   /**
    * @description Whether the API call was successful.
    * @example true
@@ -77404,24 +77927,24 @@ export type PostureApiApiResponseCollection = {
   success: boolean;
 }
 
-export type PostureApiPaginatedContentAssetList = PostureApiApiResponseCollection & {
+export type PosturePaginatedContentAssetList = PostureApiResponseCollection & {
   /**
    * @description Array of content asset objects.
    */
-  result?: PostureApiContentAsset[] | undefined;
+  result?: PostureContentAsset[] | undefined;
 }
 
-export type PostureApiPaginatedExportJobList = PostureApiApiResponseCollection & {
+export type PosturePaginatedExportJobList = PostureApiResponseCollection & {
   /**
    * @description Array of export job objects.
    */
-  result?: PostureApiExportJob[] | undefined;
+  result?: PostureExportJob[] | undefined;
 }
 
 /**
  * @description Paginated list of remediation jobs.
  */
-export type PostureApiPaginatedRemediationJobList = {
+export type PosturePaginatedRemediationJobList = {
   /**
    * @description Array of error messages.
    * @example []
@@ -77435,7 +77958,7 @@ export type PostureApiPaginatedRemediationJobList = {
   /**
    * @description Array of remediation job objects.
    */
-  result: PostureApiRemediationJob[];
+  result: PostureRemediationJob[];
   result_info: {
     /**
      * @description Number of results on current page.
@@ -77473,7 +77996,7 @@ export type PostureApiPaginatedRemediationJobList = {
 /**
  * @description Information about a remediation type.
  */
-export type PostureApiRemediationType = {
+export type PostureRemediationType = {
   /**
    * @description A description of the action(s) taken by the remediation type.
    * @example Remove publicly accessible URL granting edit access
@@ -77505,17 +78028,17 @@ export type PostureApiRemediationType = {
   remediation_type: string;
 }
 
-export type PostureApiPaginatedRemediationTypeList = PostureApiApiResponseCollection & {
+export type PosturePaginatedRemediationTypeList = PostureApiResponseCollection & {
   /**
    * @description Array of remediation type objects.
    */
-  result?: PostureApiRemediationType[] | undefined;
+  result?: PostureRemediationType[] | undefined;
 }
 
 /**
  * @description A remediation type configured for the policy.
  */
-export type PostureApiPolicyRemediationTypeResponse = {
+export type PosturePolicyRemediationTypeResponse = {
   /**
    * @description Display name/label of the remediation type.
    * @example Remove Public Access
@@ -77538,7 +78061,7 @@ export type PostureApiPolicyRemediationTypeResponse = {
 /**
  * @description A webhook configuration associated with the policy.
  */
-export type PostureApiPolicyWebhookConfigResponse = {
+export type PosturePolicyWebhookConfigResponse = {
   /**
    * @description Display name/label of the webhook configuration.
    * @example Send to Slack
@@ -77556,21 +78079,21 @@ export type PostureApiPolicyWebhookConfigResponse = {
 /**
  * @description The actions configured for this policy.
  */
-export type PostureApiPolicyActionsResponse = {
+export type PosturePolicyActionsResponse = {
   /**
    * @description List of remediation types that will be executed.
    */
-  remediation_types: PostureApiPolicyRemediationTypeResponse[];
+  remediation_types: PosturePolicyRemediationTypeResponse[];
   /**
    * @description List of webhook configurations that will be triggered.
    */
-  webhook_configs: PostureApiPolicyWebhookConfigResponse[];
+  webhook_configs: PosturePolicyWebhookConfigResponse[];
 }
 
 /**
  * @description A remediation job dispatched during a policy invocation.
  */
-export type PostureApiPolicyLogRemediationResponse = {
+export type PosturePolicyLogRemediationResponse = {
   /**
    * @description Identifier of the remediation job, suitable for cross-referencing with the remediations API.
    * @example rj_001
@@ -77591,7 +78114,7 @@ export type PostureApiPolicyLogRemediationResponse = {
 /**
  * @description A webhook job dispatched during a policy invocation.
  */
-export type PostureApiPolicyLogWebhookResponse = {
+export type PosturePolicyLogWebhookResponse = {
   /**
    * @description User-set nickname of the webhook configuration that fired.
    * @example SOC alerting
@@ -77607,21 +78130,21 @@ export type PostureApiPolicyLogWebhookResponse = {
 /**
  * @description Actions dispatched by the policy consumer for this invocation. Both arrays are always present and may be empty.
  */
-export type PostureApiPolicyLogActionsResponse = {
+export type PosturePolicyLogActionsResponse = {
   /**
    * @description Remediation jobs spawned by this policy invocation.
    */
-  remediations: PostureApiPolicyLogRemediationResponse[];
+  remediations: PosturePolicyLogRemediationResponse[];
   /**
    * @description Webhook jobs dispatched by this policy invocation.
    */
-  webhooks: PostureApiPolicyLogWebhookResponse[];
+  webhooks: PosturePolicyLogWebhookResponse[];
 }
 
 /**
  * @description The policy configuration that fired.
  */
-export type PostureApiPolicyLogPolicyResponse = {
+export type PosturePolicyLogPolicyResponse = {
   /**
    * @description Display name of the policy at the time it ran.
    * @example Auto-remediate publicly shared files
@@ -77637,7 +78160,7 @@ export type PostureApiPolicyLogPolicyResponse = {
 /**
  * @description The finding instance that caused the policy to fire.
  */
-export type PostureApiPolicyLogTriggerResponse = {
+export type PosturePolicyLogTriggerResponse = {
   /**
    * @description When the finding was first detected, in ISO 8601 / RFC3339 format.
    * @example 2026-04-07T13:00:00Z
@@ -77675,15 +78198,15 @@ export type PostureApiPolicyLogTriggerResponse = {
 /**
  * @description A single policy invocation log entry. Each entry represents one execution of a policy against a finding instance.
  */
-export type PostureApiPolicyLogResponse = {
+export type PosturePolicyLogResponse = {
   /**
    * @description Actions dispatched by the policy consumer for this invocation. Both arrays are always present and may be empty.
    */
-  actions: PostureApiPolicyLogActionsResponse;
+  actions: PosturePolicyLogActionsResponse;
   /**
    * @description The policy configuration that fired.
    */
-  policy: PostureApiPolicyLogPolicyResponse;
+  policy: PosturePolicyLogPolicyResponse;
   /**
    * @description When the policy invocation was recorded by ClickHouse, in ClickHouse DateTime format (UTC).
    * @example 2026-04-07 13:00:00
@@ -77692,17 +78215,17 @@ export type PostureApiPolicyLogResponse = {
   /**
    * @description The finding instance that caused the policy to fire.
    */
-  trigger: PostureApiPolicyLogTriggerResponse;
+  trigger: PosturePolicyLogTriggerResponse;
 }
 
 /**
  * @description Response body for a policy configuration.
  */
-export type PostureApiPolicyResponse = {
+export type PosturePolicyResponse = {
   /**
    * @description The actions configured for this policy.
    */
-  actions: PostureApiPolicyActionsResponse;
+  actions: PosturePolicyActionsResponse;
   /**
    * @description When true, the policy applies to all integrations for the account. When false, it applies only to the specified integration_ids.
    * @example false
@@ -77776,17 +78299,17 @@ export type PostureApiPolicyResponse = {
   readonly updated_at: string;
 }
 
-export const postureApiRemediationJobActorTypeEnum = {
+export const postureRemediationJobActorTypeEnum = {
   user: 'user',
   account_token: 'account_token',
 } as const;
 
-export type PostureApiRemediationJobActorTypeEnumKey = (typeof postureApiRemediationJobActorTypeEnum)[keyof typeof postureApiRemediationJobActorTypeEnum]
+export type PostureRemediationJobActorTypeEnumKey = (typeof postureRemediationJobActorTypeEnum)[keyof typeof postureRemediationJobActorTypeEnum]
 
 /**
  * @description Request body for creating remediation jobs.
  */
-export type PostureApiRemediationJobsCreateRequest = {
+export type PostureRemediationJobsCreateRequest = {
   /**
    * @description UUIDs identifying Finding Instances.
    * @example ["3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e","ab7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d7g"]
@@ -77801,7 +78324,7 @@ export type PostureApiRemediationJobsCreateRequest = {
   remediation_type_id: string;
 }
 
-export const postureApiRemediationJobsExportOrderFilterRequestNameEnum = {
+export const postureRemediationJobsExportOrderFilterRequestNameEnum = {
   asset_name: 'asset_name',
   finding_type_name: 'finding_type_name',
   integration_name: 'integration_name',
@@ -77810,28 +78333,28 @@ export const postureApiRemediationJobsExportOrderFilterRequestNameEnum = {
   affliction_date: 'affliction_date',
 } as const;
 
-export type PostureApiRemediationJobsExportOrderFilterRequestNameEnumKey = (typeof postureApiRemediationJobsExportOrderFilterRequestNameEnum)[keyof typeof postureApiRemediationJobsExportOrderFilterRequestNameEnum]
+export type PostureRemediationJobsExportOrderFilterRequestNameEnumKey = (typeof postureRemediationJobsExportOrderFilterRequestNameEnum)[keyof typeof postureRemediationJobsExportOrderFilterRequestNameEnum]
 
 /**
  * @description Order specification for remediation jobs exports.
  */
-export type PostureApiRemediationJobsExportOrderFilterRequest = {
+export type PostureRemediationJobsExportOrderFilterRequest = {
   /**
    * @description Sort direction.
    * @example asc
    */
-  direction: PostureApiDirectionEnumKey;
+  direction: PostureDirectionEnumKey;
   /**
    * @description Which field to use when ordering the remediation jobs.
    * @example last_updated_at
    */
-  name: PostureApiRemediationJobsExportOrderFilterRequestNameEnumKey;
+  name: PostureRemediationJobsExportOrderFilterRequestNameEnumKey;
 }
 
 /**
  * @description Filter specification for remediation jobs export.
  */
-export type PostureApiRemediationJobsExportFilterRequest = {
+export type PostureRemediationJobsExportFilterRequest = {
   /**
    * @description Filter by multiple integration IDs.
    * @example ["55d7337e-1d0a-49fc-9826-925ba40df035"]
@@ -77855,7 +78378,7 @@ export type PostureApiRemediationJobsExportFilterRequest = {
    * @description Ordering specifications for the export.
    * @default []
    */
-  orders?: PostureApiRemediationJobsExportOrderFilterRequest[] | undefined;
+  orders?: PostureRemediationJobsExportOrderFilterRequest[] | undefined;
   /**
    * @description A search term.
    * @example public access
@@ -77865,38 +78388,38 @@ export type PostureApiRemediationJobsExportFilterRequest = {
    * @description Filter by remediation job status.
    * @example ["pending","completed"]
    */
-  status?: PostureApiRemediationJobStatusEnumKey[] | undefined;
+  status?: PostureRemediationJobStatusEnumKey[] | undefined;
 }
 
-export const postureApiTuneFindingSeverityRequestNewSeverityEnum = {
+export const postureTuneFindingSeverityRequestNewSeverityEnum = {
   '1': 1,
   '2': 2,
   '3': 3,
   '4': 4,
 } as const;
 
-export type PostureApiTuneFindingSeverityRequestNewSeverityEnumKey = (typeof postureApiTuneFindingSeverityRequestNewSeverityEnum)[keyof typeof postureApiTuneFindingSeverityRequestNewSeverityEnum]
+export type PostureTuneFindingSeverityRequestNewSeverityEnumKey = (typeof postureTuneFindingSeverityRequestNewSeverityEnum)[keyof typeof postureTuneFindingSeverityRequestNewSeverityEnum]
 
 /**
  * @description Request body for updating a finding's severity.
  */
-export type PostureApiTuneFindingSeverityRequest = {
+export type PostureTuneFindingSeverityRequest = {
   /**
    * @description The numeric severity value to apply to the finding.
    */
-  new_severity: PostureApiTuneFindingSeverityRequestNewSeverityEnumKey;
+  new_severity: PostureTuneFindingSeverityRequestNewSeverityEnumKey;
 }
 
 /**
  * @description Request body for updating an existing policy configuration.
  */
-export type PostureApiUpdatePolicyRequest = {
+export type PostureUpdatePolicyRequest = {
   /**
    * @description Actions to execute when this policy is triggered, grouped by action type.
    * A policy must contain at least one action across all groups and may include
    * at most one remediation.
    */
-  actions: PostureApiPolicyActionsInput;
+  actions: PosturePolicyActionsInput;
   /**
    * @description When true, the policy applies to all integrations for the account. When false, integration_ids must be provided.
    * @example false
@@ -77926,7 +78449,7 @@ export type PostureApiUpdatePolicyRequest = {
   integration_ids?: string[] | undefined;
 }
 
-export const postureApiUpdateWebhookRequestAuthenticationTypeEnum = {
+export const postureUpdateWebhookRequestAuthenticationTypeEnum = {
   'Basic Auth': 'Basic Auth',
   None: 'None',
   'Bearer Auth': 'Bearer Auth',
@@ -77934,24 +78457,24 @@ export const postureApiUpdateWebhookRequestAuthenticationTypeEnum = {
   'HMAC-Signing': 'HMAC-Signing',
 } as const;
 
-export type PostureApiUpdateWebhookRequestAuthenticationTypeEnumKey = (typeof postureApiUpdateWebhookRequestAuthenticationTypeEnum)[keyof typeof postureApiUpdateWebhookRequestAuthenticationTypeEnum]
+export type PostureUpdateWebhookRequestAuthenticationTypeEnumKey = (typeof postureUpdateWebhookRequestAuthenticationTypeEnum)[keyof typeof postureUpdateWebhookRequestAuthenticationTypeEnum]
 
-export const postureApiUpdateWebhookRequestStatusEnum = {
+export const postureUpdateWebhookRequestStatusEnum = {
   enabled: 'enabled',
   disabled: 'disabled',
 } as const;
 
-export type PostureApiUpdateWebhookRequestStatusEnumKey = (typeof postureApiUpdateWebhookRequestStatusEnum)[keyof typeof postureApiUpdateWebhookRequestStatusEnum]
+export type PostureUpdateWebhookRequestStatusEnumKey = (typeof postureUpdateWebhookRequestStatusEnum)[keyof typeof postureUpdateWebhookRequestStatusEnum]
 
 /**
  * @description Request body for updating an existing webhook configuration.
  */
-export type PostureApiUpdateWebhookRequest = {
+export type PostureUpdateWebhookRequest = {
   /**
    * @description Type of authentication used for the webhook.
    * @example HMAC-Signing
    */
-  authentication_type: PostureApiUpdateWebhookRequestAuthenticationTypeEnumKey;
+  authentication_type: PostureUpdateWebhookRequestAuthenticationTypeEnumKey;
   /**
    * @description Target URL for the webhook configuration. Where resulting data will be sent.
    *
@@ -77963,7 +78486,7 @@ export type PostureApiUpdateWebhookRequest = {
    * @description List of custom headers to include in webhook requests.
    * @example [{"key":"X-Custom-Header","value":"value"}]
    */
-  headers?: PostureApiWebhookHeaderInput[] | undefined;
+  headers?: PostureWebhookHeaderInput[] | undefined;
   /**
    * @description Account-specified display label for the webhook configuration.
    * @example Send to Slack
@@ -77978,27 +78501,27 @@ export type PostureApiUpdateWebhookRequest = {
    * @description Status of the webhook configuration.
    * @example enabled
    */
-  status: PostureApiUpdateWebhookRequestStatusEnumKey;
+  status: PostureUpdateWebhookRequestStatusEnumKey;
 }
 
-export type PostureApiValidateFindingTypeResult = {
+export type PostureValidateFindingTypeResult = {
   /**
    * @description Every problem found with the candidate, so all of them can be surfaced at
    * once. Empty when `valid` is true. Problems without a location come
    * first, followed by located problems ordered by `line`, then `column`.
    */
-  errors: PostureApiFindingTypeValidationError[];
+  errors: PostureFindingTypeValidationError[];
   /**
    * @description Whether the candidate finding type would be accepted as-is.
    */
   valid: boolean;
 }
 
-export type PostureApiValidateFindingTypeResponse = PostureApiApiResponseCommon & {
-  result?: PostureApiValidateFindingTypeResult | undefined;
+export type PostureValidateFindingTypeResponse = PostureApiResponseCommon & {
+  result?: PostureValidateFindingTypeResult | undefined;
 }
 
-export const postureApiWebhookAuthenticationTypeEnum = {
+export const postureWebhookAuthenticationTypeEnum = {
   'Basic Auth': 'Basic Auth',
   None: 'None',
   'Bearer Auth': 'Bearer Auth',
@@ -78006,24 +78529,24 @@ export const postureApiWebhookAuthenticationTypeEnum = {
   'HMAC-Signing': 'HMAC-Signing',
 } as const;
 
-export type PostureApiWebhookAuthenticationTypeEnumKey = (typeof postureApiWebhookAuthenticationTypeEnum)[keyof typeof postureApiWebhookAuthenticationTypeEnum]
+export type PostureWebhookAuthenticationTypeEnumKey = (typeof postureWebhookAuthenticationTypeEnum)[keyof typeof postureWebhookAuthenticationTypeEnum]
 
-export const postureApiWebhookStatusEnum = {
+export const postureWebhookStatusEnum = {
   enabled: 'enabled',
   disabled: 'disabled',
 } as const;
 
-export type PostureApiWebhookStatusEnumKey = (typeof postureApiWebhookStatusEnum)[keyof typeof postureApiWebhookStatusEnum]
+export type PostureWebhookStatusEnumKey = (typeof postureWebhookStatusEnum)[keyof typeof postureWebhookStatusEnum]
 
 /**
  * @description Webhook configuration for sending finding notifications.
  */
-export type PostureApiWebhook = {
+export type PostureWebhook = {
   /**
    * @description Type of authentication used for the webhook.
    * @example HMAC-Signing
    */
-  authentication_type: PostureApiWebhookAuthenticationTypeEnumKey;
+  authentication_type: PostureWebhookAuthenticationTypeEnumKey;
   /**
    * @description Timestamp when the webhook configuration was created.
    *
@@ -78069,7 +78592,7 @@ export type PostureApiWebhook = {
    * @description Current status of the webhook configuration. If disabled, data cannot be sent through this configuration.
    * @example enabled
    */
-  status: PostureApiWebhookStatusEnumKey;
+  status: PostureWebhookStatusEnumKey;
   /**
    * @description Timestamp when the webhook configuration was last updated.
    *
@@ -78086,7 +78609,7 @@ export type PostureApiWebhook = {
   readonly version: number;
 }
 
-export type PostureApiCreateFindingTypeRequest = {
+export type PostureCreateFindingTypeRequest = {
   /**
    * @description When true, this finding type applies to every current and future integration of the vendor.
    * @example true
@@ -78097,7 +78620,7 @@ export type PostureApiCreateFindingTypeRequest = {
    * @example GoogleWorkspaceFile
    */
   asset_class: string;
-  asset_vendor: PostureApiFindingTypeVendorsEnumKey & string;
+  asset_vendor: PostureFindingTypeVendorsEnumKey & string;
   /**
    * @description Human-readable description of the finding type. Cannot be empty. Maximum 4096 characters.
    * @maxLength 4096
@@ -78124,17 +78647,17 @@ export type PostureApiCreateFindingTypeRequest = {
    * @example Excessive File Sharing
    */
   name: string;
-  severity: PostureApiSeverityEnumKey & string;
+  severity: PostureSeverityEnumKey & string;
 }
 
-export const postureApiCustomFindingTypeResponseOriginEnum = {
+export const postureCustomFindingTypeResponseOriginEnum = {
   system: 'system',
   custom: 'custom',
 } as const;
 
-export type PostureApiCustomFindingTypeResponseOriginEnumKey = (typeof postureApiCustomFindingTypeResponseOriginEnum)[keyof typeof postureApiCustomFindingTypeResponseOriginEnum]
+export type PostureCustomFindingTypeResponseOriginEnumKey = (typeof postureCustomFindingTypeResponseOriginEnum)[keyof typeof postureCustomFindingTypeResponseOriginEnum]
 
-export type PostureApiCustomFindingTypeResponse = PostureApiBaseFindingType & {
+export type PostureCustomFindingTypeResponse = PostureBaseFindingType & {
   /**
    * @description The unique identifier of the finding.
    *
@@ -78152,23 +78675,23 @@ export type PostureApiCustomFindingTypeResponse = PostureApiBaseFindingType & {
    * @example This finding indicates that a file in your Slack workspace is publicly accessible.
    */
   description: string | null;
-  category: PostureApiFindingCategory & object;
+  category: PostureFindingCategory & object;
   /**
    * @description The SaaS/Cloud vendor of the platform with which the finding is associated.
    * @example Google Workspace
    */
   readonly vendor: string;
-  asset_vendor: PostureApiFindingTypeVendorsEnumKey & string;
+  asset_vendor: PostureFindingTypeVendorsEnumKey & string;
   /**
    * @description Asset class the finding type's policy evaluates.
    * @example GoogleWorkspaceFile
    */
   asset_class: string;
-  severity: PostureApiSeverityEnumKey & string;
+  severity: PostureSeverityEnumKey & string;
   /**
    * @description Whether the finding type is system-managed or customer-created.
    */
-  readonly origin: PostureApiCustomFindingTypeResponseOriginEnumKey;
+  readonly origin: PostureCustomFindingTypeResponseOriginEnumKey;
   /**
    * @description Current version of the finding type. Incremented on each update.
    *
@@ -78199,22 +78722,22 @@ export type PostureApiCustomFindingTypeResponse = PostureApiBaseFindingType & {
   readonly updated_at: string;
 }
 
-export type PostureApiCustomFindingTypeSingleResponse = PostureApiApiResponseCommon & {
-  result?: PostureApiCustomFindingTypeResponse | undefined;
+export type PostureCustomFindingTypeSingleResponse = PostureApiResponseCommon & {
+  result?: PostureCustomFindingTypeResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type PostureApiErrorResponse = {
+export type PostureErrorResponse = {
   /**
    * @example []
    */
-  errors: PostureApiMessages;
+  errors: PostureMessages;
   /**
    * @example []
    */
-  messages: PostureApiMessages;
+  messages: PostureMessages;
   /**
    * @description Indicates the request failed.
    * @example false
@@ -78222,57 +78745,57 @@ export type PostureApiErrorResponse = {
   success: false;
 }
 
-export type PostureApiExportJobResponse = PostureApiApiResponseCommon & {
+export type PostureExportJobResponse = PostureApiResponseCommon & {
   /**
    * @description Information about an export job.
    * @example {"download_url":"https://example.com/45ce02c2-e797-4a71-98cb-937244352fd4","errors":null,"file_name":"findings_export_2024-02-27.csv","id":"45ce02c2-e797-4a71-98cb-937244352fd4","status":"Success","type":"finding","user_id":"e7712d506b1ee4c5ede0802815f55a75"}
    */
-  result?: PostureApiExportJob | undefined;
+  result?: PostureExportJob | undefined;
 }
 
-export type PostureApiFindingInstanceResponse = PostureApiApiResponseCommon & {
+export type PostureFindingInstanceResponse = PostureApiResponseCommon & {
   /**
    * @description A specific instance of a security finding. In the API interface, we refer to the 'finding' table in our DB as finding instances, optimized for the p99 use case.
    */
-  result?: PostureApiFindingInstance | undefined;
+  result?: PostureFindingInstance | undefined;
 }
 
-export type PostureApiFindingResponse = PostureApiApiResponseCommon & {
+export type PostureFindingResponse = PostureApiResponseCommon & {
   /**
    * @description Aggregated finding information with counts and metadata. This is optimized for list API queries and represents a finding along with its instance statistics.
    */
-  result?: PostureApiFinding | undefined;
+  result?: PostureFinding | undefined;
 }
 
-export type PostureApiFindingTypeResponse = PostureApiApiResponseCommon & {
+export type PostureFindingTypeResponse = PostureApiResponseCommon & {
   /**
    * @description Basic finding type information.
    */
-  result?: PostureApiBaseFindingType | undefined;
+  result?: PostureBaseFindingType | undefined;
 }
 
-export type PostureApiPaginatedFindingInstanceList = PostureApiApiResponseCollection & {
+export type PosturePaginatedFindingInstanceList = PostureApiResponseCollection & {
   /**
    * @description Array of finding instance objects.
    */
-  result?: PostureApiFindingInstance[] | undefined;
+  result?: PostureFindingInstance[] | undefined;
 }
 
-export type PostureApiPaginatedFindingList = PostureApiApiResponseCollection & {
+export type PosturePaginatedFindingList = PostureApiResponseCollection & {
   /**
    * @description Array of finding objects.
    */
-  result?: PostureApiFinding[] | undefined;
+  result?: PostureFinding[] | undefined;
 }
 
-export type PostureApiPaginatedFindingTypeList = PostureApiApiResponseCollection & {
+export type PosturePaginatedFindingTypeList = PostureApiResponseCollection & {
   /**
    * @description Array of finding type objects.
    */
-  result?: PostureApiBaseFindingType[] | undefined;
+  result?: PostureBaseFindingType[] | undefined;
 }
 
-export type PostureApiUpdateFindingTypeRequest = {
+export type PostureUpdateFindingTypeRequest = {
   /**
    * @description When true, this finding type applies to every current and future integration of the vendor.
    * @example true
@@ -78295,21 +78818,21 @@ export type PostureApiUpdateFindingTypeRequest = {
    * @example Excessive File Sharing
    */
   name?: string | undefined;
-  severity?: PostureApiSeverityEnumKey & string | undefined;
+  severity?: PostureSeverityEnumKey & string | undefined;
 }
 
-export type PostureApiWebhookListResponse = PostureApiApiResponseCommon & {
+export type PostureWebhookListResponse = PostureApiResponseCommon & {
   /**
    * @description List of webhook configurations.
    */
-  result?: PostureApiWebhook[] | undefined;
+  result?: PostureWebhook[] | undefined;
 }
 
-export type PostureApiWebhookResponse = PostureApiApiResponseCommon & {
+export type PostureWebhookResponse = PostureApiResponseCommon & {
   /**
    * @description Webhook configuration for sending finding notifications.
    */
-  result?: PostureApiWebhook | undefined;
+  result?: PostureWebhook | undefined;
 }
 
 export type PrecursorMessages = {
@@ -128733,6 +129256,46 @@ export type WorkersRouteWritable = {
   script?: string | undefined;
 }
 
+export type AiModelCatalogModelDetail = AiModelCatalogSuccess & {
+  /**
+   * @description Detail responses always include examples and a schema object or null.
+   */
+  result?: AiModelCatalogCatalogModelDetail | undefined;
+}
+
+export type AiModelCatalogModelList = AiModelCatalogSuccess & {
+  /**
+   * @description The models on this page.
+   */
+  result?: AiModelCatalogModel[] | undefined;
+  /**
+   * @description Pagination details for a list.
+   */
+  result_info: AiModelCatalogResultInfo;
+}
+
+export type AiModelCatalogModelSchema = AiModelCatalogSuccess & {
+  /**
+   * @description The model's input and output JSON Schemas.
+   */
+  result?: {
+    /**
+     * @description Canonical model ID.
+     * @example google/gemini-2.5-flash
+     */
+    model_id: string;
+    /**
+     * @description JSON Schemas for the model's request and response bodies.
+     */
+    schema: AiModelCatalogInputOutputSchema;
+    /**
+     * @description Version of the schema format.
+     * @example 1.0.0
+     */
+    version: string;
+  } | undefined;
+}
+
 export type AnalyticsSqlMalformedRequest = AnalyticsSqlApiErrorResponse | AnalyticsSqlGatewayApiErrorResponse
 
 export type AnalyticsSqlQuerySuccess = AnalyticsSqlSqlQueryResponse | AnalyticsSqlClickHouseJsonQueryResponse | AnalyticsSqlLogExplorerQueryResponse
@@ -130006,6 +130569,494 @@ export type AccountCreationResponses = {
  * @description Union of all possible responses
  */
 export type AccountCreationResponse = AccountCreationStatus200
+
+export const aiModelCatalogListModelsOrderByEnum = {
+  name: 'name',
+  created_at: 'created_at',
+} as const;
+
+export type AiModelCatalogListModelsOrderByEnumKey = (typeof aiModelCatalogListModelsOrderByEnum)[keyof typeof aiModelCatalogListModelsOrderByEnum]
+
+export const aiModelCatalogListModelsOrderByDirectionEnum = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type AiModelCatalogListModelsOrderByDirectionEnumKey = (typeof aiModelCatalogListModelsOrderByDirectionEnum)[keyof typeof aiModelCatalogListModelsOrderByDirectionEnum]
+
+export type AiModelCatalogListModelsQuery = {
+  /**
+   * @description Text to find in model IDs, names, and descriptions. The value can be at most 48 bytes in UTF-8, and each %, _, or ! counts as 2 bytes.
+   *
+   * @minLength 1
+   * @maxLength 48
+   * @example gemini
+   */
+  search?: string | undefined;
+  /**
+   * @description Returns only models from this author. For an author/name ID, the author is the part before the slash, such as google. For a @cf/author/name ID, it is the middle part, such as aisingapore for @cf/aisingapore/gemma-sea-lion-v4-27b-it.
+   *
+   * @minLength 1
+   * @maxLength 128
+   * @example google
+   */
+  author?: string | undefined;
+  /**
+   * @description Returns only models with this modality. Do not combine with task.
+   * @minLength 1
+   * @maxLength 128
+   * @example text-generation
+   */
+  modality?: string | undefined;
+  /**
+   * @description Legacy name for the modality filter. Use modality instead. Do not combine with modality.
+   * @deprecated
+   * @minLength 1
+   * @maxLength 128
+   */
+  task?: string | undefined;
+  /**
+   * @description Returns only models with this catalog provider ID.
+   * @minLength 1
+   * @maxLength 128
+   */
+  provider_id?: string | undefined;
+  /**
+   * @description Comma-separated tags. Returns only models that have every tag. Send at most 20 tags. Tags longer than 64 characters are ignored.
+   *
+   * @maxLength 2048
+   * @example chat,reasoning
+   */
+  tags?: string | undefined;
+  /**
+   * @description Field to sort the results by.
+   * @default 'name'
+   */
+  order_by?: AiModelCatalogListModelsOrderByEnumKey | undefined;
+  /**
+   * @description Sort direction for order_by.
+   * @default 'asc'
+   */
+  order_by_direction?: AiModelCatalogListModelsOrderByDirectionEnumKey | undefined;
+  /**
+   * @description Page number to return, starting at 1.
+   * @minimum 1
+   * @maximum 10000
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of models on each page.
+   * @minimum 1
+   * @maximum 100
+   * @default 20
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Include examples on list results. Detail always includes examples.
+   * @default false
+   */
+  examples?: boolean | undefined;
+}
+
+export type AiModelCatalogListModelsStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The models on this page.
+   */
+  result?: AiModelCatalogModel[] | undefined;
+  /**
+   * @description Pagination details for a list.
+   */
+  result_info: AiModelCatalogResultInfo;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListModelsStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListModelsStatus429 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListModelsStatus500 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListModelsStatus503 = AiModelCatalogFailure
+
+export type AiModelCatalogListModelsStatus429Headers = {
+  /**
+   * @description Seconds to wait before you send the request again.
+   * @example 60
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type AiModelCatalogListModelsStatus503Headers = AiModelCatalogListModelsStatus429Headers
+
+export type AiModelCatalogListModelsOptions = {
+  body?: never | undefined;
+  path?: never | undefined;
+  query?: AiModelCatalogListModelsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogListModelsResponses = {
+  '200': AiModelCatalogListModelsStatus200;
+  '400': AiModelCatalogListModelsStatus400;
+  '429': AiModelCatalogListModelsStatus429;
+  '500': AiModelCatalogListModelsStatus500;
+  '503': AiModelCatalogListModelsStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogListModelsResponse = AiModelCatalogListModelsStatus200
+
+export type AiModelCatalogGetWorkersAiModelPath = {
+  /**
+   * @description The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore.
+   *
+   * @example aisingapore
+   */
+  author: string;
+  /**
+   * @description The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it.
+   *
+   * @example gemma-sea-lion-v4-27b-it
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetWorkersAiModelStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description Detail responses always include examples and a schema object or null.
+   */
+  result?: AiModelCatalogCatalogModelDetail | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelStatus429 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelStatus500 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelStatus503 = AiModelCatalogFailure
+
+export type AiModelCatalogGetWorkersAiModelStatus429Headers = {
+  /**
+   * @description Seconds to wait before you send the request again.
+   * @example 60
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type AiModelCatalogGetWorkersAiModelStatus503Headers = AiModelCatalogGetWorkersAiModelStatus429Headers
+
+export type AiModelCatalogGetWorkersAiModelOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetWorkersAiModelPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetWorkersAiModelResponses = {
+  '200': AiModelCatalogGetWorkersAiModelStatus200;
+  '400': AiModelCatalogGetWorkersAiModelStatus400;
+  '404': AiModelCatalogGetWorkersAiModelStatus404;
+  '429': AiModelCatalogGetWorkersAiModelStatus429;
+  '500': AiModelCatalogGetWorkersAiModelStatus500;
+  '503': AiModelCatalogGetWorkersAiModelStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetWorkersAiModelResponse = AiModelCatalogGetWorkersAiModelStatus200
+
+export type AiModelCatalogGetWorkersAiModelSchemaPath = {
+  /**
+   * @description The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore.
+   *
+   * @example aisingapore
+   */
+  author: string;
+  /**
+   * @description The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it.
+   *
+   * @example gemma-sea-lion-v4-27b-it
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetWorkersAiModelSchemaStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The model's input and output JSON Schemas.
+   */
+  result?: {
+    /**
+     * @description Canonical model ID.
+     * @example google/gemini-2.5-flash
+     */
+    model_id: string;
+    /**
+     * @description JSON Schemas for the model's request and response bodies.
+     */
+    schema: AiModelCatalogInputOutputSchema;
+    /**
+     * @description Version of the schema format.
+     * @example 1.0.0
+     */
+    version: string;
+  } | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaStatus429 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaStatus500 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaStatus503 = AiModelCatalogFailure
+
+export type AiModelCatalogGetWorkersAiModelSchemaStatus429Headers = {
+  /**
+   * @description Seconds to wait before you send the request again.
+   * @example 60
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type AiModelCatalogGetWorkersAiModelSchemaStatus503Headers = AiModelCatalogGetWorkersAiModelSchemaStatus429Headers
+
+export type AiModelCatalogGetWorkersAiModelSchemaOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetWorkersAiModelSchemaPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetWorkersAiModelSchemaResponses = {
+  '200': AiModelCatalogGetWorkersAiModelSchemaStatus200;
+  '400': AiModelCatalogGetWorkersAiModelSchemaStatus400;
+  '404': AiModelCatalogGetWorkersAiModelSchemaStatus404;
+  '429': AiModelCatalogGetWorkersAiModelSchemaStatus429;
+  '500': AiModelCatalogGetWorkersAiModelSchemaStatus500;
+  '503': AiModelCatalogGetWorkersAiModelSchemaStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetWorkersAiModelSchemaResponse = AiModelCatalogGetWorkersAiModelSchemaStatus200
+
+export type AiModelCatalogGetModelPath = {
+  /**
+   * @description The part of the model ID before the slash. For google/gemini-2.5-flash, use google.
+   * @example google
+   */
+  author: string;
+  /**
+   * @description The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash.
+   * @example gemini-2.5-flash
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetModelStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description Detail responses always include examples and a schema object or null.
+   */
+  result?: AiModelCatalogCatalogModelDetail | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelStatus429 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelStatus500 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelStatus503 = AiModelCatalogFailure
+
+export type AiModelCatalogGetModelStatus429Headers = {
+  /**
+   * @description Seconds to wait before you send the request again.
+   * @example 60
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type AiModelCatalogGetModelStatus503Headers = AiModelCatalogGetModelStatus429Headers
+
+export type AiModelCatalogGetModelOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetModelPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetModelResponses = {
+  '200': AiModelCatalogGetModelStatus200;
+  '400': AiModelCatalogGetModelStatus400;
+  '404': AiModelCatalogGetModelStatus404;
+  '429': AiModelCatalogGetModelStatus429;
+  '500': AiModelCatalogGetModelStatus500;
+  '503': AiModelCatalogGetModelStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetModelResponse = AiModelCatalogGetModelStatus200
+
+export type AiModelCatalogGetModelSchemaPath = {
+  /**
+   * @description The part of the model ID before the slash. For google/gemini-2.5-flash, use google.
+   * @example google
+   */
+  author: string;
+  /**
+   * @description The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash.
+   * @example gemini-2.5-flash
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetModelSchemaStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The model's input and output JSON Schemas.
+   */
+  result?: {
+    /**
+     * @description Canonical model ID.
+     * @example google/gemini-2.5-flash
+     */
+    model_id: string;
+    /**
+     * @description JSON Schemas for the model's request and response bodies.
+     */
+    schema: AiModelCatalogInputOutputSchema;
+    /**
+     * @description Version of the schema format.
+     * @example 1.0.0
+     */
+    version: string;
+  } | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelSchemaStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelSchemaStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelSchemaStatus429 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelSchemaStatus500 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetModelSchemaStatus503 = AiModelCatalogFailure
+
+export type AiModelCatalogGetModelSchemaStatus429Headers = {
+  /**
+   * @description Seconds to wait before you send the request again.
+   * @example 60
+   */
+  'Retry-After'?: number | undefined;
+}
+
+export type AiModelCatalogGetModelSchemaStatus503Headers = AiModelCatalogGetModelSchemaStatus429Headers
+
+export type AiModelCatalogGetModelSchemaOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetModelSchemaPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetModelSchemaResponses = {
+  '200': AiModelCatalogGetModelSchemaStatus200;
+  '400': AiModelCatalogGetModelSchemaStatus400;
+  '404': AiModelCatalogGetModelSchemaStatus404;
+  '429': AiModelCatalogGetModelSchemaStatus429;
+  '500': AiModelCatalogGetModelSchemaStatus500;
+  '503': AiModelCatalogGetModelSchemaStatus503;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetModelSchemaResponse = AiModelCatalogGetModelSchemaStatus200
 
 export type SqlApiQueryGetQuery = {
   /**
@@ -215711,12 +216762,18 @@ export type AccessKeyConfigurationUpdateTheAccessKeyConfigurationStatus400 = Acc
 
 export type AccessKeyConfigurationUpdateTheAccessKeyConfigurationBody = {
   /**
+   * @description Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+   * @default false
+   * @example true
+   */
+  enable_post_quantum_keys?: AccessEnablePostQuantumKeys | undefined;
+  /**
    * @description The number of days between key rotations.
    * @minimum 21
    * @maximum 365
    * @example 30
    */
-  key_rotation_interval_days: AccessKeyRotationIntervalDays;
+  key_rotation_interval_days?: AccessKeyRotationIntervalDays | undefined;
 }
 
 export type AccessKeyConfigurationUpdateTheAccessKeyConfigurationOptions = {
@@ -215745,6 +216802,20 @@ export type AccessKeyConfigurationRotateAccessKeysPath = {
   accountId: AccessIdentifier;
 }
 
+export const accessKeyConfigurationRotateAccessKeysAlgorithmEnum = {
+  RS256: 'RS256',
+  'ML-DSA-44': 'ML-DSA-44',
+} as const;
+
+export type AccessKeyConfigurationRotateAccessKeysAlgorithmEnumKey = (typeof accessKeyConfigurationRotateAccessKeysAlgorithmEnum)[keyof typeof accessKeyConfigurationRotateAccessKeysAlgorithmEnum]
+
+export type AccessKeyConfigurationRotateAccessKeysQuery = {
+  /**
+   * @description The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. `ML-DSA-44` requires `enable_post_quantum_keys` in the Access key configuration. Post-quantum signing keys are currently in beta.
+   */
+  algorithm?: AccessKeyConfigurationRotateAccessKeysAlgorithmEnumKey | undefined;
+}
+
 export type AccessKeyConfigurationRotateAccessKeysStatus200 = AccessSingleResponse13
 
 export type AccessKeyConfigurationRotateAccessKeysStatus400 = AccessApiResponseCommonFailure
@@ -215752,7 +216823,7 @@ export type AccessKeyConfigurationRotateAccessKeysStatus400 = AccessApiResponseC
 export type AccessKeyConfigurationRotateAccessKeysOptions = {
   body?: never | undefined;
   path: AccessKeyConfigurationRotateAccessKeysPath;
-  query?: never | undefined;
+  query?: AccessKeyConfigurationRotateAccessKeysQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -217204,6 +218275,60 @@ export type AccessPoliciesUpdateAnAccessReusablePolicyResponses = {
  * @description Union of all possible responses
  */
 export type AccessPoliciesUpdateAnAccessReusablePolicyResponse = AccessPoliciesUpdateAnAccessReusablePolicyStatus200
+
+export type AccessPoliciesGetAccessReusablePolicyUsagePath = {
+  /**
+   * @description Identifier.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: AccessIdentifier;
+  /**
+   * @description The UUID of the policy
+   * @maxLength 36
+   * @example f174e90a-fafe-4643-bbbc-4a0ed4fc8415
+   */
+  policyId: AccessUuid2;
+}
+
+export type AccessPoliciesGetAccessReusablePolicyUsageQuery = {
+  /**
+   * @description Page number of results.
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of results per page.
+   * @minimum 1
+   * @maximum 1000
+   * @default 100
+   */
+  per_page?: number | undefined;
+}
+
+/**
+ * @description Reusable policy usage and pagination details.
+ */
+export type AccessPoliciesGetAccessReusablePolicyUsageStatus200 = AccessUsageResponse
+
+export type AccessPoliciesGetAccessReusablePolicyUsageStatus400 = AccessApiResponseCommonFailure
+
+export type AccessPoliciesGetAccessReusablePolicyUsageOptions = {
+  body?: never | undefined;
+  path: AccessPoliciesGetAccessReusablePolicyUsagePath;
+  query?: AccessPoliciesGetAccessReusablePolicyUsageQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AccessPoliciesGetAccessReusablePolicyUsageResponses = {
+  '200': AccessPoliciesGetAccessReusablePolicyUsageStatus200;
+  '400': AccessPoliciesGetAccessReusablePolicyUsageStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AccessPoliciesGetAccessReusablePolicyUsageResponse = AccessPoliciesGetAccessReusablePolicyUsageStatus200
 
 export type AccessPolicyTestsPath = {
   /**
@@ -251108,6 +252233,315 @@ export type WorkersAiDownloadFinetuneAssetResponses = {
  */
 export type WorkersAiDownloadFinetuneAssetResponse = WorkersAiDownloadFinetuneAssetStatus200
 
+export type AiModelCatalogListAccountModelsPath = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+}
+
+export const aiModelCatalogListAccountModelsOrderByEnum = {
+  name: 'name',
+  created_at: 'created_at',
+} as const;
+
+export type AiModelCatalogListAccountModelsOrderByEnumKey = (typeof aiModelCatalogListAccountModelsOrderByEnum)[keyof typeof aiModelCatalogListAccountModelsOrderByEnum]
+
+export const aiModelCatalogListAccountModelsOrderByDirectionEnum = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+
+export type AiModelCatalogListAccountModelsOrderByDirectionEnumKey = (typeof aiModelCatalogListAccountModelsOrderByDirectionEnum)[keyof typeof aiModelCatalogListAccountModelsOrderByDirectionEnum]
+
+export type AiModelCatalogListAccountModelsQuery = {
+  /**
+   * @description Text to find in model IDs, names, and descriptions. The value can be at most 48 bytes in UTF-8, and each %, _, or ! counts as 2 bytes.
+   *
+   * @minLength 1
+   * @maxLength 48
+   * @example gemini
+   */
+  search?: string | undefined;
+  /**
+   * @description Returns only models from this author. For an author/name ID, the author is the part before the slash, such as google. For a @cf/author/name ID, it is the middle part, such as aisingapore for @cf/aisingapore/gemma-sea-lion-v4-27b-it.
+   *
+   * @minLength 1
+   * @maxLength 128
+   * @example google
+   */
+  author?: string | undefined;
+  /**
+   * @description Returns only models with this modality. Do not combine with task.
+   * @minLength 1
+   * @maxLength 128
+   * @example text-generation
+   */
+  modality?: string | undefined;
+  /**
+   * @description Legacy name for the modality filter. Use modality instead. Do not combine with modality.
+   * @deprecated
+   * @minLength 1
+   * @maxLength 128
+   */
+  task?: string | undefined;
+  /**
+   * @description Returns only models with this catalog provider ID.
+   * @minLength 1
+   * @maxLength 128
+   */
+  provider_id?: string | undefined;
+  /**
+   * @description Comma-separated tags. Returns only models that have every tag. Send at most 20 tags. Tags longer than 64 characters are ignored.
+   *
+   * @maxLength 2048
+   * @example chat,reasoning
+   */
+  tags?: string | undefined;
+  /**
+   * @description Field to sort the results by.
+   * @default 'name'
+   */
+  order_by?: AiModelCatalogListAccountModelsOrderByEnumKey | undefined;
+  /**
+   * @description Sort direction for order_by.
+   * @default 'asc'
+   */
+  order_by_direction?: AiModelCatalogListAccountModelsOrderByDirectionEnumKey | undefined;
+  /**
+   * @description Page number to return, starting at 1.
+   * @minimum 1
+   * @maximum 10000
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description Number of models on each page.
+   * @minimum 1
+   * @maximum 100
+   * @default 20
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Include examples on list results. Detail always includes examples.
+   * @default false
+   */
+  examples?: boolean | undefined;
+}
+
+export type AiModelCatalogListAccountModelsStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The models on this page.
+   */
+  result?: AiModelCatalogModel[] | undefined;
+  /**
+   * @description Pagination details for a list.
+   */
+  result_info: AiModelCatalogResultInfo;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListAccountModelsStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListAccountModelsStatus401 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListAccountModelsStatus403 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogListAccountModelsStatus500 = AiModelCatalogFailure
+
+export type AiModelCatalogListAccountModelsOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogListAccountModelsPath;
+  query?: AiModelCatalogListAccountModelsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogListAccountModelsResponses = {
+  '200': AiModelCatalogListAccountModelsStatus200;
+  '400': AiModelCatalogListAccountModelsStatus400;
+  '401': AiModelCatalogListAccountModelsStatus401;
+  '403': AiModelCatalogListAccountModelsStatus403;
+  '500': AiModelCatalogListAccountModelsStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogListAccountModelsResponse = AiModelCatalogListAccountModelsStatus200
+
+export type AiModelCatalogGetAccountWorkersAiModelPath = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore.
+   *
+   * @example aisingapore
+   */
+  author: string;
+  /**
+   * @description The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it.
+   *
+   * @example gemma-sea-lion-v4-27b-it
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetAccountWorkersAiModelStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description Detail responses always include examples and a schema object or null.
+   */
+  result?: AiModelCatalogCatalogModelDetail | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelStatus401 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelStatus403 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelStatus500 = AiModelCatalogFailure
+
+export type AiModelCatalogGetAccountWorkersAiModelOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetAccountWorkersAiModelPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetAccountWorkersAiModelResponses = {
+  '200': AiModelCatalogGetAccountWorkersAiModelStatus200;
+  '400': AiModelCatalogGetAccountWorkersAiModelStatus400;
+  '401': AiModelCatalogGetAccountWorkersAiModelStatus401;
+  '403': AiModelCatalogGetAccountWorkersAiModelStatus403;
+  '404': AiModelCatalogGetAccountWorkersAiModelStatus404;
+  '500': AiModelCatalogGetAccountWorkersAiModelStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetAccountWorkersAiModelResponse = AiModelCatalogGetAccountWorkersAiModelStatus200
+
+export type AiModelCatalogGetAccountWorkersAiModelSchemaPath = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description The middle part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use aisingapore.
+   *
+   * @example aisingapore
+   */
+  author: string;
+  /**
+   * @description The last part of a Workers AI model ID. For @cf/aisingapore/gemma-sea-lion-v4-27b-it, use gemma-sea-lion-v4-27b-it.
+   *
+   * @example gemma-sea-lion-v4-27b-it
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The model's input and output JSON Schemas.
+   */
+  result?: {
+    /**
+     * @description Canonical model ID.
+     * @example google/gemini-2.5-flash
+     */
+    model_id: string;
+    /**
+     * @description JSON Schemas for the model's request and response bodies.
+     */
+    schema: AiModelCatalogInputOutputSchema;
+    /**
+     * @description Version of the schema format.
+     * @example 1.0.0
+     */
+    version: string;
+  } | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus401 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus403 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaStatus500 = AiModelCatalogFailure
+
+export type AiModelCatalogGetAccountWorkersAiModelSchemaOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetAccountWorkersAiModelSchemaPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetAccountWorkersAiModelSchemaResponses = {
+  '200': AiModelCatalogGetAccountWorkersAiModelSchemaStatus200;
+  '400': AiModelCatalogGetAccountWorkersAiModelSchemaStatus400;
+  '401': AiModelCatalogGetAccountWorkersAiModelSchemaStatus401;
+  '403': AiModelCatalogGetAccountWorkersAiModelSchemaStatus403;
+  '404': AiModelCatalogGetAccountWorkersAiModelSchemaStatus404;
+  '500': AiModelCatalogGetAccountWorkersAiModelSchemaStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetAccountWorkersAiModelSchemaResponse = AiModelCatalogGetAccountWorkersAiModelSchemaStatus200
+
 export type WorkersAiGetModelSchemaPath = {
   /**
    * @description Cloudflare account ID used for this AI model request.
@@ -251271,6 +252705,163 @@ export type WorkersAiSearchModelResponses = {
  * @description Union of all possible responses
  */
 export type WorkersAiSearchModelResponse = WorkersAiSearchModelStatus200
+
+export type AiModelCatalogGetAccountModelPath = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description The part of the model ID before the slash. For google/gemini-2.5-flash, use google.
+   * @example google
+   */
+  author: string;
+  /**
+   * @description The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash.
+   * @example gemini-2.5-flash
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetAccountModelStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description Detail responses always include examples and a schema object or null.
+   */
+  result?: AiModelCatalogCatalogModelDetail | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelStatus401 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelStatus403 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelStatus500 = AiModelCatalogFailure
+
+export type AiModelCatalogGetAccountModelOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetAccountModelPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetAccountModelResponses = {
+  '200': AiModelCatalogGetAccountModelStatus200;
+  '400': AiModelCatalogGetAccountModelStatus400;
+  '401': AiModelCatalogGetAccountModelStatus401;
+  '403': AiModelCatalogGetAccountModelStatus403;
+  '404': AiModelCatalogGetAccountModelStatus404;
+  '500': AiModelCatalogGetAccountModelStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetAccountModelResponse = AiModelCatalogGetAccountModelStatus200
+
+export type AiModelCatalogGetAccountModelSchemaPath = {
+  /**
+   * @description Cloudflare account identifier.
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: string;
+  /**
+   * @description The part of the model ID before the slash. For google/gemini-2.5-flash, use google.
+   * @example google
+   */
+  author: string;
+  /**
+   * @description The part of the model ID after the slash. For google/gemini-2.5-flash, use gemini-2.5-flash.
+   * @example gemini-2.5-flash
+   */
+  name: string;
+}
+
+export type AiModelCatalogGetAccountModelSchemaStatus200 = AiModelCatalogSuccess & {
+  /**
+   * @description The model's input and output JSON Schemas.
+   */
+  result?: {
+    /**
+     * @description Canonical model ID.
+     * @example google/gemini-2.5-flash
+     */
+    model_id: string;
+    /**
+     * @description JSON Schemas for the model's request and response bodies.
+     */
+    schema: AiModelCatalogInputOutputSchema;
+    /**
+     * @description Version of the schema format.
+     * @example 1.0.0
+     */
+    version: string;
+  } | undefined;
+}
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelSchemaStatus400 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelSchemaStatus401 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelSchemaStatus403 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelSchemaStatus404 = AiModelCatalogFailure
+
+/**
+ * @description Cloudflare API envelope for a failed request.
+ */
+export type AiModelCatalogGetAccountModelSchemaStatus500 = AiModelCatalogFailure
+
+export type AiModelCatalogGetAccountModelSchemaOptions = {
+  body?: never | undefined;
+  path: AiModelCatalogGetAccountModelSchemaPath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type AiModelCatalogGetAccountModelSchemaResponses = {
+  '200': AiModelCatalogGetAccountModelSchemaStatus200;
+  '400': AiModelCatalogGetAccountModelSchemaStatus400;
+  '401': AiModelCatalogGetAccountModelSchemaStatus401;
+  '403': AiModelCatalogGetAccountModelSchemaStatus403;
+  '404': AiModelCatalogGetAccountModelSchemaStatus404;
+  '500': AiModelCatalogGetAccountModelSchemaStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AiModelCatalogGetAccountModelSchemaResponse = AiModelCatalogGetAccountModelSchemaStatus200
 
 export type WorkersAiPostRunGenericPath = {
   /**
@@ -324838,32 +326429,32 @@ export type CreateAssetRemediationJobsPath = {
   accountId: string;
 }
 
-export type CreateAssetRemediationJobsStatus200 = PostureApiCreateAssetRemediationJobsResponse
+export type CreateAssetRemediationJobsStatus200 = PostureCreateAssetRemediationJobsResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateAssetRemediationJobsStatus400 = PostureApiErrorResponse
+export type CreateAssetRemediationJobsStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateAssetRemediationJobsStatus401 = PostureApiErrorResponse
+export type CreateAssetRemediationJobsStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateAssetRemediationJobsStatus403 = PostureApiErrorResponse
+export type CreateAssetRemediationJobsStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateAssetRemediationJobsStatus404 = PostureApiErrorResponse
+export type CreateAssetRemediationJobsStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateAssetRemediationJobsStatus429 = PostureApiApiResponseCommon
+export type CreateAssetRemediationJobsStatus429 = PostureApiResponseCommon
 
 export type CreateAssetRemediationJobsStatus429Headers = {
   /**
@@ -324876,7 +326467,7 @@ export type CreateAssetRemediationJobsStatus429Headers = {
 /**
  * @description Request body for creating asset remediation jobs.
  */
-export type CreateAssetRemediationJobsBody = PostureApiAssetRemediationJobsCreateRequest
+export type CreateAssetRemediationJobsBody = PostureAssetRemediationJobsCreateRequest
 
 export type CreateAssetRemediationJobsOptions = {
   body: CreateAssetRemediationJobsBody;
@@ -324937,27 +326528,27 @@ export type ListAssetSchemasQuery = {
   vendor?: ListAssetSchemasVendorEnumKey | undefined;
 }
 
-export type ListAssetSchemasStatus200 = PostureApiAssetSchemaListResponse
+export type ListAssetSchemasStatus200 = PostureAssetSchemaListResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemasStatus400 = PostureApiErrorResponse
+export type ListAssetSchemasStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemasStatus401 = PostureApiErrorResponse
+export type ListAssetSchemasStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemasStatus403 = PostureApiErrorResponse
+export type ListAssetSchemasStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListAssetSchemasStatus429 = PostureApiApiResponseCommon
+export type ListAssetSchemasStatus429 = PostureApiResponseCommon
 
 export type ListAssetSchemasStatus429Headers = {
   /**
@@ -325000,27 +326591,27 @@ export type GetAssetSchemaPath = {
   assetClass: string;
 }
 
-export type GetAssetSchemaStatus200 = PostureApiAssetSchemaResponse
+export type GetAssetSchemaStatus200 = PostureAssetSchemaResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetAssetSchemaStatus401 = PostureApiErrorResponse
+export type GetAssetSchemaStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetAssetSchemaStatus403 = PostureApiErrorResponse
+export type GetAssetSchemaStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetAssetSchemaStatus404 = PostureApiErrorResponse
+export type GetAssetSchemaStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetAssetSchemaStatus429 = PostureApiApiResponseCommon
+export type GetAssetSchemaStatus429 = PostureApiResponseCommon
 
 export type GetAssetSchemaStatus429Headers = {
   /**
@@ -325082,27 +326673,27 @@ export type ListAssetSchemaActionTypesQuery = {
   per_page?: number | undefined;
 }
 
-export type ListAssetSchemaActionTypesStatus200 = PostureApiAssetActionTypePaginatedListResponse
+export type ListAssetSchemaActionTypesStatus200 = PostureAssetActionTypePaginatedListResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemaActionTypesStatus400 = PostureApiErrorResponse
+export type ListAssetSchemaActionTypesStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemaActionTypesStatus401 = PostureApiErrorResponse
+export type ListAssetSchemaActionTypesStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListAssetSchemaActionTypesStatus403 = PostureApiErrorResponse
+export type ListAssetSchemaActionTypesStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListAssetSchemaActionTypesStatus429 = PostureApiApiResponseCommon
+export type ListAssetSchemaActionTypesStatus429 = PostureApiResponseCommon
 
 export type ListAssetSchemaActionTypesStatus429Headers = {
   /**
@@ -325206,17 +326797,17 @@ export type ListContentAssetsQuery = {
    * @description Filter by vendor
    * @example GOOGLE_WORKSPACE
    */
-  vendor?: PostureApiVendorsEnumKey | undefined;
+  vendor?: PostureVendorsEnumKey | undefined;
 }
 
-export type ListContentAssetsStatus200 = PostureApiPaginatedContentAssetList
+export type ListContentAssetsStatus200 = PosturePaginatedContentAssetList
 
 export type ListContentAssetsStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListContentAssetsStatus429 = PostureApiApiResponseCommon
+export type ListContentAssetsStatus429 = PostureApiResponseCommon
 
 export type ListContentAssetsStatus429Headers = {
   /**
@@ -325251,14 +326842,14 @@ export type CreateContentExportPath = {
   accountId: string;
 }
 
-export type CreateContentExportStatus200 = PostureApiExportJobResponse
+export type CreateContentExportStatus200 = PostureExportJobResponse
 
 export type CreateContentExportStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateContentExportStatus429 = PostureApiApiResponseCommon
+export type CreateContentExportStatus429 = PostureApiResponseCommon
 
 export type CreateContentExportStatus429Headers = {
   /**
@@ -325271,7 +326862,7 @@ export type CreateContentExportStatus429Headers = {
 /**
  * @description Request body for creating content exports.
  */
-export type CreateContentExportBody = PostureApiContentExportRequest | undefined
+export type CreateContentExportBody = PostureContentExportRequest | undefined
 
 export type CreateContentExportOptions = {
   body?: CreateContentExportBody | undefined;
@@ -325313,17 +326904,17 @@ export type ListExportJobsQuery = {
    * @description Filter on export job's status
    * @example Success
    */
-  status?: PostureApiStatusEnumKey | undefined;
+  status?: PostureStatusEnumKey | undefined;
 }
 
-export type ListExportJobsStatus200 = PostureApiPaginatedExportJobList
+export type ListExportJobsStatus200 = PosturePaginatedExportJobList
 
 export type ListExportJobsStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListExportJobsStatus429 = PostureApiApiResponseCommon
+export type ListExportJobsStatus429 = PostureApiResponseCommon
 
 export type ListExportJobsStatus429Headers = {
   /**
@@ -325364,7 +326955,7 @@ export type GetExportJobPath = {
   id: string;
 }
 
-export type GetExportJobStatus200 = PostureApiExportJobResponse
+export type GetExportJobStatus200 = PostureExportJobResponse
 
 export type GetExportJobStatus400 = unknown
 
@@ -325373,7 +326964,7 @@ export type GetExportJobStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetExportJobStatus429 = PostureApiApiResponseCommon
+export type GetExportJobStatus429 = PostureApiResponseCommon
 
 export type GetExportJobStatus429Headers = {
   /**
@@ -325443,19 +327034,19 @@ export type ListFindingTypesQuery = {
   /**
    * @description Filter finding types by vendor. Supports multiple comma-separated values. Each value may be either the vendor enum (GOOGLE_WORKSPACE) or the friendly name returned by the read routes (Google Workspace).
    */
-  vendors?: PostureApiFindingTypeVendorsEnumKey[] | undefined;
+  vendors?: PostureFindingTypeVendorsEnumKey[] | undefined;
   /**
    * @description Filter finding types by category type. Supports multiple comma-separated, case-insensitive values.
    */
-  types?: PostureApiFindingCategoryTypeEnumKey[] | undefined;
+  types?: PostureFindingCategoryTypeEnumKey[] | undefined;
   /**
    * @description Filter finding types by origin. Supports multiple comma-separated, case-insensitive values.
    */
-  origins?: PostureApiFindingTypeOriginEnumKey[] | undefined;
+  origins?: PostureFindingTypeOriginEnumKey[] | undefined;
   /**
    * @description Filter finding types by severity. Supports multiple comma-separated, case-insensitive values.
    */
-  severities?: PostureApiFindingTypeSeverityEnumKey[] | undefined;
+  severities?: PostureFindingTypeSeverityEnumKey[] | undefined;
   /**
    * @description Filter finding types by name or ID (case-insensitive substring match).
    */
@@ -325490,19 +327081,19 @@ export type ListFindingTypesQuery = {
   direction?: ListFindingTypesDirectionEnumKey | undefined;
 }
 
-export type ListFindingTypesStatus200 = PostureApiPaginatedFindingTypeList
+export type ListFindingTypesStatus200 = PosturePaginatedFindingTypeList
 
 export type ListFindingTypesStatus400 = unknown
 
 /**
  * @description Standard error response structure.
  */
-export type ListFindingTypesStatus403 = PostureApiErrorResponse
+export type ListFindingTypesStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListFindingTypesStatus429 = PostureApiApiResponseCommon
+export type ListFindingTypesStatus429 = PostureApiResponseCommon
 
 export type ListFindingTypesStatus429Headers = {
   /**
@@ -325539,42 +327130,42 @@ export type CreateFindingTypePath = {
   accountId: string;
 }
 
-export type CreateFindingTypeStatus201 = PostureApiCustomFindingTypeSingleResponse
+export type CreateFindingTypeStatus201 = PostureCustomFindingTypeSingleResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus400 = PostureApiErrorResponse
+export type CreateFindingTypeStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus401 = PostureApiErrorResponse
+export type CreateFindingTypeStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus403 = PostureApiErrorResponse
+export type CreateFindingTypeStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus409 = PostureApiErrorResponse
+export type CreateFindingTypeStatus409 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus422 = PostureApiErrorResponse
+export type CreateFindingTypeStatus422 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateFindingTypeStatus429 = PostureApiApiResponseCommon
+export type CreateFindingTypeStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type CreateFindingTypeStatus500 = PostureApiErrorResponse
+export type CreateFindingTypeStatus500 = PostureErrorResponse
 
 export type CreateFindingTypeStatus429Headers = {
   /**
@@ -325584,7 +327175,7 @@ export type CreateFindingTypeStatus429Headers = {
   'Retry-After'?: number | undefined;
 }
 
-export type CreateFindingTypeBody = PostureApiCreateFindingTypeRequest
+export type CreateFindingTypeBody = PostureCreateFindingTypeRequest
 
 export type CreateFindingTypeOptions = {
   body: CreateFindingTypeBody;
@@ -325617,32 +327208,32 @@ export type ValidateFindingTypePath = {
   accountId: string;
 }
 
-export type ValidateFindingTypeStatus200 = PostureApiValidateFindingTypeResponse
+export type ValidateFindingTypeStatus200 = PostureValidateFindingTypeResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ValidateFindingTypeStatus400 = PostureApiErrorResponse
+export type ValidateFindingTypeStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ValidateFindingTypeStatus401 = PostureApiErrorResponse
+export type ValidateFindingTypeStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ValidateFindingTypeStatus403 = PostureApiErrorResponse
+export type ValidateFindingTypeStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ValidateFindingTypeStatus429 = PostureApiApiResponseCommon
+export type ValidateFindingTypeStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type ValidateFindingTypeStatus500 = PostureApiErrorResponse
+export type ValidateFindingTypeStatus500 = PostureErrorResponse
 
 export type ValidateFindingTypeStatus429Headers = {
   /**
@@ -325652,7 +327243,7 @@ export type ValidateFindingTypeStatus429Headers = {
   'Retry-After'?: number | undefined;
 }
 
-export type ValidateFindingTypeBody = PostureApiCreateFindingTypeRequest
+export type ValidateFindingTypeBody = PostureCreateFindingTypeRequest
 
 export type ValidateFindingTypeOptions = {
   body: ValidateFindingTypeBody;
@@ -325694,32 +327285,32 @@ export type DeleteFindingTypeStatus204 = void
 /**
  * @description Standard error response structure.
  */
-export type DeleteFindingTypeStatus400 = PostureApiErrorResponse
+export type DeleteFindingTypeStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeleteFindingTypeStatus401 = PostureApiErrorResponse
+export type DeleteFindingTypeStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeleteFindingTypeStatus403 = PostureApiErrorResponse
+export type DeleteFindingTypeStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeleteFindingTypeStatus409 = PostureApiErrorResponse
+export type DeleteFindingTypeStatus409 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type DeleteFindingTypeStatus429 = PostureApiApiResponseCommon
+export type DeleteFindingTypeStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type DeleteFindingTypeStatus500 = PostureApiErrorResponse
+export type DeleteFindingTypeStatus500 = PostureErrorResponse
 
 export type DeleteFindingTypeStatus429Headers = {
   /**
@@ -325765,7 +327356,7 @@ export type GetFindingTypePath = {
   findingTypeId: string;
 }
 
-export type GetFindingTypeStatus200 = PostureApiFindingTypeResponse
+export type GetFindingTypeStatus200 = PostureFindingTypeResponse
 
 export type GetFindingTypeStatus400 = unknown
 
@@ -325774,7 +327365,7 @@ export type GetFindingTypeStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetFindingTypeStatus429 = PostureApiApiResponseCommon
+export type GetFindingTypeStatus429 = PostureApiResponseCommon
 
 export type GetFindingTypeStatus429Headers = {
   /**
@@ -325817,47 +327408,47 @@ export type UpdateFindingTypePath = {
   findingTypeId: string;
 }
 
-export type UpdateFindingTypeStatus200 = PostureApiCustomFindingTypeSingleResponse
+export type UpdateFindingTypeStatus200 = PostureCustomFindingTypeSingleResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus400 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus401 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus403 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus404 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus404 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus409 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus409 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus422 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus422 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type UpdateFindingTypeStatus429 = PostureApiApiResponseCommon
+export type UpdateFindingTypeStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateFindingTypeStatus500 = PostureApiErrorResponse
+export type UpdateFindingTypeStatus500 = PostureErrorResponse
 
 export type UpdateFindingTypeStatus429Headers = {
   /**
@@ -325867,7 +327458,7 @@ export type UpdateFindingTypeStatus429Headers = {
   'Retry-After'?: number | undefined;
 }
 
-export type UpdateFindingTypeBody = PostureApiUpdateFindingTypeRequest
+export type UpdateFindingTypeBody = PostureUpdateFindingTypeRequest
 
 export type UpdateFindingTypeOptions = {
   body: UpdateFindingTypeBody;
@@ -325929,7 +327520,7 @@ export type GetRemediationTypesForFindingTypeQuery = {
   per_page?: number | undefined;
 }
 
-export type GetRemediationTypesForFindingTypeStatus200 = PostureApiPaginatedRemediationTypeList
+export type GetRemediationTypesForFindingTypeStatus200 = PosturePaginatedRemediationTypeList
 
 export type GetRemediationTypesForFindingTypeStatus400 = unknown
 
@@ -325938,7 +327529,7 @@ export type GetRemediationTypesForFindingTypeStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetRemediationTypesForFindingTypeStatus429 = PostureApiApiResponseCommon
+export type GetRemediationTypesForFindingTypeStatus429 = PostureApiResponseCommon
 
 export type GetRemediationTypesForFindingTypeStatus429Headers = {
   /**
@@ -326091,7 +327682,7 @@ export type ListFindingsQuery = {
    * @description Filter by vendor
    * @example GOOGLE_WORKSPACE
    */
-  vendor?: PostureApiVendorsEnumKey | undefined;
+  vendor?: PostureVendorsEnumKey | undefined;
   /**
    * @description A comma separated list of UUIDs identifying the finding type(s).
    *
@@ -326101,27 +327692,27 @@ export type ListFindingsQuery = {
   finding_type_ids?: string | undefined;
 }
 
-export type ListFindingsStatus200 = PostureApiPaginatedFindingList
+export type ListFindingsStatus200 = PosturePaginatedFindingList
 
 /**
  * @description Standard error response structure.
  */
-export type ListFindingsStatus400 = PostureApiErrorResponse
+export type ListFindingsStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListFindingsStatus401 = PostureApiErrorResponse
+export type ListFindingsStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListFindingsStatus403 = PostureApiErrorResponse
+export type ListFindingsStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListFindingsStatus429 = PostureApiApiResponseCommon
+export type ListFindingsStatus429 = PostureApiResponseCommon
 
 export type ListFindingsStatus429Headers = {
   /**
@@ -326159,14 +327750,14 @@ export type CreateFindingExportCSVPath = {
   accountId: string;
 }
 
-export type CreateFindingExportCSVStatus200 = PostureApiExportJobResponse
+export type CreateFindingExportCSVStatus200 = PostureExportJobResponse
 
 export type CreateFindingExportCSVStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateFindingExportCSVStatus429 = PostureApiApiResponseCommon
+export type CreateFindingExportCSVStatus429 = PostureApiResponseCommon
 
 export type CreateFindingExportCSVStatus429Headers = {
   /**
@@ -326179,7 +327770,7 @@ export type CreateFindingExportCSVStatus429Headers = {
 /**
  * @description Filter specification for findings export jobs.
  */
-export type CreateFindingExportCSVBody = PostureApiFindingExportFilterRequest | undefined
+export type CreateFindingExportCSVBody = PostureFindingExportFilterRequest | undefined
 
 export type CreateFindingExportCSVOptions = {
   body?: CreateFindingExportCSVBody | undefined;
@@ -326207,14 +327798,14 @@ export type IgnoreFindingPath = {
   accountId: string;
 }
 
-export type IgnoreFindingStatus200 = PostureApiFindingResponse
+export type IgnoreFindingStatus200 = PostureFindingResponse
 
 export type IgnoreFindingStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type IgnoreFindingStatus429 = PostureApiApiResponseCommon
+export type IgnoreFindingStatus429 = PostureApiResponseCommon
 
 export type IgnoreFindingStatus429Headers = {
   /**
@@ -326227,7 +327818,7 @@ export type IgnoreFindingStatus429Headers = {
 /**
  * @description Request body for bulk actions on findings.
  */
-export type IgnoreFindingBody = PostureApiFindingBulkActionRequest
+export type IgnoreFindingBody = PostureFindingBulkActionRequest
 
 export type IgnoreFindingOptions = {
   body: IgnoreFindingBody;
@@ -326255,14 +327846,14 @@ export type UnIgnoreFindingPath = {
   accountId: string;
 }
 
-export type UnIgnoreFindingStatus200 = PostureApiFindingResponse
+export type UnIgnoreFindingStatus200 = PostureFindingResponse
 
 export type UnIgnoreFindingStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type UnIgnoreFindingStatus429 = PostureApiApiResponseCommon
+export type UnIgnoreFindingStatus429 = PostureApiResponseCommon
 
 export type UnIgnoreFindingStatus429Headers = {
   /**
@@ -326275,7 +327866,7 @@ export type UnIgnoreFindingStatus429Headers = {
 /**
  * @description Request body for bulk actions on findings.
  */
-export type UnIgnoreFindingBody = PostureApiFindingBulkActionRequest
+export type UnIgnoreFindingBody = PostureFindingBulkActionRequest
 
 export type UnIgnoreFindingOptions = {
   body: UnIgnoreFindingBody;
@@ -326308,32 +327899,32 @@ export type GetFindingPath = {
   findingId: string;
 }
 
-export type GetFindingStatus200 = PostureApiFindingResponse
+export type GetFindingStatus200 = PostureFindingResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetFindingStatus400 = PostureApiErrorResponse
+export type GetFindingStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetFindingStatus401 = PostureApiErrorResponse
+export type GetFindingStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetFindingStatus403 = PostureApiErrorResponse
+export type GetFindingStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetFindingStatus404 = PostureApiErrorResponse
+export type GetFindingStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetFindingStatus429 = PostureApiApiResponseCommon
+export type GetFindingStatus429 = PostureApiResponseCommon
 
 export type GetFindingStatus429Headers = {
   /**
@@ -326465,7 +328056,7 @@ export type ListFindingInstancesQuery = {
   asset_ids?: string[] | undefined;
 }
 
-export type ListFindingInstancesStatus200 = PostureApiPaginatedFindingInstanceList
+export type ListFindingInstancesStatus200 = PosturePaginatedFindingInstanceList
 
 export type ListFindingInstancesStatus400 = unknown
 
@@ -326474,7 +328065,7 @@ export type ListFindingInstancesStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListFindingInstancesStatus429 = PostureApiApiResponseCommon
+export type ListFindingInstancesStatus429 = PostureApiResponseCommon
 
 export type ListFindingInstancesStatus429Headers = {
   /**
@@ -326516,7 +328107,7 @@ export type ArchiveFindingInstancePath = {
   findingId: string;
 }
 
-export type ArchiveFindingInstanceStatus200 = PostureApiFindingInstanceResponse
+export type ArchiveFindingInstanceStatus200 = PostureFindingInstanceResponse
 
 export type ArchiveFindingInstanceStatus400 = unknown
 
@@ -326525,7 +328116,7 @@ export type ArchiveFindingInstanceStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ArchiveFindingInstanceStatus429 = PostureApiApiResponseCommon
+export type ArchiveFindingInstanceStatus429 = PostureApiResponseCommon
 
 export type ArchiveFindingInstanceStatus429Headers = {
   /**
@@ -326538,7 +328129,7 @@ export type ArchiveFindingInstanceStatus429Headers = {
 /**
  * @description Request body for bulk actions on finding instances.
  */
-export type ArchiveFindingInstanceBody = PostureApiFindingInstanceBulkActionRequest | undefined
+export type ArchiveFindingInstanceBody = PostureFindingInstanceBulkActionRequest | undefined
 
 export type ArchiveFindingInstanceOptions = {
   body?: ArchiveFindingInstanceBody | undefined;
@@ -326572,7 +328163,7 @@ export type UnarchiveFindingInstancePath = {
   findingId: string;
 }
 
-export type UnarchiveFindingInstanceStatus200 = PostureApiFindingInstanceResponse
+export type UnarchiveFindingInstanceStatus200 = PostureFindingInstanceResponse
 
 export type UnarchiveFindingInstanceStatus400 = unknown
 
@@ -326581,7 +328172,7 @@ export type UnarchiveFindingInstanceStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type UnarchiveFindingInstanceStatus429 = PostureApiApiResponseCommon
+export type UnarchiveFindingInstanceStatus429 = PostureApiResponseCommon
 
 export type UnarchiveFindingInstanceStatus429Headers = {
   /**
@@ -326594,7 +328185,7 @@ export type UnarchiveFindingInstanceStatus429Headers = {
 /**
  * @description Request body for bulk actions on finding instances.
  */
-export type UnarchiveFindingInstanceBody = PostureApiFindingInstanceBulkActionRequest | undefined
+export type UnarchiveFindingInstanceBody = PostureFindingInstanceBulkActionRequest | undefined
 
 export type UnarchiveFindingInstanceOptions = {
   body?: UnarchiveFindingInstanceBody | undefined;
@@ -326634,7 +328225,7 @@ export type GetFindingInstancePath = {
   instanceId: string;
 }
 
-export type GetFindingInstanceStatus200 = PostureApiFindingInstanceResponse
+export type GetFindingInstanceStatus200 = PostureFindingInstanceResponse
 
 export type GetFindingInstanceStatus400 = unknown
 
@@ -326643,7 +328234,7 @@ export type GetFindingInstanceStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetFindingInstanceStatus429 = PostureApiApiResponseCommon
+export type GetFindingInstanceStatus429 = PostureApiResponseCommon
 
 export type GetFindingInstanceStatus429Headers = {
   /**
@@ -326685,7 +328276,7 @@ export type ResetFindingSeverityPath = {
   findingId: string;
 }
 
-export type ResetFindingSeverityStatus200 = PostureApiFindingResponse
+export type ResetFindingSeverityStatus200 = PostureFindingResponse
 
 export type ResetFindingSeverityStatus400 = unknown
 
@@ -326694,12 +328285,12 @@ export type ResetFindingSeverityStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ResetFindingSeverityStatus429 = PostureApiApiResponseCommon
+export type ResetFindingSeverityStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type ResetFindingSeverityStatus500 = PostureApiErrorResponse
+export type ResetFindingSeverityStatus500 = PostureErrorResponse
 
 export type ResetFindingSeverityStatus429Headers = {
   /**
@@ -326742,7 +328333,7 @@ export type ChangeFindingSeverityPath = {
   findingId: string;
 }
 
-export type ChangeFindingSeverityStatus200 = PostureApiFindingResponse
+export type ChangeFindingSeverityStatus200 = PostureFindingResponse
 
 export type ChangeFindingSeverityStatus400 = unknown
 
@@ -326751,12 +328342,12 @@ export type ChangeFindingSeverityStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ChangeFindingSeverityStatus429 = PostureApiApiResponseCommon
+export type ChangeFindingSeverityStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type ChangeFindingSeverityStatus500 = PostureApiErrorResponse
+export type ChangeFindingSeverityStatus500 = PostureErrorResponse
 
 export type ChangeFindingSeverityStatus429Headers = {
   /**
@@ -326769,7 +328360,7 @@ export type ChangeFindingSeverityStatus429Headers = {
 /**
  * @description Request body for updating a finding's severity.
  */
-export type ChangeFindingSeverityBody = PostureApiTuneFindingSeverityRequest
+export type ChangeFindingSeverityBody = PostureTuneFindingSeverityRequest
 
 export type ChangeFindingSeverityOptions = {
   body: ChangeFindingSeverityBody;
@@ -326807,7 +328398,7 @@ export type CreateFindingInstancesExportCSVPath = {
   storageNamespaceId: string;
 }
 
-export type CreateFindingInstancesExportCSVStatus200 = PostureApiExportJobResponse
+export type CreateFindingInstancesExportCSVStatus200 = PostureExportJobResponse
 
 export type CreateFindingInstancesExportCSVStatus400 = unknown
 
@@ -326816,7 +328407,7 @@ export type CreateFindingInstancesExportCSVStatus404 = unknown
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateFindingInstancesExportCSVStatus429 = PostureApiApiResponseCommon
+export type CreateFindingInstancesExportCSVStatus429 = PostureApiResponseCommon
 
 export type CreateFindingInstancesExportCSVStatus429Headers = {
   /**
@@ -326829,7 +328420,7 @@ export type CreateFindingInstancesExportCSVStatus429Headers = {
 /**
  * @description Filter specification for finding instance exports.
  */
-export type CreateFindingInstancesExportCSVBody = PostureApiFindingInstanceExportFilterRequest | undefined
+export type CreateFindingInstancesExportCSVBody = PostureFindingInstanceExportFilterRequest | undefined
 
 export type CreateFindingInstancesExportCSVOptions = {
   body?: CreateFindingInstancesExportCSVBody | undefined;
@@ -326865,29 +328456,29 @@ export type ListPoliciesQuery = {
   cursor?: string | undefined;
 }
 
-export type ListPoliciesStatus200 = PostureApiApiResponseCollection & {
-  result?: PostureApiPolicyResponse[] | undefined;
+export type ListPoliciesStatus200 = PostureApiResponseCollection & {
+  result?: PosturePolicyResponse[] | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type ListPoliciesStatus400 = PostureApiErrorResponse
+export type ListPoliciesStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListPoliciesStatus401 = PostureApiErrorResponse
+export type ListPoliciesStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListPoliciesStatus403 = PostureApiErrorResponse
+export type ListPoliciesStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListPoliciesStatus429 = PostureApiApiResponseCommon
+export type ListPoliciesStatus429 = PostureApiResponseCommon
 
 export type ListPoliciesStatus429Headers = {
   /**
@@ -326925,37 +328516,37 @@ export type CreatePolicyPath = {
   accountId: string;
 }
 
-export type CreatePolicyStatus200 = PostureApiApiResponseCommon & {
+export type CreatePolicyStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response body for a policy configuration.
    */
-  result?: PostureApiPolicyResponse | undefined;
+  result?: PosturePolicyResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type CreatePolicyStatus400 = PostureApiErrorResponse
+export type CreatePolicyStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreatePolicyStatus401 = PostureApiErrorResponse
+export type CreatePolicyStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreatePolicyStatus403 = PostureApiErrorResponse
+export type CreatePolicyStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreatePolicyStatus404 = PostureApiErrorResponse
+export type CreatePolicyStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreatePolicyStatus429 = PostureApiApiResponseCommon
+export type CreatePolicyStatus429 = PostureApiResponseCommon
 
 export type CreatePolicyStatus429Headers = {
   /**
@@ -326968,7 +328559,7 @@ export type CreatePolicyStatus429Headers = {
 /**
  * @description Request body for creating a new policy configuration.
  */
-export type CreatePolicyBody = PostureApiCreatePolicyRequest
+export type CreatePolicyBody = PostureCreatePolicyRequest
 
 export type CreatePolicyOptions = {
   body: CreatePolicyBody;
@@ -327005,37 +328596,37 @@ export type DeletePolicyPath = {
   policyId: string;
 }
 
-export type DeletePolicyStatus200 = PostureApiApiResponseCommon & {
+export type DeletePolicyStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response from DeletePolicy operation.
    */
-  result?: PostureApiDeletePolicyResponse | undefined;
+  result?: PostureDeletePolicyResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type DeletePolicyStatus400 = PostureApiErrorResponse
+export type DeletePolicyStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeletePolicyStatus401 = PostureApiErrorResponse
+export type DeletePolicyStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeletePolicyStatus403 = PostureApiErrorResponse
+export type DeletePolicyStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type DeletePolicyStatus404 = PostureApiErrorResponse
+export type DeletePolicyStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type DeletePolicyStatus429 = PostureApiApiResponseCommon
+export type DeletePolicyStatus429 = PostureApiResponseCommon
 
 export type DeletePolicyStatus429Headers = {
   /**
@@ -327081,37 +328672,37 @@ export type GetPolicyByIDPath = {
   policyId: string;
 }
 
-export type GetPolicyByIDStatus200 = PostureApiApiResponseCommon & {
+export type GetPolicyByIDStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response body for a policy configuration.
    */
-  result?: PostureApiPolicyResponse | undefined;
+  result?: PosturePolicyResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type GetPolicyByIDStatus400 = PostureApiErrorResponse
+export type GetPolicyByIDStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetPolicyByIDStatus401 = PostureApiErrorResponse
+export type GetPolicyByIDStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetPolicyByIDStatus403 = PostureApiErrorResponse
+export type GetPolicyByIDStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetPolicyByIDStatus404 = PostureApiErrorResponse
+export type GetPolicyByIDStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetPolicyByIDStatus429 = PostureApiApiResponseCommon
+export type GetPolicyByIDStatus429 = PostureApiResponseCommon
 
 export type GetPolicyByIDStatus429Headers = {
   /**
@@ -327156,37 +328747,37 @@ export type UpdatePolicyPath = {
   policyId: string;
 }
 
-export type UpdatePolicyStatus200 = PostureApiApiResponseCommon & {
+export type UpdatePolicyStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response body for a policy configuration.
    */
-  result?: PostureApiPolicyResponse | undefined;
+  result?: PosturePolicyResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type UpdatePolicyStatus400 = PostureApiErrorResponse
+export type UpdatePolicyStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdatePolicyStatus401 = PostureApiErrorResponse
+export type UpdatePolicyStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdatePolicyStatus403 = PostureApiErrorResponse
+export type UpdatePolicyStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdatePolicyStatus404 = PostureApiErrorResponse
+export type UpdatePolicyStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type UpdatePolicyStatus429 = PostureApiApiResponseCommon
+export type UpdatePolicyStatus429 = PostureApiResponseCommon
 
 export type UpdatePolicyStatus429Headers = {
   /**
@@ -327199,7 +328790,7 @@ export type UpdatePolicyStatus429Headers = {
 /**
  * @description Request body for updating an existing policy configuration.
  */
-export type UpdatePolicyBody = PostureApiUpdatePolicyRequest
+export type UpdatePolicyBody = PostureUpdatePolicyRequest
 
 export type UpdatePolicyOptions = {
   body: UpdatePolicyBody;
@@ -327266,39 +328857,39 @@ export type ListPolicyLogEntriesQuery = {
   per_page?: number | undefined;
 }
 
-export type ListPolicyLogEntriesStatus200 = PostureApiApiResponseCollection & {
-  result?: PostureApiPolicyLogResponse[] | undefined;
+export type ListPolicyLogEntriesStatus200 = PostureApiResponseCollection & {
+  result?: PosturePolicyLogResponse[] | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type ListPolicyLogEntriesStatus400 = PostureApiErrorResponse
+export type ListPolicyLogEntriesStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListPolicyLogEntriesStatus401 = PostureApiErrorResponse
+export type ListPolicyLogEntriesStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListPolicyLogEntriesStatus403 = PostureApiErrorResponse
+export type ListPolicyLogEntriesStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListPolicyLogEntriesStatus429 = PostureApiApiResponseCommon
+export type ListPolicyLogEntriesStatus429 = PostureApiResponseCommon
 
 /**
  * @description Standard error response structure.
  */
-export type ListPolicyLogEntriesStatus502 = PostureApiErrorResponse
+export type ListPolicyLogEntriesStatus502 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListPolicyLogEntriesStatus504 = PostureApiErrorResponse
+export type ListPolicyLogEntriesStatus504 = PostureErrorResponse
 
 export type ListPolicyLogEntriesStatus429Headers = {
   /**
@@ -327391,12 +328982,12 @@ export type ListRemediationJobsQuery = {
    * @description Filter to view remediations with the given status.
    * @example pending
    */
-  status?: PostureApiRemediationJobStatusEnumKey | undefined;
+  status?: PostureRemediationJobStatusEnumKey | undefined;
   /**
    * @description Filter remediations by what kind of actor triggered them. Supports multiple comma-separated values.
    * @example ["user","account_token"]
    */
-  triggered_by_actor?: PostureApiRemediationJobActorTypeEnumKey[] | undefined;
+  triggered_by_actor?: PostureRemediationJobActorTypeEnumKey[] | undefined;
   /**
    * @description Filter by an integration ID
    *
@@ -327416,14 +329007,14 @@ export type ListRemediationJobsQuery = {
 /**
  * @description Paginated list of remediation jobs.
  */
-export type ListRemediationJobsStatus200 = PostureApiPaginatedRemediationJobList
+export type ListRemediationJobsStatus200 = PosturePaginatedRemediationJobList
 
 export type ListRemediationJobsStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListRemediationJobsStatus429 = PostureApiApiResponseCommon
+export type ListRemediationJobsStatus429 = PostureApiResponseCommon
 
 export type ListRemediationJobsStatus429Headers = {
   /**
@@ -327462,22 +329053,22 @@ export type CreateRemediationJobsPath = {
 /**
  * @description Response for remediation job creation requests.
  */
-export type CreateRemediationJobsStatus200 = PostureApiCreateRemediationJobResponse
+export type CreateRemediationJobsStatus200 = PostureCreateRemediationJobResponse
 
 /**
  * @description Response for remediation job creation requests.
  */
-export type CreateRemediationJobsStatus400 = PostureApiCreateRemediationJobResponse
+export type CreateRemediationJobsStatus400 = PostureCreateRemediationJobResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateRemediationJobsStatus409 = PostureApiErrorResponse
+export type CreateRemediationJobsStatus409 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateRemediationJobsStatus429 = PostureApiApiResponseCommon
+export type CreateRemediationJobsStatus429 = PostureApiResponseCommon
 
 export type CreateRemediationJobsStatus429Headers = {
   /**
@@ -327490,7 +329081,7 @@ export type CreateRemediationJobsStatus429Headers = {
 /**
  * @description Request body for creating remediation jobs.
  */
-export type CreateRemediationJobsBody = PostureApiRemediationJobsCreateRequest | undefined
+export type CreateRemediationJobsBody = PostureRemediationJobsCreateRequest | undefined
 
 export type CreateRemediationJobsOptions = {
   body?: CreateRemediationJobsBody | undefined;
@@ -327519,14 +329110,14 @@ export type CreateRemediationJobsExportCSVPath = {
   accountId: string;
 }
 
-export type CreateRemediationJobsExportCSVStatus200 = PostureApiExportJobResponse
+export type CreateRemediationJobsExportCSVStatus200 = PostureExportJobResponse
 
 export type CreateRemediationJobsExportCSVStatus400 = unknown
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateRemediationJobsExportCSVStatus429 = PostureApiApiResponseCommon
+export type CreateRemediationJobsExportCSVStatus429 = PostureApiResponseCommon
 
 export type CreateRemediationJobsExportCSVStatus429Headers = {
   /**
@@ -327539,7 +329130,7 @@ export type CreateRemediationJobsExportCSVStatus429Headers = {
 /**
  * @description Filter specification for remediation jobs export.
  */
-export type CreateRemediationJobsExportCSVBody = PostureApiRemediationJobsExportFilterRequest | undefined
+export type CreateRemediationJobsExportCSVBody = PostureRemediationJobsExportFilterRequest | undefined
 
 export type CreateRemediationJobsExportCSVOptions = {
   body?: CreateRemediationJobsExportCSVBody | undefined;
@@ -327567,22 +329158,22 @@ export type ListWebhooksPath = {
   accountId: string;
 }
 
-export type ListWebhooksStatus200 = PostureApiWebhookListResponse
+export type ListWebhooksStatus200 = PostureWebhookListResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListWebhooksStatus401 = PostureApiErrorResponse
+export type ListWebhooksStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type ListWebhooksStatus403 = PostureApiErrorResponse
+export type ListWebhooksStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type ListWebhooksStatus429 = PostureApiApiResponseCommon
+export type ListWebhooksStatus429 = PostureApiResponseCommon
 
 export type ListWebhooksStatus429Headers = {
   /**
@@ -327619,37 +329210,37 @@ export type CreateWebhookPath = {
   accountId: string;
 }
 
-export type CreateWebhookStatus200 = PostureApiApiResponseCommon & {
+export type CreateWebhookStatus200 = PostureApiResponseCommon & {
   /**
    * @description Webhook configuration for sending finding notifications.
    */
-  result?: PostureApiWebhook | undefined;
+  result?: PostureWebhook | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookStatus400 = PostureApiErrorResponse
+export type CreateWebhookStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookStatus401 = PostureApiErrorResponse
+export type CreateWebhookStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookStatus403 = PostureApiErrorResponse
+export type CreateWebhookStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookStatus422 = PostureApiErrorResponse
+export type CreateWebhookStatus422 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateWebhookStatus429 = PostureApiApiResponseCommon
+export type CreateWebhookStatus429 = PostureApiResponseCommon
 
 export type CreateWebhookStatus429Headers = {
   /**
@@ -327662,7 +329253,7 @@ export type CreateWebhookStatus429Headers = {
 /**
  * @description Request body for creating a new webhook configuration.
  */
-export type CreateWebhookBody = PostureApiCreateWebhookRequest
+export type CreateWebhookBody = PostureCreateWebhookRequest
 
 export type CreateWebhookOptions = {
   body: CreateWebhookBody;
@@ -327693,32 +329284,32 @@ export type EvaluateNewWebhookPath = {
   accountId: string;
 }
 
-export type EvaluateNewWebhookStatus200 = PostureApiApiResponseCommon & {
+export type EvaluateNewWebhookStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response body for webhook evaluation test results.
    */
-  result?: PostureApiEvaluateNewWebhookResponse | undefined;
+  result?: PostureEvaluateNewWebhookResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateNewWebhookStatus400 = PostureApiErrorResponse
+export type EvaluateNewWebhookStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateNewWebhookStatus401 = PostureApiErrorResponse
+export type EvaluateNewWebhookStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateNewWebhookStatus403 = PostureApiErrorResponse
+export type EvaluateNewWebhookStatus403 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type EvaluateNewWebhookStatus429 = PostureApiApiResponseCommon
+export type EvaluateNewWebhookStatus429 = PostureApiResponseCommon
 
 export type EvaluateNewWebhookStatus429Headers = {
   /**
@@ -327731,7 +329322,7 @@ export type EvaluateNewWebhookStatus429Headers = {
 /**
  * @description Request body for testing a webhook configuration before creating it.
  */
-export type EvaluateNewWebhookBody = PostureApiEvaluateNewWebhookRequest
+export type EvaluateNewWebhookBody = PostureEvaluateNewWebhookRequest
 
 export type EvaluateNewWebhookOptions = {
   body: EvaluateNewWebhookBody;
@@ -327764,32 +329355,32 @@ export type CreateWebhookJobsPath = {
 /**
  * @description Response for webhook job creation requests.
  */
-export type CreateWebhookJobsStatus200 = PostureApiCreateWebhookJobsResponse
+export type CreateWebhookJobsStatus200 = PostureCreateWebhookJobsResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookJobsStatus400 = PostureApiErrorResponse
+export type CreateWebhookJobsStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookJobsStatus401 = PostureApiErrorResponse
+export type CreateWebhookJobsStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookJobsStatus403 = PostureApiErrorResponse
+export type CreateWebhookJobsStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type CreateWebhookJobsStatus404 = PostureApiErrorResponse
+export type CreateWebhookJobsStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type CreateWebhookJobsStatus429 = PostureApiApiResponseCommon
+export type CreateWebhookJobsStatus429 = PostureApiResponseCommon
 
 export type CreateWebhookJobsStatus429Headers = {
   /**
@@ -327802,7 +329393,7 @@ export type CreateWebhookJobsStatus429Headers = {
 /**
  * @description Request body for creating up to 100 webhook jobs. The number of jobs is the product of webhook_ids and finding_instance_ids.
  */
-export type CreateWebhookJobsBody = PostureApiCreateWebhookJobsRequest
+export type CreateWebhookJobsBody = PostureCreateWebhookJobsRequest
 
 export type CreateWebhookJobsOptions = {
   body: CreateWebhookJobsBody;
@@ -327842,19 +329433,19 @@ export type DeleteWebhookPath = {
 /**
  * @description Common response structure for all API endpoints.
  */
-export type DeleteWebhookStatus200 = PostureApiApiResponseCommon
+export type DeleteWebhookStatus200 = PostureApiResponseCommon
 
 export type DeleteWebhookStatus400 = unknown
 
 /**
  * @description Standard error response structure.
  */
-export type DeleteWebhookStatus409 = PostureApiErrorResponse
+export type DeleteWebhookStatus409 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type DeleteWebhookStatus429 = PostureApiApiResponseCommon
+export type DeleteWebhookStatus429 = PostureApiResponseCommon
 
 export type DeleteWebhookStatus429Headers = {
   /**
@@ -327897,32 +329488,32 @@ export type GetWebhookConfigByIDPath = {
   webhookId: string;
 }
 
-export type GetWebhookConfigByIDStatus200 = PostureApiWebhookResponse
+export type GetWebhookConfigByIDStatus200 = PostureWebhookResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetWebhookConfigByIDStatus400 = PostureApiErrorResponse
+export type GetWebhookConfigByIDStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetWebhookConfigByIDStatus401 = PostureApiErrorResponse
+export type GetWebhookConfigByIDStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetWebhookConfigByIDStatus403 = PostureApiErrorResponse
+export type GetWebhookConfigByIDStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type GetWebhookConfigByIDStatus404 = PostureApiErrorResponse
+export type GetWebhookConfigByIDStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type GetWebhookConfigByIDStatus429 = PostureApiApiResponseCommon
+export type GetWebhookConfigByIDStatus429 = PostureApiResponseCommon
 
 export type GetWebhookConfigByIDStatus429Headers = {
   /**
@@ -327967,37 +329558,37 @@ export type UpdateWebhookPath = {
   webhookId: string;
 }
 
-export type UpdateWebhookStatus200 = PostureApiApiResponseCommon & {
+export type UpdateWebhookStatus200 = PostureApiResponseCommon & {
   /**
    * @description Webhook configuration for sending finding notifications.
    */
-  result?: PostureApiWebhook | undefined;
+  result?: PostureWebhook | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateWebhookStatus400 = PostureApiErrorResponse
+export type UpdateWebhookStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateWebhookStatus401 = PostureApiErrorResponse
+export type UpdateWebhookStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateWebhookStatus403 = PostureApiErrorResponse
+export type UpdateWebhookStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type UpdateWebhookStatus404 = PostureApiErrorResponse
+export type UpdateWebhookStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type UpdateWebhookStatus429 = PostureApiApiResponseCommon
+export type UpdateWebhookStatus429 = PostureApiResponseCommon
 
 export type UpdateWebhookStatus429Headers = {
   /**
@@ -328010,7 +329601,7 @@ export type UpdateWebhookStatus429Headers = {
 /**
  * @description Request body for updating an existing webhook configuration.
  */
-export type UpdateWebhookBody = PostureApiUpdateWebhookRequest
+export type UpdateWebhookBody = PostureUpdateWebhookRequest
 
 export type UpdateWebhookOptions = {
   body: UpdateWebhookBody;
@@ -328047,37 +329638,37 @@ export type EvaluateExistingWebhookPath = {
   webhookId: string;
 }
 
-export type EvaluateExistingWebhookStatus200 = PostureApiApiResponseCommon & {
+export type EvaluateExistingWebhookStatus200 = PostureApiResponseCommon & {
   /**
    * @description Response body for webhook evaluation test results.
    */
-  result?: PostureApiEvaluateNewWebhookResponse | undefined;
+  result?: PostureEvaluateNewWebhookResponse | undefined;
 }
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateExistingWebhookStatus400 = PostureApiErrorResponse
+export type EvaluateExistingWebhookStatus400 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateExistingWebhookStatus401 = PostureApiErrorResponse
+export type EvaluateExistingWebhookStatus401 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateExistingWebhookStatus403 = PostureApiErrorResponse
+export type EvaluateExistingWebhookStatus403 = PostureErrorResponse
 
 /**
  * @description Standard error response structure.
  */
-export type EvaluateExistingWebhookStatus404 = PostureApiErrorResponse
+export type EvaluateExistingWebhookStatus404 = PostureErrorResponse
 
 /**
  * @description Common response structure for all API endpoints.
  */
-export type EvaluateExistingWebhookStatus429 = PostureApiApiResponseCommon
+export type EvaluateExistingWebhookStatus429 = PostureApiResponseCommon
 
 export type EvaluateExistingWebhookStatus429Headers = {
   /**
@@ -371171,11 +372762,12 @@ export type PagesDeploymentCreateDeploymentBody = {
    */
   'functions-filepath-routing-config.json'?: Blob | undefined;
   /**
-   * @description JSON-encoded object mapping deployment file paths to their uploaded content hashes.
-   * Each hash must be the 32-character lowercase hexadecimal key the file was uploaded with.
+   * @description JSON-encoded object mapping paths relative to the deployment root, each starting with `/`, to the corresponding asset upload `key`.
+   * Each asset ID is the first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`, where `extension` is the file extension without the leading dot (or the empty string if none).
+   * For example, the asset ID for `hello.txt` containing `Hello, World!` with no trailing newline is `7d210d8a1c7bde2e87e5d0e0a8d701ba`.
    * Required for Direct Upload deployments. Maximum 20,000 entries.
    *
-   * @example {"/index.html": "a948904f2f0f479b8f936b8a0c5d9882", "/style.css": "b026324c6904b2a9cb4b88d6d61c81d1"}
+   * @example {"/hello.txt": "7d210d8a1c7bde2e87e5d0e0a8d701ba"}
    */
   manifest?: string | undefined;
   /**

@@ -181,6 +181,7 @@ import type {
 	AccessKeyConfigurationGetTheAccessKeyConfigurationResponse,
 	AccessKeyConfigurationGetTheAccessKeyConfigurationStatus400,
 	AccessKeyConfigurationRotateAccessKeysPath,
+	AccessKeyConfigurationRotateAccessKeysQuery,
 	AccessKeyConfigurationRotateAccessKeysResponse,
 	AccessKeyConfigurationRotateAccessKeysStatus400,
 	AccessKeyConfigurationUpdateTheAccessKeyConfigurationBody,
@@ -233,6 +234,10 @@ import type {
 	AccessPoliciesDeleteAnAccessReusablePolicyPath,
 	AccessPoliciesDeleteAnAccessReusablePolicyResponse,
 	AccessPoliciesDeleteAnAccessReusablePolicyStatus400,
+	AccessPoliciesGetAccessReusablePolicyUsagePath,
+	AccessPoliciesGetAccessReusablePolicyUsageQuery,
+	AccessPoliciesGetAccessReusablePolicyUsageResponse,
+	AccessPoliciesGetAccessReusablePolicyUsageStatus400,
 	AccessPoliciesGetAnAccessPolicyPath,
 	AccessPoliciesGetAnAccessPolicyResponse,
 	AccessPoliciesGetAnAccessPolicyStatus400,
@@ -1440,6 +1445,75 @@ import type {
 	AigConfigUpdateProvidersResponse,
 	AigConfigUpdateProvidersStatus400,
 	AigConfigUpdateProvidersStatus404,
+	AiModelCatalogGetAccountModelPath,
+	AiModelCatalogGetAccountModelResponse,
+	AiModelCatalogGetAccountModelSchemaPath,
+	AiModelCatalogGetAccountModelSchemaResponse,
+	AiModelCatalogGetAccountModelSchemaStatus400,
+	AiModelCatalogGetAccountModelSchemaStatus401,
+	AiModelCatalogGetAccountModelSchemaStatus403,
+	AiModelCatalogGetAccountModelSchemaStatus404,
+	AiModelCatalogGetAccountModelSchemaStatus500,
+	AiModelCatalogGetAccountModelStatus400,
+	AiModelCatalogGetAccountModelStatus401,
+	AiModelCatalogGetAccountModelStatus403,
+	AiModelCatalogGetAccountModelStatus404,
+	AiModelCatalogGetAccountModelStatus500,
+	AiModelCatalogGetAccountWorkersAiModelPath,
+	AiModelCatalogGetAccountWorkersAiModelResponse,
+	AiModelCatalogGetAccountWorkersAiModelSchemaPath,
+	AiModelCatalogGetAccountWorkersAiModelSchemaResponse,
+	AiModelCatalogGetAccountWorkersAiModelSchemaStatus400,
+	AiModelCatalogGetAccountWorkersAiModelSchemaStatus401,
+	AiModelCatalogGetAccountWorkersAiModelSchemaStatus403,
+	AiModelCatalogGetAccountWorkersAiModelSchemaStatus404,
+	AiModelCatalogGetAccountWorkersAiModelSchemaStatus500,
+	AiModelCatalogGetAccountWorkersAiModelStatus400,
+	AiModelCatalogGetAccountWorkersAiModelStatus401,
+	AiModelCatalogGetAccountWorkersAiModelStatus403,
+	AiModelCatalogGetAccountWorkersAiModelStatus404,
+	AiModelCatalogGetAccountWorkersAiModelStatus500,
+	AiModelCatalogGetModelPath,
+	AiModelCatalogGetModelResponse,
+	AiModelCatalogGetModelSchemaPath,
+	AiModelCatalogGetModelSchemaResponse,
+	AiModelCatalogGetModelSchemaStatus400,
+	AiModelCatalogGetModelSchemaStatus404,
+	AiModelCatalogGetModelSchemaStatus429,
+	AiModelCatalogGetModelSchemaStatus500,
+	AiModelCatalogGetModelSchemaStatus503,
+	AiModelCatalogGetModelStatus400,
+	AiModelCatalogGetModelStatus404,
+	AiModelCatalogGetModelStatus429,
+	AiModelCatalogGetModelStatus500,
+	AiModelCatalogGetModelStatus503,
+	AiModelCatalogGetWorkersAiModelPath,
+	AiModelCatalogGetWorkersAiModelResponse,
+	AiModelCatalogGetWorkersAiModelSchemaPath,
+	AiModelCatalogGetWorkersAiModelSchemaResponse,
+	AiModelCatalogGetWorkersAiModelSchemaStatus400,
+	AiModelCatalogGetWorkersAiModelSchemaStatus404,
+	AiModelCatalogGetWorkersAiModelSchemaStatus429,
+	AiModelCatalogGetWorkersAiModelSchemaStatus500,
+	AiModelCatalogGetWorkersAiModelSchemaStatus503,
+	AiModelCatalogGetWorkersAiModelStatus400,
+	AiModelCatalogGetWorkersAiModelStatus404,
+	AiModelCatalogGetWorkersAiModelStatus429,
+	AiModelCatalogGetWorkersAiModelStatus500,
+	AiModelCatalogGetWorkersAiModelStatus503,
+	AiModelCatalogListAccountModelsPath,
+	AiModelCatalogListAccountModelsQuery,
+	AiModelCatalogListAccountModelsResponse,
+	AiModelCatalogListAccountModelsStatus400,
+	AiModelCatalogListAccountModelsStatus401,
+	AiModelCatalogListAccountModelsStatus403,
+	AiModelCatalogListAccountModelsStatus500,
+	AiModelCatalogListModelsQuery,
+	AiModelCatalogListModelsResponse,
+	AiModelCatalogListModelsStatus400,
+	AiModelCatalogListModelsStatus429,
+	AiModelCatalogListModelsStatus500,
+	AiModelCatalogListModelsStatus503,
 	AiSearchCreateInstanceBody,
 	AiSearchCreateInstancePath,
 	AiSearchCreateInstanceResponse,
@@ -17362,6 +17436,229 @@ export async function accountCreation(
 }
 
 /**
+ * @summary List public models
+ * @description Lists published, non-private models without an account. Prices are account-independent. Examples are omitted unless examples=true is supplied.
+ * @link /ai/catalog/models
+ */
+export async function aiModelCatalogListModels(
+	{
+		queryParams,
+		config,
+	}: {
+		queryParams?: Partial<AiModelCatalogListModelsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	const data = await request<
+		AiModelCatalogListModelsResponse,
+		ErrorWrapper<
+			| AiModelCatalogListModelsStatus400
+			| AiModelCatalogListModelsStatus429
+			| AiModelCatalogListModelsStatus500
+			| AiModelCatalogListModelsStatus503
+		>,
+		null,
+		Record<string, string>,
+		Partial<AiModelCatalogListModelsQuery>,
+		Record<string, string>
+	>({
+		method: "GET",
+		url: `/ai/catalog/models`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a public Workers AI model
+ * @description Gets one published Workers AI model whose ID has the form @cf/author/name, such as @cf/aisingapore/gemma-sea-lion-v4-27b-it, including its examples and its input/output schema when available.
+ * @link /ai/catalog/models/@cf/{author}/{name}
+ */
+export async function aiModelCatalogGetWorkersAiModel(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetWorkersAiModelPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetWorkersAiModelResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetWorkersAiModelStatus400
+			| AiModelCatalogGetWorkersAiModelStatus404
+			| AiModelCatalogGetWorkersAiModelStatus429
+			| AiModelCatalogGetWorkersAiModelStatus500
+			| AiModelCatalogGetWorkersAiModelStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetWorkersAiModelPath
+	>({
+		method: "GET",
+		url: `/ai/catalog/models/@cf/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a public Workers AI model schema
+ * @description Gets the input and output JSON Schemas for a published Workers AI model whose ID has the form @cf/author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema.
+ * @link /ai/catalog/models/@cf/{author}/{name}/schema
+ */
+export async function aiModelCatalogGetWorkersAiModelSchema(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetWorkersAiModelSchemaPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetWorkersAiModelSchemaResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetWorkersAiModelSchemaStatus400
+			| AiModelCatalogGetWorkersAiModelSchemaStatus404
+			| AiModelCatalogGetWorkersAiModelSchemaStatus429
+			| AiModelCatalogGetWorkersAiModelSchemaStatus500
+			| AiModelCatalogGetWorkersAiModelSchemaStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetWorkersAiModelSchemaPath
+	>({
+		method: "GET",
+		url: `/ai/catalog/models/@cf/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}/schema`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a public model
+ * @description Gets one published model whose ID has the form author/name, such as google/gemini-2.5-flash, including its examples and its input/output schema when available.
+ * @link /ai/catalog/models/{author}/{name}
+ */
+export async function aiModelCatalogGetModel(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetModelPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetModelResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetModelStatus400
+			| AiModelCatalogGetModelStatus404
+			| AiModelCatalogGetModelStatus429
+			| AiModelCatalogGetModelStatus500
+			| AiModelCatalogGetModelStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetModelPath
+	>({
+		method: "GET",
+		url: `/ai/catalog/models/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a public model schema
+ * @description Gets the input and output JSON Schemas for a published model whose ID has the form author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema.
+ * @link /ai/catalog/models/{author}/{name}/schema
+ */
+export async function aiModelCatalogGetModelSchema(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetModelSchemaPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetModelSchemaResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetModelSchemaStatus400
+			| AiModelCatalogGetModelSchemaStatus404
+			| AiModelCatalogGetModelSchemaStatus429
+			| AiModelCatalogGetModelSchemaStatus500
+			| AiModelCatalogGetModelSchemaStatus503
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetModelSchemaPath
+	>({
+		method: "GET",
+		url: `/ai/catalog/models/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}/schema`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Query analytics datasets
  * @description Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named `param_<name>`, such as `param_status=404` for `$status`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
  * @link /analytics/sql
@@ -32771,7 +33068,7 @@ export async function accessKeyConfigurationGetTheAccessKeyConfiguration(
 
 /**
  * @summary Update the Access key configuration
- * @description Updates the Access key rotation settings for an account.
+ * @description Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
  * @link /accounts/{accountId}/access/keys
  */
 export async function accessKeyConfigurationUpdateTheAccessKeyConfiguration(
@@ -32816,9 +33113,11 @@ export async function accessKeyConfigurationUpdateTheAccessKeyConfiguration(
 export async function accessKeyConfigurationRotateAccessKeys(
 	{
 		pathParams,
+		queryParams,
 		config,
 	}: {
 		pathParams: AccessKeyConfigurationRotateAccessKeysPath;
+		queryParams?: Partial<AccessKeyConfigurationRotateAccessKeysQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -32832,11 +33131,12 @@ export async function accessKeyConfigurationRotateAccessKeys(
 		ErrorWrapper<AccessKeyConfigurationRotateAccessKeysStatus400>,
 		null,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<AccessKeyConfigurationRotateAccessKeysQuery>,
 		AccessKeyConfigurationRotateAccessKeysPath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/keys/rotate`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -33655,6 +33955,53 @@ export async function accessPoliciesUpdateAnAccessReusablePolicy(
 		method: "PUT",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/policies/${encodeURIComponent(String(pathParams.policyId))}`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get Access reusable policy usage
+ * @description Lists applications you can read in the policy owner's account that use this policy.
+ * For each other account using the policy, returns only the account tag and application count.
+ * Returns HTTP 403 if you have no read access to policies or no read access to applications.
+ * Pagination and `result_info` apply only to `apps`.
+ * Local applications are sorted by `name` ascending, then `created_at` (oldest first), then `uid` ascending.
+ * @link /accounts/{accountId}/access/policies/{policyId}/usage
+ */
+export async function accessPoliciesGetAccessReusablePolicyUsage(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AccessPoliciesGetAccessReusablePolicyUsagePath;
+		queryParams?: Partial<AccessPoliciesGetAccessReusablePolicyUsageQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.policyId == null || String(pathParams.policyId) === "") {
+		throw new Error(`Missing required path parameter: policyId`);
+	}
+	const data = await request<
+		AccessPoliciesGetAccessReusablePolicyUsageResponse,
+		ErrorWrapper<AccessPoliciesGetAccessReusablePolicyUsageStatus400>,
+		null,
+		Record<string, string>,
+		Partial<AccessPoliciesGetAccessReusablePolicyUsageQuery>,
+		AccessPoliciesGetAccessReusablePolicyUsagePath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/access/policies/${encodeURIComponent(String(pathParams.policyId))}/usage`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -44224,6 +44571,150 @@ export async function workersAiDownloadFinetuneAsset(
 }
 
 /**
+ * @summary List models for an account
+ * @description Lists public models. Prices may reflect this account's catalog discounts. Examples are omitted unless examples=true is supplied.
+ * @link /accounts/{accountId}/ai/models
+ */
+export async function aiModelCatalogListAccountModels(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogListAccountModelsPath;
+		queryParams?: Partial<AiModelCatalogListAccountModelsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		AiModelCatalogListAccountModelsResponse,
+		ErrorWrapper<
+			| AiModelCatalogListAccountModelsStatus400
+			| AiModelCatalogListAccountModelsStatus401
+			| AiModelCatalogListAccountModelsStatus403
+			| AiModelCatalogListAccountModelsStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<AiModelCatalogListAccountModelsQuery>,
+		AiModelCatalogListAccountModelsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a Workers AI model for an account
+ * @description Gets one published Workers AI model whose ID has the form @cf/author/name, such as @cf/aisingapore/gemma-sea-lion-v4-27b-it, including its examples and its input/output schema when available.
+ * @link /accounts/{accountId}/ai/models/@cf/{author}/{name}
+ */
+export async function aiModelCatalogGetAccountWorkersAiModel(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetAccountWorkersAiModelPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetAccountWorkersAiModelResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetAccountWorkersAiModelStatus400
+			| AiModelCatalogGetAccountWorkersAiModelStatus401
+			| AiModelCatalogGetAccountWorkersAiModelStatus403
+			| AiModelCatalogGetAccountWorkersAiModelStatus404
+			| AiModelCatalogGetAccountWorkersAiModelStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetAccountWorkersAiModelPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models/@cf/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a Workers AI model schema for an account
+ * @description Gets the input and output JSON Schemas for a published Workers AI model whose ID has the form @cf/author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema.
+ * @link /accounts/{accountId}/ai/models/@cf/{author}/{name}/schema
+ */
+export async function aiModelCatalogGetAccountWorkersAiModelSchema(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetAccountWorkersAiModelSchemaPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetAccountWorkersAiModelSchemaResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetAccountWorkersAiModelSchemaStatus400
+			| AiModelCatalogGetAccountWorkersAiModelSchemaStatus401
+			| AiModelCatalogGetAccountWorkersAiModelSchemaStatus403
+			| AiModelCatalogGetAccountWorkersAiModelSchemaStatus404
+			| AiModelCatalogGetAccountWorkersAiModelSchemaStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetAccountWorkersAiModelSchemaPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models/@cf/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}/schema`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get an AI model's input and output schemas
  * @description Retrieves the input and output JSON Schema definitions for an AI model. Use these definitions to determine the model-specific request fields and response format.
  * @link /accounts/{accountId}/ai/models/schema
@@ -44294,6 +44785,106 @@ export async function workersAiSearchModel(
 		method: "GET",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models/search`,
 		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a model for an account
+ * @description Gets one published model whose ID has the form author/name, such as google/gemini-2.5-flash, including its examples and its input/output schema when available.
+ * @link /accounts/{accountId}/ai/models/{author}/{name}
+ */
+export async function aiModelCatalogGetAccountModel(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetAccountModelPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetAccountModelResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetAccountModelStatus400
+			| AiModelCatalogGetAccountModelStatus401
+			| AiModelCatalogGetAccountModelStatus403
+			| AiModelCatalogGetAccountModelStatus404
+			| AiModelCatalogGetAccountModelStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetAccountModelPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a model schema for an account
+ * @description Gets the input and output JSON Schemas for a published model whose ID has the form author/name. Returns 404 when the model has no published schema, such as a catalog-only Workers AI listing without an imported schema.
+ * @link /accounts/{accountId}/ai/models/{author}/{name}/schema
+ */
+export async function aiModelCatalogGetAccountModelSchema(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: AiModelCatalogGetAccountModelSchemaPath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.author == null || String(pathParams.author) === "") {
+		throw new Error(`Missing required path parameter: author`);
+	}
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		AiModelCatalogGetAccountModelSchemaResponse,
+		ErrorWrapper<
+			| AiModelCatalogGetAccountModelSchemaStatus400
+			| AiModelCatalogGetAccountModelSchemaStatus401
+			| AiModelCatalogGetAccountModelSchemaStatus403
+			| AiModelCatalogGetAccountModelSchemaStatus404
+			| AiModelCatalogGetAccountModelSchemaStatus500
+		>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		AiModelCatalogGetAccountModelSchemaPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/ai/models/${encodeURIComponent(String(pathParams.author))}/${encodeURIComponent(String(pathParams.name))}/schema`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -116879,7 +117470,9 @@ export async function pagesProjectConnectProjectSource(
 
 /**
  * @summary Get upload token
- * @description Get a short-lived JWT for Pages Direct Upload asset operations.
+ * @description Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate
+ * `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.
+ * Use the same asset IDs in these requests and in the deployment `manifest`.
  * @link /accounts/{accountId}/pages/projects/{projectName}/upload-token
  */
 export async function pagesProjectGetUploadToken(
@@ -190839,6 +191432,11 @@ export async function generatedGetAccountOrZoneAccountOrZoneIdWaitingRooms(
 export const operationsByPath = {
 	"GET /accounts": accountsListAccounts,
 	"POST /accounts": accountCreation,
+	"GET /ai/catalog/models": aiModelCatalogListModels,
+	"GET /ai/catalog/models/@cf/{author}/{name}": aiModelCatalogGetWorkersAiModel,
+	"GET /ai/catalog/models/@cf/{author}/{name}/schema": aiModelCatalogGetWorkersAiModelSchema,
+	"GET /ai/catalog/models/{author}/{name}": aiModelCatalogGetModel,
+	"GET /ai/catalog/models/{author}/{name}/schema": aiModelCatalogGetModelSchema,
 	"GET /analytics/sql": sqlApiQueryGet,
 	"POST /analytics/sql": sqlApiQueryPost,
 	"GET /analytics/sql/introspection": sqlApiIntrospection,
@@ -191373,6 +191971,8 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/access/policies/{policyId}": accessPoliciesGetAnAccessReusablePolicy,
 	"PUT /accounts/{accountId}/access/policies/{policyId}":
 		accessPoliciesUpdateAnAccessReusablePolicy,
+	"GET /accounts/{accountId}/access/policies/{policyId}/usage":
+		accessPoliciesGetAccessReusablePolicyUsage,
 	"POST /accounts/{accountId}/access/policy-tests": accessPolicyTests,
 	"GET /accounts/{accountId}/access/policy-tests/{policyTestId}": accessPolicyTestsGetAnUpdate,
 	"GET /accounts/{accountId}/access/policy-tests/{policyTestId}/users":
@@ -191762,8 +192362,14 @@ export const operationsByPath = {
 		workersAiUploadFinetuneAsset,
 	"GET /accounts/{accountId}/ai/finetunes/{finetuneId}/finetune-assets/{fileName}":
 		workersAiDownloadFinetuneAsset,
+	"GET /accounts/{accountId}/ai/models": aiModelCatalogListAccountModels,
+	"GET /accounts/{accountId}/ai/models/@cf/{author}/{name}": aiModelCatalogGetAccountWorkersAiModel,
+	"GET /accounts/{accountId}/ai/models/@cf/{author}/{name}/schema":
+		aiModelCatalogGetAccountWorkersAiModelSchema,
 	"GET /accounts/{accountId}/ai/models/schema": workersAiGetModelSchema,
 	"GET /accounts/{accountId}/ai/models/search": workersAiSearchModel,
+	"GET /accounts/{accountId}/ai/models/{author}/{name}": aiModelCatalogGetAccountModel,
+	"GET /accounts/{accountId}/ai/models/{author}/{name}/schema": aiModelCatalogGetAccountModelSchema,
 	"POST /accounts/{accountId}/ai/run": workersAiPostRunGeneric,
 	"POST /accounts/{accountId}/ai/run/{modelName}": workersAiPostRunModel,
 	"GET /accounts/{accountId}/ai/tasks/search": workersAiSearchTask,
@@ -196653,6 +197259,18 @@ export const operationsByTag = {
 		accountsGetAccountProfile,
 		accountsModifyAccountProfile,
 	},
+	aiModelCatalog: {
+		aiModelCatalogListModels,
+		aiModelCatalogGetWorkersAiModel,
+		aiModelCatalogGetWorkersAiModelSchema,
+		aiModelCatalogGetModel,
+		aiModelCatalogGetModelSchema,
+		aiModelCatalogListAccountModels,
+		aiModelCatalogGetAccountWorkersAiModel,
+		aiModelCatalogGetAccountWorkersAiModelSchema,
+		aiModelCatalogGetAccountModel,
+		aiModelCatalogGetAccountModelSchema,
+	},
 	analyticsSql: {
 		sqlApiQueryGet,
 		sqlApiQueryPost,
@@ -197498,6 +198116,7 @@ export const operationsByTag = {
 		accessPoliciesDeleteAnAccessReusablePolicy,
 		accessPoliciesGetAnAccessReusablePolicy,
 		accessPoliciesUpdateAnAccessReusablePolicy,
+		accessPoliciesGetAccessReusablePolicyUsage,
 	},
 	accessPolicyTester: {
 		accessPolicyTests,
@@ -202037,6 +202656,20 @@ export const tagDictionary = {
 		DELETE: ["accountDeletion"],
 		PUT: ["accountsUpdateAccount", "accountsModifyAccountProfile"],
 	},
+	aiModelCatalog: {
+		GET: [
+			"aiModelCatalogListModels",
+			"aiModelCatalogGetWorkersAiModel",
+			"aiModelCatalogGetWorkersAiModelSchema",
+			"aiModelCatalogGetModel",
+			"aiModelCatalogGetModelSchema",
+			"aiModelCatalogListAccountModels",
+			"aiModelCatalogGetAccountWorkersAiModel",
+			"aiModelCatalogGetAccountWorkersAiModelSchema",
+			"aiModelCatalogGetAccountModel",
+			"aiModelCatalogGetAccountModelSchema",
+		],
+	},
 	analyticsSql: {
 		GET: [
 			"sqlApiQueryGet",
@@ -203005,7 +203638,11 @@ export const tagDictionary = {
 		DELETE: ["zeroTrustOrganizationDeleteTrustSettings"],
 	},
 	accessReusablePolicies: {
-		GET: ["accessPoliciesListAccessReusablePolicies", "accessPoliciesGetAnAccessReusablePolicy"],
+		GET: [
+			"accessPoliciesListAccessReusablePolicies",
+			"accessPoliciesGetAnAccessReusablePolicy",
+			"accessPoliciesGetAccessReusablePolicyUsage",
+		],
 		POST: ["accessPoliciesCreateAnAccessReusablePolicy"],
 		DELETE: ["accessPoliciesDeleteAnAccessReusablePolicy"],
 		PUT: ["accessPoliciesUpdateAnAccessReusablePolicy"],
