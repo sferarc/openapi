@@ -10031,6 +10031,11 @@ import type {
 	MembersRetrieveResponse,
 	MembersRetrieveStatus400,
 	MembersRetrieveStatus500,
+	MembersUpdateBody,
+	MembersUpdatePath,
+	MembersUpdateResponse,
+	MembersUpdateStatus400,
+	MembersUpdateStatus500,
 	MetricsExportListPath,
 	MetricsExportListResponse,
 	MetricsExportListStatus401,
@@ -16697,6 +16702,9 @@ import type {
 	ZeroTrustNetworksRouteHostnameListQuery,
 	ZeroTrustNetworksRouteHostnameListResponse,
 	ZeroTrustNetworksRouteHostnameListStatus400,
+	ZeroTrustNetworksRouteHostnameResolvePath,
+	ZeroTrustNetworksRouteHostnameResolveResponse,
+	ZeroTrustNetworksRouteHostnameResolveStatus400,
 	ZeroTrustNetworksRouteHostnameUpdateBody,
 	ZeroTrustNetworksRouteHostnameUpdatePath,
 	ZeroTrustNetworksRouteHostnameUpdateResponse,
@@ -16917,6 +16925,10 @@ import type {
 	ZoneEnvironmentInvalidateResponse,
 	ZoneEnvironmentInvalidateStatus400,
 	ZoneEnvironmentPurgeBody,
+	ZoneEnvironmentPurgeDeleteBody,
+	ZoneEnvironmentPurgeDeletePath,
+	ZoneEnvironmentPurgeDeleteResponse,
+	ZoneEnvironmentPurgeDeleteStatus400,
 	ZoneEnvironmentPurgePath,
 	ZoneEnvironmentPurgeResponse,
 	ZoneEnvironmentPurgeStatus400,
@@ -17152,6 +17164,10 @@ import type {
 	ZoneObservabilityTracingSettingsUpdateStatus403,
 	ZoneObservabilityTracingSettingsUpdateStatus500,
 	ZonePurgeBody,
+	ZonePurgeDeleteBody,
+	ZonePurgeDeletePath,
+	ZonePurgeDeleteResponse,
+	ZonePurgeDeleteStatus400,
 	ZonePurgePath,
 	ZonePurgeResponse,
 	ZonePurgeStatus400,
@@ -57918,7 +57934,7 @@ export async function accountSubscriptionsBulkCreateSubscription(
 
 /**
  * @summary List apps (deprecated endpoint)
- * @description Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead.
+ * @description Lists all Realtime SFU apps in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/apps
  */
@@ -57955,7 +57971,7 @@ export async function callsAppsList(
 
 /**
  * @summary Create an SFU app (deprecated endpoint)
- * @description Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
+ * @description Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/apps
  */
@@ -57995,7 +58011,7 @@ export async function callsAppsCreateANewApp(
 
 /**
  * @summary Delete an SFU app (deprecated endpoint)
- * @description Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @description Deletes a Realtime SFU app. Deprecated. Use `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
@@ -58036,7 +58052,7 @@ export async function callsAppsDeleteApp(
 
 /**
  * @summary Retrieve SFU app details (deprecated endpoint)
- * @description Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @description Fetches details for a single Realtime SFU app. Deprecated. Use `GET /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
@@ -58077,7 +58093,7 @@ export async function callsAppsRetrieveAppDetails(
 
 /**
  * @summary Update SFU app details (deprecated endpoint)
- * @description Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead.
+ * @description Updates details for a single Realtime SFU app. Deprecated. Use `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/apps/{appId}
  */
@@ -58162,7 +58178,7 @@ export async function callsAppsRotateSecret(
 
 /**
  * @summary List TURN keys (deprecated endpoint)
- * @description Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.
+ * @description Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys
  */
@@ -58199,7 +58215,7 @@ export async function callsTurnKeyList(
 
 /**
  * @summary Create a TURN key (deprecated endpoint)
- * @description Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead.
+ * @description Creates a new Realtime TURN key. Deprecated. Use `POST /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys
  */
@@ -58239,7 +58255,7 @@ export async function callsTurnKeyCreate(
 
 /**
  * @summary Delete TURN key (deprecated endpoint)
- * @description Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @description Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
@@ -58280,7 +58296,7 @@ export async function callsDeleteTurnKey(
 
 /**
  * @summary Retrieve TURN key details (deprecated endpoint)
- * @description Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @description Fetches details for a single TURN key. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
@@ -58321,7 +58337,7 @@ export async function callsRetrieveTurnKeyDetails(
 
 /**
  * @summary Update TURN key details (deprecated endpoint)
- * @description Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+ * @description Updates details for a single TURN key. Deprecated. Use `PUT /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
  * @deprecated
  * @link /accounts/{accountId}/calls/turn_keys/{keyId}
  */
@@ -152195,7 +152211,7 @@ export async function zeroTrustNetworksRouteHostnameList(
 
 /**
  * @summary Create hostname route
- * @description Create a hostname route.
+ * @description Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`).
  * @link /accounts/{accountId}/zerotrust/routes/hostname
  */
 export async function zeroTrustNetworksRouteHostnameCreate(
@@ -152225,6 +152241,46 @@ export async function zeroTrustNetworksRouteHostnameCreate(
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/zerotrust/routes/hostname`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Resolve hostname routes
+ * @description Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution.
+ * @link /accounts/{accountId}/zerotrust/routes/hostname/resolve/{hostname}
+ */
+export async function zeroTrustNetworksRouteHostnameResolve(
+	{
+		pathParams,
+		config,
+	}: {
+		pathParams: ZeroTrustNetworksRouteHostnameResolvePath;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.hostname == null || String(pathParams.hostname) === "") {
+		throw new Error(`Missing required path parameter: hostname`);
+	}
+	const data = await request<
+		ZeroTrustNetworksRouteHostnameResolveResponse,
+		ErrorWrapper<ZeroTrustNetworksRouteHostnameResolveStatus400>,
+		null,
+		Record<string, string>,
+		Record<string, string>,
+		ZeroTrustNetworksRouteHostnameResolvePath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/zerotrust/routes/hostname/resolve/${encodeURIComponent(String(pathParams.hostname))}`,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -152314,7 +152370,7 @@ export async function zeroTrustNetworksRouteHostnameGet(
 
 /**
  * @summary Update hostname route
- * @description Updates a hostname route.
+ * @description Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved.
  * @link /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}
  */
 export async function zeroTrustNetworksRouteHostnameUpdate(
@@ -154271,6 +154327,51 @@ export async function membersRetrieve(
 	>({
 		method: "GET",
 		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/members/${encodeURIComponent(String(pathParams.memberId))}`,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Replace organization member policies
+ * @description Replace an active organization member's policies.
+ * **Access Control:** Availability depends on the organization's capabilities.
+ * Organization Roles must be available for the member, and actors cannot update their own membership.
+ * @link /organizations/{organizationId}/members/{memberId}
+ */
+export async function membersUpdate(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: MembersUpdatePath;
+		body: MembersUpdateBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.organizationId == null || String(pathParams.organizationId) === "") {
+		throw new Error(`Missing required path parameter: organizationId`);
+	}
+
+	if (pathParams?.memberId == null || String(pathParams.memberId) === "") {
+		throw new Error(`Missing required path parameter: memberId`);
+	}
+	const data = await request<
+		MembersUpdateResponse,
+		ErrorWrapper<MembersUpdateStatus400 | MembersUpdateStatus500>,
+		MembersUpdateBody,
+		Record<string, string>,
+		Record<string, string>,
+		MembersUpdatePath
+	>({
+		method: "PUT",
+		url: `/organizations/${encodeURIComponent(String(pathParams.organizationId))}/members/${encodeURIComponent(String(pathParams.memberId))}`,
+		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -167935,6 +168036,51 @@ export async function zoneEnvironmentInvalidate(
 }
 
 /**
+ * @summary Purge Cached Content by Environment (DELETE, deprecated)
+ * @description Deprecated. Use `POST /zones/{zone_id}/environments/{environment_id}/purge_cache` instead.
+ * This is the same operation as `POST /zones/{zone_id}/environments/{environment_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+ * @deprecated
+ * @link /zones/{zoneId}/environments/{environmentId}/purge_cache
+ */
+export async function zoneEnvironmentPurgeDelete(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ZoneEnvironmentPurgeDeletePath;
+		body: ZoneEnvironmentPurgeDeleteBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.zoneId == null || String(pathParams.zoneId) === "") {
+		throw new Error(`Missing required path parameter: zoneId`);
+	}
+
+	if (pathParams?.environmentId == null || String(pathParams.environmentId) === "") {
+		throw new Error(`Missing required path parameter: environmentId`);
+	}
+	const data = await request<
+		ZoneEnvironmentPurgeDeleteResponse,
+		ErrorWrapper<ZoneEnvironmentPurgeDeleteStatus400>,
+		ZoneEnvironmentPurgeDeleteBody,
+		Record<string, string>,
+		Record<string, string>,
+		ZoneEnvironmentPurgeDeletePath
+	>({
+		method: "DELETE",
+		url: `/zones/${encodeURIComponent(String(pathParams.zoneId))}/environments/${encodeURIComponent(String(pathParams.environmentId))}/purge_cache`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Purge Cached Content by Environment
  * @description Deletes cached content for one environment of the zone. Content cached for the zone's other environments, including production, is not affected. Otherwise this works like `POST /zones/{zone_id}/purge_cache`: the next request for purged content is a cache `MISS`, and the request body takes the same fields.
  * Environments are part of [Version Management](https://developers.cloudflare.com/version-management/). To keep content cached and have Cloudflare revalidate it instead, use `POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache`.
@@ -175474,6 +175620,47 @@ export async function precursorForAZoneUpdateConfig(
 				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
 			),
 		},
+	});
+
+	return data;
+}
+
+/**
+ * @summary Purge Cached Content (DELETE, deprecated)
+ * @description Deprecated. Use `POST /zones/{zone_id}/purge_cache` instead.
+ * This is the same operation as `POST /zones/{zone_id}/purge_cache`, sent with the `DELETE` method. It takes the same request body, needs the same permission, counts against the same rate limits, and returns the same responses. Cloudflare keeps it for clients that already use it.
+ * @deprecated
+ * @link /zones/{zoneId}/purge_cache
+ */
+export async function zonePurgeDelete(
+	{
+		pathParams,
+		body,
+		config,
+	}: {
+		pathParams: ZonePurgeDeletePath;
+		body: ZonePurgeDeleteBody;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.zoneId == null || String(pathParams.zoneId) === "") {
+		throw new Error(`Missing required path parameter: zoneId`);
+	}
+	const data = await request<
+		ZonePurgeDeleteResponse,
+		ErrorWrapper<ZonePurgeDeleteStatus400>,
+		ZonePurgeDeleteBody,
+		Record<string, string>,
+		Record<string, string>,
+		ZonePurgeDeletePath
+	>({
+		method: "DELETE",
+		url: `/zones/${encodeURIComponent(String(pathParams.zoneId))}/purge_cache`,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
 	});
 
 	return data;
@@ -196058,6 +196245,8 @@ export const operationsByPath = {
 	"GET /accounts/{accountId}/zerotrust/regions": zeroTrustAccountsListRegions,
 	"GET /accounts/{accountId}/zerotrust/routes/hostname": zeroTrustNetworksRouteHostnameList,
 	"POST /accounts/{accountId}/zerotrust/routes/hostname": zeroTrustNetworksRouteHostnameCreate,
+	"GET /accounts/{accountId}/zerotrust/routes/hostname/resolve/{hostname}":
+		zeroTrustNetworksRouteHostnameResolve,
 	"DELETE /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}":
 		zeroTrustNetworksRouteHostnameDelete,
 	"GET /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}":
@@ -196124,6 +196313,7 @@ export const operationsByPath = {
 	"POST /organizations/{organizationId}/members": membersCreate,
 	"DELETE /organizations/{organizationId}/members/{memberId}": membersDelete,
 	"GET /organizations/{organizationId}/members/{memberId}": membersRetrieve,
+	"PUT /organizations/{organizationId}/members/{memberId}": membersUpdate,
 	"POST /organizations/{organizationId}/members:batchCreate": membersBatchCreate,
 	"GET /organizations/{organizationId}/policies": organizationPoliciesList,
 	"GET /organizations/{organizationId}/policies/default-deny": organizationPoliciesDefaultDenyGet,
@@ -196582,6 +196772,7 @@ export const operationsByPath = {
 	"PUT /zones/{zoneId}/environments": zonesEnvironmentsUpdate,
 	"DELETE /zones/{zoneId}/environments/{environmentId}": zonesEnvironmentsDelete,
 	"POST /zones/{zoneId}/environments/{environmentId}/invalidate_cache": zoneEnvironmentInvalidate,
+	"DELETE /zones/{zoneId}/environments/{environmentId}/purge_cache": zoneEnvironmentPurgeDelete,
 	"POST /zones/{zoneId}/environments/{environmentId}/purge_cache": zoneEnvironmentPurge,
 	"POST /zones/{zoneId}/environments/{environmentId}/rollback": zonesEnvironmentsRollback,
 	"DELETE /zones/{zoneId}/filters": filtersDeleteFilters,
@@ -196804,6 +196995,7 @@ export const operationsByPath = {
 	"POST /zones/{zoneId}/pay-per-crawl/configuration": payPerCrawlCreateConfig,
 	"GET /zones/{zoneId}/precursor": precursorForAZoneGetConfig,
 	"PUT /zones/{zoneId}/precursor": precursorForAZoneUpdateConfig,
+	"DELETE /zones/{zoneId}/purge_cache": zonePurgeDelete,
 	"POST /zones/{zoneId}/purge_cache": zonePurge,
 	"GET /zones/{zoneId}/rate_limit_analytics": rateLimitAnalyticsGetZoneAnalytics,
 	"GET /zones/{zoneId}/rate_limits": rateLimitsForAZoneListRateLimits,
@@ -198058,8 +198250,10 @@ export const operationsByTag = {
 		zones0Patch,
 		putZonesZoneIdActivationCheck,
 		zoneEnvironmentInvalidate,
+		zoneEnvironmentPurgeDelete,
 		zoneEnvironmentPurge,
 		zoneInvalidate,
+		zonePurgeDelete,
 		zonePurge,
 	},
 	abuseReportsOther: {
@@ -201908,6 +202102,7 @@ export const operationsByTag = {
 	zeroTrustHostnameRoute: {
 		zeroTrustNetworksRouteHostnameList,
 		zeroTrustNetworksRouteHostnameCreate,
+		zeroTrustNetworksRouteHostnameResolve,
 		zeroTrustNetworksRouteHostnameDelete,
 		zeroTrustNetworksRouteHostnameGet,
 		zeroTrustNetworksRouteHostnameUpdate,
@@ -201951,6 +202146,7 @@ export const operationsByTag = {
 		membersCreate,
 		membersDelete,
 		membersRetrieve,
+		membersUpdate,
 		membersBatchCreate,
 	},
 	organizationPolicies: {
@@ -203533,7 +203729,7 @@ export const tagDictionary = {
 			"zoneInvalidate",
 			"zonePurge",
 		],
-		DELETE: ["zones0Delete"],
+		DELETE: ["zones0Delete", "zoneEnvironmentPurgeDelete", "zonePurgeDelete"],
 		PATCH: ["zones0Patch"],
 		PUT: ["putZonesZoneIdActivationCheck"],
 	},
@@ -207660,7 +207856,11 @@ export const tagDictionary = {
 		PUT: ["zeroTrustAccountsUpdateRegion"],
 	},
 	zeroTrustHostnameRoute: {
-		GET: ["zeroTrustNetworksRouteHostnameList", "zeroTrustNetworksRouteHostnameGet"],
+		GET: [
+			"zeroTrustNetworksRouteHostnameList",
+			"zeroTrustNetworksRouteHostnameResolve",
+			"zeroTrustNetworksRouteHostnameGet",
+		],
 		POST: ["zeroTrustNetworksRouteHostnameCreate"],
 		DELETE: ["zeroTrustNetworksRouteHostnameDelete"],
 		PATCH: ["zeroTrustNetworksRouteHostnameUpdate"],
@@ -207706,6 +207906,7 @@ export const tagDictionary = {
 		GET: ["membersList", "membersRetrieve"],
 		POST: ["membersCreate", "membersBatchCreate"],
 		DELETE: ["membersDelete"],
+		PUT: ["membersUpdate"],
 	},
 	organizationPolicies: {
 		GET: [

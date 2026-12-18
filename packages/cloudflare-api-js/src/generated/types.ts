@@ -72195,7 +72195,37 @@ export type OrganizationsAccountListResultInfo = {
   total_size?: number | undefined;
 }
 
+export type OrganizationsMemberPolicyRole = {
+  id: string;
+}
+
+export type OrganizationsMemberPolicyScope = {
+  /**
+   * @description An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.
+   */
+  key: string;
+  /**
+   * @description The route Organization for Account scopes. Optional in requests and always returned for Account scopes.
+   */
+  subset_of?: OrganizationsMemberPolicyScope[] | undefined;
+}
+
+export type OrganizationsMemberPolicy = {
+  /**
+   * @description Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.
+   */
+  id?: string | undefined;
+  roles: OrganizationsMemberPolicyRole[];
+  scopes: OrganizationsMemberPolicyScope[];
+}
+
 export type OrganizationsCreateSingleMember = {
+  /**
+   * @description Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy.
+   * Policies supplied for an already-active membership do not replace its existing policies.
+   * Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.
+   */
+  policies?: (OrganizationsMemberPolicy[] | null) | undefined;
   user: {
     email: string;
   };
@@ -72386,30 +72416,6 @@ export type OrganizationsLegacyTenant = {
  */
 export type OrganizationsMemberID = string
 
-export type OrganizationsMemberPolicyRole = {
-  id: string;
-}
-
-export type OrganizationsMemberPolicyScope = {
-  /**
-   * @description An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.
-   */
-  key: string;
-  /**
-   * @description The route Organization for Account scopes. Optional in requests and always returned for Account scopes.
-   */
-  subset_of?: OrganizationsMemberPolicyScope[] | undefined;
-}
-
-export type OrganizationsMemberPolicy = {
-  /**
-   * @description Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.
-   */
-  id?: string | undefined;
-  roles: OrganizationsMemberPolicyRole[];
-  scopes: OrganizationsMemberPolicyScope[];
-}
-
 export type OrganizationsMemberSubjectUser = {
   email: string;
   id: string;
@@ -72469,9 +72475,21 @@ export type OrganizationsV4Message = {
 }
 
 export type OrganizationsMemberCreateErrorResponse = {
+  /**
+   * @description Errors returned by the API call.
+   */
   errors: OrganizationsMemberCreateError[];
+  /**
+   * @description Informational messages returned by the API call.
+   */
   messages: OrganizationsV4Message[];
+  /**
+   * @description Response payload, null when the request fails.
+   */
   result?: (object | null) | undefined;
+  /**
+   * @description Whether the API call was successful.
+   */
   success: false;
 }
 
@@ -72626,17 +72644,51 @@ export type OrganizationsPageTokenResultInfo = {
   total_size?: number | undefined;
 }
 
-export type OrganizationsProfileResponse = {
+export type OrganizationsV4SuccessEnvelope = {
+  /**
+   * @description Errors returned by the API call. Always empty on success.
+   */
   errors: object[];
+  /**
+   * @description Informational messages returned by the API call.
+   */
   messages: OrganizationsV4Message[];
-  result: OrganizationsProfile;
+  /**
+   * @description Whether the API call was successful.
+   */
   success: true;
 }
 
+export type OrganizationsProfileResponse = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Business profile associated with the organization.
+   */
+  result: OrganizationsProfile;
+}
+
+export type OrganizationsUpdateMemberRequest = {
+  /**
+   * @description The complete desired policy assignment. An empty array removes every policy.
+   */
+  policies: OrganizationsMemberPolicy[];
+}
+
 export type OrganizationsV4ErrorResponse = {
+  /**
+   * @description Errors returned by the API call.
+   */
   errors: OrganizationsV4Message[];
+  /**
+   * @description Informational messages returned by the API call.
+   */
   messages: OrganizationsV4Message[];
+  /**
+   * @description Response payload, null when the request fails.
+   */
   result?: (object | null) | undefined;
+  /**
+   * @description Whether the API call was successful.
+   */
   success: false;
 }
 
@@ -88277,7 +88329,7 @@ export const resourceTaggingResourceType = {
 export type ResourceTaggingResourceTypeKey = (typeof resourceTaggingResourceType)[keyof typeof resourceTaggingResourceType]
 
 /**
- * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+ * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
  */
 export type ResourceTaggingTags = {
   [key: string]: string;
@@ -88288,7 +88340,7 @@ export type ResourceTaggingTags = {
  */
 export type ResourceTaggingSetTagsRequestAccountLevelWorkerVersion = ResourceTaggingDeleteTagsRequestAccountLevelWorkerVersion & {
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags?: ResourceTaggingTags | undefined;
@@ -88299,7 +88351,7 @@ export type ResourceTaggingSetTagsRequestAccountLevelWorkerVersion = ResourceTag
  */
 export type ResourceTaggingSetTagsRequestAccountLevelBase = ResourceTaggingDeleteTagsRequestAccountLevelBase & {
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags?: ResourceTaggingTags | undefined;
@@ -88315,7 +88367,7 @@ export type ResourceTaggingSetTagsRequestAccountLevel = ResourceTaggingSetTagsRe
  */
 export type ResourceTaggingSetTagsRequestZoneLevelBase = ResourceTaggingDeleteTagsRequestZoneLevelBase & {
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags?: ResourceTaggingTags | undefined;
@@ -88326,7 +88378,7 @@ export type ResourceTaggingSetTagsRequestZoneLevelBase = ResourceTaggingDeleteTa
  */
 export type ResourceTaggingSetTagsRequestZoneLevelAccessApplicationPolicy = ResourceTaggingDeleteTagsRequestZoneLevelAccessApplicationPolicy & {
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags?: ResourceTaggingTags | undefined;
@@ -88460,7 +88512,7 @@ export type ResourceTaggingTaggedResourceObjectAccountLevelBase = {
    */
   name: ResourceTaggingResourceName;
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags: ResourceTaggingTags;
@@ -88525,7 +88577,7 @@ export type ResourceTaggingTaggedResourceObjectAccessApplicationPolicyBase = {
    */
   name: ResourceTaggingResourceName;
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags: ResourceTaggingTags;
@@ -88646,7 +88698,7 @@ export type ResourceTaggingTaggedResourceObjectZoneLevelBase = {
    */
   name: ResourceTaggingResourceName;
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags: ResourceTaggingTags;
@@ -88936,7 +88988,7 @@ export type ResourceTaggingTaggedResourceObjectWorkerVersionBase = {
    */
   name: ResourceTaggingResourceName;
   /**
-   * @description Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+   * @description Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
    * @example {"environment":"production","team":"engineering"}
    */
   tags: ResourceTaggingTags;
@@ -107700,7 +107752,7 @@ export const tunnelHaStatus = {
 export type TunnelHaStatusKey = (typeof tunnelHaStatus)[keyof typeof tunnelHaStatus]
 
 /**
- * @description The hostname of the route.
+ * @description The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
  */
 export type TunnelHostname = string
 
@@ -107803,6 +107855,13 @@ export type TunnelHostnameRecordResponseSingle = TunnelApiResponseCommon & {
  */
 export type TunnelHostnameRouteId = string
 
+export const tunnelHostnameRouteMatchType = {
+  suffix: 'suffix',
+  exact: 'exact',
+} as const;
+
+export type TunnelHostnameRouteMatchTypeKey = (typeof tunnelHostnameRouteMatchType)[keyof typeof tunnelHostnameRouteMatchType]
+
 /**
  * @description A user-friendly name for a tunnel.
  */
@@ -107837,7 +107896,7 @@ export type TunnelHostnameRoute = {
    */
   readonly deleted_at?: TunnelDeletedAt | undefined;
   /**
-   * @description The hostname of the route.
+   * @description The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
    * @example office-1.local
    */
   hostname?: TunnelHostname | undefined;
@@ -107848,6 +107907,11 @@ export type TunnelHostnameRoute = {
    * @example f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
    */
   id?: TunnelHostnameRouteId | undefined;
+  /**
+   * @description Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+   * @example suffix
+   */
+  match_type?: TunnelHostnameRouteMatchTypeKey | undefined;
   tun_type?: TunnelTunnelTypeKey & TunnelHostnameRouteTunTypeKey | undefined;
   /**
    * @description UUID of the tunnel.
@@ -107858,10 +107922,35 @@ export type TunnelHostnameRoute = {
    */
   tunnel_id?: TunnelTunnelId3 | undefined;
   /**
-   * @description A user-friendly name for a tunnel.
+   * @description The name of the tunnel the route points to. Returned only by the list and resolve operations.
    * @example api-tunnel
    */
   tunnel_name?: TunnelTunnelName2 | undefined;
+}
+
+export type TunnelHostnameRouteResolution = {
+  /**
+   * @description All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches.
+   */
+  covering_routes: TunnelHostnameRoute[];
+  /**
+   * @description The first covering route, or `null` if no configured route covers the hostname.
+   */
+  effective_route: TunnelHostnameRoute | null;
+  /**
+   * @description The normalized lookup hostname.
+   * @example ssh.example.com
+   */
+  hostname: string;
+  /**
+   * @description An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID.
+   * @example ssh.example.com
+   */
+  id: string;
+}
+
+export type TunnelHostnameRouteResolutionResponse = TunnelApiResponseCommon & {
+  result?: TunnelHostnameRouteResolution | undefined;
 }
 
 export type TunnelHostnameRouteResponseCollection = TunnelApiResponseCollection & {
@@ -114465,7 +114554,13 @@ export type WorkersObservabilityQuery = {
      * @description Define how to group the results of the query.
      */
     groupBys?: {
+      /**
+       * @description Data type of the group-by field.
+       */
       type: WorkersObservabilityQueryParametersGroupBysTypeEnumKey;
+      /**
+       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
+       */
       value: string;
     }[] | undefined;
     /**
@@ -132224,12 +132319,15 @@ export type OrganizationListOrganizationsQuery = {
   page_size?: number | undefined;
 }
 
-export type OrganizationListOrganizationsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationListOrganizationsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Organizations matching the query.
+   */
   result: OrganizationsOrganization[];
+  /**
+   * @description Pagination metadata for the returned list.
+   */
   result_info: OrganizationsPageTokenResultInfo;
-  success: true;
 }
 
 export type OrganizationListOrganizationsStatus400 = OrganizationsV4ErrorResponse
@@ -132254,14 +132352,11 @@ export type OrganizationListOrganizationsResponses = {
  */
 export type OrganizationListOrganizationsResponse = OrganizationListOrganizationsStatus200
 
-export type OrganizationsCreateUserOrganizationStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsCreateUserOrganizationStatus200 = OrganizationsV4SuccessEnvelope & {
   /**
-   * @description References an Organization in the Cloudflare data model.
+   * @description The created organization.
    */
   result: OrganizationsOrganization;
-  success: true;
 }
 
 export type OrganizationsCreateUserOrganizationStatus400 = OrganizationsV4ErrorResponse
@@ -209033,11 +209128,11 @@ export type UserSubscriptionUpdateUserSubscriptionResponses = {
  */
 export type UserSubscriptionUpdateUserSubscriptionResponse = UserSubscriptionUpdateUserSubscriptionStatus200
 
-export type UserListUserTenantsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type UserListUserTenantsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Tenants in which the authenticated user has direct membership.
+   */
   result: OrganizationsLegacyTenant[];
-  success: true;
 }
 
 export type UserListUserTenantsStatus400 = OrganizationsV4ErrorResponse
@@ -210834,7 +210929,7 @@ export type McpPortalsApiListPortalsStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiListPortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
        */
       automatic_xaa_enabled?: boolean | undefined;
       /**
@@ -211014,7 +211109,7 @@ export type McpPortalsApiListPortalsStatus200 = {
        */
       readonly xaa_last_checked_at?: (string | null) | undefined;
       /**
-       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
        */
       xaa_mode?: McpPortalsApiListPortalsStatus200ResultServersXaaModeEnumKey | undefined;
       /**
@@ -211207,7 +211302,7 @@ export type McpPortalsApiCreatePortalsStatus201 = {
        */
       readonly authentication_status?: McpPortalsApiCreatePortalsStatus201ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
        */
       automatic_xaa_enabled?: boolean | undefined;
       /**
@@ -211387,7 +211482,7 @@ export type McpPortalsApiCreatePortalsStatus201 = {
        */
       readonly xaa_last_checked_at?: (string | null) | undefined;
       /**
-       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
        */
       xaa_mode?: McpPortalsApiCreatePortalsStatus201ResultServersXaaModeEnumKey | undefined;
       /**
@@ -211830,7 +211925,7 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiFetchGatewaysStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
        */
       automatic_xaa_enabled?: boolean | undefined;
       /**
@@ -212010,7 +212105,7 @@ export type McpPortalsApiFetchGatewaysStatus200 = {
        */
       readonly xaa_last_checked_at?: (string | null) | undefined;
       /**
-       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
        */
       xaa_mode?: McpPortalsApiFetchGatewaysStatus200ResultServersXaaModeEnumKey | undefined;
       /**
@@ -212214,7 +212309,7 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
        */
       readonly authentication_status?: McpPortalsApiUpdatePortalsStatus200ResultServersAuthenticationStatusEnumKey | undefined;
       /**
-       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+       * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
        */
       automatic_xaa_enabled?: boolean | undefined;
       /**
@@ -212394,7 +212489,7 @@ export type McpPortalsApiUpdatePortalsStatus200 = {
        */
       readonly xaa_last_checked_at?: (string | null) | undefined;
       /**
-       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+       * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
        */
       xaa_mode?: McpPortalsApiUpdatePortalsStatus200ResultServersXaaModeEnumKey | undefined;
       /**
@@ -212749,7 +212844,7 @@ export type McpPortalsApiListServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiListServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
      */
     automatic_xaa_enabled?: boolean | undefined;
     /**
@@ -212902,7 +212997,7 @@ export type McpPortalsApiListServersStatus200 = {
      */
     readonly xaa_last_checked_at?: (string | null) | undefined;
     /**
-     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
      */
     xaa_mode?: McpPortalsApiListServersStatus200ResultXaaModeEnumKey | undefined;
     /**
@@ -213031,7 +213126,7 @@ export type McpPortalsApiCreateServersStatus201 = {
      */
     readonly authentication_status?: McpPortalsApiCreateServersStatus201ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
      */
     automatic_xaa_enabled?: boolean | undefined;
     /**
@@ -213184,7 +213279,7 @@ export type McpPortalsApiCreateServersStatus201 = {
      */
     readonly xaa_last_checked_at?: (string | null) | undefined;
     /**
-     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
      */
     xaa_mode?: McpPortalsApiCreateServersStatus201ResultXaaModeEnumKey | undefined;
     /**
@@ -213238,7 +213333,7 @@ export type McpPortalsApiCreateServersBody = {
    */
   auth_type: McpPortalsApiCreateServersRequestAuthTypeEnumKey;
   /**
-   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
    */
   automatic_xaa_enabled?: boolean | undefined;
   /**
@@ -213331,7 +213426,7 @@ export type McpPortalsApiCreateServersBody = {
     name: string;
   }[] | undefined;
   /**
-   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
    */
   xaa_mode?: McpPortalsApiCreateServersRequestXaaModeEnumKey | undefined;
 } | undefined
@@ -213451,7 +213546,7 @@ export type McpPortalsApiDeleteServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiDeleteServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
      */
     automatic_xaa_enabled?: boolean | undefined;
     /**
@@ -213604,7 +213699,7 @@ export type McpPortalsApiDeleteServersStatus200 = {
      */
     readonly xaa_last_checked_at?: (string | null) | undefined;
     /**
-     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
      */
     xaa_mode?: McpPortalsApiDeleteServersStatus200ResultXaaModeEnumKey | undefined;
     /**
@@ -213744,7 +213839,7 @@ export type McpPortalsApiFetchServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiFetchServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
      */
     automatic_xaa_enabled?: boolean | undefined;
     /**
@@ -213897,7 +213992,7 @@ export type McpPortalsApiFetchServersStatus200 = {
      */
     readonly xaa_last_checked_at?: (string | null) | undefined;
     /**
-     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
      */
     xaa_mode?: McpPortalsApiFetchServersStatus200ResultXaaModeEnumKey | undefined;
     /**
@@ -214037,7 +214132,7 @@ export type McpPortalsApiUpdateServersStatus200 = {
      */
     readonly authentication_status?: McpPortalsApiUpdateServersStatus200ResultAuthenticationStatusEnumKey | undefined;
     /**
-     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+     * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
      */
     automatic_xaa_enabled?: boolean | undefined;
     /**
@@ -214190,7 +214285,7 @@ export type McpPortalsApiUpdateServersStatus200 = {
      */
     readonly xaa_last_checked_at?: (string | null) | undefined;
     /**
-     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+     * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
      */
     xaa_mode?: McpPortalsApiUpdateServersStatus200ResultXaaModeEnumKey | undefined;
     /**
@@ -214245,7 +214340,7 @@ export type McpPortalsApiUpdateServersBody = {
    */
   auth_credentials?: string | undefined;
   /**
-   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+   * @description Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
    */
   automatic_xaa_enabled?: boolean | undefined;
   /**
@@ -214323,7 +214418,7 @@ export type McpPortalsApiUpdateServersBody = {
     name: string;
   }[] | null) | undefined;
   /**
-   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+   * @description Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
    */
   xaa_mode?: McpPortalsApiUpdateServersRequestXaaModeEnumKey | undefined;
 } | undefined
@@ -370272,11 +370367,11 @@ export type AccountsMoveAccountsPath = {
   accountId: string;
 }
 
-export type AccountsMoveAccountsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type AccountsMoveAccountsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Result of moving the account between organizations.
+   */
   result: OrganizationsMoveAccountResult;
-  success: true;
 }
 
 export type AccountsMoveAccountsStatus400 = OrganizationsV4ErrorResponse
@@ -373558,14 +373653,17 @@ export type ListOauthAppsV2Responses = {
 export type ListOauthAppsV2Response = ListOauthAppsV2Status200
 
 export type AccountsListAccountOrganizationsPath = {
+  /**
+   * @description The ID of the account whose organizations to list.
+   */
   accountId: string;
 }
 
-export type AccountsListAccountOrganizationsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type AccountsListAccountOrganizationsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Organizations containing the account, ordered from root to immediate parent.
+   */
   result: OrganizationsOrganization[];
-  success: true;
 }
 
 export type AccountsListAccountOrganizationsStatus400 = OrganizationsV4ErrorResponse
@@ -378694,11 +378792,11 @@ export type AccountsGetAccountProfilePath = {
   accountId: string;
 }
 
-export type AccountsGetAccountProfileStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type AccountsGetAccountProfileStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Business profile associated with the account.
+   */
   result: OrganizationsProfile;
-  success: true;
 }
 
 export type AccountsGetAccountProfileStatus400 = OrganizationsV4ErrorResponse
@@ -416042,7 +416140,13 @@ export type QueriesPostBody = {
      * @description Define how to group the results of the query.
      */
     groupBys?: {
+      /**
+       * @description Data type of the group-by field.
+       */
       type: QueriesPostRequestParametersGroupBysTypeEnumKey;
+      /**
+       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
+       */
       value: string;
     }[] | undefined;
     /**
@@ -416451,7 +416555,13 @@ export type QueriesPatchBody = {
      * @description Define how to group the results of the query.
      */
     groupBys?: {
+      /**
+       * @description Data type of the group-by field.
+       */
       type: QueriesPatchRequestParametersGroupBysTypeEnumKey;
+      /**
+       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
+       */
       value: string;
     }[] | undefined;
     /**
@@ -416846,7 +416956,7 @@ export type SharedQueryPostBody = {
        */
       type: SharedQueryPostRequestParametersGroupBysTypeEnumKey;
       /**
-       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode).
+       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
        */
       value: string;
     }[] | undefined;
@@ -416905,7 +417015,7 @@ export type SharedQueryPostBody = {
     } | undefined;
   } | undefined;
   /**
-   * @description Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).
+   * @description Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.
    */
   queryId: string;
   /**
@@ -417805,7 +417915,7 @@ export type TelemetryQueryBody = {
        */
       type: TelemetryQueryRequestParametersGroupBysTypeEnumKey;
       /**
-       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode).
+       * @description Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
        */
       value: string;
     }[] | undefined;
@@ -417864,7 +417974,7 @@ export type TelemetryQueryBody = {
     } | undefined;
   } | undefined;
   /**
-   * @description Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).
+   * @description Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.
    */
   queryId: string;
   /**
@@ -425598,6 +425708,16 @@ export type ZeroTrustNetworksRouteHostnameListQuery = {
    */
   hostname?: TunnelHostname | undefined;
   /**
+   * @description If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.
+   * @example suffix
+   */
+  match_type?: TunnelHostnameRouteMatchTypeKey | undefined;
+  /**
+   * @description If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.
+   * @example example.com
+   */
+  hostname_suffix?: string | undefined;
+  /**
    * @description If set, only list hostname routes that point to a specific tunnel.
    *
    * Format: `uuid`
@@ -425679,10 +425799,16 @@ export type ZeroTrustNetworksRouteHostnameCreateBody = {
    */
   comment?: TunnelHostnameComment | undefined;
   /**
-   * @description The hostname of the route.
+   * @description The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
    * @example office-1.local
    */
   hostname?: TunnelHostname | undefined;
+  /**
+   * @description Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+   * @default 'suffix'
+   * @example suffix
+   */
+  match_type?: TunnelHostnameRouteMatchTypeKey | undefined;
   /**
    * @description UUID of the tunnel.
    *
@@ -425709,6 +425835,42 @@ export type ZeroTrustNetworksRouteHostnameCreateResponses = {
  * @description Union of all possible responses
  */
 export type ZeroTrustNetworksRouteHostnameCreateResponse = ZeroTrustNetworksRouteHostnameCreateStatus200
+
+export type ZeroTrustNetworksRouteHostnameResolvePath = {
+  /**
+   * @description Cloudflare account ID
+   * @maxLength 32
+   * @example 699d98642c564d2e855e9661899b7252
+   */
+  readonly accountId: TunnelAccountId;
+  /**
+   * @description The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters.
+   * @maxLength 255
+   * @example ssh.example.com
+   */
+  hostname: string;
+}
+
+export type ZeroTrustNetworksRouteHostnameResolveStatus200 = TunnelHostnameRouteResolutionResponse
+
+export type ZeroTrustNetworksRouteHostnameResolveStatus400 = TunnelApiResponseCommonFailure
+
+export type ZeroTrustNetworksRouteHostnameResolveOptions = {
+  body?: never | undefined;
+  path: ZeroTrustNetworksRouteHostnameResolvePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZeroTrustNetworksRouteHostnameResolveResponses = {
+  '200': ZeroTrustNetworksRouteHostnameResolveStatus200;
+  '400': ZeroTrustNetworksRouteHostnameResolveStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZeroTrustNetworksRouteHostnameResolveResponse = ZeroTrustNetworksRouteHostnameResolveStatus200
 
 export type ZeroTrustNetworksRouteHostnameDeletePath = {
   /**
@@ -425812,10 +425974,15 @@ export type ZeroTrustNetworksRouteHostnameUpdateBody = {
    */
   comment?: TunnelHostnameComment | undefined;
   /**
-   * @description The hostname of the route.
+   * @description The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
    * @example office-1.local
    */
   hostname?: TunnelHostname | undefined;
+  /**
+   * @description Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+   * @example suffix
+   */
+  match_type?: TunnelHostnameRouteMatchTypeKey | undefined;
   /**
    * @description UUID of the tunnel.
    *
@@ -427400,11 +427567,11 @@ export type OrganizationsDeletePath = {
   organizationId: OrganizationsOrganizationID;
 }
 
-export type OrganizationsDeleteStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsDeleteStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Result containing the deleted organization ID.
+   */
   result: OrganizationsDeleteOrganizationResult;
-  success: true;
 }
 
 export type OrganizationsDeleteStatus400 = OrganizationsV4ErrorResponse
@@ -427438,14 +427605,11 @@ export type OrganizationsRetrievePath = {
   organizationId: OrganizationsOrganizationID;
 }
 
-export type OrganizationsRetrieveStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsRetrieveStatus200 = OrganizationsV4SuccessEnvelope & {
   /**
-   * @description References an Organization in the Cloudflare data model.
+   * @description The requested organization.
    */
   result: OrganizationsOrganization;
-  success: true;
 }
 
 export type OrganizationsRetrieveStatus400 = OrganizationsV4ErrorResponse
@@ -427479,14 +427643,11 @@ export type OrganizationsModifyPath = {
   organizationId: OrganizationsOrganizationID;
 }
 
-export type OrganizationsModifyStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsModifyStatus200 = OrganizationsV4SuccessEnvelope & {
   /**
-   * @description References an Organization in the Cloudflare data model.
+   * @description The updated organization.
    */
   result: OrganizationsOrganization;
-  success: true;
 }
 
 export type OrganizationsModifyStatus400 = OrganizationsV4ErrorResponse
@@ -427645,12 +427806,15 @@ export type OrganizationsGetAccountsHeaders = {
   Accept?: string | undefined;
 }
 
-export type OrganizationsGetAccountsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsGetAccountsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Accounts in the organization matching the query.
+   */
   result: (OrganizationsAccount | OrganizationsLegacyAccount)[];
+  /**
+   * @description Pagination metadata for the returned list.
+   */
   result_info: OrganizationsAccountListResultInfo;
-  success: true;
 }
 
 export type OrganizationsGetAccountsStatus400 = OrganizationsV4ErrorResponse
@@ -427742,15 +427906,11 @@ export type OrganizationsHandleOrganizationInvitePath = {
   memberCode: string;
 }
 
-export type OrganizationsHandleOrganizationInviteStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type OrganizationsHandleOrganizationInviteStatus200 = OrganizationsV4SuccessEnvelope & {
   /**
-   * @description Membership returned after handling an Organization invitation. Invite handling populates
-   * user ID and email; name, two-factor status, and timestamps contain placeholder values.
+   * @description Membership resulting from handling the invitation.
    */
   result: OrganizationsOrganizationInviteMember;
-  success: true;
 }
 
 export type OrganizationsHandleOrganizationInviteStatus400 = OrganizationsV4ErrorResponse
@@ -428176,6 +428336,7 @@ export type AuditLogsV2GetOrganizationAuditLogHistoryResponse = AuditLogsV2GetOr
 
 export type MembersListPath = {
   /**
+   * @description The ID of the organization whose members to list.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
@@ -428228,12 +428389,15 @@ export type MembersListQuery = {
   page_size?: number | undefined;
 }
 
-export type MembersListStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type MembersListStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Organization memberships matching the query.
+   */
   result: OrganizationsMember[];
+  /**
+   * @description Pagination metadata for the returned list.
+   */
   result_info: OrganizationsPageTokenResultInfo;
-  success: true;
 }
 
 export type MembersListStatus400 = OrganizationsV4ErrorResponse
@@ -428260,17 +428424,18 @@ export type MembersListResponse = MembersListStatus200
 
 export type MembersCreatePath = {
   /**
+   * @description The ID of the organization to add a member to.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   organizationId: OrganizationsOrganizationID;
 }
 
-export type MembersCreateStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type MembersCreateStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description The created organization membership.
+   */
   result: OrganizationsMember;
-  success: true;
 }
 
 export type MembersCreateStatus400 = OrganizationsMemberCreateErrorResponse
@@ -428299,23 +428464,24 @@ export type MembersCreateResponse = MembersCreateStatus200
 
 export type MembersDeletePath = {
   /**
+   * @description The ID of the organization containing the membership.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   organizationId: OrganizationsOrganizationID;
   /**
-   * @description Organization Member ID
+   * @description The ID of the organization membership to delete.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   memberId: OrganizationsMemberID;
 }
 
-export type MembersDeleteStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type MembersDeleteStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Result containing the deleted organization membership ID.
+   */
   result: OrganizationsDeleteOrganizationMemberResult;
-  success: true;
 }
 
 export type MembersDeleteStatus400 = OrganizationsV4ErrorResponse
@@ -428342,23 +428508,24 @@ export type MembersDeleteResponse = MembersDeleteStatus200
 
 export type MembersRetrievePath = {
   /**
+   * @description The ID of the organization containing the membership.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   organizationId: OrganizationsOrganizationID;
   /**
-   * @description Organization Member ID
+   * @description The ID of the organization membership to retrieve.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   memberId: OrganizationsMemberID;
 }
 
-export type MembersRetrieveStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type MembersRetrieveStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description The requested organization membership.
+   */
   result: OrganizationsMember;
-  success: true;
 }
 
 export type MembersRetrieveStatus400 = OrganizationsV4ErrorResponse
@@ -428383,19 +428550,66 @@ export type MembersRetrieveResponses = {
  */
 export type MembersRetrieveResponse = MembersRetrieveStatus200
 
+export type MembersUpdatePath = {
+  /**
+   * @description The ID of the organization containing the membership.
+   * @pattern ^[a-f0-9]{32}$
+   * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
+   */
+  organizationId: OrganizationsOrganizationID;
+  /**
+   * @description The ID of the organization membership to update.
+   * @pattern ^[a-f0-9]{32}$
+   * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
+   */
+  memberId: OrganizationsMemberID;
+}
+
+export type MembersUpdateStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description The updated organization membership.
+   */
+  result: OrganizationsMember;
+}
+
+export type MembersUpdateStatus400 = OrganizationsV4ErrorResponse
+
+export type MembersUpdateStatus500 = OrganizationsV4ErrorResponse
+
+export type MembersUpdateBody = OrganizationsUpdateMemberRequest
+
+export type MembersUpdateOptions = {
+  body: MembersUpdateBody;
+  path: MembersUpdatePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type MembersUpdateResponses = {
+  '200': MembersUpdateStatus200;
+  '400': MembersUpdateStatus400;
+  '500': MembersUpdateStatus500;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type MembersUpdateResponse = MembersUpdateStatus200
+
 export type MembersBatchCreatePath = {
   /**
+   * @description The ID of the organization to add members to.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
   organizationId: OrganizationsOrganizationID;
 }
 
-export type MembersBatchCreateStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type MembersBatchCreateStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description The created organization memberships.
+   */
   result: OrganizationsMember[];
-  success: true;
 }
 
 export type MembersBatchCreateStatus400 = OrganizationsMemberCreateErrorResponse
@@ -429359,6 +429573,7 @@ export type OrganizationsGetProfileResponse = OrganizationsGetProfileStatus200
 
 export type OrganizationsModifyProfilePath = {
   /**
+   * @description The ID of the organization whose business profile to update.
    * @pattern ^[a-f0-9]{32}$
    * @example a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8
    */
@@ -437661,12 +437876,15 @@ export type TenantsListAccountsQuery = {
   page_size?: number | undefined;
 }
 
-export type TenantsListAccountsStatus200 = {
-  errors: object[];
-  messages: OrganizationsV4Message[];
+export type TenantsListAccountsStatus200 = OrganizationsV4SuccessEnvelope & {
+  /**
+   * @description Accounts in the tenant matching the query.
+   */
   result: OrganizationsLegacyAccount[];
+  /**
+   * @description Pagination metadata for the returned list.
+   */
   result_info: OrganizationsAccountListResultInfo;
-  success: true;
 }
 
 export type TenantsListAccountsStatus400 = OrganizationsV4ErrorResponse
@@ -449888,6 +450106,47 @@ export type ZoneEnvironmentInvalidateResponses = {
  */
 export type ZoneEnvironmentInvalidateResponse = ZoneEnvironmentInvalidateStatus200
 
+export type ZoneEnvironmentPurgeDeletePath = {
+  /**
+   * @description The zone ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  zoneId: CachePurgeIdentifier;
+  /**
+   * @description The environment ID, from Version Management.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  environmentId: CachePurgeIdentifier;
+}
+
+export type ZoneEnvironmentPurgeDeleteStatus200 = CachePurgeApiResponseSingleId
+
+export type ZoneEnvironmentPurgeDeleteStatus400 = CachePurgeApiResponseSingleId & CachePurgeApiResponseCommonFailure
+
+export type ZoneEnvironmentPurgeDeleteBody = CachePurgeFlexPurgeByTags | CachePurgeFlexPurgeByHostnames | CachePurgeFlexPurgeByPrefixes | CachePurgeEverything | CachePurgeSingleFile | CachePurgeSingleFileWithUrlAndHeaders
+
+/**
+ * @deprecated
+ */
+export type ZoneEnvironmentPurgeDeleteOptions = {
+  body: ZoneEnvironmentPurgeDeleteBody;
+  path: ZoneEnvironmentPurgeDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZoneEnvironmentPurgeDeleteResponses = {
+  '200': ZoneEnvironmentPurgeDeleteStatus200;
+  '400': ZoneEnvironmentPurgeDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZoneEnvironmentPurgeDeleteResponse = ZoneEnvironmentPurgeDeleteStatus200
+
 export type ZoneEnvironmentPurgePath = {
   /**
    * @description The zone ID.
@@ -459518,6 +459777,41 @@ export type PrecursorForAZoneUpdateConfigResponses = {
  * @description Union of all possible responses
  */
 export type PrecursorForAZoneUpdateConfigResponse = PrecursorForAZoneUpdateConfigStatus200
+
+export type ZonePurgeDeletePath = {
+  /**
+   * @description The zone ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  zoneId: CachePurgeIdentifier;
+}
+
+export type ZonePurgeDeleteStatus200 = CachePurgeApiResponseSingleId
+
+export type ZonePurgeDeleteStatus400 = CachePurgeApiResponseSingleId & CachePurgeApiResponseCommonFailure
+
+export type ZonePurgeDeleteBody = CachePurgeFlexPurgeByTags | CachePurgeFlexPurgeByHostnames | CachePurgeFlexPurgeByPrefixes | CachePurgeEverything | CachePurgeSingleFile | CachePurgeSingleFileWithUrlAndHeaders
+
+/**
+ * @deprecated
+ */
+export type ZonePurgeDeleteOptions = {
+  body: ZonePurgeDeleteBody;
+  path: ZonePurgeDeletePath;
+  query?: never | undefined;
+  headers?: never | undefined;
+}
+
+export type ZonePurgeDeleteResponses = {
+  '200': ZonePurgeDeleteStatus200;
+  '400': ZonePurgeDeleteStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ZonePurgeDeleteResponse = ZonePurgeDeleteStatus200
 
 export type ZonePurgePath = {
   /**

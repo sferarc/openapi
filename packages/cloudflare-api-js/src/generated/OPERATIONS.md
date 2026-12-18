@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4155 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4159 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -888,8 +888,10 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4155 operatio
 | `client.api.zone.zones0Patch` | `PATCH /zones/{zoneId}` | Edit Zone |
 | `client.api.zone.putZonesZoneIdActivationCheck` | `PUT /zones/{zoneId}/activation_check` | Rerun the Activation Check |
 | `client.api.zone.zoneEnvironmentInvalidate` | `POST /zones/{zoneId}/environments/{environmentId}/invalidate_cache` | Invalidate Cached Content by Environment |
+| `client.api.zone.zoneEnvironmentPurgeDelete` | `DELETE /zones/{zoneId}/environments/{environmentId}/purge_cache` | Purge Cached Content by Environment (DELETE, deprecated) |
 | `client.api.zone.zoneEnvironmentPurge` | `POST /zones/{zoneId}/environments/{environmentId}/purge_cache` | Purge Cached Content by Environment |
 | `client.api.zone.zoneInvalidate` | `POST /zones/{zoneId}/invalidate_cache` | Invalidate Cached Content |
+| `client.api.zone.zonePurgeDelete` | `DELETE /zones/{zoneId}/purge_cache` | Purge Cached Content (DELETE, deprecated) |
 | `client.api.zone.zonePurge` | `POST /zones/{zoneId}/purge_cache` | Purge Cached Content |
 
 ## abuseReportsOther
@@ -6022,6 +6024,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4155 operatio
 | --- | --- | --- |
 | `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameList` | `GET /accounts/{accountId}/zerotrust/routes/hostname` | List hostname routes |
 | `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameCreate` | `POST /accounts/{accountId}/zerotrust/routes/hostname` | Create hostname route |
+| `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameResolve` | `GET /accounts/{accountId}/zerotrust/routes/hostname/resolve/{hostname}` | Resolve hostname routes |
 | `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameDelete` | `DELETE /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}` | Delete hostname route |
 | `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameGet` | `GET /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}` | Get hostname route |
 | `client.api.zeroTrustHostnameRoute.zeroTrustNetworksRouteHostnameUpdate` | `PATCH /accounts/{accountId}/zerotrust/routes/hostname/{hostnameRouteId}` | Update hostname route |
@@ -6080,6 +6083,7 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4155 operatio
 | `client.api.organizationmembers.membersCreate` | `POST /organizations/{organizationId}/members` | Create organization member |
 | `client.api.organizationmembers.membersDelete` | `DELETE /organizations/{organizationId}/members/{memberId}` | Delete organization member |
 | `client.api.organizationmembers.membersRetrieve` | `GET /organizations/{organizationId}/members/{memberId}` | Get organization member |
+| `client.api.organizationmembers.membersUpdate` | `PUT /organizations/{organizationId}/members/{memberId}` | Replace organization member policies |
 | `client.api.organizationmembers.membersBatchCreate` | `POST /organizations/{organizationId}/members:batchCreate` | Batch create organization members |
 
 ## organizationPolicies
