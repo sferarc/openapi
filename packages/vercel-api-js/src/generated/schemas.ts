@@ -11346,6 +11346,14 @@ export const userEventSchema = z.object({
 				teamSlug: z.string(),
 			}),
 			z.strictObject({
+				next: z.object({
+					mode: z.enum(["optional", "required"]),
+				}),
+				previous: z.object({
+					mode: z.enum(["optional", "required"]),
+				}),
+			}),
+			z.strictObject({
 				name: z.string(),
 				organizationId: z.string(),
 			}),
@@ -12182,6 +12190,15 @@ export const userEventSchema = z.object({
 					"refunded-paid",
 					"refunded-payment-pending",
 				]),
+			}),
+			z.strictObject({
+				invoiceId: z.string(),
+				modificationCount: z.number(),
+				newInvoiceId: z.string(),
+				/**
+				 * False when the new invoice was sent but the original wasn't updated to list it.
+				 */
+				originalInvoiceLinked: z.union([z.literal(false), z.literal(true)]),
 			}),
 			z.strictObject({
 				subscriptionId: z.string(),
@@ -14420,6 +14437,7 @@ export const userEventSchema = z.object({
 			"integration-secret-rotated",
 			"invoice-modified",
 			"invoice-refunded",
+			"invoice-reissued",
 			"kms-issuer-created",
 			"kms-issuer-deleted",
 			"kms-issuer-key-activated",
@@ -14520,6 +14538,7 @@ export const userEventSchema = z.object({
 			"organization-emu-domains-merged",
 			"organization-emu-team-updated",
 			"organization-emu-updated",
+			"organization-mfa-updated",
 			"organization-name-update",
 			"organization-slug-update",
 			"organization-sso-adopted",
@@ -15446,6 +15465,7 @@ export const listEventTypeSchema = z.object({
 		"integration-secret-rotated",
 		"invoice-modified",
 		"invoice-refunded",
+		"invoice-reissued",
 		"kms-issuer-created",
 		"kms-issuer-deleted",
 		"kms-issuer-key-activated",
@@ -15546,6 +15566,7 @@ export const listEventTypeSchema = z.object({
 		"organization-emu-domains-merged",
 		"organization-emu-team-updated",
 		"organization-emu-updated",
+		"organization-mfa-updated",
 		"organization-name-update",
 		"organization-slug-update",
 		"organization-sso-adopted",
@@ -16358,6 +16379,7 @@ export const listEventTypeSchema = z.object({
 				"integration-secret-rotated",
 				"invoice-modified",
 				"invoice-refunded",
+				"invoice-reissued",
 				"kms-issuer-created",
 				"kms-issuer-deleted",
 				"kms-issuer-key-activated",
@@ -16458,6 +16480,7 @@ export const listEventTypeSchema = z.object({
 				"organization-emu-domains-merged",
 				"organization-emu-team-updated",
 				"organization-emu-updated",
+				"organization-mfa-updated",
 				"organization-name-update",
 				"organization-slug-update",
 				"organization-sso-adopted",
@@ -139725,6 +139748,7 @@ export const getVercelCiInvocationTreeStatus200Schema = z.object({
 										z.object({
 											result: z.enum(["failed"]),
 											reason: z.string(),
+											message: z.string().optional(),
 										}),
 										z.object({
 											result: z.enum(["skipped"]),
@@ -140720,6 +140744,7 @@ export const listVercelCiTaskRunsStatus200Schema = z.object({
 						z.object({
 							result: z.enum(["failed"]),
 							reason: z.string(),
+							message: z.string().optional(),
 						}),
 						z.object({
 							result: z.enum(["skipped"]),
@@ -140982,6 +141007,7 @@ export const getVercelCiTaskLogsStatus200Schema = z.object({
 					z.object({
 						result: z.enum(["failed"]),
 						reason: z.string(),
+						message: z.string().optional(),
 					}),
 					z.object({
 						result: z.enum(["skipped"]),
@@ -141130,6 +141156,7 @@ export const searchVercelCiLogsStatus200Schema = z.object({
 							z.object({
 								result: z.enum(["failed"]),
 								reason: z.string(),
+								message: z.string().optional(),
 							}),
 							z.object({
 								result: z.enum(["skipped"]),

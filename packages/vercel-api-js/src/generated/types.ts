@@ -7413,6 +7413,22 @@ export const userEventPayloadTriggerEnum = {
 export type UserEventPayloadTriggerEnumKey =
 	(typeof userEventPayloadTriggerEnum)[keyof typeof userEventPayloadTriggerEnum];
 
+export const userEventPayloadNextModeEnum = {
+	optional: "optional",
+	required: "required",
+} as const;
+
+export type UserEventPayloadNextModeEnumKey =
+	(typeof userEventPayloadNextModeEnum)[keyof typeof userEventPayloadNextModeEnum];
+
+export const userEventPayloadPreviousModeEnum3 = {
+	optional: "optional",
+	required: "required",
+} as const;
+
+export type UserEventPayloadPreviousModeEnum3Key =
+	(typeof userEventPayloadPreviousModeEnum3)[keyof typeof userEventPayloadPreviousModeEnum3];
+
 export const userEventPayloadBillingPlanEnum = {
 	enterprise: "enterprise",
 	platform: "platform",
@@ -7445,13 +7461,13 @@ export const userEventPayloadModeEnum6 = {
 export type UserEventPayloadModeEnum6Key =
 	(typeof userEventPayloadModeEnum6)[keyof typeof userEventPayloadModeEnum6];
 
-export const userEventPayloadPreviousModeEnum3 = {
+export const userEventPayloadPreviousModeEnum4 = {
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadPreviousModeEnum3Key =
-	(typeof userEventPayloadPreviousModeEnum3)[keyof typeof userEventPayloadPreviousModeEnum3];
+export type UserEventPayloadPreviousModeEnum4Key =
+	(typeof userEventPayloadPreviousModeEnum4)[keyof typeof userEventPayloadPreviousModeEnum4];
 
 export const userEventPayloadProjectMembershipRoleEnum = {
 	ADMIN: "ADMIN",
@@ -8784,6 +8800,7 @@ export const userEventTypeEnum = {
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
 	"invoice-refunded": "invoice-refunded",
+	"invoice-reissued": "invoice-reissued",
 	"kms-issuer-created": "kms-issuer-created",
 	"kms-issuer-deleted": "kms-issuer-deleted",
 	"kms-issuer-key-activated": "kms-issuer-key-activated",
@@ -8884,6 +8901,7 @@ export const userEventTypeEnum = {
 	"organization-emu-domains-merged": "organization-emu-domains-merged",
 	"organization-emu-team-updated": "organization-emu-team-updated",
 	"organization-emu-updated": "organization-emu-updated",
+	"organization-mfa-updated": "organization-mfa-updated",
 	"organization-name-update": "organization-name-update",
 	"organization-slug-update": "organization-slug-update",
 	"organization-sso-adopted": "organization-sso-adopted",
@@ -15082,6 +15100,14 @@ export type UserEvent = {
 						teamSlug: string;
 				  }
 				| {
+						next: {
+							mode: UserEventPayloadNextModeEnumKey;
+						};
+						previous: {
+							mode: UserEventPayloadPreviousModeEnum3Key;
+						};
+				  }
+				| {
 						name: string;
 						organizationId: string;
 				  }
@@ -15133,7 +15159,7 @@ export type UserEvent = {
 				| {
 						mode: UserEventPayloadModeEnum6Key;
 						organizationId: string;
-						previousMode: UserEventPayloadPreviousModeEnum3Key;
+						previousMode: UserEventPayloadPreviousModeEnum4Key;
 						teamId: string;
 						teamName: string;
 				  }
@@ -15778,6 +15804,15 @@ export type UserEvent = {
 						invoiceId: string;
 						newInvoiceId: string;
 						settlementMethod: UserEventPayloadSettlementMethodEnumKey;
+				  }
+				| {
+						invoiceId: string;
+						modificationCount: number;
+						newInvoiceId: string;
+						/**
+						 * @description False when the new invoice was sent but the original wasn't updated to list it.
+						 */
+						originalInvoiceLinked: false | true;
 				  }
 				| {
 						subscriptionId: string;
@@ -17948,6 +17983,7 @@ export const listEventTypeNameEnum = {
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
 	"invoice-refunded": "invoice-refunded",
+	"invoice-reissued": "invoice-reissued",
 	"kms-issuer-created": "kms-issuer-created",
 	"kms-issuer-deleted": "kms-issuer-deleted",
 	"kms-issuer-key-activated": "kms-issuer-key-activated",
@@ -18048,6 +18084,7 @@ export const listEventTypeNameEnum = {
 	"organization-emu-domains-merged": "organization-emu-domains-merged",
 	"organization-emu-team-updated": "organization-emu-team-updated",
 	"organization-emu-updated": "organization-emu-updated",
+	"organization-mfa-updated": "organization-mfa-updated",
 	"organization-name-update": "organization-name-update",
 	"organization-slug-update": "organization-slug-update",
 	"organization-sso-adopted": "organization-sso-adopted",
@@ -18882,6 +18919,7 @@ export const listEventTypeReplacedByEnum = {
 	"integration-secret-rotated": "integration-secret-rotated",
 	"invoice-modified": "invoice-modified",
 	"invoice-refunded": "invoice-refunded",
+	"invoice-reissued": "invoice-reissued",
 	"kms-issuer-created": "kms-issuer-created",
 	"kms-issuer-deleted": "kms-issuer-deleted",
 	"kms-issuer-key-activated": "kms-issuer-key-activated",
@@ -18982,6 +19020,7 @@ export const listEventTypeReplacedByEnum = {
 	"organization-emu-domains-merged": "organization-emu-domains-merged",
 	"organization-emu-team-updated": "organization-emu-team-updated",
 	"organization-emu-updated": "organization-emu-updated",
+	"organization-mfa-updated": "organization-mfa-updated",
 	"organization-name-update": "organization-name-update",
 	"organization-slug-update": "organization-slug-update",
 	"organization-sso-adopted": "organization-sso-adopted",
@@ -164695,6 +164734,7 @@ export type GetVercelCiInvocationTreeStatus200 = {
 										| {
 												result: "failed";
 												reason: string;
+												message?: string | undefined;
 										  }
 										| {
 												result: "skipped";
@@ -165660,6 +165700,7 @@ export type ListVercelCiTaskRunsStatus200 = {
 						| {
 								result: "failed";
 								reason: string;
+								message?: string | undefined;
 						  }
 						| {
 								result: "skipped";
@@ -165928,6 +165969,7 @@ export type GetVercelCiTaskLogsStatus200 = {
 					| {
 							result: "failed";
 							reason: string;
+							message?: string | undefined;
 					  }
 					| {
 							result: "skipped";
@@ -166068,6 +166110,7 @@ export type SearchVercelCiLogsStatus200 = {
 						| {
 								result: "failed";
 								reason: string;
+								message?: string | undefined;
 						  }
 						| {
 								result: "skipped";
