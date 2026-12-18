@@ -6750,6 +6750,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read:webhooks": "read:webhooks",
 	"use:ai-gateway": "use:ai-gateway",
 	"use:github": "use:github",
+	"use:kms": "use:kms",
 	"use:private-npm": "use:private-npm",
 	"use:project-flags-overrides-non-production": "use:project-flags-overrides-non-production",
 	"use:project-flags-overrides-production": "use:project-flags-overrides-production",
@@ -6863,6 +6864,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read:webhooks": "read:webhooks",
 	"use:ai-gateway": "use:ai-gateway",
 	"use:github": "use:github",
+	"use:kms": "use:kms",
 	"use:private-npm": "use:private-npm",
 	"use:project-flags-overrides-non-production": "use:project-flags-overrides-non-production",
 	"use:project-flags-overrides-production": "use:project-flags-overrides-production",
@@ -6972,6 +6974,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read:web-analytics": "read:web-analytics",
 	"read:webhooks": "read:webhooks",
 	"use:ai-gateway": "use:ai-gateway",
+	"use:kms": "use:kms",
 	"use:private-npm": "use:private-npm",
 	"use:project-flags-overrides-non-production": "use:project-flags-overrides-non-production",
 	"use:project-flags-overrides-production": "use:project-flags-overrides-production",
@@ -7071,6 +7074,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read:web-analytics": "read:web-analytics",
 	"read:webhooks": "read:webhooks",
 	"use:ai-gateway": "use:ai-gateway",
+	"use:kms": "use:kms",
 	"use:private-npm": "use:private-npm",
 	"use:project-flags-overrides-non-production": "use:project-flags-overrides-non-production",
 	"use:project-flags-overrides-production": "use:project-flags-overrides-production",
@@ -7170,6 +7174,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read:web-analytics": "read:web-analytics",
 	"read:webhooks": "read:webhooks",
 	"use:ai-gateway": "use:ai-gateway",
+	"use:kms": "use:kms",
 	"use:private-npm": "use:private-npm",
 	"use:project-flags-overrides-non-production": "use:project-flags-overrides-non-production",
 	"use:project-flags-overrides-production": "use:project-flags-overrides-production",
@@ -8860,6 +8865,8 @@ export const userEventTypeEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"org-firewall-config-modified": "org-firewall-config-modified",
+	"org-firewall-config-promoted": "org-firewall-config-promoted",
 	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
@@ -14181,6 +14188,16 @@ export type UserEvent = {
 						configVersion: string | number;
 				  }
 				| {
+						configChangeCount?: number | undefined;
+						configChanges?:
+							| {
+									action: string;
+									id: string | null;
+							  }[]
+							| undefined;
+						configVersion: string | number;
+				  }
+				| {
 						configChangeCount: number;
 						configChanges: object[];
 						configVersion: number;
@@ -17011,6 +17028,10 @@ export type UserEvent = {
 						 */
 						issuerUrl?: string | undefined;
 						/**
+						 * @description `jti` claim of the OIDC token, when it has one. Lets the issuance be matched against the OIDC provider's own logs.
+						 */
+						oidcJti?: string | undefined;
+						/**
 						 * @description `sub` claim of the OIDC token. Present for OIDC-authenticated flows (see {@link issuerUrl}).
 						 */
 						oidcSubject?: string | undefined;
@@ -18008,6 +18029,8 @@ export const listEventTypeNameEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"org-firewall-config-modified": "org-firewall-config-modified",
+	"org-firewall-config-promoted": "org-firewall-config-promoted",
 	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
@@ -18940,6 +18963,8 @@ export const listEventTypeReplacedByEnum = {
 	"oidc-policy-deleted": "oidc-policy-deleted",
 	"oidc-policy-updated": "oidc-policy-updated",
 	"oidc-policy-used-to-obtain-app-token": "oidc-policy-used-to-obtain-app-token",
+	"org-firewall-config-modified": "org-firewall-config-modified",
+	"org-firewall-config-promoted": "org-firewall-config-promoted",
 	"organization-admin-grant": "organization-admin-grant",
 	"organization-admin-invite-revoked": "organization-admin-invite-revoked",
 	"organization-admin-removed": "organization-admin-removed",
@@ -36865,6 +36890,14 @@ export type GetProjectBoxesQuery = {
 	slug?: string | undefined;
 };
 
+export const getProjectBoxesStatus200DaemonsConfigArchitectureEnum = {
+	amd64: "amd64",
+	arm64: "arm64",
+} as const;
+
+export type GetProjectBoxesStatus200DaemonsConfigArchitectureEnumKey =
+	(typeof getProjectBoxesStatus200DaemonsConfigArchitectureEnum)[keyof typeof getProjectBoxesStatus200DaemonsConfigArchitectureEnum];
+
 export const getProjectBoxesStatus200DaemonsConfigLivenessProbeHttpGetSchemeEnum = {
 	HTTP: "HTTP",
 	HTTPS: "HTTPS",
@@ -36872,6 +36905,14 @@ export const getProjectBoxesStatus200DaemonsConfigLivenessProbeHttpGetSchemeEnum
 
 export type GetProjectBoxesStatus200DaemonsConfigLivenessProbeHttpGetSchemeEnumKey =
 	(typeof getProjectBoxesStatus200DaemonsConfigLivenessProbeHttpGetSchemeEnum)[keyof typeof getProjectBoxesStatus200DaemonsConfigLivenessProbeHttpGetSchemeEnum];
+
+export const getProjectBoxesStatus200DaemonsInstancesItemsArchitectureEnum = {
+	amd64: "amd64",
+	arm64: "arm64",
+} as const;
+
+export type GetProjectBoxesStatus200DaemonsInstancesItemsArchitectureEnumKey =
+	(typeof getProjectBoxesStatus200DaemonsInstancesItemsArchitectureEnum)[keyof typeof getProjectBoxesStatus200DaemonsInstancesItemsArchitectureEnum];
 
 export const getProjectBoxesStatus200DaemonsScopeValueEnum = {
 	development: "development",
@@ -36895,6 +36936,10 @@ export type GetProjectBoxesStatus200DaemonsStatusEnumKey =
 export type GetProjectBoxesStatus200 = {
 	daemons: {
 		config: {
+			/**
+			 * @description Target CPU architecture. Defaults to amd64.
+			 */
+			architecture?: GetProjectBoxesStatus200DaemonsConfigArchitectureEnumKey | undefined;
 			command?: string[] | undefined;
 			configuredInstances?:
 				| (
@@ -36954,6 +36999,10 @@ export type GetProjectBoxesStatus200 = {
 			desired: number;
 			items: {
 				alive?: (false | true) | undefined;
+				/**
+				 * @description CPU architecture at launch. Defaults to amd64.
+				 */
+				architecture?: GetProjectBoxesStatus200DaemonsInstancesItemsArchitectureEnumKey | undefined;
 				id: string;
 				image?: string | undefined;
 				lastCheckedAt?: string | undefined;
@@ -73428,6 +73477,8 @@ export type SignKmsMessageStatus403 = unknown;
 
 export type SignKmsMessageStatus404 = unknown;
 
+export type SignKmsMessageStatus410 = unknown;
+
 export type SignKmsMessageStatus429 = unknown;
 
 export type SignKmsMessageStatus500 = unknown;
@@ -73456,6 +73507,7 @@ export type SignKmsMessageResponses = {
 	"401": SignKmsMessageStatus401;
 	"403": SignKmsMessageStatus403;
 	"404": SignKmsMessageStatus404;
+	"410": SignKmsMessageStatus410;
 	"429": SignKmsMessageStatus429;
 	"500": SignKmsMessageStatus500;
 };
@@ -73499,6 +73551,8 @@ export type SignKmsTokenStatus403 = unknown;
 
 export type SignKmsTokenStatus404 = unknown;
 
+export type SignKmsTokenStatus410 = unknown;
+
 export type SignKmsTokenStatus429 = unknown;
 
 export type SignKmsTokenStatus500 = unknown;
@@ -73534,6 +73588,7 @@ export type SignKmsTokenResponses = {
 	"401": SignKmsTokenStatus401;
 	"403": SignKmsTokenStatus403;
 	"404": SignKmsTokenStatus404;
+	"410": SignKmsTokenStatus410;
 	"429": SignKmsTokenStatus429;
 	"500": SignKmsTokenStatus500;
 };
@@ -75171,6 +75226,7 @@ export type CreateKmsIssuerPolicyResponse = CreateKmsIssuerPolicyStatus201;
 
 export const updateKmsIssuerPolicyKindEnum = {
 	"project-grant": "project-grant",
+	"app-grant": "app-grant",
 	"oidc-grant": "oidc-grant",
 } as const;
 
@@ -75187,7 +75243,7 @@ export type UpdateKmsIssuerPolicyPath = {
 	 */
 	kind: UpdateKmsIssuerPolicyKindEnumKey;
 	/**
-	 * @description The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
+	 * @description The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.
 	 */
 	policyKey: string;
 };
@@ -75302,6 +75358,7 @@ export type UpdateKmsIssuerPolicyResponse = UpdateKmsIssuerPolicyStatus200;
 export const deleteKmsIssuerPolicyKindEnum = {
 	"project-grant": "project-grant",
 	"connex-grant": "connex-grant",
+	"app-grant": "app-grant",
 	"oidc-grant": "oidc-grant",
 	"integration-tokens-grant": "integration-tokens-grant",
 } as const;
@@ -75319,7 +75376,7 @@ export type DeleteKmsIssuerPolicyPath = {
 	 */
 	kind: DeleteKmsIssuerPolicyKindEnumKey;
 	/**
-	 * @description The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
+	 * @description The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.
 	 */
 	policyKey: string;
 };
@@ -79077,6 +79134,10 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					kmsSignature?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					logDrain?: ACLActionKey[] | undefined;
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -81045,7 +81106,7 @@ export type CreateObservabilityQueryBody =
 			 */
 			metric: string;
 			/**
-			 * @description Owner or project scope for the query
+			 * @description Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
 			 */
 			scope: object;
 			/**
@@ -81061,7 +81122,7 @@ export type CreateObservabilityQueryBody =
 			 */
 			filter?: string | undefined;
 			/**
-			 * @description Maximum number of results
+			 * @description Maximum number of results, from 1 to 500. Defaults to 10.
 			 */
 			limit?: number | undefined;
 			/**
@@ -81077,11 +81138,11 @@ export type CreateObservabilityQueryBody =
 			 */
 			granularity?: object | undefined;
 			/**
-			 * @description Start timestamp
+			 * @description Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z
 			 */
 			startTime?: string | undefined;
 			/**
-			 * @description End timestamp
+			 * @description End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z
 			 */
 			endTime?: string | undefined;
 			/**
@@ -92186,6 +92247,10 @@ export type GetProjectsStatus200 =
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
+									kmsSignature?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
 									logDrain?: ACLActionKey[] | undefined;
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -96437,6 +96502,10 @@ export type CreateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				kmsProjectGrant?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				kmsSignature?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -101246,6 +101315,10 @@ export type GetProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				kmsSignature?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				logDrain?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -105384,6 +105457,10 @@ export type UpdateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				kmsProjectGrant?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				kmsSignature?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -110513,6 +110590,10 @@ export type UploadProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				kmsSignature?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				logDrain?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -114678,6 +114759,10 @@ export type DeleteProjectAvatarStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				kmsProjectGrant?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				kmsSignature?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -126591,6 +126676,10 @@ export type UpdateMicrofrontendsStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				kmsSignature?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				logDrain?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -138491,6 +138580,8 @@ export type PutFirewallConfigStatus403 = unknown;
 
 export type PutFirewallConfigStatus404 = unknown;
 
+export type PutFirewallConfigStatus409 = unknown;
+
 export type PutFirewallConfigStatus410 = unknown;
 
 export type PutFirewallConfigStatus500 = unknown;
@@ -139016,6 +139107,7 @@ export type PutFirewallConfigResponses = {
 	"402": PutFirewallConfigStatus402;
 	"403": PutFirewallConfigStatus403;
 	"404": PutFirewallConfigStatus404;
+	"409": PutFirewallConfigStatus409;
 	"410": PutFirewallConfigStatus410;
 	"500": PutFirewallConfigStatus500;
 };
@@ -139050,6 +139142,8 @@ export type UpdateFirewallConfigStatus402 = unknown;
 export type UpdateFirewallConfigStatus403 = unknown;
 
 export type UpdateFirewallConfigStatus404 = unknown;
+
+export type UpdateFirewallConfigStatus409 = unknown;
 
 export type UpdateFirewallConfigStatus410 = unknown;
 
@@ -139557,6 +139651,7 @@ export type UpdateFirewallConfigResponses = {
 	"402": UpdateFirewallConfigStatus402;
 	"403": UpdateFirewallConfigStatus403;
 	"404": UpdateFirewallConfigStatus404;
+	"409": UpdateFirewallConfigStatus409;
 	"410": UpdateFirewallConfigStatus410;
 	"500": UpdateFirewallConfigStatus500;
 };
@@ -144097,6 +144192,8 @@ export type PutTeamFirewallConfigStatus403 = unknown;
 
 export type PutTeamFirewallConfigStatus404 = unknown;
 
+export type PutTeamFirewallConfigStatus409 = unknown;
+
 export type PutTeamFirewallConfigStatus410 = unknown;
 
 export type PutTeamFirewallConfigStatus500 = unknown;
@@ -144607,6 +144704,7 @@ export type PutTeamFirewallConfigResponses = {
 	"402": PutTeamFirewallConfigStatus402;
 	"403": PutTeamFirewallConfigStatus403;
 	"404": PutTeamFirewallConfigStatus404;
+	"409": PutTeamFirewallConfigStatus409;
 	"410": PutTeamFirewallConfigStatus410;
 	"500": PutTeamFirewallConfigStatus500;
 };
@@ -145500,6 +145598,8 @@ export type UpdateTeamFirewallConfigStatus403 = unknown;
 
 export type UpdateTeamFirewallConfigStatus404 = unknown;
 
+export type UpdateTeamFirewallConfigStatus409 = unknown;
+
 export type UpdateTeamFirewallConfigStatus410 = unknown;
 
 export type UpdateTeamFirewallConfigStatus500 = unknown;
@@ -146377,6 +146477,7 @@ export type UpdateTeamFirewallConfigResponses = {
 	"402": UpdateTeamFirewallConfigStatus402;
 	"403": UpdateTeamFirewallConfigStatus403;
 	"404": UpdateTeamFirewallConfigStatus404;
+	"409": UpdateTeamFirewallConfigStatus409;
 	"410": UpdateTeamFirewallConfigStatus410;
 	"500": UpdateTeamFirewallConfigStatus500;
 };
@@ -149054,6 +149155,8 @@ export type ModifyTeamFirewallConfigDraftStatus403 = unknown;
 
 export type ModifyTeamFirewallConfigDraftStatus404 = unknown;
 
+export type ModifyTeamFirewallConfigDraftStatus409 = unknown;
+
 export type ModifyTeamFirewallConfigDraftStatus410 = unknown;
 
 export type ModifyTeamFirewallConfigDraftStatus500 = unknown;
@@ -149931,6 +150034,7 @@ export type ModifyTeamFirewallConfigDraftResponses = {
 	"402": ModifyTeamFirewallConfigDraftStatus402;
 	"403": ModifyTeamFirewallConfigDraftStatus403;
 	"404": ModifyTeamFirewallConfigDraftStatus404;
+	"409": ModifyTeamFirewallConfigDraftStatus409;
 	"410": ModifyTeamFirewallConfigDraftStatus410;
 	"500": ModifyTeamFirewallConfigDraftStatus500;
 };
@@ -149969,6 +150073,8 @@ export type DeleteTeamFirewallConfigStatus403 = unknown;
 
 export type DeleteTeamFirewallConfigStatus404 = unknown;
 
+export type DeleteTeamFirewallConfigStatus409 = unknown;
+
 export type DeleteTeamFirewallConfigStatus410 = unknown;
 
 export type DeleteTeamFirewallConfigStatus500 = unknown;
@@ -149987,6 +150093,7 @@ export type DeleteTeamFirewallConfigResponses = {
 	"402": DeleteTeamFirewallConfigStatus402;
 	"403": DeleteTeamFirewallConfigStatus403;
 	"404": DeleteTeamFirewallConfigStatus404;
+	"409": DeleteTeamFirewallConfigStatus409;
 	"410": DeleteTeamFirewallConfigStatus410;
 	"500": DeleteTeamFirewallConfigStatus500;
 };

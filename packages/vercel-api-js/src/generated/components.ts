@@ -1510,6 +1510,7 @@ import type {
 	DeleteTeamFirewallConfigStatus402,
 	DeleteTeamFirewallConfigStatus403,
 	DeleteTeamFirewallConfigStatus404,
+	DeleteTeamFirewallConfigStatus409,
 	DeleteTeamFirewallConfigStatus410,
 	DeleteTeamFirewallConfigStatus500,
 	DeleteTeamInviteCodePath,
@@ -3619,6 +3620,7 @@ import type {
 	ModifyTeamFirewallConfigDraftStatus402,
 	ModifyTeamFirewallConfigDraftStatus403,
 	ModifyTeamFirewallConfigDraftStatus404,
+	ModifyTeamFirewallConfigDraftStatus409,
 	ModifyTeamFirewallConfigDraftStatus410,
 	ModifyTeamFirewallConfigDraftStatus500,
 	MoveProjectDomainBody,
@@ -3719,6 +3721,7 @@ import type {
 	PutFirewallConfigStatus402,
 	PutFirewallConfigStatus403,
 	PutFirewallConfigStatus404,
+	PutFirewallConfigStatus409,
 	PutFirewallConfigStatus410,
 	PutFirewallConfigStatus500,
 	PutOrganizationDsyncGroupBody,
@@ -3782,6 +3785,7 @@ import type {
 	PutTeamFirewallConfigStatus402,
 	PutTeamFirewallConfigStatus403,
 	PutTeamFirewallConfigStatus404,
+	PutTeamFirewallConfigStatus409,
 	PutTeamFirewallConfigStatus410,
 	PutTeamFirewallConfigStatus500,
 	ReadAccessGroupPath,
@@ -4208,6 +4212,7 @@ import type {
 	SignKmsMessageStatus401,
 	SignKmsMessageStatus403,
 	SignKmsMessageStatus404,
+	SignKmsMessageStatus410,
 	SignKmsMessageStatus429,
 	SignKmsMessageStatus500,
 	SignKmsTokenBody,
@@ -4217,6 +4222,7 @@ import type {
 	SignKmsTokenStatus401,
 	SignKmsTokenStatus403,
 	SignKmsTokenStatus404,
+	SignKmsTokenStatus410,
 	SignKmsTokenStatus429,
 	SignKmsTokenStatus500,
 	StageRedirectsBody,
@@ -4513,6 +4519,7 @@ import type {
 	UpdateFirewallConfigStatus402,
 	UpdateFirewallConfigStatus403,
 	UpdateFirewallConfigStatus404,
+	UpdateFirewallConfigStatus409,
 	UpdateFirewallConfigStatus410,
 	UpdateFirewallConfigStatus500,
 	UpdateFlagBody,
@@ -4844,6 +4851,7 @@ import type {
 	UpdateTeamFirewallConfigStatus402,
 	UpdateTeamFirewallConfigStatus403,
 	UpdateTeamFirewallConfigStatus404,
+	UpdateTeamFirewallConfigStatus409,
 	UpdateTeamFirewallConfigStatus410,
 	UpdateTeamFirewallConfigStatus500,
 	UpdateTeamMemberBody,
@@ -17219,6 +17227,7 @@ export async function signKmsMessage(
 			| SignKmsMessageStatus401
 			| SignKmsMessageStatus403
 			| SignKmsMessageStatus404
+			| SignKmsMessageStatus410
 			| SignKmsMessageStatus429
 			| SignKmsMessageStatus500
 		>,
@@ -17265,6 +17274,7 @@ export async function signKmsToken(
 			| SignKmsTokenStatus401
 			| SignKmsTokenStatus403
 			| SignKmsTokenStatus404
+			| SignKmsTokenStatus410
 			| SignKmsTokenStatus429
 			| SignKmsTokenStatus500
 		>,
@@ -17718,7 +17728,7 @@ export async function createKmsIssuerPolicy(
 
 /**
  * @summary Update an issuer policy
- * @description Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
+ * @description Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
  * @link /v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}
  */
 export async function updateKmsIssuerPolicy(
@@ -23862,6 +23872,7 @@ export async function putFirewallConfig(
 			| PutFirewallConfigStatus402
 			| PutFirewallConfigStatus403
 			| PutFirewallConfigStatus404
+			| PutFirewallConfigStatus409
 			| PutFirewallConfigStatus410
 			| PutFirewallConfigStatus500
 		>,
@@ -23907,6 +23918,7 @@ export async function updateFirewallConfig(
 			| UpdateFirewallConfigStatus402
 			| UpdateFirewallConfigStatus403
 			| UpdateFirewallConfigStatus404
+			| UpdateFirewallConfigStatus409
 			| UpdateFirewallConfigStatus410
 			| UpdateFirewallConfigStatus500
 		>,
@@ -24083,6 +24095,7 @@ export async function putTeamFirewallConfig(
 			| PutTeamFirewallConfigStatus402
 			| PutTeamFirewallConfigStatus403
 			| PutTeamFirewallConfigStatus404
+			| PutTeamFirewallConfigStatus409
 			| PutTeamFirewallConfigStatus410
 			| PutTeamFirewallConfigStatus500
 		>,
@@ -24128,6 +24141,7 @@ export async function updateTeamFirewallConfig(
 			| UpdateTeamFirewallConfigStatus402
 			| UpdateTeamFirewallConfigStatus403
 			| UpdateTeamFirewallConfigStatus404
+			| UpdateTeamFirewallConfigStatus409
 			| UpdateTeamFirewallConfigStatus410
 			| UpdateTeamFirewallConfigStatus500
 		>,
@@ -24263,6 +24277,7 @@ export async function modifyTeamFirewallConfigDraft(
 			| ModifyTeamFirewallConfigDraftStatus402
 			| ModifyTeamFirewallConfigDraftStatus403
 			| ModifyTeamFirewallConfigDraftStatus404
+			| ModifyTeamFirewallConfigDraftStatus409
 			| ModifyTeamFirewallConfigDraftStatus410
 			| ModifyTeamFirewallConfigDraftStatus500
 		>,
@@ -24311,6 +24326,7 @@ export async function deleteTeamFirewallConfig(
 			| DeleteTeamFirewallConfigStatus402
 			| DeleteTeamFirewallConfigStatus403
 			| DeleteTeamFirewallConfigStatus404
+			| DeleteTeamFirewallConfigStatus409
 			| DeleteTeamFirewallConfigStatus410
 			| DeleteTeamFirewallConfigStatus500
 		>,
