@@ -8229,6 +8229,22 @@ export const userEventPayloadDismissalReasonEnum = {
 export type UserEventPayloadDismissalReasonEnumKey =
 	(typeof userEventPayloadDismissalReasonEnum)[keyof typeof userEventPayloadDismissalReasonEnum];
 
+export const userEventPayloadTargetKindEnum4 = {
+	project: "project",
+	repository: "repository",
+} as const;
+
+export type UserEventPayloadTargetKindEnum4Key =
+	(typeof userEventPayloadTargetKindEnum4)[keyof typeof userEventPayloadTargetKindEnum4];
+
+export const userEventPayloadOutcomeEnum4 = {
+	committed: "committed",
+	pull_request_opened: "pull_request_opened",
+} as const;
+
+export type UserEventPayloadOutcomeEnum4Key =
+	(typeof userEventPayloadOutcomeEnum4)[keyof typeof userEventPayloadOutcomeEnum4];
+
 export const userEventPayloadAppClientAuthenticationUsedMethodEnum = {
 	client_secret_basic: "client_secret_basic",
 	client_secret_jwt: "client_secret_jwt",
@@ -9247,6 +9263,7 @@ export const userEventTypeEnum = {
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
 	"vercel-agent-security-finding-dismissed": "vercel-agent-security-finding-dismissed",
+	"vercel-agent-security-finding-fix-applied": "vercel-agent-security-finding-fix-applied",
 	"vercel-agent-security-finding-reopened": "vercel-agent-security-finding-reopened",
 	"vercel-agent-security-finding-resolved": "vercel-agent-security-finding-resolved",
 	"vercel-agent-security-review-policy-deleted": "vercel-agent-security-review-policy-deleted",
@@ -16815,6 +16832,48 @@ export type UserEvent = {
 				| {
 						eventId: string;
 						occurredAt: number;
+						sessionId: string;
+						/**
+						 * @description Currently emitted session kinds: chat, investigation.
+						 */
+						sessionKind: string;
+						/**
+						 * @description Currently emitted surfaces: dashboard, internal, slack, automation, github.
+						 */
+						surface: string;
+						branchRef: string | null;
+						commitSha?: (string | null) | undefined;
+						/**
+						 * @description Null for a repository's findings and those of an undeployed commit.
+						 */
+						deploymentId: string | null;
+						/**
+						 * @description Null for a repository's findings.
+						 */
+						environment: string | null;
+						findingId: string;
+						findingNumber: number;
+						pullRequestNumber?: (number | null) | undefined;
+						/**
+						 * @description The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
+						 */
+						repository?: (string | null) | undefined;
+						severity: string;
+						targetId: string;
+						/**
+						 * @description A repository's findings are in code no project runs.
+						 */
+						targetKind: UserEventPayloadTargetKindEnum4Key;
+						targetName: string;
+						vulnerabilityClass: string;
+						fixCommitSha: string | null;
+						fixPullRequestNumber: number;
+						fixRepository: string;
+						outcome: UserEventPayloadOutcomeEnum4Key;
+				  }
+				| {
+						eventId: string;
+						occurredAt: number;
 						projectId: string | null;
 						projectName?: string | undefined;
 				  }
@@ -18311,6 +18370,7 @@ export const listEventTypeNameEnum = {
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
 	"vercel-agent-security-finding-dismissed": "vercel-agent-security-finding-dismissed",
+	"vercel-agent-security-finding-fix-applied": "vercel-agent-security-finding-fix-applied",
 	"vercel-agent-security-finding-reopened": "vercel-agent-security-finding-reopened",
 	"vercel-agent-security-finding-resolved": "vercel-agent-security-finding-resolved",
 	"vercel-agent-security-review-policy-deleted": "vercel-agent-security-review-policy-deleted",
@@ -19241,6 +19301,7 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-agent-security-finding-closed": "vercel-agent-security-finding-closed",
 	"vercel-agent-security-finding-created": "vercel-agent-security-finding-created",
 	"vercel-agent-security-finding-dismissed": "vercel-agent-security-finding-dismissed",
+	"vercel-agent-security-finding-fix-applied": "vercel-agent-security-finding-fix-applied",
 	"vercel-agent-security-finding-reopened": "vercel-agent-security-finding-reopened",
 	"vercel-agent-security-finding-resolved": "vercel-agent-security-finding-resolved",
 	"vercel-agent-security-review-policy-deleted": "vercel-agent-security-review-policy-deleted",
