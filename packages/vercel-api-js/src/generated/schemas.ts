@@ -8535,6 +8535,14 @@ export const userEventSchema = z.object({
 				}),
 			}),
 			z.strictObject({
+				directoryType: z.string().optional(),
+				entitlement: z.string(),
+				user: z.object({
+					id: z.string(),
+					username: z.string(),
+				}),
+			}),
+			z.strictObject({
 				entitlements: z.array(z.string()).optional(),
 				invitedBy: z
 					.object({
@@ -9996,6 +10004,30 @@ export const userEventSchema = z.object({
 				projectId: z.string(),
 				projectName: z.string().optional(),
 				scope: z.enum(["project"]).optional(),
+			}),
+			z.strictObject({
+				action: z.enum(["accept", "reject"]),
+				awsState: z.string(),
+				previousStatus: z.string(),
+				status: z.string(),
+				endpoint: z.object({
+					id: z.string(),
+					name: z.string(),
+				}),
+				projectId: z.string(),
+				scope: z.enum(["project"]),
+			}),
+			z.strictObject({
+				action: z.enum(["accept", "reject"]),
+				awsState: z.string(),
+				previousStatus: z.string(),
+				status: z.string(),
+				configurationId: z.string(),
+				endpoint: z.object({
+					id: z.string(),
+					name: z.string(),
+				}),
+				scope: z.enum(["network"]),
 			}),
 			z.strictObject({
 				current: z.object({
@@ -13127,12 +13159,20 @@ export const userEventSchema = z.object({
 					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
 					attachScreenshots: z.union([z.literal(false), z.literal(true)]).optional(),
 					autofix: z.union([z.literal(false), z.literal(true)]).optional(),
+					repositoriesWithAttachScreenshots: z.number().optional(),
+					repositoriesWithAutofix: z.number().optional(),
+					repositoriesWithoutAttachScreenshots: z.number().optional(),
+					repositoriesWithoutAutofix: z.number().optional(),
 				}),
 				previous: z.object({
 					enabled: z.union([z.literal(false), z.literal(true)]),
 					repositoryScope: z.enum(["all", "none", "selected"]).optional(),
 					attachScreenshots: z.union([z.literal(false), z.literal(true)]).optional(),
 					autofix: z.union([z.literal(false), z.literal(true)]).optional(),
+					repositoriesWithAttachScreenshots: z.number().optional(),
+					repositoriesWithAutofix: z.number().optional(),
+					repositoriesWithoutAttachScreenshots: z.number().optional(),
+					repositoriesWithoutAutofix: z.number().optional(),
 				}),
 			}),
 			z.strictObject({
@@ -14505,6 +14545,7 @@ export const userEventSchema = z.object({
 			"preview-deployment-suffix-update",
 			"privatelink-endpoint-created",
 			"privatelink-endpoint-deleted",
+			"privatelink-endpoint-reconciled",
 			"privatelink-endpoint-updated",
 			"production-branch-updated",
 			"project-add-alias",
@@ -15528,6 +15569,7 @@ export const listEventTypeSchema = z.object({
 		"preview-deployment-suffix-update",
 		"privatelink-endpoint-created",
 		"privatelink-endpoint-deleted",
+		"privatelink-endpoint-reconciled",
 		"privatelink-endpoint-updated",
 		"production-branch-updated",
 		"project-add-alias",
@@ -16437,6 +16479,7 @@ export const listEventTypeSchema = z.object({
 				"preview-deployment-suffix-update",
 				"privatelink-endpoint-created",
 				"privatelink-endpoint-deleted",
+				"privatelink-endpoint-reconciled",
 				"privatelink-endpoint-updated",
 				"production-branch-updated",
 				"project-add-alias",
