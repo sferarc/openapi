@@ -1021,6 +1021,15 @@ import type {
 	AgentMemorySummaryPath,
 	AgentMemorySummaryResponse,
 	AgentMemorySummaryStatus400,
+	AgentsSessionsListPath,
+	AgentsSessionsListQuery,
+	AgentsSessionsListResponse,
+	AgentsSessionsListStatus400,
+	AgentsSessionsListStatus401,
+	AgentsSessionsListStatus403,
+	AgentsSessionsListStatus429,
+	AgentsSessionsListStatus500,
+	AgentsSessionsListStatus504,
 	AgentsTracesEventsPath,
 	AgentsTracesEventsQuery,
 	AgentsTracesEventsResponse,
@@ -6400,7 +6409,6 @@ import type {
 	FeedbackDiagnosisResponse,
 	FeedbackDiagnosisStatus400,
 	FeedbackSendBody,
-	FeedbackSendHeaders,
 	FeedbackSendResponse,
 	FeedbackSendStatus400,
 	FetchAllLivestreamsPath,
@@ -8992,6 +9000,14 @@ import type {
 	ListDeploymentGroupsQuery,
 	ListDeploymentGroupsResponse,
 	ListDeploymentGroupsStatus400,
+	ListDevicePostureChecksPath,
+	ListDevicePostureChecksQuery,
+	ListDevicePostureChecksResponse,
+	ListDevicePostureChecksStatus400,
+	ListDevicePostureLogsPath,
+	ListDevicePostureLogsQuery,
+	ListDevicePostureLogsResponse,
+	ListDevicePostureLogsStatus400,
 	ListDevicesPath,
 	ListDevicesQuery,
 	ListDevicesResponse,
@@ -18126,17 +18142,15 @@ export async function feedbackDiagnosis(
 
 /**
  * @summary Send feedback
- * @description Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`.
+ * @description Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. Only the cf CLI and the Cloudflare MCP server can send feedback (`User-Agent` starting with `cf-cli/<version>` or `cloudflare-mcp`); other clients receive 400 `missing_client_header`.
  * @link /feedback/send
  */
 export async function feedbackSend(
 	{
 		body,
-		headers,
 		config,
 	}: {
 		body: FeedbackSendBody;
-		headers: FeedbackSendHeaders;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -18146,7 +18160,7 @@ export async function feedbackSend(
 		FeedbackSendResponse,
 		ErrorWrapper<FeedbackSendStatus400>,
 		FeedbackSendBody,
-		Partial<FeedbackSendHeaders>,
+		Record<string, string>,
 		Record<string, string>,
 		Record<string, string>
 	>({
@@ -18154,12 +18168,7 @@ export async function feedbackSend(
 		url: `/feedback/send`,
 		body: body,
 		...requestConfig,
-		headers: {
-			...requestConfig.headers,
-			...Object.fromEntries(
-				Object.entries(headers ?? {}).filter(([, value]) => value !== undefined),
-			),
-		},
+		headers: { ...requestConfig.headers },
 	});
 
 	return data;
@@ -79840,6 +79849,45 @@ export async function updateIpProfile(
 }
 
 /**
+ * @summary List posture logs
+ * @description Lists posture check results reported by an account's devices, newest first.
+ * @link /accounts/{accountId}/devices/logs/posture
+ */
+export async function listDevicePostureLogs(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListDevicePostureLogsPath;
+		queryParams: ListDevicePostureLogsQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		ListDevicePostureLogsResponse,
+		ErrorWrapper<ListDevicePostureLogsStatus400>,
+		null,
+		Record<string, string>,
+		ListDevicePostureLogsQuery,
+		ListDevicePostureLogsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/logs/posture`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary List your device managed networks
  * @description Fetches a list of managed networks for an account.
  * @link /accounts/{accountId}/devices/networks
@@ -80234,6 +80282,49 @@ export async function patchDevice(
 		method: "PATCH",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/physical-devices/${encodeURIComponent(String(pathParams.deviceId))}`,
 		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List posture checks for a device
+ * @description Lists the current posture check results of a device.
+ * @link /accounts/{accountId}/devices/physical-devices/{deviceId}/posture/check
+ */
+export async function listDevicePostureChecks(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListDevicePostureChecksPath;
+		queryParams?: Partial<ListDevicePostureChecksQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.deviceId == null || String(pathParams.deviceId) === "") {
+		throw new Error(`Missing required path parameter: deviceId`);
+	}
+	const data = await request<
+		ListDevicePostureChecksResponse,
+		ErrorWrapper<ListDevicePostureChecksStatus400>,
+		null,
+		Record<string, string>,
+		Partial<ListDevicePostureChecksQuery>,
+		ListDevicePostureChecksPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/devices/physical-devices/${encodeURIComponent(String(pathParams.deviceId))}/posture/check`,
+		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -115531,6 +115622,201 @@ export async function oauthClientsRotateSecret(
 }
 
 /**
+ * @summary List Agent sessions (beta)
+ * @description Lists Conversations (gen_ai.conversation.id) with named Agent invocations in the window, newest activity first. Read from the invocation lookup only: no status, model or token usage.
+ * @link /accounts/{accountId}/observability/agents/sessions
+ */
+export async function agentsSessionsList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AgentsSessionsListPath;
+		queryParams?: Partial<AgentsSessionsListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		AgentsSessionsListResponse,
+		ErrorWrapper<
+			| AgentsSessionsListStatus400
+			| AgentsSessionsListStatus401
+			| AgentsSessionsListStatus403
+			| AgentsSessionsListStatus429
+			| AgentsSessionsListStatus500
+			| AgentsSessionsListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<AgentsSessionsListQuery>,
+		AgentsSessionsListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/agents/sessions`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Agent Traces
+ * @description Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
+ * @link /accounts/{accountId}/observability/agents/traces
+ */
+export async function agentsTracesList(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AgentsTracesListPath;
+		queryParams?: Partial<AgentsTracesListQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+	const data = await request<
+		AgentsTracesListResponse,
+		ErrorWrapper<
+			| AgentsTracesListStatus400
+			| AgentsTracesListStatus401
+			| AgentsTracesListStatus403
+			| AgentsTracesListStatus404
+			| AgentsTracesListStatus429
+			| AgentsTracesListStatus500
+			| AgentsTracesListStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<AgentsTracesListQuery>,
+		AgentsTracesListPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/agents/traces`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get an Agent Trace
+ * @description Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.
+ * @link /accounts/{accountId}/observability/agents/traces/{traceId}
+ */
+export async function agentsTracesGet(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AgentsTracesGetPath;
+		queryParams?: Partial<AgentsTracesGetQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.traceId == null || String(pathParams.traceId) === "") {
+		throw new Error(`Missing required path parameter: traceId`);
+	}
+	const data = await request<
+		AgentsTracesGetResponse,
+		ErrorWrapper<
+			| AgentsTracesGetStatus400
+			| AgentsTracesGetStatus401
+			| AgentsTracesGetStatus403
+			| AgentsTracesGetStatus404
+			| AgentsTracesGetStatus429
+			| AgentsTracesGetStatus500
+			| AgentsTracesGetStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<AgentsTracesGetQuery>,
+		AgentsTracesGetPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/agents/traces/${encodeURIComponent(String(pathParams.traceId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List Agent Trace events
+ * @description Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+ * @link /accounts/{accountId}/observability/agents/traces/{traceId}/events
+ */
+export async function agentsTracesEvents(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: AgentsTracesEventsPath;
+		queryParams?: Partial<AgentsTracesEventsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
+		throw new Error(`Missing required path parameter: accountId`);
+	}
+
+	if (pathParams?.traceId == null || String(pathParams.traceId) === "") {
+		throw new Error(`Missing required path parameter: traceId`);
+	}
+	const data = await request<
+		AgentsTracesEventsResponse,
+		ErrorWrapper<
+			| AgentsTracesEventsStatus400
+			| AgentsTracesEventsStatus401
+			| AgentsTracesEventsStatus403
+			| AgentsTracesEventsStatus404
+			| AgentsTracesEventsStatus429
+			| AgentsTracesEventsStatus500
+			| AgentsTracesEventsStatus504
+		>,
+		null,
+		Record<string, string>,
+		Partial<AgentsTracesEventsQuery>,
+		AgentsTracesEventsPath
+	>({
+		method: "GET",
+		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/observability/agents/traces/${encodeURIComponent(String(pathParams.traceId))}/events`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
  * @summary Get observability config
  * @description Get every dataset's observability config.
  * @link /accounts/{accountId}/observability/config
@@ -145838,155 +146124,6 @@ export async function durableObjectsNamespaceQuery(
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/workers/durable_objects/namespaces/${encodeURIComponent(String(pathParams.id))}/query/v2`,
 		body: body,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary List Agent Traces
- * @description Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
- * @link /accounts/{accountId}/workers/observability/agents/traces
- */
-export async function agentsTracesList(
-	{
-		pathParams,
-		queryParams,
-		config,
-	}: {
-		pathParams: AgentsTracesListPath;
-		queryParams?: Partial<AgentsTracesListQuery>;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-	const data = await request<
-		AgentsTracesListResponse,
-		ErrorWrapper<
-			| AgentsTracesListStatus400
-			| AgentsTracesListStatus401
-			| AgentsTracesListStatus403
-			| AgentsTracesListStatus404
-			| AgentsTracesListStatus429
-			| AgentsTracesListStatus500
-			| AgentsTracesListStatus504
-		>,
-		null,
-		Record<string, string>,
-		Partial<AgentsTracesListQuery>,
-		AgentsTracesListPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/workers/observability/agents/traces`,
-		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary Get an Agent Trace
- * @description Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.
- * @link /accounts/{accountId}/workers/observability/agents/traces/{traceId}
- */
-export async function agentsTracesGet(
-	{
-		pathParams,
-		queryParams,
-		config,
-	}: {
-		pathParams: AgentsTracesGetPath;
-		queryParams?: Partial<AgentsTracesGetQuery>;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.traceId == null || String(pathParams.traceId) === "") {
-		throw new Error(`Missing required path parameter: traceId`);
-	}
-	const data = await request<
-		AgentsTracesGetResponse,
-		ErrorWrapper<
-			| AgentsTracesGetStatus400
-			| AgentsTracesGetStatus401
-			| AgentsTracesGetStatus403
-			| AgentsTracesGetStatus404
-			| AgentsTracesGetStatus429
-			| AgentsTracesGetStatus500
-			| AgentsTracesGetStatus504
-		>,
-		null,
-		Record<string, string>,
-		Partial<AgentsTracesGetQuery>,
-		AgentsTracesGetPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/workers/observability/agents/traces/${encodeURIComponent(String(pathParams.traceId))}`,
-		queryParams,
-		...requestConfig,
-		headers: { ...requestConfig.headers },
-	});
-
-	return data;
-}
-
-/**
- * @summary List Agent Trace events
- * @description Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
- * @link /accounts/{accountId}/workers/observability/agents/traces/{traceId}/events
- */
-export async function agentsTracesEvents(
-	{
-		pathParams,
-		queryParams,
-		config,
-	}: {
-		pathParams: AgentsTracesEventsPath;
-		queryParams?: Partial<AgentsTracesEventsQuery>;
-		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
-	} = {} as any,
-) {
-	const { client: request = defaultClient, ...requestConfig } = config ?? {};
-
-	if (pathParams?.accountId == null || String(pathParams.accountId) === "") {
-		throw new Error(`Missing required path parameter: accountId`);
-	}
-
-	if (pathParams?.traceId == null || String(pathParams.traceId) === "") {
-		throw new Error(`Missing required path parameter: traceId`);
-	}
-	const data = await request<
-		AgentsTracesEventsResponse,
-		ErrorWrapper<
-			| AgentsTracesEventsStatus400
-			| AgentsTracesEventsStatus401
-			| AgentsTracesEventsStatus403
-			| AgentsTracesEventsStatus404
-			| AgentsTracesEventsStatus429
-			| AgentsTracesEventsStatus500
-			| AgentsTracesEventsStatus504
-		>,
-		null,
-		Record<string, string>,
-		Partial<AgentsTracesEventsQuery>,
-		AgentsTracesEventsPath
-	>({
-		method: "GET",
-		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/workers/observability/agents/traces/${encodeURIComponent(String(pathParams.traceId))}/events`,
-		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
 	});
@@ -193504,6 +193641,7 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/devices/ip-profiles/{profileId}": deleteIpProfile,
 	"GET /accounts/{accountId}/devices/ip-profiles/{profileId}": getIpProfile,
 	"PATCH /accounts/{accountId}/devices/ip-profiles/{profileId}": updateIpProfile,
+	"GET /accounts/{accountId}/devices/logs/posture": listDevicePostureLogs,
 	"GET /accounts/{accountId}/devices/networks": deviceManagedNetworksListDeviceManagedNetworks,
 	"POST /accounts/{accountId}/devices/networks": deviceManagedNetworksCreateDeviceManagedNetwork,
 	"DELETE /accounts/{accountId}/devices/networks/{networkId}":
@@ -193517,6 +193655,8 @@ export const operationsByPath = {
 	"DELETE /accounts/{accountId}/devices/physical-devices/{deviceId}": deleteDevice,
 	"GET /accounts/{accountId}/devices/physical-devices/{deviceId}": getDevice,
 	"PATCH /accounts/{accountId}/devices/physical-devices/{deviceId}": patchDevice,
+	"GET /accounts/{accountId}/devices/physical-devices/{deviceId}/posture/check":
+		listDevicePostureChecks,
 	"POST /accounts/{accountId}/devices/physical-devices/{deviceId}/revoke": revokeDevice,
 	"GET /accounts/{accountId}/devices/policies": devicesListDeviceSettingsPolicies,
 	"GET /accounts/{accountId}/devices/policy": devicesGetDefaultDeviceSettingsPolicy,
@@ -194775,6 +194915,10 @@ export const operationsByPath = {
 		oauthClientsDeleteRotatedSecret,
 	"POST /accounts/{accountId}/oauth_clients/{oauthClientId}/rotate_secret":
 		oauthClientsRotateSecret,
+	"GET /accounts/{accountId}/observability/agents/sessions": agentsSessionsList,
+	"GET /accounts/{accountId}/observability/agents/traces": agentsTracesList,
+	"GET /accounts/{accountId}/observability/agents/traces/{traceId}": agentsTracesGet,
+	"GET /accounts/{accountId}/observability/agents/traces/{traceId}/events": agentsTracesEvents,
 	"GET /accounts/{accountId}/observability/config": observabilityConfigGet,
 	"DELETE /accounts/{accountId}/observability/config/datasets/{dataset}":
 		observabilityConfigDatasetsDelete,
@@ -195723,10 +195867,6 @@ export const operationsByPath = {
 		durableObjectsNamespaceListObjects,
 	"POST /accounts/{accountId}/workers/durable_objects/namespaces/{id}/query/v2":
 		durableObjectsNamespaceQuery,
-	"GET /accounts/{accountId}/workers/observability/agents/traces": agentsTracesList,
-	"GET /accounts/{accountId}/workers/observability/agents/traces/{traceId}": agentsTracesGet,
-	"GET /accounts/{accountId}/workers/observability/agents/traces/{traceId}/events":
-		agentsTracesEvents,
 	"GET /accounts/{accountId}/workers/observability/destinations": destinationList,
 	"POST /accounts/{accountId}/workers/observability/destinations": destinationCreate,
 	"DELETE /accounts/{accountId}/workers/observability/destinations/{slug}": destinationsDelete,
@@ -199555,6 +199695,10 @@ export const operationsByTag = {
 		getIpProfile,
 		updateIpProfile,
 	},
+	posture: {
+		listDevicePostureLogs,
+		listDevicePostureChecks,
+	},
 	deviceManagedNetworks: {
 		deviceManagedNetworksListDeviceManagedNetworks,
 		deviceManagedNetworksCreateDeviceManagedNetwork,
@@ -200789,6 +200933,12 @@ export const operationsByTag = {
 	tokens: {
 		networkQualityCreateAuthorizationToken,
 	},
+	agents: {
+		agentsSessionsList,
+		agentsTracesList,
+		agentsTracesGet,
+		agentsTracesEvents,
+	},
 	observability: {
 		observabilityConfigGet,
 		observabilityConfigDatasetsDelete,
@@ -201624,11 +201774,6 @@ export const operationsByTag = {
 		durableObjectsNamespaceExport,
 		durableObjectsNamespaceListObjects,
 		durableObjectsNamespaceQuery,
-	},
-	agents: {
-		agentsTracesList,
-		agentsTracesGet,
-		agentsTracesEvents,
 	},
 	destinations: {
 		destinationList,
@@ -205118,6 +205263,9 @@ export const tagDictionary = {
 		DELETE: ["deleteIpProfile"],
 		PATCH: ["updateIpProfile"],
 	},
+	posture: {
+		GET: ["listDevicePostureLogs", "listDevicePostureChecks"],
+	},
 	deviceManagedNetworks: {
 		GET: [
 			"deviceManagedNetworksListDeviceManagedNetworks",
@@ -206479,6 +206627,9 @@ export const tagDictionary = {
 	tokens: {
 		POST: ["networkQualityCreateAuthorizationToken"],
 	},
+	agents: {
+		GET: ["agentsSessionsList", "agentsTracesList", "agentsTracesGet", "agentsTracesEvents"],
+	},
 	observability: {
 		GET: [
 			"observabilityConfigGet",
@@ -207387,9 +207538,6 @@ export const tagDictionary = {
 			"durableObjectsNamespaceListObjects",
 		],
 		POST: ["durableObjectsNamespaceQuery"],
-	},
-	agents: {
-		GET: ["agentsTracesList", "agentsTracesGet", "agentsTracesEvents"],
 	},
 	destinations: {
 		GET: ["destinationList", "destinationGet"],

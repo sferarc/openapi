@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4152 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4155 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## accounts
 
@@ -3071,6 +3071,13 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4152 operatio
 | `client.api.ipProfiles.getIpProfile` | `GET /accounts/{accountId}/devices/ip-profiles/{profileId}` | Get IP profile |
 | `client.api.ipProfiles.updateIpProfile` | `PATCH /accounts/{accountId}/devices/ip-profiles/{profileId}` | Update IP profile |
 
+## posture
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.posture.listDevicePostureLogs` | `GET /accounts/{accountId}/devices/logs/posture` | List posture logs |
+| `client.api.posture.listDevicePostureChecks` | `GET /accounts/{accountId}/devices/physical-devices/{deviceId}/posture/check` | List posture checks for a device |
+
 ## deviceManagedNetworks
 
 | Call | Request | Summary |
@@ -4707,6 +4714,15 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4152 operatio
 | --- | --- | --- |
 | `client.api.tokens.networkQualityCreateAuthorizationToken` | `POST /accounts/{accountId}/networkquality/token` | Create a Network Quality Test authorization token |
 
+## agents
+
+| Call | Request | Summary |
+| --- | --- | --- |
+| `client.api.agents.agentsSessionsList` | `GET /accounts/{accountId}/observability/agents/sessions` | List Agent sessions (beta) |
+| `client.api.agents.agentsTracesList` | `GET /accounts/{accountId}/observability/agents/traces` | List Agent Traces |
+| `client.api.agents.agentsTracesGet` | `GET /accounts/{accountId}/observability/agents/traces/{traceId}` | Get an Agent Trace |
+| `client.api.agents.agentsTracesEvents` | `GET /accounts/{accountId}/observability/agents/traces/{traceId}/events` | List Agent Trace events |
+
 ## observability
 
 | Call | Request | Summary |
@@ -5797,14 +5813,6 @@ Generated from the Cloudflare API 4.0.0 OpenAPI spec; do not edit. 4152 operatio
 | `client.api.durableObjectsNamespace.durableObjectsNamespaceExport` | `GET /accounts/{accountId}/workers/durable_objects/namespaces/{id}/export` | Export a Durable Object's SQLite database |
 | `client.api.durableObjectsNamespace.durableObjectsNamespaceListObjects` | `GET /accounts/{accountId}/workers/durable_objects/namespaces/{id}/objects` | List Objects in a Durable Object namespace |
 | `client.api.durableObjectsNamespace.durableObjectsNamespaceQuery` | `POST /accounts/{accountId}/workers/durable_objects/namespaces/{id}/query/v2` | Query a Durable Object |
-
-## agents
-
-| Call | Request | Summary |
-| --- | --- | --- |
-| `client.api.agents.agentsTracesList` | `GET /accounts/{accountId}/workers/observability/agents/traces` | List Agent Traces |
-| `client.api.agents.agentsTracesGet` | `GET /accounts/{accountId}/workers/observability/agents/traces/{traceId}` | Get an Agent Trace |
-| `client.api.agents.agentsTracesEvents` | `GET /accounts/{accountId}/workers/observability/agents/traces/{traceId}/events` | List Agent Trace events |
 
 ## destinations
 

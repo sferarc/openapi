@@ -20603,6 +20603,13 @@ export type BotManagementAiAgents = {
   openai_agent?: BotManagementAiAgentActionKey | undefined;
 }
 
+/**
+ * @description Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
+ * @deprecated
+ * @default false
+ */
+export type BotManagementAiBotsMigrationOptOut = boolean
+
 export const botManagementAiBotsProtection = {
   block: 'block',
   disabled: 'disabled',
@@ -20731,7 +20738,8 @@ export type BotManagementCrawlerProtectionKey = (typeof botManagementCrawlerProt
 export type BotManagementEnableJs = boolean
 
 /**
- * @description Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+ * @description Deprecated. Use bot_preference_sync_enabled instead.
+ * @deprecated
  * @default false
  */
 export type BotManagementIsRobotsTxtManaged = boolean
@@ -20752,7 +20760,15 @@ export type BotManagementBaseConfig = {
    */
   ai_agents?: BotManagementAiAgents | undefined;
   /**
-   * @description Enable rule to block AI Scrapers and Crawlers.
+   * @description Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
+   * @deprecated
+   * @default false
+   * @example false
+   */
+  ai_bots_migration_opt_out?: BotManagementAiBotsMigrationOptOut | undefined;
+  /**
+   * @description Deprecated. Use ai_training, ai_search, and ai_user instead.
+   * @deprecated
    * @example block
    */
   ai_bots_protection?: BotManagementAiBotsProtectionKey | undefined;
@@ -20778,7 +20794,8 @@ export type BotManagementBaseConfig = {
    */
   bot_preference_sync_enabled?: BotManagementBotPreferenceSyncEnabled | undefined;
   /**
-   * @description Specifies the Robots Access Control License variant to use.
+   * @description Deprecated Robots Access Control License variant used for managed robots.txt content.
+   * @deprecated
    * @example policy_only
    */
   cf_robots_variant?: BotManagementCfRobotsVariantKey | undefined;
@@ -20798,7 +20815,8 @@ export type BotManagementBaseConfig = {
    */
   enable_js?: BotManagementEnableJs | undefined;
   /**
-   * @description Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+   * @description Deprecated. Use bot_preference_sync_enabled instead.
+   * @deprecated
    * @default false
    * @example false
    */
@@ -47853,7 +47871,7 @@ export type FeedbackFeedbackDiagnosis = {
 
 export type FeedbackFeedbackError = {
   /**
-   * @description A short error code, such as `rate_limited` or `invalid_json`.
+   * @description A short error code, such as `missing_client_header`, `rate_limited`, or `invalid_json`.
    * @example rate_limited
    */
   error: string;
@@ -89439,9 +89457,9 @@ export type RiskScoringRiskSummaryResponse = RiskScoringApiResponseSingle & {
 }
 
 /**
- * @description Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,
- * points must be in the range of risk_level. When you supply only one, the server derives the
- * other.
+ * @description Settings for one risk behavior. Supply risk_level, points, or both. When you supply both and
+ * points fall outside the range of risk_level, the server replaces points with the default for
+ * risk_level. When you supply only one, the server derives the other.
  */
 export type RiskScoringUpdateBehavior = {
   /**
@@ -89476,8 +89494,8 @@ export type RiskScoringUpdateBehaviors = {
 
 /**
  * @description Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply
- * both, points must be in the range of risk_level. An omitted or null config keeps the stored
- * configuration.
+ * both and points fall outside the range of risk_level, the server replaces points with the
+ * default for risk_level. An omitted or null config keeps the stored configuration.
  */
 export type RiskScoringUpdateHighDlpBehavior = {
   /**
@@ -101664,6 +101682,243 @@ export type TeamsDevicesDevicePostureRules = {
   type?: TeamsDevicesTypeKey | undefined;
 }
 
+export type TeamsDevicesDevicePostureCheck = {
+  /**
+   * @description IDs of Access policies that use the posture rule. Omitted when `enrich` is `false`.
+   */
+  access?: string[] | undefined;
+  /**
+   * @description Values reported by the device or integration.
+   */
+  check?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * @description Posture rule description.
+   */
+  description?: string | undefined;
+  /**
+   * @description Device ID.
+   */
+  device_id: string;
+  /**
+   * @description Why the check failed, e.g. `Rule was not checked` or `Check expired.`
+   */
+  error?: string | undefined;
+  /**
+   * @description IDs of Gateway rules that use the posture rule. Omitted when `enrich` is `false`.
+   */
+  gateway?: string[] | undefined;
+  /**
+   * @description Posture rule definition.
+   */
+  input?: {
+    [key: string]: unknown;
+  } | undefined;
+  /**
+   * @description Registration ID.
+   */
+  registration_id: string;
+  /**
+   * @description Posture rule ID.
+   */
+  rule_id: string;
+  /**
+   * @description Posture rule name.
+   */
+  rule_name: string;
+  /**
+   * @description The interval used for running the posture rule.
+   */
+  schedule?: string | undefined;
+  /**
+   * @description Whether the device passes the posture rule.
+   */
+  success: boolean;
+  /**
+   * @description When the check result was uploaded.
+   */
+  timestamp?: string | undefined;
+  /**
+   * @description Posture rule type.
+   */
+  type: string;
+  /**
+   * @description Email of the user the registration belongs to.
+   */
+  user_email: string;
+}
+
+/**
+ * @description Page-based pagination metadata.
+ */
+export type TeamsDevicesDevicePostureCheckResultInfo = {
+  /**
+   * @description Number of posture checks in this response.
+   */
+  count: number;
+  /**
+   * @description Current page number.
+   */
+  page: number;
+  /**
+   * @description Requested page size.
+   */
+  per_page: number;
+  /**
+   * @description Total number of posture checks across all pages.
+   */
+  total_count: number;
+  /**
+   * @description Total number of pages.
+   */
+  total_pages: number;
+}
+
+/**
+ * @description A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.
+ */
+export type TeamsDevicesV4ResponseMessage = {
+  code: number;
+  message: string;
+}
+
+export type TeamsDevicesDevicePostureErrorResponse = {
+  errors: TeamsDevicesV4ResponseMessage[];
+  /**
+   * @description Whether the API call was successful.
+   */
+  success: false;
+}
+
+export type TeamsDevicesDevicePostureLog = {
+  device: {
+    /**
+     * @description Device operating system, e.g. `windows` or `mac`.
+     */
+    device_type: string;
+    /**
+     * @description Device ID.
+     */
+    id: string;
+    /**
+     * @description Device manufacturer.
+     */
+    manufacturer: string;
+    /**
+     * @description Device model.
+     */
+    model: string;
+    /**
+     * @description Device name.
+     */
+    name: string;
+    /**
+     * @description Operating system version.
+     */
+    os_version: string;
+    /**
+     * @description Device serial number.
+     */
+    serial_number: string;
+    /**
+     * @description WARP client version.
+     */
+    version: string;
+  };
+  /**
+   * @description Posture log ID.
+   */
+  id: string;
+  posture: {
+    /**
+     * @description Access applications with policies that use the posture rule, keyed by application ID. Each value lists the IDs of those policies.
+     *
+     */
+    access_apps: {
+      [key: string]: string[];
+    };
+    /**
+     * @description Values reported by the device or integration.
+     */
+    check: {
+      [key: string]: unknown;
+    } | null;
+    /**
+     * @description IDs of Gateway rules that use the posture rule.
+     */
+    gateway_policies: string[];
+    /**
+     * @description Posture rule ID.
+     */
+    id: string;
+    /**
+     * @description Posture rule definition.
+     */
+    input: {
+      [key: string]: unknown;
+    };
+    /**
+     * @description Posture rule name.
+     */
+    name: string;
+    /**
+     * @description Whether the device passed the posture rule.
+     */
+    success: boolean;
+    /**
+     * @description Posture rule type.
+     */
+    type: string;
+  };
+  /**
+   * @description Registration ID.
+   */
+  registration_id: string;
+  /**
+   * @description When the posture check was reported.
+   *
+   * Format: `date-time`
+   */
+  timestamp: string;
+  user: {
+    /**
+     * @description User email.
+     */
+    email: string;
+    /**
+     * @description User ID.
+     */
+    id: string;
+    /**
+     * @description User name.
+     */
+    name: string;
+  };
+}
+
+/**
+ * @description Page-based pagination metadata.
+ */
+export type TeamsDevicesDevicePostureLogResultInfo = {
+  /**
+   * @description Number of posture logs in this response.
+   */
+  count: number;
+  /**
+   * @description Zero-based index of the returned page (the requested `page` minus 1).
+   */
+  page: number;
+  /**
+   * @description The requested `per_page`, or `0` when it was not sent.
+   */
+  per_page: number;
+  /**
+   * @description Same as `count`. The total across all pages is not computed.
+   */
+  total_count: number;
+}
+
 export type TeamsDevicesDeviceResponse = TeamsDevicesApiResponseSingle & {
   result?: TeamsDevicesDevice | undefined;
 }
@@ -102811,14 +103066,6 @@ export type TeamsDevicesTargetEnvironmentInfo = {
  * @description A list of Registration IDs to unrevoke.
  */
 export type TeamsDevicesUnrevokeDevicesRequest = TeamsDevicesRegistrationId[]
-
-/**
- * @description A message which can be returned in either the 'errors' or 'messages' fields in a v4 API response.
- */
-export type TeamsDevicesV4ResponseMessage = {
-  code: number;
-  message: string;
-}
 
 export type TeamsDevicesV4ErrorResponse = {
   errors: TeamsDevicesV4ResponseMessage[];
@@ -113640,6 +113887,33 @@ export type WorkersObservabilityAgentResultInfo = {
   to: number;
 }
 
+export type WorkersObservabilityAgentSession = {
+  /**
+   * @description OpenTelemetry gen_ai.conversation.id value that identifies the session within the account.
+   */
+  conversationId: string;
+  /**
+   * @description End of the latest observed agent invocation in the session, as Unix epoch milliseconds. Sessions are ordered by this value.
+   * @minimum 0
+   */
+  lastActiveMs: number;
+  /**
+   * @description Elapsed time from sessionStartMs to lastActiveMs, in milliseconds.
+   * @minimum 0
+   */
+  sessionDurationMs: number;
+  /**
+   * @description Start of the earliest observed agent invocation in the session, as Unix epoch milliseconds.
+   * @minimum 0
+   */
+  sessionStartMs: number;
+  /**
+   * @description Distinct traces with an agent invocation in the session during the requested window.
+   * @minimum 0
+   */
+  traceCount: number;
+}
+
 export type WorkersObservabilityTraceSummary = {
   /**
    * @description Recorded spans with a nonempty error or ERROR status. Counts spans, not distinct messages or incidents.
@@ -118608,7 +118882,7 @@ export type WorkersDeployment = {
      */
     'workers/message'?: string | undefined;
     /**
-     * @description Operation that triggered the creation of the deployment.
+     * @description Operation that triggered the creation of the deployment. This is read-only and set by the server.
      * @example deployment
      */
     readonly 'workers/triggered_by'?: string | undefined;
@@ -128320,7 +128594,7 @@ export type WorkersDeploymentWritable = {
      */
     'workers/message'?: string | undefined;
     /**
-     * @description Operation that triggered the creation of the deployment.
+     * @description Operation that triggered the creation of the deployment. This is read-only and set by the server.
      * @example deployment
      */
     readonly 'workers/triggered_by'?: string | undefined;
@@ -131629,14 +131903,6 @@ export type FeedbackDiagnosisResponses = {
  */
 export type FeedbackDiagnosisResponse = FeedbackDiagnosisStatus200
 
-export type FeedbackSendHeaders = {
-  /**
-   * @description Identifies the client. Must start with `cf-cli/<version>` or `cloudflare-mcp`.
-   * @example cf-cli/1.4.0
-   */
-  'User-Agent': string;
-}
-
 export type FeedbackSendStatus202 = FeedbackFeedbackReceipt
 
 export type FeedbackSendStatus400 = FeedbackFeedbackError
@@ -131647,7 +131913,7 @@ export type FeedbackSendOptions = {
   body: FeedbackSendBody;
   path?: never | undefined;
   query?: never | undefined;
-  headers: FeedbackSendHeaders;
+  headers?: never | undefined;
 }
 
 export type FeedbackSendResponses = {
@@ -330661,6 +330927,93 @@ export type UpdateIpProfileResponses = {
  */
 export type UpdateIpProfileResponse = UpdateIpProfileStatus200
 
+export type ListDevicePostureLogsPath = {
+  accountId: string;
+}
+
+export type ListDevicePostureLogsQuery = {
+  /**
+   * @description Start of the time range, in RFC 3339 format.
+   *
+   * Format: `date-time`
+   */
+  since: string;
+  /**
+   * @description End of the time range, in RFC 3339 format.
+   *
+   * Format: `date-time`
+   */
+  until: string;
+  /**
+   * @description Filter by device ID or registration ID.
+   */
+  device_id?: string | undefined;
+  /**
+   * @description Filter by posture rule ID.
+   */
+  rule_id?: string | undefined;
+  /**
+   * @description Filter by device operating system, e.g. `windows`, `mac`, `linux`, `android`, `ios` or `chromeos`. Repeat to match any of several.
+   *
+   */
+  os?: string[] | undefined;
+  /**
+   * @description Filter by rule evaluation result. `true` returns passed evaluation, `false` failed evaluation.
+   */
+  result?: boolean | undefined;
+  /**
+   * @description The page number of the response.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description The maximum number of posture logs to return in a single response.
+   * @minimum 1
+   * @default 25
+   */
+  per_page?: number | undefined;
+}
+
+export type ListDevicePostureLogsStatus200 = {
+  /**
+   * @example []
+   */
+  errors: TeamsDevicesV4ResponseMessage[];
+  /**
+   * @example []
+   */
+  messages: TeamsDevicesV4ResponseMessage[];
+  result: TeamsDevicesDevicePostureLog[];
+  /**
+   * @description Page-based pagination metadata.
+   */
+  result_info: TeamsDevicesDevicePostureLogResultInfo;
+  /**
+   * @description Whether the API call was successful.
+   */
+  success: boolean;
+}
+
+export type ListDevicePostureLogsStatus400 = TeamsDevicesDevicePostureErrorResponse
+
+export type ListDevicePostureLogsOptions = {
+  body?: never | undefined;
+  path: ListDevicePostureLogsPath;
+  query: ListDevicePostureLogsQuery;
+  headers?: never | undefined;
+}
+
+export type ListDevicePostureLogsResponses = {
+  '200': ListDevicePostureLogsStatus200;
+  '400': ListDevicePostureLogsStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListDevicePostureLogsResponse = ListDevicePostureLogsStatus200
+
 export type DeviceManagedNetworksListDeviceManagedNetworksPath = {
   /**
    * @example 699d98642c564d2e855e9661899b7252
@@ -331149,6 +331502,93 @@ export type PatchDeviceResponses = {
  * @description Union of all possible responses
  */
 export type PatchDeviceResponse = PatchDeviceStatus200
+
+export type ListDevicePostureChecksPath = {
+  accountId: string;
+  /**
+   * @description Device ID.
+   */
+  deviceId: string;
+}
+
+export const listDevicePostureChecksPostureCategoryEnum = {
+  client: 'client',
+  integration: 'integration',
+} as const;
+
+export type ListDevicePostureChecksPostureCategoryEnumKey = (typeof listDevicePostureChecksPostureCategoryEnum)[keyof typeof listDevicePostureChecksPostureCategoryEnum]
+
+export type ListDevicePostureChecksQuery = {
+  /**
+   * @description Category of posture rules to return. `client` returns WARP client checks, `integration` returns third-party service provider integration checks.
+   *
+   * @default 'client'
+   */
+  posture_category?: ListDevicePostureChecksPostureCategoryEnumKey | undefined;
+  /**
+   * @description When `true`, omits rules whose `match` platforms do not include the device's platform. Has no effect when `enrich` is `false`.
+   *
+   * @default false
+   */
+  platform?: boolean | undefined;
+  /**
+   * @description When `false`, skips the Access and Gateway policy lookups: items omit `access` and `gateway`, and `platform` has no effect.
+   *
+   * @default true
+   */
+  enrich?: boolean | undefined;
+  /**
+   * @description The page number of the response.
+   * @minimum 1
+   * @default 1
+   */
+  page?: number | undefined;
+  /**
+   * @description The maximum number of posture checks to return in a single response.
+   * @minimum 1
+   * @default 10
+   */
+  per_page?: number | undefined;
+}
+
+export type ListDevicePostureChecksStatus200 = {
+  /**
+   * @example []
+   */
+  errors?: TeamsDevicesV4ResponseMessage[] | undefined;
+  /**
+   * @example []
+   */
+  messages?: TeamsDevicesV4ResponseMessage[] | undefined;
+  result: TeamsDevicesDevicePostureCheck[];
+  /**
+   * @description Page-based pagination metadata.
+   */
+  result_info: TeamsDevicesDevicePostureCheckResultInfo;
+  /**
+   * @description Whether the API call was successful.
+   */
+  success: boolean;
+}
+
+export type ListDevicePostureChecksStatus400 = TeamsDevicesDevicePostureErrorResponse
+
+export type ListDevicePostureChecksOptions = {
+  body?: never | undefined;
+  path: ListDevicePostureChecksPath;
+  query?: ListDevicePostureChecksQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type ListDevicePostureChecksResponses = {
+  '200': ListDevicePostureChecksStatus200;
+  '400': ListDevicePostureChecksStatus400;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListDevicePostureChecksResponse = ListDevicePostureChecksStatus200
 
 export type RevokeDevicePath = {
   accountId: string;
@@ -370494,6 +370934,600 @@ export type OauthClientsRotateSecretResponses = {
  * @description Union of all possible responses
  */
 export type OauthClientsRotateSecretResponse = OauthClientsRotateSecretStatus200
+
+export type AgentsSessionsListPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+}
+
+export type AgentsSessionsListQuery = {
+  /**
+   * @description Only include work in which an Agent of this Worker service took part.
+   * @minLength 1
+   * @maxLength 512
+   */
+  service?: string | undefined;
+  /**
+   * @description Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.
+   * @minLength 1
+   * @maxLength 512
+   */
+  agent?: string | undefined;
+  /**
+   * @description Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
+   * @minimum 0
+   */
+  from?: number | undefined;
+  /**
+   * @description End of the search window, as Unix epoch milliseconds. Defaults to now.
+   * @minimum 0
+   */
+  to?: number | undefined;
+  /**
+   * @description Maximum items to return per page. Defaults to 20.
+   * @minimum 1
+   * @maximum 100
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.
+   * @minLength 1
+   * @maxLength 4096
+   */
+  cursor?: string | undefined;
+}
+
+export type AgentsSessionsListStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: WorkersObservabilityAgentSession[];
+  result_info: WorkersObservabilityAgentResultInfo;
+  success: true;
+}
+
+export type AgentsSessionsListStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListStatus429 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Too many requests';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListStatus504 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Gateway timeout';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsSessionsListOptions = {
+  body?: never | undefined;
+  path: AgentsSessionsListPath;
+  query?: AgentsSessionsListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AgentsSessionsListResponses = {
+  '200': AgentsSessionsListStatus200;
+  '400': AgentsSessionsListStatus400;
+  '401': AgentsSessionsListStatus401;
+  '403': AgentsSessionsListStatus403;
+  '429': AgentsSessionsListStatus429;
+  '500': AgentsSessionsListStatus500;
+  '504': AgentsSessionsListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AgentsSessionsListResponse = AgentsSessionsListStatus200
+
+export type AgentsTracesListPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+}
+
+export type AgentsTracesListQuery = {
+  /**
+   * @description Only include work in which an Agent of this Worker service took part.
+   * @minLength 1
+   * @maxLength 512
+   */
+  service?: string | undefined;
+  /**
+   * @description Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.
+   * @minLength 1
+   * @maxLength 512
+   */
+  agent?: string | undefined;
+  /**
+   * @description Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
+   * @minimum 0
+   */
+  from?: number | undefined;
+  /**
+   * @description End of the search window, as Unix epoch milliseconds. Defaults to now.
+   * @minimum 0
+   */
+  to?: number | undefined;
+  /**
+   * @description Maximum items to return per page. Defaults to 20.
+   * @minimum 1
+   * @maximum 100
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.
+   * @minLength 1
+   * @maxLength 4096
+   */
+  cursor?: string | undefined;
+}
+
+export type AgentsTracesListStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: WorkersObservabilityAgentTraceSummary[];
+  result_info: WorkersObservabilityAgentResultInfo;
+  success: true;
+}
+
+export type AgentsTracesListStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus429 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Too many requests';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListStatus504 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Gateway timeout';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesListOptions = {
+  body?: never | undefined;
+  path: AgentsTracesListPath;
+  query?: AgentsTracesListQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AgentsTracesListResponses = {
+  '200': AgentsTracesListStatus200;
+  '400': AgentsTracesListStatus400;
+  '401': AgentsTracesListStatus401;
+  '403': AgentsTracesListStatus403;
+  '404': AgentsTracesListStatus404;
+  '429': AgentsTracesListStatus429;
+  '500': AgentsTracesListStatus500;
+  '504': AgentsTracesListStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AgentsTracesListResponse = AgentsTracesListStatus200
+
+export type AgentsTracesGetPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+  /**
+   * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  traceId: string;
+}
+
+export type AgentsTracesGetQuery = {
+  /**
+   * @description Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.
+   * @minimum 0
+   */
+  from?: number | undefined;
+  /**
+   * @description Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.
+   * @minimum 0
+   */
+  to?: number | undefined;
+}
+
+export type AgentsTracesGetStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: WorkersObservabilityAgentTraceSummary;
+  result_info: WorkersObservabilityAgentWindowInfo;
+  success: true;
+}
+
+export type AgentsTracesGetStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus429 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Too many requests';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetStatus504 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Gateway timeout';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesGetOptions = {
+  body?: never | undefined;
+  path: AgentsTracesGetPath;
+  query?: AgentsTracesGetQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AgentsTracesGetResponses = {
+  '200': AgentsTracesGetStatus200;
+  '400': AgentsTracesGetStatus400;
+  '401': AgentsTracesGetStatus401;
+  '403': AgentsTracesGetStatus403;
+  '404': AgentsTracesGetStatus404;
+  '429': AgentsTracesGetStatus429;
+  '500': AgentsTracesGetStatus500;
+  '504': AgentsTracesGetStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AgentsTracesGetResponse = AgentsTracesGetStatus200
+
+export type AgentsTracesEventsPath = {
+  /**
+   * @description Your Cloudflare account ID.
+   * @maxLength 32
+   * @example 023e105f4ecef8ad9ca31a8372d0c353
+   */
+  accountId: WorkersObservabilityIdentifier;
+  /**
+   * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
+   * @pattern ^[0-9a-f]{32}$
+   */
+  traceId: string;
+}
+
+export type AgentsTracesEventsQuery = {
+  /**
+   * @description Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.
+   * @minimum 0
+   */
+  from?: number | undefined;
+  /**
+   * @description Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.
+   * @minimum 0
+   */
+  to?: number | undefined;
+  /**
+   * @description Maximum items to return per page. Defaults to 100.
+   * @minimum 1
+   * @maximum 500
+   */
+  per_page?: number | undefined;
+  /**
+   * @description Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.
+   * @minLength 1
+   * @maxLength 4096
+   */
+  cursor?: string | undefined;
+}
+
+export type AgentsTracesEventsStatus200 = {
+  errors: {
+    message: string;
+  }[];
+  messages: {
+    message: 'Successful request';
+  }[];
+  result: WorkersObservabilityTelemetryEvent[];
+  result_info: WorkersObservabilityAgentResultInfo;
+  success: true;
+}
+
+export type AgentsTracesEventsStatus400 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Bad Request';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus401 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Unauthorized';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus403 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Forbidden';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus404 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Not found';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus429 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Too many requests';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus500 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Internal error';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsStatus504 = {
+  errors: {
+    detail?: string | undefined;
+    message: 'Gateway timeout';
+  }[];
+  messages: {
+    message: string;
+  }[];
+  success: false;
+}
+
+export type AgentsTracesEventsOptions = {
+  body?: never | undefined;
+  path: AgentsTracesEventsPath;
+  query?: AgentsTracesEventsQuery | undefined;
+  headers?: never | undefined;
+}
+
+export type AgentsTracesEventsResponses = {
+  '200': AgentsTracesEventsStatus200;
+  '400': AgentsTracesEventsStatus400;
+  '401': AgentsTracesEventsStatus401;
+  '403': AgentsTracesEventsStatus403;
+  '404': AgentsTracesEventsStatus404;
+  '429': AgentsTracesEventsStatus429;
+  '500': AgentsTracesEventsStatus500;
+  '504': AgentsTracesEventsStatus504;
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type AgentsTracesEventsResponse = AgentsTracesEventsStatus200
 
 export type ObservabilityConfigGetPath = {
   /**
@@ -411812,454 +412846,6 @@ export type DurableObjectsNamespaceQueryResponses = {
  */
 export type DurableObjectsNamespaceQueryResponse = DurableObjectsNamespaceQueryStatus200
 
-export type AgentsTracesListPath = {
-  /**
-   * @description Your Cloudflare account ID.
-   * @maxLength 32
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  accountId: WorkersObservabilityIdentifier;
-}
-
-export type AgentsTracesListQuery = {
-  /**
-   * @description Only include work in which an Agent of this Worker service took part.
-   * @minLength 1
-   * @maxLength 512
-   */
-  service?: string | undefined;
-  /**
-   * @description Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.
-   * @minLength 1
-   * @maxLength 512
-   */
-  agent?: string | undefined;
-  /**
-   * @description Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
-   * @minimum 0
-   */
-  from?: number | undefined;
-  /**
-   * @description End of the search window, as Unix epoch milliseconds. Defaults to now.
-   * @minimum 0
-   */
-  to?: number | undefined;
-  /**
-   * @description Maximum items to return per page. Defaults to 20.
-   * @minimum 1
-   * @maximum 100
-   */
-  per_page?: number | undefined;
-  /**
-   * @description Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.
-   * @minLength 1
-   * @maxLength 4096
-   */
-  cursor?: string | undefined;
-}
-
-export type AgentsTracesListStatus200 = {
-  errors: {
-    message: string;
-  }[];
-  messages: {
-    message: 'Successful request';
-  }[];
-  result: WorkersObservabilityAgentTraceSummary[];
-  result_info: WorkersObservabilityAgentResultInfo;
-  success: true;
-}
-
-export type AgentsTracesListStatus400 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Bad Request';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus401 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Unauthorized';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus403 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Forbidden';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus404 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Not found';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus429 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Too many requests';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus500 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Internal error';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListStatus504 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Gateway timeout';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesListOptions = {
-  body?: never | undefined;
-  path: AgentsTracesListPath;
-  query?: AgentsTracesListQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type AgentsTracesListResponses = {
-  '200': AgentsTracesListStatus200;
-  '400': AgentsTracesListStatus400;
-  '401': AgentsTracesListStatus401;
-  '403': AgentsTracesListStatus403;
-  '404': AgentsTracesListStatus404;
-  '429': AgentsTracesListStatus429;
-  '500': AgentsTracesListStatus500;
-  '504': AgentsTracesListStatus504;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type AgentsTracesListResponse = AgentsTracesListStatus200
-
-export type AgentsTracesGetPath = {
-  /**
-   * @description Your Cloudflare account ID.
-   * @maxLength 32
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  accountId: WorkersObservabilityIdentifier;
-  /**
-   * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
-   * @pattern ^[0-9a-f]{32}$
-   */
-  traceId: string;
-}
-
-export type AgentsTracesGetQuery = {
-  /**
-   * @description Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.
-   * @minimum 0
-   */
-  from?: number | undefined;
-  /**
-   * @description Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.
-   * @minimum 0
-   */
-  to?: number | undefined;
-}
-
-export type AgentsTracesGetStatus200 = {
-  errors: {
-    message: string;
-  }[];
-  messages: {
-    message: 'Successful request';
-  }[];
-  result: WorkersObservabilityAgentTraceSummary;
-  result_info: WorkersObservabilityAgentWindowInfo;
-  success: true;
-}
-
-export type AgentsTracesGetStatus400 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Bad Request';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus401 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Unauthorized';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus403 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Forbidden';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus404 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Not found';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus429 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Too many requests';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus500 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Internal error';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetStatus504 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Gateway timeout';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesGetOptions = {
-  body?: never | undefined;
-  path: AgentsTracesGetPath;
-  query?: AgentsTracesGetQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type AgentsTracesGetResponses = {
-  '200': AgentsTracesGetStatus200;
-  '400': AgentsTracesGetStatus400;
-  '401': AgentsTracesGetStatus401;
-  '403': AgentsTracesGetStatus403;
-  '404': AgentsTracesGetStatus404;
-  '429': AgentsTracesGetStatus429;
-  '500': AgentsTracesGetStatus500;
-  '504': AgentsTracesGetStatus504;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type AgentsTracesGetResponse = AgentsTracesGetStatus200
-
-export type AgentsTracesEventsPath = {
-  /**
-   * @description Your Cloudflare account ID.
-   * @maxLength 32
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  accountId: WorkersObservabilityIdentifier;
-  /**
-   * @description Trace ID: 32 hexadecimal characters, matched case-insensitively.
-   * @pattern ^[0-9a-f]{32}$
-   */
-  traceId: string;
-}
-
-export type AgentsTracesEventsQuery = {
-  /**
-   * @description Optional. Narrows the search, which by default covers the full 7-day retention, so any retained Trace ID can be fetched without a window. Start as Unix epoch milliseconds; the effective value is in result_info.from.
-   * @minimum 0
-   */
-  from?: number | undefined;
-  /**
-   * @description Optional. Narrows the search; end as Unix epoch milliseconds. Defaults to now.
-   * @minimum 0
-   */
-  to?: number | undefined;
-  /**
-   * @description Maximum items to return per page. Defaults to 100.
-   * @minimum 1
-   * @maximum 500
-   */
-  per_page?: number | undefined;
-  /**
-   * @description Opaque cursor from result_info.cursors.after in the previous response. Send it with the same filters; its window replaces from and to.
-   * @minLength 1
-   * @maxLength 4096
-   */
-  cursor?: string | undefined;
-}
-
-export type AgentsTracesEventsStatus200 = {
-  errors: {
-    message: string;
-  }[];
-  messages: {
-    message: 'Successful request';
-  }[];
-  result: WorkersObservabilityTelemetryEvent[];
-  result_info: WorkersObservabilityAgentResultInfo;
-  success: true;
-}
-
-export type AgentsTracesEventsStatus400 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Bad Request';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus401 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Unauthorized';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus403 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Forbidden';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus404 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Not found';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus429 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Too many requests';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus500 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Internal error';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsStatus504 = {
-  errors: {
-    detail?: string | undefined;
-    message: 'Gateway timeout';
-  }[];
-  messages: {
-    message: string;
-  }[];
-  success: false;
-}
-
-export type AgentsTracesEventsOptions = {
-  body?: never | undefined;
-  path: AgentsTracesEventsPath;
-  query?: AgentsTracesEventsQuery | undefined;
-  headers?: never | undefined;
-}
-
-export type AgentsTracesEventsResponses = {
-  '200': AgentsTracesEventsStatus200;
-  '400': AgentsTracesEventsStatus400;
-  '401': AgentsTracesEventsStatus401;
-  '403': AgentsTracesEventsStatus403;
-  '404': AgentsTracesEventsStatus404;
-  '429': AgentsTracesEventsStatus429;
-  '500': AgentsTracesEventsStatus500;
-  '504': AgentsTracesEventsStatus504;
-}
-
-/**
- * @description Union of all possible responses
- */
-export type AgentsTracesEventsResponse = AgentsTracesEventsStatus200
-
 export type DestinationListPath = {
   /**
    * @description Your Cloudflare account ID.
@@ -425829,8 +426415,8 @@ export type DlpRiskScoreBehaviorsHighDlpPutStatus400 = RiskScoringApiResponseCom
 
 /**
  * @description Settings for the high_dlp risk behavior. Supply risk_level, points, or both. When you supply
- * both, points must be in the range of risk_level. An omitted or null config keeps the stored
- * configuration.
+ * both and points fall outside the range of risk_level, the server replaces points with the
+ * default for risk_level. An omitted or null config keeps the stored configuration.
  */
 export type DlpRiskScoreBehaviorsHighDlpPutBody = RiskScoringUpdateHighDlpBehavior
 
@@ -425949,9 +426535,9 @@ export type DlpRiskScoreBehaviorPutStatus200 = RiskScoringBehaviorResponse
 export type DlpRiskScoreBehaviorPutStatus400 = RiskScoringApiResponseCommonFailure
 
 /**
- * @description Settings for one risk behavior. Supply risk_level, points, or both. When you supply both,
- * points must be in the range of risk_level. When you supply only one, the server derives the
- * other.
+ * @description Settings for one risk behavior. Supply risk_level, points, or both. When you supply both and
+ * points fall outside the range of risk_level, the server replaces points with the default for
+ * risk_level. When you supply only one, the server derives the other.
  */
 export type DlpRiskScoreBehaviorPutBody = RiskScoringUpdateBehavior
 
