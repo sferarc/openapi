@@ -6619,6 +6619,22 @@ export const userEventPayloadToAccountTypeEnum = {
 export type UserEventPayloadToAccountTypeEnumKey =
 	(typeof userEventPayloadToAccountTypeEnum)[keyof typeof userEventPayloadToAccountTypeEnum];
 
+export const userEventPayloadActionEnum12 = {
+	accept: "accept",
+	reject: "reject",
+} as const;
+
+export type UserEventPayloadActionEnum12Key =
+	(typeof userEventPayloadActionEnum12)[keyof typeof userEventPayloadActionEnum12];
+
+export const userEventPayloadActionEnum13 = {
+	accept: "accept",
+	reject: "reject",
+} as const;
+
+export type UserEventPayloadActionEnum13Key =
+	(typeof userEventPayloadActionEnum13)[keyof typeof userEventPayloadActionEnum13];
+
 export const userEventPayloadNextRoleEnum = {
 	ADMIN: "ADMIN",
 	PROJECT_DEVELOPER: "PROJECT_DEVELOPER",
@@ -7212,13 +7228,13 @@ export const userEventPayloadOldSsoProtectionDeploymentTypeEnum2 = {
 export type UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key =
 	(typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2)[keyof typeof userEventPayloadOldSsoProtectionDeploymentTypeEnum2];
 
-export const userEventPayloadScopeEnum12 = {
+export const userEventPayloadScopeEnum14 = {
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadScopeEnum12Key =
-	(typeof userEventPayloadScopeEnum12)[keyof typeof userEventPayloadScopeEnum12];
+export type UserEventPayloadScopeEnum14Key =
+	(typeof userEventPayloadScopeEnum14)[keyof typeof userEventPayloadScopeEnum14];
 
 export const userEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2 = {
 	all: "all",
@@ -7556,13 +7572,13 @@ export const userEventPayloadPreviousEnum2 = {
 export type UserEventPayloadPreviousEnum2Key =
 	(typeof userEventPayloadPreviousEnum2)[keyof typeof userEventPayloadPreviousEnum2];
 
-export const userEventPayloadActionEnum12 = {
+export const userEventPayloadActionEnum14 = {
 	reset: "reset",
 	updated: "updated",
 } as const;
 
-export type UserEventPayloadActionEnum12Key =
-	(typeof userEventPayloadActionEnum12)[keyof typeof userEventPayloadActionEnum12];
+export type UserEventPayloadActionEnum14Key =
+	(typeof userEventPayloadActionEnum14)[keyof typeof userEventPayloadActionEnum14];
 
 export const userEventPayloadPreviousTeamPermissionsEnum = {
 	AiGatewayBudgetManager: "AiGatewayBudgetManager",
@@ -7654,14 +7670,14 @@ export const userEventPayloadConsentEnum2 = {
 export type UserEventPayloadConsentEnum2Key =
 	(typeof userEventPayloadConsentEnum2)[keyof typeof userEventPayloadConsentEnum2];
 
-export const userEventPayloadScopeEnum15 = {
+export const userEventPayloadScopeEnum17 = {
 	default: "default",
 	organization: "organization",
 	team: "team",
 } as const;
 
-export type UserEventPayloadScopeEnum15Key =
-	(typeof userEventPayloadScopeEnum15)[keyof typeof userEventPayloadScopeEnum15];
+export type UserEventPayloadScopeEnum17Key =
+	(typeof userEventPayloadScopeEnum17)[keyof typeof userEventPayloadScopeEnum17];
 
 export const userEventPayloadMethodEnum = {
 	apple: "apple",
@@ -7689,7 +7705,7 @@ export const userEventPayloadAllowedMethodsEnum = {
 export type UserEventPayloadAllowedMethodsEnumKey =
 	(typeof userEventPayloadAllowedMethodsEnum)[keyof typeof userEventPayloadAllowedMethodsEnum];
 
-export const userEventPayloadActionEnum13 = {
+export const userEventPayloadActionEnum15 = {
 	"add-passkey": "add-passkey",
 	"add-totp": "add-totp",
 	"admin-remove": "admin-remove",
@@ -7699,8 +7715,8 @@ export const userEventPayloadActionEnum13 = {
 	"remove-passkey": "remove-passkey",
 } as const;
 
-export type UserEventPayloadActionEnum13Key =
-	(typeof userEventPayloadActionEnum13)[keyof typeof userEventPayloadActionEnum13];
+export type UserEventPayloadActionEnum15Key =
+	(typeof userEventPayloadActionEnum15)[keyof typeof userEventPayloadActionEnum15];
 
 export const userEventPayloadMethodEnum2 = {
 	passkey: "passkey",
@@ -8062,22 +8078,22 @@ export const userEventPayloadDecisionEnum = {
 export type UserEventPayloadDecisionEnumKey =
 	(typeof userEventPayloadDecisionEnum)[keyof typeof userEventPayloadDecisionEnum];
 
-export const userEventPayloadActionEnum17 = {
+export const userEventPayloadActionEnum19 = {
 	enable: "enable",
 	update: "update",
 } as const;
 
-export type UserEventPayloadActionEnum17Key =
-	(typeof userEventPayloadActionEnum17)[keyof typeof userEventPayloadActionEnum17];
+export type UserEventPayloadActionEnum19Key =
+	(typeof userEventPayloadActionEnum19)[keyof typeof userEventPayloadActionEnum19];
 
-export const userEventPayloadActionEnum18 = {
+export const userEventPayloadActionEnum20 = {
 	disable: "disable",
 	enable: "enable",
 	update: "update",
 } as const;
 
-export type UserEventPayloadActionEnum18Key =
-	(typeof userEventPayloadActionEnum18)[keyof typeof userEventPayloadActionEnum18];
+export type UserEventPayloadActionEnum20Key =
+	(typeof userEventPayloadActionEnum20)[keyof typeof userEventPayloadActionEnum20];
 
 export const userEventPayloadEndpointEnum2 = {
 	"/v1/vade/code-review/configure": "/v1/vade/code-review/configure",
@@ -8323,14 +8339,14 @@ export const userEventPayloadProjectScopeEnum = {
 export type UserEventPayloadProjectScopeEnumKey =
 	(typeof userEventPayloadProjectScopeEnum)[keyof typeof userEventPayloadProjectScopeEnum];
 
-export const userEventPayloadScopeEnum16 = {
+export const userEventPayloadScopeEnum18 = {
 	project: "project",
 	team: "team",
 	user: "user",
 } as const;
 
-export type UserEventPayloadScopeEnum16Key =
-	(typeof userEventPayloadScopeEnum16)[keyof typeof userEventPayloadScopeEnum16];
+export type UserEventPayloadScopeEnum18Key =
+	(typeof userEventPayloadScopeEnum18)[keyof typeof userEventPayloadScopeEnum18];
 
 export const userEventPayloadLogoutSourceEnum = {
 	v0: "v0",
@@ -8364,14 +8380,14 @@ export const userEventPayloadOriginEnum2 = {
 export type UserEventPayloadOriginEnum2Key =
 	(typeof userEventPayloadOriginEnum2)[keyof typeof userEventPayloadOriginEnum2];
 
-export const userEventPayloadScopeEnum17 = {
+export const userEventPayloadScopeEnum19 = {
 	project: "project",
 	team: "team",
 	user: "user",
 } as const;
 
-export type UserEventPayloadScopeEnum17Key =
-	(typeof userEventPayloadScopeEnum17)[keyof typeof userEventPayloadScopeEnum17];
+export type UserEventPayloadScopeEnum19Key =
+	(typeof userEventPayloadScopeEnum19)[keyof typeof userEventPayloadScopeEnum19];
 
 export const userEventTypeEnum = {
 	"access-group-created": "access-group-created",
@@ -8909,6 +8925,7 @@ export const userEventTypeEnum = {
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
 	"privatelink-endpoint-created": "privatelink-endpoint-created",
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
+	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
@@ -13022,6 +13039,14 @@ export type UserEvent = {
 						};
 				  }
 				| {
+						directoryType?: string | undefined;
+						entitlement: string;
+						user: {
+							id: string;
+							username: string;
+						};
+				  }
+				| {
 						entitlements?: string[] | undefined;
 						invitedBy?:
 							| {
@@ -14372,6 +14397,30 @@ export type UserEvent = {
 						scope?: "project" | undefined;
 				  }
 				| {
+						action: UserEventPayloadActionEnum12Key;
+						awsState: string;
+						previousStatus: string;
+						status: string;
+						endpoint: {
+							id: string;
+							name: string;
+						};
+						projectId: string;
+						scope: "project";
+				  }
+				| {
+						action: UserEventPayloadActionEnum13Key;
+						awsState: string;
+						previousStatus: string;
+						status: string;
+						configurationId: string;
+						endpoint: {
+							id: string;
+							name: string;
+						};
+						scope: "network";
+				  }
+				| {
 						current: {
 							awsServiceName: string;
 							configurationId: string;
@@ -14692,7 +14741,7 @@ export type UserEvent = {
 								| undefined;
 							deploymentType: UserEventPayloadOldSsoProtectionDeploymentTypeEnum2Key;
 						} | null;
-						scope: UserEventPayloadScopeEnum12Key;
+						scope: UserEventPayloadScopeEnum14Key;
 						ssoProtection: {
 							april2026SecurityIncidentMigrationAppliedFrom?:
 								| (UserEventPayloadSsoProtectionApril2026SecurityIncidentMigrationAppliedFromEnum2Key | null)
@@ -15320,7 +15369,7 @@ export type UserEvent = {
 						teamSlug?: string | undefined;
 				  }
 				| {
-						action: UserEventPayloadActionEnum12Key;
+						action: UserEventPayloadActionEnum14Key;
 						targetId: string;
 				  }
 				| {
@@ -15414,7 +15463,7 @@ export type UserEvent = {
 						teamName?: string | undefined;
 				  }
 				| {
-						scope: UserEventPayloadScopeEnum15Key;
+						scope: UserEventPayloadScopeEnum17Key;
 						scopeId?: string | undefined;
 				  }
 				| {
@@ -15430,7 +15479,7 @@ export type UserEvent = {
 						loginSessionId?: string | undefined;
 				  }
 				| {
-						action: UserEventPayloadActionEnum13Key;
+						action: UserEventPayloadActionEnum15Key;
 						reason: string;
 				  }
 				| {
@@ -16495,7 +16544,7 @@ export type UserEvent = {
 						source: string;
 				  }
 				| {
-						action: UserEventPayloadActionEnum17Key;
+						action: UserEventPayloadActionEnum19Key;
 						codeReviewEnabled: false | true;
 						codeReviewSelection?:
 							| {
@@ -16519,7 +16568,7 @@ export type UserEvent = {
 						topupCleanupCompleted: false | true;
 				  }
 				| {
-						action?: UserEventPayloadActionEnum18Key | undefined;
+						action?: UserEventPayloadActionEnum20Key | undefined;
 						codeReviewSelection?:
 							| {
 									initial: false | true;
@@ -16616,12 +16665,20 @@ export type UserEvent = {
 							repositoryScope?: UserEventPayloadNextRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
 							autofix?: (false | true) | undefined;
+							repositoriesWithAttachScreenshots?: number | undefined;
+							repositoriesWithAutofix?: number | undefined;
+							repositoriesWithoutAttachScreenshots?: number | undefined;
+							repositoriesWithoutAutofix?: number | undefined;
 						};
 						previous: {
 							enabled: false | true;
 							repositoryScope?: UserEventPayloadPreviousRepositoryScopeEnum3Key | undefined;
 							attachScreenshots?: (false | true) | undefined;
 							autofix?: (false | true) | undefined;
+							repositoriesWithAttachScreenshots?: number | undefined;
+							repositoriesWithAutofix?: number | undefined;
+							repositoriesWithoutAttachScreenshots?: number | undefined;
+							repositoriesWithoutAutofix?: number | undefined;
 						};
 				  }
 				| {
@@ -17200,7 +17257,7 @@ export type UserEvent = {
 						/**
 						 * @description Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
 						 */
-						scope: UserEventPayloadScopeEnum16Key;
+						scope: UserEventPayloadScopeEnum18Key;
 						source?: "v0" | undefined;
 						/**
 						 * @description Present when `scope` is `'team'` or `'project'`.
@@ -17267,7 +17324,7 @@ export type UserEvent = {
 						reqId?: string | undefined;
 						reqUrl?: string | undefined;
 						revoked?: (false | true) | undefined;
-						scope?: UserEventPayloadScopeEnum17Key | undefined;
+						scope?: UserEventPayloadScopeEnum19Key | undefined;
 						source?: "v0" | undefined;
 						teamId?: string | undefined;
 						tokenId: string;
@@ -18016,6 +18073,7 @@ export const listEventTypeNameEnum = {
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
 	"privatelink-endpoint-created": "privatelink-endpoint-created",
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
+	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
@@ -18947,6 +19005,7 @@ export const listEventTypeReplacedByEnum = {
 	"preview-deployment-suffix-update": "preview-deployment-suffix-update",
 	"privatelink-endpoint-created": "privatelink-endpoint-created",
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
+	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
