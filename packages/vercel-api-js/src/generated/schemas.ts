@@ -13343,6 +13343,48 @@ export const userEventSchema = z.object({
 			z.strictObject({
 				eventId: z.string(),
 				occurredAt: z.number(),
+				sessionId: z.string(),
+				/**
+				 * Currently emitted session kinds: chat, investigation.
+				 */
+				sessionKind: z.string(),
+				/**
+				 * Currently emitted surfaces: dashboard, internal, slack, automation, github.
+				 */
+				surface: z.string(),
+				branchRef: z.string().nullable(),
+				commitSha: z.string().nullish(),
+				/**
+				 * Null for a repository's findings and those of an undeployed commit.
+				 */
+				deploymentId: z.string().nullable(),
+				/**
+				 * Null for a repository's findings.
+				 */
+				environment: z.string().nullable(),
+				findingId: z.string(),
+				findingNumber: z.number(),
+				pullRequestNumber: z.number().nullish(),
+				/**
+				 * The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
+				 */
+				repository: z.string().nullish(),
+				severity: z.string(),
+				targetId: z.string(),
+				/**
+				 * A repository's findings are in code no project runs.
+				 */
+				targetKind: z.enum(["project", "repository"]),
+				targetName: z.string(),
+				vulnerabilityClass: z.string(),
+				fixCommitSha: z.string().nullable(),
+				fixPullRequestNumber: z.number(),
+				fixRepository: z.string(),
+				outcome: z.enum(["committed", "pull_request_opened"]),
+			}),
+			z.strictObject({
+				eventId: z.string(),
+				occurredAt: z.number(),
 				projectId: z.string().nullable(),
 				projectName: z.string().optional(),
 			}),
@@ -14806,6 +14848,7 @@ export const userEventSchema = z.object({
 			"vercel-agent-security-finding-closed",
 			"vercel-agent-security-finding-created",
 			"vercel-agent-security-finding-dismissed",
+			"vercel-agent-security-finding-fix-applied",
 			"vercel-agent-security-finding-reopened",
 			"vercel-agent-security-finding-resolved",
 			"vercel-agent-security-review-policy-deleted",
@@ -15828,6 +15871,7 @@ export const listEventTypeSchema = z.object({
 		"vercel-agent-security-finding-closed",
 		"vercel-agent-security-finding-created",
 		"vercel-agent-security-finding-dismissed",
+		"vercel-agent-security-finding-fix-applied",
 		"vercel-agent-security-finding-reopened",
 		"vercel-agent-security-finding-resolved",
 		"vercel-agent-security-review-policy-deleted",
@@ -16736,6 +16780,7 @@ export const listEventTypeSchema = z.object({
 				"vercel-agent-security-finding-closed",
 				"vercel-agent-security-finding-created",
 				"vercel-agent-security-finding-dismissed",
+				"vercel-agent-security-finding-fix-applied",
 				"vercel-agent-security-finding-reopened",
 				"vercel-agent-security-finding-resolved",
 				"vercel-agent-security-review-policy-deleted",
