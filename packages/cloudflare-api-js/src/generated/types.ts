@@ -33028,71 +33028,6 @@ export type CwsBatchTenantNodesInputBody = {
   updates: CwsTenantNodeBatchUpdate[];
 }
 
-export type CwsJSONValue = ({
-  [key: string]: CwsJSONValue;
-} | null) | CwsJSONValue[] | string | number | boolean
-
-export type CwsBundleDefinition = {
-  /**
-   * Format: `uuid`
-   */
-  readonly id: string;
-  metadata?: {
-    [key: string]: CwsJSONValue;
-  } | undefined;
-  name?: string | undefined;
-  spec: {
-    [key: string]: CwsJSONValue;
-  };
-}
-
-export type CwsBundleCategory = {
-  children?: CwsBundleCategory[] | undefined;
-  definitions: CwsBundleDefinition[];
-  description?: string | undefined;
-  /**
-   * Format: `uuid`
-   */
-  readonly id: string;
-  key: string;
-  kind: string;
-  /**
-   * Format: `int64`
-   */
-  legacy_id?: number | undefined;
-  metadata?: {
-    [key: string]: CwsJSONValue;
-  } | undefined;
-  name: string;
-}
-
-export type CwsBundleScope = {
-  /**
-   * Format: `uuid`
-   */
-  readonly id: string;
-  kind: string;
-}
-
-export type CwsBundleGroup = {
-  description?: string | undefined;
-  /**
-   * Format: `uuid`
-   */
-  readonly id: string;
-  kind: string;
-  /**
-   * Format: `int64`
-   */
-  legacy_id?: number | undefined;
-  member_ids: string[];
-  metadata?: {
-    [key: string]: CwsJSONValue;
-  } | undefined;
-  name: string;
-  scope: CwsBundleScope;
-}
-
 export type CwsCategoryApplication = {
   /**
    * @description Stable application key used by version routes
@@ -33102,12 +33037,6 @@ export type CwsCategoryApplication = {
    * @description Application name
    */
   name: string;
-}
-
-export type CwsCategoryBundle = {
-  readonly format: 'v1';
-  groups?: CwsBundleGroup[] | undefined;
-  root: CwsBundleCategory;
 }
 
 export type CwsCategoryNameAncestor = {
@@ -33142,8 +33071,17 @@ export type CwsCategoryName = {
   variants?: (CwsCategoryNameVariant[] | null) | undefined;
 }
 
+export type CwsJSONValue = ({
+  [key: string]: CwsJSONValue;
+} | null) | CwsJSONValue[] | string | number | boolean
+
 export type CwsCategoryVersion = {
-  bundle: CwsCategoryBundle;
+  /**
+   * @description Immutable category bundle.
+   */
+  bundle: {
+    [key: string]: unknown;
+  };
   readonly bundle_format: 'v1';
   readonly bundle_hash: string;
   /**
@@ -43214,14 +43152,6 @@ export type EmailAuthDmarcReportResponse = {
    */
   approved_sources?: EmailAuthApprovedSourceResponse[] | undefined;
   /**
-   * @description Deprecated, use created_at
-   *
-   * Format: `date-time`
-   * @deprecated
-   * @example 2024-01-15T10:30:00.12345Z
-   */
-  created?: string | undefined;
-  /**
    * @description Creation timestamp
    *
    * Format: `date-time`
@@ -43233,14 +43163,6 @@ export type EmailAuthDmarcReportResponse = {
    * @example true
    */
   enabled?: boolean | undefined;
-  /**
-   * @description Deprecated, use modified_at
-   *
-   * Format: `date-time`
-   * @deprecated
-   * @example 2024-01-15T11:45:00.12345Z
-   */
-  modified?: string | undefined;
   /**
    * @description Last modification timestamp
    *
@@ -43266,12 +43188,6 @@ export type EmailAuthDmarcReportResponse = {
    * @description DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all.
    */
   status?: EmailAuthDmarcStatusKey | undefined;
-  /**
-   * @description Use `zone_id` instead
-   * @deprecated
-   * @example 023e105f4ecef8ad9ca31a8372d0c353
-   */
-  tag?: string | undefined;
   /**
    * @description Zone identifier
    * @example 023e105f4ecef8ad9ca31a8372d0c353
@@ -56956,9 +56872,7 @@ export type ListsApiResponseCommon = {
   success: true;
 }
 
-export type ListsApiResponseCollection = {
-  result?: (object[] | null) | undefined;
-} & ListsApiResponseCommon
+export type ListsApiResponseCollection = ListsApiResponseCommon
 
 export type ListsApiResponseCommonFailure = {
   /**
@@ -110636,7 +110550,7 @@ export type WadPublicApiResponseCommon2 = {
    * @example []
    */
   messages: WadPublicMessages;
-  result: object | object[] | (string | null);
+  result: object | object[] | string;
   /**
    * @description Whether the API call was successful.
    * @example true
@@ -110884,6 +110798,28 @@ export type WadPublicResponseStatus2 = WadPublicApiResponseSingle2 & {
    * @description Defines the status for Content Scanning.
    */
   result?: WadPublicStatus2 | undefined;
+}
+
+export type WadPublicResponseToggle = {
+  /**
+   * @description Errors returned by the API call. Empty on success.
+   * @example []
+   */
+  errors: WadPublicMessages;
+  /**
+   * @description Informational messages returned by the API call.
+   * @example []
+   */
+  messages: WadPublicMessages;
+  /**
+   * @description Always `null`; enabling or disabling Content Scanning returns no result.
+   */
+  result: null;
+  /**
+   * @description Whether the API call was successful.
+   * @example true
+   */
+  success: true;
 }
 
 /**
@@ -272483,6 +272419,10 @@ export type BrapiPostCrawlBrowserRenderingDeprecatedBody = {
      */
     includeSubdomains?: boolean | undefined;
   } | undefined;
+  /**
+   * @description Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.
+   */
+  ownedZoneCrawl?: boolean | undefined;
   pdfOptions?: {
     /**
      * @description Whether to show the header and footer.
@@ -272738,6 +272678,10 @@ export type BrapiPostCrawlBrowserRenderingDeprecatedBody = {
      */
     includeSubdomains?: boolean | undefined;
   } | undefined;
+  /**
+   * @description Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.
+   */
+  ownedZoneCrawl?: boolean | undefined;
   /**
    * @description Whether to render the page or fetch static content. True by default.
    */
@@ -277245,7 +277189,44 @@ export type BrapiPostScriptBrowserRenderingDeprecatedQuery = {
   browser?: 'kitesurf' | undefined;
 }
 
+export const brapiPostScriptBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnumKey = (typeof brapiPostScriptBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum)[keyof typeof brapiPostScriptBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum]
+
 export type BrapiPostScriptBrowserRenderingDeprecatedStatus200 = {
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
    */
@@ -277274,6 +277255,16 @@ export type BrapiPostScriptBrowserRenderingDeprecatedStatus400 = {
   success: boolean;
 }
 
+export const brapiPostScriptBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnumKey = (typeof brapiPostScriptBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum)[keyof typeof brapiPostScriptBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum]
+
 export type BrapiPostScriptBrowserRenderingDeprecatedStatus404 = {
   errors?: {
     /**
@@ -277281,10 +277272,41 @@ export type BrapiPostScriptBrowserRenderingDeprecatedStatus404 = {
      */
     code: number;
     /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
      * @description Error message.
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -277325,6 +277347,16 @@ export type BrapiPostScriptBrowserRenderingDeprecatedStatus413 = {
   success: boolean;
 }
 
+export const brapiPostScriptBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnumKey = (typeof brapiPostScriptBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum)[keyof typeof brapiPostScriptBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum]
+
 export type BrapiPostScriptBrowserRenderingDeprecatedStatus422 = {
   errors?: {
     /**
@@ -277340,6 +277372,33 @@ export type BrapiPostScriptBrowserRenderingDeprecatedStatus422 = {
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -277433,6 +277492,10 @@ export type BrapiPostScriptBrowserRenderingDeprecatedStatus408Headers = BrapiPos
 
 export type BrapiPostScriptBrowserRenderingDeprecatedStatus413Headers = {
   /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library'?: string | undefined;
+  /**
    * @description Browser session the script ran in.
    */
   'cf-browser-session-id'?: string | undefined;
@@ -277461,7 +277524,7 @@ export type BrapiPostScriptBrowserRenderingDeprecatedRequestLibraryEnumKey = (ty
 
 export type BrapiPostScriptBrowserRenderingDeprecatedBody = {
   /**
-   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.
    */
   code: string;
   /**
@@ -277518,7 +277581,44 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedPath = {
   sessionId: string;
 }
 
+export const brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200 = {
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
    */
@@ -277547,6 +277647,16 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus400 = {
   success: boolean;
 }
 
+export const brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404 = {
   errors?: {
     /**
@@ -277554,10 +277664,41 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404 = {
      */
     code: number;
     /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
      * @description Error message.
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus404MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -277615,6 +277756,16 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus413 = {
   success: boolean;
 }
 
+export const brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422 = {
   errors?: {
     /**
@@ -277630,6 +277781,33 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422 = {
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -277662,6 +277840,13 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Head
 
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus408Headers = BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Headers
 
+export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus413Headers = {
+  /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library'?: string | undefined;
+}
+
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus422Headers = BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedStatus200Headers
 
 export const brapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibraryEnum = {
@@ -277673,7 +277858,7 @@ export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedRequestLibrar
 
 export type BrapiPostScriptSessionExecuteBrowserRenderingDeprecatedBody = {
   /**
-   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.
    */
   code: string;
   /**
@@ -280730,6 +280915,10 @@ export type BrapiPostCrawlBody = {
      */
     includeSubdomains?: boolean | undefined;
   } | undefined;
+  /**
+   * @description Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.
+   */
+  ownedZoneCrawl?: boolean | undefined;
   pdfOptions?: {
     /**
      * @description Whether to show the header and footer.
@@ -280985,6 +281174,10 @@ export type BrapiPostCrawlBody = {
      */
     includeSubdomains?: boolean | undefined;
   } | undefined;
+  /**
+   * @description Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.
+   */
+  ownedZoneCrawl?: boolean | undefined;
   /**
    * @description Whether to render the page or fetch static content. True by default.
    */
@@ -285417,7 +285610,44 @@ export type BrapiPostScriptQuery = {
   browser?: 'kitesurf' | undefined;
 }
 
+export const brapiPostScriptStatus200MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptStatus200MetaConsoleLevelEnumKey = (typeof brapiPostScriptStatus200MetaConsoleLevelEnum)[keyof typeof brapiPostScriptStatus200MetaConsoleLevelEnum]
+
 export type BrapiPostScriptStatus200 = {
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptStatus200MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
    */
@@ -285446,6 +285676,16 @@ export type BrapiPostScriptStatus400 = {
   success: boolean;
 }
 
+export const brapiPostScriptStatus404MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptStatus404MetaConsoleLevelEnumKey = (typeof brapiPostScriptStatus404MetaConsoleLevelEnum)[keyof typeof brapiPostScriptStatus404MetaConsoleLevelEnum]
+
 export type BrapiPostScriptStatus404 = {
   errors?: {
     /**
@@ -285453,10 +285693,41 @@ export type BrapiPostScriptStatus404 = {
      */
     code: number;
     /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
      * @description Error message.
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptStatus404MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -285497,6 +285768,16 @@ export type BrapiPostScriptStatus413 = {
   success: boolean;
 }
 
+export const brapiPostScriptStatus422MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptStatus422MetaConsoleLevelEnumKey = (typeof brapiPostScriptStatus422MetaConsoleLevelEnum)[keyof typeof brapiPostScriptStatus422MetaConsoleLevelEnum]
+
 export type BrapiPostScriptStatus422 = {
   errors?: {
     /**
@@ -285512,6 +285793,33 @@ export type BrapiPostScriptStatus422 = {
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptStatus422MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -285605,6 +285913,10 @@ export type BrapiPostScriptStatus408Headers = BrapiPostScriptStatus200Headers
 
 export type BrapiPostScriptStatus413Headers = {
   /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library'?: string | undefined;
+  /**
    * @description Browser session the script ran in.
    */
   'cf-browser-session-id'?: string | undefined;
@@ -285633,7 +285945,7 @@ export type BrapiPostScriptRequestLibraryEnumKey = (typeof brapiPostScriptReques
 
 export type BrapiPostScriptBody = {
   /**
-   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.
    */
   code: string;
   /**
@@ -285687,7 +285999,44 @@ export type BrapiPostScriptSessionExecutePath = {
   sessionId: string;
 }
 
+export const brapiPostScriptSessionExecuteStatus200MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteStatus200MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteStatus200MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteStatus200MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteStatus200 = {
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteStatus200MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
    */
@@ -285716,6 +286065,16 @@ export type BrapiPostScriptSessionExecuteStatus400 = {
   success: boolean;
 }
 
+export const brapiPostScriptSessionExecuteStatus404MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteStatus404MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteStatus404MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteStatus404MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteStatus404 = {
   errors?: {
     /**
@@ -285723,10 +286082,41 @@ export type BrapiPostScriptSessionExecuteStatus404 = {
      */
     code: number;
     /**
+     * @description Where the script failed, such as `Script location: line 2, column 4`.
+     */
+    detail?: string | undefined;
+    /**
      * @description Error message.
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteStatus404MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -285784,6 +286174,16 @@ export type BrapiPostScriptSessionExecuteStatus413 = {
   success: boolean;
 }
 
+export const brapiPostScriptSessionExecuteStatus422MetaConsoleLevelEnum = {
+  log: 'log',
+  info: 'info',
+  warn: 'warn',
+  error: 'error',
+  debug: 'debug',
+} as const;
+
+export type BrapiPostScriptSessionExecuteStatus422MetaConsoleLevelEnumKey = (typeof brapiPostScriptSessionExecuteStatus422MetaConsoleLevelEnum)[keyof typeof brapiPostScriptSessionExecuteStatus422MetaConsoleLevelEnum]
+
 export type BrapiPostScriptSessionExecuteStatus422 = {
   errors?: {
     /**
@@ -285799,6 +286199,33 @@ export type BrapiPostScriptSessionExecuteStatus422 = {
      */
     message: string;
   }[] | undefined;
+  meta?: {
+    /**
+     * @description The script's own `console` calls, oldest first. Not the page's console. At most 1000 calls and 256 KiB are kept; when there are more, the newest are kept.
+     */
+    console: {
+      /**
+       * @description The call's arguments as JSON. Values JSON cannot hold, such as `undefined`, functions and errors, are replaced by a short description string. Long strings, large objects and deep nesting are cut short. Arguments that do not fit in the 64 KiB a call may take are replaced by one `[Console entry truncated]` string, and those past the first 100 by one `... N more arguments` string. Arrays nested inside arrays are also returned, but this schema does not describe them.
+       */
+      args: ((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null) | (((string | null) | (number | null) | (boolean | null) | ({
+        [key: string]: unknown;
+      } | null))[] | null))[];
+      /**
+       * @description Console method the script called.
+       */
+      level: BrapiPostScriptSessionExecuteStatus422MetaConsoleLevelEnumKey;
+      /**
+       * @description When the script made the call, in milliseconds since the Unix epoch.
+       */
+      timestamp: number;
+    }[];
+    /**
+     * @description Whether older console calls were dropped to stay within the limits.
+     */
+    consoleTruncated: boolean;
+  } | undefined;
   /**
    * @description Response status.
    */
@@ -285831,6 +286258,13 @@ export type BrapiPostScriptSessionExecuteStatus200Headers = {
 
 export type BrapiPostScriptSessionExecuteStatus408Headers = BrapiPostScriptSessionExecuteStatus200Headers
 
+export type BrapiPostScriptSessionExecuteStatus413Headers = {
+  /**
+   * @description Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+   */
+  'cf-browser-script-library'?: string | undefined;
+}
+
 export type BrapiPostScriptSessionExecuteStatus422Headers = BrapiPostScriptSessionExecuteStatus200Headers
 
 export const brapiPostScriptSessionExecuteRequestLibraryEnum = {
@@ -285842,7 +286276,7 @@ export type BrapiPostScriptSessionExecuteRequestLibraryEnumKey = (typeof brapiPo
 
 export type BrapiPostScriptSessionExecuteBody = {
   /**
-   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
+   * @description A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }. It cannot declare a top-level `console` of its own, because the runner provides one to capture its calls.
    */
   code: string;
   /**
@@ -444013,7 +444447,7 @@ export type WafContentScanningDisablePath = {
   readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningDisableStatus200 = WadPublicApiResponseCommon2
+export type WafContentScanningDisableStatus200 = WadPublicResponseToggle
 
 export type WafContentScanningDisableStatus400 = WadPublicApiResponseCommonFailure2
 
@@ -444043,7 +444477,7 @@ export type WafContentScanningEnablePath = {
   readonly zoneId: WadPublicIdentifier;
 }
 
-export type WafContentScanningEnableStatus200 = WadPublicApiResponseCommon2
+export type WafContentScanningEnableStatus200 = WadPublicResponseToggle
 
 export type WafContentScanningEnableStatus400 = WadPublicApiResponseCommonFailure2
 
