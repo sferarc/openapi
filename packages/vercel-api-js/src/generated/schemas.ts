@@ -9787,6 +9787,18 @@ export const userEventSchema = z.object({
 				configVersion: z.union([z.string(), z.number()]),
 			}),
 			z.strictObject({
+				configChangeCount: z.number().optional(),
+				configChanges: z
+					.array(
+						z.object({
+							action: z.string(),
+							id: z.string().nullable(),
+						}),
+					)
+					.optional(),
+				configVersion: z.union([z.string(), z.number()]),
+			}),
+			z.strictObject({
 				configChangeCount: z.number(),
 				configChanges: z.array(z.object({})),
 				configVersion: z.number(),
@@ -10296,6 +10308,7 @@ export const userEventSchema = z.object({
 							"read:webhooks",
 							"use:ai-gateway",
 							"use:github",
+							"use:kms",
 							"use:private-npm",
 							"use:project-flags-overrides-non-production",
 							"use:project-flags-overrides-production",
@@ -10408,6 +10421,7 @@ export const userEventSchema = z.object({
 							"read:webhooks",
 							"use:ai-gateway",
 							"use:github",
+							"use:kms",
 							"use:private-npm",
 							"use:project-flags-overrides-non-production",
 							"use:project-flags-overrides-production",
@@ -10512,6 +10526,7 @@ export const userEventSchema = z.object({
 									"read:web-analytics",
 									"read:webhooks",
 									"use:ai-gateway",
+									"use:kms",
 									"use:private-npm",
 									"use:project-flags-overrides-non-production",
 									"use:project-flags-overrides-production",
@@ -10631,6 +10646,7 @@ export const userEventSchema = z.object({
 									"read:web-analytics",
 									"read:webhooks",
 									"use:ai-gateway",
+									"use:kms",
 									"use:private-npm",
 									"use:project-flags-overrides-non-production",
 									"use:project-flags-overrides-production",
@@ -10753,6 +10769,7 @@ export const userEventSchema = z.object({
 							"read:web-analytics",
 							"read:webhooks",
 							"use:ai-gateway",
+							"use:kms",
 							"use:private-npm",
 							"use:project-flags-overrides-non-production",
 							"use:project-flags-overrides-production",
@@ -13535,6 +13552,10 @@ export const userEventSchema = z.object({
 				 */
 				issuerUrl: z.string().optional(),
 				/**
+				 * `jti` claim of the OIDC token, when it has one. Lets the issuance be matched against the OIDC provider's own logs.
+				 */
+				oidcJti: z.string().optional(),
+				/**
 				 * `sub` claim of the OIDC token. Present for OIDC-authenticated flows (see {@link issuerUrl}).
 				 */
 				oidcSubject: z.string().optional(),
@@ -14480,6 +14501,8 @@ export const userEventSchema = z.object({
 			"oidc-policy-deleted",
 			"oidc-policy-updated",
 			"oidc-policy-used-to-obtain-app-token",
+			"org-firewall-config-modified",
+			"org-firewall-config-promoted",
 			"organization-admin-grant",
 			"organization-admin-invite-revoked",
 			"organization-admin-removed",
@@ -15504,6 +15527,8 @@ export const listEventTypeSchema = z.object({
 		"oidc-policy-deleted",
 		"oidc-policy-updated",
 		"oidc-policy-used-to-obtain-app-token",
+		"org-firewall-config-modified",
+		"org-firewall-config-promoted",
 		"organization-admin-grant",
 		"organization-admin-invite-revoked",
 		"organization-admin-removed",
@@ -16414,6 +16439,8 @@ export const listEventTypeSchema = z.object({
 				"oidc-policy-deleted",
 				"oidc-policy-updated",
 				"oidc-policy-used-to-obtain-app-token",
+				"org-firewall-config-modified",
+				"org-firewall-config-promoted",
 				"organization-admin-grant",
 				"organization-admin-invite-revoked",
 				"organization-admin-removed",
@@ -31955,6 +31982,10 @@ export const getProjectBoxesStatus200Schema = z.object({
 	daemons: z.array(
 		z.object({
 			config: z.object({
+				/**
+				 * Target CPU architecture. Defaults to amd64.
+				 */
+				architecture: z.enum(["amd64", "arm64"]).optional(),
 				command: z.array(z.string()).optional(),
 				configuredInstances: z.union([z.number(), z.record(z.string(), z.number())]).optional(),
 				image: z.object({
@@ -32006,6 +32037,10 @@ export const getProjectBoxesStatus200Schema = z.object({
 				items: z.array(
 					z.object({
 						alive: z.union([z.literal(false), z.literal(true)]).optional(),
+						/**
+						 * CPU architecture at launch. Defaults to amd64.
+						 */
+						architecture: z.enum(["amd64", "arm64"]).optional(),
 						id: z.string(),
 						image: z.string().optional(),
 						lastCheckedAt: z.string().optional(),
@@ -63262,6 +63297,8 @@ export const signKmsMessageStatus403Schema = z.unknown();
 
 export const signKmsMessageStatus404Schema = z.unknown();
 
+export const signKmsMessageStatus410Schema = z.unknown();
+
 export const signKmsMessageStatus429Schema = z.unknown();
 
 export const signKmsMessageStatus500Schema = z.unknown();
@@ -63273,6 +63310,7 @@ export const signKmsMessageErrorSchema = z.union([
 	signKmsMessageStatus401Schema,
 	signKmsMessageStatus403Schema,
 	signKmsMessageStatus404Schema,
+	signKmsMessageStatus410Schema,
 	signKmsMessageStatus429Schema,
 	signKmsMessageStatus500Schema,
 ]);
@@ -63325,6 +63363,8 @@ export const signKmsTokenStatus403Schema = z.unknown();
 
 export const signKmsTokenStatus404Schema = z.unknown();
 
+export const signKmsTokenStatus410Schema = z.unknown();
+
 export const signKmsTokenStatus429Schema = z.unknown();
 
 export const signKmsTokenStatus500Schema = z.unknown();
@@ -63336,6 +63376,7 @@ export const signKmsTokenErrorSchema = z.union([
 	signKmsTokenStatus401Schema,
 	signKmsTokenStatus403Schema,
 	signKmsTokenStatus404Schema,
+	signKmsTokenStatus410Schema,
 	signKmsTokenStatus429Schema,
 	signKmsTokenStatus500Schema,
 ]);
@@ -64725,10 +64766,14 @@ export const updateKmsIssuerPolicyPathIssuerIdSchema = z.string();
 /**
  * The issuer policy kind.
  */
-export const updateKmsIssuerPolicyPathKindSchema = z.enum(["project-grant", "oidc-grant"]);
+export const updateKmsIssuerPolicyPathKindSchema = z.enum([
+	"project-grant",
+	"app-grant",
+	"oidc-grant",
+]);
 
 /**
- * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
+ * The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.
  */
 export const updateKmsIssuerPolicyPathPolicyKeySchema = z.string();
 
@@ -64840,12 +64885,13 @@ export const deleteKmsIssuerPolicyPathIssuerIdSchema = z.string();
 export const deleteKmsIssuerPolicyPathKindSchema = z.enum([
 	"project-grant",
 	"connex-grant",
+	"app-grant",
 	"oidc-grant",
 	"integration-tokens-grant",
 ]);
 
 /**
- * The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.
+ * The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.
  */
 export const deleteKmsIssuerPolicyPathPolicyKeySchema = z.string();
 
@@ -67760,6 +67806,10 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					kmsSignature: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					logDrain: z.array(ACLActionSchema).optional(),
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -69899,7 +69949,7 @@ export const createObservabilityQueryBodySchema = z
 		 */
 		metric: z.string(),
 		/**
-		 * Owner or project scope for the query
+		 * Owner or project scope for the query. For a team: {"type":"owner","ownerId":"team_xxx"}. For one project: {"type":"project","ownerId":"team_xxx","projectIds":["prj_xxx"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
 		 */
 		scope: z.object({}),
 		/**
@@ -69915,7 +69965,7 @@ export const createObservabilityQueryBodySchema = z
 		 */
 		filter: z.string().optional(),
 		/**
-		 * Maximum number of results
+		 * Maximum number of results, from 1 to 500. Defaults to 10.
 		 */
 		limit: z.number().optional(),
 		/**
@@ -69931,11 +69981,11 @@ export const createObservabilityQueryBodySchema = z
 		 */
 		granularity: z.object({}).optional(),
 		/**
-		 * Start timestamp
+		 * Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z
 		 */
 		startTime: z.string().optional(),
 		/**
-		 * End timestamp
+		 * End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z
 		 */
 		endTime: z.string().optional(),
 		/**
@@ -78787,6 +78837,10 @@ export const getProjectsStatus200Schema = z.union([
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 							 */
+							kmsSignature: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
 							logDrain: z.array(ACLActionSchema).optional(),
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -82475,6 +82529,10 @@ export const createProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			kmsProjectGrant: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -86580,6 +86638,10 @@ export const getProjectStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			logDrain: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -90151,6 +90213,10 @@ export const updateProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			kmsProjectGrant: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -94640,6 +94706,10 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			logDrain: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -98217,6 +98287,10 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			kmsProjectGrant: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -108379,6 +108453,10 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			kmsProjectGrant: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			kmsSignature: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -119179,6 +119257,8 @@ export const putFirewallConfigStatus403Schema = z.unknown();
 
 export const putFirewallConfigStatus404Schema = z.unknown();
 
+export const putFirewallConfigStatus409Schema = z.unknown();
+
 export const putFirewallConfigStatus410Schema = z.unknown();
 
 export const putFirewallConfigStatus500Schema = z.unknown();
@@ -119191,6 +119271,7 @@ export const putFirewallConfigErrorSchema = z.union([
 	putFirewallConfigStatus402Schema,
 	putFirewallConfigStatus403Schema,
 	putFirewallConfigStatus404Schema,
+	putFirewallConfigStatus409Schema,
 	putFirewallConfigStatus410Schema,
 	putFirewallConfigStatus500Schema,
 ]);
@@ -119597,6 +119678,8 @@ export const updateFirewallConfigStatus403Schema = z.unknown();
 
 export const updateFirewallConfigStatus404Schema = z.unknown();
 
+export const updateFirewallConfigStatus409Schema = z.unknown();
+
 export const updateFirewallConfigStatus410Schema = z.unknown();
 
 export const updateFirewallConfigStatus500Schema = z.unknown();
@@ -119609,6 +119692,7 @@ export const updateFirewallConfigErrorSchema = z.union([
 	updateFirewallConfigStatus402Schema,
 	updateFirewallConfigStatus403Schema,
 	updateFirewallConfigStatus404Schema,
+	updateFirewallConfigStatus409Schema,
 	updateFirewallConfigStatus410Schema,
 	updateFirewallConfigStatus500Schema,
 ]);
@@ -123058,6 +123142,8 @@ export const putTeamFirewallConfigStatus403Schema = z.unknown();
 
 export const putTeamFirewallConfigStatus404Schema = z.unknown();
 
+export const putTeamFirewallConfigStatus409Schema = z.unknown();
+
 export const putTeamFirewallConfigStatus410Schema = z.unknown();
 
 export const putTeamFirewallConfigStatus500Schema = z.unknown();
@@ -123070,6 +123156,7 @@ export const putTeamFirewallConfigErrorSchema = z.union([
 	putTeamFirewallConfigStatus402Schema,
 	putTeamFirewallConfigStatus403Schema,
 	putTeamFirewallConfigStatus404Schema,
+	putTeamFirewallConfigStatus409Schema,
 	putTeamFirewallConfigStatus410Schema,
 	putTeamFirewallConfigStatus500Schema,
 ]);
@@ -124015,6 +124102,8 @@ export const updateTeamFirewallConfigStatus403Schema = z.unknown();
 
 export const updateTeamFirewallConfigStatus404Schema = z.unknown();
 
+export const updateTeamFirewallConfigStatus409Schema = z.unknown();
+
 export const updateTeamFirewallConfigStatus410Schema = z.unknown();
 
 export const updateTeamFirewallConfigStatus500Schema = z.unknown();
@@ -124027,6 +124116,7 @@ export const updateTeamFirewallConfigErrorSchema = z.union([
 	updateTeamFirewallConfigStatus402Schema,
 	updateTeamFirewallConfigStatus403Schema,
 	updateTeamFirewallConfigStatus404Schema,
+	updateTeamFirewallConfigStatus409Schema,
 	updateTeamFirewallConfigStatus410Schema,
 	updateTeamFirewallConfigStatus500Schema,
 ]);
@@ -126558,6 +126648,8 @@ export const modifyTeamFirewallConfigDraftStatus403Schema = z.unknown();
 
 export const modifyTeamFirewallConfigDraftStatus404Schema = z.unknown();
 
+export const modifyTeamFirewallConfigDraftStatus409Schema = z.unknown();
+
 export const modifyTeamFirewallConfigDraftStatus410Schema = z.unknown();
 
 export const modifyTeamFirewallConfigDraftStatus500Schema = z.unknown();
@@ -126571,6 +126663,7 @@ export const modifyTeamFirewallConfigDraftErrorSchema = z.union([
 	modifyTeamFirewallConfigDraftStatus402Schema,
 	modifyTeamFirewallConfigDraftStatus403Schema,
 	modifyTeamFirewallConfigDraftStatus404Schema,
+	modifyTeamFirewallConfigDraftStatus409Schema,
 	modifyTeamFirewallConfigDraftStatus410Schema,
 	modifyTeamFirewallConfigDraftStatus500Schema,
 ]);
@@ -127285,6 +127378,8 @@ export const deleteTeamFirewallConfigStatus403Schema = z.unknown();
 
 export const deleteTeamFirewallConfigStatus404Schema = z.unknown();
 
+export const deleteTeamFirewallConfigStatus409Schema = z.unknown();
+
 export const deleteTeamFirewallConfigStatus410Schema = z.unknown();
 
 export const deleteTeamFirewallConfigStatus500Schema = z.unknown();
@@ -127297,6 +127392,7 @@ export const deleteTeamFirewallConfigErrorSchema = z.union([
 	deleteTeamFirewallConfigStatus402Schema,
 	deleteTeamFirewallConfigStatus403Schema,
 	deleteTeamFirewallConfigStatus404Schema,
+	deleteTeamFirewallConfigStatus409Schema,
 	deleteTeamFirewallConfigStatus410Schema,
 	deleteTeamFirewallConfigStatus500Schema,
 ]);
