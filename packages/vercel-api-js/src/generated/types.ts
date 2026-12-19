@@ -6664,6 +6664,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-inference-hooks": "read-write:ai-gateway-inference-hooks",
 	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
@@ -6710,6 +6711,7 @@ export const userEventPayloadPermissionsEnum = {
 	"read:ai-gateway-budgets": "read:ai-gateway-budgets",
 	"read:ai-gateway-byok-credentials": "read:ai-gateway-byok-credentials",
 	"read:ai-gateway-guardrails": "read:ai-gateway-guardrails",
+	"read:ai-gateway-inference-hooks": "read:ai-gateway-inference-hooks",
 	"read:ai-gateway-private-models": "read:ai-gateway-private-models",
 	"read:ai-gateway-rules": "read:ai-gateway-rules",
 	"read:ai-gateway-virtual-model-configs": "read:ai-gateway-virtual-model-configs",
@@ -6778,6 +6780,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-inference-hooks": "read-write:ai-gateway-inference-hooks",
 	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
@@ -6824,6 +6827,7 @@ export const userEventPayloadNextPermissionsEnum = {
 	"read:ai-gateway-budgets": "read:ai-gateway-budgets",
 	"read:ai-gateway-byok-credentials": "read:ai-gateway-byok-credentials",
 	"read:ai-gateway-guardrails": "read:ai-gateway-guardrails",
+	"read:ai-gateway-inference-hooks": "read:ai-gateway-inference-hooks",
 	"read:ai-gateway-private-models": "read:ai-gateway-private-models",
 	"read:ai-gateway-rules": "read:ai-gateway-rules",
 	"read:ai-gateway-virtual-model-configs": "read:ai-gateway-virtual-model-configs",
@@ -6891,6 +6895,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-inference-hooks": "read-write:ai-gateway-inference-hooks",
 	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
@@ -6936,6 +6941,7 @@ export const userEventPayloadAfterPermissionsEnum = {
 	"read:ai-gateway-budgets": "read:ai-gateway-budgets",
 	"read:ai-gateway-byok-credentials": "read:ai-gateway-byok-credentials",
 	"read:ai-gateway-guardrails": "read:ai-gateway-guardrails",
+	"read:ai-gateway-inference-hooks": "read:ai-gateway-inference-hooks",
 	"read:ai-gateway-private-models": "read:ai-gateway-private-models",
 	"read:ai-gateway-rules": "read:ai-gateway-rules",
 	"read:ai-gateway-virtual-model-configs": "read:ai-gateway-virtual-model-configs",
@@ -6991,6 +6997,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-inference-hooks": "read-write:ai-gateway-inference-hooks",
 	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
@@ -7036,6 +7043,7 @@ export const userEventPayloadBeforePermissionsEnum = {
 	"read:ai-gateway-budgets": "read:ai-gateway-budgets",
 	"read:ai-gateway-byok-credentials": "read:ai-gateway-byok-credentials",
 	"read:ai-gateway-guardrails": "read:ai-gateway-guardrails",
+	"read:ai-gateway-inference-hooks": "read:ai-gateway-inference-hooks",
 	"read:ai-gateway-private-models": "read:ai-gateway-private-models",
 	"read:ai-gateway-rules": "read:ai-gateway-rules",
 	"read:ai-gateway-virtual-model-configs": "read:ai-gateway-virtual-model-configs",
@@ -7091,6 +7099,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read-write:ai-gateway-budgets": "read-write:ai-gateway-budgets",
 	"read-write:ai-gateway-byok-credentials": "read-write:ai-gateway-byok-credentials",
 	"read-write:ai-gateway-guardrails": "read-write:ai-gateway-guardrails",
+	"read-write:ai-gateway-inference-hooks": "read-write:ai-gateway-inference-hooks",
 	"read-write:ai-gateway-own-budget": "read-write:ai-gateway-own-budget",
 	"read-write:ai-gateway-private-models": "read-write:ai-gateway-private-models",
 	"read-write:ai-gateway-rules": "read-write:ai-gateway-rules",
@@ -7136,6 +7145,7 @@ export const userEventPayloadPermissionsEnum2 = {
 	"read:ai-gateway-budgets": "read:ai-gateway-budgets",
 	"read:ai-gateway-byok-credentials": "read:ai-gateway-byok-credentials",
 	"read:ai-gateway-guardrails": "read:ai-gateway-guardrails",
+	"read:ai-gateway-inference-hooks": "read:ai-gateway-inference-hooks",
 	"read:ai-gateway-private-models": "read:ai-gateway-private-models",
 	"read:ai-gateway-rules": "read:ai-gateway-rules",
 	"read:ai-gateway-virtual-model-configs": "read:ai-gateway-virtual-model-configs",
@@ -9326,6 +9336,7 @@ export const userEventTypeEnum = {
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
 	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
 	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
@@ -13943,6 +13954,7 @@ export type UserEvent = {
 				| {
 						enabled: false | true;
 						mode: UserEventPayloadModeEnum2Key;
+						via?: "mcp" | undefined;
 				  }
 				| {
 						kind: UserEventPayloadKindEnum3Key;
@@ -13950,6 +13962,10 @@ export type UserEvent = {
 						 * @description `null` when there was no config before: a set-up, not a switch.
 						 */
 						previousKind: UserEventPayloadPreviousKindEnumKey | null;
+						/**
+						 * @description Only a set-up with the Vercel credential scan can come this way.
+						 */
+						via?: "mcp" | undefined;
 				  }
 				| {
 						endpointOrigin: string;
@@ -13963,6 +13979,7 @@ export type UserEvent = {
 						mode?: UserEventPayloadModeEnum3Key | undefined;
 						rolloutPercent?: number | undefined;
 						timeoutMs?: number | undefined;
+						via?: "mcp" | undefined;
 				  }
 				| {
 						previousSecretGracePeriodHours?: number | undefined;
@@ -14132,6 +14149,17 @@ export type UserEvent = {
 						projectId: string;
 						projectName: string;
 						region: string;
+				  }
+				| {
+						branch?: string | undefined;
+						databaseId: string;
+						environment: string;
+						projectId: string;
+						projectName: string;
+						/**
+						 * @description When the token stops opening connections, in milliseconds.
+						 */
+						expiresAt: number;
 				  }
 				| {
 						branch?: string | undefined;
@@ -18509,6 +18537,7 @@ export const listEventTypeNameEnum = {
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
 	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
 	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
@@ -19445,6 +19474,7 @@ export const listEventTypeReplacedByEnum = {
 	"vercel-ci-task-analysis-created": "vercel-ci-task-analysis-created",
 	"vercel-postgres-database-created": "vercel-postgres-database-created",
 	"vercel-postgres-database-deleted": "vercel-postgres-database-deleted",
+	"vercel-postgres-database-token-created": "vercel-postgres-database-token-created",
 	"vercel-postgres-pool-tier-changed": "vercel-postgres-pool-tier-changed",
 	"vercel-postgres-sql-query-executed": "vercel-postgres-sql-query-executed",
 	"vercel-toolbar": "vercel-toolbar",
@@ -78685,6 +78715,10 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -79414,6 +79448,14 @@ export type GetMicrofrontendsInGroupStatus200 = {
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
 					postgres?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					postgresDatabase?: ACLActionKey[] | undefined;
+					/**
+					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					postgresDatabasePreview?: ACLActionKey[] | undefined;
 					/**
 					 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
@@ -91798,6 +91840,10 @@ export type GetProjectsStatus200 =
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
+									aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
 									aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -92527,6 +92573,14 @@ export type GetProjectsStatus200 =
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
 									postgres?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
+									postgresDatabase?: ACLActionKey[] | undefined;
+									/**
+									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+									 */
+									postgresDatabasePreview?: ACLActionKey[] | undefined;
 									/**
 									 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 									 */
@@ -96056,6 +96110,10 @@ export type CreateProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -96785,6 +96843,14 @@ export type CreateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -100866,6 +100932,10 @@ export type GetProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -101595,6 +101665,14 @@ export type GetProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -105011,6 +105089,10 @@ export type UpdateProjectStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -105740,6 +105822,14 @@ export type UpdateProjectStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -110141,6 +110231,10 @@ export type UploadProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -110870,6 +110964,14 @@ export type UploadProjectAvatarStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -114313,6 +114415,10 @@ export type DeleteProjectAvatarStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -115042,6 +115148,14 @@ export type DeleteProjectAvatarStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -126227,6 +126341,10 @@ export type UpdateMicrofrontendsStatus200 = {
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
+				aiGatewayInferenceHooks?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
 				aiGatewayPrivateModels?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -126956,6 +127074,14 @@ export type UpdateMicrofrontendsStatus200 = {
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
 				postgres?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabase?: ACLActionKey[] | undefined;
+				/**
+				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				 */
+				postgresDatabasePreview?: ACLActionKey[] | undefined;
 				/**
 				 * @description Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				 */
@@ -156531,7 +156657,29 @@ export const getStorageStoresByIdStatus200StoreStatusEnum = {
 export type GetStorageStoresByIdStatus200StoreStatusEnumKey =
 	(typeof getStorageStoresByIdStatus200StoreStatusEnum)[keyof typeof getStorageStoresByIdStatus200StoreStatusEnum];
 
+export const getStorageStoresByIdStatus200StoreBillingStateEnum = {
+	active: "active",
+	suspended: "suspended",
+} as const;
+
+export type GetStorageStoresByIdStatus200StoreBillingStateEnumKey =
+	(typeof getStorageStoresByIdStatus200StoreBillingStateEnum)[keyof typeof getStorageStoresByIdStatus200StoreBillingStateEnum];
+
+export const getStorageStoresByIdStatus200StoreTypeEnum = {
+	blob: "blob",
+	"edge-config": "edge-config",
+	integration: "integration",
+	postgres: "postgres",
+	redis: "redis",
+} as const;
+
+export type GetStorageStoresByIdStatus200StoreTypeEnumKey =
+	(typeof getStorageStoresByIdStatus200StoreTypeEnum)[keyof typeof getStorageStoresByIdStatus200StoreTypeEnum];
+
 export type GetStorageStoresByIdStatus200 = {
+	/**
+	 * @description The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+	 */
 	store: {
 		projectFilter?:
 			| {
@@ -156572,6 +156720,17 @@ export type GetStorageStoresByIdStatus200 = {
 		status: GetStorageStoresByIdStatus200StoreStatusEnumKey | null;
 		totalConnectedProjects?: number | undefined;
 		usageQuotaExceeded: false | true;
+		billingState: GetStorageStoresByIdStatus200StoreBillingStateEnumKey;
+		createdAt: number;
+		id: string;
+		inactiveDeletesAt?: (number | null) | undefined;
+		locked?: (false | true) | undefined;
+		lockedUpdatedAt?: number | undefined;
+		lockedUpdatedBy?: string | undefined;
+		name: string;
+		ownerId: string;
+		type: GetStorageStoresByIdStatus200StoreTypeEnumKey;
+		updatedAt: number | null;
 	};
 };
 
@@ -156764,7 +156923,18 @@ export const createStorageStoresBlobStatus200StoreRegionEnum = {
 export type CreateStorageStoresBlobStatus200StoreRegionEnumKey =
 	(typeof createStorageStoresBlobStatus200StoreRegionEnum)[keyof typeof createStorageStoresBlobStatus200StoreRegionEnum];
 
+export const createStorageStoresBlobStatus200StoreBillingStateEnum = {
+	active: "active",
+	suspended: "suspended",
+} as const;
+
+export type CreateStorageStoresBlobStatus200StoreBillingStateEnumKey =
+	(typeof createStorageStoresBlobStatus200StoreBillingStateEnum)[keyof typeof createStorageStoresBlobStatus200StoreBillingStateEnum];
+
 export type CreateStorageStoresBlobStatus200 = {
+	/**
+	 * @description OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+	 */
 	store: {
 		projectFilter?:
 			| {
@@ -156818,6 +156988,17 @@ export type CreateStorageStoresBlobStatus200 = {
 		isTokenExpired: false | true;
 		region: CreateStorageStoresBlobStatus200StoreRegionEnumKey;
 		size: number;
+		billingState: CreateStorageStoresBlobStatus200StoreBillingStateEnumKey;
+		createdAt: number;
+		id: string;
+		inactiveDeletesAt?: (number | null) | undefined;
+		locked?: (false | true) | undefined;
+		lockedUpdatedAt?: number | undefined;
+		lockedUpdatedBy?: string | undefined;
+		name: string;
+		ownerId: string;
+		type: "blob";
+		updatedAt: number | null;
 	} | null;
 };
 
@@ -160670,6 +160851,8 @@ export type DeleteTeamStatus409 = unknown;
 
 export type DeleteTeamStatus410 = unknown;
 
+export type DeleteTeamStatus500 = unknown;
+
 export type DeleteTeamStatus503 = unknown;
 
 export type DeleteTeamBody = {
@@ -160706,6 +160889,7 @@ export type DeleteTeamResponses = {
 	"404": DeleteTeamStatus404;
 	"409": DeleteTeamStatus409;
 	"410": DeleteTeamStatus410;
+	"500": DeleteTeamStatus500;
 	"503": DeleteTeamStatus503;
 };
 
@@ -161257,9 +161441,13 @@ export type GetAuthUserStatus401 = unknown;
 
 export type GetAuthUserStatus403 = unknown;
 
+export type GetAuthUserStatus404 = unknown;
+
 export type GetAuthUserStatus409 = unknown;
 
 export type GetAuthUserStatus410 = unknown;
+
+export type GetAuthUserStatus500 = unknown;
 
 export type GetAuthUserOptions = {
 	body?: never | undefined;
@@ -161274,8 +161462,10 @@ export type GetAuthUserResponses = {
 	"400": GetAuthUserStatus400;
 	"401": GetAuthUserStatus401;
 	"403": GetAuthUserStatus403;
+	"404": GetAuthUserStatus404;
 	"409": GetAuthUserStatus409;
 	"410": GetAuthUserStatus410;
+	"500": GetAuthUserStatus500;
 };
 
 /**

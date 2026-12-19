@@ -1530,6 +1530,7 @@ import type {
 	DeleteTeamStatus404,
 	DeleteTeamStatus409,
 	DeleteTeamStatus410,
+	DeleteTeamStatus500,
 	DeleteTeamStatus503,
 	DeleteWebhookPath,
 	DeleteWebhookQuery,
@@ -1773,8 +1774,10 @@ import type {
 	GetAuthUserStatus400,
 	GetAuthUserStatus401,
 	GetAuthUserStatus403,
+	GetAuthUserStatus404,
 	GetAuthUserStatus409,
 	GetAuthUserStatus410,
+	GetAuthUserStatus500,
 	GetBillingPlansPath,
 	GetBillingPlansQuery,
 	GetBillingPlansResponse,
@@ -26115,6 +26118,7 @@ export async function deleteTeam(
 			| DeleteTeamStatus404
 			| DeleteTeamStatus409
 			| DeleteTeamStatus410
+			| DeleteTeamStatus500
 			| DeleteTeamStatus503
 		>,
 		DeleteTeamBody,
@@ -26518,8 +26522,10 @@ export async function getAuthUser(
 			| GetAuthUserStatus400
 			| GetAuthUserStatus401
 			| GetAuthUserStatus403
+			| GetAuthUserStatus404
 			| GetAuthUserStatus409
 			| GetAuthUserStatus410
+			| GetAuthUserStatus500
 		>,
 		null,
 		Record<string, string>,
