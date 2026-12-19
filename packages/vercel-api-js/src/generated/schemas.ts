@@ -9460,6 +9460,7 @@ export const userEventSchema = z.object({
 			z.strictObject({
 				enabled: z.union([z.literal(false), z.literal(true)]),
 				mode: z.enum(["enforce", "shadow"]),
+				via: z.enum(["mcp"]).optional(),
 			}),
 			z.strictObject({
 				kind: z.enum(["custom", "vercel"]),
@@ -9467,6 +9468,10 @@ export const userEventSchema = z.object({
 				 * `null` when there was no config before: a set-up, not a switch.
 				 */
 				previousKind: z.enum(["custom", "vercel"]).nullable(),
+				/**
+				 * Only a set-up with the Vercel credential scan can come this way.
+				 */
+				via: z.enum(["mcp"]).optional(),
 			}),
 			z.strictObject({
 				endpointOrigin: z.string(),
@@ -9480,6 +9485,7 @@ export const userEventSchema = z.object({
 				mode: z.enum(["enforce", "shadow"]).optional(),
 				rolloutPercent: z.number().optional(),
 				timeoutMs: z.number().optional(),
+				via: z.enum(["mcp"]).optional(),
 			}),
 			z.strictObject({
 				previousSecretGracePeriodHours: z.number().optional(),
@@ -9711,6 +9717,17 @@ export const userEventSchema = z.object({
 				projectId: z.string(),
 				projectName: z.string(),
 				region: z.string(),
+			}),
+			z.strictObject({
+				branch: z.string().optional(),
+				databaseId: z.string(),
+				environment: z.string(),
+				projectId: z.string(),
+				projectName: z.string(),
+				/**
+				 * When the token stops opening connections, in milliseconds.
+				 */
+				expiresAt: z.number(),
 			}),
 			z.strictObject({
 				branch: z.string().optional(),
@@ -10222,6 +10239,7 @@ export const userEventSchema = z.object({
 							"read-write:ai-gateway-budgets",
 							"read-write:ai-gateway-byok-credentials",
 							"read-write:ai-gateway-guardrails",
+							"read-write:ai-gateway-inference-hooks",
 							"read-write:ai-gateway-own-budget",
 							"read-write:ai-gateway-private-models",
 							"read-write:ai-gateway-rules",
@@ -10268,6 +10286,7 @@ export const userEventSchema = z.object({
 							"read:ai-gateway-budgets",
 							"read:ai-gateway-byok-credentials",
 							"read:ai-gateway-guardrails",
+							"read:ai-gateway-inference-hooks",
 							"read:ai-gateway-private-models",
 							"read:ai-gateway-rules",
 							"read:ai-gateway-virtual-model-configs",
@@ -10335,6 +10354,7 @@ export const userEventSchema = z.object({
 							"read-write:ai-gateway-budgets",
 							"read-write:ai-gateway-byok-credentials",
 							"read-write:ai-gateway-guardrails",
+							"read-write:ai-gateway-inference-hooks",
 							"read-write:ai-gateway-own-budget",
 							"read-write:ai-gateway-private-models",
 							"read-write:ai-gateway-rules",
@@ -10381,6 +10401,7 @@ export const userEventSchema = z.object({
 							"read:ai-gateway-budgets",
 							"read:ai-gateway-byok-credentials",
 							"read:ai-gateway-guardrails",
+							"read:ai-gateway-inference-hooks",
 							"read:ai-gateway-private-models",
 							"read:ai-gateway-rules",
 							"read:ai-gateway-virtual-model-configs",
@@ -10443,6 +10464,7 @@ export const userEventSchema = z.object({
 									"read-write:ai-gateway-budgets",
 									"read-write:ai-gateway-byok-credentials",
 									"read-write:ai-gateway-guardrails",
+									"read-write:ai-gateway-inference-hooks",
 									"read-write:ai-gateway-own-budget",
 									"read-write:ai-gateway-private-models",
 									"read-write:ai-gateway-rules",
@@ -10488,6 +10510,7 @@ export const userEventSchema = z.object({
 									"read:ai-gateway-budgets",
 									"read:ai-gateway-byok-credentials",
 									"read:ai-gateway-guardrails",
+									"read:ai-gateway-inference-hooks",
 									"read:ai-gateway-private-models",
 									"read:ai-gateway-rules",
 									"read:ai-gateway-virtual-model-configs",
@@ -10563,6 +10586,7 @@ export const userEventSchema = z.object({
 									"read-write:ai-gateway-budgets",
 									"read-write:ai-gateway-byok-credentials",
 									"read-write:ai-gateway-guardrails",
+									"read-write:ai-gateway-inference-hooks",
 									"read-write:ai-gateway-own-budget",
 									"read-write:ai-gateway-private-models",
 									"read-write:ai-gateway-rules",
@@ -10608,6 +10632,7 @@ export const userEventSchema = z.object({
 									"read:ai-gateway-budgets",
 									"read:ai-gateway-byok-credentials",
 									"read:ai-gateway-guardrails",
+									"read:ai-gateway-inference-hooks",
 									"read:ai-gateway-private-models",
 									"read:ai-gateway-rules",
 									"read:ai-gateway-virtual-model-configs",
@@ -10686,6 +10711,7 @@ export const userEventSchema = z.object({
 							"read-write:ai-gateway-budgets",
 							"read-write:ai-gateway-byok-credentials",
 							"read-write:ai-gateway-guardrails",
+							"read-write:ai-gateway-inference-hooks",
 							"read-write:ai-gateway-own-budget",
 							"read-write:ai-gateway-private-models",
 							"read-write:ai-gateway-rules",
@@ -10731,6 +10757,7 @@ export const userEventSchema = z.object({
 							"read:ai-gateway-budgets",
 							"read:ai-gateway-byok-credentials",
 							"read:ai-gateway-guardrails",
+							"read:ai-gateway-inference-hooks",
 							"read:ai-gateway-private-models",
 							"read:ai-gateway-rules",
 							"read:ai-gateway-virtual-model-configs",
@@ -14952,6 +14979,7 @@ export const userEventSchema = z.object({
 			"vercel-ci-task-analysis-created",
 			"vercel-postgres-database-created",
 			"vercel-postgres-database-deleted",
+			"vercel-postgres-database-token-created",
 			"vercel-postgres-pool-tier-changed",
 			"vercel-postgres-sql-query-executed",
 			"vercel-toolbar",
@@ -15980,6 +16008,7 @@ export const listEventTypeSchema = z.object({
 		"vercel-ci-task-analysis-created",
 		"vercel-postgres-database-created",
 		"vercel-postgres-database-deleted",
+		"vercel-postgres-database-token-created",
 		"vercel-postgres-pool-tier-changed",
 		"vercel-postgres-sql-query-executed",
 		"vercel-toolbar",
@@ -16894,6 +16923,7 @@ export const listEventTypeSchema = z.object({
 				"vercel-ci-task-analysis-created",
 				"vercel-postgres-database-created",
 				"vercel-postgres-database-deleted",
+				"vercel-postgres-database-token-created",
 				"vercel-postgres-pool-tier-changed",
 				"vercel-postgres-sql-query-executed",
 				"vercel-toolbar",
@@ -67341,6 +67371,10 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
+					aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
 					aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -68070,6 +68104,14 @@ export const getMicrofrontendsInGroupStatus200Schema = z.object({
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
 					postgres: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					postgresDatabase: z.array(ACLActionSchema).optional(),
+					/**
+					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					 */
+					postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 					/**
 					 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					 */
@@ -78372,6 +78414,10 @@ export const getProjectsStatus200Schema = z.union([
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 							 */
+							aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
 							aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -79101,6 +79147,14 @@ export const getProjectsStatus200Schema = z.union([
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 							 */
 							postgres: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
+							postgresDatabase: z.array(ACLActionSchema).optional(),
+							/**
+							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+							 */
+							postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 							/**
 							 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 							 */
@@ -82067,6 +82121,10 @@ export const createProjectStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -82796,6 +82854,14 @@ export const createProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -86173,6 +86239,10 @@ export const getProjectStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -86902,6 +86972,14 @@ export const getProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -89751,6 +89829,10 @@ export const updateProjectStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -90480,6 +90562,14 @@ export const updateProjectStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -94241,6 +94331,10 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -94970,6 +95064,14 @@ export const uploadProjectAvatarStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -97825,6 +97927,10 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -98554,6 +98660,14 @@ export const deleteProjectAvatarStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -107991,6 +108105,10 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
+			aiGatewayInferenceHooks: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
 			aiGatewayPrivateModels: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
@@ -108720,6 +108838,14 @@ export const updateMicrofrontendsStatus200Schema = z.object({
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
 			postgres: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabase: z.array(ACLActionSchema).optional(),
+			/**
+			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			 */
+			postgresDatabasePreview: z.array(ACLActionSchema).optional(),
 			/**
 			 * Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			 */
@@ -131958,6 +132084,9 @@ export const getStorageStoresByIdQueryTeamIdSchema = z.string().optional();
 export const getStorageStoresByIdQuerySlugSchema = z.string().optional();
 
 export const getStorageStoresByIdStatus200Schema = z.object({
+	/**
+	 * The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+	 */
 	store: z.object({
 		projectFilter: z
 			.object({
@@ -132086,6 +132215,17 @@ export const getStorageStoresByIdStatus200Schema = z.object({
 			.nullable(),
 		totalConnectedProjects: z.number().optional(),
 		usageQuotaExceeded: z.union([z.literal(false), z.literal(true)]),
+		billingState: z.enum(["active", "suspended"]),
+		createdAt: z.number(),
+		id: z.string(),
+		inactiveDeletesAt: z.number().nullish(),
+		locked: z.union([z.literal(false), z.literal(true)]).optional(),
+		lockedUpdatedAt: z.number().optional(),
+		lockedUpdatedBy: z.string().optional(),
+		name: z.string(),
+		ownerId: z.string(),
+		type: z.enum(["blob", "edge-config", "integration", "postgres", "redis"]),
+		updatedAt: z.number().nullable(),
 	}),
 });
 
@@ -132133,6 +132273,9 @@ export const createStorageStoresBlobQueryTeamIdSchema = z.string().optional();
 export const createStorageStoresBlobQuerySlugSchema = z.string().optional();
 
 export const createStorageStoresBlobStatus200Schema = z.object({
+	/**
+	 * OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+	 */
 	store: z
 		.object({
 			projectFilter: z
@@ -132299,6 +132442,17 @@ export const createStorageStoresBlobStatus200Schema = z.object({
 				"yul1",
 			]),
 			size: z.number(),
+			billingState: z.enum(["active", "suspended"]),
+			createdAt: z.number(),
+			id: z.string(),
+			inactiveDeletesAt: z.number().nullish(),
+			locked: z.union([z.literal(false), z.literal(true)]).optional(),
+			lockedUpdatedAt: z.number().optional(),
+			lockedUpdatedBy: z.string().optional(),
+			name: z.string(),
+			ownerId: z.string(),
+			type: z.enum(["blob"]),
+			updatedAt: z.number().nullable(),
 		})
 		.nullable(),
 });
@@ -135718,6 +135872,8 @@ export const deleteTeamStatus409Schema = z.unknown();
 
 export const deleteTeamStatus410Schema = z.unknown();
 
+export const deleteTeamStatus500Schema = z.unknown();
+
 export const deleteTeamStatus503Schema = z.unknown();
 
 export const deleteTeamResponseSchema = deleteTeamStatus200Schema;
@@ -135730,6 +135886,7 @@ export const deleteTeamErrorSchema = z.union([
 	deleteTeamStatus404Schema,
 	deleteTeamStatus409Schema,
 	deleteTeamStatus410Schema,
+	deleteTeamStatus500Schema,
 	deleteTeamStatus503Schema,
 ]);
 
@@ -136237,9 +136394,13 @@ export const getAuthUserStatus401Schema = z.unknown();
 
 export const getAuthUserStatus403Schema = z.unknown();
 
+export const getAuthUserStatus404Schema = z.unknown();
+
 export const getAuthUserStatus409Schema = z.unknown();
 
 export const getAuthUserStatus410Schema = z.unknown();
+
+export const getAuthUserStatus500Schema = z.unknown();
 
 export const getAuthUserResponseSchema = getAuthUserStatus200Schema;
 
@@ -136248,8 +136409,10 @@ export const getAuthUserErrorSchema = z.union([
 	getAuthUserStatus400Schema,
 	getAuthUserStatus401Schema,
 	getAuthUserStatus403Schema,
+	getAuthUserStatus404Schema,
 	getAuthUserStatus409Schema,
 	getAuthUserStatus410Schema,
+	getAuthUserStatus500Schema,
 ]);
 
 export const requestDeleteStatus202Schema = z.object({
