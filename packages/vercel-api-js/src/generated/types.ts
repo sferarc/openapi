@@ -4675,6 +4675,61 @@ export type DriveSnapshot = {
 	sizeBytes: number;
 };
 
+/**
+ * @description What the filesystem API supports for a drive at a ref.
+ */
+export type DriveFsCapabilities = {
+	/**
+	 * @description Largest file size, in bytes.
+	 */
+	maxFileSize: number;
+	/**
+	 * @description Whether writes are allowed. Only `head` is writable.
+	 */
+	writable: false | true;
+};
+
+export const driveFsStatTypeEnum = {
+	dir: "dir",
+	file: "file",
+	other: "other",
+	symlink: "symlink",
+} as const;
+
+export type DriveFsStatTypeEnumKey = (typeof driveFsStatTypeEnum)[keyof typeof driveFsStatTypeEnum];
+
+/**
+ * @description Metadata for one entry on a drive. A symlink is described itself, not its target.
+ */
+export type DriveFsStat = {
+	/**
+	 * @description Target of a symlink, as stored.
+	 */
+	linkTarget?: string | undefined;
+	/**
+	 * @description Permission bits. 420 is octal 644.
+	 * @example 420
+	 */
+	mode: number;
+	/**
+	 * @description Last modification, in milliseconds since the epoch.
+	 */
+	mtime: number;
+	/**
+	 * @description Absolute from the root of the drive.
+	 * @example /data/report.csv
+	 */
+	path: string;
+	/**
+	 * @description Size in bytes.
+	 */
+	size: number;
+	/**
+	 * @description `other` is a device, socket or pipe.
+	 */
+	type: DriveFsStatTypeEnumKey;
+};
+
 export const globalConfigItemValue = {
 	false: false,
 	true: true,
@@ -60198,6 +60253,1044 @@ export type DeleteDriveSnapshotResponses = {
  * @description Union of all possible responses
  */
 export type DeleteDriveSnapshotResponse = DeleteDriveSnapshotStatus200;
+
+export type GetDriveFsCapabilitiesPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type GetDriveFsCapabilitiesQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description `head`, the default, or a drive snapshot ID.
+	 * @example head
+	 */
+	ref?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetDriveFsCapabilitiesStatus200 = {
+	/**
+	 * @description What the filesystem API supports for a drive at a ref.
+	 */
+	capabilities: DriveFsCapabilities;
+};
+
+export type GetDriveFsCapabilitiesStatus400 = unknown;
+
+export type GetDriveFsCapabilitiesStatus401 = unknown;
+
+export type GetDriveFsCapabilitiesStatus403 = unknown;
+
+export type GetDriveFsCapabilitiesStatus404 = unknown;
+
+export type GetDriveFsCapabilitiesStatus410 = unknown;
+
+export type GetDriveFsCapabilitiesStatus429 = unknown;
+
+export type GetDriveFsCapabilitiesOptions = {
+	body?: never | undefined;
+	path: GetDriveFsCapabilitiesPath;
+	query?: GetDriveFsCapabilitiesQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type GetDriveFsCapabilitiesResponses = {
+	"200": GetDriveFsCapabilitiesStatus200;
+	"400": GetDriveFsCapabilitiesStatus400;
+	"401": GetDriveFsCapabilitiesStatus401;
+	"403": GetDriveFsCapabilitiesStatus403;
+	"404": GetDriveFsCapabilitiesStatus404;
+	"410": GetDriveFsCapabilitiesStatus410;
+	"429": GetDriveFsCapabilitiesStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetDriveFsCapabilitiesResponse = GetDriveFsCapabilitiesStatus200;
+
+export type GetDriveFsStatPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type GetDriveFsStatQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description `head`, the default, or a drive snapshot ID.
+	 * @example drive_snap_abc123
+	 */
+	ref?: string | undefined;
+	/**
+	 * @description Absolute path from the root of the drive.
+	 * @maxLength 4096
+	 * @example /data/report.csv
+	 */
+	path: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type GetDriveFsStatStatus200 = {
+	/**
+	 * @description Metadata for one entry on a drive. A symlink is described itself, not its target.
+	 */
+	stat: DriveFsStat;
+};
+
+export type GetDriveFsStatStatus400 = unknown;
+
+export type GetDriveFsStatStatus401 = unknown;
+
+export type GetDriveFsStatStatus403 = unknown;
+
+export type GetDriveFsStatStatus404 = unknown;
+
+export type GetDriveFsStatStatus410 = unknown;
+
+export type GetDriveFsStatStatus429 = unknown;
+
+export type GetDriveFsStatOptions = {
+	body?: never | undefined;
+	path: GetDriveFsStatPath;
+	query: GetDriveFsStatQuery;
+	headers?: never | undefined;
+};
+
+export type GetDriveFsStatResponses = {
+	"200": GetDriveFsStatStatus200;
+	"400": GetDriveFsStatStatus400;
+	"401": GetDriveFsStatStatus401;
+	"403": GetDriveFsStatStatus403;
+	"404": GetDriveFsStatStatus404;
+	"410": GetDriveFsStatStatus410;
+	"429": GetDriveFsStatStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetDriveFsStatResponse = GetDriveFsStatStatus200;
+
+export type ListDriveFsFilesPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type ListDriveFsFilesQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description `head`, the default, or a drive snapshot ID.
+	 * @example drive_snap_abc123
+	 */
+	ref?: string | undefined;
+	/**
+	 * @description Absolute path of the directory. Defaults to the root.
+	 * @maxLength 4096
+	 * @default '/'
+	 * @example /data
+	 */
+	path?: string | undefined;
+	/**
+	 * @description Whether to list the contents of subdirectories too.
+	 * @default false
+	 */
+	recursive?: boolean | undefined;
+	/**
+	 * @description Maximum number of entries to return.
+	 * @minimum 1
+	 * @maximum 1000
+	 * @default 1000
+	 */
+	limit?: number | undefined;
+	/**
+	 * @description Opaque pagination cursor from a previous response.
+	 */
+	cursor?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ListDriveFsFilesStatus200 = {
+	/**
+	 * @description The entries of the page, in listing order.
+	 */
+	entries: DriveFsStat[];
+	pagination: {
+		/**
+		 * @description Number of entries in the page.
+		 */
+		count: number;
+		/**
+		 * @description Cursor of the next page, or `null` on the last page.
+		 */
+		next: string | null;
+	};
+};
+
+export type ListDriveFsFilesStatus400 = unknown;
+
+export type ListDriveFsFilesStatus401 = unknown;
+
+export type ListDriveFsFilesStatus403 = unknown;
+
+export type ListDriveFsFilesStatus404 = unknown;
+
+export type ListDriveFsFilesStatus410 = unknown;
+
+export type ListDriveFsFilesStatus429 = unknown;
+
+export type ListDriveFsFilesOptions = {
+	body?: never | undefined;
+	path: ListDriveFsFilesPath;
+	query?: ListDriveFsFilesQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ListDriveFsFilesResponses = {
+	"200": ListDriveFsFilesStatus200;
+	"400": ListDriveFsFilesStatus400;
+	"401": ListDriveFsFilesStatus401;
+	"403": ListDriveFsFilesStatus403;
+	"404": ListDriveFsFilesStatus404;
+	"410": ListDriveFsFilesStatus410;
+	"429": ListDriveFsFilesStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ListDriveFsFilesResponse = ListDriveFsFilesStatus200;
+
+export type ReadDriveFsFilePath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type ReadDriveFsFileQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description `head`, the default, or a drive snapshot ID.
+	 * @example drive_snap_abc123
+	 */
+	ref?: string | undefined;
+	/**
+	 * @description Absolute path of the file from the root of the drive.
+	 * @maxLength 4096
+	 * @example /data/report.csv
+	 */
+	path: string;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ReadDriveFsFileStatus200 = Blob;
+
+export type ReadDriveFsFileStatus206 = Blob;
+
+export type ReadDriveFsFileStatus304 = unknown;
+
+export type ReadDriveFsFileStatus400 = unknown;
+
+export type ReadDriveFsFileStatus401 = unknown;
+
+export type ReadDriveFsFileStatus403 = unknown;
+
+export type ReadDriveFsFileStatus404 = unknown;
+
+export type ReadDriveFsFileStatus410 = unknown;
+
+export type ReadDriveFsFileStatus416 = unknown;
+
+export type ReadDriveFsFileStatus429 = unknown;
+
+export type ReadDriveFsFileOptions = {
+	body?: never | undefined;
+	path: ReadDriveFsFilePath;
+	query: ReadDriveFsFileQuery;
+	headers?: never | undefined;
+};
+
+export type ReadDriveFsFileResponses = {
+	"200": ReadDriveFsFileStatus200;
+	"206": ReadDriveFsFileStatus206;
+	"304": ReadDriveFsFileStatus304;
+	"400": ReadDriveFsFileStatus400;
+	"401": ReadDriveFsFileStatus401;
+	"403": ReadDriveFsFileStatus403;
+	"404": ReadDriveFsFileStatus404;
+	"410": ReadDriveFsFileStatus410;
+	"416": ReadDriveFsFileStatus416;
+	"429": ReadDriveFsFileStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ReadDriveFsFileResponse = ReadDriveFsFileStatus200 | ReadDriveFsFileStatus206;
+
+export type FlushDriveFsPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type FlushDriveFsQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type FlushDriveFsStatus200 = {
+	/**
+	 * @description The revision of the drive after the flush, or `null` when it has none.
+	 */
+	revision: string | null;
+};
+
+export type FlushDriveFsStatus400 = unknown;
+
+export type FlushDriveFsStatus401 = unknown;
+
+export type FlushDriveFsStatus403 = unknown;
+
+export type FlushDriveFsStatus404 = unknown;
+
+export type FlushDriveFsStatus409 = unknown;
+
+export type FlushDriveFsStatus410 = unknown;
+
+export type FlushDriveFsStatus429 = unknown;
+
+export type FlushDriveFsOptions = {
+	body?: never | undefined;
+	path: FlushDriveFsPath;
+	query?: FlushDriveFsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type FlushDriveFsResponses = {
+	"200": FlushDriveFsStatus200;
+	"400": FlushDriveFsStatus400;
+	"401": FlushDriveFsStatus401;
+	"403": FlushDriveFsStatus403;
+	"404": FlushDriveFsStatus404;
+	"409": FlushDriveFsStatus409;
+	"410": FlushDriveFsStatus410;
+	"429": FlushDriveFsStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type FlushDriveFsResponse = FlushDriveFsStatus200;
+
+export type WriteDriveFsFilePath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type WriteDriveFsFileQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description Absolute path of the file from the root of the drive.
+	 * @maxLength 4096
+	 * @example /data/report.csv
+	 */
+	path: string;
+	/**
+	 * @description Permission bits in octal, such as `644` or `0755`. A new file gets `644` without it, and a replaced file keeps its own.
+	 * @pattern ^0?[0-7]{1,3}$
+	 * @example 644
+	 */
+	mode?: string | undefined;
+	/**
+	 * @description Writes only if the drive is at this revision and has no writes that are not flushed.
+	 * @maxLength 256
+	 * @example flush_abc123
+	 */
+	ifRevision?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type WriteDriveFsFileStatus200 = object;
+
+export type WriteDriveFsFileStatus400 = unknown;
+
+export type WriteDriveFsFileStatus401 = unknown;
+
+export type WriteDriveFsFileStatus403 = unknown;
+
+export type WriteDriveFsFileStatus404 = unknown;
+
+export type WriteDriveFsFileStatus409 = unknown;
+
+export type WriteDriveFsFileStatus410 = unknown;
+
+export type WriteDriveFsFileStatus429 = unknown;
+
+/**
+ * @description The file content, up to 3.5 MiB.
+ */
+export type WriteDriveFsFileBody = Blob | undefined;
+
+export type WriteDriveFsFileOptions = {
+	body?: WriteDriveFsFileBody | undefined;
+	path: WriteDriveFsFilePath;
+	query: WriteDriveFsFileQuery;
+	headers?: never | undefined;
+};
+
+export type WriteDriveFsFileResponses = {
+	"200": WriteDriveFsFileStatus200;
+	"400": WriteDriveFsFileStatus400;
+	"401": WriteDriveFsFileStatus401;
+	"403": WriteDriveFsFileStatus403;
+	"404": WriteDriveFsFileStatus404;
+	"409": WriteDriveFsFileStatus409;
+	"410": WriteDriveFsFileStatus410;
+	"429": WriteDriveFsFileStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type WriteDriveFsFileResponse = WriteDriveFsFileStatus200;
+
+export type ImportDriveFsPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type ImportDriveFsQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description Absolute path of the directory to unpack into. Defaults to the root of the drive.
+	 * @maxLength 4096
+	 * @example /workspace
+	 */
+	path?: string | undefined;
+	/**
+	 * @description Imports only if the drive is at this revision and has no writes that are not flushed.
+	 * @maxLength 256
+	 * @example flush_abc123
+	 */
+	ifRevision?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ImportDriveFsStatus200 = {
+	/**
+	 * @description The revision of the drive after the import, or `null` when it has none.
+	 */
+	revision: string | null;
+};
+
+export type ImportDriveFsStatus400 = unknown;
+
+export type ImportDriveFsStatus401 = unknown;
+
+export type ImportDriveFsStatus403 = unknown;
+
+export type ImportDriveFsStatus404 = unknown;
+
+export type ImportDriveFsStatus408 = unknown;
+
+export type ImportDriveFsStatus409 = unknown;
+
+export type ImportDriveFsStatus410 = unknown;
+
+export type ImportDriveFsStatus429 = unknown;
+
+/**
+ * @description The tar archive to unpack into `path`.
+ */
+export type ImportDriveFsBody = Blob | undefined;
+
+export type ImportDriveFsOptions = {
+	body?: ImportDriveFsBody | undefined;
+	path: ImportDriveFsPath;
+	query?: ImportDriveFsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ImportDriveFsResponses = {
+	"200": ImportDriveFsStatus200;
+	"400": ImportDriveFsStatus400;
+	"401": ImportDriveFsStatus401;
+	"403": ImportDriveFsStatus403;
+	"404": ImportDriveFsStatus404;
+	"408": ImportDriveFsStatus408;
+	"409": ImportDriveFsStatus409;
+	"410": ImportDriveFsStatus410;
+	"429": ImportDriveFsStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ImportDriveFsResponse = ImportDriveFsStatus200;
+
+export type RemoveDriveFsFilePath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type RemoveDriveFsFileQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type RemoveDriveFsFileStatus200 = object;
+
+export type RemoveDriveFsFileStatus400 = unknown;
+
+export type RemoveDriveFsFileStatus401 = unknown;
+
+export type RemoveDriveFsFileStatus403 = unknown;
+
+export type RemoveDriveFsFileStatus404 = unknown;
+
+export type RemoveDriveFsFileStatus409 = unknown;
+
+export type RemoveDriveFsFileStatus410 = unknown;
+
+export type RemoveDriveFsFileStatus429 = unknown;
+
+export type RemoveDriveFsFileBody =
+	| {
+			/**
+			 * @description Absolute path to remove from the root of the drive.
+			 * @maxLength 4096
+			 * @example /data/report.csv
+			 */
+			path: string;
+			/**
+			 * @description Whether to remove a directory with its contents.
+			 * @default false
+			 */
+			recursive?: boolean | undefined;
+			/**
+			 * @description Removes the path only if the drive is at this revision and has no writes that are not flushed.
+			 * @maxLength 256
+			 * @example flush_abc123
+			 */
+			ifRevision?: string | undefined;
+	  }
+	| undefined;
+
+export type RemoveDriveFsFileOptions = {
+	body?: RemoveDriveFsFileBody | undefined;
+	path: RemoveDriveFsFilePath;
+	query?: RemoveDriveFsFileQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type RemoveDriveFsFileResponses = {
+	"200": RemoveDriveFsFileStatus200;
+	"400": RemoveDriveFsFileStatus400;
+	"401": RemoveDriveFsFileStatus401;
+	"403": RemoveDriveFsFileStatus403;
+	"404": RemoveDriveFsFileStatus404;
+	"409": RemoveDriveFsFileStatus409;
+	"410": RemoveDriveFsFileStatus410;
+	"429": RemoveDriveFsFileStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type RemoveDriveFsFileResponse = RemoveDriveFsFileStatus200;
+
+export type RenameDriveFsFilePath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type RenameDriveFsFileQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type RenameDriveFsFileStatus200 = object;
+
+export type RenameDriveFsFileStatus400 = unknown;
+
+export type RenameDriveFsFileStatus401 = unknown;
+
+export type RenameDriveFsFileStatus403 = unknown;
+
+export type RenameDriveFsFileStatus404 = unknown;
+
+export type RenameDriveFsFileStatus409 = unknown;
+
+export type RenameDriveFsFileStatus410 = unknown;
+
+export type RenameDriveFsFileStatus429 = unknown;
+
+export type RenameDriveFsFileBody =
+	| {
+			/**
+			 * @description Absolute path to rename, from the root of the drive.
+			 * @maxLength 4096
+			 * @example /data/draft.csv
+			 */
+			from: string;
+			/**
+			 * @description New absolute path, from the root of the drive.
+			 * @maxLength 4096
+			 * @example /data/report.csv
+			 */
+			to: string;
+			/**
+			 * @description Renames only if the drive is at this revision and has no writes that are not flushed.
+			 * @maxLength 256
+			 * @example flush_abc123
+			 */
+			ifRevision?: string | undefined;
+	  }
+	| undefined;
+
+export type RenameDriveFsFileOptions = {
+	body?: RenameDriveFsFileBody | undefined;
+	path: RenameDriveFsFilePath;
+	query?: RenameDriveFsFileQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type RenameDriveFsFileResponses = {
+	"200": RenameDriveFsFileStatus200;
+	"400": RenameDriveFsFileStatus400;
+	"401": RenameDriveFsFileStatus401;
+	"403": RenameDriveFsFileStatus403;
+	"404": RenameDriveFsFileStatus404;
+	"409": RenameDriveFsFileStatus409;
+	"410": RenameDriveFsFileStatus410;
+	"429": RenameDriveFsFileStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type RenameDriveFsFileResponse = RenameDriveFsFileStatus200;
+
+export type BatchDriveFsPath = {
+	/**
+	 * @description The drive name.
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type BatchDriveFsQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type BatchDriveFsStatus200 = {
+	/**
+	 * @description The revision of the drive after the flush, or `null` when it has none. Only set with `flush`.
+	 */
+	revision?: (string | null) | undefined;
+};
+
+export type BatchDriveFsStatus400 = unknown;
+
+export type BatchDriveFsStatus401 = unknown;
+
+export type BatchDriveFsStatus403 = unknown;
+
+export type BatchDriveFsStatus404 = unknown;
+
+export type BatchDriveFsStatus409 = unknown;
+
+export type BatchDriveFsStatus410 = unknown;
+
+export type BatchDriveFsStatus429 = unknown;
+
+export type BatchDriveFsBody =
+	| {
+			/**
+			 * @description The changes to run in order, up to 50.
+			 */
+			ops: (
+				| {
+						/**
+						 * @description Writes a file.
+						 */
+						op: "write";
+						/**
+						 * @description Absolute path from the root of the drive.
+						 * @maxLength 4096
+						 * @example /data/report.csv
+						 */
+						path: string;
+						/**
+						 * @description The file content as base64, up to 3670016 bytes once decoded.
+						 * @example aGVsbG8=
+						 */
+						content: string;
+						/**
+						 * @description Permission bits in octal, such as `644` or `0755`.
+						 * @pattern ^0?[0-7]{1,3}$
+						 * @example 644
+						 */
+						mode?: string | undefined;
+				  }
+				| {
+						/**
+						 * @description Removes a path.
+						 */
+						op: "rm";
+						/**
+						 * @description Absolute path from the root of the drive.
+						 * @maxLength 4096
+						 * @example /data/report.csv
+						 */
+						path: string;
+						/**
+						 * @description Whether to remove a directory with its contents.
+						 * @default false
+						 */
+						recursive?: boolean | undefined;
+				  }
+				| {
+						/**
+						 * @description Renames a path.
+						 */
+						op: "rename";
+						/**
+						 * @description Absolute path from the root of the drive.
+						 * @maxLength 4096
+						 * @example /data/report.csv
+						 */
+						from: string;
+						/**
+						 * @description Absolute path from the root of the drive.
+						 * @maxLength 4096
+						 * @example /data/report.csv
+						 */
+						to: string;
+				  }
+				| {
+						/**
+						 * @description Creates a directory.
+						 */
+						op: "mkdir";
+						/**
+						 * @description Absolute path from the root of the drive.
+						 * @maxLength 4096
+						 * @example /data/report.csv
+						 */
+						path: string;
+						/**
+						 * @description Whether to create missing parents.
+						 * @default false
+						 */
+						parents?: boolean | undefined;
+						/**
+						 * @description Permission bits in octal, such as `644` or `0755`.
+						 * @pattern ^0?[0-7]{1,3}$
+						 * @example 644
+						 */
+						mode?: string | undefined;
+				  }
+			)[];
+			/**
+			 * @description Runs the batch only if the drive is at this revision and has no writes that are not flushed when the batch starts.
+			 * @maxLength 256
+			 * @example flush_abc123
+			 */
+			ifRevision?: string | undefined;
+			/**
+			 * @description Whether to flush the drive after the last op and return its revision.
+			 * @default false
+			 */
+			flush?: boolean | undefined;
+	  }
+	| undefined;
+
+export type BatchDriveFsOptions = {
+	body?: BatchDriveFsBody | undefined;
+	path: BatchDriveFsPath;
+	query?: BatchDriveFsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type BatchDriveFsResponses = {
+	"200": BatchDriveFsStatus200;
+	"400": BatchDriveFsStatus400;
+	"401": BatchDriveFsStatus401;
+	"403": BatchDriveFsStatus403;
+	"404": BatchDriveFsStatus404;
+	"409": BatchDriveFsStatus409;
+	"410": BatchDriveFsStatus410;
+	"429": BatchDriveFsStatus429;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type BatchDriveFsResponse = BatchDriveFsStatus200;
+
+export type ExportDriveFsPath = {
+	/**
+	 * @description The drive name.
+	 * @maxLength 64
+	 * @pattern ^[a-zA-Z0-9_-]+$
+	 * @example workspace
+	 */
+	name: string;
+};
+
+export type ExportDriveFsQuery = {
+	/**
+	 * @description The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	 * @example prj_abc123
+	 */
+	projectId?: string | undefined;
+	/**
+	 * @description Absolute path of the file or directory to export. Names in the archive are relative to it. Defaults to the root of the drive.
+	 * @maxLength 4096
+	 * @example /workspace
+	 */
+	path?: string | undefined;
+	/**
+	 * @description The `Drive-Snapshot` of an earlier export of the drive. The archive then has only the changes since that export, and an empty `.wh.<name>` entry for each removed entry.
+	 * @maxLength 39
+	 * @pattern ^drive_snap_[A-Za-z0-9]+$
+	 * @example drive_snap_abc123
+	 */
+	since?: string | undefined;
+	/**
+	 * @description The number of milliseconds after which the export snapshot will expire and be deleted. Use 0 for no expiration. Defaults to 30 days. A later export that uses the snapshot as `since` restarts its expiration. The newest export snapshot of a drive is never deleted for expiring, and only the 10 newest are kept either way.
+	 * @example 604800000
+	 */
+	expiration?: (0 | number) | undefined;
+	/**
+	 * @description The archive format. Only `tar`, the default, is supported.
+	 * @example tar
+	 */
+	format?: string | undefined;
+	/**
+	 * @description The Team identifier to perform the request on behalf of.
+	 * @example team_1a2b3c4d5e6f7g8h9i0j1k2l
+	 */
+	teamId?: string | undefined;
+	/**
+	 * @description The Team slug to perform the request on behalf of.
+	 * @example my-team-url-slug
+	 */
+	slug?: string | undefined;
+};
+
+export type ExportDriveFsStatus200 = Blob;
+
+export type ExportDriveFsStatus400 = unknown;
+
+export type ExportDriveFsStatus401 = unknown;
+
+export type ExportDriveFsStatus402 = unknown;
+
+export type ExportDriveFsStatus403 = unknown;
+
+export type ExportDriveFsStatus404 = unknown;
+
+export type ExportDriveFsStatus409 = unknown;
+
+export type ExportDriveFsStatus410 = unknown;
+
+export type ExportDriveFsStatus429 = unknown;
+
+export type ExportDriveFsStatus500 = unknown;
+
+export type ExportDriveFsOptions = {
+	body?: never | undefined;
+	path: ExportDriveFsPath;
+	query?: ExportDriveFsQuery | undefined;
+	headers?: never | undefined;
+};
+
+export type ExportDriveFsResponses = {
+	"200": ExportDriveFsStatus200;
+	"400": ExportDriveFsStatus400;
+	"401": ExportDriveFsStatus401;
+	"402": ExportDriveFsStatus402;
+	"403": ExportDriveFsStatus403;
+	"404": ExportDriveFsStatus404;
+	"409": ExportDriveFsStatus409;
+	"410": ExportDriveFsStatus410;
+	"429": ExportDriveFsStatus429;
+	"500": ExportDriveFsStatus500;
+};
+
+/**
+ * @description Union of all possible responses
+ */
+export type ExportDriveFsResponse = ExportDriveFsStatus200;
 
 export type InvalidateByTagsQuery = {
 	projectIdOrName: string;
@@ -162218,6 +163311,10 @@ export type ListRepositoryTagsQuery = {
 	 * @maximum 100
 	 */
 	limit?: number | undefined;
+	/**
+	 * @description Opaque pagination cursor returned by a previous list response.
+	 * @maxLength 1024
+	 */
 	cursor?: string | undefined;
 	/**
 	 * @description Field to sort the non-pinned tags by.
