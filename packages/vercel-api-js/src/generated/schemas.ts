@@ -4253,6 +4253,52 @@ export const driveSnapshotSchema = z.object({
 	sizeBytes: z.number(),
 });
 
+/**
+ * What the filesystem API supports for a drive at a ref.
+ */
+export const driveFsCapabilitiesSchema = z.object({
+	/**
+	 * Largest file size, in bytes.
+	 */
+	maxFileSize: z.number(),
+	/**
+	 * Whether writes are allowed. Only `head` is writable.
+	 */
+	writable: z.union([z.literal(false), z.literal(true)]),
+});
+
+/**
+ * Metadata for one entry on a drive. A symlink is described itself, not its target.
+ */
+export const driveFsStatSchema = z.object({
+	/**
+	 * Target of a symlink, as stored.
+	 */
+	linkTarget: z.string().optional(),
+	/**
+	 * Permission bits. 420 is octal 644.
+	 * @example 420
+	 */
+	mode: z.number(),
+	/**
+	 * Last modification, in milliseconds since the epoch.
+	 */
+	mtime: z.number(),
+	/**
+	 * Absolute from the root of the drive.
+	 * @example '/data/report.csv'
+	 */
+	path: z.string(),
+	/**
+	 * Size in bytes.
+	 */
+	size: z.number(),
+	/**
+	 * `other` is a device, socket or pipe.
+	 */
+	type: z.enum(["dir", "file", "other", "symlink"]),
+});
+
 export const globalConfigItemValueSchema: z.ZodType = z.union([
 	z.union([
 		z.string(),
@@ -51395,6 +51441,1027 @@ export const deleteDriveSnapshotQuerySchema = z.object({
 	projectId: deleteDriveSnapshotQueryProjectIdSchema,
 	teamId: deleteDriveSnapshotQueryTeamIdSchema,
 	slug: deleteDriveSnapshotQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const getDriveFsCapabilitiesPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const getDriveFsCapabilitiesQueryProjectIdSchema = z.string().optional();
+
+/**
+ * `head`, the default, or a drive snapshot ID.
+ * @example 'head'
+ */
+export const getDriveFsCapabilitiesQueryRefSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getDriveFsCapabilitiesQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getDriveFsCapabilitiesQuerySlugSchema = z.string().optional();
+
+export const getDriveFsCapabilitiesStatus200Schema = z.object({
+	/**
+	 * What the filesystem API supports for a drive at a ref.
+	 */
+	capabilities: driveFsCapabilitiesSchema,
+});
+
+export const getDriveFsCapabilitiesStatus400Schema = z.unknown();
+
+export const getDriveFsCapabilitiesStatus401Schema = z.unknown();
+
+export const getDriveFsCapabilitiesStatus403Schema = z.unknown();
+
+export const getDriveFsCapabilitiesStatus404Schema = z.unknown();
+
+export const getDriveFsCapabilitiesStatus410Schema = z.unknown();
+
+export const getDriveFsCapabilitiesStatus429Schema = z.unknown();
+
+export const getDriveFsCapabilitiesResponseSchema = getDriveFsCapabilitiesStatus200Schema;
+
+export const getDriveFsCapabilitiesErrorSchema = z.union([
+	getDriveFsCapabilitiesStatus400Schema,
+	getDriveFsCapabilitiesStatus401Schema,
+	getDriveFsCapabilitiesStatus403Schema,
+	getDriveFsCapabilitiesStatus404Schema,
+	getDriveFsCapabilitiesStatus410Schema,
+	getDriveFsCapabilitiesStatus429Schema,
+]);
+
+export const getDriveFsCapabilitiesPathSchema = z.object({
+	name: getDriveFsCapabilitiesPathNameSchema,
+});
+
+export const getDriveFsCapabilitiesQuerySchema = z.object({
+	projectId: getDriveFsCapabilitiesQueryProjectIdSchema,
+	ref: getDriveFsCapabilitiesQueryRefSchema,
+	teamId: getDriveFsCapabilitiesQueryTeamIdSchema,
+	slug: getDriveFsCapabilitiesQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const getDriveFsStatPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const getDriveFsStatQueryProjectIdSchema = z.string().optional();
+
+/**
+ * `head`, the default, or a drive snapshot ID.
+ * @example 'drive_snap_abc123'
+ */
+export const getDriveFsStatQueryRefSchema = z.string().optional();
+
+/**
+ * Absolute path from the root of the drive.
+ * @example '/data/report.csv'
+ */
+export const getDriveFsStatQueryPathSchema = z.string().max(4096);
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const getDriveFsStatQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const getDriveFsStatQuerySlugSchema = z.string().optional();
+
+export const getDriveFsStatStatus200Schema = z.object({
+	/**
+	 * Metadata for one entry on a drive. A symlink is described itself, not its target.
+	 */
+	stat: driveFsStatSchema,
+});
+
+export const getDriveFsStatStatus400Schema = z.unknown();
+
+export const getDriveFsStatStatus401Schema = z.unknown();
+
+export const getDriveFsStatStatus403Schema = z.unknown();
+
+export const getDriveFsStatStatus404Schema = z.unknown();
+
+export const getDriveFsStatStatus410Schema = z.unknown();
+
+export const getDriveFsStatStatus429Schema = z.unknown();
+
+export const getDriveFsStatResponseSchema = getDriveFsStatStatus200Schema;
+
+export const getDriveFsStatErrorSchema = z.union([
+	getDriveFsStatStatus400Schema,
+	getDriveFsStatStatus401Schema,
+	getDriveFsStatStatus403Schema,
+	getDriveFsStatStatus404Schema,
+	getDriveFsStatStatus410Schema,
+	getDriveFsStatStatus429Schema,
+]);
+
+export const getDriveFsStatPathSchema = z.object({
+	name: getDriveFsStatPathNameSchema,
+});
+
+export const getDriveFsStatQuerySchema = z.object({
+	projectId: getDriveFsStatQueryProjectIdSchema,
+	ref: getDriveFsStatQueryRefSchema,
+	path: getDriveFsStatQueryPathSchema,
+	teamId: getDriveFsStatQueryTeamIdSchema,
+	slug: getDriveFsStatQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const listDriveFsFilesPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const listDriveFsFilesQueryProjectIdSchema = z.string().optional();
+
+/**
+ * `head`, the default, or a drive snapshot ID.
+ * @example 'drive_snap_abc123'
+ */
+export const listDriveFsFilesQueryRefSchema = z.string().optional();
+
+/**
+ * Absolute path of the directory. Defaults to the root.
+ * @example '/data'
+ */
+export const listDriveFsFilesQueryPathSchema = z.string().max(4096).optional().default("/");
+
+/**
+ * Whether to list the contents of subdirectories too.
+ */
+export const listDriveFsFilesQueryRecursiveSchema = z.boolean().optional().default(false);
+
+/**
+ * Maximum number of entries to return.
+ */
+export const listDriveFsFilesQueryLimitSchema = z.int().min(1).max(1000).optional().default(1000);
+
+/**
+ * Opaque pagination cursor from a previous response.
+ */
+export const listDriveFsFilesQueryCursorSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const listDriveFsFilesQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const listDriveFsFilesQuerySlugSchema = z.string().optional();
+
+export const listDriveFsFilesStatus200Schema = z.object({
+	/**
+	 * The entries of the page, in listing order.
+	 */
+	entries: z.array(driveFsStatSchema),
+	pagination: z.object({
+		/**
+		 * Number of entries in the page.
+		 */
+		count: z.number(),
+		/**
+		 * Cursor of the next page, or `null` on the last page.
+		 */
+		next: z.string().nullable(),
+	}),
+});
+
+export const listDriveFsFilesStatus400Schema = z.unknown();
+
+export const listDriveFsFilesStatus401Schema = z.unknown();
+
+export const listDriveFsFilesStatus403Schema = z.unknown();
+
+export const listDriveFsFilesStatus404Schema = z.unknown();
+
+export const listDriveFsFilesStatus410Schema = z.unknown();
+
+export const listDriveFsFilesStatus429Schema = z.unknown();
+
+export const listDriveFsFilesResponseSchema = listDriveFsFilesStatus200Schema;
+
+export const listDriveFsFilesErrorSchema = z.union([
+	listDriveFsFilesStatus400Schema,
+	listDriveFsFilesStatus401Schema,
+	listDriveFsFilesStatus403Schema,
+	listDriveFsFilesStatus404Schema,
+	listDriveFsFilesStatus410Schema,
+	listDriveFsFilesStatus429Schema,
+]);
+
+export const listDriveFsFilesPathSchema = z.object({
+	name: listDriveFsFilesPathNameSchema,
+});
+
+export const listDriveFsFilesQuerySchema = z.object({
+	projectId: listDriveFsFilesQueryProjectIdSchema,
+	ref: listDriveFsFilesQueryRefSchema,
+	path: listDriveFsFilesQueryPathSchema,
+	recursive: listDriveFsFilesQueryRecursiveSchema,
+	limit: listDriveFsFilesQueryLimitSchema,
+	cursor: listDriveFsFilesQueryCursorSchema,
+	teamId: listDriveFsFilesQueryTeamIdSchema,
+	slug: listDriveFsFilesQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const readDriveFsFilePathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const readDriveFsFileQueryProjectIdSchema = z.string().optional();
+
+/**
+ * `head`, the default, or a drive snapshot ID.
+ * @example 'drive_snap_abc123'
+ */
+export const readDriveFsFileQueryRefSchema = z.string().optional();
+
+/**
+ * Absolute path of the file from the root of the drive.
+ * @example '/data/report.csv'
+ */
+export const readDriveFsFileQueryPathSchema = z.string().max(4096);
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const readDriveFsFileQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const readDriveFsFileQuerySlugSchema = z.string().optional();
+
+export const readDriveFsFileStatus200Schema = z.instanceof(Blob);
+
+export const readDriveFsFileStatus206Schema = z.instanceof(Blob);
+
+export const readDriveFsFileStatus304Schema = z.unknown();
+
+export const readDriveFsFileStatus400Schema = z.unknown();
+
+export const readDriveFsFileStatus401Schema = z.unknown();
+
+export const readDriveFsFileStatus403Schema = z.unknown();
+
+export const readDriveFsFileStatus404Schema = z.unknown();
+
+export const readDriveFsFileStatus410Schema = z.unknown();
+
+export const readDriveFsFileStatus416Schema = z.unknown();
+
+export const readDriveFsFileStatus429Schema = z.unknown();
+
+export const readDriveFsFileResponseSchema = z.union([
+	readDriveFsFileStatus200Schema,
+	readDriveFsFileStatus206Schema,
+]);
+
+export const readDriveFsFileErrorSchema = z.union([
+	readDriveFsFileStatus304Schema,
+	readDriveFsFileStatus400Schema,
+	readDriveFsFileStatus401Schema,
+	readDriveFsFileStatus403Schema,
+	readDriveFsFileStatus404Schema,
+	readDriveFsFileStatus410Schema,
+	readDriveFsFileStatus416Schema,
+	readDriveFsFileStatus429Schema,
+]);
+
+export const readDriveFsFilePathSchema = z.object({
+	name: readDriveFsFilePathNameSchema,
+});
+
+export const readDriveFsFileQuerySchema = z.object({
+	projectId: readDriveFsFileQueryProjectIdSchema,
+	ref: readDriveFsFileQueryRefSchema,
+	path: readDriveFsFileQueryPathSchema,
+	teamId: readDriveFsFileQueryTeamIdSchema,
+	slug: readDriveFsFileQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const flushDriveFsPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const flushDriveFsQueryProjectIdSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const flushDriveFsQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const flushDriveFsQuerySlugSchema = z.string().optional();
+
+export const flushDriveFsStatus200Schema = z.object({
+	/**
+	 * The revision of the drive after the flush, or `null` when it has none.
+	 */
+	revision: z.string().nullable(),
+});
+
+export const flushDriveFsStatus400Schema = z.unknown();
+
+export const flushDriveFsStatus401Schema = z.unknown();
+
+export const flushDriveFsStatus403Schema = z.unknown();
+
+export const flushDriveFsStatus404Schema = z.unknown();
+
+export const flushDriveFsStatus409Schema = z.unknown();
+
+export const flushDriveFsStatus410Schema = z.unknown();
+
+export const flushDriveFsStatus429Schema = z.unknown();
+
+export const flushDriveFsResponseSchema = flushDriveFsStatus200Schema;
+
+export const flushDriveFsErrorSchema = z.union([
+	flushDriveFsStatus400Schema,
+	flushDriveFsStatus401Schema,
+	flushDriveFsStatus403Schema,
+	flushDriveFsStatus404Schema,
+	flushDriveFsStatus409Schema,
+	flushDriveFsStatus410Schema,
+	flushDriveFsStatus429Schema,
+]);
+
+export const flushDriveFsPathSchema = z.object({
+	name: flushDriveFsPathNameSchema,
+});
+
+export const flushDriveFsQuerySchema = z.object({
+	projectId: flushDriveFsQueryProjectIdSchema,
+	teamId: flushDriveFsQueryTeamIdSchema,
+	slug: flushDriveFsQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const writeDriveFsFilePathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const writeDriveFsFileQueryProjectIdSchema = z.string().optional();
+
+/**
+ * Absolute path of the file from the root of the drive.
+ * @example '/data/report.csv'
+ */
+export const writeDriveFsFileQueryPathSchema = z.string().max(4096);
+
+/**
+ * Permission bits in octal, such as `644` or `0755`. A new file gets `644` without it, and a replaced file keeps its own.
+ * @example '644'
+ */
+export const writeDriveFsFileQueryModeSchema = z
+	.string()
+	.regex(/^0?[0-7]{1,3}$/)
+	.optional();
+
+/**
+ * Writes only if the drive is at this revision and has no writes that are not flushed.
+ * @example 'flush_abc123'
+ */
+export const writeDriveFsFileQueryIfRevisionSchema = z.string().max(256).optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const writeDriveFsFileQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const writeDriveFsFileQuerySlugSchema = z.string().optional();
+
+export const writeDriveFsFileStatus200Schema = z.object({});
+
+export const writeDriveFsFileStatus400Schema = z.unknown();
+
+export const writeDriveFsFileStatus401Schema = z.unknown();
+
+export const writeDriveFsFileStatus403Schema = z.unknown();
+
+export const writeDriveFsFileStatus404Schema = z.unknown();
+
+export const writeDriveFsFileStatus409Schema = z.unknown();
+
+export const writeDriveFsFileStatus410Schema = z.unknown();
+
+export const writeDriveFsFileStatus429Schema = z.unknown();
+
+export const writeDriveFsFileResponseSchema = writeDriveFsFileStatus200Schema;
+
+export const writeDriveFsFileErrorSchema = z.union([
+	writeDriveFsFileStatus400Schema,
+	writeDriveFsFileStatus401Schema,
+	writeDriveFsFileStatus403Schema,
+	writeDriveFsFileStatus404Schema,
+	writeDriveFsFileStatus409Schema,
+	writeDriveFsFileStatus410Schema,
+	writeDriveFsFileStatus429Schema,
+]);
+
+/**
+ * The file content, up to 3.5 MiB.
+ */
+export const writeDriveFsFileBodySchema = z.instanceof(Blob).optional();
+
+export const writeDriveFsFilePathSchema = z.object({
+	name: writeDriveFsFilePathNameSchema,
+});
+
+export const writeDriveFsFileQuerySchema = z.object({
+	projectId: writeDriveFsFileQueryProjectIdSchema,
+	path: writeDriveFsFileQueryPathSchema,
+	mode: writeDriveFsFileQueryModeSchema,
+	ifRevision: writeDriveFsFileQueryIfRevisionSchema,
+	teamId: writeDriveFsFileQueryTeamIdSchema,
+	slug: writeDriveFsFileQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const importDriveFsPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const importDriveFsQueryProjectIdSchema = z.string().optional();
+
+/**
+ * Absolute path of the directory to unpack into. Defaults to the root of the drive.
+ * @example '/workspace'
+ */
+export const importDriveFsQueryPathSchema = z.string().max(4096).optional();
+
+/**
+ * Imports only if the drive is at this revision and has no writes that are not flushed.
+ * @example 'flush_abc123'
+ */
+export const importDriveFsQueryIfRevisionSchema = z.string().max(256).optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const importDriveFsQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const importDriveFsQuerySlugSchema = z.string().optional();
+
+export const importDriveFsStatus200Schema = z.object({
+	/**
+	 * The revision of the drive after the import, or `null` when it has none.
+	 */
+	revision: z.string().nullable(),
+});
+
+export const importDriveFsStatus400Schema = z.unknown();
+
+export const importDriveFsStatus401Schema = z.unknown();
+
+export const importDriveFsStatus403Schema = z.unknown();
+
+export const importDriveFsStatus404Schema = z.unknown();
+
+export const importDriveFsStatus408Schema = z.unknown();
+
+export const importDriveFsStatus409Schema = z.unknown();
+
+export const importDriveFsStatus410Schema = z.unknown();
+
+export const importDriveFsStatus429Schema = z.unknown();
+
+export const importDriveFsResponseSchema = importDriveFsStatus200Schema;
+
+export const importDriveFsErrorSchema = z.union([
+	importDriveFsStatus400Schema,
+	importDriveFsStatus401Schema,
+	importDriveFsStatus403Schema,
+	importDriveFsStatus404Schema,
+	importDriveFsStatus408Schema,
+	importDriveFsStatus409Schema,
+	importDriveFsStatus410Schema,
+	importDriveFsStatus429Schema,
+]);
+
+/**
+ * The tar archive to unpack into `path`.
+ */
+export const importDriveFsBodySchema = z.instanceof(Blob).optional();
+
+export const importDriveFsPathSchema = z.object({
+	name: importDriveFsPathNameSchema,
+});
+
+export const importDriveFsQuerySchema = z.object({
+	projectId: importDriveFsQueryProjectIdSchema,
+	path: importDriveFsQueryPathSchema,
+	ifRevision: importDriveFsQueryIfRevisionSchema,
+	teamId: importDriveFsQueryTeamIdSchema,
+	slug: importDriveFsQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const removeDriveFsFilePathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const removeDriveFsFileQueryProjectIdSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const removeDriveFsFileQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const removeDriveFsFileQuerySlugSchema = z.string().optional();
+
+export const removeDriveFsFileStatus200Schema = z.object({});
+
+export const removeDriveFsFileStatus400Schema = z.unknown();
+
+export const removeDriveFsFileStatus401Schema = z.unknown();
+
+export const removeDriveFsFileStatus403Schema = z.unknown();
+
+export const removeDriveFsFileStatus404Schema = z.unknown();
+
+export const removeDriveFsFileStatus409Schema = z.unknown();
+
+export const removeDriveFsFileStatus410Schema = z.unknown();
+
+export const removeDriveFsFileStatus429Schema = z.unknown();
+
+export const removeDriveFsFileResponseSchema = removeDriveFsFileStatus200Schema;
+
+export const removeDriveFsFileErrorSchema = z.union([
+	removeDriveFsFileStatus400Schema,
+	removeDriveFsFileStatus401Schema,
+	removeDriveFsFileStatus403Schema,
+	removeDriveFsFileStatus404Schema,
+	removeDriveFsFileStatus409Schema,
+	removeDriveFsFileStatus410Schema,
+	removeDriveFsFileStatus429Schema,
+]);
+
+export const removeDriveFsFileBodySchema = z
+	.strictObject({
+		/**
+		 * Absolute path to remove from the root of the drive.
+		 * @example '/data/report.csv'
+		 */
+		path: z.string().max(4096),
+		/**
+		 * Whether to remove a directory with its contents.
+		 */
+		recursive: z.boolean().optional().default(false),
+		/**
+		 * Removes the path only if the drive is at this revision and has no writes that are not flushed.
+		 * @example 'flush_abc123'
+		 */
+		ifRevision: z.string().max(256).optional(),
+	})
+	.optional();
+
+export const removeDriveFsFilePathSchema = z.object({
+	name: removeDriveFsFilePathNameSchema,
+});
+
+export const removeDriveFsFileQuerySchema = z.object({
+	projectId: removeDriveFsFileQueryProjectIdSchema,
+	teamId: removeDriveFsFileQueryTeamIdSchema,
+	slug: removeDriveFsFileQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const renameDriveFsFilePathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const renameDriveFsFileQueryProjectIdSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const renameDriveFsFileQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const renameDriveFsFileQuerySlugSchema = z.string().optional();
+
+export const renameDriveFsFileStatus200Schema = z.object({});
+
+export const renameDriveFsFileStatus400Schema = z.unknown();
+
+export const renameDriveFsFileStatus401Schema = z.unknown();
+
+export const renameDriveFsFileStatus403Schema = z.unknown();
+
+export const renameDriveFsFileStatus404Schema = z.unknown();
+
+export const renameDriveFsFileStatus409Schema = z.unknown();
+
+export const renameDriveFsFileStatus410Schema = z.unknown();
+
+export const renameDriveFsFileStatus429Schema = z.unknown();
+
+export const renameDriveFsFileResponseSchema = renameDriveFsFileStatus200Schema;
+
+export const renameDriveFsFileErrorSchema = z.union([
+	renameDriveFsFileStatus400Schema,
+	renameDriveFsFileStatus401Schema,
+	renameDriveFsFileStatus403Schema,
+	renameDriveFsFileStatus404Schema,
+	renameDriveFsFileStatus409Schema,
+	renameDriveFsFileStatus410Schema,
+	renameDriveFsFileStatus429Schema,
+]);
+
+export const renameDriveFsFileBodySchema = z
+	.strictObject({
+		/**
+		 * Absolute path to rename, from the root of the drive.
+		 * @example '/data/draft.csv'
+		 */
+		from: z.string().max(4096),
+		/**
+		 * New absolute path, from the root of the drive.
+		 * @example '/data/report.csv'
+		 */
+		to: z.string().max(4096),
+		/**
+		 * Renames only if the drive is at this revision and has no writes that are not flushed.
+		 * @example 'flush_abc123'
+		 */
+		ifRevision: z.string().max(256).optional(),
+	})
+	.optional();
+
+export const renameDriveFsFilePathSchema = z.object({
+	name: renameDriveFsFilePathNameSchema,
+});
+
+export const renameDriveFsFileQuerySchema = z.object({
+	projectId: renameDriveFsFileQueryProjectIdSchema,
+	teamId: renameDriveFsFileQueryTeamIdSchema,
+	slug: renameDriveFsFileQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const batchDriveFsPathNameSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const batchDriveFsQueryProjectIdSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const batchDriveFsQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const batchDriveFsQuerySlugSchema = z.string().optional();
+
+export const batchDriveFsStatus200Schema = z.object({
+	/**
+	 * The revision of the drive after the flush, or `null` when it has none. Only set with `flush`.
+	 */
+	revision: z.string().nullish(),
+});
+
+export const batchDriveFsStatus400Schema = z.unknown();
+
+export const batchDriveFsStatus401Schema = z.unknown();
+
+export const batchDriveFsStatus403Schema = z.unknown();
+
+export const batchDriveFsStatus404Schema = z.unknown();
+
+export const batchDriveFsStatus409Schema = z.unknown();
+
+export const batchDriveFsStatus410Schema = z.unknown();
+
+export const batchDriveFsStatus429Schema = z.unknown();
+
+export const batchDriveFsResponseSchema = batchDriveFsStatus200Schema;
+
+export const batchDriveFsErrorSchema = z.union([
+	batchDriveFsStatus400Schema,
+	batchDriveFsStatus401Schema,
+	batchDriveFsStatus403Schema,
+	batchDriveFsStatus404Schema,
+	batchDriveFsStatus409Schema,
+	batchDriveFsStatus410Schema,
+	batchDriveFsStatus429Schema,
+]);
+
+export const batchDriveFsBodySchema = z
+	.strictObject({
+		/**
+		 * The changes to run in order, up to 50.
+		 */
+		ops: z
+			.array(
+				z.discriminatedUnion("op", [
+					z.strictObject({
+						/**
+						 * Writes a file.
+						 */
+						op: z.enum(["write"]),
+						/**
+						 * Absolute path from the root of the drive.
+						 * @example '/data/report.csv'
+						 */
+						path: z.string().max(4096),
+						/**
+						 * The file content as base64, up to 3670016 bytes once decoded.
+						 * @example 'aGVsbG8='
+						 */
+						content: z.string(),
+						/**
+						 * Permission bits in octal, such as `644` or `0755`.
+						 * @example '644'
+						 */
+						mode: z
+							.string()
+							.regex(/^0?[0-7]{1,3}$/)
+							.optional(),
+					}),
+					z.strictObject({
+						/**
+						 * Removes a path.
+						 */
+						op: z.enum(["rm"]),
+						/**
+						 * Absolute path from the root of the drive.
+						 * @example '/data/report.csv'
+						 */
+						path: z.string().max(4096),
+						/**
+						 * Whether to remove a directory with its contents.
+						 */
+						recursive: z.boolean().optional().default(false),
+					}),
+					z.strictObject({
+						/**
+						 * Renames a path.
+						 */
+						op: z.enum(["rename"]),
+						/**
+						 * Absolute path from the root of the drive.
+						 * @example '/data/report.csv'
+						 */
+						from: z.string().max(4096),
+						/**
+						 * Absolute path from the root of the drive.
+						 * @example '/data/report.csv'
+						 */
+						to: z.string().max(4096),
+					}),
+					z.strictObject({
+						/**
+						 * Creates a directory.
+						 */
+						op: z.enum(["mkdir"]),
+						/**
+						 * Absolute path from the root of the drive.
+						 * @example '/data/report.csv'
+						 */
+						path: z.string().max(4096),
+						/**
+						 * Whether to create missing parents.
+						 */
+						parents: z.boolean().optional().default(false),
+						/**
+						 * Permission bits in octal, such as `644` or `0755`.
+						 * @example '644'
+						 */
+						mode: z
+							.string()
+							.regex(/^0?[0-7]{1,3}$/)
+							.optional(),
+					}),
+				]),
+			)
+			.min(1)
+			.max(50),
+		/**
+		 * Runs the batch only if the drive is at this revision and has no writes that are not flushed when the batch starts.
+		 * @example 'flush_abc123'
+		 */
+		ifRevision: z.string().max(256).optional(),
+		/**
+		 * Whether to flush the drive after the last op and return its revision.
+		 */
+		flush: z.boolean().optional().default(false),
+	})
+	.optional();
+
+export const batchDriveFsPathSchema = z.object({
+	name: batchDriveFsPathNameSchema,
+});
+
+export const batchDriveFsQuerySchema = z.object({
+	projectId: batchDriveFsQueryProjectIdSchema,
+	teamId: batchDriveFsQueryTeamIdSchema,
+	slug: batchDriveFsQuerySlugSchema,
+});
+
+/**
+ * The drive name.
+ * @example 'workspace'
+ */
+export const exportDriveFsPathNameSchema = z
+	.string()
+	.max(64)
+	.regex(/^[a-zA-Z0-9_-]+$/);
+
+/**
+ * The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+ * @example 'prj_abc123'
+ */
+export const exportDriveFsQueryProjectIdSchema = z.string().optional();
+
+/**
+ * Absolute path of the file or directory to export. Names in the archive are relative to it. Defaults to the root of the drive.
+ * @example '/workspace'
+ */
+export const exportDriveFsQueryPathSchema = z.string().max(4096).optional();
+
+/**
+ * The `Drive-Snapshot` of an earlier export of the drive. The archive then has only the changes since that export, and an empty `.wh.<name>` entry for each removed entry.
+ * @example 'drive_snap_abc123'
+ */
+export const exportDriveFsQuerySinceSchema = z
+	.string()
+	.max(39)
+	.regex(/^drive_snap_[A-Za-z0-9]+$/)
+	.optional();
+
+/**
+ * The number of milliseconds after which the export snapshot will expire and be deleted. Use 0 for no expiration. Defaults to 30 days. A later export that uses the snapshot as `since` restarts its expiration. The newest export snapshot of a drive is never deleted for expiring, and only the 10 newest are kept either way.
+ * @example 604800000
+ */
+export const exportDriveFsQueryExpirationSchema = z.union([z.literal(0), z.int()]).optional();
+
+/**
+ * The archive format. Only `tar`, the default, is supported.
+ * @example 'tar'
+ */
+export const exportDriveFsQueryFormatSchema = z.string().optional();
+
+/**
+ * The Team identifier to perform the request on behalf of.
+ * @example 'team_1a2b3c4d5e6f7g8h9i0j1k2l'
+ */
+export const exportDriveFsQueryTeamIdSchema = z.string().optional();
+
+/**
+ * The Team slug to perform the request on behalf of.
+ * @example 'my-team-url-slug'
+ */
+export const exportDriveFsQuerySlugSchema = z.string().optional();
+
+export const exportDriveFsStatus200Schema = z.instanceof(Blob);
+
+export const exportDriveFsStatus400Schema = z.unknown();
+
+export const exportDriveFsStatus401Schema = z.unknown();
+
+export const exportDriveFsStatus402Schema = z.unknown();
+
+export const exportDriveFsStatus403Schema = z.unknown();
+
+export const exportDriveFsStatus404Schema = z.unknown();
+
+export const exportDriveFsStatus409Schema = z.unknown();
+
+export const exportDriveFsStatus410Schema = z.unknown();
+
+export const exportDriveFsStatus429Schema = z.unknown();
+
+export const exportDriveFsStatus500Schema = z.unknown();
+
+export const exportDriveFsResponseSchema = exportDriveFsStatus200Schema;
+
+export const exportDriveFsErrorSchema = z.union([
+	exportDriveFsStatus400Schema,
+	exportDriveFsStatus401Schema,
+	exportDriveFsStatus402Schema,
+	exportDriveFsStatus403Schema,
+	exportDriveFsStatus404Schema,
+	exportDriveFsStatus409Schema,
+	exportDriveFsStatus410Schema,
+	exportDriveFsStatus429Schema,
+	exportDriveFsStatus500Schema,
+]);
+
+export const exportDriveFsPathSchema = z.object({
+	name: exportDriveFsPathNameSchema,
+});
+
+export const exportDriveFsQuerySchema = z.object({
+	projectId: exportDriveFsQueryProjectIdSchema,
+	path: exportDriveFsQueryPathSchema,
+	since: exportDriveFsQuerySinceSchema,
+	expiration: exportDriveFsQueryExpirationSchema,
+	format: exportDriveFsQueryFormatSchema,
+	teamId: exportDriveFsQueryTeamIdSchema,
+	slug: exportDriveFsQuerySlugSchema,
 });
 
 export const invalidateByTagsQueryProjectIdOrNameSchema = z.string();
@@ -137072,7 +138139,10 @@ export const listRepositoryTagsPathIdOrNameSchema = z.string().max(255);
 
 export const listRepositoryTagsQueryLimitSchema = z.int().min(1).max(100).optional();
 
-export const listRepositoryTagsQueryCursorSchema = z.string().optional();
+/**
+ * Opaque pagination cursor returned by a previous list response.
+ */
+export const listRepositoryTagsQueryCursorSchema = z.string().max(1024).optional();
 
 /**
  * Field to sort the non-pinned tags by.

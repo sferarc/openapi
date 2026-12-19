@@ -1,6 +1,6 @@
 # Operations
 
-Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
+Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 543 operations. Call an operation as `client.api.<tag>.<operation>(params)`, or by its request as `client.request("<METHOD> <path>", params)`.
 
 ## perimeters
 
@@ -295,6 +295,17 @@ Generated from the Vercel API 0.0.1 OpenAPI spec; do not edit. 532 operations. C
 | `client.api.drives.getDriveSnapshot` | `GET /v1/drives/{driveName}/snapshots/{snapshotName}` | Get a drive snapshot |
 | `client.api.drives.forkDriveSnapshotV1` | `POST /v1/drives/{name}/snapshots/{snapshotName}/fork` | Fork a drive snapshot |
 | `client.api.drives.deleteDriveSnapshot` | `DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}` | Delete a drive snapshot |
+| `client.api.drives.getDriveFsCapabilities` | `GET /v1/drives/{name}/fs/capabilities` | Get drive filesystem capabilities |
+| `client.api.drives.getDriveFsStat` | `GET /v1/drives/{name}/fs/stat` | Get a drive file |
+| `client.api.drives.listDriveFsFiles` | `GET /v1/drives/{name}/fs/list` | List drive files |
+| `client.api.drives.readDriveFsFile` | `GET /v1/drives/{name}/fs/read` | Read a drive file |
+| `client.api.drives.flushDriveFs` | `POST /v1/drives/{name}/fs/flush` | Flush a drive |
+| `client.api.drives.writeDriveFsFile` | `POST /v1/drives/{name}/fs/write` | Write a drive file |
+| `client.api.drives.importDriveFs` | `POST /v1/drives/{name}/fs/import` | Import a tar archive into a drive |
+| `client.api.drives.removeDriveFsFile` | `POST /v1/drives/{name}/fs/rm` | Remove a drive file |
+| `client.api.drives.renameDriveFsFile` | `POST /v1/drives/{name}/fs/rename` | Rename a drive file |
+| `client.api.drives.batchDriveFs` | `POST /v1/drives/{name}/fs/batch` | Change drive files in a batch |
+| `client.api.drives.exportDriveFs` | `GET /v1/drives/{name}/fs/export` | Export drive files |
 
 ## edgeCache
 
