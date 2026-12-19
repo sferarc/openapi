@@ -10990,6 +10990,7 @@ import type {
 	PatchDeviceStatus409,
 	PatchEventQueryUpdateBody,
 	PatchEventQueryUpdatePath,
+	PatchEventQueryUpdateQuery,
 	PatchEventQueryUpdateResponse,
 	PatchEventQueryUpdateStatus400,
 	PatchEventQueryUpdateStatus404,
@@ -11555,10 +11556,12 @@ import type {
 	PostEventMoveToNewDSStatus400,
 	PostEventQueryCreateBody,
 	PostEventQueryCreatePath,
+	PostEventQueryCreateQuery,
 	PostEventQueryCreateResponse,
 	PostEventQueryCreateStatus400,
 	PostEventQueryUpdateBody,
 	PostEventQueryUpdatePath,
+	PostEventQueryUpdateQuery,
 	PostEventQueryUpdateResponse,
 	PostEventQueryUpdateStatus400,
 	PostEventQueryUpdateStatus404,
@@ -62275,10 +62278,12 @@ export async function postEventQueryCreate(
 	{
 		pathParams,
 		body,
+		queryParams,
 		config,
 	}: {
 		pathParams: PostEventQueryCreatePath;
 		body?: PostEventQueryCreateBody;
+		queryParams?: Partial<PostEventQueryCreateQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -62292,11 +62297,12 @@ export async function postEventQueryCreate(
 		ErrorWrapper<PostEventQueryCreateStatus400>,
 		PostEventQueryCreateBody,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<PostEventQueryCreateQuery>,
 		PostEventQueryCreatePath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/events/queries/create`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -62394,10 +62400,12 @@ export async function patchEventQueryUpdate(
 	{
 		pathParams,
 		body,
+		queryParams,
 		config,
 	}: {
 		pathParams: PatchEventQueryUpdatePath;
 		body?: PatchEventQueryUpdateBody;
+		queryParams?: Partial<PatchEventQueryUpdateQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -62415,11 +62423,12 @@ export async function patchEventQueryUpdate(
 		ErrorWrapper<PatchEventQueryUpdateStatus400 | PatchEventQueryUpdateStatus404>,
 		PatchEventQueryUpdateBody,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<PatchEventQueryUpdateQuery>,
 		PatchEventQueryUpdatePath
 	>({
 		method: "PATCH",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/events/queries/${encodeURIComponent(String(pathParams.queryId))}`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -62437,10 +62446,12 @@ export async function postEventQueryUpdate(
 	{
 		pathParams,
 		body,
+		queryParams,
 		config,
 	}: {
 		pathParams: PostEventQueryUpdatePath;
 		body?: PostEventQueryUpdateBody;
+		queryParams?: Partial<PostEventQueryUpdateQuery>;
 		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
 	} = {} as any,
 ) {
@@ -62458,11 +62469,12 @@ export async function postEventQueryUpdate(
 		ErrorWrapper<PostEventQueryUpdateStatus400 | PostEventQueryUpdateStatus404>,
 		PostEventQueryUpdateBody,
 		Record<string, string>,
-		Record<string, string>,
+		Partial<PostEventQueryUpdateQuery>,
 		PostEventQueryUpdatePath
 	>({
 		method: "POST",
 		url: `/accounts/${encodeURIComponent(String(pathParams.accountId))}/cloudforce-one/events/queries/${encodeURIComponent(String(pathParams.queryId))}`,
+		queryParams,
 		body: body,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
