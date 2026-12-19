@@ -204,6 +204,17 @@ import type {
 	BatchDeletePageIntegrityItemsStatus404,
 	BatchDeletePageIntegrityItemsStatus409,
 	BatchDeletePageIntegrityItemsStatus410,
+	BatchDriveFsBody,
+	BatchDriveFsPath,
+	BatchDriveFsQuery,
+	BatchDriveFsResponse,
+	BatchDriveFsStatus400,
+	BatchDriveFsStatus401,
+	BatchDriveFsStatus403,
+	BatchDriveFsStatus404,
+	BatchDriveFsStatus409,
+	BatchDriveFsStatus410,
+	BatchDriveFsStatus429,
 	BatchRejectPageIntegrityItemsBody,
 	BatchRejectPageIntegrityItemsQuery,
 	BatchRejectPageIntegrityItemsResponse,
@@ -1613,6 +1624,18 @@ import type {
 	ExchangeSsoTokenStatus400,
 	ExchangeSsoTokenStatus403,
 	ExchangeSsoTokenStatus500,
+	ExportDriveFsPath,
+	ExportDriveFsQuery,
+	ExportDriveFsResponse,
+	ExportDriveFsStatus400,
+	ExportDriveFsStatus401,
+	ExportDriveFsStatus402,
+	ExportDriveFsStatus403,
+	ExportDriveFsStatus404,
+	ExportDriveFsStatus409,
+	ExportDriveFsStatus410,
+	ExportDriveFsStatus429,
+	ExportDriveFsStatus500,
 	ExtendSessionTimeoutBody,
 	ExtendSessionTimeoutPath,
 	ExtendSessionTimeoutQuery,
@@ -1640,6 +1663,16 @@ import type {
 	FinalizeInstallationStatus403,
 	FinalizeInstallationStatus404,
 	FinalizeInstallationStatus410,
+	FlushDriveFsPath,
+	FlushDriveFsQuery,
+	FlushDriveFsResponse,
+	FlushDriveFsStatus400,
+	FlushDriveFsStatus401,
+	FlushDriveFsStatus403,
+	FlushDriveFsStatus404,
+	FlushDriveFsStatus409,
+	FlushDriveFsStatus410,
+	FlushDriveFsStatus429,
 	ForkDriveBody,
 	ForkDrivePath,
 	ForkDriveQuery,
@@ -2113,6 +2146,24 @@ import type {
 	GetDrainsStatus404,
 	GetDrainsStatus410,
 	GetDrainsStatus503,
+	GetDriveFsCapabilitiesPath,
+	GetDriveFsCapabilitiesQuery,
+	GetDriveFsCapabilitiesResponse,
+	GetDriveFsCapabilitiesStatus400,
+	GetDriveFsCapabilitiesStatus401,
+	GetDriveFsCapabilitiesStatus403,
+	GetDriveFsCapabilitiesStatus404,
+	GetDriveFsCapabilitiesStatus410,
+	GetDriveFsCapabilitiesStatus429,
+	GetDriveFsStatPath,
+	GetDriveFsStatQuery,
+	GetDriveFsStatResponse,
+	GetDriveFsStatStatus400,
+	GetDriveFsStatStatus401,
+	GetDriveFsStatStatus403,
+	GetDriveFsStatStatus404,
+	GetDriveFsStatStatus410,
+	GetDriveFsStatStatus429,
 	GetDrivePath,
 	GetDriveQuery,
 	GetDriveResponse,
@@ -2970,6 +3021,17 @@ import type {
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigStatus403,
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigStatus404,
 	HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigStatus410,
+	ImportDriveFsPath,
+	ImportDriveFsQuery,
+	ImportDriveFsResponse,
+	ImportDriveFsStatus400,
+	ImportDriveFsStatus401,
+	ImportDriveFsStatus403,
+	ImportDriveFsStatus404,
+	ImportDriveFsStatus408,
+	ImportDriveFsStatus409,
+	ImportDriveFsStatus410,
+	ImportDriveFsStatus429,
 	ImportResourceBody,
 	ImportResourcePath,
 	ImportResourceResponse,
@@ -3192,6 +3254,15 @@ import type {
 	ListDeploymentFilesStatus403,
 	ListDeploymentFilesStatus404,
 	ListDeploymentFilesStatus410,
+	ListDriveFsFilesPath,
+	ListDriveFsFilesQuery,
+	ListDriveFsFilesResponse,
+	ListDriveFsFilesStatus400,
+	ListDriveFsFilesStatus401,
+	ListDriveFsFilesStatus403,
+	ListDriveFsFilesStatus404,
+	ListDriveFsFilesStatus410,
+	ListDriveFsFilesStatus429,
 	ListDriveSnapshotsPath,
 	ListDriveSnapshotsQuery,
 	ListDriveSnapshotsResponse,
@@ -3807,6 +3878,16 @@ import type {
 	ReadAccessGroupStatus403,
 	ReadAccessGroupStatus404,
 	ReadAccessGroupStatus410,
+	ReadDriveFsFilePath,
+	ReadDriveFsFileQuery,
+	ReadDriveFsFileResponse,
+	ReadDriveFsFileStatus400,
+	ReadDriveFsFileStatus401,
+	ReadDriveFsFileStatus403,
+	ReadDriveFsFileStatus404,
+	ReadDriveFsFileStatus410,
+	ReadDriveFsFileStatus416,
+	ReadDriveFsFileStatus429,
 	ReadNetworkPath,
 	ReadNetworkQuery,
 	ReadNetworkResponse,
@@ -3889,6 +3970,17 @@ import type {
 	RemoveCustomEnvironmentStatus403,
 	RemoveCustomEnvironmentStatus404,
 	RemoveCustomEnvironmentStatus410,
+	RemoveDriveFsFileBody,
+	RemoveDriveFsFilePath,
+	RemoveDriveFsFileQuery,
+	RemoveDriveFsFileResponse,
+	RemoveDriveFsFileStatus400,
+	RemoveDriveFsFileStatus401,
+	RemoveDriveFsFileStatus403,
+	RemoveDriveFsFileStatus404,
+	RemoveDriveFsFileStatus409,
+	RemoveDriveFsFileStatus410,
+	RemoveDriveFsFileStatus429,
 	RemoveOrganizationTeamPath,
 	RemoveOrganizationTeamResponse,
 	RemoveOrganizationTeamStatus400,
@@ -3952,6 +4044,17 @@ import type {
 	RemoveTeamMemberStatus409,
 	RemoveTeamMemberStatus410,
 	RemoveTeamMemberStatus503,
+	RenameDriveFsFileBody,
+	RenameDriveFsFilePath,
+	RenameDriveFsFileQuery,
+	RenameDriveFsFileResponse,
+	RenameDriveFsFileStatus400,
+	RenameDriveFsFileStatus401,
+	RenameDriveFsFileStatus403,
+	RenameDriveFsFileStatus404,
+	RenameDriveFsFileStatus409,
+	RenameDriveFsFileStatus410,
+	RenameDriveFsFileStatus429,
 	RenamePerimeterBody,
 	RenamePerimeterPath,
 	RenamePerimeterQuery,
@@ -4967,6 +5070,16 @@ import type {
 	VerifyProjectDomainStatus403,
 	VerifyProjectDomainStatus404,
 	VerifyProjectDomainStatus410,
+	WriteDriveFsFilePath,
+	WriteDriveFsFileQuery,
+	WriteDriveFsFileResponse,
+	WriteDriveFsFileStatus400,
+	WriteDriveFsFileStatus401,
+	WriteDriveFsFileStatus403,
+	WriteDriveFsFileStatus404,
+	WriteDriveFsFileStatus409,
+	WriteDriveFsFileStatus410,
+	WriteDriveFsFileStatus429,
 	WriteSessionCommandStdinBody,
 	WriteSessionCommandStdinPath,
 	WriteSessionCommandStdinQuery,
@@ -12795,6 +12908,538 @@ export async function deleteDriveSnapshot(
 	>({
 		method: "DELETE",
 		url: `/v1/drives/${encodeURIComponent(String(pathParams.driveNameOrId))}/snapshots/${encodeURIComponent(String(pathParams.snapshotNameOrId))}`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get drive filesystem capabilities
+ * @description Gets what the filesystem API supports for a drive at a ref.
+ * @link /v1/drives/{name}/fs/capabilities
+ */
+export async function getDriveFsCapabilities(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetDriveFsCapabilitiesPath;
+		queryParams?: Partial<GetDriveFsCapabilitiesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		GetDriveFsCapabilitiesResponse,
+		ErrorWrapper<
+			| GetDriveFsCapabilitiesStatus400
+			| GetDriveFsCapabilitiesStatus401
+			| GetDriveFsCapabilitiesStatus403
+			| GetDriveFsCapabilitiesStatus404
+			| GetDriveFsCapabilitiesStatus410
+			| GetDriveFsCapabilitiesStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<GetDriveFsCapabilitiesQuery>,
+		GetDriveFsCapabilitiesPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/capabilities`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Get a drive file
+ * @description Describes a path on a drive at a ref. A symlink is described itself, not its target. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+ * @link /v1/drives/{name}/fs/stat
+ */
+export async function getDriveFsStat(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: GetDriveFsStatPath;
+		queryParams: GetDriveFsStatQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		GetDriveFsStatResponse,
+		ErrorWrapper<
+			| GetDriveFsStatStatus400
+			| GetDriveFsStatStatus401
+			| GetDriveFsStatStatus403
+			| GetDriveFsStatStatus404
+			| GetDriveFsStatStatus410
+			| GetDriveFsStatStatus429
+		>,
+		null,
+		Record<string, string>,
+		GetDriveFsStatQuery,
+		GetDriveFsStatPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/stat`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary List drive files
+ * @description Lists a directory of a drive at a ref, a page at a time, in a stable order: a directory comes right before its contents. Symlinks are not followed. At `head`, it can lag the drive by up to about a minute, pages can come from different versions of the drive, and the `Drive-Revision` header gives the revision that the page read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+ * @link /v1/drives/{name}/fs/list
+ */
+export async function listDriveFsFiles(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ListDriveFsFilesPath;
+		queryParams?: Partial<ListDriveFsFilesQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ListDriveFsFilesResponse,
+		ErrorWrapper<
+			| ListDriveFsFilesStatus400
+			| ListDriveFsFilesStatus401
+			| ListDriveFsFilesStatus403
+			| ListDriveFsFilesStatus404
+			| ListDriveFsFilesStatus410
+			| ListDriveFsFilesStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<ListDriveFsFilesQuery>,
+		ListDriveFsFilesPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/list`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Read a drive file
+ * @description Reads a regular file of a drive at a ref. Symlinks that stay inside the drive are followed. Supports a single byte range with `Range`, and conditional requests with `If-None-Match` and `If-Range` at a snapshot. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision.
+ * @link /v1/drives/{name}/fs/read
+ */
+export async function readDriveFsFile(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ReadDriveFsFilePath;
+		queryParams: ReadDriveFsFileQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ReadDriveFsFileResponse,
+		ErrorWrapper<
+			| ReadDriveFsFileStatus400
+			| ReadDriveFsFileStatus401
+			| ReadDriveFsFileStatus403
+			| ReadDriveFsFileStatus404
+			| ReadDriveFsFileStatus410
+			| ReadDriveFsFileStatus416
+			| ReadDriveFsFileStatus429
+		>,
+		null,
+		Record<string, string>,
+		ReadDriveFsFileQuery,
+		ReadDriveFsFilePath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/read`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Flush a drive
+ * @description Saves the pending writes of a drive and returns its revision. A drive with no pending writes keeps its revision. A new drive usually already has a revision, for its empty file system; the revision is `null` until it has one. It fails with `drive_busy` while another write to the drive runs.
+ * @link /v1/drives/{name}/fs/flush
+ */
+export async function flushDriveFs(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: FlushDriveFsPath;
+		queryParams?: Partial<FlushDriveFsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		FlushDriveFsResponse,
+		ErrorWrapper<
+			| FlushDriveFsStatus400
+			| FlushDriveFsStatus401
+			| FlushDriveFsStatus403
+			| FlushDriveFsStatus404
+			| FlushDriveFsStatus409
+			| FlushDriveFsStatus410
+			| FlushDriveFsStatus429
+		>,
+		null,
+		Record<string, string>,
+		Partial<FlushDriveFsQuery>,
+		FlushDriveFsPath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/flush`,
+		queryParams,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Write a drive file
+ * @description Writes a file on the head of a drive with the request body as its content, up to 3.5 MiB. It replaces a file or symlink at the path and creates missing parents. The write stays pending until the drive is flushed. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision.
+ * @link /v1/drives/{name}/fs/write
+ */
+export async function writeDriveFsFile(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: WriteDriveFsFilePath;
+		body?: Blob | ArrayBuffer | Uint8Array | ReadableStream | string;
+		queryParams: WriteDriveFsFileQuery;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		WriteDriveFsFileResponse,
+		ErrorWrapper<
+			| WriteDriveFsFileStatus400
+			| WriteDriveFsFileStatus401
+			| WriteDriveFsFileStatus403
+			| WriteDriveFsFileStatus404
+			| WriteDriveFsFileStatus409
+			| WriteDriveFsFileStatus410
+			| WriteDriveFsFileStatus429
+		>,
+		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
+		Record<string, string>,
+		WriteDriveFsFileQuery,
+		WriteDriveFsFilePath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/write`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { "Content-Type": "application/octet-stream", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Import a tar archive into a drive
+ * @description Unpacks a tar archive, the request body, into a directory on the head of a drive, then flushes the drive and returns its revision, null when the drive has none. The directory is `path`, or the root of the drive, and is created when it is missing. The archive merges into what is there: it replaces files and symlinks, never directories. It takes directories, regular files, symlinks and hard links to files earlier in the archive, up to 1,000,000 entries and 64 GiB of file data. The drive saves the import as it goes, so other readers of the drive can see part of it before it ends. A failed import can leave part of the archive in the drive: `entriesApplied`, when set, counts the entries that landed. A long import can also be interrupted. Import the archive again in either case. The import fails with `request_timeout` when the body sends nothing for 30 seconds, or after 60 minutes. A 429 `rate_limit_exceeded` means that nothing changed. A 503 `throttled` means that the drive got too busy after the directory was created and before the archive was sent, so `entriesApplied` is 0. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision.
+ * @link /v1/drives/{name}/fs/import
+ */
+export async function importDriveFs(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: ImportDriveFsPath;
+		body?: Blob | ArrayBuffer | Uint8Array | ReadableStream | string;
+		queryParams?: Partial<ImportDriveFsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ImportDriveFsResponse,
+		ErrorWrapper<
+			| ImportDriveFsStatus400
+			| ImportDriveFsStatus401
+			| ImportDriveFsStatus403
+			| ImportDriveFsStatus404
+			| ImportDriveFsStatus408
+			| ImportDriveFsStatus409
+			| ImportDriveFsStatus410
+			| ImportDriveFsStatus429
+		>,
+		Blob | ArrayBuffer | Uint8Array | ReadableStream | string,
+		Record<string, string>,
+		Partial<ImportDriveFsQuery>,
+		ImportDriveFsPath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/import`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { "Content-Type": "application/x-tar", ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Remove a drive file
+ * @description Removes a file, symlink or directory from the head of a drive, never what a symlink points to. A directory that is not empty needs `recursive`. The removal stays pending until the drive is flushed.
+ * @link /v1/drives/{name}/fs/rm
+ */
+export async function removeDriveFsFile(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: RemoveDriveFsFilePath;
+		body?: RemoveDriveFsFileBody;
+		queryParams?: Partial<RemoveDriveFsFileQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		RemoveDriveFsFileResponse,
+		ErrorWrapper<
+			| RemoveDriveFsFileStatus400
+			| RemoveDriveFsFileStatus401
+			| RemoveDriveFsFileStatus403
+			| RemoveDriveFsFileStatus404
+			| RemoveDriveFsFileStatus409
+			| RemoveDriveFsFileStatus410
+			| RemoveDriveFsFileStatus429
+		>,
+		RemoveDriveFsFileBody,
+		Record<string, string>,
+		Partial<RemoveDriveFsFileQuery>,
+		RemoveDriveFsFilePath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/rm`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Rename a drive file
+ * @description Renames a path on the head of a drive as rename(2) does, and creates the missing parents of `to`. A symlink is renamed itself. The rename stays pending until the drive is flushed.
+ * @link /v1/drives/{name}/fs/rename
+ */
+export async function renameDriveFsFile(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: RenameDriveFsFilePath;
+		body?: RenameDriveFsFileBody;
+		queryParams?: Partial<RenameDriveFsFileQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		RenameDriveFsFileResponse,
+		ErrorWrapper<
+			| RenameDriveFsFileStatus400
+			| RenameDriveFsFileStatus401
+			| RenameDriveFsFileStatus403
+			| RenameDriveFsFileStatus404
+			| RenameDriveFsFileStatus409
+			| RenameDriveFsFileStatus410
+			| RenameDriveFsFileStatus429
+		>,
+		RenameDriveFsFileBody,
+		Record<string, string>,
+		Partial<RenameDriveFsFileQuery>,
+		RenameDriveFsFilePath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/rename`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Change drive files in a batch
+ * @description Runs writes, removals, renames and directory creations on a drive in order. With `flush`, it flushes the drive after the last op and returns its revision. A batch is not atomic: it stops at the first op that fails, and the ops before it stay pending without the batch flushing them. A drive can also flush on its own, which can save part of a batch. In the error, `opIndex` is the index of the op that failed. `appliedOps`, when set, is the number of ops known to have been applied. `revision` is set when the flush finished before the error. A 429 `rate_limit_exceeded` means that no op ran; a 503 `throttled` means that the drive got too busy after an op ran, so check `appliedOps` before you send the rest again.
+ * @link /v1/drives/{name}/fs/batch
+ */
+export async function batchDriveFs(
+	{
+		pathParams,
+		body,
+		queryParams,
+		config,
+	}: {
+		pathParams: BatchDriveFsPath;
+		body?: BatchDriveFsBody;
+		queryParams?: Partial<BatchDriveFsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		BatchDriveFsResponse,
+		ErrorWrapper<
+			| BatchDriveFsStatus400
+			| BatchDriveFsStatus401
+			| BatchDriveFsStatus403
+			| BatchDriveFsStatus404
+			| BatchDriveFsStatus409
+			| BatchDriveFsStatus410
+			| BatchDriveFsStatus429
+		>,
+		BatchDriveFsBody,
+		Record<string, string>,
+		Partial<BatchDriveFsQuery>,
+		BatchDriveFsPath
+	>({
+		method: "POST",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/batch`,
+		queryParams,
+		body: body,
+		...requestConfig,
+		headers: { ...requestConfig.headers },
+	});
+
+	return data;
+}
+
+/**
+ * @summary Export drive files
+ * @description Exports a path of a drive, or the whole drive, as a tar archive taken from a new snapshot of the drive, named by the `Drive-Snapshot` header. With `since`, the archive has only the changes since an earlier export. Flush the drive first to include pending writes. Only the 10 newest export snapshots of a drive are kept, plus the one of `since`.
+ * @link /v1/drives/{name}/fs/export
+ */
+export async function exportDriveFs(
+	{
+		pathParams,
+		queryParams,
+		config,
+	}: {
+		pathParams: ExportDriveFsPath;
+		queryParams?: Partial<ExportDriveFsQuery>;
+		config?: Partial<FetcherConfig> & { client?: typeof defaultClient };
+	} = {} as any,
+) {
+	const { client: request = defaultClient, ...requestConfig } = config ?? {};
+
+	if (pathParams?.name == null || String(pathParams.name) === "") {
+		throw new Error(`Missing required path parameter: name`);
+	}
+	const data = await request<
+		ExportDriveFsResponse,
+		ErrorWrapper<
+			| ExportDriveFsStatus400
+			| ExportDriveFsStatus401
+			| ExportDriveFsStatus402
+			| ExportDriveFsStatus403
+			| ExportDriveFsStatus404
+			| ExportDriveFsStatus409
+			| ExportDriveFsStatus410
+			| ExportDriveFsStatus429
+			| ExportDriveFsStatus500
+		>,
+		null,
+		Record<string, string>,
+		Partial<ExportDriveFsQuery>,
+		ExportDriveFsPath
+	>({
+		method: "GET",
+		url: `/v1/drives/${encodeURIComponent(String(pathParams.name))}/fs/export`,
 		queryParams,
 		...requestConfig,
 		headers: { ...requestConfig.headers },
@@ -30364,6 +31009,17 @@ export const operationsByPath = {
 	"GET /v1/drives/{driveName}/snapshots/{snapshotName}": getDriveSnapshot,
 	"POST /v1/drives/{name}/snapshots/{snapshotName}/fork": forkDriveSnapshotV1,
 	"DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId}": deleteDriveSnapshot,
+	"GET /v1/drives/{name}/fs/capabilities": getDriveFsCapabilities,
+	"GET /v1/drives/{name}/fs/stat": getDriveFsStat,
+	"GET /v1/drives/{name}/fs/list": listDriveFsFiles,
+	"GET /v1/drives/{name}/fs/read": readDriveFsFile,
+	"POST /v1/drives/{name}/fs/flush": flushDriveFs,
+	"POST /v1/drives/{name}/fs/write": writeDriveFsFile,
+	"POST /v1/drives/{name}/fs/import": importDriveFs,
+	"POST /v1/drives/{name}/fs/rm": removeDriveFsFile,
+	"POST /v1/drives/{name}/fs/rename": renameDriveFsFile,
+	"POST /v1/drives/{name}/fs/batch": batchDriveFs,
+	"GET /v1/drives/{name}/fs/export": exportDriveFs,
 	"POST /v1/edge-cache/invalidate-by-tags": invalidateByTags,
 	"POST /v1/edge-cache/dangerously-delete-by-tags": dangerouslyDeleteByTags,
 	"POST /v1/edge-cache/invalidate-by-src-images": invalidateBySrcImages,
@@ -31017,6 +31673,17 @@ export const operationsByTag = {
 		getDriveSnapshot,
 		forkDriveSnapshotV1,
 		deleteDriveSnapshot,
+		getDriveFsCapabilities,
+		getDriveFsStat,
+		listDriveFsFiles,
+		readDriveFsFile,
+		flushDriveFs,
+		writeDriveFsFile,
+		importDriveFs,
+		removeDriveFsFile,
+		renameDriveFsFile,
+		batchDriveFs,
+		exportDriveFs,
 	},
 	edgeCache: {
 		invalidateByTags,
@@ -31645,9 +32312,30 @@ export const tagDictionary = {
 		PATCH: ["updateDrain"],
 	},
 	drives: {
-		GET: ["listDrivesV1", "getDriveV1", "listDriveSnapshots", "getDriveSnapshot"],
+		GET: [
+			"listDrivesV1",
+			"getDriveV1",
+			"listDriveSnapshots",
+			"getDriveSnapshot",
+			"getDriveFsCapabilities",
+			"getDriveFsStat",
+			"listDriveFsFiles",
+			"readDriveFsFile",
+			"exportDriveFs",
+		],
 		DELETE: ["deleteDriveV1", "deleteDriveSnapshot"],
-		POST: ["getOrCreateDriveV1", "forkDriveV1", "createDriveSnapshot", "forkDriveSnapshotV1"],
+		POST: [
+			"getOrCreateDriveV1",
+			"forkDriveV1",
+			"createDriveSnapshot",
+			"forkDriveSnapshotV1",
+			"flushDriveFs",
+			"writeDriveFsFile",
+			"importDriveFs",
+			"removeDriveFsFile",
+			"renameDriveFsFile",
+			"batchDriveFs",
+		],
 	},
 	edgeCache: {
 		POST: [
