@@ -298980,7 +298980,7 @@ export type GetEventQueryListStatus200 = {
    */
   account_id: number;
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled: boolean;
   /**
@@ -299076,13 +299076,20 @@ export type PostEventQueryCreatePath = {
   accountId: string;
 }
 
+export type PostEventQueryCreateQuery = {
+  /**
+   * @description Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.
+   */
+  dry_run?: boolean | undefined;
+}
+
 export type PostEventQueryCreateStatus200 = {
   /**
    * @description Account ID
    */
   account_id: number;
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled: boolean;
   /**
@@ -299140,20 +299147,57 @@ export type PostEventQueryCreateStatus200 = {
   user_email: string;
 }
 
+export const postEventQueryCreateStatus400ErrorsReasonEnum = {
+  saved_view_alert_plan_not_eligible: 'saved_view_alert_plan_not_eligible',
+  saved_view_alert_invalid_query: 'saved_view_alert_invalid_query',
+  saved_view_alert_invalid_filter: 'saved_view_alert_invalid_filter',
+  saved_view_alert_unsupported_filter: 'saved_view_alert_unsupported_filter',
+  saved_view_alert_too_many_filters: 'saved_view_alert_too_many_filters',
+  saved_view_alert_limit: 'saved_view_alert_limit',
+} as const;
+
+export type PostEventQueryCreateStatus400ErrorsReasonEnumKey = (typeof postEventQueryCreateStatus400ErrorsReasonEnum)[keyof typeof postEventQueryCreateStatus400ErrorsReasonEnum]
+
 export type PostEventQueryCreateStatus400 = {
   errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
     /**
-     * @example An error occurred.
+     * @description The saved view filter key that alerts cannot use.
      */
+    filter_key?: string | undefined;
+    /**
+     * @description The most filter conditions an alert supports.
+     * @minimum 0
+     */
+    filter_limit?: number | undefined;
     message: string;
+    path?: string[] | undefined;
+    reason?: PostEventQueryCreateStatus400ErrorsReasonEnumKey | undefined;
+    /**
+     * @description The account's current count of saved views with alerts on.
+     * @minimum 0
+     */
+    saved_view_alert_count?: number | undefined;
+    /**
+     * @description The most saved views with alerts on that the account can have.
+     * @minimum 0
+     */
+    saved_view_alert_limit?: number | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
   }[];
   result: object;
-  success: boolean;
+  success: false;
 }
 
 export type PostEventQueryCreateBody = {
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    * @default false
    */
   alert_enabled?: boolean | undefined;
@@ -299191,7 +299235,7 @@ export type PostEventQueryCreateBody = {
 export type PostEventQueryCreateOptions = {
   body?: PostEventQueryCreateBody | undefined;
   path: PostEventQueryCreatePath;
-  query?: never | undefined;
+  query?: PostEventQueryCreateQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -299263,7 +299307,7 @@ export type GetEventQueryReadStatus200 = {
    */
   account_id: number;
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled: boolean;
   /**
@@ -299360,13 +299404,20 @@ export type PatchEventQueryUpdatePath = {
   queryId: number;
 }
 
+export type PatchEventQueryUpdateQuery = {
+  /**
+   * @description Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.
+   */
+  dry_run?: boolean | undefined;
+}
+
 export type PatchEventQueryUpdateStatus200 = {
   /**
    * @description Account ID
    */
   account_id: number;
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled: boolean;
   /**
@@ -299424,15 +299475,52 @@ export type PatchEventQueryUpdateStatus200 = {
   user_email: string;
 }
 
+export const patchEventQueryUpdateStatus400ErrorsReasonEnum = {
+  saved_view_alert_plan_not_eligible: 'saved_view_alert_plan_not_eligible',
+  saved_view_alert_invalid_query: 'saved_view_alert_invalid_query',
+  saved_view_alert_invalid_filter: 'saved_view_alert_invalid_filter',
+  saved_view_alert_unsupported_filter: 'saved_view_alert_unsupported_filter',
+  saved_view_alert_too_many_filters: 'saved_view_alert_too_many_filters',
+  saved_view_alert_limit: 'saved_view_alert_limit',
+} as const;
+
+export type PatchEventQueryUpdateStatus400ErrorsReasonEnumKey = (typeof patchEventQueryUpdateStatus400ErrorsReasonEnum)[keyof typeof patchEventQueryUpdateStatus400ErrorsReasonEnum]
+
 export type PatchEventQueryUpdateStatus400 = {
   errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
     /**
-     * @example An error occurred.
+     * @description The saved view filter key that alerts cannot use.
      */
+    filter_key?: string | undefined;
+    /**
+     * @description The most filter conditions an alert supports.
+     * @minimum 0
+     */
+    filter_limit?: number | undefined;
     message: string;
+    path?: string[] | undefined;
+    reason?: PatchEventQueryUpdateStatus400ErrorsReasonEnumKey | undefined;
+    /**
+     * @description The account's current count of saved views with alerts on.
+     * @minimum 0
+     */
+    saved_view_alert_count?: number | undefined;
+    /**
+     * @description The most saved views with alerts on that the account can have.
+     * @minimum 0
+     */
+    saved_view_alert_limit?: number | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
   }[];
   result: object;
-  success: boolean;
+  success: false;
 }
 
 export type PatchEventQueryUpdateStatus404 = {
@@ -299448,7 +299536,7 @@ export type PatchEventQueryUpdateStatus404 = {
 
 export type PatchEventQueryUpdateBody = {
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled?: boolean | undefined;
   /**
@@ -299483,7 +299571,7 @@ export type PatchEventQueryUpdateBody = {
 export type PatchEventQueryUpdateOptions = {
   body?: PatchEventQueryUpdateBody | undefined;
   path: PatchEventQueryUpdatePath;
-  query?: never | undefined;
+  query?: PatchEventQueryUpdateQuery | undefined;
   headers?: never | undefined;
 }
 
@@ -299509,13 +299597,20 @@ export type PostEventQueryUpdatePath = {
   queryId: number;
 }
 
+export type PostEventQueryUpdateQuery = {
+  /**
+   * @description Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.
+   */
+  dry_run?: boolean | undefined;
+}
+
 export type PostEventQueryUpdateStatus200 = {
   /**
    * @description Account ID
    */
   account_id: number;
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled: boolean;
   /**
@@ -299573,15 +299668,52 @@ export type PostEventQueryUpdateStatus200 = {
   user_email: string;
 }
 
+export const postEventQueryUpdateStatus400ErrorsReasonEnum = {
+  saved_view_alert_plan_not_eligible: 'saved_view_alert_plan_not_eligible',
+  saved_view_alert_invalid_query: 'saved_view_alert_invalid_query',
+  saved_view_alert_invalid_filter: 'saved_view_alert_invalid_filter',
+  saved_view_alert_unsupported_filter: 'saved_view_alert_unsupported_filter',
+  saved_view_alert_too_many_filters: 'saved_view_alert_too_many_filters',
+  saved_view_alert_limit: 'saved_view_alert_limit',
+} as const;
+
+export type PostEventQueryUpdateStatus400ErrorsReasonEnumKey = (typeof postEventQueryUpdateStatus400ErrorsReasonEnum)[keyof typeof postEventQueryUpdateStatus400ErrorsReasonEnum]
+
 export type PostEventQueryUpdateStatus400 = {
   errors: {
+    code?: number | undefined;
+    expected?: string | undefined;
     /**
-     * @example An error occurred.
+     * @description The saved view filter key that alerts cannot use.
      */
+    filter_key?: string | undefined;
+    /**
+     * @description The most filter conditions an alert supports.
+     * @minimum 0
+     */
+    filter_limit?: number | undefined;
     message: string;
+    path?: string[] | undefined;
+    reason?: PostEventQueryUpdateStatus400ErrorsReasonEnumKey | undefined;
+    /**
+     * @description The account's current count of saved views with alerts on.
+     * @minimum 0
+     */
+    saved_view_alert_count?: number | undefined;
+    /**
+     * @description The most saved views with alerts on that the account can have.
+     * @minimum 0
+     */
+    saved_view_alert_limit?: number | undefined;
+  }[];
+  messages: {
+    code?: number | undefined;
+    expected?: string | undefined;
+    message: string;
+    path?: string[] | undefined;
   }[];
   result: object;
-  success: boolean;
+  success: false;
 }
 
 export type PostEventQueryUpdateStatus404 = {
@@ -299597,7 +299729,7 @@ export type PostEventQueryUpdateStatus404 = {
 
 export type PostEventQueryUpdateBody = {
   /**
-   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+   * @description Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
    */
   alert_enabled?: boolean | undefined;
   /**
@@ -299632,7 +299764,7 @@ export type PostEventQueryUpdateBody = {
 export type PostEventQueryUpdateOptions = {
   body?: PostEventQueryUpdateBody | undefined;
   path: PostEventQueryUpdatePath;
-  query?: never | undefined;
+  query?: PostEventQueryUpdateQuery | undefined;
   headers?: never | undefined;
 }
 
