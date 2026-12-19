@@ -7978,17 +7978,6 @@ export const userEventPayloadReasonCodeEnum2 = {
 export type UserEventPayloadReasonCodeEnum2Key =
 	(typeof userEventPayloadReasonCodeEnum2)[keyof typeof userEventPayloadReasonCodeEnum2];
 
-export const userEventPayloadBudgetBudgetItemScopeEnum = {
-	organization: "organization",
-	product: "product",
-	product_group: "product_group",
-	project: "project",
-	team: "team",
-} as const;
-
-export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
-	(typeof userEventPayloadBudgetBudgetItemScopeEnum)[keyof typeof userEventPayloadBudgetBudgetItemScopeEnum];
-
 export const userEventPayloadBudgetScopeEnum2 = {
 	organization: "organization",
 	product: "product",
@@ -7999,6 +7988,17 @@ export const userEventPayloadBudgetScopeEnum2 = {
 
 export type UserEventPayloadBudgetScopeEnum2Key =
 	(typeof userEventPayloadBudgetScopeEnum2)[keyof typeof userEventPayloadBudgetScopeEnum2];
+
+export const userEventPayloadBudgetBudgetItemScopeEnum = {
+	organization: "organization",
+	product: "product",
+	product_group: "product_group",
+	project: "project",
+	team: "team",
+} as const;
+
+export type UserEventPayloadBudgetBudgetItemScopeEnumKey =
+	(typeof userEventPayloadBudgetBudgetItemScopeEnum)[keyof typeof userEventPayloadBudgetBudgetItemScopeEnum];
 
 export const userEventPayloadBudgetScopeEnum3 = {
 	organization: "organization",
@@ -8021,6 +8021,17 @@ export const userEventPayloadBudgetScopeEnum4 = {
 
 export type UserEventPayloadBudgetScopeEnum4Key =
 	(typeof userEventPayloadBudgetScopeEnum4)[keyof typeof userEventPayloadBudgetScopeEnum4];
+
+export const userEventPayloadBudgetScopeEnum5 = {
+	organization: "organization",
+	product: "product",
+	product_group: "product_group",
+	project: "project",
+	team: "team",
+} as const;
+
+export type UserEventPayloadBudgetScopeEnum5Key =
+	(typeof userEventPayloadBudgetScopeEnum5)[keyof typeof userEventPayloadBudgetScopeEnum5];
 
 export const userEventPayloadPrevBudgetScopeEnum = {
 	organization: "organization",
@@ -8962,6 +8973,7 @@ export const userEventTypeEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
 	"project-add-redirect": "project-add-redirect",
@@ -16024,6 +16036,29 @@ export type UserEvent = {
 						reasonCode?: UserEventPayloadReasonCodeEnum2Key | undefined;
 				  }
 				| {
+						/**
+						 * @description When the pause would have ended on its own, in epoch milliseconds.
+						 */
+						blockedUntil?: number | undefined;
+						/**
+						 * @description The budget whose pause was lifted.
+						 */
+						budgetId: string;
+						budgetScope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
+						/**
+						 * @description The budget's product id or product group slug.
+						 */
+						budgetScopeId?: string | undefined;
+						/**
+						 * @description The feature block that was paused, such as `sandbox`.
+						 */
+						feature: string;
+						/**
+						 * @description Stored because Activity clients can't resolve product names.
+						 */
+						productName?: string | undefined;
+				  }
+				| {
 						budget: {
 							/**
 							 * @description Represents a budget for tracking and notifying teams on their spending.
@@ -16110,7 +16145,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum2Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -16170,7 +16205,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum3Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -16229,7 +16264,7 @@ export type UserEvent = {
 							/**
 							 * @description Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
 							 */
-							scope?: UserEventPayloadBudgetScopeEnum4Key | undefined;
+							scope?: UserEventPayloadBudgetScopeEnum5Key | undefined;
 							/**
 							 * @description What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`, the product group slug for `product_group`.
 							 */
@@ -18163,6 +18198,7 @@ export const listEventTypeNameEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
 	"project-add-redirect": "project-add-redirect",
@@ -19100,6 +19136,7 @@ export const listEventTypeReplacedByEnum = {
 	"privatelink-endpoint-deleted": "privatelink-endpoint-deleted",
 	"privatelink-endpoint-reconciled": "privatelink-endpoint-reconciled",
 	"privatelink-endpoint-updated": "privatelink-endpoint-updated",
+	"product-resumed": "product-resumed",
 	"production-branch-updated": "production-branch-updated",
 	"project-add-alias": "project-add-alias",
 	"project-add-redirect": "project-add-redirect",

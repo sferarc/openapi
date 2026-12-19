@@ -12474,6 +12474,31 @@ export const userEventSchema = z.object({
 				reasonCode: z.enum(["BACKOFFICE", "PUBLIC_API"]).optional(),
 			}),
 			z.strictObject({
+				/**
+				 * When the pause would have ended on its own, in epoch milliseconds.
+				 */
+				blockedUntil: z.number().optional(),
+				/**
+				 * The budget whose pause was lifted.
+				 */
+				budgetId: z.string(),
+				budgetScope: z
+					.enum(["organization", "product", "product_group", "project", "team"])
+					.optional(),
+				/**
+				 * The budget's product id or product group slug.
+				 */
+				budgetScopeId: z.string().optional(),
+				/**
+				 * The feature block that was paused, such as `sandbox`.
+				 */
+				feature: z.string(),
+				/**
+				 * Stored because Activity clients can't resolve product names.
+				 */
+				productName: z.string().optional(),
+			}),
+			z.strictObject({
 				budget: z.object({
 					/**
 					 * Represents a budget for tracking and notifying teams on their spending.
@@ -14616,6 +14641,7 @@ export const userEventSchema = z.object({
 			"privatelink-endpoint-deleted",
 			"privatelink-endpoint-reconciled",
 			"privatelink-endpoint-updated",
+			"product-resumed",
 			"production-branch-updated",
 			"project-add-alias",
 			"project-add-redirect",
@@ -15645,6 +15671,7 @@ export const listEventTypeSchema = z.object({
 		"privatelink-endpoint-deleted",
 		"privatelink-endpoint-reconciled",
 		"privatelink-endpoint-updated",
+		"product-resumed",
 		"production-branch-updated",
 		"project-add-alias",
 		"project-add-redirect",
@@ -16560,6 +16587,7 @@ export const listEventTypeSchema = z.object({
 				"privatelink-endpoint-deleted",
 				"privatelink-endpoint-reconciled",
 				"privatelink-endpoint-updated",
+				"product-resumed",
 				"production-branch-updated",
 				"project-add-alias",
 				"project-add-redirect",
